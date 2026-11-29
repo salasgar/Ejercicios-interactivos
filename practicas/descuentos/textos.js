@@ -178,7 +178,7 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Primero se calcula <strong>cuánto</strong> cambia el precio: el porcentaje del precio. Después se <strong>resta</strong> (rebaja) o se <strong>suma</strong> (subida).</p>
-        <p>Ejemplo: una camiseta de 24,00 € rebajada un 25 %. Descuento: ${c('25 : 100 · 24,00 € = 6,00 €')}. Precio rebajado: ${c('24,00 € − 6,00 € = 18,00 €')}.</p>`,
+        <p>Ejemplo: una camiseta de 24,00 € rebajada un 25 %. Descuento: ${c('25 : 100 · 24,00 € = 6,00 €')}. Precio rebajado: ${c('24,00 € − 6,00 € = 18,00 €')}.</p>`,
       en: `<h2>How it works</h2>
         <p>First work out <strong>how much</strong> the price changes: the percentage of the price. Then <strong>subtract</strong> (reduction) or <strong>add</strong> (increase).</p>
         <p>Example: a €24.00 T-shirt reduced by 25%. Discount: ${c('25 : 100 · €24.00 = €6.00')}. Reduced price: ${c('€24.00 − €6.00 = €18.00')}.</p>`,
@@ -192,8 +192,8 @@ export const TX = {
     detalle: ej('Multiplicar por 0,80 o por 1,20', 'Multiply by 0.80 or by 1.20'),
     introduccion: {
       es: `<h2>Cómo se hace</h2>
-        <p>Rebajar un 40 % es <strong>quedarse con el 60 %</strong>: se multiplica por ${c('0,60')}. Subir un 40 % es <strong>pasar al 140 %</strong>: se multiplica por ${c('1,40')}.</p>
-        <p>Ejemplo: 60,00 € rebajados un 40 %: ${c('0,60 · 60,00 € = 36,00 €')}.</p>`,
+        <p>Rebajar un 40 % es <strong>quedarse con el 60 %</strong>: se multiplica por ${c('0,60')}. Subir un 40 % es <strong>pasar al 140 %</strong>: se multiplica por ${c('1,40')}.</p>
+        <p>Ejemplo: 60,00 € rebajados un 40 %: ${c('0,60 · 60,00 € = 36,00 €')}.</p>`,
       en: `<h2>How it works</h2>
         <p>Reducing by 40% means <strong>keeping 60%</strong>: you multiply by ${c('0.60')}. Raising by 40% means <strong>going to 140%</strong>: you multiply by ${c('1.40')}.</p>
         <p>Example: €60.00 reduced by 40%: ${c('0.60 · €60.00 = €36.00')}.</p>`,
@@ -208,8 +208,8 @@ export const TX = {
     detalle: ej('Precio con IVA del 4, 10 o 21 %', 'Price with 4%, 10% or 21% VAT'),
     introduccion: {
       es: `<h2>Cómo se hace</h2>
-        <p>El IVA es un impuesto que se <strong>suma</strong> al precio. Es del 4 %, del 10 % o del 21 %, según lo que se compre.</p>
-        <p>Ejemplo: un videojuego de 20,00 € sin IVA, con el 21 %: IVA ${c('21 : 100 · 20,00 € = 4,20 €')}; con IVA ${c('20,00 € + 4,20 € = 24,20 €')}.</p>`,
+        <p>El IVA es un impuesto que se <strong>suma</strong> al precio. Es del 4 %, del 10 % o del 21 %, según lo que se compre.</p>
+        <p>Ejemplo: un videojuego de 20,00 € sin IVA, con el 21 %: IVA ${c('21 : 100 · 20,00 € = 4,20 €')}; con IVA ${c('20,00 € + 4,20 € = 24,20 €')}.</p>`,
       en: `<h2>How it works</h2>
         <p>VAT (IVA) is a tax that is <strong>added</strong> to the price. It is 4%, 10% or 21%, depending on what you buy.</p>
         <p>Example: a €20.00 video game before VAT, with 21%: VAT ${c('21 : 100 · €20.00 = €4.20')}; with VAT ${c('€20.00 + €4.20 = €24.20')}.</p>`,
@@ -224,7 +224,7 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Lee la <strong>pregunta</strong>: unas veces piden <strong>cuánto</strong> cambia el precio y otras <strong>cómo queda</strong>.</p>
-        <p>Ejemplo: 24,00 € rebajados un 25 %. «¿Cuánto se descuenta?» es 6,00 €; «¿cuánto hay que pagar?» es 18,00 €.</p>`,
+        <p>Ejemplo: 24,00 € rebajados un 25 %. «¿Cuánto se descuenta?» es 6,00 €; «¿cuánto hay que pagar?» es 18,00 €.</p>`,
       en: `<h2>How it works</h2>
         <p>Read the <strong>question</strong>: sometimes they ask <strong>how much</strong> the price changes and sometimes <strong>how it ends up</strong>.</p>
         <p>Example: €24.00 reduced by 25%. “How much is taken off?” is €6.00; “how much do you have to pay?” is €18.00.</p>`,
@@ -238,7 +238,7 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Cada porcentaje se calcula sobre <strong>el precio que hay en ese momento</strong>. Si sube y luego baja, el segundo porcentaje es de un precio mayor.</p>
-        <p>Ejemplo: 100,00 € suben un 10 %: ${c('100,00 € + 10,00 € = 110,00 €')}. Bajan un 10 %: ${c('10 : 100 · 110,00 € = 11,00 €')}, y ${c('110,00 € − 11,00 € = 99,00 €')}. No es 100,00 €.</p>`,
+        <p>Ejemplo: 100,00 € suben un 10 %: ${c('100,00 € + 10,00 € = 110,00 €')}. Bajan un 10 %: ${c('10 : 100 · 110,00 € = 11,00 €')}, y ${c('110,00 € − 11,00 € = 99,00 €')}. No es 100,00 €.</p>`,
       en: `<h2>How it works</h2>
         <p>Each percentage is worked out on <strong>the price at that moment</strong>. If it goes up and then down, the second percentage is of a different price.</p>
         <p>Example: €100.00 goes up by 10%: ${c('€100.00 + €10.00 = €110.00')}. Then down by 10%: ${c('10 : 100 · €110.00 = €11.00')}, and ${c('€110.00 − €11.00 = €99.00')}. It is not €100.00.</p>`,

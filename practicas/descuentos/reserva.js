@@ -16,4 +16,5 @@ export const HUELLAS_RESERVADAS = new Set([
   'djxs6g', // ej. 15 b) 40,00 €, +20 % y −20 %
   '1k8mkij', // ej. 15 c) 200,00 €, −20 % y −10 %
   '10nwop', '15gjqm', '19642uc', '19yb0wv', '1af2gbz', '1bkxduc', '1g7yuv7', '1peglmh', '1ui0k8', '1waptnc', '3a1vfw', '4rgfeo', '9yeqa4', 'b91i5m', 'gm03x8', 'hvwohi', 'i6m8cb', 'ingisc', 'lyxydh', 'ouiwdd', 'psrucl', 'xdwcjq', 'xzxitk', // examen 3
+  'jiadbl', '1c02p1j', '1q4l3sf', '48gkdt', // repaso del examen 4
 ]);
