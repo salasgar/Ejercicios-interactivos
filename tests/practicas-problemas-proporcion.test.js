@@ -8,7 +8,7 @@ import { T } from '../practicas/_comun/textos.js';
 import { CATALOGO } from '../practicas/_comun/catalogo.js';
 import { declaracionDe } from '../practicas/_comun/base.js';
 import { fraccion, comparar } from '../practicas/_comun/fracciones.js';
-import { dentroDeCota } from '../practicas/_comun/proporcion.js';
+import { dentroDeCota, deTexto, cantidad } from '../practicas/_comun/proporcion.js';
 import * as L from '../practicas/problemas-proporcion/logica.js';
 import * as X from '../practicas/problemas-proporcion/textos.js';
 
@@ -17,7 +17,7 @@ const N = 3000;
 const textosDe = idioma => ({ idioma, t: T[idioma], tt: o => o[idioma], esc: x => x });
 const plano = html => html.replace(/<[^>]+>/g, ' ').replace(/[\s  ]+/g, ' ').trim();
 const practica = await declaracionDe(CATALOGO.find(f => f.slug === 'problemas-proporcion'));
-const [ej1, ej4, ej5] = practica.ejercicios;
+const [ej1, ej2, ej3, ej4, ej5] = practica.ejercicios;
 const items = (def, semilla, n = N) => {
   const rng = crearRng(semilla);
   return Array.from({ length: n }, (_, i) => def.generar(rng, { aciertos: i % 10, fallos: 0, puntos: 0, vidas: 5, anterior: null, idioma: IDIOMAS[i % 2] }));
@@ -37,8 +37,8 @@ const variedad = (lista, tope = 0.1) => {
   assert.ok(Math.max(...cuenta.values()) / lista.length <= tope, `un caso se repite demasiado: ${[...cuenta].sort((a, b) => b[1] - a[1])[0]}`);
 };
 
-test('problemas-proporcion: declarada con tres ejercicios, todos con «No lo sé»', () => {
-  assert.equal(practica.ejercicios.length, 3);
+test('problemas-proporcion: declarada con cinco ejercicios, todos con «No lo sé»', () => {
+  assert.equal(practica.ejercicios.length, 5);
   for (const e of practica.ejercicios) assert.equal(typeof e.explicacion, 'function');
 });
 
@@ -57,19 +57,93 @@ test('ej. 1: cada tipo lleva sus marcas, está dentro de cota y no es un caso re
       if (item.tipo === 'porcentaje') assert.match(txt, /%|por cent|percent/i, txt);
       if (item.tipo === 'escala') assert.match(txt, /1\s*:\s*\d|escala|scale/i, txt);
       if (item.tipo === 'directa') assert.doesNotMatch(txt, /%|escala|scale|1\s*:\s*\d|proporcional|proportional|razón|ratio/i, txt);
+      if (item.tipo === 'directa' || item.tipo === 'inversa') assert.doesNotMatch(txt, /(?<![\d,.])1 (?!€)[a-zA-Zñ]+ (cuesta|cuestan|cost)/, `un solo ${txt}`);
       if (item.tipo === 'reparto') assert.match(txt, /proporcional|proportional|razón|ratio|reparte|share|divide/i, txt);
     }
-    assert.ok(!L.esReservado(item.tipo, Object.fromEntries(Object.keys(ctx.datos).map(k => [k, datos[k]]))));
+    assert.ok(!L.esReservado(...L.casoDe(ctx, datos)));
   }
   assert.deepEqual([...vistos].sort(), [...L.TIPOS].sort());
   variedad(lista.map(i => `${i.ctx}:${Object.values(i.v).join(',')}`));
 });
 
-test('ej. 1: las cuatro opciones son distintas y solo una es la buena', () => {
+test('ej. 1: las cinco opciones son distintas y solo una es la buena', () => {
   for (const idioma of IDIOMAS) {
     const textos = L.TIPOS.map(t => plano(X.TIPO[t][idioma]));
-    assert.equal(new Set(textos).size, 4);
+    assert.equal(new Set(textos).size, 5);
   }
+});
+
+test('la reserva: hay huellas de hojas y exámenes y ningún generador las devuelve', () => {
+  assert.ok(L.CASOS_HOJA.size >= 128 && L.HUELLAS_EXAMEN.size >= 242, `${L.CASOS_HOJA.size} / ${L.HUELLAS_EXAMEN.size}`);
+  assert.equal(L.esReservado('porcentaje', { p: cantidad(50, '%'), c: cantidad(70) }), true, 'el 50 % de 70 es de la hoja 3');
+  for (const [def, semilla] of [[ej1, 21], [ej2, 22], [ej3, 23], [ej4, 24], [ej5, 25]]) {
+    for (const item of items(def, semilla, 4000)) {
+      if (item.ctx && item.v && item.kind !== 'redondeo') assert.ok(!L.esReservado(...L.casoDe(L.ctxPorId(item.ctx), L.datosDe(item))), `reservado: ${item.ctx} ${Object.values(item.v)}`);
+      if (item.e) assert.ok(!L.esReservado('oferta', { e: [...item.e].sort((x, y) => x[0] - y[0]) }));
+    }
+  }
+});
+
+test('ej. 2: velocidad: la buena cuadra con d = v · t, salen las tres preguntas y los fallos típicos se reconocen', () => {
+  const lista = items(ej2, 2);
+  const cuenta = { d: 0, t: 0, v: 0 };
+  for (const item of lista) {
+    cuenta[item.pregunta]++;
+    const ctx = L.ctxPorId(item.ctx);
+    assert.equal(ctx.tipo, 'velocidad');
+    const d = L.datosDe(item);
+    assert.ok(dentroDeCota(ctx, d), `fuera de cota ${item.ctx}`);
+    assert.ok(d.v.valor.multiplicar(d.t.valor).dividir(fraccion(60)).simplificar().equals(d.d.valor));
+    const bien = L.bienVelocidad(item);
+    assert.equal(L.errorVelocidad(item, bien), null);
+    assert.equal(L.errorVelocidad(item, cantidad(bien.valor.sumar(fraccion(7)), bien.unidad)), 'otra-respuesta');
+    for (const idioma of IDIOMAS) sana(X.enunciadoVelocidad(item, idioma), `ej2 ${item.ctx}`);
+  }
+  for (const k of ['d', 't', 'v']) assert.ok(cuenta[k] / N > 0.25, `${k}: ${cuenta[k] / N}`);
+  variedad(lista.map(i => `${i.ctx}:${i.pregunta}:${Object.values(i.v).join(',')}`));
+  const rng = crearRng(99);
+  let it;
+  do { it = L.generarVelocidad(rng); } while (it.pregunta !== 'd' || val(it.v.t).num % 60 === 0 || val(it.v.t).num < 60);
+  const v = val(it.v.v), t = val(it.v.t), h = Math.floor(t.num / 60), m = t.num - 60 * h;
+  assert.equal(L.errorVelocidad(it, cantidad(v.multiplicar(fraccion(h * 100 + m, 100)).simplificar(), 'km')), 'hora-decimal');
+  assert.equal(L.errorVelocidad(it, cantidad(v.multiplicar(t).simplificar(), 'km')), 'minutos-sin-pasar');
+});
+
+test('ej. 2: el tiempo se acepta como minutos o como horas y minutos que valgan lo mismo', () => {
+  const rng = crearRng(7);
+  let vistos = 0;
+  for (let i = 0; i < 400; i++) {
+    const it = L.generarVelocidad(rng);
+    if (it.pregunta !== 't') continue;
+    vistos++;
+    const m = val(it.v.t).num;
+    assert.equal(L.errorVelocidad(it, cantidad(m, 'min')), null);
+    assert.equal(L.errorVelocidad(it, cantidad(Math.floor(m / 60) * 60 + (m % 60), 'min')), null);
+    assert.equal(L.errorVelocidad(it, deTexto(`${m / 60} h`, { unidad: 'min' }) ?? cantidad(m, 'min')), null);
+  }
+  assert.ok(vistos > 50);
+});
+
+test('ej. 3: cambio de moneda: exacto al céntimo, las dos preguntas y los fallos típicos', () => {
+  const lista = items(ej3, 3);
+  const cuenta = { otra: 0, euros: 0 };
+  for (const item of lista) {
+    cuenta[item.pregunta]++;
+    const ctx = L.ctxPorId(item.ctx);
+    assert.equal(ctx.tipo, 'moneda');
+    const d = L.datosDe(item);
+    assert.ok(dentroDeCota(ctx, d), `fuera de cota ${item.ctx}`);
+    const bien = L.bienMoneda(item);
+    assert.ok(d.euros.valor.multiplicar(d.k.valor).simplificar().equals(d.otra.valor));
+    assert.ok(bien.valor.multiplicar(fraccion(100)).simplificar().esEntera(), 'exacta al céntimo');
+    assert.equal(L.errorMoneda(item, bien), null);
+    assert.equal(L.errorMoneda(item, cantidad(bien.valor.sumar(fraccion(1)), bien.unidad)), 'otra-respuesta');
+    const contrario = (item.pregunta === 'otra' ? d.euros.valor.dividir(d.k.valor) : d.otra.valor.multiplicar(d.k.valor)).simplificar();
+    if (!contrario.equals(bien.valor)) assert.equal(L.errorMoneda(item, cantidad(contrario, bien.unidad)), item.pregunta === 'otra' ? 'divide-en-vez-de-multiplicar' : 'multiplica-en-vez-de-dividir');
+    for (const idioma of IDIOMAS) sana(X.enunciadoMoneda(item, idioma), `ej3 ${item.ctx}`);
+  }
+  for (const k of ['otra', 'euros']) assert.ok(cuenta[k] / N > 0.4, k);
+  variedad(lista.map(i => `${i.ctx}:${i.pregunta}:${Object.values(i.v).join(',')}`));
 });
 
 test('ej. 4: la mejor oferta sale igual por el precio por unidad y por el producto cruzado', () => {
@@ -88,6 +162,8 @@ test('ej. 4: la mejor oferta sale igual por el precio por unidad y por el produc
       assert.ok(p / q >= lo && p / q <= hi, `${item.prod}: ${p / q} cts fuera de cota`);
       assert.ok(p >= 20 && p <= 3000);
     }
+    const [pu1, pu2] = item.e.map(([q, p]) => p / q);
+    assert.ok(Math.max(pu1, pu2) <= Math.min(pu1, pu2) * 1.3 + 1e-9, `el caro supera en más de un 30 %: ${pu1} / ${pu2}`);
     if (item.buena === 2) empates++;
     else { noEmpates++; const grande = q1 > q2 ? 0 : 1; if (item.buena === grande) grandeGana++; }
     for (const idioma of IDIOMAS) {
@@ -135,7 +211,8 @@ test('ej. 5: un solo defecto como mucho; lo absurdo, absurdo de verdad; el redon
         const d = L.datosDe(item);
         if (item.kind === 'descuento') assert.ok(comparar(mostrado, d.precio.valor) > 0, 'el precio rebajado sube');
         else if (item.kind === 'porcentaje') assert.ok(comparar(mostrado, d.total.valor) > 0);
-        else assert.ok(L.muyFuera(mostrado, ctx.datos[L.claveRespuesta(item.kind) === 'real' ? 'real' : L.claveRespuesta(item.kind)].cota), `${item.ctx}: ${item.mostrado}`);
+        else assert.ok(L.muyFuera(mostrado, ctx.datos[L.claveRespuesta(item.kind)].cota), `${item.ctx}: ${item.mostrado}`);
+        assert.notEqual(item.kind, 'escala', 'una escala nunca es «absurda»: sería también «la unidad está mal»');
       }
     }
     for (const idioma of IDIOMAS) {
@@ -149,11 +226,18 @@ test('ej. 5: un solo defecto como mucho; lo absurdo, absurdo de verdad; el redon
   variedad(lista.map(i => `${i.motivo}:${i.ctx}:${i.mostrado}:${i.total ?? Object.values(i.v).join(',')}`));
 });
 
+test('ej. 1: las comillas de la explicación son las del idioma', () => {
+  for (const item of items(ej1, 61, 50)) {
+    assert.match(X.explicaTipo(item, 'es'), /«.*»/); assert.doesNotMatch(X.explicaTipo(item, 'es'), /[“”]/);
+    assert.match(X.explicaTipo(item, 'en'), /“.*”/); assert.doesNotMatch(X.explicaTipo(item, 'en'), /[«»]/);
+  }
+});
+
 test('ej. 5: las cuatro opciones son distintas en los dos idiomas', () => {
   for (const idioma of IDIOMAS) assert.equal(new Set(L.MOTIVOS.map(m => X.MOTIVO[m][idioma])).size, 4);
 });
 
 test('los textos de la práctica están en los dos idiomas', () => {
-  for (const clave of ['tipo', 'oferta', 'sentido']) for (const campo of ['nombre', 'detalle', 'introduccion']) for (const idioma of IDIOMAS) assert.ok(X.TX[clave][campo][idioma], `${clave}.${campo}.${idioma}`);
+  for (const clave of ['tipo', 'velocidad', 'moneda', 'oferta', 'sentido']) for (const campo of ['nombre', 'detalle', 'introduccion']) for (const idioma of IDIOMAS) assert.ok(X.TX[clave][campo][idioma], `${clave}.${campo}.${idioma}`);
   assert.ok(textosDe('es').idioma);
 });

@@ -1,12 +1,17 @@
-// «Problemas de toda la unidad» (PU2, tarea 224), unidad 7. Tres ejercicios (sin acta de la 02 no se escriben la
-// velocidad ni el cambio de moneda): 1. ¿Qué tipo de problema es?  4. La mejor oferta  5. ¿Tiene sentido la respuesta?
+// «Problemas de toda la unidad» (PU2, tarea 224), unidad 7. Cinco ejercicios: 1. ¿Qué tipo de problema es?  2. Velocidad
+// 3. Cambio de moneda  4. La mejor oferta  5. ¿Tiene sentido la respuesta?
 // La lógica está en `logica.js`; las frases y las explicaciones, en `textos.js`.
 
 import { arrancar } from '../_comun/base.js';
-import { elecciones } from '../_comun/piezas.js';
-import { TIPOS, generarTipo, generarOferta, errorOferta, generarSentido, MOTIVOS } from './logica.js';
+import { elecciones, leerNumero } from '../_comun/piezas.js';
+import { deTexto, cantidad } from '../_comun/proporcion.js';
 import {
-  TX, TIPO, MOTIVO, enunciadoTipo, explicaTipo, feedbackTipo, enunciadoOferta, opcionesOferta, explicaOferta,
+  TIPOS, generarTipo, generarOferta, errorOferta, generarSentido, MOTIVOS, generarVelocidad, errorVelocidad, unidadVelocidad,
+  generarMoneda, errorMoneda, unidadMoneda,
+} from './logica.js';
+import {
+  TX, TIPO, MOTIVO, enunciadoVelocidad, explicaVelocidad, feedbackVelocidad, PIDE_VELOCIDAD, enunciadoMoneda, explicaMoneda,
+  feedbackMoneda, unidadMonedaTexto, enunciadoTipo, explicaTipo, feedbackTipo, enunciadoOferta, opcionesOferta, explicaOferta,
   feedbackOferta, enunciadoSentido, explicaSentido,
 } from './textos.js';
 
@@ -34,6 +39,89 @@ function montarTipo(contenedor, item, api) {
         espera: 3200,
       });
     },
+  });
+}
+
+// ─── Ejercicios 2 y 3: se escribe un número ───────────────────────────────────────
+
+const campoHtml = (id, nombre) =>
+  `<input type="text" class="campo-numero" id="${id}" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${nombre}">`;
+
+/** Cajas de texto + «Comprobar»: `leer(valores)` da lo contestado (o null si no es válido) y `corregir(leido)` el error (null = bien). */
+function montarEntrada(contenedor, item, api, { enun, campos, leer, corregir, explica, feedback }) {
+  contenedor.innerHTML = `${enun}<p class="respuesta-linea">${campos.map((c, k) =>
+    `<label class="etiqueta-campo" for="c${k}">${c.etiqueta}</label> ${campoHtml(`c${k}`, api.esc(c.nombre))} ${c.sufijo ?? ''}`).join(' ')}</p>
+    <button type="button" class="comprobar" id="comprobar" disabled>${api.t.comprobar}</button>`;
+  const cajas = campos.map((_, k) => contenedor.querySelector(`#c${k}`)), boton = contenedor.querySelector('#comprobar');
+  const valores = () => cajas.map(c => c.value);
+  const actualizar = () => {
+    cajas.forEach(c => {
+      const malo = c.value.trim() !== '' && leer(cajas.map(x => (x === c ? x.value : (x.value.trim() === '' ? '0' : x.value)))) === null;
+      c.classList.toggle('campo-numero--malo', malo);
+      c.setAttribute('aria-invalid', String(malo));
+    });
+    boton.disabled = leer(valores()) === null || api.respondido();
+  };
+  const comprobar = () => {
+    const leido = leer(valores());
+    if (api.respondido() || leido === null) return;
+    cajas.forEach(c => { c.disabled = true; });
+    boton.hidden = true;
+    const error = corregir(leido);
+    api.responder({
+      acierto: error === null, error: error ?? undefined, respuesta: valores().map(v => v.trim()).join(' '),
+      espera: error === null ? 2500 : 'boton',
+      html: ({ idioma }) => (error === null ? explica(item, idioma) : feedback(item, error, idioma)),
+    });
+  };
+  cajas.forEach(c => {
+    c.addEventListener('input', actualizar);
+    c.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); comprobar(); } });
+  });
+  boton.addEventListener('click', comprobar);
+  actualizar();
+}
+
+// ─── Ejercicio 2 ───────────────────────────────────────────────────────────────
+
+const enunciadoV = (item, { idioma, tt }) => `
+  <p class="instruccion instruccion--enunciado">${enunciadoVelocidad(item, idioma)}</p>
+  <p class="instruccion"><strong>${tt(PIDE_VELOCIDAD[item.pregunta])}${item.pregunta === 't' ? tt({ es: ' (en horas y minutos)', en: ' (in hours and minutes)' }) : ''}</strong></p>`;
+
+function montarVelocidad(contenedor, item, api) {
+  const { idioma, tt } = api;
+  const entero = t => { const n = leerNumero(t, idioma); return n !== null && Number.isInteger(n) && n >= 0 ? n : null; };
+  const comun = { enun: enunciadoV(item, api), explica: explicaVelocidad, feedback: feedbackVelocidad, corregir: leida => errorVelocidad(item, leida) };
+  if (item.pregunta === 't') {
+    montarEntrada(contenedor, item, api, {
+      ...comun,
+      campos: [{ etiqueta: '', nombre: tt(TX.velocidad.campoT), sufijo: tt({ es: 'h', en: 'h' }) }, { etiqueta: '', nombre: tt(TX.velocidad.campoMin), sufijo: 'min' }],
+      leer: ([h, m]) => { const a = entero(h), b = entero(m); return a === null || b === null ? null : cantidad(a * 60 + b, 'min'); },
+    });
+    return;
+  }
+  const unidad = unidadVelocidad(item.pregunta);
+  montarEntrada(contenedor, item, api, {
+    ...comun,
+    campos: [{ etiqueta: '', nombre: tt(PIDE_VELOCIDAD[item.pregunta]), sufijo: unidad }],
+    leer: ([x]) => deTexto(x, { unidad, idioma }),
+  });
+}
+
+// ─── Ejercicio 3 ───────────────────────────────────────────────────────────────
+
+const enunciadoM = (item, { idioma, tt }) => `
+  <p class="instruccion instruccion--enunciado">${enunciadoMoneda(item, idioma)}</p>
+  <p class="instruccion"><strong>${tt({ es: 'Escribe la respuesta en ', en: 'Write the answer in ' })}${unidadMonedaTexto(item, idioma)}.</strong></p>`;
+
+function montarMoneda(contenedor, item, api) {
+  const { idioma, tt } = api;
+  const unidad = unidadMoneda(item.pregunta);
+  montarEntrada(contenedor, item, api, {
+    enun: enunciadoM(item, api), explica: explicaMoneda, feedback: feedbackMoneda,
+    campos: [{ etiqueta: '', nombre: unidadMonedaTexto(item, idioma), sufijo: unidad ?? unidadMonedaTexto(item, idioma) }],
+    leer: ([x]) => deTexto(x, { unidad: unidad ?? undefined, idioma }),
+    corregir: leida => errorMoneda(item, leida),
   });
 }
 
@@ -103,6 +191,20 @@ arrancar({
       clave: item => `${item.tipo}:${item.ctx}:${Object.values(item.v).join(',')}`,
       montar: montarTipo, enunciado: enunciadoT,
       explicacion: (item, { idioma }) => explicaTipo(item, idioma),
+    },
+    {
+      nombre: TX.velocidad.nombre, detalle: TX.velocidad.detalle, introduccion: TX.velocidad.introduccion, noLoSe: TX.no_se_hacerlo,
+      generar: generarVelocidad,
+      clave: item => `${item.ctx}:${item.pregunta}:${Object.values(item.v).join(',')}`,
+      montar: montarVelocidad, enunciado: enunciadoV,
+      explicacion: (item, { idioma }) => explicaVelocidad(item, idioma),
+    },
+    {
+      nombre: TX.moneda.nombre, detalle: TX.moneda.detalle, introduccion: TX.moneda.introduccion, noLoSe: TX.no_se_hacerlo,
+      generar: generarMoneda,
+      clave: item => `${item.ctx}:${item.pregunta}:${Object.values(item.v).join(',')}`,
+      montar: montarMoneda, enunciado: enunciadoM,
+      explicacion: (item, { idioma }) => explicaMoneda(item, idioma),
     },
     {
       nombre: TX.oferta.nombre, detalle: TX.oferta.detalle, introduccion: TX.oferta.introduccion,

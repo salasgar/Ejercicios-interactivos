@@ -1,12 +1,11 @@
-// «Problemas de toda la unidad»: textos propios, siempre { es, en }. Producto con «·», división con «:». Sin velocidad,
-// moneda ni inversa mientras el acta de la 02 de la U7 no los admita. El inglés, sencillo, y la palabra no matemática
+// «Problemas de toda la unidad»: textos propios, siempre { es, en }. Producto con «·», división con «:». El inglés, sencillo, y la palabra no matemática
 // que decide la respuesta, aclarada entre paréntesis.
 
 import {
-  enunciado, cantidad, aTexto, numeroATexto, proporcionDirecta, porcentajeDe, aplicarPorcentaje, realidad,
+  enunciado, cantidad, aTexto, numeroATexto, proporcionDirecta, porcentajeDe, aplicarPorcentaje, realidad, aComplejo, complejoATexto,
 } from '../_comun/proporcion.js';
 import { fraccion } from '../_comun/fracciones.js';
-import { ctxPorId, datosDe, PRODUCTOS, REDONDEO, valorBueno } from './logica.js';
+import { ctxPorId, datosDe, PRODUCTOS, REDONDEO, valorBueno, bienVelocidad, bienMoneda } from './logica.js';
 
 const val = s => { const [n, d] = s.split('/').map(Number); return fraccion(n, d); };
 const cuentaHtml = c => `<span class="cuenta">${c}</span>`;
@@ -18,21 +17,89 @@ const t2 = (idioma, es, en) => (idioma === 'es' ? es : en);
 // ─── Ejercicio 1: ¿qué tipo de problema es? ────────────────────────────────────
 
 export const TIPO = {
-  directa: { es: 'Proporcionalidad directa (sin porcentajes ni escalas)', en: 'Direct proportion (no percentages or scales)' },
+  directa: { es: 'Proporcionalidad directa (sin porcentajes, escalas ni repartos)', en: 'Direct proportion (no percentages, scales or share-outs)' },
+  inversa: { es: 'Proporcionalidad inversa: más de una cosa, menos de la otra', en: 'Inverse proportion: more of one thing, less of the other' },
   porcentaje: { es: 'Un porcentaje: el enunciado lleva un %', en: 'A percentage: the problem has a %' },
   reparto: { es: 'Un reparto: se reparte un total en partes proporcionales', en: 'A share-out: a total is shared in proportional parts (share-out = reparto)' },
   escala: { es: 'Una escala: el enunciado lleva una escala o un plano', en: 'A scale: the problem has a scale or a plan' },
 };
 const PORQUE = {
+  inversa: { es: 'Si hay el doble de una cosa, la otra sale la mitad: todos trabajan al mismo ritmo, y a más gente, menos tiempo.', en: 'If there is twice as much of one thing, the other is half: everybody works at the same rate, and with more people it takes less time.' },
   directa: { es: 'Si hay el doble, sale el doble, y el enunciado no lleva ni un %, ni una escala, ni un reparto.', en: 'If there is twice as much, you get twice as much, and the problem has no %, no scale and no share-out.' },
   porcentaje: { es: 'El enunciado lleva un %: se pide una parte de un total (o un total a partir de su parte).', en: 'The problem has a %: it asks for a part of a total.' },
   reparto: { es: 'Hay un total que se reparte en partes proporcionales a unos números.', en: 'A total is shared out in parts that are proportional to some numbers.' },
   escala: { es: 'El enunciado lleva una escala (un plano, un mapa o una maqueta): lo del dibujo y lo real están en proporción.', en: 'The problem has a scale (a plan, a map or a model): the drawing and the real thing are in proportion.' },
 };
 export const enunciadoTipo = (item, idioma) => enunciado(ctxPorId(item.ctx), datosDe(item), idioma);
-export const explicaTipo = (item, idioma) => `${t2(idioma, 'Es', 'It is')} «<strong>${TIPO[item.tipo][idioma]}</strong>». ${PORQUE[item.tipo][idioma]}`;
+export const explicaTipo = (item, idioma) => `${t2(idioma, 'Es «', 'It is “')}<strong>${TIPO[item.tipo][idioma]}</strong>${t2(idioma, '»', '”')}. ${PORQUE[item.tipo][idioma]}`;
 export const feedbackTipo = (item, elegida, idioma) =>
-  `${t2(idioma, 'Has elegido', 'You chose')} «${TIPO[elegida][idioma]}», ${t2(idioma, 'pero no es esa.', 'but it is not that one.')} ${explicaTipo(item, idioma)}`;
+  `${t2(idioma, 'Has elegido «', 'You chose “')}${TIPO[elegida][idioma]}${t2(idioma, '», pero no es esa.', '”, but it is not that one.')} ${explicaTipo(item, idioma)}`;
+
+// ─── Ejercicio 2: velocidad ────────────────────────────────────────────────────
+
+/** Minutos como «1 h 45 min». */
+export const tiempoATexto = (minutos, idioma) => complejoATexto(aComplejo(cantidad(minutos, 'min'), ['h', 'min']).partes, idioma);
+export const enunciadoVelocidad = (item, idioma) => enunciado(ctxPorId(item.ctx), datosDe(item), idioma, item.pregunta);
+
+export const PIDE_VELOCIDAD = {
+  d: { es: 'Distancia', en: 'Distance' },
+  t: { es: 'Tiempo', en: 'Time' },
+  v: { es: 'Velocidad', en: 'Speed' },
+};
+const ERROR_VELOCIDAD = {
+  'hora-decimal': { es: 'Los minutos no se escriben como decimales de la hora: 1 h 45 min no es 1,45 h, sino 1,75 h. Hay que pasar los minutos a horas (dividir entre 60).', en: 'Minutes are not written as decimals of an hour: 1 h 45 min is not 1.45 h, it is 1.75 h. You have to change the minutes into hours (divide by 60).' },
+  'minutos-sin-pasar': { es: 'El tiempo está en minutos y la velocidad en kilómetros por hora: hay que pasar los minutos a horas (dividir entre 60).', en: 'The time is in minutes and the speed is in kilometres per hour: you have to change the minutes into hours (divide by 60).' },
+  'decimal-como-minutos': { es: 'Los decimales de una hora no son minutos: 0,75 h no son 75 min, porque 1 h son 60 min.', en: 'The decimals of an hour are not minutes: 0.75 h is not 75 min, because 1 h is 60 min.' },
+  'otra-respuesta': { es: '', en: '' },
+};
+
+export function pasosVelocidad(item, idioma) {
+  const d = datosDe(item), n = (c, u) => aTexto(cantidad(c.valor, u), idioma), m = c => numeroATexto(c.valor, idioma);
+  const t = tiempoATexto(d.t.valor, idioma);
+  if (item.pregunta === 'd') return [`${t} = ${n(d.t, 'min')}`, `${m(d.v)} · ${m(d.t)} : 60 = ${n(d.d, 'km')}`];
+  if (item.pregunta === 't') return [`${m(d.d)} : ${m(d.v)} · 60 = ${n(d.t, 'min')} = ${t}`];
+  return [`${t} = ${n(d.t, 'min')}`, `${m(d.d)} : ${m(d.t)} · 60 = ${n(d.v, 'km/h')}`];
+}
+export const respuestaVelocidad = (item, idioma) => (item.pregunta === 't' ? tiempoATexto(bienVelocidad(item).valor, idioma) : aTexto(bienVelocidad(item), idioma));
+
+export function explicaVelocidad(item, idioma) {
+  const intro = {
+    d: t2(idioma, 'La velocidad es constante: la distancia es la velocidad por las horas (los minutos se pasan a horas dividiendo entre 60).', 'The speed is constant: the distance is the speed times the hours (the minutes are changed into hours by dividing by 60).'),
+    t: t2(idioma, 'El tiempo en horas es la distancia dividida entre la velocidad; se pasa a minutos multiplicando por 60.', 'The time in hours is the distance divided by the speed; it is changed into minutes by multiplying by 60.'),
+    v: t2(idioma, 'La velocidad es la distancia dividida entre las horas (los minutos se pasan a horas dividiendo entre 60).', 'The speed is the distance divided by the hours (the minutes are changed into hours by dividing by 60).'),
+  }[item.pregunta];
+  return `${intro}${pasosHtml(pasosVelocidad(item, idioma), idioma)}${t2(idioma, 'Respuesta: ', 'Answer: ')}<strong>${respuestaVelocidad(item, idioma)}</strong>.`;
+}
+export const feedbackVelocidad = (item, error, idioma) => `${ERROR_VELOCIDAD[error][idioma]} ${explicaVelocidad(item, idioma)}`.trim();
+
+// ─── Ejercicio 3: cambio de moneda ─────────────────────────────────────────────
+
+export const enunciadoMoneda = (item, idioma) => enunciado(ctxPorId(item.ctx), datosDe(item), idioma, item.pregunta);
+const nombreMoneda = (item, idioma) => ctxPorId(item.ctx).datos.otra.etiqueta[idioma][1];
+/** Lo que se contesta: «euros» o el nombre de la otra moneda. */
+export const unidadMonedaTexto = (item, idioma) => (item.pregunta === 'euros' ? t2(idioma, 'euros', 'euros') : nombreMoneda(item, idioma));
+const ERROR_MONEDA = {
+  'divide-en-vez-de-multiplicar': { es: 'Para pasar de euros a la otra moneda se multiplica por el tipo (lo que dan por 1 €), no se divide.', en: 'To change euros into the other currency you multiply by the rate (what you get for €1), you do not divide.' },
+  'multiplica-en-vez-de-dividir': { es: 'Para pasar de la otra moneda a euros hay que dividir entre el tipo, no multiplicar.', en: 'To change the other currency into euros you have to divide by the rate, not multiply.' },
+  'otra-respuesta': { es: '', en: '' },
+};
+const dineroOtra = (f, idioma) => numeroATexto(f, idioma, { cifras: 2 });
+
+export function pasosMoneda(item, idioma) {
+  const k = dineroOtra(val(item.v.k), idioma), eu = dinero(val(item.v.euros), idioma), euN = dineroOtra(val(item.v.euros), idioma), otra = dineroOtra(val(item.v.otra), idioma);
+  return item.pregunta === 'otra'
+    ? [`${euN} · ${k} = ${otra}`]
+    : [`${otra} : ${k} = ${eu}`];
+}
+export const respuestaMoneda = (item, idioma) => (item.pregunta === 'euros' ? dinero(bienMoneda(item).valor, idioma) : `${dineroOtra(bienMoneda(item).valor, idioma)} ${nombreMoneda(item, idioma)}`);
+
+export function explicaMoneda(item, idioma) {
+  const intro = item.pregunta === 'otra'
+    ? t2(idioma, 'Por cada euro dan lo que dice el tipo: se multiplica el número de euros por el tipo.', 'You get the rate for each euro: multiply the number of euros by the rate.')
+    : t2(idioma, 'Para volver a euros se divide entre el tipo: lo que dan por 1 € cabe tantas veces como euros hay.', 'To go back to euros you divide by the rate: what you get for €1 fits as many times as there are euros.');
+  return `${intro}${pasosHtml(pasosMoneda(item, idioma), idioma)}${t2(idioma, 'Respuesta: ', 'Answer: ')}<strong>${respuestaMoneda(item, idioma)}</strong>.`;
+}
+export const feedbackMoneda = (item, error, idioma) => `${ERROR_MONEDA[error][idioma]} ${explicaMoneda(item, idioma)}`.trim();
 
 // ─── Ejercicio 4: la mejor oferta ──────────────────────────────────────────────
 
@@ -219,10 +286,28 @@ export const TX = {
     nombre: { es: '¿Qué tipo de problema es?', en: 'What kind of problem is it?' },
     detalle: { es: 'Lee el problema, sin resolverlo, y di qué tipo es.', en: 'Read the problem, without solving it, and say what kind it is.' },
     introduccion: {
-      es: 'Un porcentaje, una escala o un reparto también son proporcionalidad, pero aquí se separan: <strong>directa</strong> si no lleva ni %, ni escala, ni reparto; <strong>porcentaje</strong> si lleva un %; <strong>escala</strong> si lleva un plano o una escala; <strong>reparto</strong> si se reparte un total en partes proporcionales. Ejemplo: «Una camiseta de 45,00 € tiene un 20 % de descuento» es un porcentaje.',
-      en: 'A percentage, a scale or a share-out are also proportion, but here they are kept apart: <strong>direct</strong> if it has no %, no scale and no share-out; <strong>percentage</strong> if it has a %; <strong>scale</strong> if it has a plan or a scale; <strong>share-out</strong> if a total is shared in proportional parts. Example: “A T-shirt of €45.00 has a 20% discount” is a percentage.',
+      es: 'Un porcentaje, una escala o un reparto también son proporcionalidad, pero aquí se separan: <strong>directa</strong> si no lleva ni %, ni escala, ni reparto, y a más de una cosa, más de la otra; <strong>inversa</strong> si a más de una cosa, menos de la otra (más personas, menos tiempo); <strong>porcentaje</strong> si lleva un %; <strong>escala</strong> si lleva un plano o una escala; <strong>reparto</strong> si se reparte un total en partes proporcionales. Ejemplo: «Una camiseta de 45,00 € tiene un 20 % de descuento» es un porcentaje.',
+      en: 'A percentage, a scale or a share-out are also proportion, but here they are kept apart: <strong>direct</strong> if it has no %, no scale and no share-out, and more of one thing means more of the other; <strong>inverse</strong> if more of one thing means less of the other (more people, less time); <strong>percentage</strong> if it has a %; <strong>scale</strong> if it has a plan or a scale; <strong>share-out</strong> if a total is shared in proportional parts. Example: “A T-shirt of €45.00 has a 20% discount” is a percentage.',
     },
     pregunta: { es: '¿Qué tipo de problema es?', en: 'What kind of problem is it?' },
+  },
+  velocidad: {
+    nombre: { es: 'Velocidad', en: 'Speed' },
+    detalle: { es: 'Distancia, tiempo o velocidad, siempre a velocidad constante.', en: 'Distance, time or speed, always at a constant speed.' },
+    introduccion: {
+      es: 'A velocidad constante, la distancia es proporcional al tiempo. Los minutos se pasan a <strong>horas</strong> dividiendo entre 60 (1 h 45 min no es 1,45 h). Ejemplo: a 80 km/h, en 30 min recorre 80 · 30 : 60 = 40 km.',
+      en: 'At a constant speed, the distance is proportional to the time. Minutes are changed into <strong>hours</strong> by dividing by 60 (1 h 45 min is not 1.45 h). Example: at 80 km/h, in 30 min you cover 80 · 30 : 60 = 40 km.',
+    },
+    campoT: { es: 'horas', en: 'hours' },
+    campoMin: { es: 'minutos', en: 'minutes' },
+  },
+  moneda: {
+    nombre: { es: 'Cambio de moneda', en: 'Currency exchange' },
+    detalle: { es: 'Pasar euros a otra moneda y al revés, con el tipo dicho.', en: 'Change euros into another currency and back, with the rate given.' },
+    introduccion: {
+      es: 'El tipo dice cuánto dan por <strong>1 €</strong>. De euros a la otra moneda se <strong>multiplica</strong> por el tipo; de la otra moneda a euros se <strong>divide</strong> entre el tipo. Ejemplo: si 1 € vale 1,20 dólares, 10 € son 12,00 dólares.',
+      en: 'The rate says how much you get for <strong>€1</strong>. From euros to the other currency you <strong>multiply</strong> by the rate; from the other currency to euros you <strong>divide</strong> by the rate. Example: if €1 is worth 1.20 dollars, €10 is 12.00 dollars.',
+    },
   },
   oferta: {
     nombre: { es: 'La mejor oferta', en: 'Best buy' },
