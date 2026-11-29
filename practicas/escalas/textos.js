@@ -54,8 +54,8 @@ const OBJETO_ENCAJA = {
 export function enunciadoEncaja(it, i) {
   const u = it.b.cat === 'ciudades' ? 'km' : 'm', R = mm(it.rmm, u, i);
   return t(i,
-    `${OBJETO_ENCAJA[it.b.cat].es(R)} Tiene que caber y verse bien: entre ${DIBUJO_MIN_CM} cm y ${DIBUJO_MAX_CM} cm de largo. ¿Qué escala te sirve?`,
-    `${OBJETO_ENCAJA[it.b.cat].en(R)} It has to fit and be easy to see: between ${DIBUJO_MIN_CM} cm and ${DIBUJO_MAX_CM} cm long. Which scale works?`);
+    `${OBJETO_ENCAJA[it.b.cat].es(R)} Tiene que caber y verse bien: entre ${DIBUJO_MIN_CM} cm y ${DIBUJO_MAX_CM} cm de largo. ¿Qué escala te sirve?`,
+    `${OBJETO_ENCAJA[it.b.cat].en(R)} It has to fit and be easy to see: between ${DIBUJO_MIN_CM} cm and ${DIBUJO_MAX_CM} cm long. Which scale works?`);
 }
 
 // ─── Qué ha pasado con cada error ────────────────────────────────────────────────────────────────
@@ -103,7 +103,7 @@ function enunciadoQuePasoUnidad(it, i) {
 
 // ─── Explicaciones («No lo sé» y feedback) ───────────────────────────────────────────────────────
 
-const frase1 = (D, i, it) => t(i, `La escala ${escalaTxt(D)} dice que 1 cm ${medioDe(it, 'es')} son ${nTxt(D)} cm de verdad.`, `The scale ${escalaTxt(D)} says that 1 cm ${medioDe(it, 'en')} is ${nTxt(D)} cm in real life.`);
+const frase1 = (D, i, it) => t(i, `La escala ${escalaTxt(D)} dice que 1 cm ${medioDe(it, 'es')} son ${nTxt(D)} cm de verdad.`, `The scale ${escalaTxt(D)} says that 1 cm ${medioDe(it, 'en')} is ${nTxt(D)} cm in real life.`);
 
 export function explicaARealidad(it, { idioma = 'es' } = {}) {
   const i = idioma, { D, pmm, rmm, unidad } = it;
@@ -134,13 +134,13 @@ export function explicaQueEscala(it, { idioma = 'es' } = {}) {
     t(i, `Pasa la medida real a centímetros: ${c(`${mm(rmm, unidad, 'es')} = ${mm(rmm, 'cm', 'es')}`)}.`, `Change the real measure to centimetres: ${c(`${mm(rmm, unidad, 'en')} = ${mm(rmm, 'cm', 'en')}`)}.`),
     t(i, `Cuántas veces cabe la medida del plano: ${c(`${sinCm(rmm, 'es')} : ${sinCm(pmm, 'es')} = ${nTxt(D)}`)}.`,
       `How many times the measure on the plan fits: ${c(`${sinCm(rmm, 'en')} : ${sinCm(pmm, 'en')} = ${nTxt(D)}`)}.`),
-    t(i, `1 cm ${medioDe(it, 'es')} son ${nTxt(D)} cm de verdad: la escala es ${c(buena)}.`, `1 cm ${medioDe(it, 'en')} is ${nTxt(D)} cm in real life: the scale is ${c(buena)}.`),
+    t(i, `1 cm ${medioDe(it, 'es')} son ${nTxt(D)} cm de verdad: la escala es ${c(buena)}.`, `1 cm ${medioDe(it, 'en')} is ${nTxt(D)} cm in real life: the scale is ${c(buena)}.`),
     t(i, `La respuesta es ${buena}.`, `The answer is ${buena}.`),
   ]);
 }
 
 const dibTxt = (it, i) => {
-  const f = dibujoDe(it, it.elegida); if (f.num < f.den) return i === 'es' ? 'menos de 1 cm' : 'less than 1 cm';
+  const f = dibujoDe(it, it.elegida); if (f.num < f.den) return i === 'es' ? 'menos de 1 cm' : 'less than 1 cm';
   return aTexto(cantidad2(f, 'cm'), i); };
 const cmTxt = (f, i) => aTexto(cantidad2(f, 'cm'), i);
 export function explicaEncaja(it, { idioma = 'es' } = {}) {
@@ -150,8 +150,8 @@ export function explicaEncaja(it, { idioma = 'es' } = {}) {
     t(i, `Pasa la medida a centímetros: ${c(`${mm(rmm, u, 'es')} = ${mm(rmm, 'cm', 'es')}`)}.`, `Change the measure to centimetres: ${c(`${mm(rmm, u, 'en')} = ${mm(rmm, 'cm', 'en')}`)}.`),
     t(i, `Prueba la escala ${escalaTxt(D)}.`, `Try the scale ${escalaTxt(D)}.`),
     t(i, `El dibujo mide: ${c(`${rcm} : ${nTxt(D)} = ${cmTxt(d, 'es')}`)}.`, `The drawing measures: ${c(`${rcm} : ${nTxt(D)} = ${cmTxt(d, 'en')}`)}.`),
-    t(i, `${cmTxt(d, 'es')} está entre ${DIBUJO_MIN_CM} cm y ${DIBUJO_MAX_CM} cm: la respuesta es ${escalaTxt(D)}.`,
-      `${cmTxt(d, 'en')} is between ${DIBUJO_MIN_CM} cm and ${DIBUJO_MAX_CM} cm: the answer is ${escalaTxt(D)}.`),
+    t(i, `${cmTxt(d, 'es')} está entre ${DIBUJO_MIN_CM} cm y ${DIBUJO_MAX_CM} cm: la respuesta es ${escalaTxt(D)}.`,
+      `${cmTxt(d, 'en')} is between ${DIBUJO_MIN_CM} cm and ${DIBUJO_MAX_CM} cm: the answer is ${escalaTxt(D)}.`),
   ]);
 }
 
@@ -163,13 +163,13 @@ export const TX = {
     detalle: ej('Multiplicar por la escala y cambiar de unidad', 'Multiply by the scale and change the unit'),
     introduccion: {
       es: `<h2>Cómo se hace</h2>
-        <p>Una escala <strong>1 : 50</strong> dice que <strong>1 cm del plano son 50 cm de verdad</strong>. Del plano a la realidad se <strong>multiplica</strong>, y después se cambia de unidad.</p>
-        <p>Ejemplo: en un plano a escala ${c('1 : 50')}, una pared mide 7 cm. ${c('7 · 50 = 350')} cm. Cambio de unidad: ${c('350 cm = 3,5 m')}.</p>`,
+        <p>Una escala <strong>1 : 50</strong> dice que <strong>1 cm del plano son 50 cm de verdad</strong>. Del plano a la realidad se <strong>multiplica</strong>, y después se cambia de unidad.</p>
+        <p>Ejemplo: en un plano a escala ${c('1 : 50')}, una pared mide 7 cm. ${c('7 · 50 = 350')} cm. Cambio de unidad: ${c('350 cm = 3,5 m')}.</p>`,
       en: `<h2>How it works</h2>
-        <p>A scale of <strong>1 : 50</strong> says that <strong>1 cm on the plan is 50 cm in real life</strong>. From the plan to real life you <strong>multiply</strong>, and then you change the unit.</p>
-        <p>Example: on a plan at a scale of ${c('1 : 50')}, a wall is 7 cm long. ${c('7 · 50 = 350')} cm. Change of unit: ${c('350 cm = 3.5 m')}.</p>`,
+        <p>A scale of <strong>1 : 50</strong> says that <strong>1 cm on the plan is 50 cm in real life</strong>. From the plan to real life you <strong>multiply</strong>, and then you change the unit.</p>
+        <p>Example: on a plan at a scale of ${c('1 : 50')}, a wall is 7 cm long. ${c('7 · 50 = 350')} cm. Change of unit: ${c('350 cm = 3.5 m')}.</p>`,
     },
-    instruccion: ej('Escribe la medida real con su unidad si quieres (por ejemplo, 3,5 m).', 'Write the real measure; you can add the unit (for example, 3.5 m).'),
+    instruccion: ej('Escribe la medida real con su unidad si quieres (por ejemplo, 3,5 m).', 'Write the real measure; you can add the unit (for example, 3.5 m).'),
     solucion: { es: it => explicaARealidad(it, { idioma: 'es' }), en: it => explicaARealidad(it, { idioma: 'en' }) },
   },
   ej2: {
@@ -178,10 +178,10 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Primero se pasa la medida real a <strong>centímetros</strong>; después se <strong>divide</strong> entre la escala.</p>
-        <p>Ejemplo: una pared de 6 m en un plano a escala ${c('1 : 200')}. Cambio de unidad: ${c('6 m = 600 cm')}. Después: ${c('600 : 200 = 3')} cm.</p>`,
+        <p>Ejemplo: una pared de 6 m en un plano a escala ${c('1 : 200')}. Cambio de unidad: ${c('6 m = 600 cm')}. Después: ${c('600 : 200 = 3')} cm.</p>`,
       en: `<h2>How it works</h2>
         <p>First change the real measure to <strong>centimetres</strong>; then <strong>divide</strong> by the scale.</p>
-        <p>Example: a 6 m wall on a plan at a scale of ${c('1 : 200')}. Change of unit: ${c('6 m = 600 cm')}. Then: ${c('600 : 200 = 3')} cm.</p>`,
+        <p>Example: a 6 m wall on a plan at a scale of ${c('1 : 200')}. Change of unit: ${c('6 m = 600 cm')}. Then: ${c('600 : 200 = 3')} cm.</p>`,
     },
     instruccion: ej('Escribe la medida en el plano, en centímetros.', 'Write the measure on the plan, in centimetres.'),
     solucion: { es: it => explicaAlPlano(it, { idioma: 'es' }), en: it => explicaAlPlano(it, { idioma: 'en' }) },
@@ -192,10 +192,10 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Pasa las dos medidas a <strong>centímetros</strong> y mira <strong>cuántas veces cabe</strong> la del plano en la real: ese número es el de la escala.</p>
-        <p>Ejemplo: un pasillo de 8 m mide 4 cm en el plano. ${c('8 m = 800 cm')}. ${c('800 : 4 = 200')}. La escala es ${c('1 : 200')}.</p>`,
+        <p>Ejemplo: un pasillo de 8 m mide 4 cm en el plano. ${c('8 m = 800 cm')}. ${c('800 : 4 = 200')}. La escala es ${c('1 : 200')}.</p>`,
       en: `<h2>How it works</h2>
         <p>Change both measures to <strong>centimetres</strong> and see <strong>how many times</strong> the one on the plan fits in the real one: that number is the one of the scale.</p>
-        <p>Example: an 8 m corridor is 4 cm on the plan. ${c('8 m = 800 cm')}. ${c('800 : 4 = 200')}. The scale is ${c('1 : 200')}.</p>`,
+        <p>Example: an 8 m corridor is 4 cm on the plan. ${c('8 m = 800 cm')}. ${c('800 : 4 = 200')}. The scale is ${c('1 : 200')}.</p>`,
     },
     instruccion: ej('Elige la escala.', 'Choose the scale.'),
     solucion: { es: it => explicaQueEscala(it, { idioma: 'es' }), en: it => explicaQueEscala(it, { idioma: 'en' }) },
@@ -206,10 +206,10 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Prueba una escala: pasa la medida real a centímetros y <strong>divide</strong> entre la escala. El dibujo tiene que medir lo que pide el enunciado.</p>
-        <p>Ejemplo: un piso de 12 m en un folio, entre 5 cm y 30 cm. ${c('12 m = 1200 cm')}. Con ${c('1 : 50')}: ${c('1200 : 50 = 24')} cm. Sirve.</p>`,
+        <p>Ejemplo: un piso de 12 m en un folio, entre 5 cm y 30 cm. ${c('12 m = 1200 cm')}. Con ${c('1 : 50')}: ${c('1200 : 50 = 24')} cm. Sirve.</p>`,
       en: `<h2>How it works</h2>
         <p>Try a scale: change the real measure to centimetres and <strong>divide</strong> by the scale. The drawing must be the size the question asks for.</p>
-        <p>Example: a 12 m flat on a sheet of paper, between 5 cm and 30 cm. ${c('12 m = 1200 cm')}. With ${c('1 : 50')}: ${c('1200 : 50 = 24')} cm. It works.</p>`,
+        <p>Example: a 12 m flat on a sheet of paper, between 5 cm and 30 cm. ${c('12 m = 1200 cm')}. With ${c('1 : 50')}: ${c('1200 : 50 = 24')} cm. It works.</p>`,
     },
     instruccion: ej('Elige la escala que sirve.', 'Choose the scale that works.'),
     solucion: { es: it => explicaEncaja(it, { idioma: 'es' }), en: it => explicaEncaja(it, { idioma: 'en' }) },
