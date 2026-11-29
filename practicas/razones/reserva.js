@@ -84,4 +84,36 @@ export const HUELLAS_RESERVADAS = new Set([
   '45en41',
   'a836ux',
   '5lhot5',
+  // Hoja 5 (repaso, ej. 7-16)
+  'blfov6', // ej. 14 a) coro de 54, chicos y chicas en la razón 2 a 7
+  '1ajeo4y', // ej. 14 a) coro de 54, razón 2 a 7
+  '81zjso', // ej. 14 a) coro de 54, razón 2 a 7
+  'un3v3s', // ej. 14 a) coro de 54, razón 2 a 7
+  '17ujjhy', // ej. 14 a) coro de 54, razón 2 a 7
+  '5s5gus', // ej. 14 a) coro de 54, razón 2 a 7
+  '8yf7hg', // ej. 14 b) 6/x = 15/35
+  '1izgics', // ej. 14 b) 6/x = 15/35
+  // Examenes (tipo test 5 y finales de la U7)
+  'lmlopx',
+  'nf75h4',
+  '12cqas0',
+  'jdm45d',
+  '1jiffk6',
+  '1j5i2yy',
+  '6p0kj2',
+  'an7flg',
+  '1v9c55u',
+  'xzdaeu',
+  '13t1xpk',
+  '1uwbwq2',
+  'oom7bi',
+  '88oeo0',
+  'px1dps',
+  '1458b9i',
+  'qsb6by',
+  'cdxijk',
+  '17k25w0',
+  'ek9zby',
+  '13f9rqf',
+  '1sovxcr',
 ]);
