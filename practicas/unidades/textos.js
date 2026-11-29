@@ -40,7 +40,7 @@ export function enunciadoComplejo(it, i) {
   return t(i, `Completa: ${izquierda} = ${big} ${G} … ${P}.`, `Complete: ${izquierda} = ${big} ${G} … ${P}.`);
 }
 
-export const enunciadoUnidad = (it, i) => `${it.caso[i]}: ${N(it.caso.n, i)} …`;
+export const enunciadoUnidad = (it, i) => `${it.caso[i]}: ${N(it.caso.n, i)} …`;
 
 // ─── Qué ha pasado con cada error ────────────────────────────────────────────────────────────────
 
@@ -74,10 +74,13 @@ export function quePaso(id, it, i) {
     case 'salto-de-unidad-de-menos':
       return it.mag === 'tiempo'
         ? t(i, 'Una hora son 60 minutos: el cambio no es por 10.', 'One hour is 60 minutes: the change is not by 10.')
-        : t(i, `Cuenta bien los saltos: de ${it.de} a ${it.a} hay ${saltos(it.de, it.a)}, y cada uno es por 10.`,
-          `Count the steps carefully: from ${it.de} to ${it.a} there are ${saltos(it.de, it.a)}, and each one is by 10.`);
+        : saltos(it.de, it.a) === 1
+          ? t(i, `Cuenta bien los saltos: de ${it.de} a ${it.a} hay 1 salto, que es por 10.`,
+            `Count the steps carefully: from ${it.de} to ${it.a} there is 1 step, which is by 10.`)
+          : t(i, `Cuenta bien los saltos: de ${it.de} a ${it.a} hay ${saltos(it.de, it.a)} saltos, y cada uno es por 10.`,
+            `Count the steps carefully: from ${it.de} to ${it.a} there are ${saltos(it.de, it.a)} steps, and each one is by 10.`);
     case 'sin-cambiar-el-numero':
-      return t(i, `El número tiene que cambiar: al pasar de ${it.de} a ${it.a} se ${crece ? 'multiplica' : 'divide'} por ${N(crece ? factor(it.de, it.a) : factor(it.a, it.de), 'es')}.`,
+      return t(i, `El número tiene que cambiar: al pasar de ${it.de} a ${it.a} se ${crece ? 'multiplica por' : 'divide entre'} ${N(crece ? factor(it.de, it.a) : factor(it.a, it.de), 'es')}.`,
         `The number has to change: going from ${it.de} to ${it.a} you ${crece ? 'multiply' : 'divide'} by ${N(crece ? factor(it.de, it.a) : factor(it.a, it.de), 'en')}.`);
     case 'cien-en-vez-de-sesenta':
       return t(i, 'Una hora tiene 60 minutos, no 100: los decimales de una hora no son centésimas.', 'One hour has 60 minutes, not 100: the decimals of an hour are not hundredths.');
@@ -141,7 +144,7 @@ export function explicaTiempo(it, { idioma = 'es' } = {}) {
   const i = idioma, { x, res } = it, aMin = it.pasos === 'h-min';
   const cuenta = aMin ? `${N(x, i)} · 60 = ${N(res, i)}` : `${N(x, i)} : 60 = ${N(res, i)}`;
   return pasos([
-    t(i, '1 h son 60 min (no 100).', '1 h is 60 min (not 100).'),
+    t(i, '1 h son 60 min (no 100).', '1 h is 60 min (not 100).'),
     aMin
       ? t(i, `De horas a minutos el número se hace más grande: se multiplica por 60: ${c(cuenta)}.`, `From hours to minutes the number gets bigger: you multiply by 60: ${c(cuenta)}.`)
       : t(i, `De minutos a horas el número se hace más pequeño: se divide entre 60: ${c(cuenta)}.`, `From minutes to hours the number gets smaller: you divide by 60: ${c(cuenta)}.`),
@@ -226,10 +229,10 @@ export const TX = {
     detalle: ej('Una hora son 60 minutos, no 100', 'One hour is 60 minutes, not 100'),
     introduccion: {
       es: `<h2>Cómo se hace</h2>
-        <p>Aquí el cambio no es por 10: <strong>1 h = 60 min</strong>. De horas a minutos se <strong>multiplica por 60</strong>; de minutos a horas se <strong>divide entre 60</strong>.</p>
+        <p>Aquí el cambio no es por 10: <strong>1 h = 60 min</strong>. De horas a minutos se <strong>multiplica por 60</strong>; de minutos a horas se <strong>divide entre 60</strong>.</p>
         <p>Ejemplo: ${c('1,5 h')} a minutos: ${c('1,5 · 60 = 90')}. Son ${c('90 min')}. Y ${c('45 min')} a horas: ${c('45 : 60 = 0,75')} h.</p>`,
       en: `<h2>How it works</h2>
-        <p>Here the change is not by 10: <strong>1 h = 60 min</strong>. From hours to minutes you <strong>multiply by 60</strong>; from minutes to hours you <strong>divide by 60</strong>.</p>
+        <p>Here the change is not by 10: <strong>1 h = 60 min</strong>. From hours to minutes you <strong>multiply by 60</strong>; from minutes to hours you <strong>divide by 60</strong>.</p>
         <p>Example: ${c('1.5 h')} to minutes: ${c('1.5 · 60 = 90')}. It is ${c('90 min')}. And ${c('45 min')} to hours: ${c('45 : 60 = 0.75')} h.</p>`,
     },
     instruccion: ej('Elige la cantidad que vale lo mismo.', 'Choose the amount that is worth the same.'),
@@ -241,10 +244,10 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Una medida <strong>compleja</strong> usa dos unidades (3 km 250 m); una <strong>incompleja</strong>, una sola (3250 m). Para juntarlas, pasa la parte grande a la unidad pequeña y suma.</p>
-        <p>Ejemplo: ${c('3 km 250 m')}. ${c('3 · 1000 = 3000')} m, ${c('3000 + 250 = 3250')}. Son ${c('3250 m')}. Con horas, 1 h son 60 min.</p>`,
+        <p>Ejemplo: ${c('3 km 250 m')}. ${c('3 · 1000 = 3000')} m, ${c('3000 + 250 = 3250')}. Son ${c('3250 m')}. Con horas, 1 h son 60 min.</p>`,
       en: `<h2>How it works</h2>
         <p>A <strong>mixed</strong> measure uses two units (3 km 250 m); a <strong>single-unit</strong> one uses one (3250 m). To join them, change the big part to the small unit and add.</p>
-        <p>Example: ${c('3 km 250 m')}. ${c('3 · 1000 = 3000')} m, ${c('3000 + 250 = 3250')}. It is ${c('3250 m')}. With hours, 1 h is 60 min.</p>`,
+        <p>Example: ${c('3 km 250 m')}. ${c('3 · 1000 = 3000')} m, ${c('3000 + 250 = 3250')}. It is ${c('3250 m')}. With hours, 1 h is 60 min.</p>`,
     },
     instruccion: ej('Escribe el número que falta (en la unidad pequeña).', 'Write the missing number (in the small unit).'),
     solucion: { es: it => explicaComplejo(it, { idioma: 'es' }), en: it => explicaComplejo(it, { idioma: 'en' }) },
@@ -255,10 +258,10 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Piensa <strong>cuánto mide o pesa</strong> de verdad lo que te piden y elige la unidad con la que el número tiene sentido.</p>
-        <p>Ejemplo: «una cucharada de jarabe: 5 …». Con litros serían 5 L, casi un cubo lleno; con mililitros, ${c('5 mL')}: eso sí cabe en una cuchara.</p>`,
+        <p>Ejemplo: «una cucharada de jarabe: 5 …». Con litros serían 5 L, casi un cubo lleno; con mililitros, ${c('5 mL')}: eso sí cabe en una cuchara.</p>`,
       en: `<h2>How it works</h2>
         <p>Think about <strong>how big or heavy</strong> the thing really is, and choose the unit that makes the number believable.</p>
-        <p>Example: “a spoonful of syrup: 5 …”. With litres it would be 5 L, almost a full bucket; with millilitres, ${c('5 mL')}: that does fit in a spoon.</p>`,
+        <p>Example: “a spoonful of syrup: 5 …”. With litres it would be 5 L, almost a full bucket; with millilitres, ${c('5 mL')}: that does fit in a spoon.</p>`,
     },
     instruccion: ej('Elige la unidad.', 'Choose the unit.'),
     solucion: { es: it => explicaUnidad(it, { idioma: 'es' }), en: it => explicaUnidad(it, { idioma: 'en' }) },

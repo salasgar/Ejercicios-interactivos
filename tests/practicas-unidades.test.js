@@ -278,3 +278,12 @@ test('los textos fijos: sin ×, sin superficie ni volumen y los cinco ejercicios
   }
   for (const [id, n] of Object.entries(NOMBRE_ERROR)) for (const i of IDIOMAS) assert.ok(n[i].length > 5, id);
 });
+
+test('quePaso de los saltos: con un salto, singular; nunca «there are 1» ni «hay 1,»', () => {
+  for (const id of ['salto-de-unidad-de-mas', 'salto-de-unidad-de-menos']) for (const [de, a] of [['m', 'dm'], ['m', 'cm'], ['km', 'hm'], ['kg', 'g']]) for (const i of IDIOMAS) {
+    const x = sinHtml(quePaso(id, { mag: 'longitud', de, a }, i));
+    assert.ok(!/there are 1\b|hay 1,|1 steps|1 saltos/.test(x), x);
+  }
+  assert.match(sinHtml(quePaso('salto-de-unidad-de-mas', { mag: 'longitud', de: 'm', a: 'dm' }, 'en')), /there is 1 step/);
+  assert.match(sinHtml(quePaso('salto-de-unidad-de-mas', { mag: 'longitud', de: 'm', a: 'cm' }, 'es')), /hay 2 saltos/);
+});
