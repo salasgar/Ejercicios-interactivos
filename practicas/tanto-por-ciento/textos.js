@@ -95,7 +95,7 @@ export function explicaCabeza(item, idioma) {
 export function feedbackCabeza(item, { escrito, error }, idioma) {
   const dijo = idioma === 'es' ? `Has escrito ${escrito}.` : `You wrote ${escrito}.`;
   const causa = falloDe(error, { p: item.p, N: NN(item), idioma });
-  return `${dijo} ${causa ? `${causa}. ` : ''}${explicaCabeza(item, idioma)}`.replace(/\s+/g, ' ').trim();
+  return `${dijo} ${causa ? `${causa}. ` : ''}${explicaCabeza(item, idioma)}`.replace(/[ \t\n\r]+/g, ' ').trim();
 }
 
 // ─── Ejercicio 2: con el decimal ───────────────────────────────────────────────
@@ -114,7 +114,7 @@ export function explicaDecimal(item, idioma) {
 export function feedbackDecimal(item, { escrito, error }, idioma) {
   const dijo = idioma === 'es' ? `Has escrito ${escrito}.` : `You wrote ${escrito}.`;
   const causa = falloDe(error, { p: item.p, N: NN(item), idioma });
-  return `${dijo} ${causa ? `${causa}. ` : ''}${explicaDecimal(item, idioma)}`.replace(/\s+/g, ' ').trim();
+  return `${dijo} ${causa ? `${causa}. ` : ''}${explicaDecimal(item, idioma)}`.replace(/[ \t\n\r]+/g, ' ').trim();
 }
 
 // ─── Ejercicio 3: ¿qué operación? ──────────────────────────────────────────────
@@ -160,7 +160,7 @@ export function feedbackOperacion(item, error, idioma) {
   const dijo = idioma === 'es'
     ? `Esa cuenta da ${V}, y el ${pc(item.p, idioma)} de ${n(item.N, idioma)} es ${R}.`
     : `That calculation gives ${V}, and ${pc(item.p, idioma)} of ${n(item.N, idioma)} is ${R}.`;
-  return `${dijo} ${causa ? `${causa}. ` : ''}${explicaOperacion(item, idioma)}`.replace(/\s+/g, ' ').trim();
+  return `${dijo} ${causa ? `${causa}. ` : ''}${explicaOperacion(item, idioma)}`.replace(/[ \t\n\r]+/g, ' ').trim();
 }
 
 // ─── Ejercicio 4: problemas ────────────────────────────────────────────────────
@@ -186,7 +186,7 @@ export function explicaProblema(item, idioma) {
 export function feedbackProblema(item, { escrito, error }, idioma) {
   const dijo = idioma === 'es' ? `Has escrito ${escrito}.` : `You wrote ${escrito}.`;
   const causa = falloDe(error, { p: item.p, N: NP(item), idioma });
-  return `${dijo} ${causa ? `${causa}. ` : ''}${explicaProblema(item, idioma)}`.replace(/\s+/g, ' ').trim();
+  return `${dijo} ${causa ? `${causa}. ` : ''}${explicaProblema(item, idioma)}`.replace(/[ \t\n\r]+/g, ' ').trim();
 }
 
 export const unidadCampo = (item, idioma) => unidadDeProblema(item, idioma);

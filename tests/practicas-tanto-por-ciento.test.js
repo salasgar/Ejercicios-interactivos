@@ -108,3 +108,18 @@ test('tanto-por-ciento · ej. 4: el regalo de «ahorros» no pasa de 60,00 €',
   for (const it of items(ej4, 45)) if (it.ctx === 'ahorros') { ahorros++; assert.ok(val(it.parte).num <= L.REGALO_MAX * val(it.parte).den, `${it.total} ${it.p} → ${it.parte}`); }
   assert.ok(ahorros > 100, `ahorros ${ahorros}`);
 });
+
+test('tanto-por-ciento · el feedback en español conserva el espacio duro antes del «%»', async () => {
+  const T = await import('../practicas/tanto-por-ciento/textos.js');
+  const f = [[ej1, T.feedbackCabeza], [ej2, T.feedbackDecimal], [ej4, T.feedbackProblema]];
+  for (const [def, fn] of f) {
+    let con = 0;
+    for (const it of items(def, 47).slice(0, 300)) {
+      const t = fn(it, { escrito: '1', error: null }, 'es');
+      assert.ok(!/\d %/.test(t), `espacio corriente antes del %: ${t}`);
+      if (/\d %/.test(t)) con++;
+    }
+    assert.ok(con > 0);
+  }
+  for (const it of items(ej3, 47).slice(0, 300)) assert.ok(!/\d %/.test(T.feedbackOperacion(it, it.opciones.find(o => o.tipo !== 'bien' && o.tipo !== 'buena')?.tipo ?? it.opciones[0].tipo, 'es')));
+});
