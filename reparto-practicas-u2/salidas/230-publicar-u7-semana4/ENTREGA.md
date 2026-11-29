@@ -1,4 +1,85 @@
-# ENTREGA tarea 230 · Revisión y publicación del paquete 4 de la unidad 7 — PRIMERA PASADA (PARCIAL), con la segunda pasada del paquete 3
+# ENTREGA tarea 230 · Revisión y publicación del paquete 4 de la unidad 7 — SEGUNDA PASADA (LISTA)
+
+Sesión `s-20261129T191622-d89fb023` (29-11-2026, desde las 19:16 UTC), lanzada por el lanzador automático, sin nadie delante. La primera pasada
+(28-11, `s-20261128T155528-114b5029`, PARCIAL) está debajo, tal cual.
+
+**Precondiciones, comprobadas en `hechos/`**: 222 LISTA (terminada de las 18:50Z del 29-11, commit 785c6a3, relevo) y 223 LISTA (16:59Z del 28-11,
+commit 6337a72), las dos tras las reabiertas de la primera pasada; la 229 quedó cubierta por la primera pasada de la 230 (paquete 3 publicado). La
+hoja 4 (`hoja-unidad7-semana4.tex` y sus soluciones, del 26-11) y el examen 4 (`casos-examen-semana4.tsv`, del 27-11) no han cambiado desde la primera
+pasada. Pages en verde antes de empezar y después de cada push.
+
+## Qué se publicó
+
+Commit **d5d32bc**: `disponible: true` de **`escalas` (id 94) y `unidades` (id 95)** en `catalogo.js`, y `docs/practicas-unidad7.md` (el paquete 4 en §6,
+«Publicadas» y, en §7, la línea de `unidades` que aún hablaba de un ejercicio de superficie). `npm test` **2863/2863**. **El paquete 4 está entero
+publicado y, con él, todo lo de los paquetes 1-4 de la U7.**
+
+Cada una se publica con una reabierta que **no la retira** (la U7 no sale en la portada hasta el lun 1-3-2027; plazo de las dos, antes de ese día):
+
+| Práctica | Resultado | Reabierta |
+|---|---|---|
+| `escalas` (222) | **Publicada.** Reserva, regla de oro, cotas y notación, bien. A 375 px, las opciones de ocho cifras o más («1 : 10 000 000») se parten a mitad del número: 27,9 % de los ítems del ej. 3 y 8,3 % del ej. 4 (nunca la buena) | `hechos/reabiertas/222--s-20261129T191622-d89fb023-revision.md` (MEDIO, ~20 min) |
+| `unidades` (223) | **Publicada.** Reserva, regla de oro, cotas, mayúsculas y «1000», bien. «there are 1» / «hay 1,» en el porqué de los saltos cuando el cambio es de un salto | `hechos/reabiertas/223--s-20261129T191622-d89fb023-revision.md` (MEDIO, ~15 min) |
+| portada (211) | La descripción de `unidades` en `practicas/portada.js` habla de superficie (el acta la mandó a la U8) y no del tiempo, que sí está. Lo vio la primera pasada y nadie lo cogió | `hechos/reabiertas/211--s-20261129T191622-d89fb023-portada-unidades.md` (una línea) |
+
+Las tres son de arreglo corto y no bloquean nada. **La 231** (paquete 5), que según su ficha publica «lo que la 230 dejara reabierto», revisa con clics
+`escalas` y `unidades` cuando cierren estas reabiertas (la de `escalas` es de pantalla: hay que mirarla a 375 px).
+
+## Cómo se revisó (copia de HEAD 856f47d en /tmp/pu2-230-d89f/arbol, con el parche de `window.__item` solo en la copia)
+
+- **Barrido** (`barrido-p4.mjs` de la primera pasada, mismas semillas, 20 000 ítems por ejercicio, fracciones exactas): regla de oro por valor, que la
+  buena tecleada se acepte con y sin unidad en los dos idiomas, cotas, cuentas, variedad y textos (enunciado, opciones, explicación del «No lo sé», el
+  porqué de cada error con los números del ítem e introducciones). El único cambio del guion: la escala de una opción se lee partiendo por los dos
+  puntos con cualquier espacio, porque ahora lleva espacio fino y `NBSP`.
+- **Clics** (`clics.mjs`, fecha del navegador lun 12-4-2027): **36/36** (es/en, 375/1200 px, un acierto y un fallo por ejercicio; un recorrido de
+  `escalas` se repitió por el corte conocido de `http.server`). Sin errores de JavaScript. Las capturas a 375 px, leídas a mano: de ahí sale lo de
+  las opciones partidas, que el contador de desbordes no ve (no desborda: parte la línea).
+- **Cotejo con el papel**, por valor y sin contexto, como en la primera pasada: la hoja 4 en claro y el examen 4 solo en /tmp.
+- **El repaso del examen 4** contra todo lo publicado: las cuatro del paquete 3 (20 000 ítems por ejercicio; `barrido-repaso4.mjs`) y las seis de los
+  paquetes 1 y 2 (200 000; `cotejo-repaso4.mjs`), con el `huellasDe` de cada práctica y las huellas que añadieron las reabiertas 214, 216, 219, 220 y 221.
+
+## Recuentos (ítems de 20 000 con un caso del papel; nunca los casos del examen)
+
+| Práctica · ejercicio | Hoja 4 | Examen 4 |
+|---|---|---|
+| `escalas` ej. 1 · 2 · 3 · 4 | 0 · 0 · 0 · 0 | 0 · 0 · 0 · 0 |
+| `unidades` ej. 1 · 2 · 3 · 4 · 5 | 0 · 0 · 5955 · 0 · 0 | 0 · 0 · 0 · 0 · 0 |
+
+Las 5955 de `unidades` ej. 3 son ¼, ½ y ¾ de hora (1978, 2027 y 1950), que se dejan a propósito: son la tabla del «Recuerda» de la hoja 4 (decisión de
+la primera pasada y de la 223). **El repaso del examen 4: 0** en los 17 ejercicios del paquete 3 y en los 21 de los paquetes 1 y 2 (en la primera pasada,
+`directa-o-inversa` ej. 3 daba 59 de 200 000 y el paquete 3, entre 1 y 14 de 20 000 por ejercicio).
+
+**No cotejado**: el cuestionario 4 (`cuestionario-semana4-casos.tsv`, los Forms de práctica de la semana). Ni la ficha lo pide ni lo hicieron la 227-229
+salvo con `leelo7`: son dos prácticas, no un examen. Si se quiere, es un barrido como este con la clave de la primera pasada.
+
+## Lo que está bien en el paquete 4
+
+- **Regla de oro: 0 fallos** en los nueve ejercicios. En `unidades` ej. 4 los errores «pegar cifras» y «decimales como unidad pequeña» coinciden con la
+  buena cuando las cifras ya cuadran (10 m 34 cm = 1034 cm); es un ejercicio de escribir y la práctica da el acierto, que es lo correcto.
+- **Cotas y exactitud**, como en la primera pasada; los cuartos de hora nuevos de la 223 (5/4, 11/4, 13/4 y 9/2 h) están dentro.
+- **Variedad**: máximo 3,48 % en `escalas` (ej. 4) y 6,04 % en `unidades` (ej. 3).
+- **Lo que pedían las reabiertas de la primera pasada**, comprobado: miles con espacio fino y « : » con `NBSP` en las escalas, «1200», «1000» y «3250» sin
+  separar, «del mapa» / «de la maqueta» en el porqué de la escala al revés, «de Murcia a Cartagena» y «1.º de ESO» con mayúscula, «está entre».
+- **Menores que quedan** (están en las reabiertas, no impiden nada): número y unidad con espacio corriente en los textos escritos a mano y en los
+  «:» de las cuentas.
+
+## Propuesta de la tarea semanal del paquete 4
+
+**Vale el plan A de la primera pasada, tal cual** (abajo): las dos prácticas están publicadas. El ★ de ortografía, `['ortografia-tildes', 4]` Las
+palabras de Matemáticas, de la fila «U7 · 4» de `comun/CALENDARIO-CURSO-2026-27.md` (comprobado hoy; el bloque `ortografia-tildes`, id 64, sigue con
+`disponible: true`). Los planes B y C ya no hacen falta salvo que una reabierta retirase una práctica, y ninguna lo hace. El nombre lo decide Juan
+Luis en la 232.
+
+## Hallazgos para Juan Luis y la coordinadora
+
+1. **Las opciones largas y `overflow-wrap: anywhere`**: con números que no se pueden partir (espacio fino, `NBSP`), el botón los parte por cualquier cifra.
+   Pasa en `escalas`; puede pasar en cualquier práctica con opciones de muchas cifras y espacio duro. Lo arregla cada práctica en su CSS (reabierta 222);
+   si sale en más, quizá convenga una regla común en `_comun/estilos.css` (tarea de la base, no de una publicación).
+2. **La 231** tiene que mirar `escalas` y `unidades` cuando cierren las reabiertas 222 y 223, y la portada cuando cierre la 211.
+
+---
+
+## PRIMERA PASADA · ENTREGA tarea 230 · Revisión y publicación del paquete 4 de la unidad 7 — PRIMERA PASADA (PARCIAL), con la segunda pasada del paquete 3
 
 Sesión `s-20261128T155528-114b5029` (28-11-2026, desde las 15:55 UTC), lanzada por el lanzador automático, sin nadie delante.
 

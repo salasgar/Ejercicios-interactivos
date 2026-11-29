@@ -149,6 +149,10 @@ Las prácticas del paquete que existan con `disponible: true` (o reabiertas, con
   `origin/main` y el lanzador dejó de ver tareas. Regla vigente (`CLAUDE.md` de la raíz y `proyecto.md`, «Se sube desde el mismo árbol en el
   que se escribe»): se escribe, se comitea con rutas explícitas y se empuja desde aquí; si `git status -sb` dice «ahead N, behind M», se
   realinea como dice allí antes de empezar.
+- (U7, tarea 230, segunda pasada, 29-11, s-20261129T191622-d89fb023) Con la escala ya sin partir (espacio fino en los miles y `NBSP` en « : »), el
+  botón de opción, que tiene `overflow-wrap: anywhere`, parte el número por cualquier cifra a 375 px («1 : 10 000 00» / «0»). `clics.mjs` no lo ve
+  (no hay desborde, hay salto de línea): solo se ve **leyendo las capturas**. Y el guion que lee la escala de una opción tiene que partir por
+  `/\s*:\s*/`, no por « : » con espacios corrientes, o da NaN. Con los guiones de la primera pasada aún en /tmp, la segunda pasada fueron unos 20 min.
 
 ## Prohibido (propio de esta tarea)
 
