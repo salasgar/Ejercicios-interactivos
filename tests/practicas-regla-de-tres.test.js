@@ -147,3 +147,22 @@ test('regla-de-tres: la reserva (hoja y examen de la sesión 3) tiene 75 huellas
   assert.ok(L.esReservado(arroz), 'el caso «4 personas, 300 → 10» de la hoja está reservado aunque cambie de contexto');
   assert.ok(!L.esReservado({ ...arroz, c: '11/1' }), 'otro caso no');
 });
+
+test('regla-de-tres: el feedback conserva el espacio duro entre cifra y unidad', () => {
+  let vistos = 0;
+  for (const idioma of IDIOMAS) {
+    for (const item of items(ej1, 41, 300)) {
+      const f = X.feedbackUnidad(item, { paso: 0, escrito: '1', error: null }, idioma);
+      if (f.includes(' ')) vistos++;
+    }
+    for (const item of items(ej2, 42, 300)) {
+      const f = X.feedbackPlanteamiento(item, item.opciones[0].error, idioma);
+      if (f.includes(' ')) vistos++;
+    }
+    for (const item of items(ej3, 43, 300)) {
+      const f = X.feedbackContesta(item, { escrito: '1', error: null, unidadBien: false, valorBien: false }, idioma);
+      if (f.includes(' ')) vistos++;
+    }
+  }
+  assert.ok(vistos > 500, `solo ${vistos} feedbacks con espacio duro`);
+});

@@ -70,7 +70,7 @@ export function feedbackUnidad(item, { paso, escrito, error }, idioma) {
   const sobre = paso === 0
     ? (idioma === 'es' ? `Lo que vale ${unoDe(item, idioma)} sale de dividir.` : `The value of ${unoDe(item, idioma)} comes from dividing.`)
     : (idioma === 'es' ? 'Esa casilla se calcula con el precio de 1, multiplicando.' : 'That box is worked out from the value of 1, by multiplying.');
-  return `${dijo} ${causa ? `${causa}. ` : ''}${sobre} ${buena} ${cuentaHtml(cuentaPaso(item, paso, idioma))}`.replace(/\s+/g, ' ').trim();
+  return `${dijo} ${causa ? `${causa}. ` : ''}${sobre} ${buena} ${cuentaHtml(cuentaPaso(item, paso, idioma))}`.replace(/[ \t\n\r]+/g, ' ').trim();
 }
 
 // ─── Ejercicio 2: ¿qué planteamiento? ──────────────────────────────────────────
@@ -137,7 +137,7 @@ const unidadArticulo = (item, lado, idioma) => `una cantidad de ${nombreMagnitud
 
 export function feedbackPlanteamiento(item, error, idioma) {
   const causa = MOTIVO_PLANTEAMIENTO[error]?.[idioma](item) ?? '';
-  return `${causa} ${explicaPlanteamiento(item, idioma)}`.replace(/\s+/g, ' ').trim();
+  return `${causa} ${explicaPlanteamiento(item, idioma)}`.replace(/[ \t\n\r]+/g, ' ').trim();
 }
 
 // ─── Ejercicio 3: resuelve y contesta ──────────────────────────────────────────
@@ -185,7 +185,7 @@ export function feedbackContesta(item, { escrito, error, unidadBien, valorBien }
       : `The question asks for ${nombreDeUnidad(item, unidadBuena(item), idioma)}.`);
   }
   partes.push(explicaContesta(item, idioma));
-  return partes.join(' ').replace(/\s+/g, ' ').trim();
+  return partes.join(' ').replace(/[ \t\n\r]+/g, ' ').trim();
 }
 
 // ─── Ejercicio 4: ¿tiene sentido? ──────────────────────────────────────────────
