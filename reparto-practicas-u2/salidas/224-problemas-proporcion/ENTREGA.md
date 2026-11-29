@@ -22,3 +22,8 @@ Práctica `problemas-proporcion` con **tres ejercicios**, ES y EN, con «No lo s
 ## Cotas de realismo
 
 Oferta: precio por unidad dentro de una cota por producto (zumo 0,90-3,00 €/L, leche 0,70-1,60 €/L, arroz 0,80-3,00 €/kg, manzanas 1,00-6,00 €/kg, yogur 0,20-0,90 €, cuaderno 0,80-3,00 €); envase total entre 0,20 y 30,00 €. Redondeo: 100-400 alumnos en autobuses de 40-50 plazas; 10-40 personas en coches de 4-5; 25-195 rotuladores en cajas de 10-20. Lo absurdo está fuera de la cota del contexto por un factor de 10 o más.
+
+## Segunda pasada (reabierta del 29-11, s-20261129T202559-794f994d)
+
+Ahora son **cinco ejercicios**: 1 ¿Qué tipo de problema es? (casillas directa, inversa, porcentaje, reparto, escala), 2 Velocidad, tiempo y distancia, 3 Cambio de moneda, 4 La mejor oferta (precio por unidad del caro ≤ 130 % del barato), 5 ¿Tiene sentido la respuesta? (sin escala «absurda»). `nEjercicios` 5 y total de la U7 61, en el commit c9ad43b. Reserva real: 208 huellas de hoja y 456 de examen en `reserva.js`. Tests 2871/2871; clics en los cinco ejercicios, es/en, 375 y 1200 px, sin desbordes ni errores.
+Sustituye a «Lo no hecho y las desviaciones» de la primera pasada: ya está todo hecho.
