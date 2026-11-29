@@ -78,4 +78,7 @@ export const HUELLAS_RESERVADAS = new Set([
   '4ny1uz', // examen 3
   '7walnd', // examen 3
   'kovjom', // examen 3
+  'big3pl', // hoja 5 ej. 10 a) 5 entradas 17,50 € → 8
+  'zlkc2s', // examen 4
+  'zi1aal', // examen 4
 ]);
