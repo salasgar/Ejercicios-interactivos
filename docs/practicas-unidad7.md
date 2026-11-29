@@ -171,15 +171,15 @@ escribe la tarea que la publica (227-231), al revisarla; hasta entonces, su ENTR
 | 3 | `tanto-por-ciento` | 91 | 219 | De cabeza · Con el decimal · ¿Qué operación? · Problemas | cantidades de 20 a 1000 que dan la parte natural; problemas de `proporcion.js` (clase 20-30, encuesta 200-1200, club 100-2000, tiros 10-50, test 10-50 preguntas, ahorros), con el porcentaje del 5 al 95 % y personas enteras |
 | 3 | `que-porcentaje` | 92 | 220 | ¿Qué porcentaje es? · ¿De cuánto? · ¿Cuál de los tres es? · Problemas | totales de 10 a 500 (los tres primeros ítems, fáciles); los contextos de `tanto-por-ciento`, con el porcentaje del 5 al 90 %; nunca un descuento ni un aumento |
 | 3 | `descuentos` | 93 | 221 | En dos pasos · En un paso · El IVA · ¿Qué piden? · Caza el error | descuentos 10-70 % (los del acta), subidas de cuotas 5-20 %, el IVA real de cada producto (4, 10 o 21 %); precios de la tabla de la U5 (ropa, móvil 80-1200 €, bici 100-600 €, libro, fruta, cine, menú, tren); todo exacto al céntimo |
-| 4 | `escalas` | 94 | 222 | Del plano a la realidad · De la realidad al plano · ¿Qué escala es? · ¿Qué escala le va? (sin publicar: reabierta en la 230) | plano de 0,5 a 30 cm (en mm enteros, de 5 en 5); planos 1 : 50, 1 : 100 y 1 : 200 (paredes y pasillos de 2-10 m, cocina 2-6 m); mapas de 1 : 25 000 a 1 : 1 000 000 (pueblos 1-60 km, ciudades 20-300 km, ruta 1-25 km); maquetas 1 : 18, 1 : 24 y 1 : 43 (coche 3,5-5 m) y 1 : 87 (vagón 15-27 m); en «¿Qué escala le va?», el dibujo bueno de 5 a 30 cm y los otros por debajo de 1 cm o por encima de 60 cm; nunca una escala sobre un área |
-| 4 | `unidades` | 95 | 223 | Longitud · Masa y capacidad · Horas y minutos · Complejo e incomplejo · ¿Qué unidad? (sin publicar: reabierta en la 230) | 1-3 saltos de la escalera, dato con 0-2 decimales, resultado de 0,01 a 9999 con tres decimales como mucho; la tonelada y las no nucleares (dam, hm, dag, hg, daL, hL); horas en cuartos, medias y tres cuartos (acta, punto o); la parte pequeña de una forma compleja, menor que un salto; en «¿Qué unidad?», un banco de 24 casos con su intervalo creíble y las falsas fuera de lo/5 a 5·hi; sin superficie ni volumen (acta, punto n) |
+| 4 | `escalas` | 94 | 222 | Del plano a la realidad · De la realidad al plano · ¿Qué escala es? · ¿Qué escala le va? | plano de 0,5 a 30 cm (en mm enteros, de 5 en 5); planos 1 : 50, 1 : 100 y 1 : 200 (paredes y pasillos de 2-10 m, cocina 2-6 m); mapas de 1 : 25 000 a 1 : 1 000 000 (pueblos 1-60 km, ciudades 20-300 km, ruta 1-25 km); maquetas 1 : 18, 1 : 24 y 1 : 43 (coche 3,5-5 m) y 1 : 87 (vagón 15-27 m); en «¿Qué escala le va?», el dibujo bueno de 5 a 30 cm y los otros por debajo de 1 cm o por encima de 60 cm; nunca una escala sobre un área |
+| 4 | `unidades` | 95 | 223 | Longitud · Masa y capacidad · Horas y minutos · Complejo e incomplejo · ¿Qué unidad? | 1-3 saltos de la escalera, dato con 0-2 decimales, resultado de 0,01 a 9999 con tres decimales como mucho; la tonelada y las no nucleares (dam, hm, dag, hg, daL, hL); horas en cuartos, medias y tres cuartos (acta, punto o); la parte pequeña de una forma compleja, menor que un salto; en «¿Qué unidad?», un banco de 24 casos con su intervalo creíble y las falsas fuera de lo/5 a 5·hi; sin superficie ni volumen (acta, punto n) |
 | 5 | `problemas-proporcion` | 96 | 224 | (la 231) | |
 | toda | `errores7` | 97 | 225 | (la 231) | |
 | toda | `leelo7` | 98 | 226 | La palabra · Léelo · La consigna · Completa | cada ítem sale desde el lunes de su paquete (`PAQUETES_DESDE`); el consejo del «No lo sé» no nombra nada de un paquete posterior; el dinero en euros con dos decimales |
 
-**Publicadas** (a 2026-11-28): `razones` y `leelo7` (tarea 227); `tabla-proporcional`, `regla-de-tres`, `directa-o-inversa`,
+**Publicadas** (a 2026-11-29): `razones` y `leelo7` (tarea 227); `tabla-proporcional`, `regla-de-tres`, `directa-o-inversa`,
 `repartos` e `inversa` (tarea 228); `tres-escrituras`, `tanto-por-ciento`, `que-porcentaje` y `descuentos` (tarea 230, segunda pasada del
-paquete 3). `leelo7` es de toda la unidad, pero filtra por fecha: el 1-3 solo enseña lo de las sesiones 1-3, y cada
+paquete 3); `escalas` y `unidades` (tarea 230, segunda pasada del paquete 4). `leelo7` es de toda la unidad, pero filtra por fecha: el 1-3 solo enseña lo de las sesiones 1-3, y cada
 paquete se abre su lunes. `tabla-proporcional` y `regla-de-tres` se quedaron sin publicar en la 227 por casos de la hoja 1 y del
 examen 1, y las tres del paquete 2 y las del paquete 1 se cotejaron después contra la hoja 2 y el examen 2 (también su repaso del
 paquete 1): todas reservan esos casos por huella (`reserva.js` de cada práctica). `inversa` se quedó sin publicar por un caso del
@@ -197,8 +197,10 @@ examen 3, fuera de las publicadas; se publicaron las cuatro.
 vacía, y sacan casos de los dos; se reabrieron con sus listas de reserva ya calculadas (y arreglos de notación y, en `unidades`, de las
 mayúsculas del ej. 5). En `unidades`, ¼, ½ y ¾ de hora no se reservan: son la tabla que la hoja pone para aprenderla. El repaso del examen 4
 (porcentajes y una inversa) sale, en pocos ítems, en `tanto-por-ciento`, `que-porcentaje`, `descuentos` y `directa-o-inversa`, que siguen
-publicadas y solo tienen que añadir esas huellas (antes del lun 1-3). La segunda pasada de la 230 publica el paquete 4 cuando cierren
-`escalas` y `unidades`.
+publicadas y solo tienen que añadir esas huellas (antes del lun 1-3). La segunda pasada del paquete 4 la hizo la tarea 230 el 29-11, con
+las reabiertas cerradas: las dos, sin casos de la hoja 4 ni del examen 4 (salvo ¼, ½ y ¾ de hora, a propósito), y el repaso del examen 4, fuera
+de todo lo publicado; se publicaron las dos, cada una con una reabierta que no la retira (antes del lun 1-3): en `escalas`, las opciones de
+ocho cifras o más se parten a mitad del número a 375 px; en `unidades`, «there are 1» / «hay 1» en el porqué de los saltos.
 
 ## 7. Qué práctica cubre qué destreza de la unidad 7
 
@@ -316,9 +318,8 @@ que la ficha las nombre del todo, y dónde encajan sin cambiar el número de eje
   sesión 3 (paquete 1) y aquí se practican en el paquete 5 (y U7-1C-12, también en `unidades`, paquete 4).
   Si la 227 quiere que salgan ya en el paquete 1, cabe un contexto de tiempo en `regla-de-tres` 3 (los
   `CONTEXTOS` `velocidad-*` sirven, si el acta deja la velocidad en la sesión 3: punto p).
-- `unidades`: **U7-1C-12** en el ejercicio 4, «Complejo e incomplejo». El ejercicio 3, «Superficie», no
-  tiene destreza en la propuesta: la 01 manda la superficie a la U8 (punto n). Si el acta lo confirma,
-  ese ejercicio sale de la práctica (la coordinadora recorta la ficha 223).
+- `unidades`: **U7-1C-12** en el ejercicio 4, «Complejo e incomplejo». El acta (punto n) mandó la superficie
+  a la U8: el ejercicio 3 es «Horas y minutos» (U7-4C-10) y no hay superficie ni volumen en la práctica.
 - `errores7`: **U7-1A-01** (razonar sumando), **U7-2A-01** (la inversa como directa), **U7-3C-01**
   (`20 % = 0,02`), **U7-3A-05** (el descuento por el precio final), **U7-4A-01** (la escala sin cambio de
   unidad) y **U7-5A-06** (una respuesta que no es creíble): cada plantilla de la ficha 225 con la destreza
