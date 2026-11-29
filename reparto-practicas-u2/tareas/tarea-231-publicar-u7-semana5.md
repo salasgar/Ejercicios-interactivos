@@ -4,7 +4,7 @@
 
 Actualizado: 2026-11-19 (adaptada a la unidad 7; alta de la montadora del reparto de la unidad 7, s-20261118T221619-b66ec280, a partir de la ficha 159 de la unidad 6, con sus trampas)
 Precondición: 224 y 225 LISTAS · la hoja 5, el tipo test 5 y el examen final (tareas 11, 26 y 29) LISTOS en el reparto de la U7 (para el cotejo de casos) · no en paralelo con nada que toque `catalogo.js` o `docs/practicas-unidad7.md` · **230 LISTA** (comparten `catalogo.js` y `docs/practicas-unidad7.md`; en cadena detrás de ella) · Disparo: MANUAL (sesión atendida) · **Plazo: jue 15-4 (la tarea semanal sale el lun 19-4 con entrega el jue 22-4, la víspera del examen final)**
-Duración esperada: 1 h (tiempo de sesión, no de persona; en la U6 la 159 necesitó cuatro pasadas de 15-40 min, casi todo esperando a las reabiertas) · Banda de modelo: ALTO · Encadenable con: 230 (antes), 232 (después, si Juan Luis está delante)
+Duración esperada: 1 h (tiempo de sesión, no de persona; en la U6 la 159 necesitó cuatro pasadas de 15-40 min, casi todo esperando a las reabiertas; la primera pasada de esta, 50 min) · Banda de modelo: ALTO · Encadenable con: 230 (antes), 232 (después, si Juan Luis está delante)
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/231-publicar-u7-semana5/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
 Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/_comun/catalogo.js` (solo `disponible` de las 2, de `leelo7` si sigue sin publicar y de lo que la 230 dejara reabierto y ya esté cerrado), `docs/practicas-unidad7.md` (el paquete 5 y la línea «**Publicadas** (a …)») y, solo si el test de una práctica que publicas exige `disponible: false`, esa línea de `tests/practicas-<slug>.test.js`, en el mismo commit (lección de la 159)
 
@@ -137,6 +137,19 @@ Las 2 prácticas (y `leelo7`, si quedaba) con `disponible: true` (o reabiertas, 
   `origin/main` y el lanzador dejó de ver tareas. Regla vigente (`CLAUDE.md` de la raíz y `proyecto.md`, «Se sube desde el mismo árbol en el
   que se escribe»): se escribe, se comitea con rutas explícitas y se empuja desde aquí; si `git status -sb` dice «ahead N, behind M», se
   realinea como dice allí antes de empezar.
+- (U7, tarea 231, 29-11, s-20261129T194601-24dc7a9d, primera pasada) **Antes de barrer, compara la práctica con el acta.** Las dos del
+  paquete se escribieron el 19-11, antes del acta (23-11): `problemas-proporcion` no tenía la velocidad ni la casilla «inversa» (dos de las
+  tres nucleares del paquete). Eso ya decide que no se publica; el barrido fino se guarda para la versión nueva.
+- (ídem) **El papel acumulativo cae sobre todo lo publicado.** El tipo test 5, los finales y la parte «For the final exam» de la hoja 5
+  sacaron casos en diez prácticas de los paquetes 1-4 (en `razones` ej. 1, un cuarto de los ítems). Guion: `/tmp/pu2-231-24dc/cotejo-repaso5.mjs`
+  (cada caso en el formato de `huellasDe` de cada práctica, con variantes de unidad). **La reserva necesita dos vueltas**: con la primera
+  puesta, el generador busca otros ítems y destapa casos del papel que antes no salían; simula hasta que no salga ninguno nuevo.
+- (ídem) **El lanzador lee `hechos/reabiertas/` del disco, antes del commit**: una sesión de la 224 arrancó a las 20:25Z con mi reabierta
+  recién escrita, y lo que añadí seis minutos después puede no haberlo visto. Escribe cada reabierta entera de una vez.
+- (ídem) **En una reabierta, ni trozos de casos de examen**: la de `razones` llevaba en claro las razones de la reserva (varias, del tipo
+  test 5 y de los finales). Di cuántas, no cuáles; los detalles, en la nota de reserva, como huellas.
+- (ídem) Si otra sesión cierra la tarea de una práctica mientras escribes su reabierta, compara las horas: gana la más reciente. Si su
+  terminada es posterior, tu reabierta queda tapada; añádele (`>>`) una línea con la hora de ahora.
 
 ## Prohibido (propio de esta tarea)
 
