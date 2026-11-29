@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-11-29T19:47Z por s-20261129T194601-24dc7a9d al reclamar la 231 (publicación del paquete 5 de la U7: 224 y 225 LISTAS, 230 LISTA a las 19:34Z; hoja 5, tipo test 5 y finales de la U7, tareas 11, 26, 29 y 31, cerradas): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (220, 221, 229 y 230 corregidas a mano como en el tablón anterior: las CERRADA de la 220 y la 221 van en un latido; la 230 cita su commit de publicación; 211 y 223 con su nota) (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-11-29T19:39:39Z por s-20261129T193534-f2e2107e al cerrar la 223 (LISTA tras la reabierta del 29-11, commit bc6399d: singular con 1 salto, «divide entre» y espacios duros; npm test 2864/2864): **retoque de su fila**, no regeneración completa.
 
 Actualizado 2026-11-29T19:34Z por s-20261129T191622-d89fb023 al cerrar la 230 (LISTA, segunda pasada del paquete 4, commit d5d32bc: publicadas escalas y unidades; reabiertas que siguen publicadas 222 y 223, y la 211 en una línea de portada.js; npm test 2863/2863; clics 36/36): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (220, 221 y 229 corregidas a mano como en el reclamo: las CERRADA de la 220 y la 221 van en un latido) (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -33,10 +35,6 @@ Actualizado 2026-11-28T16:38Z por s-20261128T155528-114b5029 al cerrar PARCIAL l
 Actualizado 2026-11-28T15:56Z por s-20261128T155528-114b5029 al reclamar la 230 (publicación del paquete 4 de la U7, que absorbe la segunda pasada de la 229: la 229 está PARCIAL sin reclamo vivo y sus ocho reabiertas, 213, 214 y 216-221, cerraron entre las 15:04Z y las 15:50Z; la ficha 230 manda revisar y publicar «lo que la 229 dejara reabierto y ya esté cerrado»; 222 y 223 LISTAS; hoja 4 y examen 4 de la U7, tareas 10 y 23, cerradas): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (220 y 221 corregidas a mano a LISTA: su CERRADA va en un latido; 229 con la nota de la fila anterior) (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-11-28T15:47:33Z por s-20261128T153405-bd069e1a al cerrar la 221 (LISTA tras la reabierta del 28-11, commit 23b50f1: reserva de la hoja 3 y del examen 3, «:», espacio duro, «1000», introducciones, distractor del multiplicador e inglés; npm test 2856/2856; sin prueba en navegador): **retoque de su fila**, no regeneración completa.
-
-Actualizado 2026-11-28T15:45:31Z por s-20261128T153404-066173f2 al cerrar la 219 (LISTA tras la reabierta del 28-11, commits 02c1fa1 y ba16c2b: reserva de la hoja 3 y del examen 3, feedback con números, regla de tres, regalo hasta 60 €; npm test 2855/2856, el fallo es de descuentos, ajeno): **retoque de su fila**, no regeneración completa.
-
-Actualizado 2026-11-28T15:50:54Z por s-20261128T153402-22e721b2 al cerrar la 220 (LISTA tras la reabierta del 28-11, commit ff5f31f: reserva de la hoja 3 y del examen 3, método de la tabla y la regla de tres en los ej. 2 y 4, regalo de ahorros hasta 60 €; propios 17/17; clics 16/16; npm test: un fallo ajeno de la 221 en curso): **retoque de su fila**, no regeneración completa.
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -366,7 +364,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 228 | Revisión a mano (con clics) y publicación de las prácticas del paquete 2 de la unidad 7 (`inversa`, `directa-o-inversa`, `repartos`), con la propuesta de la tarea semanal del lun 8-3 | tareas/tarea-228-publicar-u7-semana2.md | 215, 216 y 217 LISTAS · la hoja 2 y el examen 2 (tareas 07 y 17) LISTOS en el reparto de la U7 (para el cotejo de casos) · no en paralelo con nada que toque `c… | 1 h | ALTO | 227 (antes), 229 (después) | reparto-practicas-u2/salidas/228-publicar-u7-semana2/ | LISTA | terminada 11:36Z (27-nov) |
 | 229 | Revisión a mano (con clics) y publicación de las prácticas del paquete 3 de la unidad 7 (`tres-escrituras`, `tanto-por-ciento`, `que-porcentaje`, `descuentos`), con la propuesta de las dos tareas semanales del paquete (lun 15-3 y lun 5-4) | tareas/tarea-229-publicar-u7-semana3.md | 218, 219, 220 y 221 LISTAS · la hoja 3 en sus dos partes y el examen 3 (tareas 08, 09 y 20) LISTOS en el reparto de la U7 (para el cotejo de casos) · no en par… | 1 h 30 min | ALTO | 228 (antes), 230 (después) | reparto-practicas-u2/salidas/229-publicar-u7-semana3/ | PARCIAL | cerrada PARCIAL 14:58Z (28-nov) por s-20261128T130248-eea9cd09; su segunda pasada la hizo la 230 (s-20261128T155528-114b5029, commit 1774f6b: paquete 3 publicado); no necesita otra pasada |
 | 230 | Revisión a mano (con clics) y publicación de las prácticas del paquete 4 de la unidad 7 (`escalas` y, si existe, `unidades`), con la propuesta de la tarea semanal del lun 12-4 | tareas/tarea-230-publicar-u7-semana4.md | 222 LISTA y 223 LISTA **o SUSTITUIDA** (`unidades` solo existe si el acta de la 02 de la U7 deja las unidades de medida en la U7) · la hoja 4 y el examen 4 (ta… | 1 h | ALTO | 229 (antes), 231 (después) | reparto-practicas-u2/salidas/230-publicar-u7-semana4/ | LISTA | terminada 19:34Z (29-nov) · commit d5d32bc (segunda pasada: escalas y unidades publicadas, con reabiertas 222 y 223 que no las retiran) |
-| 231 | Revisión a mano (con clics) y publicación de las prácticas del paquete 5 de la unidad 7 (`problemas-proporcion`, `errores7`, y `leelo7` si la 227 no la publicó), con la propuesta de la tarea semanal del lun 19-4 | tareas/tarea-231-publicar-u7-semana5.md | 224 y 225 LISTAS · la hoja 5, el tipo test 5 y el examen final (tareas 11, 26 y 29) LISTOS en el reparto de la U7 (para el cotejo de casos) · no en paralelo co… | 1 h | ALTO | 230 (antes), 232 (después, si Juan Luis está delante) | reparto-practicas-u2/salidas/231-publicar-u7-semana5/ | PENDIENTE | — |
+| 231 | Revisión a mano (con clics) y publicación de las prácticas del paquete 5 de la unidad 7 (`problemas-proporcion`, `errores7`, y `leelo7` si la 227 no la publicó), con la propuesta de la tarea semanal del lun 19-4 | tareas/tarea-231-publicar-u7-semana5.md | 224 y 225 LISTAS · la hoja 5, el tipo test 5 y el examen final (tareas 11, 26 y 29) LISTOS en el reparto de la U7 (para el cotejo de casos) · no en paralelo co… | 1 h | ALTO | 230 (antes), 232 (después, si Juan Luis está delante) | reparto-practicas-u2/salidas/231-publicar-u7-semana5/ | EN CURSO | s-20261129T194601-24dc7a9d · caduca 21:46:01Z (29-nov) |
 | 232 | Montar en el panel de la app las seis tareas semanales de la unidad 7, con Juan Luis delante (Claude en Chrome) | tareas/tarea-232-tareas-u7-panel.md | **227 LISTA** para la primera tarea (y 228, 229, 230 y 231 para las siguientes: las propuestas de tarea dependen de qué prácticas quedan publicadas; se puede m… | 1 h | ALTO | la publicación que acabe de cerrar (227-231), en la misma sesión, si… | reparto-practicas-u2/salidas/232-tareas-u7-panel/ | PENDIENTE | — |
 | 233 | Generadores `proporcionalidad.js` y `porcentajes.js` de la app principal al día con el inventario de la U7 (`items`, distractores = errores típicos, nunca dos opciones con el mismo valor, aritmética exacta, cada contexto con su cota) | tareas/tarea-233-generadores-proporcionalidad.md | F0 del reparto de la U7 firmada (ids definitivos y acta `7. Proportionality/inventario-unidad7-revision.md`: qué entra, el método, las cotas) · no en paralelo… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/233-generadores-proporcionalidad/ | LISTA | terminada 18:26Z (25-nov) · commit 568fd85 |
 | 234 | «Caza el error» de la unidad 2 (errores), ejercicio 2 en columnas | tareas/tarea-234-errores-columnas.md | — (fase 1 en `main`, c36041d) | 75 min | ALTO | — | reparto-practicas-u2/salidas/234-errores-columnas/ | LISTA | terminada 12:34Z (22-nov) · commit 31c9710 |
@@ -384,7 +382,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-11-29 19:34Z**: LISTA 238 · PARCIAL 1 (229) · PENDIENTE 2 (231, 232) · REABIERTA 3 (211, 222, 223).
+**Foto a 2026-11-29 19:47Z**: EN CURSO 1 (231) · LISTA 240 · PARCIAL 1 (229) · PENDIENTE 1 (232) · REABIERTA 1 (222).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -402,17 +400,19 @@ apartado 2): los decide la coordinadora.
 
 Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las fichas que lo cambian («Ficheros que toca»).
 
-- `problemas-proporcion` (tarea ?, ?): la publica la 231 (PENDIENTE)
-- `errores7` (tarea ?, ?): la publica la 231 (PENDIENTE)
+- `problemas-proporcion` (tarea ?, ?): la publica la 231 (EN CURSO)
+- `errores7` (tarea ?, ?): la publica la 231 (EN CURSO)
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (447), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (449), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 223 · 2026-11-29 19:39 · s-20261129T193534-f2e2107e · — · — · —
+LISTA · tarea 211 · 2026-11-29 19:38 · s-20261129T193541-6f521366 · — · — · —
 LISTA · tarea 230 · 2026-11-29 19:34 · s-20261129T191622-d89fb023 · 856f47d (reclamo y tablón), d5d32bc (publicación… · docs/practicas-unidad7.md | 19 ++++++++++--------- practicas/_comun/catalogo.js… · —
 LISTA · tarea 221 · 2026-11-29 19:07 · s-20261129T190527-65eece12 · — · — · ≈ 10 min
 LISTA · tarea 216 · 2026-11-29 18:59 · s-20261129T184555-e32c78cd · — · — · —
