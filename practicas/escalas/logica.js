@@ -3,7 +3,7 @@
 // Todo en milímetros enteros: el plano (`pmm`, de 5 en 5) y la realidad (`rmm = pmm · D`). Una escala se aplica a
 // longitudes, nunca a áreas. Los datos se eligen para que la respuesta salga con dos decimales como mucho.
 
-import { cantidad, deTexto, mismoValor, huellaCaso } from '../_comun/proporcion.js';
+import { cantidad, deTexto, mismoValor, huellaCaso, FINO, NBSP } from '../_comun/proporcion.js';
 import { Fraccion } from '../_comun/fracciones.js';
 
 // ─── Objetos y cotas ─────────────────────────────────────────────────────────────────────────────
@@ -43,8 +43,60 @@ const parejas = () => activos().flatMap(o => o.escalas.map(D => ({ o, D })));
 
 // ─── Reserva: casos de la hoja (en claro) y del examen (por huella) ──────────────────────────────
 
-export const CASOS_HOJA = [];
-export const HUELLAS_EXAMEN = new Set([]);
+export const CASOS_HOJA = [
+  { D: 100, pmm: 10 }, // ej. 1 a) 1 cm a 1:100
+  { D: 25000, pmm: 10 }, // ej. 1 b) 1 cm a 1:25 000
+  { D: 100000, pmm: 10 }, // ej. 1 c) 1 cm a 1:100 000
+  { D: 1000000, pmm: 10 }, // ej. 1 d) 1 cm a 1:1 000 000
+  { D: 43, pmm: 10 }, // ej. 1 e) 1 cm a 1:43
+  { D: 200000, pmm: 10 }, // apoyo: 1 cm a 1:200 000
+  { D: 200000, pmm: 35 }, // apoyo: 3,5 cm a 1:200 000
+  { D: 50, pmm: 64 }, // apoyo: pared 3,2 m a 1:50
+  { D: 25000, pmm: 90 }, // ej. 2 a) 9 cm a 1:25 000
+  { D: 100, pmm: 75 }, // ej. 2 b) aula 7,5 cm a 1:100
+  { D: 500000, pmm: 120 }, // ej. 2 c) 12 cm a 1:500 000
+  { D: 87, pmm: 200 }, // ej. 2 d) locomotora 20 cm a 1:87
+  { D: 50, pmm: 68 }, // ej. 3 a) cocina 3,4 m a 1:50
+  { D: 1000000, pmm: 85 }, // ej. 3 b) 85 km a 1:1 000 000
+  { D: 18, pmm: 230 }, // ej. 3 c) coche 4,14 m a 1:18
+  { D: 400000, pmm: 50 }, // ej. 4 a) 5 cm a 1:400 000
+  { D: 50, pmm: 120 }, // ej. 4 c) pared 6 m a 1:50 (Sonia)
+  { D: 750000, pmm: 40 }, // ej. 5 a) 4 cm son 30 km
+  { D: 750000, pmm: 180 }, // ej. 5 a) 18 cm
+  { D: 40, pmm: 40 }, // ej. 5 c) foto, Nerea 4 cm / 1,60 m
+  { D: 40, pmm: 110 }, // ej. 5 c) árbol 11 cm
+  { D: 250000, pmm: 80 }, // ej. 6 a) 8 cm son 20 km
+  { D: 200, pmm: 18 }, // ej. 6 b) pared 3,6 m en 1,8 cm
+];
+export const HUELLAS_EXAMEN = new Set([
+  'o6lkac',
+  'vpdkc',
+  'ih50ck',
+  '1b2ktvo',
+  '1haiypr',
+  '9cv91c',
+  '1t1yhla',
+  '1j3rjkk',
+  'vplfyk',
+  '11t67rs',
+  '1wyztdc',
+  '3oie59',
+  '1m18mw8',
+  'm7n8bh',
+  '1rq3b94',
+  'bn70l0',
+  'q9vigm',
+  '1t1kboc',
+  '1rqly38',
+  '1ruw2tw',
+  'i3y93w',
+  'bp5l58',
+  'u02mfg',
+  '1yf8o84',
+  'hau7rn',
+  'opqm6m',
+  '1euu468',
+]);
 const caso = it => ({ D: it.D, plano: cantidad(new Fraccion(it.pmm, 10), 'cm'), real: cantidad(new Fraccion(it.rmm, 10), 'cm') });
 export function esReservado(it) {
   if (CASOS_HOJA.some(c => c.D === it.D && c.pmm === it.pmm)) return true;
@@ -127,11 +179,11 @@ export function errorAlPlano(it, texto, idioma = 'es') {
 
 // ─── Ejercicio 3: ¿qué escala es? ────────────────────────────────────────────────────────────────
 
-export const escalaTxt = (n, razon = false) => (razon ? `${nTxt(n)} : 1` : `1 : ${nTxt(n)}`);
+export const escalaTxt = (n, razon = false) => (razon ? `${nTxt(n)}${NBSP}:${NBSP}1` : `1${NBSP}:${NBSP}${nTxt(n)}`);
 /** Un natural con espacio fino desde las cinco cifras. */
 export function nTxt(n) {
   const s = String(n);
-  return s.length >= 5 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : s;
+  return s.length >= 5 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, FINO) : s;
 }
 
 export function generarQueEscala(rng) {

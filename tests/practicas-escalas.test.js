@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { crearRng } from '../practicas/_comun/rng.js';
-import { mismoValor, cantidad, deTexto } from '../practicas/_comun/proporcion.js';
+import { mismoValor, cantidad, deTexto, FINO as FINO_REAL } from '../practicas/_comun/proporcion.js';
 import {
   OBJETOS, BANCO_ENCAJA, PLANO_MIN_MM, PLANO_MAX_MM, CASOS_HOJA, HUELLAS_EXAMEN, esReservado, generarBase, claveBase,
   generarARealidad, errorARealidad, generarAlPlano, errorAlPlano, generarQueEscala, generarEncaja, claveEncaja, escalaTxt, dibujoCm,
@@ -19,6 +19,7 @@ const lote = (generar, semilla) => { const rng = crearRng(semilla); return Array
 const sinHtml = s => String(s).replace(/<[^>]+>/g, '');
 const PROHIBIDO = /undefined|NaN|\[object|×|m²|cm²|km²|área|superficie|\barea\b|aproximadamente|approximately|\d\.\d{3}\b|\d,\d{3}\b(?!\d)/i;
 const FINO = ' ';
+const NBSP = '\u00a0';
 const coma = (n, idioma) => { const s = String(n); return idioma === 'es' ? s.replace('.', ',') : s; };
 /** Decimal exacto a partir de mm con BigInt: mm / div con a lo sumo 3 decimales. */
 const aDecimal = (mmv, div, idioma) => {
@@ -172,4 +173,31 @@ test('el ejemplo de la ficha: 7 cm a 1 : 50 son 3,5 m; 600 cm a 1 : 200 son 3 cm
   assert.equal(errorARealidad(it, '35', 'es'), 'salto-de-unidad-de-mas');
   assert.equal(errorARealidad(it, '0,35', 'es'), 'salto-de-unidad-de-menos');
   void cantidad;
+});
+
+test('la hoja 4 y el examen 4 de la U7 no salen en ningún ejercicio (reserva de la 230)', () => {
+  assert.ok(CASOS_HOJA.length > 0 && HUELLAS_EXAMEN.size > 0);
+  for (const [ej, gen, s] of [[1, generarARealidad, 41], [2, generarAlPlano, 42], [3, generarQueEscala, 43]]) {
+    const rng = crearRng(s);
+    for (let k = 0; k < N; k++) assert.ok(!esReservado(gen(rng)), `ej. ${ej}`);
+  }
+});
+
+test('miles con espacio fino, escala sin partirse y «del mapa» / «de la maqueta» según la familia', () => {
+  assert.equal(escalaTxt(50000), `1${NBSP}:${NBSP}50${FINO_REAL}000`);
+  assert.ok(!/\d \d{3}\b/.test(escalaTxt(1000000)));
+  for (const k of ['ej4']) for (const i of IDIOMAS) assert.ok(!/1 200/.test(sinHtml(TX[k].introduccion[i])));
+  for (const [ej, gen, s] of [[1, generarARealidad, 51], [2, generarAlPlano, 52], [3, generarQueEscala, 53]]) {
+    const rng = crearRng(s);
+    for (let k = 0; k < 400; k++) {
+      const it = gen(rng);
+      const x = sinHtml(explicaQueEscala(it, { idioma: 'es' }) + explicaARealidad(it, { idioma: 'es' }) + explicaAlPlano(it, { idioma: 'es' }));
+      if (it.fam !== 'plano') assert.ok(!/1 cm del plano/.test(x), `${ej} ${it.fam}`);
+      if (it.fam === 'mapa') assert.ok(!/de la maqueta/.test(x));
+      assert.ok(!/\d \d{3}\b/.test(x), x);
+    }
+  }
+  const it = { ...generarQueEscala(crearRng(5)), fam: 'maqueta' };
+  assert.match(sinHtml(quePaso('razon-invertida', it, 'es')), /de la maqueta/);
+  assert.match(sinHtml(quePaso('razon-invertida', { ...it, fam: 'mapa' }, 'en')), /on the map/);
 });
