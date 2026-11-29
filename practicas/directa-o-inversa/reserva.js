@@ -68,4 +68,6 @@ export const HUELLAS_RESERVADAS = new Set([
   '1trqg7z', // examen 3
   '28gp4b', // examen 3
   'yrqzbo', // examen 3
+  '114npt0', // repaso del examen 4 (ej. 3, personas y días)
+  'bp0x3q', // repaso del examen 4 (ej. 3, personas y días)
 ]);
