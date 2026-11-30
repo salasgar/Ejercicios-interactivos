@@ -12,11 +12,15 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-11-30T11:18:28Z por s-20261130T111029-ec100d69 al cerrar la 217 (LISTA tras la reabierta del 29-11, commit 36aa815: 2 huellas del repaso del paquete 5 en la reserva; npm test 2873/2873): **retoque de su fila**, no regeneración completa.
+
 Actualizado 2026-11-30T11:07:17Z por s-20261130T105509-3cb23449 al cerrar la 225 (LISTA tras la reabierta del 29-11, commit 8e056f3: reserva de hoja y examen en errores7; npm test 2873/2873): **retoque de su fila**, no regeneración completa.
 
 Actualizado 2026-11-29T20:54Z por s-20261129T204605-b2d8aac9 al cerrar la 214 (LISTA tras la reabierta del 29-11 de las 20:32Z, commit 34c2a35: tres huellas del repaso del paquete 5 en la reserva; npm test 2871/2871): **retoque de su fila**, no regeneración completa.
 
 Actualizado 2026-11-29T20:36Z por s-20261129T194601-24dc7a9d al cerrar PARCIAL la 231 (primera pasada del paquete 5: nada publicado; reabiertas 224 y 225, que no se publican, y 212, 214-222 y 226, que siguen publicadas; npm test 2871/2871; clics 24/24): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (229 y 230 corregidas a mano como en el tablón anterior; 211 y 223 con su nota) (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
+Actualizado 2026-11-30T11:18Z por s-20261130T111100-216a7c1e al cerrar la 216 (LISTA tras la reabierta del 29-11, commit d5caa2d: 11 huellas del repaso del paquete 5 en la reserva; npm test 2873/2873): **retoque de su fila y de la foto**, no regeneración completa.
 
 Actualizado 2026-11-29T20:33Z por s-20261129T202559-04c459ae al cerrar la 222 (LISTA tras la reabierta del 29-11, commit aa2b2fa: opciones de escala de ocho cifras sin partir a 375 px y espacios duros; npm test 2864/2864): **retoque de su fila y de la foto**, no regeneración completa.
 
@@ -353,7 +357,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 213 | Práctica de la unidad 7 «Tablas de proporcionalidad» (tabla-proporcional) | tareas/tarea-213-tabla-proporcional.md | 211 LISTA · mejor con la hoja y el examen de su paquete ya LISTOS en el reparto de la U7 (paquete 1: tareas 06 y 14 de aquel reparto): si existen, excluye sus… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/213-tabla-proporcional/ | LISTA | terminada 15:16Z (28-nov) |
 | 214 | Práctica de la unidad 7 «Problemas de proporcionalidad directa» (regla-de-tres) | tareas/tarea-214-regla-de-tres.md | 211 LISTA · mejor con la hoja y el examen de su paquete ya LISTOS en el reparto de la U7 (paquete 1: tareas 06 y 14 de aquel reparto): si existen, excluye sus… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/214-regla-de-tres/ | LISTA | terminada 20:54Z (29-nov) · commit 34c2a35 |
 | 215 | Práctica de la unidad 7 «Proporcionalidad inversa» (inversa) | tareas/tarea-215-inversa.md | 211 LISTA · **el acta de la 02 de la U7 deja dentro la proporcionalidad inversa** (es punto a decidir: si la quita, esta tarea no se hace y la coordinadora la… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/215-inversa/ | REABIERTA | reabierta 20:32Z (29-nov): `hechos/reabiertas/215--s-20261129T194601-24dc7a9d-revision.md` |
-| 216 | Práctica de la unidad 7 «¿Directa, inversa o ninguna?» (directa-o-inversa) | tareas/tarea-216-directa-o-inversa.md | 211 LISTA · **el acta de la 02 de la U7 deja dentro la proporcionalidad inversa** (es punto a decidir: si la quita, esta tarea no se hace y la coordinadora la… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/216-directa-o-inversa/ | REABIERTA | reabierta 20:32Z (29-nov): `hechos/reabiertas/216--s-20261129T194601-24dc7a9d-revision.md` |
+| 216 | Práctica de la unidad 7 «¿Directa, inversa o ninguna?» (directa-o-inversa) | tareas/tarea-216-directa-o-inversa.md | 211 LISTA · **el acta de la 02 de la U7 deja dentro la proporcionalidad inversa** (es punto a decidir: si la quita, esta tarea no se hace y la coordinadora la… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/216-directa-o-inversa/ | LISTA | terminada 11:18Z (30-nov) · commit d5caa2d |
 | 217 | Práctica de la unidad 7 «Repartos proporcionales» (repartos) | tareas/tarea-217-repartos.md | 211 LISTA · mejor con la hoja y el examen de su paquete ya LISTOS en el reparto de la U7 (paquete 2: tareas 07 y 17): si existen, excluye sus casos desde el pr… | 1 h 30 min | MEDIO | — | reparto-practicas-u2/salidas/217-repartos/ | REABIERTA | reabierta 20:32Z (29-nov): `hechos/reabiertas/217--s-20261129T194601-24dc7a9d-revision.md` |
 | 218 | Práctica de la unidad 7 «Porcentaje, fracción y decimal» (tres-escrituras) | tareas/tarea-218-tres-escrituras.md | 211 LISTA · mejor con la hoja y el examen de su paquete ya LISTOS en el reparto de la U7 (paquete 3: la parte 1 de la hoja 3, tarea 08, y el examen 3, tarea 20… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/218-tres-escrituras/ | REABIERTA | reabierta 20:32Z (29-nov): `hechos/reabiertas/218--s-20261129T194601-24dc7a9d-revision.md` |
 | 219 | Práctica de la unidad 7 «El tanto por ciento de una cantidad» (tanto-por-ciento) | tareas/tarea-219-tanto-por-ciento.md | 211 LISTA · mejor con la hoja y el examen de su paquete ya LISTOS en el reparto de la U7 (paquete 3: la parte 1 de la hoja 3, tarea 08, y el examen 3, tarea 20… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/219-tanto-por-ciento/ | REABIERTA | reabierta 20:32Z (29-nov): `hechos/reabiertas/219--s-20261129T194601-24dc7a9d-revision.md` |
@@ -386,7 +390,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-11-29 20:36Z**: EN CURSO 1 (224) · LISTA 228 · PARCIAL 2 (229, 231) · PENDIENTE 1 (232) · REABIERTA 12 (212, 214, 215, 216, 217, 218, 219, 220, 221, 222, 225, 226).
+**Foto a 2026-11-29 20:36Z**: EN CURSO 1 (224) · LISTA 228 · PARCIAL 2 (229, 231) · PENDIENTE 1 (232) · REABIERTA 11 (212, 214, 215, 217, 218, 219, 220, 221, 222, 225, 226).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -415,6 +419,7 @@ Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 216 · 2026-11-30 11:18 · s-20261130T111100-216a7c1e · d5caa2d · practicas/directa-o-inversa/reserva.js · ≈ 25 min
 PARCIAL · tarea 231 · 2026-11-29 20:35 · s-20261129T194601-24dc7a9d · ff327f7 (reclamo y tablón); ninguno de código; el… · ninguno (catalogo.js y docs/practicas-unidad7.md sin tocar) · 49 min (estimada 1 h)
 LISTA · tarea 222 · 2026-11-29 20:29 · s-20261129T202559-04c459ae · aa2b2fa · — · —
 LISTA · tarea 223 · 2026-11-29 19:39 · s-20261129T193534-f2e2107e · — · — · —
