@@ -99,4 +99,13 @@ export const HUELLAS_RESERVADAS = new Set([
   '1frg6kr', // examen 2 (repaso, problema directo del ej. 4)
   '87ylu3', // examen 2 (repaso, problema directo del ej. 4)
   '1m5jzl2', // examen 2 (repaso, problema directo del ej. 4)
+  'big3pl', // hoja 5, ej. 10 a) (5 entradas por 17,50 €, ¿y 8?)
+  '1kl1p9q', // examen 5 (repaso del tipo test 5 y los finales de la U7)
+  '1pftz9e', // examen 5 (repaso del tipo test 5 y los finales de la U7)
+  'y8b7j5', // examen 5 (repaso del tipo test 5 y los finales de la U7)
+  '1tmue85', // examen 5 (repaso del tipo test 5 y los finales de la U7)
+  '942j0', // examen 5 (repaso del tipo test 5 y los finales de la U7)
+  '185rr2a', // examen 5 (repaso del tipo test 5 y los finales de la U7)
+  '1syqqou', // examen 5 (repaso del tipo test 5 y los finales de la U7)
+  'zlkc2s', // examen 5 (repaso del tipo test 5 y los finales de la U7)
 ]);
