@@ -74,7 +74,7 @@ test('ej. 1: las cinco opciones son distintas y solo una es la buena', () => {
 });
 
 test('la reserva: hay huellas de hojas y exámenes y ningún generador las devuelve', () => {
-  assert.ok(L.CASOS_HOJA.size >= 128 && L.HUELLAS_EXAMEN.size >= 242, `${L.CASOS_HOJA.size} / ${L.HUELLAS_EXAMEN.size}`);
+  assert.ok(L.CASOS_HOJA.size >= 230 && L.HUELLAS_EXAMEN.size >= 511, `${L.CASOS_HOJA.size} / ${L.HUELLAS_EXAMEN.size}`);
   assert.equal(L.esReservado('porcentaje', { p: cantidad(50, '%'), c: cantidad(70) }), true, 'el 50 % de 70 es de la hoja 3');
   for (const [def, semilla] of [[ej1, 21], [ej2, 22], [ej3, 23], [ej4, 24], [ej5, 25]]) {
     for (const item of items(def, semilla, 4000)) {
@@ -240,4 +240,20 @@ test('ej. 5: las cuatro opciones son distintas en los dos idiomas', () => {
 test('los textos de la práctica están en los dos idiomas', () => {
   for (const clave of ['tipo', 'velocidad', 'moneda', 'oferta', 'sentido']) for (const campo of ['nombre', 'detalle', 'introduccion']) for (const idioma of IDIOMAS) assert.ok(X.TX[clave][campo][idioma], `${clave}.${campo}.${idioma}`);
   assert.ok(textosDe('es').idioma);
+});
+
+test('ej. 1: premio-tres no sale (escribe el dinero sin decimales)', () => {
+  for (const item of items(ej1, 41, 4000)) assert.notEqual(item.ctx, 'premio-tres');
+});
+
+test('ej. 2: la explicación pasa el tiempo a horas y no repite «15 min = 15 min»', () => {
+  const rng = crearRng(42);
+  for (let i = 0; i < 400; i++) {
+    const it = L.generarVelocidad(rng);
+    for (const idioma of IDIOMAS) {
+      const pasos = X.pasosVelocidad(it, idioma).join(' | ');
+      assert.ok(!/NaN|undefined/.test(pasos), pasos);
+      if (it.pregunta !== 't') assert.ok(!/^(\d+ min) = \1( |$)/.test(pasos), pasos);
+    }
+  }
 });

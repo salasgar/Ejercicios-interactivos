@@ -56,9 +56,11 @@ const ERROR_VELOCIDAD = {
 export function pasosVelocidad(item, idioma) {
   const d = datosDe(item), n = (c, u) => aTexto(cantidad(c.valor, u), idioma), m = c => numeroATexto(c.valor, idioma);
   const t = tiempoATexto(d.t.valor, idioma);
-  if (item.pregunta === 'd') return [`${t} = ${n(d.t, 'min')}`, `${m(d.v)} · ${m(d.t)} : 60 = ${n(d.d, 'km')}`];
-  if (item.pregunta === 't') return [`${m(d.d)} : ${m(d.v)} · 60 = ${n(d.t, 'min')} = ${t}`];
-  return [`${t} = ${n(d.t, 'min')}`, `${m(d.d)} : ${m(d.t)} · 60 = ${n(d.v, 'km/h')}`];
+  const hn = numeroATexto(d.t.valor.multiplicar(fraccion(1, 60)), idioma), horas = `${hn} h`;
+  const paso1 = t === horas ? [] : [`${t} = ${m(d.t)} : 60 = ${horas}`];
+  if (item.pregunta === 'd') return [...paso1, `${m(d.v)} · ${hn} = ${n(d.d, 'km')}`];
+  if (item.pregunta === 't') return [`${m(d.d)} : ${m(d.v)} · 60 = ${n(d.t, 'min')}${t === n(d.t, 'min') ? '' : ` = ${t}`}`];
+  return [...paso1, `${m(d.d)} : ${hn} = ${n(d.v, 'km/h')}`];
 }
 export const respuestaVelocidad = (item, idioma) => (item.pregunta === 't' ? tiempoATexto(bienVelocidad(item).valor, idioma) : aTexto(bienVelocidad(item), idioma));
 

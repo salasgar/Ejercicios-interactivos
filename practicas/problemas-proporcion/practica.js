@@ -96,7 +96,7 @@ function montarVelocidad(contenedor, item, api) {
     montarEntrada(contenedor, item, api, {
       ...comun,
       campos: [{ etiqueta: '', nombre: tt(TX.velocidad.campoT), sufijo: tt({ es: 'h', en: 'h' }) }, { etiqueta: '', nombre: tt(TX.velocidad.campoMin), sufijo: 'min' }],
-      leer: ([h, m]) => { const a = entero(h), b = entero(m); return a === null || b === null ? null : cantidad(a * 60 + b, 'min'); },
+      leer: ([h, m]) => { const a = h.trim() === '' && m.trim() !== '' ? 0 : entero(h), b = entero(m); return a === null || b === null ? null : cantidad(a * 60 + b, 'min'); },
     });
     return;
   }

@@ -48,7 +48,7 @@ export const muyFuera = (f, [min, max]) => comparar(f, cantidad(max).valor.multi
 
 export const TIPOS = Object.freeze(['directa', 'inversa', 'porcentaje', 'reparto', 'escala']);
 const TIPO_DE_CTX = { directa: 'directa', inversa: 'inversa', porcentaje: 'porcentaje', descuento: 'porcentaje', aumento: 'porcentaje', reparto: 'reparto', escala: 'escala' };
-const SIN_CASILLA = new Set(['refresco']);
+const SIN_CASILLA = new Set(['refresco', 'premio-tres']);
 const IDS_TIPO = Object.fromEntries(TIPOS.map(t => [t, CONTEXTOS.filter(c => TIPO_DE_CTX[c.tipo] === t && !SIN_CASILLA.has(c.id)).map(c => c.id)]));
 
 export const ctxPorId = id => CONTEXTOS.find(c => c.id === id);
