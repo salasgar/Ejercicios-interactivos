@@ -67,6 +67,7 @@ export const CASOS_HOJA = [
   { D: 40, pmm: 110 }, // ej. 5 c) árbol 11 cm
   { D: 250000, pmm: 80 }, // ej. 6 a) 8 cm son 20 km
   { D: 200, pmm: 18 }, // ej. 6 b) pared 3,6 m en 1,8 cm
+  { D: 50000, pmm: 60 }, // hoja 5, ej. 10 e) mapa 1 : 50 000, 6 cm
 ];
 export const HUELLAS_EXAMEN = new Set([
   'o6lkac',
@@ -96,6 +97,10 @@ export const HUELLAS_EXAMEN = new Set([
   'hau7rn',
   'opqm6m',
   '1euu468',
+  '18auzei',
+  'vdx79y',
+  'ek18ma',
+  '1fc5ayc',
 ]);
 const caso = it => ({ D: it.D, plano: cantidad(new Fraccion(it.pmm, 10), 'cm'), real: cantidad(new Fraccion(it.rmm, 10), 'cm') });
 export function esReservado(it) {
