@@ -477,21 +477,30 @@ test('los nombres y los textos están en los dos idiomas', () => {
   }
 });
 
-test('hoja y examen: las listas están vacías hasta que existan y el mecanismo de exclusión funciona', () => {
-  assert.equal(L.CASOS_HOJA.size, 0);
-  assert.equal(L.HUELLAS_EXAMEN.size, 0);
-  const rng = crearRng(95);
-  const primeros = Array.from({ length: 200 }, () => L.generarDonde(rng));
-  const huellas = primeros.map(i => huellaCaso(...L.PLANTILLA_POR_ID[i.plantilla].caso(i.params)));
-  huellas.forEach(h => L.CASOS_HOJA.add(h));
-  try {
-    const rng2 = crearRng(95);
-    for (let i = 0; i < 400; i++) {
-      const x = L.generarDonde(rng2);
-      assert.ok(!L.CASOS_HOJA.has(huellaCaso(...L.PLANTILLA_POR_ID[x.plantilla].caso(x.params))), 'salió un caso reservado');
+test('hoja y examen: la reserva está pegada y ningún ítem lleva la huella de un caso del papel', () => {
+  assert.equal(L.CASOS_HOJA.size, 128);
+  assert.equal(L.HUELLAS_EXAMEN.size, 242);
+  const huella = x => huellaCaso(...L.PLANTILLA_POR_ID[x.plantilla].caso(x.params));
+  for (const [, fn, sem] of GENERADORES) {
+    for (const it of generar(fn, sem + 300)) {
+      const h = huella(it);
+      assert.ok(!L.CASOS_HOJA.has(h) && !L.HUELLAS_EXAMEN.has(h), 'salió un caso del papel');
     }
-  } finally { huellas.forEach(h => L.CASOS_HOJA.delete(h)); }
-  const [tipo, datos] = L.PLANTILLA_POR_ID[primeros[0].plantilla].caso(primeros[0].params);
+  }
+  const rng = crearRng(96);
+  for (let i = 0; i < N; i++) {
+    const x = L.generarDonde(rng);
+    assert.ok(!L.CASOS_HOJA.has(huella(x)) && !L.HUELLAS_EXAMEN.has(huella(x)), 'salió un caso del papel (ej. 1)');
+  }
+});
+
+test('esReservado: una huella añadida a mano excluye ese caso y solo mientras esté', () => {
+  const x = L.generarDonde(crearRng(95));
+  const [tipo, datos] = L.PLANTILLA_POR_ID[x.plantilla].caso(x.params);
+  const h = huellaCaso(tipo, datos);
+  assert.equal(L.esReservado(tipo, datos), false);
+  L.CASOS_HOJA.add(h);
+  try { assert.equal(L.esReservado(tipo, datos), true); } finally { L.CASOS_HOJA.delete(h); }
   assert.equal(L.esReservado(tipo, datos), false);
 });
 

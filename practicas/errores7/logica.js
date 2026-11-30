@@ -10,9 +10,9 @@
 // Ítem del ej. 1 (en columnas, JL 22-11): { tipo: 'donde', plantilla (la base de la familia), familia, params,
 //         enunciado: {es, en}, columnas: [{ ruta, lineas, falsa, error, porque, corregida }], preguntas, solucion }.
 //
-// Casos de la hoja y del examen: CASOS_HOJA y HUELLAS_EXAMEN están vacíos porque a 19-11-2026 no existen aún las
-// hojas ni los exámenes de la unidad 7 (la tarea 231 los coteja y los rellena). Todos los generadores ya
-// consultan `esReservado`, así que rellenarlos basta.
+// Casos de la hoja y del examen: CASOS_HOJA (128, de las hojas 1-5) y HUELLAS_EXAMEN (242, de los exámenes 1-4, el
+// tipo test 5 y los finales) los rellenó la reabierta del 29-11-2026 (nota `s-20261129T194601-24dc7a9d-reserva-errores7`).
+// Todos los generadores consultan `esReservado`.
 
 import {
   cantidad, mismoValor, aTexto, numeroATexto, leerCantidad, ERRORES_TIPICOS as E, huellaCaso,
@@ -31,10 +31,47 @@ const CM = d => C(fraccion(Math.round(d * 2), 2), 'cm');
 
 // ─── Casos que no se pueden repetir ───────────────────────────────────────────
 
-/** Claves de `huellaCaso` en claro de las hojas de la unidad 7 (vacío hasta que existan; lo rellena la tarea 231). */
-export const CASOS_HOJA = new Set();
-/** Huellas (FNV-1a) de los exámenes de la unidad 7 (vacío hasta que existan; lo rellena la tarea 231). */
-export const HUELLAS_EXAMEN = new Set();
+/** Huellas (`huellaCaso`) de los casos de las hojas de la unidad 7 (hojas 1-5). */
+export const CASOS_HOJA = new Set([
+  'm9vn5k', '1sik6jb', '3g3uqi', '1jxk47z', 'buy0xa', 'gbvoa1', '10qpdhn', '1597wyo', 'iuo1x7', 'tjror5', 'sexm73',
+  'p8c5ic', 'r3fu4y', 'e37bsg', '1j2zd62', '1gtnwcm', '14bi1oe', '10vjftd', '1cevzq2', '1qwtaim', '9bh4vf', '2yuc31',
+  'glm2on', '1vkyww2', '1e9dre8', 'jqx56z', 'ekp3u4', 'ns8479', 'eqsw3l', '5k9xqv', 'h7tqsn', 'kkk13b', 'adyrd',
+  '158exxy', 'ocjky8', '1mkqsfd', '1d671w1', 'yyh1ji', 'npmgzv', '1ykkzwn', 'd69usc', 'wsal08', 'nyee3h', 'ob8ceq',
+  'gvynee', '9r747f', '1awsfzw', '1a4hytm', 'pyayoo', 'qbvlpd', '1lc6g3z', 'zyysjp', 'zhpo8c', '1n93vqu', '1c0pcio',
+  'wibs3o', 'lx9vt0', 'wl589f', 'rp99bx', 'pamlg', '1nq15zn', '1ujbgas', '1ugzr38', 'fjptc5', '199wp4v', '1epbxya',
+  'vbe6ka', '19bqf15', '1064rb1', '1xa89su', '15yuy7c', 'vz70li', 'w20knr', '1hy3036', 'uycx1t', '1mwhbt9',
+  '1urb1kc', '1vauvtt', '1bjyo8o', '62c76t', '8n64fe', 'jer1cb', 'u1jap6', '1vky5yg', 'vrnusw', 'ktrybo', 'obscjs',
+  '1387lfw', '108u5qb', 'bgs22o', '15fi5qg', '16vdfns', 'm0fbzu', '198bvm2', 'p63min', '15t6h3a', '1ocbvw8',
+  '1vbff1q', 'nk2t1h', '1gz4kmi', '5jbvtq', 'ydcfmj', '1e3nlzu', '1yczwk4', '1icvb3', 'fqwgqp', '9an9eq', 'qmmvmn',
+  '14d5bhd', '1e5ynzg', 'w29buv', '10nv0ti', '1xi1yuw', '1bty9xn', 'tq4et3', 'ut1twt', 'ck6b35', '1egvkbw',
+  '11dv906', 'hkn6ug', '1tm7hfp', '1s20wa4', 'gqdvxa', '1g4eit2', '1nhnzqx', 'eadkbh', '95uctm', '1h8xtbm',
+]);
+/** Huellas (FNV-1a) de los casos de los exámenes de la unidad 7 (nunca el caso en claro). */
+export const HUELLAS_EXAMEN = new Set([
+  'bhfpa3', 'cnfao', 'pkvfab', '1xjjm1v', 'q57w5d', '2p1gja', '6f2bz4', '19xgvb8', 'd3janr', '1nl5bm0', 'g2cyd5',
+  'jrtghl', 'xok9jb', 'o5cm06', '13yp3ds', 'ewj1cc', 'od0ns1', '1pir3cm', '15t5hv3', 'fvn4w7', '16fv7qh', '1x0azty',
+  '10k37fq', '13r5mna', '1wov7b4', '17rs1qz', 'vca5c5', '17n25ok', '1o0mt1p', 'w3mkxs', '1jpy20p', 'rxa4ig',
+  '9orb7t', '1j7r988', '1lmq337', '1u8gzqf', 'tsj31f', '1e3mzwh', 'ol5h1n', '1j3m38w', '14uj8ap', 'axeli7',
+  '1yvkscn', 'cyzo09', 'tw0l9t', 'vk1cxm', '1aqzl74', '1aqem05', '1ingcn3', 'l31l5y', 'ngqsx5', '1854ovh', '15snxix',
+  'hngqjt', 'u9vh7i', '1fd5crk', 'w0i3v5', 'sgc8b7', 'zhjhp8', '1k0ll5s', '1oe0j1q', '8iejzc', '1hmk61a', '1pu0aaw',
+  'chztrt', 'spl3hw', '15lfvv', '1tg2tq8', '1jx1zrq', '1hkf18p', '1i65r2w', '18qj00q', '1agovag', 'fg6jlb',
+  '1eej52j', '1v1mzgp', '1wq8w0n', '1e478s6', 'lzj9ie', 'hqbeav', '1e6w0z2', '1kwtmfp', '1ds0jvb', '154b9r0',
+  '1x5ay53', 'fpihw4', '1g6ggwx', '1bmurvq', 'dushjf', 'qzpmw0', '19xjoaj', 's807ey', '1cyqk8n', 'qykwc2', 'ddvt8e',
+  '3iaqsj', '116cx8o', 'd7vfil', 'pmll25', 'tihklq', '15txc6p', '1t66qxo', 'g27o1z', 'zvwzi8', 'kh7s6o', '2u8jpz',
+  '1t9sltw', '1eqq1oz', '6co7jd', '1xtlp50', 'c1m4vm', '28jgh5', '15sbf43', 'di5mq0', 'm8gc75', '27qfb2', '1pbfhi7',
+  '1ho5xgo', '1ldc2k6', 'ye7xl1', 'lcsrtl', 'v6z2ca', '1y1wm0q', '6i03xz', '1dx7njk', 'sdij1d', 'lusc1h', '15v4ypc',
+  'iiwxw1', '1s5o5sz', '1kl65iu', 'c6fsu5', 'y8rk9t', 'ybnrwe', 'zwvzmi', '119xv9t', '1bat68j', '1gtdh1k', 'nolng',
+  'mraloj', '1dqa1oa', 'hbg14o', '1yxmt8s', 'ktrybo', 'bmnxpk', '1387lfw', '1ha8ycx', 'hiiske', '1dow0pi', '14q9v9x',
+  '1b1q70q', '1nzldnx', '13b3d7p', 'muxduv', 'lbk7n8', '9r2dfi', '1e4zazk', 'q9zyeu', 'l7ctqj', 'd82row', 'q2mda',
+  '108u5qb', 'es99l0', 'vrnusw', '1bl6ufg', 'flwa1r', 'x63zo3', 'mnf08t', 'g0w2fo', '9ql2zx', 'pyiga7', '1vnp82d',
+  '17yo3n', 'a3dg5h', '1fwjhx5', 'pbdzl', 'w8r6o6', 'paigkm', 'gktfzt', 'rd4xzs', '1eebuz9', '1bjyo8o', '10nv0ti',
+  '1l68xuk', '1z0c4wq', '1y2w89s', '1i5d8mc', '13h8t2d', '1bpm9yg', '19znw7o', '146o8l8', '1jvdtfr', '14xth4p',
+  'sslxri', '1yl23eo', '1f3tl6n', 're3ta', 'lyq7r8', 'xw6luw', '1kzq09u', '12t7d8r', '14ootq', '1tk2v3b', '1omog63',
+  'lx2clw', 'bj3htn', '5qfxlp', '1t37fiz', 'g0zapb', 'mc6pyf', 'm823d4', '1n6swzx', 'qhb5x5', '1598a3i', 'y52oo',
+  '1pujnzy', '1hka1dr', '1x7o3hs', '12t859t', '1atbsv7', '1brc17x', 'hi49pi', 'opqs8t', '1r9d89t', 'yqf243',
+  '14kd4za', '1iu9rzp', '1fdybxs', '1sole4p', '1wrbtzm', 'dqx7qh', 'lm27uw', 'd79c6v', '87717g', '1836in7', '8tt0el',
+  '1t3xj5z', 'rzfimk', 'q4f1gz', '1ll6xss', 'wwtrue', 'rd7gyp',
+]);
 export const esReservado = (tipo, datos) => CASOS_HOJA.has(huellaCaso(tipo, datos)) || HUELLAS_EXAMEN.has(huellaCaso(tipo, datos));
 
 // ─── Plantillas ────────────────────────────────────────────────────────────────
