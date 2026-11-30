@@ -51,4 +51,17 @@ export const HUELLAS_RESERVADAS = new Set([
   'etxanm', 'fechz6', 'k116u4', 'm5abx6', 'mckid1', 'me5lm0', 'okhw29', 'pr2mlg',
   'qh1b3o', 'u4qiwu', 'v5jn6b', 'vjdgue', 'w72dqp', 'xwvf6h',
   '1jbbnpu', 'p1z2g3', '1mxlt1g', '9exycq', 'xql5mx', 'tls3tw', '1pwtyuv', 'lavv1', // repaso del examen 4
+  '6ksrw1', // hoja 5, ej. 8 a) 3 % de 600
+  '1bgb7df', // hoja 5, apoyo de «Money» 3 % de 800
+  '1o5ih92', // hoja 5, ej. 15 a) 60 % de 300
+  '1d0rg9e', // hoja 5, ej. 13 25 % de 40
+  'hq3azg', // hoja 5, ej. 15 b) 28 % de 300
+  '1d43zfl', // hoja 5, ej. 10 c) 15 % de 320
+  '15axnmv', // hoja 5, ej. 15 c) 20 % de 35
+  '1dhle9d', // hoja 5, ej. 12 d) 40 % de 25
+  'xttmx9', '3uigpg', '17yxia1', 'afaebe', '1ag12u1', '10r5bud', 'r8uxdl', 'yavm7t', // examen 5 y finales de la U7
+  '16re8kx', 'h3ec1j', 'sw2i58', '1w69xgg', 'vl0gpu', '1g60yna', '18o9lfq', 'h81iu8',
+  '18cnnkc', '1xkzfea', 'cf3ef6', '15ni2a2', 't0jz8k', 'kea6kk', 'hy2ea6', '1jaqpwp',
+  '11m2oor', '1dh2o9y', 'v3u2cr', '1td7z71', '1icusph', '7epvgw', '1cikvkb', 'ises1y',
+  'jit7ld', 'pb04b1',
 ]);
