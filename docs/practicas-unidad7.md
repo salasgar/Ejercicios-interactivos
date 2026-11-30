@@ -173,13 +173,14 @@ escribe la tarea que la publica (227-231), al revisarla; hasta entonces, su ENTR
 | 3 | `descuentos` | 93 | 221 | En dos pasos · En un paso · El IVA · ¿Qué piden? · Caza el error | descuentos 10-70 % (los del acta), subidas de cuotas 5-20 %, el IVA real de cada producto (4, 10 o 21 %); precios de la tabla de la U5 (ropa, móvil 80-1200 €, bici 100-600 €, libro, fruta, cine, menú, tren); todo exacto al céntimo |
 | 4 | `escalas` | 94 | 222 | Del plano a la realidad · De la realidad al plano · ¿Qué escala es? · ¿Qué escala le va? | plano de 0,5 a 30 cm (en mm enteros, de 5 en 5); planos 1 : 50, 1 : 100 y 1 : 200 (paredes y pasillos de 2-10 m, cocina 2-6 m); mapas de 1 : 25 000 a 1 : 1 000 000 (pueblos 1-60 km, ciudades 20-300 km, ruta 1-25 km); maquetas 1 : 18, 1 : 24 y 1 : 43 (coche 3,5-5 m) y 1 : 87 (vagón 15-27 m); en «¿Qué escala le va?», el dibujo bueno de 5 a 30 cm y los otros por debajo de 1 cm o por encima de 60 cm; nunca una escala sobre un área |
 | 4 | `unidades` | 95 | 223 | Longitud · Masa y capacidad · Horas y minutos · Complejo e incomplejo · ¿Qué unidad? | 1-3 saltos de la escalera, dato con 0-2 decimales, resultado de 0,01 a 9999 con tres decimales como mucho; la tonelada y las no nucleares (dam, hm, dag, hg, daL, hL); horas en cuartos, medias y tres cuartos (acta, punto o); la parte pequeña de una forma compleja, menor que un salto; en «¿Qué unidad?», un banco de 24 casos con su intervalo creíble y las falsas fuera de lo/5 a 5·hi; sin superficie ni volumen (acta, punto n) |
-| 5 | `problemas-proporcion` | 96 | 224 | (la 231) | |
-| toda | `errores7` | 97 | 225 | (la 231) | |
+| 5 | `problemas-proporcion` | 96 | 224 | ¿Qué tipo de problema es? · Velocidad · Cambio de moneda · La mejor oferta · ¿Tiene sentido? (**sin publicar**: reabierta de la 231 del 30-11) | velocidad a pie 3-6 km/h, corriendo 8-12, en bici 10-25, en coche 60-120, en tren 80-300, con el tiempo de 15 en 15 min y la distancia con un decimal como mucho; cambio de 1,05-1,30 dólares o 0,80-0,95 libras por euro, de 10 a 500 € y exacto al céntimo; ofertas con el precio por unidad del caro como mucho un 30 % sobre el barato y el envase hasta 30,00 €; en «¿Tiene sentido?», autobuses de 40-50 plazas (100-400 alumnos), coches de 4-5 (10-40 personas) y cajas de 10-20 (25-195 rotuladores), y lo absurdo, fuera de la cota del contexto por un factor de 10 o más |
+| toda | `errores7` | 97 | 225 | ¿Dónde está el error? (columnas) · ¿Qué error es? · Corrígelo | precios de 30 a 150 € con artículos creíbles; porcentajes del 2 al 80 % con cantidades que dan un resultado exacto; escalas de 1 : 10 000 a 1 : 200 000, con 2-15 cm en el plano y la distancia real hasta 30 km; ningún error de superficie (el acta la deja para la U8) |
 | toda | `leelo7` | 98 | 226 | La palabra · Léelo · La consigna · Completa | cada ítem sale desde el lunes de su paquete (`PAQUETES_DESDE`); el consejo del «No lo sé» no nombra nada de un paquete posterior; el dinero en euros con dos decimales |
 
-**Publicadas** (a 2026-11-29): `razones` y `leelo7` (tarea 227); `tabla-proporcional`, `regla-de-tres`, `directa-o-inversa`,
+**Publicadas** (a 2026-11-30): `razones` y `leelo7` (tarea 227); `tabla-proporcional`, `regla-de-tres`, `directa-o-inversa`,
 `repartos` e `inversa` (tarea 228); `tres-escrituras`, `tanto-por-ciento`, `que-porcentaje` y `descuentos` (tarea 230, segunda pasada del
-paquete 3); `escalas` y `unidades` (tarea 230, segunda pasada del paquete 4). `leelo7` es de toda la unidad, pero filtra por fecha: el 1-3 solo enseña lo de las sesiones 1-3, y cada
+paquete 3); `escalas` y `unidades` (tarea 230, segunda pasada del paquete 4); `errores7` (tarea 231, segunda pasada del paquete 5).
+**Sin publicar**: `problemas-proporcion` (reabierta de la 231 del 30-11; la publica una tercera pasada). `leelo7` es de toda la unidad, pero filtra por fecha: el 1-3 solo enseña lo de las sesiones 1-3, y cada
 paquete se abre su lunes. `tabla-proporcional` y `regla-de-tres` se quedaron sin publicar en la 227 por casos de la hoja 1 y del
 examen 1, y las tres del paquete 2 y las del paquete 1 se cotejaron después contra la hoja 2 y el examen 2 (también su repaso del
 paquete 1): todas reservan esos casos por huella (`reserva.js` de cada práctica). `inversa` se quedó sin publicar por un caso del
@@ -201,6 +202,15 @@ publicadas y solo tienen que añadir esas huellas (antes del lun 1-3). La segund
 las reabiertas cerradas: las dos, sin casos de la hoja 4 ni del examen 4 (salvo ¼, ½ y ¾ de hora, a propósito), y el repaso del examen 4, fuera
 de todo lo publicado; se publicaron las dos, cada una con una reabierta que no la retira (antes del lun 1-3): en `escalas`, las opciones de
 ocho cifras o más se parten a mitad del número a 375 px; en `unidades`, «there are 1» / «hay 1» en el porqué de los saltos.
+
+**Paquete 5** (tarea 231, primera pasada del 29-11): `problemas-proporcion` y `errores7` se escribieron el 19-11, antes del acta y del papel.
+`problemas-proporcion` no tenía la velocidad, el cambio de moneda ni la casilla «inversa», y `errores7` sacaba casos de las hojas y de los
+exámenes: se reabrieron las dos. El tipo test 5, los finales y el repaso de la hoja 5 son de toda la unidad y sacaban casos en diez
+prácticas ya publicadas de los paquetes 1-4, que siguieron publicadas y pegaron su reserva (y `leelo7`, el vocabulario del paquete 5). La
+segunda pasada (30-11), con todas esas reabiertas cerradas salvo la de `descuentos`, en curso: `errores7`, sin casos del papel ni fallos de
+la regla de oro, **se publicó**; `problemas-proporcion`, ya con los cinco ejercicios del acta y bien en todo lo demás, sigue sacando casos
+del papel en «¿Qué tipo?» y en «¿Tiene sentido?» (repartos con la razón en el otro orden, inversas con el tiempo en otra unidad y las
+respuestas de la pregunta U7-5A-06 del examen 5): **reabierta otra vez, con la lista calculada**, y no se publica hasta una tercera pasada.
 
 ## 7. Qué práctica cubre qué destreza de la unidad 7
 

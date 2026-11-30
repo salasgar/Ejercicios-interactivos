@@ -153,7 +153,7 @@ export const CATALOGO = [
   { id: 94, slug: 'escalas', ruta: 'escalas/', unidad: 7, nombre: { es: 'Escalas', en: 'Scales' }, nEjercicios: 4, disponible: true },
   { id: 95, slug: 'unidades', ruta: 'unidades/', unidad: 7, nombre: { es: 'Cambia de unidad', en: 'Converting units' }, nEjercicios: 5, disponible: true },
   { id: 96, slug: 'problemas-proporcion', ruta: 'problemas-proporcion/', unidad: 7, nombre: { es: 'Problemas de toda la unidad', en: 'Mixed problems' }, nEjercicios: 5, disponible: false },
-  { id: 97, slug: 'errores7', ruta: 'errores7/', unidad: 7, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 3, disponible: false },
+  { id: 97, slug: 'errores7', ruta: 'errores7/', unidad: 7, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 3, disponible: true },
   { id: 98, slug: 'leelo7', ruta: 'leelo7/', unidad: 7, nombre: { es: 'Léelo en inglés', en: 'Say it in English' }, nEjercicios: 4, disponible: true },
   // La plantilla es el ejemplo del contrato: funciona, pero no sale en la portada.
   { id: 31, slug: 'plantilla', ruta: 'plantilla/', unidad: null, nombre: { es: 'Práctica de plantilla', en: 'Template practice' }, nEjercicios: 2, disponible: true },
