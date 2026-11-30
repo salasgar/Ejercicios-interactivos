@@ -31,7 +31,7 @@ export const enCota = (ctx, v) => Number.isInteger(v) && v >= CONTEXTOS[ctx].min
 export const ERRORES_PROPIOS = {
   'suma-sin-signo': { nombre: { es: 'Ha sumado los números sin tener en cuenta su signo', en: 'Added the numbers without looking at their signs' } },
   'resta-en-vez-de-suma': { nombre: { es: 'Ha restado la variación en vez de sumarla (o al revés)', en: 'Subtracted the change instead of adding it (or the other way round)' } },
-  'verbo-equivocado': { nombre: { es: 'Ha puesto el signo contrario a uno de los verbos', en: 'Used the opposite sign for one of the verbs' } },
+  'verbo-equivocado': { nombre: { es: 'Ha puesto el signo contrario a uno de los verbos o a los dos', en: 'Used the opposite sign for one of the verbs, or for both' } },
   'año-cero': { nombre: { es: 'Ha restado sin quitar 1 al cruzar de a. C. a d. C. (no hubo año 0)', en: 'Subtracted without taking 1 away when crossing from BC to AD (there was no year 0)' } },
   'operacion-equivocada': { nombre: { es: 'Ha elegido otra operación', en: 'Chose a different operation' } },
 };
@@ -50,18 +50,24 @@ export const valorTerminos = lista => lista.reduce((s, t) => s + t, 0);
 
 // ─── Ejercicio 1: ¿cuánto ha cambiado? ─────────────────────────────────────────
 
+/**
+ * Cuatro frases (Juan Luis, 2026-11-30): sube o baja × las dos cantidades que salen de los valores sin signo,
+ * su diferencia y su suma. De −4 a 5: ha subido 9, ha bajado 9, ha subido 1 y ha bajado 1.
+ */
 export function generarCambio(rng) {
   const ctx = rng.elegir(IDS), c = CONTEXTOS[ctx];
   let i, f;
   do {
     i = mult(rng, c.min, c.max, c.paso); f = mult(rng, c.min, c.max, c.paso);
-  } while (!i || !f || i === f || i === -f || abs(f - i) > c.maxVar);   // i = −f: no hay tercera frase distinta
+  } while (!i || !f || i === f || i === -f || abs(f - i) > c.maxVar);   // i = −f: la otra cantidad sería 0
   const v = f - i, dir = v > 0 ? 'sube' : 'baja', k = abs(v);
   const otra = dir === 'sube' ? 'baja' : 'sube';
-  // Con los dos del mismo signo falla `suma-sin-signo`; con signos distintos, `diferencia-sin-signo`: siempre hay uno.
+  // Con los dos del mismo signo, k es la diferencia y la otra cantidad es la suma; con signos distintos, al revés.
   const dif = abs(abs(i) - abs(f)), suma = abs(i) + abs(f);
-  const tercera = dif > 0 && dif !== k ? { dir, k: dif, error: 'diferencia-sin-signo' } : { dir, k: suma, error: 'suma-sin-signo' };
-  const opciones = rng.barajar([{ dir, k, error: null }, { dir: otra, k, error: 'inicial-menos-final' }, tercera]);
+  const mal = dif !== k ? { k: dif, error: 'diferencia-sin-signo' } : { k: suma, error: 'suma-sin-signo' };
+  const opciones = rng.barajar([
+    { dir, k, error: null }, { dir: otra, k, error: 'inicial-menos-final' }, { dir, ...mal }, { dir: otra, ...mal },
+  ]);
   return { tipo: 'cambio', ctx, i, f, v, opciones, solucion: opciones.findIndex(o => o.error === null) };
 }
 
@@ -161,6 +167,7 @@ export function errorAnios({ era, a, b, d }, escrito) {
 }
 
 // ─── Ejercicio 5: del enunciado a la cuenta ────────────────────────────────────
+// Cuatro cuentas: en las cadenas, los dos signos posibles de cada verbo; en los demás, dos operaciones × dos signos.
 
 /** Contextos de los problemas de producto y cociente: `d` (cambio por unidad), `n` (cuántas) y tope del total. */
 export const PRODUCTO = {
@@ -177,10 +184,10 @@ function cadena(rng) {
     const s = mult(rng, c.min, c.max, c.paso);
     const t2 = signado(rng, 1, tope, c.paso), t3 = signado(rng, 1, tope, c.paso);
     const parcial = s + t2, r = parcial + t3;
+    if (t2 === -t3) continue;   // con los dos signos cambiados saldría lo mismo
     if (!s || !r || ![s, parcial, r].every(v => enCota(ctx, v))) continue;
     const lista = [s, t2, t3];
-    const candidatas = [[s, -t2, t3], [s, t2, -t3], [s, -t2, -t3]].filter(l => valorTerminos(l) !== r);
-    const malas = rng.barajar(candidatas).slice(0, 2).map(l => ({ texto: terminos(l), error: 'verbo-equivocado' }));
+    const malas = [[s, -t2, t3], [s, t2, -t3], [s, -t2, -t3]].map(l => ({ texto: terminos(l), error: 'verbo-equivocado' }));
     const opciones = rng.barajar([{ texto: terminos(lista), error: null }, ...malas]);
     return { tipo: 'cadena', ctx, terminos: lista, opciones, solucion: opciones.findIndex(o => o.error === null), r };
   }
@@ -192,11 +199,12 @@ function producto(rng) {
     const m = rng.entero(...p.d), n = rng.entero(...p.n);
     if (m * n > p.total) continue;
     const c = rng.azar() < 0.7 ? -m : m, r = n * c;
-    const suma = n + c !== r ? `${n} + ${fmtPar(c)}` : `${n} − ${fmtPar(c)}`;
+    if (n + c === r) continue;   // 2 · 2 = 2 + 2
     const opciones = rng.barajar([
       { texto: `${n} · ${fmtPar(c)}`, error: null },
       { texto: `${n} · ${fmtPar(-c)}`, error: 'signo-cambiado' },
-      { texto: suma, error: 'operacion-equivocada' },
+      { texto: `${n} + ${fmtPar(c)}`, error: 'operacion-equivocada' },
+      { texto: `${n} + ${fmtPar(-c)}`, error: 'operacion-equivocada' },
     ]);
     return { tipo: 'producto', ctx, n, c, opciones, solucion: opciones.findIndex(o => o.error === null), r };
   }
@@ -212,6 +220,7 @@ function cociente(rng) {
       { texto: `${fmt(total)} : ${n}`, error: null },
       { texto: `${fmt(-total)} : ${n}`, error: 'signo-cambiado' },
       { texto: `${fmt(total)} · ${n}`, error: 'operacion-equivocada' },
+      { texto: `${fmt(-total)} · ${n}`, error: 'operacion-equivocada' },
     ]);
     return { tipo: 'cociente', ctx, n, total, c, opciones, solucion: opciones.findIndex(o => o.error === null), r: c };
   }

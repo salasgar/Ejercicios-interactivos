@@ -23,7 +23,7 @@ test('contextos: cotas coherentes y enCota', () => {
   }
 });
 
-test('ejercicio 1: dentro de la cota, nunca variación 0, la frase buena concuerda con el signo y las otras dos son errores con nombre', () => {
+test('ejercicio 1: dentro de la cota, nunca variación 0, cuatro frases (sube o baja × dos cantidades), una buena y tres errores con nombre', () => {
   const vistos = new Set();
   for (const item of generar(L.generarCambio)) {
     const c = L.CONTEXTOS[item.ctx];
@@ -31,8 +31,10 @@ test('ejercicio 1: dentro de la cota, nunca variación 0, la frase buena concuer
     for (const x of [item.i, item.f]) assert.ok(L.enCota(item.ctx, x) && x !== 0 && x % c.paso === 0, `${item.ctx}: ${x}`);
     assert.equal(item.v, item.f - item.i);
     assert.ok(item.v !== 0 && Math.abs(item.v) <= c.maxVar);
-    assert.equal(item.opciones.length, 3);
-    assert.equal(new Set(item.opciones.map(o => `${o.dir}|${o.k}`)).size, 3, 'frases repetidas');
+    const cantidades = [Math.abs(Math.abs(item.i) - Math.abs(item.f)), Math.abs(item.i) + Math.abs(item.f)];
+    assert.deepEqual(item.opciones.map(o => `${o.dir}|${o.k}`).sort(),
+      ['sube', 'baja'].flatMap(dir => cantidades.map(k => `${dir}|${k}`)).sort());
+    assert.equal(new Set(item.opciones.map(o => `${o.dir}|${o.k}`)).size, 4, 'frases repetidas');
     const buenas = item.opciones.filter(o => o.error === null);
     assert.equal(buenas.length, 1);
     assert.equal(item.opciones[item.solucion], buenas[0]);
@@ -45,6 +47,23 @@ test('ejercicio 1: dentro de la cota, nunca variación 0, la frase buena concuer
     }
   }
   assert.deepEqual([...vistos].sort(), [...L.IDS].sort());
+});
+
+test('ejercicio 1: de −4 a 5 °C salen las cuatro frases que pidió Juan Luis (subir o bajar, 1 o 9 grados)', () => {
+  // Se busca en más ítems que N: el caso exacto es raro.
+  const rng = crearRng(5);
+  let item;
+  for (let n = 0; n < 200000; n++) {
+    item = L.generarCambio(rng);
+    if (item.ctx === 'temperatura' && item.i === -4 && item.f === 5) break;
+  }
+  assert.deepEqual([item.ctx, item.i, item.f], ['temperatura', -4, 5]);
+  const frase = o => txt('es').cambio.frase(item.ctx, o.dir, o.k);
+  assert.deepEqual(item.opciones.map(frase).sort(), [
+    'La temperatura ha bajado 1 grado.', 'La temperatura ha bajado 9 grados.',
+    'La temperatura ha subido 1 grado.', 'La temperatura ha subido 9 grados.',
+  ]);
+  assert.equal(frase(item.opciones[item.solucion]), 'La temperatura ha subido 9 grados.');
 });
 
 test('ejercicio 2: el mayor menos el menor, siempre positivo, con cada par en su rango', () => {
@@ -154,8 +173,8 @@ test('ejercicio 5: la cuenta buena vale el resultado, las malas no, y un tercio 
   const por = {};
   for (const item of generar(L.generarCuenta)) {
     por[item.tipo] = (por[item.tipo] ?? 0) + 1;
-    assert.equal(item.opciones.length, 3);
-    assert.equal(new Set(item.opciones.map(o => o.texto)).size, 3);
+    assert.equal(item.opciones.length, 4);
+    assert.equal(new Set(item.opciones.map(o => o.texto)).size, 4);
     const buena = item.opciones[item.solucion];
     assert.equal(buena.error, null);
     assert.equal(js(buena.texto), item.r, buena.texto);
