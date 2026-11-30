@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-11-30T12:13:11Z por s-20261130T121005-2daa3f07 al cerrar la 224 (LISTA tras la reabierta del 30-11, commit 567462e: 77 huellas en la reserva, premio-tres fuera del ej. 1, horas vacías = 0 y explicación del ej. 2 en horas; npm test 2880/2880): **retoque de su fila**, no regeneración completa.
+
 Actualizado 2026-11-30T12:07:08Z por s-20261130T115033-be2bb1f9 al cerrar PARCIAL la 231 (segunda pasada del paquete 5: errores7 publicada en 9d6faca; problemas-proporcion reabierta, 224 REABIERTA; npm test 2878/2878; clics 32/32): **retoque de sus filas (224 y 231), de «Prácticas sin publicar» y del registro**, no regeneración completa (la 221 sigue con reclamo vivo en el árbol).
 
 Actualizado 2026-11-30T11:51:39Z por s-20261130T115033-be2bb1f9 al reclamar la 231 (segunda pasada del paquete 5: 224 y 225 LISTAS; la 221 sigue EN CURSO en `practicas/descuentos/`): **retoque de su fila**, no regeneración completa (hay otra sesión en el árbol).
@@ -379,7 +381,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 221 | Práctica de la unidad 7 «Descuentos y aumentos» (descuentos) | tareas/tarea-221-descuentos.md | 211 LISTA · mejor con la hoja y el examen de su paquete ya LISTOS en el reparto de la U7 (paquete 3: la parte 2 de la hoja 3, tarea 09, y el examen 3, tarea 20… | 1 h 30 min | MEDIO | — | reparto-practicas-u2/salidas/221-descuentos/ | REABIERTA | reabierta 20:32Z (29-nov): `hechos/reabiertas/221--s-20261129T194601-24dc7a9d-revision.md` |
 | 222 | Práctica de la unidad 7 «Escalas» (escalas) | tareas/tarea-222-escalas.md | 211 LISTA · mejor con la hoja y el examen de su paquete ya LISTOS en el reparto de la U7 (paquete 4: tareas 10 y 23 de aquel reparto): si existen, excluye sus… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/222-escalas/ | LISTA | terminada 11:44Z (30-nov) · commit bd61952 |
 | 223 | Práctica de la unidad 7 «Cambia de unidad» (unidades) | tareas/tarea-223-unidades.md | 211 LISTA · **solo si el acta de la 02 de la U7 (`/Users/salasgar/Library/Mobile Documents/com~apple~CloudDocs/ex Dropbox/mat/1º ESO/apuntes-1eso-bilingue/7. P… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/223-unidades/ | LISTA | terminada 19:39Z (29-nov) · commit bc6399d |
-| 224 | Práctica de la unidad 7 «Problemas de toda la unidad» (problemas-proporcion) | tareas/tarea-224-problemas-proporcion.md | 211 LISTA · mejor con la hoja y el examen de su paquete ya LISTOS en el reparto de la U7 (paquete 5: tareas 11 y 26 de aquel reparto, la hoja 5 y el tipo test… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/224-problemas-proporcion/ | REABIERTA | reabierta 12:06Z (30-nov) por s-20261130T115033-be2bb1f9 (231, segunda pasada): faltan 77 huellas en la reserva (nota s-20261130T115033-be2bb1f9-reserva-problemas-proporcion.md) y el dinero de premio-tres; MEDIO ~30 min; NO SE PUBLICA hasta cerrarla |
+| 224 | Práctica de la unidad 7 «Problemas de toda la unidad» (problemas-proporcion) | tareas/tarea-224-problemas-proporcion.md | 211 LISTA · mejor con la hoja y el examen de su paquete ya LISTOS en el reparto de la U7 (paquete 5: tareas 11 y 26 de aquel reparto, la hoja 5 y el tipo test… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/224-problemas-proporcion/ | LISTA | LISTA 2026-11-30T12:13:11Z (s-20261130T121005-2daa3f07, commit 567462e): reserva completa (77 huellas), premio-tres fuera, horas vacías = 0 y explicación del ej. 2 en horas; npm test 2880/2880; barrido 0/0; sin publicar: la publica la tercera pasada de la 231 |
 | 225 | Práctica de la unidad 7 «Caza el error» (errores7) | tareas/tarea-225-errores7.md | 211 LISTA · mejor con las hojas y los exámenes ya LISTOS en el reparto de la U7 (es de toda la unidad: las cinco hojas, tareas 06 a 11 de aquel reparto, con la… | 45 min | MEDIO | — | reparto-practicas-u2/salidas/225-errores7/ | LISTA | LISTA · tarea 225 · 2026-11-30T11:07:17Z · s-20261130T105509-3cb23449 · reabierta del 29-11 cerrada, commit 8e056f3 (reserva de errores7: 128 huellas de hoja y 242 de examen; npm test 2873/2873) |
 | 226 | Práctica de la unidad 7 «Léelo en inglés» (leelo7) | tareas/tarea-226-leelo7.md | 211 LISTA · mejor con las hojas y los exámenes ya LISTOS en el reparto de la U7 (es de toda la unidad, pero **se publica con el paquete 1**: al menos la hoja 1… | 15 min | MEDIO | — | reparto-practicas-u2/salidas/226-leelo7/ | LISTA | terminada 11:45Z (30-nov) · commit c368489 |
 | 227 | Revisión a mano (con clics) y publicación de las prácticas del paquete 1 de la unidad 7 (`razones`, `tabla-proporcional`, `regla-de-tres`, `leelo7`), con la propuesta de la tarea semanal del lun 1-3 | tareas/tarea-227-publicar-u7-semana1.md | 212, 213, 214 y 226 LISTAS · la hoja 1 y el examen 1 (tareas 06 y 14) LISTOS en el reparto de la U7 (para el cotejo de casos) · no en paralelo con nada que toq… | 1 h 15 min | ALTO | 228 | reparto-practicas-u2/salidas/227-publicar-u7-semana1/ | LISTA | terminada 21:44Z (26-nov) |
@@ -422,17 +424,18 @@ apartado 2): los decide la coordinadora.
 
 Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las fichas que lo cambian («Ficheros que toca»).
 
-- `problemas-proporcion` (tarea 224, REABIERTA el 30-11): la publica la tercera pasada de la 231 (PARCIAL)
+- `problemas-proporcion` (tarea 224, LISTA el 30-11 tras la reabierta): la publica la tercera pasada de la 231 (PARCIAL)
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (451), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (452), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
 PARCIAL · tarea 231 · 2026-11-30 12:07 · s-20261130T115033-be2bb1f9 · 9d6faca (catalogo.js: errores7 publicada; docs del paquete 5) · practicas/_comun/catalogo.js, docs/practicas-unidad7.md · 16 min (estimada 1 h)
+LISTA · tarea 224 · 2026-11-30 12:13 · s-20261130T121005-2daa3f07 · 567462e · reserva.js, logica.js, textos.js, practica.js, tests/practicas-problemas-proporcion.test.js · de 12:10Z a 12:13Z (estimada 1 h 15 min)
 LISTA · tarea 216 · 2026-11-30 11:18 · s-20261130T111100-216a7c1e · d5caa2d · practicas/directa-o-inversa/reserva.js · ≈ 25 min
 PARCIAL · tarea 231 · 2026-11-29 20:35 · s-20261129T194601-24dc7a9d · ff327f7 (reclamo y tablón); ninguno de código; el… · ninguno (catalogo.js y docs/practicas-unidad7.md sin tocar) · 49 min (estimada 1 h)
 LISTA · tarea 222 · 2026-11-29 20:29 · s-20261129T202559-04c459ae · aa2b2fa · — · —
