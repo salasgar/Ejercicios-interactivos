@@ -117,7 +117,7 @@ test('que-porcentaje · casos reservados: ningún ítem de la hoja 3 ni del exam
 });
 
 test('que-porcentaje · los ejemplos de las introducciones no son casos del papel', () => {
-  for (const [p, N] of [[15, 80], [20, 150], [20, 25]]) assert.ok(!L.esReservado({ p, N }), `${p} % de ${N}`);
+  for (const [p, N] of [[15, 80], [20, 150], [20, 30]]) assert.ok(!L.esReservado({ p, N }), `${p} % de ${N}`);
 });
 
 test('que-porcentaje · ahorros: el regalo cuesta como mucho 60,00 € (cota propia, sin tocar proporcion.js)', () => {

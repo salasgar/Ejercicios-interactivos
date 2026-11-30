@@ -261,11 +261,11 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>En un problema de porcentajes hay <strong>tres datos</strong>: <strong>el total</strong> (todo), <strong>la parte</strong> (lo que se lleva) y <strong>el porcentaje</strong>. El enunciado da dos, y <strong>el que falta</strong> es lo que piden.</p>
-        <p>Por ejemplo: en una clase de 25 alumnos, el 20 % lleva gafas. ¿Cuántos llevan gafas? Te dan el total (25) y el porcentaje (20 %): <strong>piden la parte</strong>.</p>
+        <p>Por ejemplo: en una clase de 30 alumnos, el 20 % lleva gafas. ¿Cuántos llevan gafas? Te dan el total (30) y el porcentaje (20 %): <strong>piden la parte</strong>.</p>
         <p>Aquí <strong>no calculas</strong>: solo eliges qué piden.</p>`,
       en: `<h2>How it works</h2>
         <p>A percentage problem has <strong>three pieces of data</strong>: <strong>the total</strong> (the whole), <strong>the part</strong> (some of it) and <strong>the percentage</strong>. The problem gives two, and <strong>the missing one</strong> is what it asks for.</p>
-        <p>For example: in a class of 25 pupils, 20% wear glasses. How many wear glasses? You are given the total (25) and the percentage (20%): <strong>it asks for the part</strong>.</p>
+        <p>For example: in a class of 30 pupils, 20% wear glasses. How many wear glasses? You are given the total (30) and the percentage (20%): <strong>it asks for the part</strong>.</p>
         <p>Here you <strong>do not calculate</strong>: you only choose what it asks for.</p>`,
     },
   },
@@ -275,10 +275,10 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Lees qué te piden: <strong>el porcentaje</strong> (parte entre total), <strong>el total</strong> (a partir de la parte y el porcentaje) o <strong>la parte</strong> (el porcentaje del total). Contestas con <strong>el número y su unidad</strong>.</p>
-        <p>Por ejemplo: en una clase de 25 alumnos, 5 llevan gafas. ¿Qué porcentaje lleva gafas? <strong>5 : 25 = 0,2</strong> y <strong>0,2 = 20 %</strong>.</p>`,
+        <p>Por ejemplo: en una clase de 30 alumnos, 6 llevan gafas. ¿Qué porcentaje lleva gafas? <strong>6 : 30 = 0,2</strong> y <strong>0,2 = 20 %</strong>.</p>`,
       en: `<h2>How it works</h2>
         <p>Read what you are asked: <strong>the percentage</strong> (part divided by total), <strong>the total</strong> (from the part and the percentage) or <strong>the part</strong> (the percentage of the total). Answer with <strong>the number and its unit</strong>.</p>
-        <p>For example: in a class of 25 pupils, 5 wear glasses. What percentage wear glasses? <strong>5 : 25 = 0.2</strong> and <strong>0.2 = 20%</strong>.</p>`,
+        <p>For example: in a class of 30 pupils, 6 wear glasses. What percentage wear glasses? <strong>6 : 30 = 0.2</strong> and <strong>0.2 = 20%</strong>.</p>`,
     },
   },
 };
