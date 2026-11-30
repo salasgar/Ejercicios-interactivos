@@ -1,4 +1,72 @@
-# ENTREGA tarea 231 · Revisión y publicación del paquete 5 de la unidad 7 — PRIMERA PASADA (PARCIAL)
+# ENTREGA tarea 231 · Revisión y publicación del paquete 5 de la unidad 7 — SEGUNDA PASADA (30-11, PARCIAL)
+
+Sesión `s-20261130T115033-be2bb1f9` (30-11-2026, desde las 11:50 UTC), lanzada por el lanzador automático, sin nadie delante. Debajo, la
+primera pasada (29-11), que sigue valiendo en lo que esta no corrige.
+
+**Precondiciones, comprobadas en `hechos/`**: la 224 cerró su reabierta (LISTA, 29-11 20:52Z, c9ad43b: cinco ejercicios) y la 225 la suya
+(LISTA, 30-11 11:07Z, 8e056f3: reserva pegada). De las diez reabiertas de repaso, nueve cerradas (212, 214-220 y 222) y `leelo7` (226)
+también; la de `descuentos` (221) la tiene una sesión viva (s-20261130T113032-57ea6f94, hasta las 12:15Z), que no retira la práctica.
+Pages en verde antes de empezar. Revisión sobre una copia de HEAD 2d0d3d3 en `/tmp/pu2-231-be2b/arbol` (con el parche de `window.__item`
+solo en la copia).
+
+## Qué se publicó (commit 9d6faca)
+
+| Práctica | Resultado |
+|---|---|
+| `errores7` (225) | **Publicada** (`disponible: true`). Barrido de 20 000 ítems por ejercicio (semillas 231001-231003): 0 casos de las hojas y 0 de los exámenes en los tres ejercicios; regla de oro, 0 fallos; textos, 0 avisos en los dos idiomas; variedad 0,05 % · 0,33 % · 0,33 %. Clics 12/12 |
+| `problemas-proporcion` (224) | **No se publica** (reabierta otra vez, `hechos/reabiertas/224--s-20261130T115033-be2bb1f9-revision.md`, MEDIO, ~30 min). Ya tiene los cinco ejercicios del acta y todo lo demás está bien, pero **69 ítems de 20 000 del ej. 1 y 48 del ej. 5** son casos del papel (31 de las hojas; los demás, de los exámenes); los ej. 2, 3 y 4 dan 0. Y `premio-tres` sigue con el dinero sin decimales («2 €, 10 € y 3 €») |
+
+`docs/practicas-unidad7.md`: las filas de las dos prácticas, «Publicadas» (a 30-11) y el párrafo del paquete 5. `npm test` 2878/2878.
+
+## Cómo se revisó
+
+- **`problemas-proporcion`**: barrido de 20 000 ítems por ejercicio (semillas 231201-231205): regla de oro con aritmética propia (ej. 2,
+  d = v · t; ej. 3, exacto al céntimo y el tipo entre 0,80 y 1,30; ej. 4, la buena con enteros y la diferencia ≤ 30 %; ej. 5, un solo
+  defecto o ninguno), realismo (las velocidades del acta, minutos enteros, un decimal en la distancia), textos de enunciados, explicaciones
+  y **todos** los feedbacks de fallo (llamando a las funciones con cada opción falsa y cada error), variedad. Resultado: 0 fallos de oro y
+  de realismo; variedad 0,39 % · 0,06 % · 0,13 % · 0,04 % · 0,26 %; en los textos, solo `premio-tres`.
+- **Cotejo de `problemas-proporcion` con todo el papel**, por valor y con el criterio de la propia práctica (`casoDe`): los exámenes
+  semanales 1-5 leídos de los `.tex` (velocidad, moneda, ofertas por parejas, inversas, repartos, «¿qué tipo?» y las respuestas de U7-5A-06),
+  las hojas 2 y 5 y los finales a mano, y las directas, porcentajes, descuentos y escalas del papel normalizado de la primera pasada: **570
+  casos, 493 ya en `reserva.js`**. Faltan 77 (22 de las hojas y 55 de los exámenes): repartos con la razón en el otro orden (`casoDe` no la
+  ordena; `repartos` sí), inversas con el tiempo en otra unidad, las cuatro respuestas de U7-5A-06 del examen 5 y unas pocas de la hoja 2. La
+  lista, **calculada y simulada (0 en los cinco ejercicios, misma variedad)**: `hechos/notas/s-20261130T115033-be2bb1f9-reserva-problemas-proporcion.md`.
+- **El repaso del paquete 5 contra lo ya publicado** (el guion de la primera pasada sobre la HEAD nueva): **0 en todas** (200 000 ítems por
+  ejercicio en los paquetes 1 y 2, 20 000 en el 3 y el 4) **salvo `descuentos`** (38 · 18 · 450 · 165 · 0, lo mismo que el 29-11), cuya
+  reabierta está en curso. Sus huellas están en la nota de la primera pasada.
+- **Clics** (CDP, fecha del navegador lun 19-4-2027): `problemas-proporcion` 20/20, `errores7` 12/12; es/en, 375 y 1200 px, un acierto y
+  un fallo por ejercicio, sin errores de JavaScript ni desbordes. Capturas de fallo a 375 px leídas a mano.
+
+## Hallazgos para Juan Luis y la coordinadora
+
+1. **La reserva de `problemas-proporcion` necesitó una tercera mirada** porque junta casos de cinco tipos de toda la unidad y su
+   normalización no es la de las prácticas de cada tipo (el reparto, sin ordenar la razón). La lista ya va calculada en la nota.
+2. **Ej. 2 de `problemas-proporcion`, por debajo de una hora** (un 30 % de las preguntas de tiempo): hay que escribir «0» en las horas;
+   vacía, «Comprobar» no se activa y no dice por qué. Va en la reabierta. Y el primer paso de la explicación, con menos de una hora, es
+   «15 min = 15 min»; mejor seguir el método de la hoja 5 (pasar a horas decimales: 15 min = 0,25 h).
+3. **`descuentos`** sigue sacando casos del repaso hasta que cierre su reabierta (la tiene una sesión viva): no la retira; si no cierra antes
+   del lun 1-3, díselo a Juan Luis con la frase de arranque.
+
+## Propuesta de la tarea semanal del lun 19-4
+
+La de la primera pasada (abajo) **sin cambios**: plan A con las dos publicadas; **hoy vale el plan B «sin `problemas-proporcion`»** hasta
+que la tercera pasada la publique (plazo jue 15-4). El ★ de ortografía, `['ortografia-palabras', 1]`, comprobado otra vez: es la fila
+«U7 · 5 · lun 19-4» de `comun/CALENDARIO-CURSO-2026-27.md` y el bloque (id 67) sigue con `disponible: true`.
+
+## Qué queda sin publicar de la unidad
+
+`problemas-proporcion`, hasta una **tercera pasada de la 231** (ALTO, ~20 min) cuando cierre su reabierta. Las otras catorce prácticas de
+la U7 están publicadas.
+
+## Cómo comprobarlo en 1 minuto
+
+`npm run servir` y http://localhost:8080/practicas/errores7/?probar=1&idioma=es (ej. 3: escribe el resultado equivocado y lee el porqué).
+Los guiones de esta pasada, en `/tmp/pu2-231-be2b` (se pierden al reiniciar el Mac; los `*-PRIVADO*` llevan casos de examen en claro y no
+salen de /tmp).
+
+---
+
+# Primera pasada (29-11, PARCIAL)
 
 Sesión `s-20261129T194601-24dc7a9d` (29-11-2026, desde las 19:46 UTC), lanzada por el lanzador automático, sin nadie delante.
 

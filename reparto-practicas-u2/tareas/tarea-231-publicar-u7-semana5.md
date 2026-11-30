@@ -4,7 +4,7 @@
 
 Actualizado: 2026-11-19 (adaptada a la unidad 7; alta de la montadora del reparto de la unidad 7, s-20261118T221619-b66ec280, a partir de la ficha 159 de la unidad 6, con sus trampas)
 Precondición: 224 y 225 LISTAS · la hoja 5, el tipo test 5 y el examen final (tareas 11, 26 y 29) LISTOS en el reparto de la U7 (para el cotejo de casos) · no en paralelo con nada que toque `catalogo.js` o `docs/practicas-unidad7.md` · **230 LISTA** (comparten `catalogo.js` y `docs/practicas-unidad7.md`; en cadena detrás de ella) · Disparo: MANUAL (sesión atendida) · **Plazo: jue 15-4 (la tarea semanal sale el lun 19-4 con entrega el jue 22-4, la víspera del examen final)**
-Duración esperada: 1 h (tiempo de sesión, no de persona; en la U6 la 159 necesitó cuatro pasadas de 15-40 min, casi todo esperando a las reabiertas; la primera pasada de esta, 50 min) · Banda de modelo: ALTO · Encadenable con: 230 (antes), 232 (después, si Juan Luis está delante)
+Duración esperada: 1 h (tiempo de sesión, no de persona; en la U6 la 159 necesitó cuatro pasadas de 15-40 min, casi todo esperando a las reabiertas; la primera pasada de esta, 50 min; la segunda, 16 min; la tercera, si solo queda `problemas-proporcion`, ~20 min) · Banda de modelo: ALTO · Encadenable con: 230 (antes), 232 (después, si Juan Luis está delante)
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/231-publicar-u7-semana5/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
 Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/_comun/catalogo.js` (solo `disponible` de las 2, de `leelo7` si sigue sin publicar y de lo que la 230 dejara reabierto y ya esté cerrado), `docs/practicas-unidad7.md` (el paquete 5 y la línea «**Publicadas** (a …)») y, solo si el test de una práctica que publicas exige `disponible: false`, esa línea de `tests/practicas-<slug>.test.js`, en el mismo commit (lección de la 159)
 
@@ -150,6 +150,15 @@ Las 2 prácticas (y `leelo7`, si quedaba) con `disponible: true` (o reabiertas, 
   test 5 y de los finales). Di cuántas, no cuáles; los detalles, en la nota de reserva, como huellas.
 - (ídem) Si otra sesión cierra la tarea de una práctica mientras escribes su reabierta, compara las horas: gana la más reciente. Si su
   terminada es posterior, tu reabierta queda tapada; añádele (`>>`) una línea con la hora de ahora.
+- (U7, tarea 231, 30-11, s-20261130T115033-be2bb1f9, segunda pasada) **Una práctica de toda la unidad se coteja con su propia
+  normalización** (`casoDe` de `problemas-proporcion`), no con la de la práctica de cada tipo: `repartos` ordena la razón y
+  `problemas-proporcion` no, así que «80 € en 5 : 3» se le escapaba aunque «80 € en 3 : 5» estuviera reservado; y las inversas con el
+  tiempo en otra unidad (semanas y días, horas y minutos). **Las preguntas «¿cuál no puede estar bien?» del examen llevan un caso en cada
+  opción**, no solo en la buena. Guion: `/tmp/pu2-231-be2b/papel_pp_PRIVADO.py` (lee los `.tex` de los exámenes 1-5 por destreza) y
+  `cotejo-pp.mjs`; la lista que falta y su simulación, `reserva-pp.mjs`.
+- (ídem) El entorno bloquea `sleep 30` en primer plano: la espera del reclamo se hace con el mismo comando en segundo plano
+  (`sleep 30 && ls …`, con `run_in_background`) y se mira su salida cuando avise. Y un `node … &` lanzado dentro de una llamada puede morir
+  sin salida al acabar la llamada: para los clics, `run_in_background`.
 
 ## Prohibido (propio de esta tarea)
 
