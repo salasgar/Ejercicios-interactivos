@@ -14,4 +14,6 @@ export const HUELLAS_RESERVADAS = new Set([
   '9v94pl', // ej. 2 b) 0,3 como porcentaje
   '1dwlobo', // ej. 2 c) 40 % = 0,04
   '1362yzf', '1j6y5sq', '1y7t893', 'd6chw4', // examen 3
+  'ccdot7', // hoja 5, ej. 14 c) 0,36 como porcentaje
+  '1e0vdx6', '7tpmsx', '5dly27', // examen 5 y finales de la U7
 ]);
