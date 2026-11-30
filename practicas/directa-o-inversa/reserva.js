@@ -70,4 +70,15 @@ export const HUELLAS_RESERVADAS = new Set([
   'yrqzbo', // examen 3
   '114npt0', // repaso del examen 4 (ej. 3, personas y días)
   'bp0x3q', // repaso del examen 4 (ej. 3, personas y días)
+  'fdegdf', // repaso de la hoja 5 (ej. 12 a)
+  'ry1ko2', // repaso de la hoja 5 (ej. 10 b)
+  'c1j92y', // repaso de la hoja 5 (ej. 13)
+  'y8b7j5', // examen 5 y finales
+  '1kl1p9q', // examen 5 y finales
+  '1pftz9e', // examen 5 y finales
+  '1tmue85', // examen 5 y finales
+  '1syqqou', // examen 5 y finales
+  '16xomxs', // examen 5 y finales
+  '185rr2a', // examen 5 y finales
+  'zlkc2s', // examen 5 y finales
 ]);
