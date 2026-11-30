@@ -138,6 +138,19 @@ export const VOCABULARIO = [
   { id: 'map', en: 'map', es: 'el mapa', paquete: 4, sesion: 16, familia: 'mapa', contrario: 'plan' },
   { id: 'plan', en: 'plan', es: 'el plano (de una casa, de un aula)', paquete: 4, sesion: 16, familia: 'plano', contrario: 'map' },
   { id: 'model', en: 'model', es: 'la maqueta', paquete: 4, sesion: 17, familia: 'maqueta' },
+  { id: 'speed', en: 'speed', es: 'la velocidad (lo que se recorre en cada hora)', paquete: 5, sesion: 20, familia: 'velocidad' },
+  { id: 'avg-speed', en: 'average speed', es: 'la velocidad media (la distancia total entre el tiempo total)', paquete: 5, sesion: 20, familia: 'velocidad' },
+  { id: 'constant-speed', en: 'at a constant speed', es: 'a velocidad constante (siempre la misma)', paquete: 5, sesion: 20, familia: 'velocidad' },
+  { id: 'kmh', en: 'kilometres per hour', es: 'kilómetros por hora (km/h)', paquete: 5, sesion: 20, familia: 'kmh' },
+  { id: 'how-far', en: 'how far?', es: '¿a qué distancia?, ¿cuántos kilómetros?', paquete: 5, sesion: 20, familia: 'lejos' },
+  { id: 'exchange', en: 'exchange rate', es: 'el tipo de cambio (cuántas monedas de un país valen una de otro)', paquete: 5, sesion: 20, familia: 'cambio' },
+  { id: 'pound', en: 'pound', es: 'la libra (la moneda del Reino Unido)', paquete: 5, sesion: 20, familia: 'libra' },
+  { id: 'unit-price', en: 'unit price', es: 'el precio de una sola unidad (de un kilo, de un litro)', paquete: 5, sesion: 20, familia: 'unitaria' },
+  { id: 'value', en: 'value for money', es: 'la relación calidad-precio (lo que recibes por lo que pagas)', paquete: 5, sesion: 20, familia: 'calidad-precio' },
+  { id: 'better-value', en: 'better value for money', es: 'mejor relación calidad-precio (compensa más)', paquete: 5, sesion: 20, familia: 'calidad-precio' },
+  { id: 'bill', en: 'bill', es: 'la factura (lo que hay que pagar)', paquete: 5, sesion: 20, familia: 'factura' },
+  { id: 'interest', en: 'interest', es: 'el interés (lo que paga el banco por el dinero ahorrado)', paquete: 5, sesion: 20, familia: 'interes' },
+  { id: 'savings', en: 'savings', es: 'los ahorros (el dinero que se guarda)', paquete: 5, sesion: 20, familia: 'ahorros' },
 ];
 const POR_ID = new Map(VOCABULARIO.map(v => [v.id, v]));
 export const terminoDe = id => POR_ID.get(id);
@@ -146,7 +159,7 @@ export const terminoDe = id => POR_ID.get(id);
 export const SINONIMOS = [
   ['per', 'for every'], ['discount', 'reduction'], ['VAT', 'IVA'], ['percent', 'per cent'],
   ['directly proportional', 'in direct proportion'], ['inversely proportional', 'in inverse proportion'],
-  ['unit rate', 'rate per unit'], ['simplest form', 'lowest terms'], ['plan', 'floor plan'], ['model', 'scale model'],
+  ['unit rate', 'rate per unit'], ['unit rate', 'unit price'], ['value for money', 'better value for money'], ['simplest form', 'lowest terms'], ['plan', 'floor plan'], ['model', 'scale model'],
 ];
 
 const CONTRARIOS_PARECIDOS = new Set(['ratio', 'proportion', 'discount', 'sale-price', 'map', 'plan']);
@@ -372,6 +385,14 @@ export const CONSIGNAS = [
     crear: rng => { const [a, b] = rng.elegir([[20, 4], [25, 5], [40, 4], [16, 4], [10, 5]]); return { datos: [a, b], en: `A model of a car is ${a} cm long. The real car is ${b} m long. Find the scale.` }; } },
   { id: 'plano', paquete: 4, sesion: 17, familia: 'dibujar', es: 'Dibuja el plano a la escala dada.',
     crear: rng => { const n = rng.elegir([20, 50, 100]); return { datos: [n], en: `Draw a plan of the classroom using a scale of ${razonTxt(1, n)}.` }; } },
+  { id: 'velocidad-media', paquete: 5, sesion: 20, familia: 'velocidad', es: 'Calcula la velocidad media.',
+    crear: rng => { const [v, h] = mult(rng, [12, 15, 18, 20, 24], [2, 3, 4]); return { datos: [v, h], en: `A cyclist rides ${v * h} km in ${h} hours. Work out the average speed.` }; } },
+  { id: 'recorrida', paquete: 5, sesion: 20, familia: 'recorrida', es: 'Calcula la distancia recorrida en ese tiempo a velocidad constante.',
+    crear: rng => { const [v, h] = mult(rng, [60, 80, 90, 100, 120], [2, 3, 4, 5]); return { datos: [v, h], en: `A train travels at a constant speed of ${v} km/h. How far does it travel in ${h} hours?` }; } },
+  { id: 'cambio', paquete: 5, sesion: 20, familia: 'cambio', es: 'Cambia los euros a otra moneda con el tipo de cambio dado.',
+    crear: rng => { const n = rng.elegir([50, 100, 200, 300]); return { datos: [n], en: `Change €${n} into pounds. The exchange rate is €1 = £0.85.` }; } },
+  { id: 'mejor-compra', paquete: 5, sesion: 20, familia: 'compensa', es: 'Decide cuál de las dos ofertas es mejor compra.',
+    crear: rng => { const [a, b] = rng.elegir([[6, 9], [9, 16], [12, 15], [15, 20]]); return { datos: [a, b], en: `Which is better value for money: 3 kg for €${a} or 5 kg for €${b}? Show your working.` }; } },
 ];
 
 function consigna(rng, sesion) {
@@ -430,7 +451,7 @@ export const COMPLETAS = [
     crear: rng => { const [x, y] = rng.elegir([['workers', 'days'], ['taps', 'hours'], ['machines', 'days'], ['cooks', 'hours'], ['pumps', 'minutes']]); return { datos: [x.length], frase: `The more ${x}, the fewer ${y}: ${x} and ${y} are ${HUECO} proportional.`, correcta: 'inversely', falsas: ['simply', 'mostly', T('directly', { paquete: 1, contrario: true })] }; } },
   { id: 'share', paquete: 2, sesion: 7, nota: par('Se dice «share … in the ratio».', 'We say “share … in the ratio”.'),
     crear: rng => { const a = rng.entero(1, 5), b = rng.entero(1, 5); if (a === b) throw new ItemPobre('igual'); const k = rng.entero(3, 12); return { datos: [a, b, k], frase: `Share ${(a + b) * k} sweets ${HUECO} the ratio ${razonTxt(a, b)}.`, correcta: 'in', falsas: ['of', 'from', 'over'] }; } },
-  { id: 'same', paquete: 2, sesion: 5, nota: par('«at the same rate» es «al mismo ritmo».', '“at the same rate” means “at the same speed”.'),
+  { id: 'same', paquete: 2, sesion: 5, nota: par('«at the same rate» es «al mismo ritmo».', '“at the same rate” means “at the same pace”.'),
     crear: rng => { const [n, m] = mult(rng, [20, 30, 40, 60], [5, 10]); return { datos: [n, m], frase: `Two machines work at the ${HUECO} rate: each makes ${n} toys in ${m} minutes.`, correcta: 'same', falsas: ['other', 'next', 'opposite'] }; } },
   { id: 'per-cent', paquete: 3, sesion: 9, nota: par('«per cent» es «por ciento»: veinte por ciento.', '“per cent” means “out of every hundred”.'),
     crear: rng => { const p = rng.elegir([10, 20, 25, 30, 40, 50, 60, 75]); return { datos: [p], frase: `${p} ${HUECO} of the pupils walk to school.`, correcta: 'per cent', falsas: ['per', 'percentage', 'out of', 'percentages'] }; } },
@@ -448,6 +469,18 @@ export const COMPLETAS = [
     crear: rng => { const x = rng.elegir(['plane', 'car', 'ship', 'bridge', 'train']); return { datos: [x.length], frase: `A ${HUECO} is a small copy of a real object, such as a ${x}.`, correcta: 'model', falsas: ['table', 'price', 'total'] }; } },
   { id: 'scale-word', paquete: 4, sesion: 16, nota: par('La «scale» es la escala del mapa.', 'The “scale” is the scale of the map.'),
     crear: rng => { const n = rng.elegir([25000, 50000, 100000]); return { datos: [n], frase: `The ${HUECO} of the map is 1${NBSP}:${NBSP}${miles(n)}.`, correcta: 'scale', falsas: ['price', 'table', 'total'] }; } },
+  { id: 'speed', paquete: 5, sesion: 20, nota: par('La distancia que se recorre en cada hora es la «speed» (la velocidad).', 'The distance covered in each hour is the “speed”.'),
+    crear: rng => { const [v, h] = mult(rng, [60, 80, 90, 100, 120], [2, 3, 4]); return { datos: [v, h], frase: `The car travels ${v * h} km in ${h} hours at a constant ${HUECO} of ${v} kilometres per hour.`, correcta: 'speed', falsas: ['price', 'table', 'total'] }; } },
+  { id: 'exchange', paquete: 5, sesion: 20, nota: par('El «exchange rate» es el tipo de cambio entre dos monedas.', 'The “exchange rate” tells you how much one currency is worth in another.'),
+    crear: rng => { const r = rng.elegir(['0.84', '0.85', '0.86']); return { datos: [r.length, Number(r) * 100], frase: `At the ${HUECO} rate of the day, €1 is worth £${r}.`, correcta: 'exchange', falsas: ['simplest', 'table', 'total'] }; } },
+  { id: 'value', paquete: 5, sesion: 20, nota: par('Lo que compensa más tiene mejor «value for money».', 'The one that is worth more for what you pay has better “value for money”.'),
+    crear: rng => { const [a, b] = rng.elegir([[6, 9], [9, 16], [12, 15], [15, 20]]); return { datos: [a, b], frase: `3 kg for €${a} or 5 kg for €${b}: which one is better ${HUECO} for money?`, correcta: 'value', falsas: ['table', 'total', 'term'] }; } },
+  { id: 'interest', paquete: 5, sesion: 20, nota: par('El banco paga «interest» (interés) por el dinero ahorrado.', 'The bank pays “interest” on the money you save.'),
+    crear: rng => { const x = rng.elegir(['house', 'car', 'bike', 'holiday']); return { datos: [x.length], frase: `The money a bank gives you for keeping your savings is called ${HUECO}. It is not a price for a ${x}.`, correcta: 'interest', falsas: ['discount', 'VAT', 'ratio'] }; } },
+  { id: 'savings', paquete: 5, sesion: 20, nota: par('El dinero que se guarda son los «savings» (los ahorros).', 'The money you keep aside is your “savings”.'),
+    crear: rng => { const n = rng.elegir([10, 20, 30, 50]); return { datos: [n], frase: `I put €${n.toFixed(2)} a month into my ${HUECO} account.`, correcta: 'savings', falsas: ['simplest', 'table', 'total'] }; } },
+  { id: 'bill', paquete: 5, sesion: 20, nota: par('Lo que se paga al final de la comida es la «bill» (la cuenta).', 'What you pay at the end of the meal is the “bill”.'),
+    crear: rng => { const n = rng.elegir([24, 36, 45, 60, 72]); return { datos: [n], frase: `The waiter brings the ${HUECO} at the end of the meal: it is €${n.toFixed(2)}.`, correcta: 'bill', falsas: ['ratio', 'table', 'term'] }; } },
 ];
 
 export function generarCompleta(rng, sesion) {

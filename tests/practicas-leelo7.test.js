@@ -16,8 +16,8 @@ import { TX } from '../practicas/leelo7/textos.js';
 
 const N = 3000;
 const DESP = Number(process.env.SEMILLA_LEELO7 ?? 0);
-// Una fecha de cada tramo: antes del 1-3 (hoy), paquete 1, 2, 3 (marzo), 3 (abril), 4.
-const FECHAS = ['2026-11-19', '2027-03-02', '2027-03-09', '2027-03-16', '2027-04-06', '2027-04-13'];
+// Una fecha de cada tramo: antes del 1-3 (hoy), paquete 1, 2, 3 (marzo), 3 (abril), 4, 5.
+const FECHAS = ['2026-11-19', '2027-03-02', '2027-03-09', '2027-03-16', '2027-04-06', '2027-04-13', '2027-04-20'];
 const GEN = [['palabra', generarPalabra, 11], ['leelo', generarLeelo, 22], ['consigna', generarConsigna, 33], ['completa', generarCompleta, 44]];
 const items = (generar, semilla, fecha, idiomaFijo = null) => {
   const rng = crearRng(semilla + DESP + Number(fecha.replace(/\D/g, '')) % 1000);
@@ -48,6 +48,8 @@ const PROHIBIDO = {
   '2027-03-16': /discount|descuento|\bVAT\b|\bIVA\b|\bscale\b|escala|\bmaps?\b|\bmapa\b|\bplan\b|\bplano\b|\bmodel\b|maqueta|rebajado|sale price|increase|decrease|aumento|disminuci|subirla|bajarla/i,
   // paquete 3, abril: sin escalas
   '2027-04-06': /\bscale\b|escala|\bmaps?\b|\bmapa\b|\bplan\b|\bplano\b|\bmodel\b|maqueta/i,
+  // paquete 4: sin velocidades, cambio de moneda, calidad-precio, facturas ni ahorros (sesión 20)
+  '2027-04-13': /\bspeed\b|kilometres per hour|km\/h|\bexchange\b|\bpounds?\b|unit price|value for money|\bbill\b|\binterest\b|\bsavings\b|how far|velocidad|tipo de cambio|\blibra\b|calidad|factura|ahorros|inter[eé]s|mejor compra|a qué distancia/i,
 };
 
 for (const [nombre, gen, semilla] of GEN) {
@@ -91,7 +93,7 @@ for (const [nombre, gen, semilla] of GEN) {
 
 test('leelo7 · nunca se enfrentan sinónimos válidos ni una opción contiene a otra', () => {
   for (const [nombre, gen, semilla] of GEN) {
-    for (const fecha of ['2027-04-06', '2027-04-13']) {
+    for (const fecha of ['2027-04-06', '2027-04-13', '2027-04-20']) {
       for (const it of items(gen, semilla, fecha)) {
         const ts = it.opciones.map(o => plano(o.texto).toLowerCase());
         for (const [a, b] of SINONIMOS) assert.ok(!(ts.includes(a.toLowerCase()) && ts.includes(b.toLowerCase())), `${nombre}: ${a} / ${b}`);
@@ -112,7 +114,6 @@ test('leelo7 · bancos: 20 términos (8 del paquete 1), 12 frases, consignas y o
   for (const e of [...VOCABULARIO, ...CONSIGNAS, ...COMPLETAS, ...OBJETOS]) {
     assert.ok(e.paquete >= 1 && e.paquete <= 5, e.id);
     assert.ok(Number.isInteger(e.sesion), e.id);
-    assert.ok(e.paquete <= 4, `${e.id}: el paquete 5 espera al acta`);
   }
   for (const v of VOCABULARIO) {
     assert.ok(v.en && v.es && v.familia, v.id);
@@ -293,4 +294,11 @@ test('leelo7 · casos reservados: existen, los consultan todos los generadores y
   try {
     for (const [nombre, gen] of GEN.filter(g => g[0] !== 'palabra')) assert.throws(() => gen(crearRng(6), { fecha: '2027-04-13' }), /No se ha podido generar/, `${nombre} no consulta las huellas`);
   } finally { HUELLAS_EXAMEN.has = tieneE; }
+});
+
+test('leelo7 · paquete 5: desde el 19-4 sale vocabulario de la sesión 20 y antes no', () => {
+  const vistos = new Set();
+  for (const gen of [generarPalabra, generarConsigna, generarCompleta]) for (const it of items(gen, 55, '2027-04-20')) if (it.paquete === 5) { vistos.add(it.plantilla); assert.equal(it.sesion, 20); }
+  assert.ok(vistos.size >= 10, [...vistos].join(','));
+  for (const gen of [generarPalabra, generarConsigna, generarCompleta, generarLeelo]) for (const it of items(gen, 55, '2027-04-13')) assert.ok(it.paquete <= 4);
 });
