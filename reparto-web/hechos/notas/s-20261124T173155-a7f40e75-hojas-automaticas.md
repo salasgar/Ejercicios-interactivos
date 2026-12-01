@@ -11,3 +11,5 @@ A petición de Juan Luis (26-11-2026): las hojas de la web se publican solas.
 - SITES (borrador, sin publicar): U3-U6 enlazan la carpeta de la unidad en «Hojas de ejercicios» (detalle en
   salidas/13-paginas-unidades/cambios.md). Falta que Juan Luis publique.
 - Queda sin efecto la rutina manual «lunes viñeta / sábado soluciones» de la nota del 25-11 de la montadora.
+
+2026-12-01T18:51:47Z · Añadido un gemelo en la nube: proyecto de Apps Script «Web 1 ESO - publicar hojas» (cuenta del centro de Juan Luis, autorizado por él), activador cada hora sobre publicarHojas. Solo publica; nunca retira. Primera ejecución correcta (41 PDF pendientes revisados, nada que publicar). El script del Mac sigue activo.
