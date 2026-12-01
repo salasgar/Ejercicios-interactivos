@@ -106,6 +106,18 @@ la coordinadora (el ejercicio se hace igual, con las dos condiciones de la ficha
 Por lo mismo, las palabras del ejercicio 5 **no se han cotejado una a una en el DLE**: las he comprobado de memoria. Todas
 son palabras corrientes del diccionario.
 
+**Hecho después, a petición de Juan Luis (noche del 1 al 2-12-2026, sesión de la 250+251 de la tarde, con Claude in Chrome en
+`dle.rae.es`)**:
+
+- **«ha»**: el DLE de hoy dice «interj. desusado ah (➝ 1)». La marca es **desusado**, no «poco usado». La decisión de la
+  coordinadora no cambia. El comentario de `A_HA_AH` en `logica.js` dice «poco usada»; no se ve en la app y no se ha tocado.
+- **Las 54 palabras del ejercicio 5 tienen artículo en el DLE**, con la grafía del banco. La única que no encabeza el suyo es
+  «babosa», que es una acepción de «baboso, babosa» («f. Molusco gasterópodo pulmonado…»).
+- Para las explicaciones se ha mirado también lo que dice el DLE de: vaivén («De ir y venir»), bilabial («De bi- y labial»),
+  subvención («Del lat. subventio», de subvenir), vívido («Eficaz, vigoroso») y bíblico («relativo a la Biblia»). Encaja con
+  lo que dice la app. De las otras explicaciones **no se ha cotejado la etimología ni la regla**, y tampoco se ha buscado en el
+  DLE si las grafías con las otras letras son palabras: eso sigue siendo la lista del test (`PAREJAS_BV`) y la lectura.
+
 ## Cómo se ha probado
 
 - `node --test tests/practicas-comun.test.js tests/practicas-ortografia-letras.test.js tests/practicas-ortografia-comun.test.js`:
@@ -118,6 +130,17 @@ son palabras corrientes del diccionario.
   - que «su__ención» (dos huecos seguidos) se ve bien a 375 px;
   - que se tachan las letras al fallar;
   - que el «No lo sé» funciona en los dos ejercicios.
+- **Clics hechos después, a petición de Juan Luis (madrugada del 2-12-2026)**: Chrome sin ventana por CDP, con `?probar=1` y
+  `?nivel=N`. Ejercicios 5 y 6 × 3 niveles × 375 y 1100 px, **12 de 12**, con acierto, fallo y «No lo sé» en cada combinación.
+  - A 375 px han salido los **108 ítems** (54 y 54), todos sin desbordes, y cada uno con una de las tres respuestas, no con
+    las tres. A 1100 px, solo tres o cuatro ítems por combinación. En el ejercicio 5 siempre se ha fallado el último hueco.
+  - Comprobado: la etiqueta del nivel, los botones y su orden (A · Ha · Ah si el hueco abre la frase), que «Comprobar» solo se
+    activa con todo relleno, la letra mala tachada junto a la buena, que la ayuda da la respuesta, y que no hay errores de
+    JavaScript ni textos rotos. En las capturas, «su__ención» y «bivalvo» (tres huecos) caben a 375 px.
+  - Se hizo en varias tandas. Una se cortó porque otra sesión usaba el mismo puerto de Chrome (9753). En la siguiente, el
+    ejercicio 5, nivel 3, a 375 px no encontró el ejercicio en la primera página tras arrancar. Repetida sola, salió bien con
+    las 18 palabras del nivel. No se ha averiguado la causa.
+  - **No se ha probado en un móvil de verdad.** Tests del bloque, esa misma noche: 46/46.
 
 ## Cómo probarlo en 1 minuto
 
@@ -128,6 +151,8 @@ frase; falla con uno de ellos y mira la explicación. Para ver dos huecos seguid
 salga «subvención».
 
 ## Propuesta: en qué semana ofrecerlos (lo decide Juan Luis)
+
+**Aprobada por Juan Luis el 1-12-2026**, después de cerrar la tarea: ejercicio 6 en U6 · 4 y ejercicio 5 en U8 · 1.
 
 - **Ejercicio 5** («Dos veces b o v»): en **U8 · 1 (lun 26-4)**, como «a elegir», junto al ★ `['ortografia-letras', 2]`
   «b o v». Es el mismo tema con palabras de dos letras.
