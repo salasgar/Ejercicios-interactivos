@@ -299,6 +299,41 @@ test('ortografia-textos: la tilde que se explica es la de las sílabas (aguda, l
   assert.equal(claseTilde('ál-bum'), 'llana');
 });
 
+/**
+ * ¿La mala es la forma de voseo de la buena? Un imperativo de tú regular (avisa, come) con pronombres
+ * detrás lleva tilde (avísame); el de vos carga el acento al final (avisá + me) y se escribe sin ella:
+ * «avisame» es la misma palabra con otra tónica (criterio estricto del voseo, proyecto.md, 9-11).
+ * Por la forma no se distingue la -e de comer de la de escribir (escribime), así que también salta con
+ * esta: mejor de más que de menos. Lo que no es verbo y acaba igual va en NO_SON_IMPERATIVOS. Los
+ * imperativos irregulares (di, haz, pon, ten, ven, sal, ve) no valen: con vos son otra palabra
+ * («dímelo», «decímelo»).
+ */
+const NO_SON_IMPERATIVOS = ['isósceles'];
+const PRONOMBRES = '(?:me|te|se|nos|os|le|les|lo|la|los|las)+';
+const IRREGULAR = new RegExp(`^(?:di|haz|pon|ten|ven|sal|ve)${PRONOMBRES}$`);
+const sinTildes = p => p.normalize('NFD').replace(/́/g, '').normalize('NFC');
+function esVoseo(buena, mala) {
+  const b = buena.toLocaleLowerCase('es');
+  if (NO_SON_IMPERATIVOS.includes(b) || sinTildes(b) !== mala.toLocaleLowerCase('es') || IRREGULAR.test(mala.toLocaleLowerCase('es'))) return false;
+  // Algún corte deja detrás solo pronombres y delante el imperativo de tú: tilde en la penúltima
+  // sílaba y acaba en a o e (avísa·me, cóme·te·lo; en «cómetelo» también corta có·me·te·lo, que no vale).
+  return [...b].some((_, k) => k > 0 && new RegExp(`^${PRONOMBRES}$`).test(b.slice(k))
+    && /[áéíóú][^aeiouáéíóú]*[ae]$/.test(b.slice(0, k)));
+}
+
+test('ortografia-textos: ninguna falta de tilde es una forma de voseo (avisame por avísame)', () => {
+  for (const [buena, mala] of [['avísame', 'avisame'], ['Cuídate', 'Cuidate'], ['cómetelo', 'cometelo'], ['explícaselo', 'explicaselo']]) {
+    assert.ok(esVoseo(buena, mala), `«${mala}» es voseo`);
+  }
+  for (const [buena, mala] of [['dímelo', 'dimelo'], ['házmelo', 'hazmelo'], ['isósceles', 'isosceles'], ['miércoles', 'miercoles'], ['páginas', 'paginas'], ['ángulo', 'angulo']]) {
+    assert.ok(!esVoseo(buena, mala), `«${mala}» no es voseo`);
+  }
+  const faltas = [...CAZA.flatMap(it => it.faltas), ...MENSAJES.flatMap(it => it.faltas), ...ESCRIBE];
+  for (const f of faltas.filter(x => x.error.startsWith('sin-tilde'))) {
+    assert.ok(!esVoseo(limpia(f.buena), limpia(f.mala)), `«${f.mala}» por «${f.buena}» es una forma de voseo`);
+  }
+});
+
 test('ortografia-textos: los idError, con el patrón y estables por confusión', () => {
   const errores = new Set([
     ...CAZA.flatMap(it => it.faltas.map(f => f.error)), ...ESCRIBE.map(it => it.error),
