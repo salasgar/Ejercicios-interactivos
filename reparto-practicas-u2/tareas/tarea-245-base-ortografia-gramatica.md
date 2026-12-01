@@ -151,6 +151,13 @@ sección no cambia** (`'ortografia'`: lo guardan los navegadores de los alumnos 
   no se puede quitar: no pasa nada, pero dilo en la ENTREGA.
 - No cambies la firma ni el comportamiento de `montarHueco`, `montarElegir`, `montarTocar` ni `montarDosPasos`: los usan
   seis prácticas publicadas. Solo se añade.
+- (245, 1-12) Una práctica nueva en el catálogo, aunque no esté publicada, tiene que cumplir dos tests que esta ficha no
+  nombraba: la lista fija de `tests/practicas-comun.test.js` y `tests/practicas-no-lo-se.test.js` (`explicacion` o
+  `sinAyuda` en todos los ejercicios). Por eso `enConstruccion` lleva ahora un `sinAyuda` provisional: quien escriba el
+  ejercicio lo sustituye entero y pone `explicacion`.
+- (245, 1-12) Prueba con clics: la salida de un script que lanza Chrome headless va a un fichero, nunca a `| head` (corta
+  el script antes de su `finally` y deja Chrome vivo). El `http.server` de Python corta a veces una conexión en la
+  primera carga: hay que volver a cargar la página. Si se sirve desde otra carpeta con enlaces, hace falta también `divisores/`.
 
 ## Prohibido (propio de esta tarea)
 
