@@ -187,6 +187,12 @@ Siete ejercicios, de más fácil a más difícil (los tres últimos formatos son
   de este ejercicio (el alumno las confunde: pueden salir en la explicación, no como ítem del 1).
 - «prohibir»: prohíbe, prohíbo llevan tilde (hiato): en el 1 se enseñan ya con su tilde y el hueco en la b.
 - «tejer» y «crujir» son las únicas excepciones corrientes de -ger / -gir; «mujer» no es verbo.
+- **Reabierta del 1-12, por dos cosas que el test no veía** (s-20261201T190309-9ec52a26): (1) en el 7, «el domingo» a secas
+  vale también para el que viene (caben *vendré* y *vengo*), y un hecho sin límite admite el imperfecto (*cruzaba*, *iba*,
+  *traía*); ahora el marcador es solo de pasado y cada frase lleva un límite o una segunda acción («dos veces», «y se la comió
+  entera»). Con «querer» no hay manera: el imperfecto cabe casi siempre. (2) «La b se queda en todas sus formas» es falso
+  para haber, saber, caber y escribir (*he*, *sé*, *cupe*, *escrito*): se dice «cuando suena la b, se escribe b». Antes de
+  escribir «todas sus formas» en una explicación, buscar el participio y el presente de yo.
 - La ampliación (68), ejercicio 2, ya enfrenta anduve / andé, conduje / conducí, dijiste / dijistes… **eligiendo** entre
   dos: aquí se cruzan dos errores (6) o se escribe (7), con frases distintas (el test de repetidas lo vigila).
 - En el 7, el teclado del móvil propone la palabra: no se puede evitar del todo (lo dice la ENTREGA de la 245).

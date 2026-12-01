@@ -77,3 +77,40 @@ URL local: http://localhost:8080/practicas/ortografia-verbos/ (`npm run servir`,
 
 `npm run servir` → http://localhost:8080/practicas/ortografia-verbos/?nivel=1 → «Probar sin código» → ejercicio 6: sale
 «¿Ayer _ el autobús n.º 33?» o una como ella, con cuatro botones. Ejercicio 7 con `?nivel=2` hasta que salga la de «anduve».
+
+## Reabierta del 1-12 (s-20261201T190309-9ec52a26, commit 8d44584)
+
+Corrige `hechos/reabiertas/246--s-20261201T184434-7b7e1cad.md`. Los mismos cuatro ficheros; ítems por nivel, sin cambios
+(escribe 17/17/17). `node --test tests/practicas-comun.test.js tests/practicas-ortografia-verbos.test.js`: 76/76.
+`npm test`: **2950/2950**. Clics: **42 de 42** otra vez (mismo script, copiado a `/tmp/pu2-246-9ec5/clics.mjs`), sin errores
+ni desbordes; Chrome cerrado.
+
+**A. Ej. 7.** Releídos los 51 con el presente, el futuro y el imperfecto puestos. `MARCADORES` es ahora solo pasado (ayer,
+anoche, «… pasado») y un test nuevo exige uno de ellos en todos los ítems y prohíbe «el sábado» y compañía sin «pasado».
+- Los seis de la reabierta: *vine*, *leyó* y *anduvieron* llevan «… pasado» (y *tuve*, «el martes pasado»); *crucé* → «Ayer
+  yo _ la piscina buceando dos veces seguidas»; *conduje* → «… yo _ un coche de choque por primera vez»; *fui* → «El verano
+  pasado yo _ al cine cinco veces con mis primas».
+- Dudosos: *supe* → «… la noticia en cuanto encendí la radio»; *vino* → «… en bici a mi casa en solo diez minutos»; *quise*
+  **fuera** («querer» admite el imperfecto casi en cualquier frase); en su sitio, «Ayer mi abuela _ tres horas en la sala de
+  espera del médico» (*estuvo*).
+- Sospechosos y los demás sin límite: *traje*, *trajo*, *trajeron*, *traduje*, *tradujeron*, *hizo*, *pidió*, *cayó*, *eligió*,
+  *puso*, *detuvo*, *redujo*, *contradijo*, *distrajo*, *intervino*, *propuso*, *previó*, *obtuvo*, *llegué* y *empecé* llevan ahora
+  un límite (dos veces, en veinte minutos, por primera vez) o una segunda acción que obliga al pasado acabado («y se la comió
+  entera», «y luego le pidió perdón», «y fallé el penalti»). *Tradujeron*: «una escena de teatro» y no una obra entera en dos horas.
+- Un test con las alternativas de la reabierta (*vendré, vengo, leerá, lee, andarán, andan, cruzaba, conducía, iba, sabía,
+  venía, traía…*): o se aceptan o la frase lleva el marcador de pasado / el límite. Ninguna nueva en `validas`: no ha hecho falta.
+
+**B. Reglas falsas.** Ej. 2, `haber` e introducción: «cuando suena la b, se escribe con b» (había, hubo, sabía; ya no choca
+con *he*, *sé*, *supe*, *quepo*). Ej. 1 y su introducción: lo mismo para escribir y la familia (*escrito*, *escritor*). Ej. 6:
+`RAZONES.escribir` (escribo, escribiste), `resolver` (resuelvo, resolviste), `haber-b` y `jeron` (solo decir, traer y -ducir).
+Las tres explicaciones del 7 con «detrás de j va -eron» dicen ahora «en ese pasado, detrás de la j». Un test busca las frases
+falsas en todas las explicaciones, `RAZONES` y las introducciones.
+
+**C.** Ej. 4: `explicacionLetra(item, puesta)` habla de la mala elegida (`practica.js` le pasa la puesta); con *iendo*, la regla
+del gerundio de «ir», no la de «entre dos vocales». Ej. 7: la explicación empieza en mayúscula aunque abra con comillas
+(«Caber»). Ej. 2, `ir`: «Solo iba, ibas, íbamos, ibais e iban van con b». Ej. 6: «¿Tú _ ayer al entrenamiento de baloncesto?».
+
+**Encoger.** No he cotejado el DLE (rae.es da 403 fuera de Chrome y esta sesión no lo usa): la frase pasa a «El jersey se _ en la
+lavadora» (*se encogió*, pronominal, que no deja duda) y el cotejo deja de hacer falta.
+
+**Para la 250**: la publicación sigue siendo suya (reabierta de la 248 aparte).
