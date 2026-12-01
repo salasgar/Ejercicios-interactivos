@@ -446,3 +446,16 @@ La 251 (1-12) tampoco publicó nada. Hizo la misma revisión con `ortografia-tex
 
 Listas en `reparto-practicas-u2/hechos/reabiertas/247--s-20261201T190112-c727461b.md` y
 `reparto-practicas-u2/hechos/reabiertas/249--s-20261201T190112-c727461b.md`.
+
+La segunda pasada de la 251 (2-12) tampoco publicó ninguno de los dos, aunque queda poco:
+
+- `ortografia-textos`: un mensaje del nivel 3 da por falta «Avisame», que es una forma de voseo.
+  No se puede quitar porque ese nivel tiene el mínimo de mensajes (12).
+- `gramatica-usos`: se quitó «A Lucía _ ve muy contenta» (con un complemento femenino, «lo normal
+  es usar la(s)»: DPD «leísmo», § 4f). Los 6 ítems de «como si» se quedan sin la condición
+  del bloque (en lo leído del DPD no hay ningún ⊗ para el condicional), y su explicación dice
+  que detrás de «si» va el subjuntivo, que es falso («Si tienes hambre…»). Sin ellos, el nivel 3
+  baja del mínimo.
+
+Listas en `reparto-practicas-u2/hechos/reabiertas/247--s-20261201T231539-84bb9285.md` y
+`reparto-practicas-u2/hechos/reabiertas/249--s-20261201T231539-84bb9285.md`.

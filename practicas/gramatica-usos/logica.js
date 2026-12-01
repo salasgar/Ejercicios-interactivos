@@ -140,7 +140,6 @@ export const COMO = [
   // --- Nivel 1: el orden de los pronombres, mejor y peor, el pretérito con «tú» y «hemos».
   ...filas(1, 'me-se', [
     ['¡Ay! _ ha caído el estuche al suelo.', 'Se me', 'Me se'],
-    ['A Lucía _ ve muy contenta con su perro nuevo.', 'se le', 'le se'],
     ['Ten cuidado, que _ va a caer el bocadillo.', 'se te', 'te se'],
     ['Ayer _ quedó la mochila en el autobús.', 'se me', 'me se'],
     ['Cuando corro mucho, _ cansan las piernas.', 'se me', 'me se'],
