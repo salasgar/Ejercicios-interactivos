@@ -29,11 +29,12 @@ const palabras = frase => frase.replace('_', 'X').split(/\s+/).length;
 const plano = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 // Los idError de cada ejercicio (los de la ficha, salvo `subjuntivo-en-la-consecuencia`,
-// `delante-mio` y `mayor-a`, descartados; y, desde la reabierta del 1-12, `deber-de-obligacion`,
-// que el DPD admite, y `que-por-de-con-cantidad`, dudoso: ver la ENTREGA).
+// `delante-mio` y `mayor-a`, descartados; desde la reabierta del 1-12, `deber-de-obligacion`,
+// que el DPD admite, y `que-por-de-con-cantidad`, dudoso; y desde la segunda, `condicional-tras-como-si`,
+// sin ⊗ en el DPD: ver la ENTREGA).
 const IDS = {
   como: ['me-se', 'mas-mejor', 's-de-mas-en-preterito', 'habemos', 'contra-mas', 'ves-por-ve', 'laismo', 'subjuntivo-mal-formado'],
-  si: ['condicional-tras-si', 'habria-tras-si', 'futuro-tras-si', 'condicional-tras-como-si', 'condicional-tras-ojala'],
+  si: ['condicional-tras-si', 'habria-tras-si', 'futuro-tras-si', 'condicional-tras-ojala'],
   deque: ['dequeismo', 'queismo'],
   prep: ['sin-contraccion', 'sobra-preposicion', 'falta-preposicion', 'preposicion-equivocada'],
 };
@@ -170,7 +171,7 @@ test('gramatica-usos: nunca -ra frente a -se, ni «habría» frente a «hubiera�
   }
   // En el ejercicio 2, la mala nunca es una forma en -ra (en la consecuencia, «hubiera venido» o «fuera contigo» se defienden).
   for (const it of SI) assert.doesNotMatch(it.mala, /(ra|ras|ramos|ran)$/, `si tuviera…: la mala «${it.mala}» es una forma en -ra («${it.frase}»)`);
-  // El hueco del ejercicio 2 va siempre en la parte de «si», «como si» u «ojalá», nunca en la consecuencia.
+  // El hueco del ejercicio 2 va siempre en la parte de «si» u «ojalá», nunca en la consecuencia.
   for (const it of SI) assert.match(it.frase.split('_')[0], /(^|\s)(Si|si|Ojalá)\s([^,]*\s)?$/, `si tuviera…: el hueco no va detrás de «si» u «ojalá» en «${it.frase}»`);
 });
 
@@ -218,6 +219,21 @@ test('gramatica-usos: ejercicio 4, ni «deber» ni «recordar» (el DPD admite �
   for (const it of TODOS.filter(i => i.error !== 'sin-contraccion')) {
     assert.doesNotMatch(rellenar(it.frase, it.mala), /(^|\s)(de|a) (el|a)\s/, `dos errores en «${rellenar(it.frase, it.mala)}»`);
   }
+});
+
+test('gramatica-usos: sin «como si» (el DPD no marca «como si sería»), y ninguna explicación dice que tras «si» va siempre subjuntivo', () => {
+  // Segunda reabierta del 1-12: tras «si» también va el presente de indicativo («Si tienes hambre…»).
+  assert.ok(!USOS['condicional-tras-como-si'], 'USOS conserva «condicional-tras-como-si»');
+  for (const it of SI) {
+    assert.doesNotMatch(it.frase, /como si/i, `«como si» en «${it.frase}»`);
+    const textos = [explicacionSi(it), ayudaSi(it)].map(plano);
+    for (const t of textos) {
+      assert.doesNotMatch(t, /como si/i, `«como si» en: ${t}`);
+      assert.doesNotMatch(t, /igual que (detrás de )?«si»/, `«igual que detrás de «si»» en: ${t}`);
+    }
+  }
+  // Al menos dos ítems con la condición al final: «… si _ …».
+  assert.ok(SI.filter(it => it.nivel === 3 && /^[A-ZÁÉÍÓÚÑ].* si [^,]*_/.test(it.frase)).length >= 2);
 });
 
 // --- Ninguna frase repite las de los otros bloques, ninguna pareja repite la ampliación ---------------

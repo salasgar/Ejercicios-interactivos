@@ -18,7 +18,7 @@ export const TX = {
     nombre: { es: 'Si tuviera…', en: 'Spanish grammar: «si tuviera», not «si tendría»' },
     detalle: { es: 'Si tuviera tiempo, y no «si tendría tiempo»', en: 'Spanish grammar: «si tuviera tiempo», not «si tendría tiempo»' },
     introduccion: mismo(`<p>Cuando <b>si</b> pone una condición, detrás no va el condicional (-ría) ni el futuro (-rá): <i>Si <b>tuviera</b> dinero, me compraría una bici</i>; <i>Si <b>llueve</b>, nos quedamos en casa</i>.</p>
-      <p>El condicional va en la otra mitad de la frase. Lo mismo pasa con <b>como si</b> y con <b>ojalá</b>: <i>como si <b>fuera</b> fácil</i>, <i>ojalá <b>viniera</b></i>.</p>
+      <p>El condicional va en la otra mitad de la frase, aunque esa mitad vaya delante: <i>Iría contigo si <b>pudiera</b></i>. Lo mismo pasa con <b>ojalá</b>: <i>ojalá <b>viniera</b></i>.</p>
       <p>Ojo: en <i>No sé si vendrá</i> o <i>Me preguntó si vendría</i>, «si» no pone ninguna condición, y ahí sí valen.</p>`),
   },
   dequeismo: {

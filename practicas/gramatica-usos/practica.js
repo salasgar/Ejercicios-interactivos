@@ -3,7 +3,7 @@
 // dos botones:
 //
 //   1. ¿Cómo se dice?                 la forma buena y la que no vale (se me / me se, mejor / más mejor…)
-//   2. Si tuviera…                    el verbo detrás de «si», «como si» y «ojalá»
+//   2. Si tuviera…                    el verbo detrás de «si» y de «ojalá»
 //   3. ¿Que o de que?                 botones «que» y «de que»
 //   4. ¿Con preposición o sin ella?   cada ítem con su pareja (al / a el, fijé en que / fijé que…)
 //

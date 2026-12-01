@@ -4,7 +4,7 @@
 // lo prueba tests/practicas-gramatica-usos.test.js.
 //
 //   1. ¿Cómo se dice?                 banco COMO (frase con hueco; la forma buena y la que no vale)
-//   2. Si tuviera…                    banco SI (hueco; el verbo detrás de «si», «como si» y «ojalá»)
+//   2. Si tuviera…                    banco SI (hueco; el verbo detrás de «si» y de «ojalá»)
 //   3. ¿Que o de que?                 banco DEQUE (hueco; botones «que» y «de que»)
 //   4. ¿Con preposición o sin ella?   banco PREP (hueco; cada ítem con su pareja: al / a el, fijé en que / fijé que…)
 //
@@ -91,7 +91,6 @@ export const USOS = {
   'condicional-tras-si': { buena: 'si tuviera', mala: 'si tendría', regla: 'cuando «si» pone una condición, detrás no va el condicional', fuente: 'DPD «si», 1 (⊗Si tendría dinero)' },
   'habria-tras-si': { buena: 'si lo hubiera sabido', mala: 'si lo habría sabido', regla: 'cuando «si» pone una condición, detrás no va «habría»', fuente: 'DPD «si», 1' },
   'futuro-tras-si': { buena: 'si llueve', mala: 'si lloverá', regla: 'cuando «si» pone una condición, detrás no va el futuro', fuente: 'DPD «si», 1' },
-  'condicional-tras-como-si': { buena: 'como si fuera', mala: 'como si sería', regla: '«como si» va con subjuntivo', fuente: 'DPD «como», 2 y «si», 1 ⚑' },
   'condicional-tras-ojala': { buena: 'ojalá viniera', mala: 'ojalá vendría', regla: '«ojalá» va con subjuntivo', fuente: 'DPD «ojalá»' },
   dequeismo: { buena: 'pienso que', mala: 'pienso de que', regla: 'si se puede decir «pienso eso», va «que» sin «de»', fuente: 'DPD «dequeísmo» ⚑' },
   queismo: { buena: 'me alegro de que', mala: 'me alegro que', regla: 'si se dice «me alegro de eso», va «de que»', fuente: 'DPD «queísmo», 1 (⊗Me alegro que, ⊗Tengo ganas que, ⊗Estamos seguros que, ⊗a pesar que)' },
@@ -186,7 +185,7 @@ export const COMO = [
     ['A mi madre _ regalé un libro por su cumpleaños.', 'le', 'la', 'Regalé un libro a mi madre: el libro es lo regalado; mi madre, quien lo recibe.'],
     ['A Lucía _ duele la cabeza desde esta mañana.', 'le', 'la', 'Lo que duele es la cabeza; a Lucía le pasa: es quien lo nota.'],
     ['A la profesora _ pregunté la duda al final de la clase.', 'le', 'la', 'Lo preguntado es la duda; la profesora es a quien se pregunta.'],
-    ['A mi abuela _ encanta hacer crucigramas.', 'le', 'la', 'Lo que encanta son los crucigramas; a mi abuela le pasa.'],
+    ['A mi abuela _ encanta hacer crucigramas.', 'le', 'la', 'Lo que encanta es hacer crucigramas; a mi abuela le pasa.'],
     ['A Marta _ dije que viniera pronto.', 'le', 'la', 'Lo dicho es «que viniera pronto»; Marta es a quien se lo digo.'],
     ['A mi hermana _ han quitado el móvil por suspender.', 'le', 'la', 'Lo quitado es el móvil; mi hermana es a quien se lo quitan.'],
     ['A Sara _ di los apuntes de Lengua.', 'le', 'la', 'Lo que di son los apuntes; Sara es quien los recibe.'],
@@ -301,14 +300,18 @@ export const SI = [
     ['Si mañana _, nos quedamos en casa.', 'llueve', 'lloverá'],
   ], IND),
 
-  // --- Nivel 3: «como si», «ojalá» y la condición que puede pasar, también en Matemáticas.
-  ...filas(3, 'condicional-tras-como-si', [
-    ['Habla como si _ el jefe de la clase.', 'fuera', 'sería'],
-    ['Corre como si _ mucha prisa.', 'tuviera', 'tendría'],
-    ['Me mira como si no me _.', 'conociera', 'conocería'],
-    ['Lo explica como si _ muy fácil.', 'fuera', 'sería'],
-    ['Come como si no _ comido en una semana.', 'hubiera', 'habría'],
-    ['Se comporta como si lo _ todo.', 'supiera', 'sabría'],
+  // --- Nivel 3: la condición al final, en negativa o con «yo» y «nosotros» (DPD «si», 1.1b y 1.1c),
+  // «ojalá» y la condición que puede pasar, también en Matemáticas. Sin «como si»: el DPD lo da con
+  // subjuntivo, pero no marca el condicional como incorrecto (segunda reabierta del 1-12).
+  ...filas(3, 'condicional-tras-si', [
+    ['Iría a tu fiesta si no _ que estudiar.', 'tuviera', 'tendría'],
+    ['Si yo _ tú, no se lo contaría a nadie.', 'fuera', 'sería'],
+    ['Llegaríamos antes si _ el atajo del parque.', 'tomáramos', 'tomaríamos'],
+  ], SUBJ),
+  ...filas(3, 'habria-tras-si', [
+    ['No me habría enfadado si me lo _ dicho antes.', 'hubieras', 'habrías'],
+    ['Si no nos _ perdido, habríamos llegado a tiempo.', 'hubiéramos', 'habríamos'],
+    ['Te habría llamado si no se me _ acabado la batería.', 'hubiera', 'habría'],
   ], SUBJ),
   ...filas(3, 'condicional-tras-ojala', [
     ['Ojalá _ mañana mi prima.', 'viniera', 'vendría'],
@@ -336,9 +339,8 @@ const EXPLICA_SI = {
   'condicional-tras-si': it => (it.modo === 'subjuntivo'
     ? `Aquí «si» pone una condición, y en la condición no va el condicional (-ría): <b>${it.buena}</b>, y no «${it.mala}». El condicional va en la otra mitad de la frase.`
     : `Aquí «si» pone una condición, y en la condición no va el condicional (-ría). Es algo que puede pasar, y va en presente: <b>${it.buena}</b>.`),
-  'habria-tras-si': it => `Aquí «si» pone una condición, y en la condición no va «habría»: <b>${it.buena}</b> + participio. «Habría» va en la otra mitad: «habría venido».`,
+  'habria-tras-si': it => `Aquí «si» pone una condición, y en la condición no va «habría»: <b>${it.buena}</b> + participio. «Habría» va en la otra mitad de la frase.`,
   'futuro-tras-si': it => `Aquí «si» pone una condición, y en la condición no va el futuro: para algo que puede pasar, presente, <b>${it.buena}</b>, y no «${it.mala}». El futuro va en la otra mitad.`,
-  'condicional-tras-como-si': it => `Detrás de «como si» va el subjuntivo, igual que detrás de «si»: como si <b>${it.buena}</b>, y no «${it.mala}».`,
   'condicional-tras-ojala': it => `«Ojalá» pide subjuntivo: <b>${it.buena}</b>. Con el condicional («${it.mala}») no se dice.`,
 };
 
@@ -349,7 +351,7 @@ export const idErrorSi = it => it.error;
 export const generarSi = generarHueco(SI);
 
 export const ayudaSi = it => ayudaHueco(it,
-  'Cuando «si» pone una condición, detrás no va el condicional (-ría) ni el futuro (-rá); tampoco detrás de «como si» ni de «ojalá». Si lo que dices es imaginado, va -ra (si tuviera); si puede pasar de verdad, presente (si tienes). Ojo: en «No sé si vendrá» o «Me preguntó si vendría», «si» no pone ninguna condición, y ahí sí valen.',
+  'Cuando «si» pone una condición, detrás no va el condicional (-ría) ni el futuro (-rá); tampoco detrás de «ojalá». Si lo que dices es imaginado, va -ra (si tuviera); si puede pasar de verdad, presente (si tienes). Ojo: en «No sé si vendrá» o «Me preguntó si vendría», «si» no pone ninguna condición, y ahí sí valen.',
   explicacionSi(it));
 
 // --- Ejercicio 3: ¿que o de que? -------------------------------------------------------------------
@@ -358,7 +360,8 @@ export const ayudaSi = it => ayudaHueco(it,
 export const QUE = 'que';
 export const DE_QUE = 'de que';
 
-/** Ítems: [frase, buena, nota]. El error es el contrario de la buena. `rel`: «que» relativo. */
+/** Ítems: [frase, buena, nota]. El error es el contrario de la buena. `rel`: «que» relativo. Con
+ * `nota` y sin `rel`, la explicación es la nota (donde el truco de «eso» suena raro: «Resulta eso»). */
 const dq = (nivel, lista, extra = {}) => lista.map(([frase, buena, nota = '']) => ({
   nivel, frase, buena, mala: buena === QUE ? DE_QUE : QUE, error: buena === QUE ? 'dequeismo' : 'queismo', nota, ...extra,
 }));
@@ -373,9 +376,9 @@ export const DEQUE = [
     ['Mi madre dice _ llegará tarde.', QUE],
     ['Me han dicho _ el viernes no hay clase.', QUE],
     ['Opino _ deberíamos ir al museo.', QUE],
-    ['Parece _ el autobús viene lleno.', QUE],
+    ['Parece _ el autobús viene lleno.', QUE, '¿Qué parece? Que el autobús viene lleno: es el sujeto, y el sujeto no lleva «de».'],
     ['Es verdad _ Luis tiene un perro nuevo.', QUE],
-    ['Resulta _ el partido se ha suspendido.', QUE],
+    ['Resulta _ el partido se ha suspendido.', QUE, '¿Qué resulta? Que el partido se ha suspendido: es el sujeto, y el sujeto no lleva «de».'],
     ['Supongo _ ya habrás terminado los deberes.', QUE],
     ['Espero _ te guste el regalo.', QUE],
     ['Sé _ te gusta mucho el fútbol.', QUE],
@@ -441,6 +444,8 @@ const delante = it => partes(it.frase).antes.trim();
 
 export function explicacionDeque(it) {
   if (it.rel) return `${it.nota} Por eso: <b>${it.buena}</b>.`;
+  // DPD «dequeísmo», 1b: la oración que hace de sujeto no lleva «de».
+  if (it.nota) return `${it.nota} Por eso va <b>${it.buena}</b>.`;
   const a = delante(it);
   // Solo la forma buena: «Sé de eso» u «Oí de eso» también se dicen, con otro sentido.
   return it.buena === QUE
