@@ -290,6 +290,20 @@ está en la ENTREGA de la 250 (`reparto-practicas-u2/salidas/250-publicar-ortogr
 | U8 · 4 | `['ortografia-verbos', 6]` ¿Cuál es la forma? |
 | Junio · 1 | `['ortografia-verbos', 7]` Escribe el verbo |
 
+**«Corrige el texto» (100) y «Así se dice» (102), entre los «a elegir» (propuesta de la 251,
+1-12-2026)**, con las mismas condiciones: nunca ★ este curso, y cada bloque solo cuando esté
+publicado. «Así se dice» se ofrece como la ampliación: casi todo es de 2.º-3.º. El porqué, en
+`reparto-practicas-u2/salidas/251-publicar-ortografia-6/ENTREGA.md`.
+
+| Semana | A elegir (propuesta) |
+|---|---|
+| U8 · 3 | `['gramatica-usos', 1]` ¿Cómo se dice? |
+| U8 · 4 | `['ortografia-textos', 3]` Pon las comas y los puntos |
+| U8 · 5 | `['gramatica-usos', 2]` Si tuviera… |
+| U8 · 6 | `['ortografia-textos', 2]` Escríbela bien y `['gramatica-usos', 3]` ¿Que o de que? |
+| Junio · 1 | `['ortografia-textos', 1]` Caza la falta |
+| Junio · 2 | `['ortografia-textos', 4]` El mensaje y `['gramatica-usos', 4]` ¿Con preposición o sin ella? |
+
 ## 6. Lo que nunca es distractor
 
 Dos formas que la RAE admite las dos, o una recomendación y no una regla. **Nunca** van como
@@ -406,3 +420,16 @@ cotejó en el DPD y los probó con clics en los tres niveles, y los reabrió:
 
 Listas en `reparto-practicas-u2/hechos/reabiertas/246--s-20261201T184434-7b7e1cad.md` y
 `reparto-practicas-u2/hechos/reabiertas/248--s-20261201T184434-7b7e1cad.md`.
+
+La 251 (1-12) tampoco publicó nada. Hizo la misma revisión con `ortografia-textos` y
+`gramatica-usos`, y los reabrió:
+
+- `ortografia-textos`: en el ejercicio 3 hay frases con otra puntuación correcta («Lucía cierra
+  la ventana.», sin coma; «…cuida una parte este mes. Plantamos lechugas.») y comas que el DPD
+  solo recomienda («sin embargo»).
+- `gramatica-usos`: el DPD admite «deber de» con sentido de obligación («deber», § 2b), recoge
+  «recordarse de» como variante de algunas zonas y admite «me da miedo de que» («dar(se)», § 5).
+  Son 24 ítems que lo daban por falta, y el ejercicio 4 se queda sin el mínimo.
+
+Listas en `reparto-practicas-u2/hechos/reabiertas/247--s-20261201T190112-c727461b.md` y
+`reparto-practicas-u2/hechos/reabiertas/249--s-20261201T190112-c727461b.md`.
