@@ -6,15 +6,16 @@
 //   1. ¿Cómo se dice?                 banco COMO (frase con hueco; la forma buena y la que no vale)
 //   2. Si tuviera…                    banco SI (hueco; el verbo detrás de «si», «como si» y «ojalá»)
 //   3. ¿Que o de que?                 banco DEQUE (hueco; botones «que» y «de que»)
-//   4. ¿Con preposición o sin ella?   banco PREP (hueco; cada ítem con su pareja: al / a el, debes / debes de…)
+//   4. ¿Con preposición o sin ella?   banco PREP (hueco; cada ítem con su pareja: al / a el, fijé en que / fijé que…)
 //
 // Condición de la gramática (alta del 1-12): solo lo que la norma da por incorrecto sin matices.
 // Lo que admite de dos maneras está en LISTA_NEGRA_GRAMATICA (docs/practicas-ortografia.md, §6, y
 // la ficha de la 249) y no sale en ningún ítem. La tabla USOS dice, de cada error, la regla y la
 // entrada del DPD que la sostiene. Cuidado al añadir frases:
 //   - Léela con las dos opciones puestas: solo una puede valer, también leída de otra manera.
-//   - «Deber» solo en frases de obligación indudable (para aprobar, según las normas, antes de…):
-//     «Debe de ser tarde» y «Debe ser tarde» valen las dos (suposición).
+//   - Nada de «deber» / «deber de»: el DPD («deber», 2b) admite «deber de» también para la
+//     obligación (reabierta del 1-12, cotejada por la 251). Ni «recordarse de» (regional), ni
+//     «más que» + cantidad, ni «acordarse (de) que», ni «dar miedo (de) que»: en la lista negra.
 //   - Nunca -ra frente a -se (tuviera / tuviese), nunca «habría» frente a «hubiera» en la
 //     consecuencia («hubiera venido» también vale), nunca -ra en la consecuencia («fuera contigo»
 //     es arcaico o regional, no incorrecto).
@@ -60,41 +61,44 @@ export const LISTA_NEGRA_GRAMATICA = [
   [/\b(mayor|menor|superior|inferior)\s+(a|que)\b/i, '«mayor a» / «superior que»: pendiente del DPD (ver la ENTREGA)'],
   [/\bde gratis\b/i, '«de gratis»: coloquial, pendiente del DPD (ver la ENTREGA)'],
   [/\bdeb[a-záéíóúñ]*\s+(de\s+)?(ser|estar|haber|tener)\b/i, '«deber (de)» + ser / estar / haber / tener: suposición, las dos valen'],
+  // --- De la reabierta del 1-12 (la 251 leyó el DPD): lo que el DPD admite, y lo dudoso.
+  [/(^|[\s¿¡])deb[a-záéíóúñ]*\s+de\s+[a-záéíóúñ]+(ar|er|ir)(me|te|se|lo|la|le|nos|los|las|les)?\b/i, '«deber de» + infinitivo: el DPD lo admite también para la obligación («deber», 2b)'],
+  [/(^|[\s¿¡])(me|te|se|nos|os)\s+(recuerd|record)[a-záéíóúñ]*\s+de\b/i, '«recordarse de»: variante regional (DPD «recordar»)'],
+  [/\b(miedo|pena|vergüenza|rabia|asco|lástima|envidia|gusto|corte)\s+(de\s+)?que\b/i, '«dar miedo / pena / vergüenza (de) que»: las dos valen (DPD «dar(se)», 5)'],
+  [/(^|[\s¿¡])(más|menos)\s+(de|que)\s+(\d|una?\b|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|veinte|treinta|cuarenta|cincuenta|cien|mil|la mitad|el doble)/i, '«más / menos que» + cantidad: el DPD no lo condena (dudoso)'],
+  [/\b(acuerd|acord)[a-záéíóúñ]*\s+(de\s+)?que\b/i, '«acordarse (de) que»: el DPD solo recomienda «de» en lo escrito (dudoso)'],
+  [/\bde acuerdo\s+(en\s+)?que\b/i, '«estar de acuerdo (en) que»: sin cotejar (dudoso)'],
 ];
 
 /** El motivo del primer patrón de la lista negra que encaja con `texto`, o null. */
 export const motivoListaNegra = texto => LISTA_NEGRA_GRAMATICA.find(([re]) => re.test(texto))?.[1] ?? null;
 
-/** Marcas de suposición: ninguna frase de «deber» las lleva (lo vigila el test). */
-export const MARCAS_SUPOSICION = /\b(seguramente|quizá|quizás|supongo|probablemente|a lo mejor|ser las|unos \d+ años)\b/i;
-
 /**
  * Cada error, con la regla que se enseña y la entrada del Diccionario panhispánico de dudas que
- * la sostiene (rae.es/dpd/<voz>). `buena` y `mala` son un ejemplo. La 249 no pudo leer el DPD
- * (ver la ENTREGA): las marcadas con ⚑ en `fuente` las coteja la 251 antes de publicar.
+ * la sostiene (rae.es/dpd/<voz>). `buena` y `mala` son un ejemplo. La 249 no pudo leer el DPD; la
+ * 251 lo cotejó el 1-12 (ver la ENTREGA de la 249, «Reabierta del 1-12»): lo que sigue marcado
+ * con ⚑ en `fuente` está sin cotejar y lo mira la publicación.
  */
 export const USOS = {
-  'me-se': { buena: 'se me ha caído', mala: 'me se ha caído', regla: '«se» va siempre delante de los demás pronombres átonos', fuente: 'DPD «se», 1 (y «pronombres personales átonos», 4)' },
-  'mas-mejor': { buena: 'mejor', mala: 'más mejor', regla: '«mejor» y «peor» ya son comparativos: no llevan «más»', fuente: 'DPD «mejor» y «peor»' },
+  'me-se': { buena: 'se me ha caído', mala: 'me se ha caído', regla: '«se» va siempre delante de los demás pronombres átonos', fuente: 'DPD «se», 1 (y «pronombres personales átonos», 4) ⚑' },
+  'mas-mejor': { buena: 'mejor', mala: 'más mejor', regla: '«mejor» y «peor» ya son comparativos: no llevan «más»', fuente: 'DPD «mejor» y «peor» ⚑' },
   's-de-mas-en-preterito': { buena: 'llegaste', mala: 'llegastes', regla: 'el pretérito con «tú» acaba en -ste, sin s', fuente: 'DPD «voseo», 2.1 (la ampliación, tarea 139, lo cotejó)' },
-  habemos: { buena: 'hemos', mala: 'habemos', regla: 'con «nosotros», el auxiliar es «hemos»', fuente: 'DPD «haber», 1 ⚑' },
-  'contra-mas': { buena: 'cuanto más', mala: 'contra más', regla: 'las comparaciones que crecen a la vez van con «cuanto»', fuente: 'DPD «contra», 3 ⚑' },
-  'ves-por-ve': { buena: 've', mala: 'ves', regla: 'el imperativo de «ir» con «tú» es «ve»', fuente: 'DPD «ir», 1 (conjugación) ⚑' },
-  laismo: { buena: 'le dije', mala: 'la dije', regla: 'a quien recibe algo se le nombra con «le», sea hombre o mujer', fuente: 'DPD «laísmo»' },
-  'subjuntivo-mal-formado': { buena: 'dijera', mala: 'dijiera', regla: 'el subjuntivo sale del pretérito: dijeron → dijera', fuente: 'DPD «decir», «traer», «conducir», «saber», «poner», «prever», «deshacer» ⚑' },
-  'condicional-tras-si': { buena: 'si tuviera', mala: 'si tendría', regla: 'detrás de «si» no va el condicional', fuente: 'DPD «si», 1.2 ⚑' },
-  'habria-tras-si': { buena: 'si lo hubiera sabido', mala: 'si lo habría sabido', regla: 'detrás de «si» no va «habría»', fuente: 'DPD «si», 1.2 ⚑' },
-  'futuro-tras-si': { buena: 'si llueve', mala: 'si lloverá', regla: 'detrás de «si» (condición) no va el futuro', fuente: 'DPD «si», 1.1 ⚑' },
-  'condicional-tras-como-si': { buena: 'como si fuera', mala: 'como si sería', regla: '«como si» va con subjuntivo', fuente: 'DPD «como», 2 y «si», 1.2 ⚑' },
+  habemos: { buena: 'hemos', mala: 'habemos', regla: 'con «nosotros», el auxiliar es «hemos»', fuente: 'DPD «haber» («habemos» como auxiliar, vulgarismo)' },
+  'contra-mas': { buena: 'cuanto más', mala: 'contra más', regla: 'las comparaciones que crecen a la vez van con «cuanto»', fuente: 'DPD «contra» (⊗contra más)' },
+  'ves-por-ve': { buena: 've', mala: 'ves', regla: 'el imperativo de «ir» con «tú» es «ve»', fuente: 'DPD «ir» (⊗ves, forma vulgar)' },
+  laismo: { buena: 'le dije', mala: 'la dije', regla: 'a quien recibe algo se le nombra con «le», sea hombre o mujer', fuente: 'DPD «laísmo» y «encantar»' },
+  'subjuntivo-mal-formado': { buena: 'dijera', mala: 'dijiera', regla: 'el subjuntivo sale del pretérito: dijeron → dijera', fuente: 'DPD «prever» (cotejado: ⊗preveyó); «decir», «traer», «conducir», «saber», «poner», «deshacer» ⚑' },
+  'condicional-tras-si': { buena: 'si tuviera', mala: 'si tendría', regla: 'cuando «si» pone una condición, detrás no va el condicional', fuente: 'DPD «si», 1 (⊗Si tendría dinero)' },
+  'habria-tras-si': { buena: 'si lo hubiera sabido', mala: 'si lo habría sabido', regla: 'cuando «si» pone una condición, detrás no va «habría»', fuente: 'DPD «si», 1' },
+  'futuro-tras-si': { buena: 'si llueve', mala: 'si lloverá', regla: 'cuando «si» pone una condición, detrás no va el futuro', fuente: 'DPD «si», 1' },
+  'condicional-tras-como-si': { buena: 'como si fuera', mala: 'como si sería', regla: '«como si» va con subjuntivo', fuente: 'DPD «como», 2 y «si», 1 ⚑' },
   'condicional-tras-ojala': { buena: 'ojalá viniera', mala: 'ojalá vendría', regla: '«ojalá» va con subjuntivo', fuente: 'DPD «ojalá»' },
-  dequeismo: { buena: 'pienso que', mala: 'pienso de que', regla: 'si se puede decir «pienso eso», va «que» sin «de»', fuente: 'DPD «dequeísmo»' },
-  queismo: { buena: 'me acuerdo de que', mala: 'me acuerdo que', regla: 'si se dice «me acuerdo de eso», va «de que»', fuente: 'DPD «queísmo»' },
-  'sin-contraccion': { buena: 'al parque', mala: 'a el parque', regla: '«a» y «de» se juntan con «el»: al, del', fuente: 'DPD «el», 3 y Ortografía (2010), 4.6' },
-  'deber-de-obligacion': { buena: 'debes estudiar', mala: 'debes de estudiar', regla: '«deber» de obligación va sin «de»', fuente: 'DPD «deber», 2a ⚑' },
-  'sobra-preposicion': { buena: 'recuerdo aquel día', mala: 'me recuerdo de aquel día', regla: '«recordar» va sin «de»; «grosso modo», sin «a»', fuente: 'DPD «recordar», 2 y «grosso modo» ⚑' },
-  'falta-preposicion': { buena: 'me fijé en que', mala: 'me fijé que', regla: 'el verbo que va con «en» la conserva delante de «que»', fuente: 'DPD «queísmo», 1a y 1b ⚑' },
-  'preposicion-equivocada': { buena: 'consiste en', mala: 'consiste de', regla: '«consistir» va con «en»', fuente: 'DPD «consistir» ⚑' },
-  'que-por-de-con-cantidad': { buena: 'más de veinte', mala: 'más que veinte', regla: 'delante de una cantidad, «más de» y «menos de»', fuente: 'DPD «más», 2b ⚑' },
+  dequeismo: { buena: 'pienso que', mala: 'pienso de que', regla: 'si se puede decir «pienso eso», va «que» sin «de»', fuente: 'DPD «dequeísmo» ⚑' },
+  queismo: { buena: 'me alegro de que', mala: 'me alegro que', regla: 'si se dice «me alegro de eso», va «de que»', fuente: 'DPD «queísmo», 1 (⊗Me alegro que, ⊗Tengo ganas que, ⊗Estamos seguros que, ⊗a pesar que)' },
+  'sin-contraccion': { buena: 'al parque', mala: 'a el parque', regla: '«a» y «de» se juntan con «el»: al, del', fuente: 'DPD «el», 3 y Ortografía (2010), 4.6 ⚑' },
+  'sobra-preposicion': { buena: 'grosso modo', mala: 'a grosso modo', regla: '«grosso modo» va sin «a»', fuente: 'DPD «grosso modo» (⊗a grosso modo)' },
+  'falta-preposicion': { buena: 'me fijé en que', mala: 'me fijé que', regla: 'el verbo que va con «en» la conserva delante de «que»', fuente: 'DPD «queísmo», 1 (⊗Insistió que, ⊗Se fijaron que; confiar en), «quedar», 1c, «insistir» y «fijar»' },
+  'preposicion-equivocada': { buena: 'consiste en', mala: 'consiste de', regla: '«consistir» va con «en»', fuente: 'DPD «consistir» (⊗consistir de)' },
 };
 
 /** La frase partida por el hueco. */
@@ -331,10 +335,10 @@ export const SI = [
 
 const EXPLICA_SI = {
   'condicional-tras-si': it => (it.modo === 'subjuntivo'
-    ? `Detrás de «si» nunca va el condicional (-ría): <b>${it.buena}</b>, y no «${it.mala}». El condicional va en la otra mitad de la frase.`
-    : `Detrás de «si» nunca va el condicional (-ría). Aquí se habla de algo que puede pasar, y va en presente: <b>${it.buena}</b>.`),
-  'habria-tras-si': it => `Detrás de «si» no va «habría»: <b>${it.buena}</b> + participio. «Habría» va en la otra mitad: «habría venido».`,
-  'futuro-tras-si': it => `Detrás de «si» no va el futuro: para algo que puede pasar, presente, <b>${it.buena}</b>, y no «${it.mala}». El futuro va en la otra mitad.`,
+    ? `Aquí «si» pone una condición, y en la condición no va el condicional (-ría): <b>${it.buena}</b>, y no «${it.mala}». El condicional va en la otra mitad de la frase.`
+    : `Aquí «si» pone una condición, y en la condición no va el condicional (-ría). Es algo que puede pasar, y va en presente: <b>${it.buena}</b>.`),
+  'habria-tras-si': it => `Aquí «si» pone una condición, y en la condición no va «habría»: <b>${it.buena}</b> + participio. «Habría» va en la otra mitad: «habría venido».`,
+  'futuro-tras-si': it => `Aquí «si» pone una condición, y en la condición no va el futuro: para algo que puede pasar, presente, <b>${it.buena}</b>, y no «${it.mala}». El futuro va en la otra mitad.`,
   'condicional-tras-como-si': it => `Detrás de «como si» va el subjuntivo, igual que detrás de «si»: como si <b>${it.buena}</b>, y no «${it.mala}».`,
   'condicional-tras-ojala': it => `«Ojalá» pide subjuntivo: <b>${it.buena}</b>. Con el condicional («${it.mala}») no se dice.`,
 };
@@ -346,7 +350,7 @@ export const idErrorSi = it => it.error;
 export const generarSi = generarHueco(SI);
 
 export const ayudaSi = it => ayudaHueco(it,
-  'Detrás de «si», «como si» y «ojalá» nunca va el condicional (-ría) ni el futuro (-rá). Si lo que dices es imaginado, va -ra (si tuviera); si puede pasar de verdad, presente (si tienes).',
+  'Cuando «si» pone una condición, detrás no va el condicional (-ría) ni el futuro (-rá); tampoco detrás de «como si» ni de «ojalá». Si lo que dices es imaginado, va -ra (si tuviera); si puede pasar de verdad, presente (si tienes). Ojo: en «No sé si vendrá» o «Me preguntó si vendría», «si» no pone ninguna condición, y ahí sí valen.',
   explicacionSi(it));
 
 // --- Ejercicio 3: ¿que o de que? -------------------------------------------------------------------
@@ -379,7 +383,7 @@ export const DEQUE = [
     ['Me parece _ esta respuesta está mal.', QUE],
     ['Mi hermano me contó _ había visto un zorro.', QUE],
     ['Es posible _ lleguemos un poco tarde.', QUE],
-    ['Me acuerdo _ el año pasado fuimos a la nieve.', DE_QUE],
+    ['Mi abuela se alegra _ vayamos a verla.', DE_QUE],
     ['Estoy seguro _ lo he guardado en la mochila.', DE_QUE],
     ['Me di cuenta _ me había dejado el libro en casa.', DE_QUE],
     ['Tengo ganas _ lleguen las vacaciones.', DE_QUE],
@@ -414,11 +418,11 @@ export const DEQUE = [
     ['Me preocupa _ no duermas bien.', QUE],
     ['Yo me preocupo _ todo esté en orden.', DE_QUE],
     ['Recuerdo _ la profesora lo explicó.', QUE],
-    ['Me acuerdo _ la profesora lo explicó en la pizarra.', DE_QUE],
     ['Es seguro _ mañana hay examen.', QUE],
     ['Estoy segura _ el examen es mañana.', DE_QUE],
     ['Le dije _ viniera a mi casa.', QUE],
-    ['Me da miedo _ se rompa la cuerda.', QUE],
+    ['Me apetece _ vengas a mi casa.', QUE],
+    ['Tengo ganas _ vengas a mi casa.', DE_QUE],
     ['Me encanta _ vengas a verme.', QUE],
     ['Me sorprende _ no lo sepas.', QUE],
     ['Me sorprendí _ hubiera tanta gente.', DE_QUE],
@@ -450,7 +454,7 @@ export const idErrorDeque = it => it.error;
 export const generarDeque = generarHueco(DEQUE);
 
 export const ayudaDeque = it => ayudaHueco(it,
-  'Truco: cambia todo lo que va detrás del hueco por «eso». Si se dice «pienso eso», va «que»; si se dice «me acuerdo de eso», va «de que».',
+  'Truco: cambia todo lo que va detrás del hueco por «eso». Si se dice «pienso eso», va «que»; si se dice «me alegro de eso», va «de que».',
   explicacionDeque(it));
 
 // --- Ejercicio 4: ¿con preposición o sin ella? -----------------------------------------------------
@@ -460,11 +464,16 @@ const CONTRAIDA = { tipo: 'contraccion' };
 const SIN = { tipo: 'sin' };
 const CON = { tipo: 'con' };
 
-const RECORDAR = '«Recordar» va sin «me» y sin «de»: recuerdo algo. Con «de» va «acordarse»: me acuerdo de algo.';
+// Lo que dice la explicación de cada verbo que conserva su preposición delante de «que».
+const FIJARSE = 'Se dice «fijarse en algo»: me fijo en eso.';
+const INSISTIR = 'Se dice «insistir en algo»: insiste en eso.';
+const QUEDAR = 'Para un acuerdo se dice «quedar en algo»: quedamos en eso.';
+const CONFIAR = 'Se dice «confiar en algo»: confío en eso.';
 
 export const PREP = [
-  // --- Nivel 1: al y del, «deber» de obligación y «recordar».
+  // --- Nivel 1: al y del, y el «en» que no se cae delante de «que» (fijarse, insistir, quedar).
   ...filas(1, 'sin-contraccion', [
+    ['El perro _ vecino ladra toda la noche.', 'del', 'de el', 'de'],
     ['Esta tarde voy _ parque con mis primos.', 'al', 'a el', 'a'],
     ['Vengo _ instituto andando.', 'del', 'de el', 'de'],
     ['Mañana vamos _ dentista a las nueve.', 'al', 'a el', 'a'],
@@ -475,84 +484,80 @@ export const PREP = [
     ['Eleva el número _ cuadrado.', 'al', 'a el', 'a'],
     ['Calcula el doble _ resultado.', 'del', 'de el', 'de'],
   ], CONTRAIDA),
-  ...filas(1, 'deber-de-obligacion', [
-    ['Para aprobar, _ sacar al menos un 5 en el examen.', 'debes', 'debes de'],
-    ['Antes de salir al recreo, _ recoger tu mesa.', 'debes', 'debes de'],
-    ['Según las normas del instituto, los alumnos _ traer el carné.', 'deben', 'deben de'],
-    ['Para mañana, Ana, _ terminar los ejercicios de la página 20.', 'debes', 'debes de'],
-    ['Al cruzar la calle, _ mirar a los dos lados.', 'debes', 'debes de'],
-  ], SIN),
-  ...filas(1, 'sobra-preposicion', [
-    ['No _ tu número de teléfono.', 'recuerdo', 'me recuerdo de', RECORDAR],
-    ['Marta, ¿_ aquel viaje a Granada?', 'recuerdas', 'te recuerdas de', RECORDAR],
-    ['Mi abuelo todavía _ su primer día de colegio.', 'recuerda', 'se recuerda de', RECORDAR],
-    ['Siempre _ tu cumpleaños.', 'recuerdo', 'me recuerdo de', RECORDAR],
-  ], SIN),
+  ...filas(1, 'falta-preposicion', [
+    ['Lucía y yo _ estudiaríamos juntas el jueves.', 'quedamos en que', 'quedamos que', QUEDAR],
+    ['Al final _ me recogería mi padre a las dos.', 'quedamos en que', 'quedamos que', QUEDAR],
+    ['En el trabajo de grupo _ cada uno haría una parte.', 'quedamos en que', 'quedamos que', QUEDAR],
+    ['Nadie se _ la puerta estaba abierta.', 'fijó en que', 'fijó que', FIJARSE],
+    ['Al entrar, me _ había una silla rota.', 'fijé en que', 'fijé que', FIJARSE],
+    ['El entrenador _ bebiéramos mucha agua.', 'insistió en que', 'insistió que', INSISTIR],
+    ['Mi abuela siempre _ me ponga el abrigo.', 'insiste en que', 'insiste que', INSISTIR],
+  ], CON),
 
-  // --- Nivel 2: más «deber», el «en» que no se cae delante de «que», y «más de» con cantidades.
-  ...filas(2, 'deber-de-obligacion', [
-    ['Si no entiendes algo, _ preguntar a la profesora.', 'debes', 'debes de'],
-    ['Por las normas de la piscina, _ ducharte antes de bañarte.', 'debes', 'debes de'],
-    ['En un examen nunca _ copiar al compañero.', 'debes', 'debes de'],
-    ['Para trabajar en el laboratorio, _ ponerte las gafas.', 'debes', 'debes de'],
-    ['Al terminar el problema, _ escribir la frase de respuesta.', 'debes', 'debes de'],
-    ['Todos los alumnos _ entregar la autorización antes del viernes.', 'deben', 'deben de'],
-    ['Para calcular el área del rectángulo, _ multiplicar la base por la altura.', 'debes', 'debes de'],
-  ], SIN),
-  ...filas(2, 'sobra-preposicion', [
-    ['Ya no _ la contraseña del ordenador.', 'recuerdo', 'me recuerdo de', RECORDAR],
-    ['¿Tú _ la fecha del examen?', 'recuerdas', 'te recuerdas de', RECORDAR],
-  ], SIN),
+  // --- Nivel 2: más «en» delante de «que» (también confiar en), y al y del con «el aula», «el agua»…
   ...filas(2, 'falta-preposicion', [
-    ['Me _ Lucía llevaba gafas nuevas.', 'fijé en que', 'fijé que', 'Se dice «fijarse en algo»: me fijé en eso.'],
-    ['La profesora _ repasáramos el tema.', 'insistió en que', 'insistió que', 'Se dice «insistir en algo»: insistió en eso.'],
-    ['Mis amigos y yo _ nos veríamos a las cinco.', 'quedamos en que', 'quedamos que', 'Para un acuerdo se dice «quedar en algo»: quedamos en eso.'],
-    ['Estoy de acuerdo _ el examen era largo.', 'en que', 'que', 'Se dice «estar de acuerdo en algo»: estoy de acuerdo en eso.'],
-    ['¿Te has _ hoy no ha venido Pablo?', 'fijado en que', 'fijado que', 'Se dice «fijarse en algo»: me he fijado en eso.'],
-    ['Mi madre _ me abrigara bien.', 'insistió en que', 'insistió que', 'Se dice «insistir en algo»: insistió en eso.'],
+    ['Me _ Lucía llevaba gafas nuevas.', 'fijé en que', 'fijé que', FIJARSE],
+    ['La profesora _ repasáramos el tema.', 'insistió en que', 'insistió que', INSISTIR],
+    ['Mis amigos y yo _ nos veríamos a las cinco.', 'quedamos en que', 'quedamos que', QUEDAR],
+    ['¿Te has _ hoy no ha venido Pablo?', 'fijado en que', 'fijado que', FIJARSE],
+    ['Mi madre _ me abrigara bien.', 'insistió en que', 'insistió que', INSISTIR],
+    ['Mis padres _ apruebe todo en junio.', 'confían en que', 'confían que', CONFIAR],
+    ['Yo _ nuestro equipo ganará la liga.', 'confío en que', 'confío que', CONFIAR],
+    ['La profesora _ entreguemos el trabajo a tiempo.', 'confía en que', 'confía que', CONFIAR],
+    ['Todos _ no se suspenda la excursión.', 'confiamos en que', 'confiamos que', CONFIAR],
   ], CON),
-  ...filas(2, 'que-por-de-con-cantidad', [
-    ['En mi clase hay más _ veinte alumnos.', 'de', 'que'],
-    ['El partido duró más _ dos horas.', 'de', 'que'],
-    ['Faltan menos _ diez minutos para el recreo.', 'de', 'que'],
-  ], CON),
+  ...filas(2, 'sin-contraccion', [
+    ['Después del recreo volvemos _ aula de música.', 'al', 'a el', 'a'],
+    ['Llevamos las sillas _ aula de al lado.', 'al', 'a el', 'a'],
+    ['Echa sal _ agua antes de poner la pasta.', 'al', 'a el', 'a'],
+    ['La temperatura _ agua de la piscina es de 26 grados.', 'del', 'de el', 'de'],
+    ['El nido _ águila está en lo alto de la roca.', 'del', 'de el', 'de'],
+    ['Nos sentamos en el suelo _ aula para ver la película.', 'del', 'de el', 'de'],
+    ['El portero salió _ área para despejar el balón.', 'del', 'de el', 'de'],
+  ], CONTRAIDA),
 
-  // --- Nivel 3: consistir en, grosso modo, más de con cantidades, «deber» y «recordar».
+  // --- Nivel 3: consistir en, grosso modo, y al y del delante de «que».
   ...filas(3, 'preposicion-equivocada', [
     ['El examen consiste _ diez preguntas cortas.', 'en', 'de'],
     ['El juego consiste _ adivinar el número secreto.', 'en', 'de'],
     ['Mi trabajo en la biblioteca consiste _ ordenar los libros.', 'en', 'de'],
     ['El problema consiste _ repartir los caramelos en partes iguales.', 'en', 'de'],
-  ], CON),
-  ...filas(3, 'que-por-de-con-cantidad', [
-    ['Este número tiene más _ tres cifras.', 'de', 'que'],
-    ['La piscina mide más _ 25 metros de largo.', 'de', 'que'],
-    ['Gasté menos _ diez euros en el regalo.', 'de', 'que'],
-    ['Ya he leído más _ la mitad del libro.', 'de', 'que'],
+    ['Mi tarea en casa consiste _ poner la mesa.', 'en', 'de'],
+    ['La prueba consiste _ correr dos vueltas a la pista.', 'en', 'de'],
   ], CON),
   ...filas(3, 'sobra-preposicion', [
     ['Calcula, _, cuánto costarán las entradas.', 'grosso modo', 'a grosso modo', 'grosso'],
     ['Explícame _ de qué trata la película.', 'grosso modo', 'a grosso modo', 'grosso'],
     ['Estima _ cuántos alumnos caben en el patio.', 'grosso modo', 'a grosso modo', 'grosso'],
-    ['Nadie _ quién ganó la liga hace diez años.', 'recuerda', 'se recuerda de', RECORDAR],
-    ['Mi hermano pequeño no _ la casa del pueblo.', 'recuerda', 'se recuerda de', RECORDAR],
+    ['Dibuja _ el plano de tu habitación.', 'grosso modo', 'a grosso modo', 'grosso'],
+    ['Te cuento _ lo que pasó en la excursión.', 'grosso modo', 'a grosso modo', 'grosso'],
+    ['El viaje dura, _, unas tres horas.', 'grosso modo', 'a grosso modo', 'grosso'],
   ], SIN),
-  ...filas(3, 'deber-de-obligacion', [
-    ['Por ley, los conductores _ llevar el cinturón abrochado.', 'deben', 'deben de'],
-    ['Según el reglamento, el árbitro _ parar el partido si alguien se lesiona.', 'debe', 'debe de'],
-    ['Para restar fracciones, primero _ buscar un denominador común.', 'debes', 'debes de'],
-  ], SIN),
+  ...filas(3, 'sin-contraccion', [
+    ['Dale la pelota _ que esté más cerca.', 'al', 'a el', 'a'],
+    ['El chico _ que saludé es mi primo.', 'al', 'a el', 'a'],
+    ['Este es el libro _ que te hablé.', 'del', 'de el', 'de'],
+    ['El pueblo _ que viene mi abuela es muy pequeño.', 'del', 'de el', 'de'],
+  ], CONTRAIDA),
 ];
 
+/** Nombres femeninos que llevan «el» porque empiezan por a tónica: también se contraen. */
+const A_TONICA = new Set(['aula', 'agua', 'águila', 'área']);
+
+/** La palabra que va justo detrás del hueco. */
+const detras = it => partes(it.frase).despues.trim().split(/\s+/)[0].replace(/[.,;:?!]$/, '');
+
 const EXPLICA_PREP = {
-  'sin-contraccion': it => `La preposición «${it.nota}» y el artículo «el» se escriben juntos: <b>${it.buena}</b>, nunca «${it.mala}».`,
-  'deber-de-obligacion': it => `Si es una obligación, «deber» va sin «de»: <b>${it.buena}</b>. «Deber de» sirve para suponer («Debe de ser tarde»: seguramente lo es), nunca para obligar.`,
-  'sobra-preposicion': it => (it.nota === 'grosso'
-    ? `«Grosso modo» es latín y quiere decir «más o menos»; va sin «a»: <b>${it.buena}</b>.`
-    : `${it.nota} Aquí: <b>${it.buena}</b>.`),
+  'sin-contraccion': it => {
+    const sig = detras(it);
+    const extra = A_TONICA.has(sig)
+      ? ` Aunque «${sig}» es femenina, lleva «el» porque empieza por a tónica (el ${sig}), y se junta igual.`
+      : sig === 'que' ? ' También delante de «que»: al que, del que.' : '';
+    return `La preposición «${it.nota}» y el artículo «el» se escriben juntos: <b>${it.buena}</b>, nunca «${it.mala}».${extra}`;
+  },
+  'sobra-preposicion': it => `«Grosso modo» es latín y quiere decir «más o menos»; va sin «a»: <b>${it.buena}</b>.`,
   'falta-preposicion': it => `${it.nota} Delante de «que» la preposición no se cae: <b>${it.buena}</b>.`,
   'preposicion-equivocada': it => `«Consistir» va con «en»: consiste <b>${it.buena}</b> algo. «Consistir de» es una mala traducción del inglés «consist of».`,
-  'que-por-de-con-cantidad': it => `Delante de una cantidad se dice «más de» y «menos de»: <b>${it.buena}</b>. «Más que» es para comparar dos cosas: Ana corre más que yo.`,
 };
 
 export const explicacionPrep = it => EXPLICA_PREP[it.error](it);
@@ -562,5 +567,5 @@ export const idErrorPrep = it => it.error;
 export const generarPrep = generarHueco(PREP);
 
 export const ayudaPrep = it => ayudaHueco(it,
-  'Fíjate en la palabra que manda: cada verbo lleva su preposición (acordarse de, fijarse en, consistir en) o no lleva ninguna (recordar, deber). Y «a» o «de» delante de «el» se juntan: al, del.',
+  'Fíjate en la palabra que manda: cada verbo lleva su preposición (fijarse en, insistir en, quedar en, confiar en, consistir en), y la conserva aunque detrás venga «que». «Grosso modo» va sin «a». Y «a» o «de» delante de «el» se juntan: al, del.',
   explicacionPrep(it));

@@ -16,7 +16,7 @@ import { nivelDe } from '../practicas/_comun/nivel.js';
 import { LISTA_NEGRA } from '../practicas/ortografia-palabras/logica.js';
 import { ERRORES } from '../practicas/ortografia-ampliacion/logica.js';
 import {
-  LISTA_NEGRA_GRAMATICA, motivoListaNegra, MARCAS_SUPOSICION, USOS, rellenar, fraseCitada, opcionesHueco,
+  LISTA_NEGRA_GRAMATICA, motivoListaNegra, USOS, rellenar, fraseCitada, opcionesHueco,
   COMO, generarComo, explicacionComo, idErrorComo, ayudaComo,
   SI, generarSi, explicacionSi, idErrorSi, ayudaSi,
   DEQUE, QUE, DE_QUE, generarDeque, explicacionDeque, idErrorDeque, ayudaDeque,
@@ -28,13 +28,14 @@ const esPareja = (a, b) => LISTA_NEGRA.some(([x, y]) => (x === a && y === b) || 
 const palabras = frase => frase.replace('_', 'X').split(/\s+/).length;
 const plano = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
-// Los idError de cada ejercicio (los de la ficha, salvo `subjuntivo-en-la-consecuencia` y
-// `delante-mio`, descartados, y `mayor-a`, que pasa a `que-por-de-con-cantidad`: ver la ENTREGA).
+// Los idError de cada ejercicio (los de la ficha, salvo `subjuntivo-en-la-consecuencia`,
+// `delante-mio` y `mayor-a`, descartados; y, desde la reabierta del 1-12, `deber-de-obligacion`,
+// que el DPD admite, y `que-por-de-con-cantidad`, dudoso: ver la ENTREGA).
 const IDS = {
   como: ['me-se', 'mas-mejor', 's-de-mas-en-preterito', 'habemos', 'contra-mas', 'ves-por-ve', 'laismo', 'subjuntivo-mal-formado'],
   si: ['condicional-tras-si', 'habria-tras-si', 'futuro-tras-si', 'condicional-tras-como-si', 'condicional-tras-ojala'],
   deque: ['dequeismo', 'queismo'],
-  prep: ['sin-contraccion', 'deber-de-obligacion', 'sobra-preposicion', 'falta-preposicion', 'preposicion-equivocada', 'que-por-de-con-cantidad'],
+  prep: ['sin-contraccion', 'sobra-preposicion', 'falta-preposicion', 'preposicion-equivocada'],
 };
 
 // Los cuatro ejercicios, con lo que se mide en el equilibrio. En el 1 cada ítem tiene su pareja de
@@ -138,10 +139,15 @@ test('gramatica-usos: listas negras, ninguna frase ni opción con algo que la no
     'Antes de que llegues.', 'Con tal que vengas.', 'Me olvidé de que había examen.', 'Tengo miedo de que se caiga.',
     '12 es divisible por 3.', 'Divide entre 4.', 'Es igual a 5.', 'Es distinto a ese.', 'Se sentó en la mesa.', 'Entró al aula.',
     'Juega al fútbol.', 'En base a eso.', 'A nivel de calle.', 'Desde mi punto de vista.', 'Se puso delante mío.', 'Es mayor a 3.',
-    'Es superior que el otro.', 'Me lo dieron de gratis.', 'Debe de ser tarde.', 'Deben ser las ocho.', 'Debía de tener frío.'];
+    'Es superior que el otro.', 'Me lo dieron de gratis.', 'Debe de ser tarde.', 'Deben ser las ocho.', 'Debía de tener frío.',
+    // Reabierta del 1-12: lo que el DPD admite (deber de, recordarse de, dar miedo de que) y lo dudoso.
+    'Debes de estudiar más.', 'Los alumnos deben de traer el carné.', 'Debéis de recogerlo.', 'No me recuerdo de su nombre.',
+    '¿Te recuerdas de aquel viaje?', 'Me da miedo que se caiga.', 'Me da pena de que te vayas.', 'Hay más que veinte alumnos.',
+    'Duró menos de dos horas.', 'Me acuerdo que vino.', 'Me acordé de que era tarde.', 'Estoy de acuerdo en que sí.'];
   for (const t of cazar) assert.ok(motivoListaNegra(t), `la lista negra no caza «${t}»`);
   for (const t of ['Debes estudiar más.', 'Me fijé en que llovía.', 'Pienso que sí.', 'Me alegro de que vengas.', 'Ten cuidado, que te caes.',
-    'Voy al parque.', 'Se me ha caído.', 'Si tuviera tiempo, iría.', 'Hay más de veinte alumnos.', 'Antes de salir, recoge.'])
+    'Voy al parque.', 'Se me ha caído.', 'Si tuviera tiempo, iría.', 'Recuerdo aquel viaje.', 'Antes de salir, recoge.', 'Volvemos al aula.',
+    'El juego consiste en adivinar el número.', 'Dale la pelota al que esté más cerca.'])
     assert.equal(motivoListaNegra(t), null, `la lista negra caza «${t}», que sí vale`);
   assert.ok(LISTA_NEGRA_GRAMATICA.length >= 25);
 
@@ -194,15 +200,13 @@ test('gramatica-usos: los idError, con el patrón y de su ejercicio; USOS comple
   }
 });
 
-test('gramatica-usos: ejercicio 4, «deber» solo de obligación y sin «de» en la buena; ninguna contracción delante de mayúscula', () => {
-  const deber = PREP.filter(it => it.error === 'deber-de-obligacion');
-  assert.ok(deber.length >= 12, `solo ${deber.length} ítems de «deber»`);
-  for (const it of deber) {
-    assert.match(it.buena, /^deb(e|es|en)$/, `la buena de «deber» lleva algo más que el verbo: «${it.buena}»`);
-    assert.equal(it.mala, `${it.buena} de`, it.frase);
-    assert.doesNotMatch(it.frase, MARCAS_SUPOSICION, `marca de suposición en «${it.frase}»`);
-    // Que la obligación sea indudable: una norma, un plazo, un «para…», «antes de…» o un consejo de clase.
-    assert.match(it.frase, /\b(para|según|por|antes|al|si|en un examen|todos|ana)\b/i, `«${it.frase}»: ¿es seguro que es una obligación?`);
+test('gramatica-usos: ejercicio 4, ni «deber» ni «recordar» (el DPD admite «deber de» y «recordarse de»); ninguna contracción delante de mayúscula', () => {
+  // Reabierta del 1-12: ningún ítem, en ningún ejercicio, enfrenta «deber» a «deber de» ni «recordar» a «recordarse de».
+  for (const it of TODOS) {
+    for (const op of [it.buena, it.mala]) {
+      assert.doesNotMatch(op, /(^|\s)deb[a-záéíóúñ]*(\s|$)/i, `«deber» como opción en «${it.frase}»`);
+      assert.doesNotMatch(op, /(^|\s)(recuerd|record)[a-záéíóúñ]*(\s|$)/i, `«recordar» como opción en «${it.frase}»`);
+    }
   }
   for (const it of PREP) {
     for (const t of [rellenar(it.frase, it.buena), rellenar(it.frase, it.mala)]) {
@@ -214,8 +218,6 @@ test('gramatica-usos: ejercicio 4, «deber» solo de obligación y sin «de» en
   for (const it of TODOS.filter(i => i.error !== 'sin-contraccion')) {
     assert.doesNotMatch(rellenar(it.frase, it.mala), /(^|\s)(de|a) (el|a)\s/, `dos errores en «${rellenar(it.frase, it.mala)}»`);
   }
-  // «más que» con negación («no hay más que veinte») vale: ninguna frase de cantidad la lleva.
-  for (const it of PREP.filter(i => i.error === 'que-por-de-con-cantidad')) assert.doesNotMatch(it.frase, /\bno\b/i, it.frase);
 });
 
 // --- Ninguna frase repite las de los otros bloques, ninguna pareja repite la ampliación ---------------
