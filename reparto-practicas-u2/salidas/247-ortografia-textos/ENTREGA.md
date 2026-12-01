@@ -3,6 +3,38 @@
 Sesión `s-20261201T173050-4cfe5753`, 1-12-2026. Commit del código: **`76eec8f`**. Sigue con `disponible: false`: lo
 publica la 251.
 
+## Segunda reabierta (2-12, arreglada)
+
+La reabrió la 251 en su segunda pasada (`hechos/reabiertas/247--s-20261201T231539-84bb9285.md`). Arreglo de la sesión
+`s-20261201T232848-4790a014`, commit **`8566b9a5`**. Solo `logica.js` y el test. El motor, los mínimos y los demás
+ítems no se han tocado.
+
+**A. La falta que era voseo.** En el ej. 4, N3 (el mensaje a Rubén), *Avisame* es el imperativo de «vos» (avisá + me), la
+misma palabra con otra tónica. Ahora es «**[Dimelo|Dímelo]** esta noche si lo sabes.». Con «vos» sería *decímelo*, otra
+palabra. En `SILABAS`, «dímelo: dí-me-lo» sustituye a «avísame», que ya no se usaba. El mensaje sigue con 5 faltas.
+
+**El test nuevo** («ninguna falta de tilde es una forma de voseo») mira todas las faltas `sin-tilde-*` de los ejercicios
+1, 2 y 4. Salta si la mala es la buena sin tilde y la buena es un imperativo de tú con pronombres detrás. Se reconoce
+porque la tilde va en la penúltima sílaba de la base y la base acaba en a o e (*avísa·me, cuída·te, cóme·te·lo,
+explíca·se·lo*). Se prueban todos los cortes, porque *cómetelo* también se corta *có·me·te·lo*. Hay dos excepciones:
+los imperativos irregulares (di, haz, pon, ten, ven, sal, ve), que con «vos» son otra palabra, y `NO_SON_IMPERATIVOS`
+(*isósceles*). Por la forma no se distingue la -e de *comer* de la de *escribir*, así que con *escríbeme* también saltaría:
+es mejor que salte de más. Sin el cambio, el test fallaba con «Avisame». En los cuatro ejercicios no hay ningún otro caso.
+
+**B. Las dos notas.**
+- `NOTAS.estuvo`: «Tuve, estuve y anduve, y las demás formas de ese pasado (**estuvo**, tuviste, anduvieron), se escriben
+  con v.» Ya no habla de «los pretéritos», que también serían *estaba* y *andaba*.
+- `NOTAS.echó`, `NOTAS.echado` y la trampa de *echar* (ej. 1, N1): «el verbo echar no lleva h **al principio**».
+
+**Comprobado.** `node --test tests/practicas-comun.test.js tests/practicas-ortografia-textos.test.js`: 69/69.
+`npm test`: 2976/2976. Clics en Chrome sin ventana, con una copia del script en `/tmp/pu2-247-4790/` (puertos 8367 y
+9367): 24 de 24 combinaciones (4 ejercicios × 3 niveles × 375 y 1100 px), con acierto, fallo y «No lo sé», sin desbordes,
+sin botones pequeños y sin errores de JavaScript. Una de ellas (ej. 3, N2, 375 px) dio la primera vez «el ítem no cambia»
+y pasó en las dos repeticiones. Lo más probable es que el script esperase un cambio con el mismo ítem en pantalla. Esa
+parte no se ha tocado. En el ej. 4, N3, el script se ha quedado hasta que ha salido el mensaje de Rubén, en los dos
+anchos. Tocando las 5 faltas sale verde. Dejando una sin tocar sale rojo, y la corrección da «**Dímelo** esta noche si lo
+sabes.» con «dímelo es esdrújula (dí-me-lo)». He mirado la captura a 375 px.
+
 ## Reabierta del 1-12 (arreglada)
 
 La reabrió la 251 (`hechos/reabiertas/247--s-20261201T190112-c727461b.md`). Arreglo de la sesión
