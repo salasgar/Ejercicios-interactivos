@@ -1216,3 +1216,100 @@ cuenta**; se marca como las demás pero no lleva la pregunta tipo test ni regla 
 8ef414a). Tareas, sin precondición y con ficheros disjuntos (pueden ir a la vez): 240 errores (ALTO), 241 errores1
 (MEDIO), 242 errores4 (MEDIO), 243 errores5 (MEDIO; la que más lo necesita), 244 errores7 (ALTO). Prioridad: 242, 243,
 244, 241, 240.
+
+## Alta del 1-12: tareas 245-253, la segunda ampliación de la ortografía, con gramática (coordinadora s-20261201T144803-356b7c13)
+
+Encargo de Juan Luis del 1-12-2026: «Debes diseñar un plan para mejorar la ortografía, gramática y uso de los signos de
+puntuación de mis alumnos. La sección de ortografía de los ejercicios interactivos debe seguir creciendo», con dos ejemplos
+(«un ejercicio tipo test para la ortografía de los verbos terminados en "vir" y en "bir"» y «otro de gramática para trabajar
+los errores típicos de concordancia») y, durante el alta, cuatro ideas más de mecánica: «ser_ir» con los botones b / v; las
+palabras con dos b/v; y la conjugación con un hueco de letra, con cuatro botones (cogiste, cogistes, cojiste, cojistes) y
+escribiendo la forma (anduve).
+
+### Qué había y qué faltaba
+
+Había seis bloques y 30 ejercicios (tabla de «Tareas 134-143»), todos de **reconocer**: el alumno ve dónde está la duda y
+elige. Faltaba: (1) la ortografía que depende de **conjugar** (solo ocho o diez verbos en `ortografia-letras` y una tabla en
+la ampliación); (2) **encontrar y escribir**: nadie le señala la falta cuando redacta; (3) la **gramática**, que el 3-11 se
+dejó fuera a propósito y que Juan Luis pide ahora; (4) **datos**: la sección se montó con el currículo y una muestra de 40
+correos, y desde la U3 la app guarda qué falla cada alumno.
+
+### Decisiones (lo técnico lo decide la coordinadora y lo explica; lo de aula es de Juan Luis)
+
+1. **La gramática entra**, en bloques propios (`gramatica-*`) dentro de la misma sección, que pasa a titularse «Ortografía y
+   gramática» (el id de la sección, `ortografia`, no cambia). Condición: solo errores que el DPD dé por incorrectos sin
+   matices; su lista negra está abajo y en las fichas 248 y 249. Queda derogado el «Fuera: la gramática» del 3-11 y la regla 9
+   de «Reglas de contenido de la ortografía» en lo que toca a esos bloques.
+2. **Bloques nuevos y no ejercicios al final de los viejos**, por lo mismo que el 3-11 (progreso por posición, carpetas
+   disjuntas, menús cortos). Única excepción: «Dos veces b o v» va al final de `ortografia-letras` (tarea 253), porque es
+   de b/v con palabras sueltas y no de verbos.
+3. **Tres piezas comunes nuevas** en `_comun/ortografia.js` (tarea 245): `montarEscribir` (teclear, con o sin palabra mala),
+   `montarPuntuar` (tocar dónde van las comas y los puntos) y `montarHuecos` (varios huecos a la vez).
+4. **Dos b/v: los dos huecos a la vista, cada uno con sus botones b / v**, y no cuatro botones «b y b», «b y v»… (pregunta de
+   Juan Luis del 1-12). Porque los cuatro botones obligan a traducir la palabra a una etiqueta, que es una dificultad ajena a
+   la ortografía, no dejan ver la palabra escrita antes de contestar y no dicen cuál de las dos letras falló. Los cuatro
+   botones sí van donde las opciones son **palabras enteras** (ejercicio 6 de los verbos: cogiste, cogistes, cojiste, cojistes).
+5. **Todas las tareas de contenido en banda ALTO** menos la 253: en la primera ampliación, cuatro de cinco bloques se
+   reabrieron (las tildes, en MEDIO, cuatro veces) por malas que resultaron válidas; sale más barato hacerlo bien una vez.
+6. **Revisión independiente antes de publicar** (250 y 251), con lectura de todos los ítems, como la 140, la 141 y la 196.
+
+### Los bloques y sus ejercicios
+
+| id | slug | Bloque | Ejercicios | Tarea |
+|---|---|---|---|---|
+| 99 | `ortografia-verbos` | Ortografía: los verbos | 1 ¿-bir o -vir? · 2 -aba, iba, tuve · 3 g o j en los verbos · 4 la letra que cambia · 5 la tilde de los verbos · 6 ¿cuál es la forma? (cuatro botones) · 7 escribe el verbo (teclear) | 246 |
+| 100 | `ortografia-textos` | Ortografía: corrige el texto | 1 caza la falta · 2 escríbela bien (teclear) · 3 pon las comas y los puntos · 4 el mensaje | 247 |
+| 101 | `gramatica-concordancia` | Gramática: la concordancia | 1 el sujeto y el verbo · 2 el, la y los adjetivos · 3 cuando el sujeto se esconde · 4 la frase de respuesta (de un problema de Matemáticas) | 248 |
+| 102 | `gramatica-usos` | Gramática: así se dice | 1 ¿cómo se dice? (me se, más mejor, vinistes, la dije) · 2 si tuviera… · 3 ¿que o de que? | 249 |
+| 65 | `ortografia-letras` (ya publicada) | Ortografía: las letras | **5 dos veces b o v** (nuevo, al final) | 253 |
+
+Con esto la sección pasa de 30 a 49 ejercicios. Todos con tres niveles y con «No lo sé».
+
+### Las tareas
+
+- **245** base (ALTO, 1 h; no en paralelo con nada que toque `catalogo.js`): catálogo, título de la sección, tres piezas,
+  esqueletos, docs y test común. Mientras no esté LISTA no empieza ninguna otra, salvo la 252.
+- **246, 247, 248, 249** los cuatro bloques (ALTO; carpetas disjuntas: las cuatro a la vez con la 245 LISTA). Prioridad:
+  246 (lo que Juan Luis pidió por su nombre), 248 (la concordancia), 247, 249.
+- **253** «Dos veces b o v» (MEDIO, 40 min; toca `catalogo.js` y la práctica publicada `ortografia-letras`: no en paralelo
+  con 245, 250 ni 251).
+- **250** revisa y publica verbos y concordancia; **251**, corrige el texto y así se dice (ALTO, en cadena por
+  `catalogo.js`). Cada una entrega la propuesta de en qué tareas semanales entra cada ejercicio.
+- **252** diagnóstico con datos (ALTO, independiente, puede empezar ya): qué fallan en la app y qué faltas cometen en sus
+  correos, sin nombres en el repositorio. Con su ENTREGA la coordinadora da de alta la tanda siguiente.
+
+### Las tareas semanales: propuesta, a falta de que Juan Luis decida
+
+El plan de ★ (tabla de «Tareas 134-143») está completo hasta el 21-6 y **no se desplaza**. Propuesta de la coordinadora:
+los ejercicios nuevos entran como **«a elegir»** de la tarea semanal cuyo ★ trata lo mismo (los de b/v, con «b o v» en la
+U8 · 1; los de g/j, con «g o j» en la U8 · 2; la concordancia, repartida; «La frase de respuesta», en cualquier semana con
+problemas de enunciado; «Corrige el texto», en junio como repaso) y pasan a ★ el curso que viene, con el orden que diga el
+diagnóstico de la 252. «Así se dice» es casi todo de 2.º-3.º: se ofrece como la ampliación. Las 250 y 251 afinan la
+propuesta con los ejercicios ya escritos; las tareas del panel las edita Juan Luis.
+
+### Gramática: lo que nunca es distractor
+
+Dos construcciones que la norma admite, variantes regionales, o recomendación y no regla. La lista completa, con ejemplos,
+está copiada en las fichas 248 y 249 y la 245 la pasa a `docs/practicas-ortografia.md` §6. En resumen: colectivos y
+cuantificadores con «de» + plural (la mayoría de, un grupo de, el 20 % de, la mitad de) · sujetos coordinados con «o», «ni…
+ni», «junto con» y «tú y Ana vais / van» · verbo copulativo entre singular y plural (el perímetro es / son 12 cm) · género
+vacilante (el / la mar, azúcar, sartén) y «un aula / una aula» · colores en aposición · decimales y cero con unidad ·
+pasiva refleja (se vende / se venden pisos) · «le» por «les» salvo condena clara del DPD · leísmo de persona masculino
+singular · -ra / -se · «que» / «de que» con doble régimen (advertir, avisar, informar, dudar, antes que, después que, con tal
+que) · por tanto / por lo tanto, distinto de / a, a por, «más mayor» = de más edad · todo lo que el DPD «recomiende» o
+«desaconseje» sin darlo por incorrecto.
+
+### Ideas apuntadas para la tanda siguiente (sin ficha; se dan de alta con la ENTREGA de la 252)
+
+- «El mismo error, otra vez»: un ejercicio por alumno con los `error` que más ha fallado él en la sección (la app ya los guarda).
+- Ortografía de los enunciados: cazar la falta en un enunciado de problema o en una respuesta de examen de Matemáticas.
+- Vocabulario bilingüe: la palabra de Matemáticas bien escrita en español y en inglés (parallelogram / paralelogramo).
+- Orden de las palabras y frases sin terminar; conectores (porque, pero, por eso, es decir) en una explicación de un problema.
+- División silábica y partición a final de línea; mayúsculas en títulos y nombres de asignaturas con frases del instituto.
+
+## Orden de prioridad de la ortografía y la gramática (alta del 1-12)
+
+1. **245** (base) y, a la vez si se quiere, **252** (diagnóstico: no toca código).
+2. Con la 245 LISTA, a la vez: **246**, **248**, **247**, **249** (por ese orden si no caben las cuatro). La **253**, cuando
+   no haya otra tocando `catalogo.js`.
+3. **250** (con 246 y 248 LISTAS) → **251** (con 247 y 249 LISTAS).
