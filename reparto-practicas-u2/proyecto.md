@@ -1261,10 +1261,10 @@ correos, y desde la U3 la app guarda qué falla cada alumno.
 | 99 | `ortografia-verbos` | Ortografía: los verbos | 1 ¿-bir o -vir? · 2 -aba, iba, tuve · 3 g o j en los verbos · 4 la letra que cambia · 5 la tilde de los verbos · 6 ¿cuál es la forma? (cuatro botones) · 7 escribe el verbo (teclear) | 246 |
 | 100 | `ortografia-textos` | Ortografía: corrige el texto | 1 caza la falta · 2 escríbela bien (teclear) · 3 pon las comas y los puntos · 4 el mensaje | 247 |
 | 101 | `gramatica-concordancia` | Gramática: la concordancia | 1 el sujeto y el verbo · 2 el, la y los adjetivos · 3 cuando el sujeto se esconde · 4 la frase de respuesta (de un problema de Matemáticas) | 248 |
-| 102 | `gramatica-usos` | Gramática: así se dice | 1 ¿cómo se dice? (me se, más mejor, vinistes, la dije) · 2 si tuviera… · 3 ¿que o de que? | 249 |
+| 102 | `gramatica-usos` | Gramática: así se dice | 1 ¿cómo se dice? (me se, más mejor, vinistes, la dije) · 2 si tuviera… · 3 ¿que o de que? · **4 ¿con preposición o sin ella?** (debes / debes de, al y del, acordarse de, mayor que; añadido el 1-12 con la 245 ya LISTA: la 249 sube el catálogo de 3 a 4) | 249 |
 | 65 | `ortografia-letras` (ya publicada) | Ortografía: las letras | **5 dos veces b o v** y **6 a, ha, ah** (nuevos, al final) | 253 |
 
-Con esto la sección pasa de 30 a 50 ejercicios. Todos con tres niveles y con «No lo sé».
+Con esto la sección pasa de 30 a 51 ejercicios. Todos con tres niveles y con «No lo sé».
 
 ### Las tareas
 

@@ -1,10 +1,10 @@
-# Tarea 249 · Bloque «Gramática: así se dice» (`gramatica-usos`, id 102, 3 ejercicios con tres niveles): formas y construcciones que no valen («me se», «más mejor», «fuistes», «la dije»), «si tuviera» y no «si tendría», y ¿que o de que?
+# Tarea 249 · Bloque «Gramática: así se dice» (`gramatica-usos`, id 102, **4** ejercicios con tres niveles): formas y construcciones que no valen («me se», «más mejor», «fuistes», «la dije»), «si tuviera» y no «si tendría», ¿que o de que? y ¿con preposición o sin ella? («debes» y no «debes de», al y del, acordarse de, mayor que)
 
-Actualizado: 2026-12-01 (alta de la coordinadora s-20261201T144803-356b7c13; encargo de Juan Luis del 1-12: «la sección de ortografía de los ejercicios interactivos debe seguir creciendo», con gramática y puntuación)
-Precondición: **245 LISTA** (lee su ENTREGA) · Disparo: MANUAL (sesión atendida) · **Sin plazo de aula**; última en prioridad de las cuatro de contenido
-Duración esperada: 1 h (tiempo de sesión, no de persona; es el bloque con más terreno dudoso de todos: cada ítem se coteja en el DPD) · Banda de modelo: ALTO · Encadenable con: —
+Actualizado: 2026-12-01 (alta de la coordinadora s-20261201T144803-356b7c13; encargo de Juan Luis del 1-12: «la sección de ortografía de los ejercicios interactivos debe seguir creciendo», con gramática y puntuación; **ampliada el 1-12, con la 245 ya LISTA, con el ejercicio 4**, «¿Con preposición o sin ella?», a partir de una pregunta suya sobre «debe ser / debe de ser», y él dijo «Sí, añádelo así»)
+Precondición: **245 LISTA** (lee su ENTREGA) · **el paso 4 de «Qué hay que hacer» (catálogo y tests comunes), no en paralelo con la 253** (mira los reclamos vivos) · Disparo: MANUAL (sesión atendida) · **Sin plazo de aula**; última en prioridad de las cuatro de contenido
+Duración esperada: 1 h 15 min (tiempo de sesión, no de persona; es el bloque con más terreno dudoso de todos: cada ítem se coteja en el DPD) · Banda de modelo: ALTO · Encadenable con: —
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/249-gramatica-usos/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
-Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/gramatica-usos/*` (sustituye el esqueleto de la 245), `tests/practicas-gramatica-usos.test.js` (nuevo)
+Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/gramatica-usos/*` (sustituye el esqueleto de la 245, que trae tres ejercicios: el cuarto se añade), `tests/practicas-gramatica-usos.test.js` (nuevo); y, **solo para pasar el bloque de 3 a 4 ejercicios**, una línea en cada uno de estos, que la base dejó fijados en 3: `practicas/_comun/catalogo.js` (`nEjercicios: 4` en la fila 102), `tests/practicas-comun.test.js` (`[102, 'gramatica-usos', 4]` en la lista fija), `tests/practicas-ortografia-comun.test.js` (lo mismo en la lista de las cuatro filas de la 245), `README.md` (la fila 102 de la tabla «en construcción») y `docs/practicas-ortografia.md` (la fila 102 de §1)
 
 La duración esperada no es informativa: de ella sale la caducidad del reclamo (2 ×, mínimo
 45 min), el plazo tras el cual otra sesión puede relevarte si te cortas. **Este fichero es
@@ -56,8 +56,8 @@ Cualquier pausa cuenta como operación larga: tras un turno terminado o un «Con
 
 ## Objetivo
 
-Los errores de gramática que se oyen y se leen en 1.º ESO y que **la norma da por incorrectos sin matices**. Tres
-ejercicios, los tres de frase con hueco y dos botones (`montarHueco`):
+Los errores de gramática que se oyen y se leen en 1.º ESO y que **la norma da por incorrectos sin matices**. Cuatro
+ejercicios, los cuatro de frase con hueco y dos botones (`montarHueco`):
 
 1. **¿Cómo se dice?** · *Spanish grammar: which one is right?* Nivel 1: el orden de los pronombres («se me ha caído» /
    «me se ha caído»; «se te ve» / «te se ve»), los comparativos («mejor» / «más mejor»; «peor» / «más peor»), la -s de
@@ -82,6 +82,21 @@ ejercicios, los tres de frase con hueco y dos botones (`montarHueco`):
    que, en caso de que, es hora de que); nivel 3: parejas que engañan («me alegra que» sin de / «me alegro de que» con
    de; «recuerdo que» / «me acuerdo de que»; «le dije que»; «tengo miedo de que»). La explicación da el truco: cambiar
    la oración por «eso» («pienso eso»; «me acuerdo de eso»). `idError`: `dequeismo`, `queismo`.
+4. **¿Con preposición o sin ella?** · *Spanish grammar: with or without the preposition?* Añadido el 1-12. Es la
+   misma familia que el 3 (una preposición que sobra, falta o no es la que toca), pero **en ejercicio aparte**: la
+   prueba que hace el alumno es otra y el registro de fallos sale más limpio. Dos botones por frase, con la pareja
+   propia de cada ítem. Nivel 1: las contracciones («Voy _ parque»: al / a el; «Vengo _ instituto»: del / de el; nunca
+   con nombres propios que lleven artículo, «El Escorial», «El Cairo», donde no se contrae) y los verbos más corrientes
+   con su preposición («Me acuerdo _ ti»: de / —; «Confío _ ti»: en / de; «Sueño _ ser médico»: con / en; «Me fijé _
+   el cartel»: en / —), dando la opción sin preposición como «(nada)» o con la frase entera en el botón, lo que mejor
+   quede con la pieza. Nivel 2: **«deber» de obligación** («_ entregar el trabajo el lunes»: Debes / Debes de; «Los
+   alumnos _ traer el cuaderno»: deben / deben de), con frases en las que la obligación sea indudable (normas,
+   deberes, instrucciones), y las comparaciones, que además son de Matemáticas («5 es mayor _ 3»: que / a; «menor
+   que»; frente a «superior a», «inferior a», «igual a», donde la mala es «que» solo si el DPD la da por incorrecta).
+   Nivel 3: «recordar algo» / «acordarse de algo» («_ aquel verano»: Recuerdo / Me recuerdo de), «darse cuenta de»,
+   «delante de mí» / «delante mío» si el ejercicio 1 no lo ha gastado y el DPD lo da por incorrecto, y lo que encuentres
+   en el DPD con marca clara. `idError`: `sin-contraccion`, `deber-de-obligacion`, `mayor-a`, `falta-preposicion`,
+   `sobra-preposicion`, `preposicion-equivocada`.
 
 **Gramática: lo que nunca es distractor** (dos construcciones que la norma admite, variantes regionales, o
 recomendación y no regla; cópiala al test como lista negra y amplíala con lo que encuentres en el DPD):
@@ -111,6 +126,15 @@ recomendación y no regla; cópiala al test como lista negra y amplíala con lo 
   con / de acuerdo a, a por, quizá / quizás, dentro / adentro, «más mayor» cuando *mayor* es «de más edad» o «adulto»
   («cuando seas más mayor»), los imperativos con -ros («sentaros») e «iros / idos» (lista de la ortografía).
 - **Todo lo que el DPD marque como «se recomienda», «es preferible», «se desaconseja» sin darlo por incorrecto**: fuera.
+- **«deber» + infinitivo con sentido de suposición** («Debe ser tarde», «Deben ser las ocho»): la coordinadora cree
+  recordar que el DPD (entrada «deber») **lo admite** y que solo da por incorrecto «deber de» con obligación («Debes de
+  estudiar más»). **Compruébalo y cópialo en la ENTREGA.** Si es así, el ejercicio 4 solo pregunta en un sentido: frases
+  de obligación con «debes» / «debes de». **Nunca** una frase de suposición con «debe» como opción mala. La distinción
+  completa (obligación sin «de», suposición con «de») va en la explicación tras responder, no como pregunta.
+- **Preposiciones con doble régimen o variación admitida** (ejercicio 4): dividir entre / por, multiplicar por, divisible
+  por / entre, igual a / igual que, distinto de / a, diferente de / a, sentarse a / en la mesa, entrar en / a, jugar
+  al fútbol / jugar fútbol (América), «en base a», «en relación a», «a nivel de», «de acuerdo a», «a por»: fuera.
+  «mayor a» / «menor a»: **solo si el DPD (entrada «mayor») lo da hoy por incorrecto**; si solo lo desaconseja, fuera.
 
 ## Siguiente paso
 
@@ -123,7 +147,7 @@ recomendación y no regla; cópiala al test como lista negra y amplíala con lo 
 
 ## Qué hay que hacer
 
-1. **`logica.js`**: tres bancos puros con `nivel`, la explicación ligada a la frase, los `idError`, la tabla `USOS`
+1. **`logica.js`**: cuatro bancos puros con `nivel`, la explicación ligada a la frase, los `idError`, la tabla `USOS`
    (`{ buena, mala, regla, fuente }`, con la entrada del DPD en `fuente`) y la ayuda del «No lo sé»; `LISTA_NEGRA` y
    `LISTA_NEGRA_GRAMATICA` (los verbos de doble régimen del ejercicio 3: advertir, avisar, informar, dudar, cuidar,
    antes que, después que, con tal que; las parejas -ra / -se).
@@ -133,6 +157,13 @@ recomendación y no regla; cópiala al test como lista negra y amplíala con lo 
    barajan y el test solo exige que haya ≥ 3 ítems con «de que» sacados de lo más claro del nivel 2); nunca por encima
    del nivel; listas negras; `idError` con el patrón; `USOS` completo (cada `fuente` no vacía); ninguna opción acabada
    en -se frente a su -ra; ninguna frase repetida de otros bloques ni ninguna pareja de `ERRORES` de la ampliación.
+   Del ejercicio 4: ningún ítem de «deber» cuya buena lleve «de»; ninguna frase de «deber» con marcas de suposición
+   («seguramente», «quizá», «supongo», «ser las», «tener unos … años»); ninguna contracción delante de mayúscula.
+4. **De 3 a 4 ejercicios**, al final y **en un commit corto**: la base (245, commit f1d539b) dejó el bloque en 3
+   ejercicios en cinco sitios, los de «Ficheros que toca». Mira antes los reclamos vivos (`ls $R/hechos/reclamos/`): la
+   253 toca `catalogo.js` y `tests/practicas-comun.test.js` en otra línea; si está viva, espera a que cierre o
+   `git pull --rebase` justo antes y cambia **solo tu línea** en cada fichero. Después, `npm test` entero. En
+   `practica.js`, el cuarto ejercicio va detrás de `TX.dequeismo`, con su entrada nueva en `textos.js`.
 
 ## Datos de entrada
 
@@ -144,7 +175,7 @@ recomendación y no regla; cópiala al test como lista negra y amplíala con lo 
 ## Cómo saber que ha terminado
 
 - `node --test tests/practicas-comun.test.js tests/practicas-gramatica-usos.test.js` en verde y `npm test` sin fallos en tus ficheros.
-- En local, los tres ejercicios en los tres niveles, a 375 px y en ancha; acertando y fallando; «No lo sé» en cada uno.
+- En local, los cuatro ejercicios en los tres niveles, a 375 px y en ancha; acertando y fallando; «No lo sé» en cada uno.
 - La ENTREGA lleva, además de los recuentos, **la tabla de lo consultado en el DPD** (construcción, veredicto, entrada).
 
 ## Trampas conocidas
@@ -262,7 +293,7 @@ Por este orden (el del repositorio git):
    `git add <rutas> && git commit -m "Práctica gramatica-usos: cómo se dice, si tuviera, que o de que" -- <rutas>`. Apunta el hash
    (`git rev-parse --short HEAD`).
 3. Escribe `$R/salidas/249-gramatica-usos/ENTREGA.md` (ficheros entregados, hash, URL local, qué hay en cada uno de los
-   tres ejercicios y en cada nivel con sus recuentos, lo descartado por doble forma válida con su fuente, decisiones y
+   cuatro ejercicios y en cada nivel con sus recuentos, lo descartado por doble forma válida con su fuente, decisiones y
    propuestas, cómo probarlo en 1 minuto) y su marcador vacío `ENTREGA.md.ok-<sid>`.
 4. Escribe `$R/hechos/terminadas/249--<sid>.md`: hash del commit, ficheros (lo que dice
    `git show --stat`, no lo que crees), número de tests propios en verde, hora y
