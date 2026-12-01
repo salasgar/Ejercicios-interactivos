@@ -202,6 +202,16 @@ recomendación y no regla; cópiala al test como lista negra y amplíala con lo 
   podría defenderla.
 - El «No lo sé» (tareas 171-194): cada ejercicio declara `explicacion: item => ayuda(banco[item.i])`; el patrón está en
   `practicas/ortografia-palabras/practica.js` y `logica.js` (`ayudaJuntas`…). Sin `explicacion`, el botón no tiene qué decir.
+- (249, 1-12) **Sin Chrome no hay DPD ni clics**: si la sesión no tiene Claude in Chrome, el `curl` a rae.es y el
+  servidor local con Chrome sin ventana pueden quedar denegados por el clasificador de permisos. No se busca otra vía:
+  se coteja de memoria, se deja fuera lo dudoso, se marca con ⚑ lo que hay que cotejar y se pasa a la tarea de publicación.
+- (249) **`\b` no ve la tilde como letra**, tampoco en las listas negras: `/\ba por\b/` caza «viajaría por» y
+  `/inform\w*\s+que/` no caza «informé que». Usar `(^|[\s¿¡])a por` y `[a-záéíóúñ]*` en vez de `\w*`. La copia de la
+  lista negra de la 248 que hay en `gramatica-concordancia/logica.js` sigue con el fallo.
+- (249) La lista negra de la 248 caza «el médico» (género doble), «Rosa» (color) y «entrar al» o «divisible por»
+  aunque la frase no dependa de eso. Elegir otra palabra es más rápido que discutir el patrón.
+- (249) **Una mala, un solo error**: «me recuerdo de» + «el nombre» da «de el», que es otro error. El test lo vigila.
+- (249) El truco de «eso» en la explicación solo puede afirmar la buena: «sé de eso» y «oí de eso» existen.
 
 ## Prohibido (propio de esta tarea)
 

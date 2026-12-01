@@ -1,0 +1,139 @@
+# ENTREGA · Tarea 249 · Bloque «Gramática: así se dice» (`gramatica-usos`, id 102, 4 ejercicios)
+
+Sesión: `s-20261201T180033-f3a0aac2`. Fecha: 2026-12-01. Commits del código: **`8e56dd3`** (la práctica y su test)
+y **`5c613b8`** (de 3 a 4 ejercicios en las cinco líneas que la base dejó fijadas).
+
+## Ficheros
+
+- `practicas/gramatica-usos/logica.js`: los cuatro bancos (`COMO`, `SI`, `DEQUE`, `PREP`), sus generadores,
+  explicaciones, `idError` y ayudas; `USOS` (regla y entrada del DPD de cada error), `LISTA_NEGRA_GRAMATICA`
+  (la de la 248 y 15 patrones nuevos) y `MARCAS_SUPOSICION`.
+- `practicas/gramatica-usos/practica.js` y `textos.js`: los cuatro ejercicios con `montarHueco` y su «No lo sé»,
+  introducciones, y el `nombre` y el `detalle` del cuarto en `{ es, en }`.
+- `tests/practicas-gramatica-usos.test.js` (nuevo, 9 tests).
+- **Paso 4**, una línea en cada uno: `practicas/_comun/catalogo.js` (`nEjercicios: 4` en la 102),
+  `tests/practicas-comun.test.js` y `tests/practicas-ortografia-comun.test.js` (`[102, 'gramatica-usos', 4]`),
+  `README.md` y `docs/practicas-ortografia.md` (fila 102). Cuando lo hice no había ningún reclamo vivo de la 250, la 251 ni la 253.
+
+URL local: http://localhost:8080/practicas/gramatica-usos/ (`npm run servir`; «Probar sin código»; `?nivel=N`).
+Sigue con `disponible: false`: la publica la 251.
+
+## Qué hay en cada ejercicio (220 ítems)
+
+Los cuatro son frases con hueco y dos botones, que se barajan.
+
+| Ejercicio | Nivel 1 | Nivel 2 | Nivel 3 |
+|---|---|---|---|
+| 1 ¿Cómo se dice? (57) | 21: me se / se me 7, más mejor 5, -stes 6, habemos 3 | 19: contra más 5, «ves» por «ve» 5, laísmo 7, -stes 2 | 17: subjuntivo mal formado (dijiera, trajiera, conduciera, sabiera, poniera, preveyera, deshacieras, veniera) |
+| 2 Si tuviera… (56) | 18: condicional tras «si» (9 con la buena en -ra, 9 con la buena en presente: «Si tienes hambre…») | 18: «si habría sabido» 9, futuro tras «si» 9 | 20: como si 6, ojalá 6, futuro tras «si» 5, condicional tras «si» 3 (tres de Matemáticas) |
+| 3 ¿Que o de que? (55) | 18: «que» 14, «de que» 4 | 18: «de que» 9, «que» 9 | 19: «que» 11 (tres relativos: «la noticia que me contaste»), «de que» 8 |
+| 4 ¿Con preposición o sin ella? (52) | 18: al / del 9, «deber de» 5, «me recuerdo de» 4 | 18: «deber de» 7, «me recuerdo de» 2, «fijarse / insistir / quedar / estar de acuerdo en que» 6, «más de» + cantidad 3 | 16: consistir en 4, «más de» + cantidad 4, grosso modo 3, «se recuerda de» 2, «deber de» 3 |
+
+Equilibrio: en el 2, la buena en subjuntivo o en indicativo; en el 3, «que» o «de que» (entre el 40 y el 60 % en
+los niveles 2 y 3; en el 1, al menos tres «de que»); en el 4, contraída, sin preposición o con ella. Ninguna pasa
+del 60 % en su nivel. En el 1, cada ítem lleva su propia pareja de botones: lo que se equilibra es el orden.
+Además, ningún error pasa del 60 % de un nivel salvo cuando el nivel solo enseña uno (el 3 del ejercicio 1 y el 1 del 2).
+
+## El DPD: no se ha podido leer
+
+**En esta sesión no había Claude in Chrome**, y el `curl` a `rae.es/dpd/` lo denegó el clasificador de permisos.
+Por esa denegación no he buscado otra vía. El cotejo es **de memoria** (DPD y *Nueva gramática*), como hizo la 248
+el mismo día. Por eso he dejado fuera todo lo que tenía la menor duda, y las entradas marcadas con ⚑ **las tiene que
+cotejar la 251 desde Chrome antes de publicar** (en `USOS`, el campo `fuente` lleva también el ⚑).
+
+| Construcción | Veredicto (de memoria) | Entrada | En el bloque |
+|---|---|---|---|
+| me se, te se (por se me, se te) | incorrecto (vulgar) | «se», «pronombres personales átonos» | sí, ej. 1 |
+| más mejor, más peor | incorrecto | «mejor», «peor» | sí, ej. 1 |
+| -stes con «tú» (llegastes) | incorrecto, «con valoración negativa» | «voseo» (lo cotejó la 139) | sí, ej. 1 (verbos que no están en la ampliación ni en la 246) |
+| habemos (por hemos) | incorrecto ⚑ | «haber» | sí, ej. 1 |
+| contra más (por cuanto más) | vulgar ⚑ | «contra» | sí, ej. 1 |
+| ves (imperativo de ir, por ve) | incorrecto ⚑ | «ir» | sí, ej. 1 |
+| laísmo (la dije, la duele) | incorrecto | «laísmo» | sí, ej. 1 |
+| dijiera, trajiera, conduciera, sabiera, poniera, preveyera, deshaciera, veniera | incorrectos ⚑ | «decir», «traer», «conducir», «prever»… | sí, ej. 1 |
+| condicional o futuro tras «si» (si tendría, si lloverá) | incorrecto ⚑ | «si» | sí, ej. 2 |
+| condicional tras «como si» y «ojalá» | incorrecto | «ojalá», «como» ⚑ | sí, ej. 2 |
+| dequeísmo (pienso de que) y queísmo (me acuerdo que) | incorrectos | «dequeísmo», «queísmo» | sí, ej. 3 |
+| a el, de el (por al, del) | incorrecto en la escritura, salvo nombres propios con «El» | «el»; *Ortografía* (2010) | sí, ej. 4 (nunca delante de mayúscula) |
+| **deber de + infinitivo de obligación** | la norma lo rechaza ⚑ | «deber», 2a | sí, ej. 4, solo frases de obligación indudable |
+| **deber (sin «de») de suposición** («Debe ser tarde») | **admitido** ⚑ | «deber», 2b | nunca como mala (lista negra y test) |
+| recordarse de (me recuerdo de) | incorrecto, cruce con «acordarse de» ⚑ | «recordar» | sí, ej. 4 |
+| fijarse que, insistir que, quedar que, estar de acuerdo que | queísmo ⚑ | «queísmo», «quedar», «acuerdo» | sí, ej. 4 |
+| consistir de | incorrecto, calco del inglés ⚑ | «consistir» | sí, ej. 4 |
+| a grosso modo | incorrecto ⚑ | «grosso modo» | sí, ej. 4 |
+| más que + cantidad (más que veinte) | incorrecto en afirmativa ⚑ | «más» | sí, ej. 4 (sin «no»: «no hay más que veinte» vale) |
+
+**Lo descartado**, con el motivo (todo está en la lista negra de `logica.js`, salvo lo que no tiene forma de patrón):
+
+- **«delante mío», «detrás tuyo», «cerca mío»** (ej. 1 y 4): la ficha los pedía solo si el DPD los sigue dando por
+  incorrectos. La *Nueva gramática* los describe como muy extendidos y no recomendados. Sin poder leer la 2.ª ed., fuera.
+- **«mayor a», «menor a», «superior que»** (ej. 4): no recuerdo si el DPD dice «incorrecto» o «debe evitarse». La ficha
+  manda dejarlos fuera en el segundo caso. En su lugar va «más de» + cantidad, que también es de Matemáticas. El `idError`
+  `mayor-a` de la ficha no se usa, y en su lugar está `que-por-de-con-cantidad`.
+- **«subjuntivo en la consecuencia»** (`subjuntivo-en-la-consecuencia`, ej. 2: «Si pudiera, _ contigo»: iría / fuera):
+  la -ra en la consecuencia es arcaica o regional, no incorrecta. Con «poder», «deber», «querer» y «haber» (hubiera
+  venido) es general. Fuera. Por eso el test exige que el hueco del ej. 2 vaya siempre detrás de «si», «como si» u «ojalá»,
+  y que la mala nunca acabe en -ra.
+- **«de gratis»**: coloquial y muy extendido; el DPD lo censura, pero no recuerdo con qué palabra. Fuera.
+- **Quesuismo** («el chico que su padre»), **«se los dije»** (a ellos),
+  **infinitivo por imperativo** («¡callar!»): matizados o regionales. Fuera.
+- **«dudar (de) que», «avisar / advertir / informar (de) que», «antes (de) que», «con tal (de) que», «olvidar(se) (de)
+  que», «tener miedo (de) que», «no cabe duda (de) que»**: doble régimen o dudosos. Fuera del ej. 3.
+- **«andara», «cupiera / cabiera»** (ficha, ej. 1, nivel 3): ya están en `ERRORES` de la ampliación. **«vinistes»,
+  «fuistes», «comistes»** (ficha, ej. 1, nivel 1): también. Y la 246 tiene las -stes de coger, hacer, estar, elegir,
+  recoger, tener, venir, decir, traer, hablar, escribir, resolver, recibir, saber, poner… Aquí van llegaste, viste,
+  saliste, jugaste, metiste, compraste, perdiste y bebiste.
+- **«me acuerdo de ti» / «confío en ti» / «sueño con ser…» con la opción «(nada)»** (ficha, ej. 4, nivel 1): nadie dice
+  «me acuerdo ti», así que no son errores reales. En el nivel 1 del ej. 4 van las contracciones, «deber» y «recordar».
+
+## Decisiones
+
+- **«Deber»**: 15 ítems, todos de obligación indudable («Para aprobar…», «Según las normas…», «Por ley…», «Antes de
+  salir…»), con la buena siempre sin «de». El test rechaza las marcas de suposición y exige una de esas marcas de norma.
+  La lista negra rechaza «deber (de)» + ser / estar / haber / tener en cualquier frase de cualquier ejercicio. La
+  explicación dice que «deber de» sirve para suponer, pero **no** dice que la suposición exija «de», porque «Debe ser
+  tarde» también vale.
+- **El truco de «eso»** (ej. 3) solo afirma la forma buena («se dice "me acuerdo de eso", con "de"»). No dice que la
+  otra no exista: «sé de eso» u «oí de eso» se dicen, con otro sentido.
+- **Los relativos** («La noticia _ me contaste»: que) llevan su propia explicación, porque el truco de «eso» no les sirve.
+  Van emparejados con «La noticia _ cierran el cine» (de que).
+- **Cada mala, un solo error**: el test rechaza «de el» o «de a» en la mala fuera de los ítems de la contracción. Así
+  cayeron dos frases de «recordar» («me recuerdo de el nombre»).
+- **La lista negra de la 248, corregida en mi copia**: `\b` no ve la tilde como letra, y por eso «viajaría por» caía
+  en «a por» e «informé que» no caía en «inform…». En la 248 no está corregido: no es mi fichero (ver «Propuestas»).
+
+## Cómo se ha probado
+
+- `node --test tests/practicas-gramatica-usos.test.js`: **9/9**. Con `practicas-comun`, `practicas-ortografia-comun` y
+  `practicas-no-lo-se`: 186/186. `npm test`: **2944/2944**.
+- El test comprueba la forma; ≥ 16 ítems por nivel y ejercicio; el equilibrio; el orden barajado (3000 ítems); que el
+  generador nunca sube de nivel (3000 por sesión simulada, cinco sesiones); las dos listas negras (la de la ortografía y
+  la de la gramática, que además se prueba a sí misma con 31 ejemplos que caza y 10 que deja pasar); que no hay -ra frente
+  a -se ni -ra como mala en el ej. 2; los `idError` y `USOS` completo; las explicaciones y ayudas (la buena en `<b>`, sin
+  minúscula tras punto); lo propio de «deber» y de las contracciones; y que ninguna frase está en otro bloque ni ninguna
+  pareja en `ERRORES` de la ampliación.
+- He leído a mano los 220 ítems con las dos opciones puestas y su explicación (volcado fuera del repo). De ahí salieron
+  la explicación del truco de «eso», las dos frases de «recordar» con dos errores y «nevó en enero» (en Murcia, raro).
+- **Clics en el navegador: no hechos.** El clasificador de permisos denegó levantar el servidor y el Chrome sin ventana
+  (el script de la 248, adaptado). Por esa denegación no lo he intentado por otro lado. **Lo hace la 251**, que revisa con
+  clics: a 375 y 1100 px, los cuatro ejercicios en los tres niveles, acierto, fallo y «No lo sé». Riesgo concreto que mirar:
+  los botones del ej. 4 con frase larga («insistió en que», «se recuerda de»), que van en la fila `si-no` de dos botones.
+
+## Cómo probarlo en 1 minuto
+
+`npm run servir` → http://localhost:8080/practicas/gramatica-usos/?nivel=3 → «Probar sin código» → los cuatro ejercicios.
+En el 4, nivel 1: «Esta tarde voy _ parque…» (al / a el); nivel 2: «Para calcular el área del rectángulo, _ multiplicar…»
+(debes / debes de).
+
+## Propuestas
+
+1. **Para la 251**: cotejar en el DPD (Chrome) las entradas ⚑ de la tabla y quitar los ítems de lo que matice (todos los
+   niveles tienen margen sobre 16, salvo el nivel 3 del ej. 4, que tiene 16 justos: si cae algo ahí, «más de» o
+   «consistir» admiten más frases). Si el DPD da por incorrectos «delante mío» o «mayor a», se pueden añadir.
+2. **Para la 251**: los clics que esta sesión no pudo hacer (arriba).
+3. **Para la coordinadora**: en `practicas/gramatica-concordancia/logica.js`, la lista negra tiene el mismo fallo de `\b`
+   con la tilde («a por» caza «viajaría por»; `\bmedi[ao]` no tiene problema). Hoy no rompe nada (solo descarta de más),
+   pero quien amplíe la 248 puede llevarse una sorpresa.
+4. **Descripción de la portada** (la propuesta de la 245, actualizada con el cuarto ejercicio): `gramatica-usos`: «Cómo se
+   dice: se me ha caído; si tuviera; que o de que; y con preposición o sin ella.» / «Say it right: se me ha caído; si
+   tuviera; que or de que; and with or without the preposition.»
