@@ -21,8 +21,8 @@ ejercicio a `ortografia-letras`.
 La ortografía española no es de Matemáticas, pero lleva un ejercicio ★ en cada tarea
 semanal desde la unidad 3. Desde la tarea 134 tiene **una sección propia en la portada**,
 «Ortografía y gramática» (*Spanish spelling and grammar* en inglés; hasta el 1-12-2026 se
-titulaba «Ortografía»), con diez prácticas («bloques»): siete publicadas y tres en
-construcción (99, 100 y 102). El id de la sección sigue siendo `ortografia`, porque los navegadores
+titulaba «Ortografía»), con diez prácticas («bloques»): ocho publicadas y dos en
+construcción (100 y 102). El id de la sección sigue siendo `ortografia`, porque los navegadores
 de los alumnos lo guardan para recordar si la abrieron.
 
 | id | `slug` | Bloque | Ejercicios (de más fácil a más difícil) | Tarea |
@@ -33,7 +33,7 @@ de los alumnos lo guardan para recordar si la abrieron.
 | 66 | `ortografia-puntuacion` | Ortografía: puntuación y mayúsculas | 1 mayúsculas · 2 el punto y la coma · 3 dos puntos, puntos suspensivos y el saludo · 4 el correo al profesor | 137 |
 | 67 | `ortografia-palabras` | Ortografía: palabras que se confunden | 1 ¿junto o separado? · 2 suenan igual, se escriben distinto · 3 números y símbolos | 138 |
 | 68 | `ortografia-ampliacion` | Ortografía: ampliación (más allá de 1.º; nunca ★) | 1 porque, por qué, porqué, por que · 2 formas verbales · 3 siglas, abreviaturas y prefijos · 4 puntuación avanzada | 139 |
-| 99 | `ortografia-verbos` | Ortografía: los verbos (en construcción) | 1 ¿-bir o -vir? · 2 -aba, iba, tuve · 3 g o j en los verbos · 4 la letra que cambia · 5 la tilde de los verbos · 6 ¿cuál es la forma? (cuatro botones) · 7 escribe el verbo (teclear) | 246 |
+| 99 | `ortografia-verbos` | Ortografía: los verbos | 1 ¿-bir o -vir? · 2 -aba, iba, tuve · 3 g o j en los verbos · 4 la letra que cambia · 5 la tilde de los verbos · 6 ¿cuál es la forma? (cuatro botones) · 7 escribe el verbo (teclear) | 246 |
 | 100 | `ortografia-textos` | Ortografía: corrige el texto (en construcción) | 1 caza la falta · 2 escríbela bien (teclear) · 3 pon las comas y los puntos · 4 el mensaje | 247 |
 | 101 | `gramatica-concordancia` | Gramática: la concordancia | 1 el sujeto y el verbo · 2 el, la y los adjetivos · 3 cuando el sujeto se esconde · 4 la frase de respuesta (de un problema de Matemáticas) | 248 |
 | 102 | `gramatica-usos` | Gramática: así se dice (en construcción) | 1 ¿cómo se dice? · 2 si tuviera… · 3 ¿que o de que? · 4 ¿con preposición o sin ella? | 249 |
@@ -380,6 +380,7 @@ Este apartado lo rellenan las tareas de publicación (140, 141, 142 y 196) al pu
 | `ortografia-palabras` (67), palabras que se confunden | 14-11-2026 (tarea 196, tras la reabierta de la 138) | 1 ¿junto o separado? · 2 suenan igual, se escriben distinto · 3 números y símbolos | 1: 38 / 37 / 23 · 2: 24 / 29 / 30 · 3: 27 / 23 / 30 |
 | `ortografia-ampliacion` (68), ampliación (nunca ★; «a elegir» de la U8, §5) | 14-11-2026 (tarea 196, tras la reabierta de la 139) | 1 porque, por qué, porqué, por que · 2 formas verbales mal escritas · 3 siglas, abreviaturas y prefijos · 4 puntuación avanzada | 1: 16 / 16 / 16 · 2: 19 / 18 / 17 · 3: 17 / 17 / 16 · 4: 16 / 16 / 17 |
 | `gramatica-concordancia` (101), la concordancia («a elegir» de la U7, §5) | 2-12-2026 (tarea 250, segunda pasada, tras la reabierta de la 248) | 1 el sujeto y el verbo · 2 el, la y los adjetivos · 3 cuando el sujeto se esconde · 4 la frase de respuesta | 1: 19 / 21 / 18 · 2: 18 / 19 / 18 · 3: 17 / 16 / 21 · 4: 13 / 13 / 13 |
+| `ortografia-verbos` (99), los verbos («a elegir» de la U7, la U8 y junio, §5) | 2-12-2026 (tarea 250, tercera pasada, tras la segunda reabierta de la 246) | 1 ¿-bir o -vir? · 2 -aba, iba, tuve · 3 g o j en los verbos · 4 la letra que cambia · 5 la tilde de los verbos · 6 ¿cuál es la forma? · 7 escribe el verbo | 1: 18 / 18 / 19 · 2: 18 / 20 / 18 · 3: 18 / 19 / 18 · 4: 18 / 17 / 17 · 5: 20 / 20 / 19 · 6: 13 / 13 / 12 · 7: 17 / 17 / 17 |
 
 La 140 quitó cinco ítems de `ortografia-letras` antes de publicarla (lista y motivos en
 `reparto-practicas-u2/salidas/140-publicar-ortografia-1/ENTREGA.md`). `ortografia-puntuacion`
@@ -459,3 +460,8 @@ La segunda pasada de la 251 (2-12) tampoco publicó ninguno de los dos, aunque q
 
 Listas en `reparto-practicas-u2/hechos/reabiertas/247--s-20261201T231539-84bb9285.md` y
 `reparto-practicas-u2/hechos/reabiertas/249--s-20261201T231539-84bb9285.md`.
+
+La tercera pasada de la 250 (2-12) publicó `ortografia-verbos` sin quitar ningún ítem. La
+segunda reabierta de la 246 había cerrado cada frase del ejercicio 7 con un límite («en diez
+minutos», «dos veces», «durante»…) o había dado el imperfecto por bueno (*traía*, *traían*),
+y en los 51 ítems ya no cabe otra forma correcta.

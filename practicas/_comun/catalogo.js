@@ -103,7 +103,7 @@ export const CATALOGO = [
   // La segunda ampliación, con gramática (PU2, tareas 246-249; filas y esqueletos puestos por la 245 el
   // 2026-12-01). La gramática va en bloques propios (`gramatica-*`) de la misma sección. Las publican
   // la 250 (99 y 101) y la 251 (100 y 102).
-  { id: 99, slug: 'ortografia-verbos', ruta: 'ortografia-verbos/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Ortografía: los verbos', en: 'Spanish spelling: verbs' }, nEjercicios: 7, disponible: false },
+  { id: 99, slug: 'ortografia-verbos', ruta: 'ortografia-verbos/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Ortografía: los verbos', en: 'Spanish spelling: verbs' }, nEjercicios: 7, disponible: true },
   { id: 100, slug: 'ortografia-textos', ruta: 'ortografia-textos/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Ortografía: corrige el texto', en: 'Spanish spelling: fix the text' }, nEjercicios: 4, disponible: false },
   { id: 101, slug: 'gramatica-concordancia', ruta: 'gramatica-concordancia/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Gramática: la concordancia', en: 'Spanish grammar: agreement' }, nEjercicios: 4, disponible: true },
   { id: 102, slug: 'gramatica-usos', ruta: 'gramatica-usos/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Gramática: así se dice', en: 'Spanish grammar: say it right' }, nEjercicios: 4, disponible: false },
