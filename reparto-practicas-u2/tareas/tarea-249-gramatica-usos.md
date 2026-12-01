@@ -212,6 +212,16 @@ recomendación y no regla; cópiala al test como lista negra y amplíala con lo 
   aunque la frase no dependa de eso. Elegir otra palabra es más rápido que discutir el patrón.
 - (249) **Una mala, un solo error**: «me recuerdo de» + «el nombre» da «de el», que es otro error. El test lo vigila.
 - (249) El truco de «eso» en la explicación solo puede afirmar la buena: «sé de eso» y «oí de eso» existen.
+- (249, reabierta del 1-12) **Esta ficha se equivocaba con «deber de»**: el DPD («deber», 2b) lo admite también para la
+  obligación, y «recordarse de» es variante regional («recordar»). Ni uno ni otro son ítem; los dos están en la lista negra.
+  Lo que diga arriba el «Objetivo» sobre ellos no vale (lo corrige la coordinadora).
+- (249, reabierta) **«Detrás de «si» nunca va el condicional» es falso**: «No sé si vendrá», «Me preguntó si vendría». La regla
+  es solo para el «si» que pone una condición, y así hay que decirla en la explicación.
+- (249, reabierta) **La lista negra de colectivos caza la mala**: «la mitad _ área» con «de el» da «la mitad de», y el test la
+  tira. Con «del» no salta (no hay `\b` entre «de» y «l»). Mira siempre las dos frases rellenas.
+- (249, reabierta) Para llegar a 16 en el ej. 4 sin lo dudoso sirven la contracción con nombres femeninos de a tónica (*al
+  aula*, *del agua*: la explicación dice por qué llevan «el») y con «que» (*al que*, *del que*), y los verbos con «en» delante
+  de «que» que la 251 cotejó (fijarse, insistir, quedar, confiar).
 
 ## Prohibido (propio de esta tarea)
 

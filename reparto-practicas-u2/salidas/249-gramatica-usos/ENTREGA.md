@@ -18,9 +18,10 @@ y **`5c613b8`** (de 3 a 4 ejercicios en las cinco líneas que la base dejó fija
 URL local: http://localhost:8080/practicas/gramatica-usos/ (`npm run servir`; «Probar sin código»; `?nivel=N`).
 Sigue con `disponible: false`: la publica la 251.
 
-## Qué hay en cada ejercicio (220 ítems)
+## Qué hay en cada ejercicio (220 ítems; desde la reabierta del 1-12, 217)
 
-Los cuatro son frases con hueco y dos botones, que se barajan.
+Los cuatro son frases con hueco y dos botones, que se barajan. **Las filas 3 y 4 de esta tabla son de la primera
+entrega**: lo que hay hoy está en «Reabierta del 1-12», al final.
 
 | Ejercicio | Nivel 1 | Nivel 2 | Nivel 3 |
 |---|---|---|---|
@@ -122,8 +123,8 @@ cotejar la 251 desde Chrome antes de publicar** (en `USOS`, el campo `fuente` ll
 ## Cómo probarlo en 1 minuto
 
 `npm run servir` → http://localhost:8080/practicas/gramatica-usos/?nivel=3 → «Probar sin código» → los cuatro ejercicios.
-En el 4, nivel 1: «Esta tarde voy _ parque…» (al / a el); nivel 2: «Para calcular el área del rectángulo, _ multiplicar…»
-(debes / debes de).
+En el 4, nivel 1: «Esta tarde voy _ parque…» (al / a el); nivel 2: «Después del recreo volvemos _ aula de música.»
+(al / a el); nivel 3: «Dibuja _ el plano de tu habitación.» (grosso modo / a grosso modo).
 
 ## Propuestas
 
@@ -137,3 +138,71 @@ En el 4, nivel 1: «Esta tarde voy _ parque…» (al / a el); nivel 2: «Para ca
 4. **Descripción de la portada** (la propuesta de la 245, actualizada con el cuarto ejercicio): `gramatica-usos`: «Cómo se
    dice: se me ha caído; si tuviera; que o de que; y con preposición o sin ella.» / «Say it right: se me ha caído; si
    tuviera; que or de que; and with or without the preposition.»
+
+## Reabierta del 1-12 (sesión `s-20261201T192134-1831d934`, commit `8e10cc3`)
+
+Arregla `hechos/reabiertas/249--s-20261201T190112-c727461b.md` (la 251 leyó el DPD con Chrome y no publicó). Esta sesión
+**no tenía Chrome** y el `curl` a rae.es lo denegó el clasificador de permisos: no ha leído el DPD. Solo ha usado lo que la
+251 dejó cotejado; lo que sigue sin cotejar lleva ⚑ en `USOS` y en la tabla de abajo.
+
+**Quitado (34 ítems)**: los 15 de «deber de» de obligación y los 8 de «recordarse de» (el DPD los admite), «Me da miedo _ se
+rompa la cuerda» (que / de que, las dos valen), y los dudosos: los 7 de «más / menos que» + cantidad, los 2 «Me acuerdo _…» del
+ej. 3 y «Estoy de acuerdo _…». Todos van ahora a `LISTA_NEGRA_GRAMATICA` (seis patrones nuevos, con sus casos en el test), y
+un test nuevo rechaza cualquier opción con «deber» o «recordar» en cualquier ejercicio. Fuera también `MARCAS_SUPOSICION` y
+los idError `deber-de-obligacion` y `que-por-de-con-cantidad`.
+
+**Regla falsa del ej. 2**: «Detrás de «si» nunca va el condicional» pasa a «Aquí «si» pone una condición, y en la condición
+no va…» en las explicaciones, y a «Cuando «si» pone una condición…» en la introducción y la ayuda, que añaden el aviso «en
+*No sé si vendrá* o *Me preguntó si vendría*, «si» no pone ninguna condición, y ahí sí valen». Los ítems no cambian (todos
+son condiciones).
+
+**El truco de «eso» y la introducción del ej. 3** usan ahora *alegrarse de* («me alegro de eso») en vez de *acordarse de*; el
+`detalle` del ej. 3 dice «me alegro de que venga». El `detalle`, la introducción y la ayuda del ej. 4 ya no hablan de «deber»
+ni de «recordar».
+
+**Añadido (31 ítems)**, solo con lo cotejado por la 251 y con la contracción, que es norma ortográfica y no una duda:
+
+| Ejercicio | Nivel 1 | Nivel 2 | Nivel 3 |
+|---|---|---|---|
+| 3 ¿Que o de que? (55) | 18: «que» 14, «de que» 4 (+ *Mi abuela se alegra de que…*) | 18 (sin cambios) | 19: «que» 11 (3 relativos), «de que» 8 (+ la pareja *Me apetece que* / *Tengo ganas de que*) |
+| 4 ¿Con preposición o sin ella? (49) | 17: al / del 10, *quedar en que* 3, *fijarse en que* 2, *insistir en que* 2 | 16: *confiar en que* 4, *fijarse / insistir / quedar en que* 5, al / del con nombre femenino de a tónica 7 (*al aula*, *del agua*, *del águila*, *del área*) | 16: *consistir en* 6, *grosso modo* 6, *al que* / *del que* 4 |
+
+Equilibrio (≤ 60 % por botón y por error en cada nivel) y variedad (el ítem más frecuente, 6,1 % de los de su ejercicio) en
+verde. **Mínimos del ej. 4 alcanzados sin cambiar el catálogo** (sigue con 4 ejercicios), aunque el nivel 3 descansa en dos
+construcciones (*consistir en* y *grosso modo*, seis frases cada una) más la contracción con «que». Si la publicación lo ve
+repetitivo, la salida no es forzar más frases: es que la coordinadora decida.
+
+### Lo consultado en el DPD (lo leyó la 251 el 1-12; esta sesión no)
+
+| Construcción | Veredicto | Entrada | Qué se ha hecho |
+|---|---|---|---|
+| «deber de» + infinitivo de obligación | admitido («también se usa en la lengua culta», sin ⊗) | «deber», 2b | fuera; lista negra |
+| «recordarse de algo» | variante regional (sobre todo Centroamérica) | «recordar» | fuera; lista negra |
+| «me da miedo / pena / vergüenza (de) que» | las dos valen | «dar(se)», 5 | fuera; lista negra |
+| «más / menos que» + cantidad | «también se usa *de*»; sin ⊗ en lo leído | «más», 1, y «menos» | dudoso: fuera; lista negra |
+| «me acuerdo (de) que» | omitir *de* «es frecuente»; *de* «se recomienda» en lo escrito | «acordar» frente a «queísmo», 1a | dudoso: fuera; lista negra |
+| «estar de acuerdo (en) que» | sin cotejar | «acuerdo» (no sale) | fuera; lista negra |
+| «si» + condicional / futuro | incorrecto solo en la condición | «si», 1 | regla de la explicación corregida |
+| «insistir / fijarse / quedar en que» | ⊗ sin la preposición | «queísmo», 1; «quedar», 1c; «insistir»; «fijar» | se queda; más frases |
+| «confiar en que» | ⊗ sin la preposición (según la nota de la 251) | «queísmo», 1b | **nuevo**, 4 ítems en el nivel 2 |
+| «consistir de» | ⊗ | «consistir» | se queda; 2 frases más |
+| «a grosso modo» | ⊗ | «grosso modo» | se queda; 3 frases más |
+| «Me alegro que», «Tengo ganas que» | ⊗ | «queísmo», 1 | 2 ítems nuevos en el ej. 3 |
+| «habemos», «contra más», «ves», laísmo, «ojalá», «preveyera» | ⊗ / vulgar / incorrecto | «haber», «contra», «ir», «laísmo», «ojalá», «prever» | ⚑ quitado de `USOS` |
+| «me se», «más mejor», «como si» + condicional, los demás subjuntivos, dequeísmo general, contracción | **sin cotejar** | — | siguen con ⚑ |
+| «Me apetece de que» (dequeísmo con la oración de sujeto) | sin cotejar; es la regla general del dequeísmo | «dequeísmo» ⚑ | 1 ítem nuevo en el ej. 3 |
+
+### Lo que no se ha podido hacer
+
+- **Clics en el navegador**: sin Chrome (como en la primera entrega). `practica.js` solo cambia en un comentario; cambian las
+  introducciones de los ejercicios 2, 3 y 4. Los hace la 251 al volver a reclamarse.
+- `npm test`: 2950 de 2951. El que falla es de `ortografia-verbos` («sobrevivir ya está en otro bloque») y lo provoca el trabajo
+  sin comitear de la 253 en `ortografia-letras` (reclamo vivo `s-20261201T192150-2f97de83`), no esta práctica.
+
+### Para la coordinadora
+
+1. **Ficha 249**: el «Objetivo» (ej. 4, nivel 2 y nivel 3) y la viñeta de «deber» de «lo que nunca es distractor» siguen
+   diciendo que «deber de» de obligación es incorrecto y proponen «recordar / me recuerdo de»: los dos están admitidos. Lo mismo
+   en `proyecto.md` («Los bloques y sus ejercicios», fila 102: «debes / debes de», «acordarse de», «mayor que»).
+2. **`docs/practicas-ortografia.md`, §6**: añadir a «Gramática: lo que nunca es distractor» los seis casos de la tabla de arriba
+   marcados «fuera; lista negra».
