@@ -11,7 +11,7 @@ export const TX = {
     nombre: { es: 'El sujeto y el verbo', en: 'Spanish grammar: subject and verb' },
     detalle: { es: 'La gente dice; Ana y Luis llegaron', en: 'Spanish grammar: la gente dice; Ana y Luis llegaron' },
     introduccion: mismo(`<p>El verbo va en el mismo <b>número</b> que su sujeto: <i>Los alumnos <b>tienen</b> examen</i>, <i>Mi familia <b>vive</b> aquí</i>.
-      Si en el sujeto estás tú, el verbo va con «nosotros»: <i>Mi hermano y yo <b>vamos</b></i>.</p>
+      Si en el sujeto está «yo», el verbo va con «nosotros»: <i>Mi hermano y yo <b>vamos</b></i>.</p>
       <p><b>Truco:</b> pregunta «¿quién?» al verbo y quédate con la palabra principal. En <i>El precio de las entradas <b>sube</b></i>, lo que sube es el precio: «de las entradas» solo dice de qué es.</p>`),
   },
   adjetivos: {

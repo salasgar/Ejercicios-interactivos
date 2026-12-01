@@ -150,6 +150,28 @@ test('gramatica-concordancia: listas negras, ninguna frase ni opción con algo q
   }
 });
 
+// «Cada uno de los grupos prepara / preparan»: el DPD («cada») prefiere el singular, pero no da el plural
+// por incorrecto (reabierta de la 248, 1-12). El verbo que va detrás de «cada uno / cada una de» + nombre
+// tiene que ser el mismo en la buena y en la mala: la mala puede fallar en otra cosa («cada uno de las»), nunca ahí.
+const DETRAS_DE_CADA_UNO = /\bcada un[oa] de (?:(?:los|las|mis|tus|sus|nuestros|nuestras|estos|estas|esos|esas)\s+)?\S+\s+(\S+)/i;
+const verboTrasCadaUno = texto => texto.match(DETRAS_DE_CADA_UNO)?.[1] ?? null;
+
+test('gramatica-concordancia: ninguna mala pone el verbo en plural detrás de «cada uno / cada una de…»', () => {
+  assert.equal(verboTrasCadaUno('Cada uno de los grupos preparan un cartel.'), 'preparan');
+  assert.equal(verboTrasCadaUno('Cada una de las cajas lleva 12 huevo.'), 'lleva');
+  assert.equal(verboTrasCadaUno('Cada alumno trae su libro.'), null);
+  const parejas = [
+    ...[...SUJETO, ...ADJETIVOS, ...ESCONDIDO].map(it => [rellenar(it.frase, it.buena), [rellenar(it.frase, it.mala)]]),
+    ...RESPUESTAS.map(it => [it.buena, it.malas.map(([frase]) => frase)]),
+  ];
+  for (const [buena, malas] of parejas) {
+    for (const mala of malas) {
+      const verbo = verboTrasCadaUno(mala);
+      if (verbo) assert.equal(verbo, verboTrasCadaUno(buena), `«${mala}»: el plural tras «cada uno de» no es incorrecto (DPD, «cada»)`);
+    }
+  }
+});
+
 test('gramatica-concordancia: los idError, con el patrón y de su ejercicio; la explicación y la ayuda, con la buena en <b>', () => {
   for (const ej of HUECOS) {
     for (const it of ej.banco) {

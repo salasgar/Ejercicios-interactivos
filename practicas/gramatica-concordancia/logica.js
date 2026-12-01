@@ -16,6 +16,9 @@
 //   - Nada de colectivos o cuantificadores con «de» + plural (la mayoría de, un grupo de, la mitad de…),
 //     ni sujetos con «o», «ni… ni», «junto con» o «con»; ni «tú y Ana» (vais / van), ni «vosotros».
 //   - Sujetos coordinados, solo delante del verbo: «Me gusta el cine y el teatro» se admite.
+//   - «Cada uno de los grupos preparan»: el DPD («cada») lo da por menos recomendable, no por incorrecto.
+//     Nunca de mala el verbo en plural tras «cada uno / cada una de…»; con «cada» + nombre, sí («cada aula tienen»).
+//   - Ni adjetivos que también son adverbios («son igual», «salieron normal»): la mala, una forma que no pueda serlo.
 //   - Ni «un aula» ni «una aula» (valen los dos); «medio» y «bastante» como adverbios, fuera
 //     (el DPD dice «debe evitarse», no «es incorrecto»).
 //   - El hueco nunca va al principio. Nombres de persona inventados y solo el nombre de pila.
@@ -115,8 +118,8 @@ export const SUJETO = [
     ['El coro del instituto _ en el festival de Navidad.', 'canta', 'cantan', 'el coro del instituto', '«Coro» habla de muchos cantantes, pero la palabra es singular.'],
   ]),
   ...sv(1, 'persona-equivocada', '1pl', [
-    ['Mi hermano y yo _ al instituto andando.', 'vamos', 'van', 'mi hermano y yo', 'Si en el sujeto estás tú («yo»), el verbo va con «nosotros».'],
-    ['Mi prima y yo _ en el mismo equipo de voleibol.', 'jugamos', 'juegan', 'mi prima y yo', 'Si en el sujeto estás tú («yo»), el verbo va con «nosotros».'],
+    ['Mi hermano y yo _ al instituto andando.', 'vamos', 'van', 'mi hermano y yo', 'Si en el sujeto está «yo», el verbo va con «nosotros».'],
+    ['Mi prima y yo _ en el mismo equipo de voleibol.', 'jugamos', 'juegan', 'mi prima y yo', 'Si en el sujeto está «yo», el verbo va con «nosotros».'],
   ]),
 
   // --- Nivel 2: un complemento con otro número entre el sujeto y el verbo; «cada» y «todo el mundo».
@@ -129,11 +132,11 @@ export const SUJETO = [
     ['La madre de mis amigos _ en una farmacia.', 'trabaja', 'trabajan', 'la madre de mis amigos', '«De mis amigos» solo dice de quién es madre.'],
     ['El ruido de las motos no me _ dormir.', 'deja', 'dejan', 'el ruido de las motos', 'Lo que no me deja dormir es el ruido: «de las motos» solo dice de qué es.'],
     ['El dueño de los perros _ por el parque cada tarde.', 'pasea', 'pasean', 'el dueño de los perros', '«De los perros» solo dice de qué es dueño.'],
-    ['Cada uno de los grupos _ un cartel para la feria.', 'prepara', 'preparan', 'cada uno de los grupos', 'Con «cada uno», el verbo va en singular: «de los grupos» solo dice de dónde sale ese uno.'],
-    ['Cada una de las aulas _ una pizarra digital.', 'tiene', 'tienen', 'cada una de las aulas', 'Con «cada una», el verbo va en singular: «de las aulas» solo dice de dónde sale esa una.'],
   ]),
   ...sv(2, 'verbo-plural-sujeto-singular', 'sg', [
     ['Cada alumno _ su propio libro de lectura.', 'trae', 'traen', 'cada alumno', '«Cada» va con una sola cosa: cada alumno, uno por uno.'],
+    ['Cada aula del instituto _ una pizarra digital.', 'tiene', 'tienen', 'cada aula del instituto', '«Cada» va con una sola cosa: cada aula, una por una.'],
+    ['Cada profesor _ una llave de la sala de profesores.', 'tiene', 'tienen', 'cada profesor', '«Cada» va con una sola cosa: cada profesor, uno por uno.'],
     ['Todo el mundo _ que el examen era fácil.', 'dijo', 'dijeron', 'todo el mundo', '«Todo el mundo» habla de mucha gente, pero es singular.'],
   ]),
   ...sv(2, 'concuerda-con-el-complemento', 'pl', [
@@ -171,7 +174,7 @@ export const SUJETO = [
     ['Mi tía, que tiene tres hijos, _ en Lorca.', 'vive', 'viven', 'mi tía', '«Que tiene tres hijos» va entre comas y solo dice algo más de ella.'],
     ['La lista de los alumnos aprobados _ en el tablón.', 'está', 'están', 'la lista de los alumnos aprobados', '«De los alumnos aprobados» solo dice qué lista es.'],
     ['El entrenador de las chicas del equipo _ muy exigente.', 'es', 'son', 'el entrenador de las chicas del equipo', '«De las chicas del equipo» solo dice de quién es entrenador.'],
-    ['Cada uno de mis primos _ un regalo distinto.', 'trajo', 'trajeron', 'cada uno de mis primos', 'Con «cada uno», el verbo va en singular: «de mis primos» solo dice de dónde sale ese uno.'],
+    ['El regalo que me trajeron mis primos _ precioso.', 'es', 'son', 'el regalo que me trajeron mis primos', '«Que me trajeron mis primos» va en medio y solo dice qué regalo es.'],
   ]),
 ];
 
@@ -255,7 +258,7 @@ export const ADJETIVOS = [
   ]),
   ...ad(2, 'numero-del-adjetivo', 'pl', [
     ['Las aulas del segundo piso están _.', 'vacías', 'vacía', 'aulas', 'femenino plural', 'En plural vuelve «las»: las aulas.'],
-    ['Las áreas de las dos figuras son _.', 'iguales', 'igual', 'áreas', 'femenino plural', 'En plural vuelve «las»: las áreas.'],
+    ['Las áreas de las dos figuras son _.', 'distintas', 'distinta', 'áreas', 'femenino plural', 'En plural vuelve «las»: las áreas.'],
     ['Mi hermana y mi prima están muy _.', 'cansadas', 'cansada', 'mi hermana y mi prima', 'femenino plural (son dos)'],
   ]),
   ...ad(2, 'genero-del-adjetivo', 'm', [
@@ -517,7 +520,7 @@ export const RESPUESTAS = [
   pr(2, 'Guardamos 36 huevos en 3 cajas iguales. ¿Cuántos huevos lleva cada caja?', [div(36, 3, 12)],
     'Cada una de las cajas lleva 12 huevos.', [
       ['Cada uno de las cajas lleva 12 huevos.', 'respuesta-genero', '«cajas» es femenino: cada <b>una</b>'],
-      ['Cada una de las cajas llevan 12 huevos.', 'respuesta-verbo', 'el sujeto es «cada una», singular: <b>lleva</b>'],
+      ['Cada una de las cajas lleva 12 huevo.', 'respuesta-unidad', 'son 12, más de uno: <b>huevos</b>'],
     ]),
   pr(2, 'El aula de 1.º B tiene 6 filas de 5 mesas. ¿Cuántas mesas hay en el aula?', [op('mul', 6, 5, 30)],
     'En el aula hay 30 mesas.', [
@@ -557,7 +560,7 @@ export const RESPUESTAS = [
   pr(2, 'En el comedor hay 96 sillas para 24 mesas iguales. ¿Cuántas sillas tiene cada mesa?', [div(96, 24, 4)],
     'Cada una de las mesas tiene 4 sillas.', [
       ['Cada uno de las mesas tiene 4 sillas.', 'respuesta-genero', '«mesas» es femenino: cada <b>una</b>'],
-      ['Cada una de las mesas tienen 4 sillas.', 'respuesta-verbo', 'el sujeto es «cada una», singular: <b>tiene</b>'],
+      ['Cada una de las mesas tiene 4 silla.', 'respuesta-unidad', 'son 4, más de una: <b>sillas</b>'],
     ]),
 
   // --- Nivel 3: respuestas de dos apartados.
