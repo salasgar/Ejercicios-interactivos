@@ -206,3 +206,61 @@ repetitivo, la salida no es forzar más frases: es que la coordinadora decida.
    en `proyecto.md` («Los bloques y sus ejercicios», fila 102: «debes / debes de», «acordarse de», «mayor que»).
 2. **`docs/practicas-ortografia.md`, §6**: añadir a «Gramática: lo que nunca es distractor» los seis casos de la tabla de arriba
    marcados «fuera; lista negra».
+
+## Segunda reabierta (2-12) (sesión `s-20261201T232854-4e1ac4a7`, commit `a3caf9bb`)
+
+Reabierta: `hechos/reabiertas/249--s-20261201T231539-84bb9285.md` (la 251, segunda pasada). Se ha hecho **la opción recomendada**:
+fuera «como si». El ítem del ej. 1, N1 («A Lucía _ ve muy contenta…»), lo quitó la 251 y ya está comiteado (`6c44618a`).
+
+### A. Ej. 2, nivel 3: sin «como si»
+
+- **Quitados los 6 ítems de `condicional-tras-como-si`**. También se ha quitado de `USOS`, de `EXPLICA_SI` (con la frase falsa
+  «igual que detrás de «si»»), de la ayuda, de la introducción y de los comentarios de `logica.js` y `practica.js`. El idError ya no existe.
+- **6 ítems nuevos** con los ⊗ de «si» que ha leído la 251 (DPD «si», § 1.1b: ⊗Si tendría dinero; § 1.1c: ⊗Si lo habría sabido). Son más
+  difíciles que los de los niveles 1 y 2: la condición va al final, o en negativa, o con «yo» o «nosotros».
+
+  | Frase | Buena | Mala | idError |
+  |---|---|---|---|
+  | Iría a tu fiesta si no _ que estudiar. | tuviera | tendría | `condicional-tras-si` |
+  | Si yo _ tú, no se lo contaría a nadie. | fuera | sería | `condicional-tras-si` |
+  | Llegaríamos antes si _ el atajo del parque. | tomáramos | tomaríamos | `condicional-tras-si` |
+  | No me habría enfadado si me lo _ dicho antes. | hubieras | habrías | `habria-tras-si` |
+  | Si no nos _ perdido, habríamos llegado a tiempo. | hubiéramos | habríamos | `habria-tras-si` |
+  | Te habría llamado si no se me _ acabado la batería. | hubiera | habría | `habria-tras-si` |
+
+  Primero la sexta llevaba «se me hubiera olvidado el móvil». La lista negra la rechazó por «se me olvidó que», que tiene un régimen dudoso,
+  y se cambió de frase. Se han leído las seis con cada opción puesta: en todas, «si» pone una condición, y la mala no se puede leer de otra manera.
+- **El nivel 3 sigue con 20 ítems**: ojalá 6, condicional tras «si» 6 (3 nuevos), futuro tras «si» 5, «habría» tras «si» 3 (nuevos).
+  La buena va en subjuntivo en 12 de 20 (60 %, el máximo), como antes, y ningún error pasa de 6 de 20. Total del bloque: **216**.
+- **Explicación de `habria-tras-si`**: decía siempre «“Habría” va en la otra mitad: “habría venido”». Ahora dice «… en la otra mitad de
+  la frase», porque en «Si _ visto la película, sabrías el final» y en los nuevos esa mitad no es «habría venido».
+- **Introducción del ej. 2**: «El condicional va en la otra mitad de la frase, aunque esa mitad vaya delante: *Iría contigo si **pudiera***.
+  Lo mismo pasa con **ojalá**: …». El ejemplo no coincide con ningún ítem.
+- **Test nuevo** (`sin «como si»…`): no puede volver «como si» ni en `USOS`, ni en las frases, ni en la explicación o la ayuda, ni la frase
+  «igual que detrás de «si»». Exige además al menos dos ítems del nivel 3 con la condición al final.
+
+### B. Las dos de paso
+
+- Ej. 1, N2, «A mi abuela _ encanta hacer crucigramas»: ahora la nota dice «Lo que encanta es hacer crucigramas».
+- Ej. 3: en «Parece _ el autobús viene lleno» y en «Resulta _ el partido se ha suspendido», el truco de «eso» ya no se usa.
+  La explicación es la nota del ítem: «¿Qué resulta? Que el partido se ha suspendido: es el sujeto, y el sujeto no lleva «de». Por eso va
+  **que**.» Se apoya en el DPD, «dequeísmo», § 1b. `explicacionDeque` usa la nota cuando el ítem la tiene y no es relativo. En los demás
+  ítems de «que» con sujeto, «X eso» sí suena bien («Me alegra eso», «Es posible eso»), y no se han tocado.
+
+### Cómo se ha probado
+
+- `node --test tests/practicas-gramatica-usos.test.js`: 10/10 (uno nuevo). `npm test`: **2976/2976**. En el árbol estaba a medias la reabierta
+  de la 247 (`ortografia-textos`), que tiene reclamo vivo.
+- **Clics**: con Chrome sin ventana, por CDP, servido desde el árbol (`?probar=1&nivel=3`), ej. 2 a 375 y a 1100 px. En cada ancho hay un
+  acierto, un fallo y un «No lo sé», y se ha seguido hasta ver los 6 ítems nuevos con un fallo cada uno. **2 de 2 anchos sin problemas**:
+  sin excepciones de JavaScript, sin desbordes, la etiqueta «Nivel 3», los botones correctos, ningún «como si» en pantalla ni en la
+  introducción, y las 6 explicaciones bien. Se ha mirado la captura de «Te habría llamado…» a 375 px. El guion está en `/tmp/pu2-249-4e1a/clics.mjs`, fuera del repositorio.
+- **DPD**: esta sesión no lo ha abierto. Los ítems nuevos son de los dos ⊗ que cotejó la 251 («si», § 1.1b y 1.1c), y la nota del ej. 3 se apoya en
+  «dequeísmo», § 1b, que también leyó la 251.
+
+### Para la coordinadora y para la 251
+
+1. `docs/practicas-ortografia.md` (línea 455, más o menos) todavía dice «Los 6 ítems de «como si» se quedan sin la condición…».
+   Hay que ponerlo al día cuando se publique: ya no hay «como si». Ese fichero no se ha tocado porque es de la 251.
+2. **Ficha 249**, «Objetivo», ej. 2, nivel 3: todavía propone «como si» y el idError `condicional-tras-como-si`. Hay que quitarlos.
+3. La 251 puede volver a reclamarse para publicar `gramatica-usos` (102) en cuanto la 247 esté cerrada.

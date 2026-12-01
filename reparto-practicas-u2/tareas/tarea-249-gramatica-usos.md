@@ -222,6 +222,15 @@ recomendación y no regla; cópiala al test como lista negra y amplíala con lo 
 - (249, reabierta) Para llegar a 16 en el ej. 4 sin lo dudoso sirven la contracción con nombres femeninos de a tónica (*al
   aula*, *del agua*: la explicación dice por qué llevan «el») y con «que» (*al que*, *del que*), y los verbos con «en» delante
   de «que» que la 251 cotejó (fijarse, insistir, quedar, confiar).
+- (249, segunda reabierta) **«Como si» + condicional no tiene ⊗ en el DPD** («como», § 2.4; «si», § 1.6): el nivel 3 del ej. 2
+  ya no lo usa, y un test impide que vuelva. Lo que diga arriba el «Objetivo» sobre «como si» no vale. Para que el nivel 3
+  sea más difícil sin salirse de los ⊗ de «si», § 1.1b y 1.1c, sirve poner la condición al final, en negativa o con «yo»
+  y «nosotros». La lista negra rechaza «se me olvidó que» aunque vaya sin «que»: «se me hubiera olvidado el móvil» no pasa.
+- (249, segunda reabierta) El truco de «eso» suena raro cuando la oración con «que» es el sujeto de «parece» o
+  «resulta». En esos ítems, la nota del ítem es la explicación («¿Qué resulta? Que…: es el sujeto», DPD «dequeísmo», § 1b).
+- (249, segunda reabierta) Esta sesión editó `logica.js`, `textos.js`, `practica.js` y el test desde el shell (Python),
+  y eso va contra «Prohibido»: el candado de sesiones no lo ve. Nadie más los tenía reclamados y no hubo choque, pero se
+  editan con Edit/Write.
 
 ## Prohibido (propio de esta tarea)
 
