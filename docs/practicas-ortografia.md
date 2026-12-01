@@ -272,6 +272,24 @@ elige. Además salen en la portada, con el aviso «Ampliación» en cada introdu
 ejercicio va en qué paquete: la ENTREGA de la tarea 196
 (`reparto-practicas-u2/salidas/196-publicar-ortografia-4/ENTREGA.md`).
 
+**Los verbos (99) y la concordancia (101), entre los «a elegir» (propuesta de la 250, 1-12-2026)**.
+Que entren como «a elegir», y no como ★ este curso, lo decidió Juan Luis el 1-12; las semanas
+son una propuesta. Solo vale para un bloque cuando esté publicado (§7). El porqué de cada una
+está en la ENTREGA de la 250 (`reparto-practicas-u2/salidas/250-publicar-ortografia-5/ENTREGA.md`).
+
+| Semana | A elegir (propuesta) |
+|---|---|
+| U7 · 1 | `['gramatica-concordancia', 1]` El sujeto y el verbo |
+| U7 · 2 | `['gramatica-concordancia', 2]` El, la y los adjetivos |
+| U7 · 3 | `['ortografia-verbos', 5]` La tilde de los verbos |
+| U7 · 4 | `['gramatica-concordancia', 3]` Cuando el sujeto se esconde |
+| U7 · 5 | `['gramatica-concordancia', 4]` La frase de respuesta (vale en cualquier semana con problemas) |
+| U8 · 1 | `['ortografia-verbos', 1]` ¿-bir o -vir? y `['ortografia-verbos', 2]` -aba, iba, tuve |
+| U8 · 2 | `['ortografia-verbos', 3]` g o j en los verbos |
+| U8 · 3 | `['ortografia-verbos', 4]` La letra que cambia |
+| U8 · 4 | `['ortografia-verbos', 6]` ¿Cuál es la forma? |
+| Junio · 1 | `['ortografia-verbos', 7]` Escribe el verbo |
+
 ## 6. Lo que nunca es distractor
 
 Dos formas que la RAE admite las dos, o una recomendación y no una regla. **Nunca** van como
@@ -375,3 +393,16 @@ Ese mismo día, la segunda pasada de la 196 reabrió `ortografia-tildes` una cua
 sustitutos (*triunfo*, que con la tilde en la o es *triunfó*, y «son directamente proporcional»,
 sin concordancia), y la tercera pasada lo publicó tras comprobar los suyos: *nieve* (ninguna de
 *níeve*, *niéve* o *nievé* existe) y «…, las dos son directamente proporcionales».
+
+La 250 (1-12) no publicó nada. Leyó `ortografia-verbos` y `gramatica-concordancia` enteros,
+cotejó en el DPD y los probó con clics en los tres niveles, y los reabrió:
+
+- `ortografia-verbos`: el ejercicio 7 (teclear) da por falladas respuestas correctas («El
+  domingo yo _ andando…» admite *vendré*; «Ayer yo _ la calle sin mirar y mi madre me regañó»,
+  *cruzaba*), y hay explicaciones falsas («la b se queda en todas sus formas», con *he*, *sé*,
+  *quepo* o *escrito*).
+- `gramatica-concordancia`: con «cada uno de los…», el DPD («cada») prefiere el verbo en
+  singular, pero no da el plural por incorrecto, y cinco ítems lo daban por falta.
+
+Listas en `reparto-practicas-u2/hechos/reabiertas/246--s-20261201T184434-7b7e1cad.md` y
+`reparto-practicas-u2/hechos/reabiertas/248--s-20261201T184434-7b7e1cad.md`.
