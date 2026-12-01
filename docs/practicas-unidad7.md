@@ -192,7 +192,9 @@ los dos; se reabrieron con sus listas de reserva ya calculadas (y `tanto-por-cie
 notación, de feedback y del método oficial del acta). El repaso del examen 3 sale también en `tabla-proporcional`, `regla-de-tres`,
 `directa-o-inversa` y `repartos`, que siguen publicadas y solo tienen que añadir esas huellas a su `reserva.js`. La segunda pasada del
 paquete 3 la hizo la tarea 230 el 28-11, con las ocho reabiertas cerradas: las cuatro, sin casos de la hoja 3 ni del examen 3, y el repaso del
-examen 3, fuera de las publicadas; se publicaron las cuatro.
+examen 3, fuera de las publicadas; se publicaron las cuatro. La tarea 229 las volvió a revisar el 1-12, ya con las reservas del repaso de
+los paquetes 4 y 5: sin casos de la hoja 3, del examen 3 ni del repaso de los exámenes 3, 4 y 5 y de los finales, regla de oro sin fallos y
+clics en verde; siguen publicadas.
 
 **Paquete 4** (tarea 230, primera pasada del 28-11): `escalas` y `unidades` se escribieron antes de la hoja 4 y del examen 4, con la reserva
 vacía, y sacan casos de los dos; se reabrieron con sus listas de reserva ya calculadas (y arreglos de notación y, en `unidades`, de las
