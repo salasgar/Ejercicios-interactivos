@@ -3,6 +3,64 @@
 Sesión `s-20261201T173050-4cfe5753`, 1-12-2026. Commit del código: **`76eec8f`**. Sigue con `disponible: false`: lo
 publica la 251.
 
+## Reabierta del 1-12 (arreglada)
+
+La reabrió la 251 (`hechos/reabiertas/247--s-20261201T190112-c727461b.md`). Arreglo de la sesión
+`s-20261201T192136-de9132d1`, commit del código **`7971a19`**. Lo de abajo de esta sección manda sobre lo que diga el
+resto de la ENTREGA (que es la entrega original de `76eec8f`).
+
+**A. Ej. 3, otra puntuación también era correcta.** Cambiadas las cuatro frases y los dos dudosos:
+
+| Antes | Por qué fallaba | Ahora |
+|---|---|---|
+| N1 «Lucía, cierra la ventana.» | sin coma, Lucía es el sujeto | «Lucía, has dejado la ventana abierta.» |
+| N1 «Sube ya, Pablo, que…» | «Sube ya Pablo» | «Date prisa, Pablo, que llegamos tarde.» |
+| N1 «Escribe tu nombre, Irene.» | sujeto al final | «Te has dejado el abrigo, Irene.» |
+| N3 «Carlos, trae los platos…» | «Carlos trae…» | «Carlos, tienes que traer los platos, los vasos y las servilletas.» |
+| N3 «…una parte. Este mes plantamos lechugas.» | «…una parte este mes. Plantamos…» | «…Cada clase cuida una parte. Nosotros hemos plantado lechugas.» |
+| N3 «Ayer llovió toda la tarde. Mi hermano…» | «Ayer llovió. Toda la tarde mi hermano…» | «Ayer llovió mucho. Mi hermano y yo…» |
+
+En los vocativos, el verbo ya no vale para «él» (has, tienes, date, te has). En los puntos he probado el punto en **cada**
+hueco de los 11 ítems de puntos. Al releer los 50 han salido dos casos más del mismo tipo, que no estaban en la reabierta:
+- N3 «La biblioteca abre a las cuatro. Los ordenadores…»: también vale «La biblioteca abre. A las cuatro, los
+  ordenadores…». Ahora: «En la biblioteca hay doce ordenadores. Los alumnos los usan en los recreos.»
+- N3 «Mi perro se llama Rayo. Tiene tres años y le encanta correr.»: cabe un punto delante de «y». Ahora: «…Rayo. Le
+  encanta correr por el campo.»
+
+Y, aunque la reabierta no lo pedía, también he cambiado N1 «Hola, Sergio, ¿qué tal…?» por «Sergio, ¿qué tal el fin de
+semana?». Las comas del saludo estaban sin cotejar, y con una sola coma no hay nada que cotejar.
+
+**B. Dudosos por la norma.**
+- Conectores (7): fuera los 5 ítems con «sin embargo», «no obstante» y «por ejemplo». Los dos del N2 pasan a «es decir»
+  («Mi hermana tiene doce años, es decir, uno más que yo», «Un hexágono tiene seis lados, es decir, dos más que un
+  cuadrado») y el tercero del N2, a inciso («Madrid, la capital de España, …»). En el N3, «Por ejemplo, el 2, el 3 y el 5…»
+  pasa a enumeración + pero («He traído la regla, el compás y la escuadra, pero me falta el transportador») y «Sin
+  embargo, Pablo trajo…», a vocativo + enumeración («Elena, has olvidado el cuaderno, el libro y la calculadora»). La
+  introducción ya no nombra «sin embargo» ni «por ejemplo»: dice «es decir (entre dos comas)». Un test nuevo vigila que no
+  vuelvan. **Para la coordinadora**: `ortografia-puntuacion`, ya publicada, sigue dando por malas «Sin embargo no pude
+  ir.» y «Por ejemplo el seis es par.». No es fichero mío y no lo he tocado.
+- Navidad (8): el mensaje de Marcos (N3) habla ahora de «la fiesta de fin de trimestre del instituto». La quinta falta es
+  «[todavia|todavía]», en la línea siguiente. Siguen siendo 12 mensajes de nivel 3 con 5 faltas cada uno.
+
+**C. De paso.**
+- `NOTAS.sabía` y `NOTAS.sabíamos`: «se escribe con b, como «saber» y «sabemos»», sin «en todas sus formas» (supe).
+- Inciso del cuadrado: ahora «El triángulo, un polígono de tres lados, tiene tres ángulos.». Con «cuatro ángulos rectos»
+  la frase pasaba de 14 palabras.
+- La introducción y la ayuda del 3: «Entre el sujeto y el verbo nunca va **una sola** coma».
+- *musica* (de musicar) y *compas* (plural de *compa*) llevan ahora su `fuerza` y están en `EXISTEN_TAMBIEN` del test.
+  En el DLE no los he cotejado: los dos verbos y el sustantivo son de memoria.
+
+**Sin cotejar todavía** (lo mismo que decía la reabierta): las palabras del DLE de `EXISTEN_TAMBIEN` (*aveces, podre, bale,
+llevare, enseñare, sobretodo, decima*). No cambian la respuesta: solo hacen que el ítem lleve `fuerza`. *Aveces* me parece
+que no está en el DLE. Si no está, su `fuerza` sobra, pero no es falsa.
+
+**Comprobado.** Siguen los mínimos: N1 15, N2 16 (5 sin signos, 31 %), N3 19 (5 sin signos, 26 %) en el ej. 3, y 3, 4 y 5
+faltas por mensaje en el 4. El motor no se ha tocado. `node --test tests/practicas-comun.test.js
+tests/practicas-ortografia-textos.test.js`: 68/68. `npm test`: 2951/2951. Clics en Chrome sin ventana, con la copia
+del script de la entrega original en `/tmp/pu2-247-de91/` (puertos 8357 y 9357): **24 de 24 combinaciones**
+(4 ejercicios × 3 niveles × 375 y 1100 px), con acierto, fallo y «No lo sé». Sin desbordes, sin botones pequeños y sin
+errores de JavaScript. He mirado la captura del 3, nivel 3, a 375 px.
+
 ## Ficheros
 
 - `practicas/ortografia-textos/logica.js`: los cuatro bancos, las explicaciones, la ayuda del «No lo sé» y los `idError`.

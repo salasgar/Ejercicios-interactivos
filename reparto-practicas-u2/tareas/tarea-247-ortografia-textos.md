@@ -162,6 +162,17 @@ respuesta de examen. Es el bloque que une todo lo demás: sus faltas son las de 
   `:not(:disabled)` basta. Si no, «bien» (verde relleno) y «falta» (borde de puntos) se ven iguales.
 - Si la buena lleva mayúscula solo porque empieza la frase (¿Hay…?, Por qué…), la regla la nombra en minúscula
   (`enLaRegla`). Los nombres propios y las fiestas, no.
+- (Reabierta del 1-12, arreglada por s-20261201T192136-de9132d1.) **En el ejercicio 3, «sin signos» siempre es una
+  respuesta posible**, así que hay que leer cada frase también sin comas y con cada punto movido. Un **vocativo** con un
+  verbo que vale también para «él» se lee como sujeto («Lucía cierra la ventana», «Sube ya Pablo»): el verbo tiene que
+  ser solo de «tú» (has, tienes, date, te has dejado, ¿vienes?). En los **puntos**, el complemento que queda junto al
+  corte («toda la tarde», «a las cuatro», «este mes») puede pasar a la frase siguiente, y una «y» admite un punto
+  delante: la primera frase tiene que acabar en algo que no pueda empezar la segunda (un complemento directo: «hay doce
+  ordenadores»). Probado hueco a hueco en los 11 de puntos.
+- **Conectores**: el DPD solo *recomienda* la coma tras «sin embargo», «no obstante» y «por ejemplo» (entradas
+  propias). Ninguno puede ser ítem. «Es decir» sí, entre dos comas. El test lo vigila.
+- **«Navidad»** como temporada admite la minúscula (DPD): no vale como falta de mayúscula. Y **«en todas sus formas»**
+  casi nunca es verdad en un verbo irregular (*saber* → *supe*): en las NOTAS, «como X e Y».
 
 ## Prohibido (propio de esta tarea)
 

@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Actualizado 2026-12-01T19:33Z por s-20261201T192136-de9132d1 al cerrar la 247 (LISTA, reabierta arreglada, commit 7971a19; npm test 2951/2951; clics 24/24): **retoque de su fila, de la foto y del registro**, no regeneración completa (la 249 y la 253 tienen reclamo vivo en el árbol). La 251 ya puede volver a reclamarse para publicar la 100 (la 102 espera a la 249).
+Actualizado 2026-12-01T19:33Z por s-20261201T192136-de9132d1 al cerrar la 247 (LISTA, reabierta arreglada, commit 7971a19; npm test 2951/2951; clics 24/24): sin retoque de filas: la regeneración completa de la 249 (19:32Z) ya recoge esta terminada. Con la 247 y la 249 LISTAS, la 251 puede volver a reclamarse para publicar la 100 y la 102 (no en paralelo con la 253, que toca `catalogo.js`).
 
 Actualizado 2026-12-01T19:32Z por s-20261201T192134-1831d934 al cerrar la 249 (LISTA, reabierta arreglada, commit 8e10cc3; npm test 2950/2951, el fallo es de ortografia-verbos por la 253 a medias; sin clics ni DPD: sin Chrome; con la copia cf9099a9 del guion; la 251 puede volver a reclamarse para la 102): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
