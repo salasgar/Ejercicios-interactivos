@@ -119,7 +119,7 @@ Las listas son un punto de partida: **cada palabra se comprueba en el DLE** y ti
 - El progreso va por posición: el ejercicio nuevo solo puede ir **al final**. No reordenes ni toques los 1-4.
 - Homófonos con b/v: una palabra que con otra letra sea otra palabra no vale aquí, porque va sin frase.
 - `idError`: `hueco-1-v-por-b`, `hueco-2-b-por-v`… estable por posición y letra, y `varios-huecos` si falla más de uno.
-- En JavaScript, `\\b` no sirve con vocales con tilde.
+- En JavaScript, `\b` no sirve con vocales con tilde.
 - El «No lo sé»: `explicacion: item => ayudaDosBV(DOS_BV[item.i])`, como los otros cuatro ejercicios del bloque.
 
 ## Prohibido (propio de esta tarea)

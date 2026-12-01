@@ -1278,10 +1278,11 @@ Con esto la sección pasa de 30 a 49 ejercicios. Todos con tres niveles y con «
 - **252** diagnóstico con datos (ALTO, independiente, puede empezar ya): qué fallan en la app y qué faltas cometen en sus
   correos, sin nombres en el repositorio. Con su ENTREGA la coordinadora da de alta la tanda siguiente.
 
-### Las tareas semanales: propuesta, a falta de que Juan Luis decida
+### Las tareas semanales: decidido por Juan Luis el 1-12
 
-El plan de ★ (tabla de «Tareas 134-143») está completo hasta el 21-6 y **no se desplaza**. Propuesta de la coordinadora:
-los ejercicios nuevos entran como **«a elegir»** de la tarea semanal cuyo ★ trata lo mismo (los de b/v, con «b o v» en la
+El plan de ★ (tabla de «Tareas 134-143») está completo hasta el 21-6 y **no se desplaza**. **Juan Luis aceptó el 1-12 la
+propuesta de la coordinadora** («Me parece bien que entren como «a elegir»»): ninguno de los ejercicios nuevos es ★ este
+curso. Los ejercicios nuevos entran como **«a elegir»** de la tarea semanal cuyo ★ trata lo mismo (los de b/v, con «b o v» en la
 U8 · 1; los de g/j, con «g o j» en la U8 · 2; la concordancia, repartida; «La frase de respuesta», en cualquier semana con
 problemas de enunciado; «Corrige el texto», en junio como repaso) y pasan a ★ el curso que viene, con el orden que diga el
 diagnóstico de la 252. «Así se dice» es casi todo de 2.º-3.º: se ofrece como la ampliación. Las 250 y 251 afinan la
