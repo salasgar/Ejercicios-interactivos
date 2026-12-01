@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-01T23:16Z por s-20261201T231539-84bb9285 al reclamar la 251 (segunda pasada, encadenada tras la 250; su precondición admite «250 LISTA o PARCIAL»): **retoque de su fila**, no regeneración completa (hay otras sesiones en el árbol).
+
 Actualizado 2026-12-01T23:15Z por s-20261201T225608-c9188a09 al cerrar la 250 (PARCIAL, commit aad20ea9): publicada gramatica-concordancia (101); reabierta la 246; npm test 2972/2972. **Retoque de las filas 246 y 250 y del registro**, no regeneración completa (la 224 tiene reclamo vivo en el árbol).
 
 Actualizado 2026-12-01T23:07Z por s-20261201T225623-2b156a7c al cerrar la 231 (PARCIAL, tercera pasada: no publica nada; reabierta la 224 por la explicación del ej. 2 de problemas-proporcion; cotejo 0; clics, las 20 combinaciones con acierto y fallo, una de ellas al repetirla): **retoque de las filas 224 y 231, la foto, las prácticas sin publicar y el registro**, no regeneración completa (la 250 tiene reclamo vivo en el árbol).
@@ -388,14 +390,14 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 248 | Bloque «Gramática: la concordancia» (`gramatica-concordancia`, id 101, 4 ejercicios con tres niveles): el sujeto y el verbo, el / la y los adjetivos, cuando el sujeto se esconde, y la frase de respuesta de un problema | tareas/tarea-248-gramatica-concordancia.md | **245 LISTA** (lee su ENTREGA) · Disparo: MANUAL (sesión atendida) · **Sin plazo de aula**; tercera en prioridad (es el otro ejercicio que Juan Luis pidió por… | 1 h | ALTO | — | reparto-practicas-u2/salidas/248-gramatica-concordancia/ | LISTA | terminada 19:09Z (1-dic) · commit 5386cec |
 | 249 | Bloque «Gramática: así se dice» (`gramatica-usos`, id 102, 4 ejercicios con tres niveles): formas y construcciones que no valen («me se», «más mejor», «fuistes», «la dije»), «si tuviera» y no «si tendría», y ¿que o de que? | tareas/tarea-249-gramatica-usos.md | **245 LISTA** (lee su ENTREGA) · Disparo: MANUAL (sesión atendida) · **Sin plazo de aula**; última en prioridad de las cuatro de contenido | 1 h 15 min | ALTO | — | reparto-practicas-u2/salidas/249-gramatica-usos/ | LISTA | terminada 19:32Z (1-dic) · commit 8e10cc3 |
 | 250 | Revisión con clics, **lectura de todos los ítems** y publicación de «Ortografía: los verbos» (`ortografia-verbos`, 99) y «Gramática: la concordancia» (`gramatica-concordancia`, 101); propuesta para Juan Luis de dónde entran sus ejercicios en las tareas semanales | tareas/tarea-250-publicar-ortografia-5.md | **245, 246 y 248 LISTAS** · **no en paralelo con nada que toque `catalogo.js`** (mira los reclamos vivos) · Disparo: MANUAL (sesión atendida) · **Sin plazo de… | 1 h | ALTO | 251 (después, si la 247 y la 249 están LISTAS) | reparto-practicas-u2/salidas/250-publicar-ortografia-5/ | PARCIAL | PARCIAL: publicada gramatica-concordancia (101). ortografia-verbos (99) no se publica y queda reabierto (246). Cuando se cierre esa reabierta, se vuelve a recl… · lo que falta: espera a 246 |
-| 251 | Revisión con clics, **lectura de todos los ítems** y publicación de «Ortografía: corrige el texto» (`ortografia-textos`, 100) y «Gramática: así se dice» (`gramatica-usos`, 102); propuesta para Juan Luis de dónde entran sus ejercicios en las tareas semanales | tareas/tarea-251-publicar-ortografia-6.md | **245, 247 y 249 LISTAS** · **250 LISTA o PARCIAL** (va antes por `catalogo.js` y los docs) · **no en paralelo con nada que toque `catalogo.js`** (mira los rec… | 1 h | ALTO | 250 (antes) | reparto-practicas-u2/salidas/251-publicar-ortografia-6/ | PARCIAL | PARCIAL: no se publica ninguno de los dos bloques. ortografia-textos (100) y gramatica-usos (102) quedan reabiertos (247 y 249). Cuando se cierre alguna reabie… · lo que falta: espera a 250 |
+| 251 | Revisión con clics, **lectura de todos los ítems** y publicación de «Ortografía: corrige el texto» (`ortografia-textos`, 100) y «Gramática: así se dice» (`gramatica-usos`, 102); propuesta para Juan Luis de dónde entran sus ejercicios en las tareas semanales | tareas/tarea-251-publicar-ortografia-6.md | **245, 247 y 249 LISTAS** · **250 LISTA o PARCIAL** (va antes por `catalogo.js` y los docs) · **no en paralelo con nada que toque `catalogo.js`** (mira los rec… | 1 h | ALTO | 250 (antes) | reparto-practicas-u2/salidas/251-publicar-ortografia-6/ | EN CURSO | s-20261201T231539-84bb9285 · caduca 01:15:39Z (2-dic) |
 | 252 | Diagnóstico: qué faltas de ortografía, gramática y puntuación cometen de verdad los alumnos (registro de fallos de las prácticas de ortografía y correos de alumnos desde el 23-10), sin nombres; y qué le falta a la sección para cubrirlas | tareas/tarea-252-diagnostico-faltas.md | ninguna (independiente de 245-251; si llega antes que la 247 o las publicaciones, la usan) · Disparo: MANUAL (sesión atendida) · **Sin plazo**; es más útil cua… | 1 h | ALTO | — | reparto-practicas-u2/salidas/252-diagnostico-faltas/ | LISTA | terminada 17:16Z (1-dic) |
 | 253 | Ejercicios 5 y 6 de «Ortografía: las letras» (`ortografia-letras`, id 65): «a, ha, ah» (frase con hueco y tres botones) y «Dos veces b o v», las palabras más comunes con dos b, dos v o una de cada (vivir, beber, volver, verbo, bravo), con los dos huecos a la vez y los botones b / v debajo de cada uno | tareas/tarea-253-letras-dos-b-v.md | **245 LISTA** (lee su ENTREGA: la pieza `montarHuecos`) · **no en paralelo con nada que toque `catalogo.js`** ni `practicas/ortografia-letras/` (mira los recla… | 1 h 10 min | ALTO | — | reparto-practicas-u2/salidas/253-letras-dos-b-v/ | LISTA | terminada 19:57Z (1-dic) · commit 6c91bfd |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-01 23:15Z**: LISTA 248 · PARCIAL 3 (231, 250, 251) · REABIERTA 1 (246) · PENDIENTE 1 (232).
+**Foto a 2026-12-01 23:16Z**: EN CURSO 1 (251) · LISTA 248 · PARCIAL 2 (231, 250) · REABIERTA 1 (246) · PENDIENTE 1 (232).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -414,8 +416,8 @@ apartado 2): los decide la coordinadora.
 Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las fichas que lo cambian («Ficheros que toca»).
 
 - `ortografia-verbos` (tarea ?, ?): la publica la 250 (PARCIAL)
-- `ortografia-textos` (tarea ?, ?): la publica la 251 (PARCIAL)
-- `gramatica-usos` (tarea ?, ?): la publica la 251 (PARCIAL)
+- `ortografia-textos` (tarea ?, ?): la publica la 251 (EN CURSO)
+- `gramatica-usos` (tarea ?, ?): la publica la 251 (EN CURSO)
 - `problemas-proporcion` (tarea ?, ?): la publica la 231 (PARCIAL; espera a la reabierta 224)
 
 ## Registro de finalizaciones
