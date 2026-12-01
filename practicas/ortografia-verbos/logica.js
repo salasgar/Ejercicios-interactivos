@@ -20,9 +20,11 @@
 //   - El hueco nunca va al principio de la frase (los botones van en minúscula).
 //   - Las formas en -stes (cogistes) son voseo «con valoración negativa» (DPD «voseo»): en el 6
 //     salen con «tú» delante, salvo la frase de Juan Luis, que lo deja claro con «ayer».
-//   - En el 7, una sola forma posible: sujeto explícito y un marcador de tiempo, y un hecho acabado
-//     (por fin, de repente, dos veces, en una hora) para que no quepa el imperfecto. Si cabe otro
-//     tiempo, va en `validas`. Nada de -ra / -se como respuesta.
+//   - En el 7, una sola forma posible: sujeto explícito, un marcador que solo sea pasado (ayer,
+//     anoche, «el sábado pasado»; «el sábado» a secas vale también para el que viene, y caben el
+//     presente y el futuro) y un hecho acabado (por fin, dos veces, en una hora, «y luego…») para
+//     que no quepa el imperfecto. Si cabe otro tiempo, va en `validas`. Nada de -ra / -se como respuesta.
+//     Al añadir uno, léelo con el presente, el futuro y el imperfecto puestos (reabierta del 1-12).
 //   - Ningún ítem repite una palabra suelta ni una frase de los otros bloques de ortografía.
 //   - Nombres de persona inventados.
 
@@ -97,7 +99,7 @@ export function explicacionBir(item) {
     const compuesto = de ? `, que es un compuesto de «${de}»` : '';
     return `<b>${palabra}</b> ${origen}${compuesto}. Los verbos acabados en -bir se escriben con b, pero <b>hervir</b>, <b>servir</b> y <b>vivir</b> (y sus compuestos) son las tres excepciones: llevan <b>v</b> en todas sus formas.`;
   }
-  const derivada = familia ? ' Las palabras de su familia la conservan.' : ' La b se queda en todas sus formas.';
+  const derivada = familia ? ' En las palabras de su familia, cuando suena la b, también se escribe con b.' : ' En sus formas, cuando suena la b, se escribe con b.';
   return `<b>${palabra}</b> ${origen}: los verbos acabados en <b>-bir</b> se escriben con <b>b</b> (menos hervir, servir y vivir).${derivada}`;
 }
 
@@ -112,9 +114,9 @@ export const REGLAS_FORMAS = {
   // Ejercicio 2
   aba: { letra: 'b', idError: 'v-por-b-en-aba', texto: p => `<b>${p.palabra}</b> es del verbo «${p.verbo}», que acaba en -ar: su pasado en <b>-aba</b> (-abas, -ábamos, -aban) se escribe siempre con b.` },
   iba: { letra: 'b', idError: 'v-por-b-en-iba', texto: p => `<b>${p.palabra}</b> es el pasado del verbo «ir»: iba, ibas, íbamos, ibais, iban, siempre con <b>b</b>, aunque «voy» o «vamos» lleven v.` },
-  haber: { letra: 'b', idError: 'v-por-b-en-haber', texto: p => `<b>${p.palabra}</b> es del verbo «${p.verbo}», que se escribe con <b>b</b>: la b se queda en todas sus formas.` },
+  haber: { letra: 'b', idError: 'v-por-b-en-haber', texto: p => `<b>${p.palabra}</b> es del verbo «${p.verbo}», que se escribe con <b>b</b>: en sus formas, cuando suena la b, se escribe con b.` },
   uve: { letra: 'v', idError: 'b-por-v-en-uve', texto: p => `<b>${p.palabra}</b> es de «${p.verbo}». Las formas de tener, estar y andar (y de mantener, obtener, detener…) con el sonido «uv» se escriben con <b>v</b>: tuve, estuvo, anduvieron, tuviera.` },
-  ir: { letra: 'v', idError: 'b-por-v-en-ir', texto: p => `<b>${p.palabra}</b> es del verbo «ir»: voy, vas, va, vamos, vais, van, y vaya, vayas…, con <b>v</b>. Solo el pasado (iba, íbamos) va con b.` },
+  ir: { letra: 'v', idError: 'b-por-v-en-ir', texto: p => `<b>${p.palabra}</b> es del verbo «ir»: voy, vas, va, vamos, vais, van, y vaya, vayas…, con <b>v</b>. Solo iba, ibas, íbamos, ibais e iban van con b.` },
   // Ejercicio 3
   'ger-gir': { letra: 'g', idError: 'j-por-g-en-ger-gir', texto: p => `<b>${p.palabra}</b> es de «${p.verbo}»: los verbos acabados en <b>-ger</b> y <b>-gir</b> se escriben con <b>g</b> delante de e y de i (menos tejer y crujir).` },
   'ante-a-o': { letra: 'j', idError: 'g-por-j-ante-a-o', texto: p => `<b>${p.palabra}</b> es de «${p.verbo}», que lleva g; pero delante de a y de o la g sonaría como en «gato», y para que siga sonando igual se escribe <b>j</b>.` },
@@ -240,7 +242,7 @@ const LINEAS_GJ = [
   '3|ger-gir|afligir|afli_ido|',
   '3|ger-gir|urgir|ur_e|',
   '3|ger-gir|regir|ri_e|',
-  '3|ger-gir|encoger|enco_ió|El jersey {} en la lavadora.',
+  '3|ger-gir|encoger|enco_ió|El jersey se {} en la lavadora.',
   '3|exc|tejer|te_ía|Mi abuela {} bufandas para todos.',
   '3|exc|crujir|cru_ió|El suelo de madera {} al pisarlo.',
   '3|exc|crujir|cru_e|',
@@ -291,7 +293,8 @@ export const REGLAS_LETRA = {
   'c-por-qu': (b, m, v) => `Para que suene como «k» delante de e, se escribe <b>qu</b>: <b>${b}</b>, de «${v}». Con c, «${m}» se leería con el sonido de «ce».`,
   'g-por-gu': (b, m, v) => `Para que la g suene suave (como en «gato») delante de e o de i, se escribe <b>gu</b>: <b>${b}</b>, de «${v}». Con g sola, «${m}» se leería con el sonido de la j.`,
   'z-por-c': (b, m, v) => `Delante de e se escribe <b>c</b> y no z: <b>${b}</b>, de «${v}». La z cambia a c, como en lápiz → lápices.`,
-  'i-por-y': (b, m, v) => `Entre dos vocales, la i sin tilde de la terminación se escribe <b>y</b>: <b>${b}</b>, de «${v}», como leyó, cayó u oyó. «${m}» no existe.`,
+  // En «yendo» la y no va entre vocales: la mala «iendo» se explica con la regla del gerundio de «ir».
+  'i-por-y': (b, m, v) => b === 'yendo' ? REGLAS_LETRA['ll-por-y'](b, m, v) : `Entre dos vocales, la i sin tilde de la terminación se escribe <b>y</b>: <b>${b}</b>, de «${v}», como leyó, cayó u oyó. «${m}» no existe.`,
   'll-por-y': (b, m, v) => `<b>${b}</b> es el gerundio de «${v}»: la i de la terminación -iendo se escribe <b>y</b> al principio de la palabra, como entre vocales en cayendo o leyendo. «${m}» no existe.`,
   'sin-dieresis': (b, m, v) => `En <b>${b}</b>, de «${v}», la u se pronuncia, y delante de e eso se marca con diéresis (<b>güe</b>), como en pingüino. Sin ella, «${m}» se leería «gue», como en «guerra».`,
   'gu-sobrante': (b, m, v) => `Delante de o y de a, la g ya suena suave sin u: <b>${b}</b>, de «${v}». La u solo hace falta delante de e y de i (${v}).`,
@@ -376,8 +379,9 @@ export function partesFrase(frase) {
 /** La frase con el hueco relleno. */
 export const rellenar = (frase, palabra) => frase.replace('_', palabra);
 
-export function explicacionLetra(item) {
-  const [mala, id] = item.malas[0];
+/** Con la mala que ha elegido el alumno (`puesta`); al acertar, o sin ella, con la primera. */
+export function explicacionLetra(item, puesta) {
+  const [mala, id] = item.malas.find(([forma]) => forma === puesta) ?? item.malas[0];
   return REGLAS_LETRA[id](item.buena, mala, item.verbo);
 }
 
@@ -526,9 +530,9 @@ export const RAZONES = {
   venir: '«venir» se escribe con v, y todas sus formas también: vine, viniste',
   decir: 'el pasado de «decir» lleva j: dije, dijiste, dijo',
   traer: 'el pasado de «traer» lleva j: traje, trajiste, trajo',
-  escribir: '«escribir» acaba en -bir y lleva b en todas sus formas',
+  escribir: '«escribir» acaba en -bir y se escribe con b: escribo, escribiste',
   recibir: '«recibir» acaba en -bir y lleva b en todas sus formas',
-  resolver: '«resolver» se escribe con v, y todas sus formas también',
+  resolver: '«resolver» se escribe con v: resuelvo, resolviste',
   andar: '«andar» es irregular en el pasado: anduve, anduviste, anduvo (no «andé», «andaste»)',
   conducir: 'los verbos en -ducir hacen el pasado con j: conduje, condujiste, condujo',
   saber: '«saber» es irregular en el pasado: supe, supiste, supo',
@@ -540,13 +544,13 @@ export const RAZONES = {
   obtener: '«obtener» se conjuga como «tener»: obtuve, obtuviste, obtuvo',
   mantener: '«mantener» se conjuga como «tener»: mantuve, mantuviste, mantuvo',
   deshacer: '«deshacer» se conjuga como «hacer» y lleva h: deshice, deshiciste, deshizo',
-  jeron: 'detrás de j, el pasado acaba en <b>-eron</b>, sin i: dijeron, trajeron, condujeron',
+  jeron: 'en el pasado de decir, traer y los verbos en -ducir, detrás de la j va <b>-eron</b>, sin i: dijeron, trajeron, condujeron',
   'decir-pl': '«decir» es irregular en el pasado y lleva j: dije, dijeron (no «decieron»)',
   'traer-pl': '«traer» es irregular en el pasado y lleva j: traje, trajeron (no «trayeron»)',
   'ducir-pl': 'los verbos en -ducir hacen el pasado con j: conduje, condujeron (no «conducieron»)',
   'hacer-pl': '«hacer» es irregular en el pasado y se escribe con h: hice, hicieron (no «hacieron»)',
   haber: 'cuando «haber» dice que algo existe, va siempre en singular, aunque lo que sigue sea plural: hubo fuegos, no «hubieron»',
-  'haber-b': '«haber» se escribe con b en todas sus formas: hubo, había',
+  'haber-b': '«haber» se escribe con b, y sus formas también cuando suena la b: hubo, había',
 };
 
 // nivel|frase con _|buena|mala:idError,mala:idError,mala:idError|razón+razón
@@ -558,7 +562,7 @@ const LINEAS_FORMA = [
   '1|¿Tú _ el regalo para Marta?|elegiste|elegistes:s-de-mas-en-preterito,elejiste:letra-en-forma-verbal,elejistes:dos-errores|ste+elegir',
   '1|¿Tú _ la ropa del tendedero?|recogiste|recogistes:s-de-mas-en-preterito,recojiste:letra-en-forma-verbal,recojistes:dos-errores|ste+recoger',
   '1|¿Tú _ fiebre el fin de semana?|tuviste|tuvistes:s-de-mas-en-preterito,tubiste:letra-en-forma-verbal,tubistes:dos-errores|ste+tener',
-  '1|¿Tú _ ayer a la reunión de padres?|viniste|vinistes:s-de-mas-en-preterito,biniste:letra-en-forma-verbal,binistes:dos-errores|ste+venir',
+  '1|¿Tú _ ayer al entrenamiento de baloncesto?|viniste|vinistes:s-de-mas-en-preterito,biniste:letra-en-forma-verbal,binistes:dos-errores|ste+venir',
   '1|¿Tú me _ que hoy no había clase?|dijiste|dijistes:s-de-mas-en-preterito,digiste:letra-en-forma-verbal,digistes:dos-errores|ste+decir',
   '1|¿Tú _ los bocadillos para la excursión?|trajiste|trajistes:s-de-mas-en-preterito,tragiste:letra-en-forma-verbal,tragistes:dos-errores|ste+traer',
   '1|¿Tú _ con la profesora de Música?|hablaste|hablastes:s-de-mas-en-preterito,ablaste:letra-en-forma-verbal,ablastes:dos-errores|ste+hablar',
@@ -611,66 +615,65 @@ export const ayudaFormaCuatro = ayudaFrase(explicacionFormaCuatro);
 
 // --- Ejercicio 7: escribe el verbo ------------------------------------------------------
 
-/** El marcador de tiempo que fija la forma: cada frase lleva uno. */
-export const MARCADORES = ['ayer', 'anoche', 'hoy', 'mañana', 'ahora', 'el lunes pasado', 'el martes', 'el viernes pasado',
-  'el sábado', 'el domingo', 'el verano pasado'];
+/** El marcador de tiempo que fija el pasado: cada frase lleva uno. Solo pasado: «el sábado» a secas vale también para el que viene. */
+export const MARCADORES = ['ayer', 'anoche', 'pasado'];
 
 // nivel|infinitivo|frase con _|buena|[otras válidas, con comas]|[malas conocidas: forma:idError, con comas]|explicación ({b} = la buena)
 const LINEAS_ESCRIBE = [
   // Nivel 1: pretéritos muy frecuentes y los que cambian de letra
-  '1|llegar|Ayer yo _ al instituto diez minutos tarde.|llegué||llegé:letra-en-forma-verbal,llege:letra-en-forma-verbal|«llegar» cambia la g por gu delante de e, para que siga sonando como en «gato»: {b}.',
-  '1|empezar|El lunes pasado yo _ a leer un libro de aventuras.|empecé||empezé:letra-en-forma-verbal,empeze:letra-en-forma-verbal|«empezar» cambia la z por c delante de e: {b}.',
+  '1|llegar|Ayer yo _ al instituto diez minutos tarde y me quedé sin recreo.|llegué||llegé:letra-en-forma-verbal,llege:letra-en-forma-verbal|«llegar» cambia la g por gu delante de e, para que siga sonando como en «gato»: {b}.',
+  '1|empezar|El lunes pasado yo _ a leer un libro de aventuras y ya lo he terminado.|empecé||empezé:letra-en-forma-verbal,empeze:letra-en-forma-verbal|«empezar» cambia la z por c delante de e: {b}.',
   '1|buscar|Anoche yo _ mis gafas por toda la casa durante una hora.|busqué||buscé:letra-en-forma-verbal,busce:letra-en-forma-verbal|«buscar» cambia la c por qu delante de e, para que siga sonando como «k»: {b}.',
   '1|hacer|Ayer yo _ los deberes en media hora.|hice||ice:letra-en-forma-verbal,hize:letra-en-forma-verbal,hací:forma-regularizada|«hacer» es irregular en el pasado y lleva h, como todas sus formas: {b}, hiciste, hizo.',
-  '1|decir|Ayer yo le _ la verdad a mi madre.|dije||dige:letra-en-forma-verbal,decí:forma-regularizada|«decir» es irregular en el pasado y lleva j: {b}, dijiste, dijo.',
-  '1|ir|El sábado pasado yo _ al cine con mis primas.|fui|||«ir» hace el pasado {b}, fuiste, fue; {b} tiene una sola sílaba y no lleva tilde.',
-  '1|tener|El martes yo _ un accidente con la bici.|tuve||tube:letra-en-forma-verbal,tení:forma-regularizada|«tener» es irregular en el pasado, y se escribe con v: {b}, tuviste, tuvo.',
+  '1|decir|Anoche yo por fin le _ la verdad a mi madre.|dije||dige:letra-en-forma-verbal,decí:forma-regularizada|«decir» es irregular en el pasado y lleva j: {b}, dijiste, dijo.',
+  '1|ir|El verano pasado yo _ al cine cinco veces con mis primas.|fui|||«ir» hace el pasado {b}, fuiste, fue; {b} tiene una sola sílaba y no lleva tilde.',
+  '1|tener|El martes pasado yo _ un accidente con la bici.|tuve||tube:letra-en-forma-verbal,tení:forma-regularizada|«tener» es irregular en el pasado, y se escribe con v: {b}, tuviste, tuvo.',
   '1|estar|Ayer yo _ dos horas en la biblioteca.|estuve||estube:letra-en-forma-verbal,estaba:otro-tiempo|«estar» es irregular en el pasado, y se escribe con v: {b}, estuviste, estuvo.',
   '1|poner|Anoche yo _ la mesa en dos minutos.|puse||poní:forma-regularizada,puze:letra-en-forma-verbal|«poner» es irregular en el pasado: {b}, pusiste, puso.',
-  '1|venir|El domingo yo _ andando desde el pueblo en una hora.|vine||bine:letra-en-forma-verbal,vení:forma-regularizada|«venir» es irregular en el pasado y se escribe con v, como todas sus formas: {b}, viniste, vino.',
+  '1|venir|El domingo pasado yo _ andando desde el pueblo en una hora.|vine||bine:letra-en-forma-verbal,vení:forma-regularizada|«venir» es irregular en el pasado y se escribe con v, como todas sus formas: {b}, viniste, vino.',
   '1|poder|Ayer por fin yo _ abrir el bote de mermelada.|pude||podí:forma-regularizada|«poder» es irregular en el pasado: {b}, pudiste, pudo.',
   '1|sacar|Ayer yo _ al perro a pasear tres veces.|saqué||sacé:letra-en-forma-verbal,sace:letra-en-forma-verbal|«sacar» cambia la c por qu delante de e, para que siga sonando como «k»: {b}.',
   '1|tocar|Anoche yo _ el piano por primera vez.|toqué||tocé:letra-en-forma-verbal,toce:letra-en-forma-verbal|«tocar» cambia la c por qu delante de e, para que siga sonando como «k»: {b}.',
   '1|jugar|Ayer yo _ un partido entero de portero.|jugué||jugé:letra-en-forma-verbal,juge:letra-en-forma-verbal|«jugar» cambia la g por gu delante de e, para que siga sonando como en «gato»: {b}.',
-  '1|cruzar|Ayer yo _ la calle sin mirar y mi madre me regañó.|crucé||cruzé:letra-en-forma-verbal,cruze:letra-en-forma-verbal|«cruzar» cambia la z por c delante de e: {b}.',
-  '1|hacer|Ayer mi hermano _ la tarta él solo.|hizo||izo:letra-en-forma-verbal,hiso:letra-en-forma-verbal,hació:forma-regularizada|«hacer» es irregular en el pasado y lleva h, como todas sus formas: hice, hiciste, {b}. La z de {b} sale de la c de «hacer».',
-  '1|venir|Ayer mi prima _ a mi casa en bici.|vino||bino:letra-en-forma-verbal,venió:forma-regularizada|«venir» es irregular en el pasado y se escribe con v: vine, viniste, {b}.',
+  '1|cruzar|Ayer yo _ la piscina buceando dos veces seguidas.|crucé||cruzé:letra-en-forma-verbal,cruze:letra-en-forma-verbal|«cruzar» cambia la z por c delante de e: {b}.',
+  '1|hacer|Ayer mi hermano _ dos tartas él solo.|hizo||izo:letra-en-forma-verbal,hiso:letra-en-forma-verbal,hació:forma-regularizada|«hacer» es irregular en el pasado y lleva h, como todas sus formas: hice, hiciste, {b}. La z de {b} sale de la c de «hacer».',
+  '1|venir|Ayer mi prima _ en bici a mi casa en solo diez minutos.|vino||bino:letra-en-forma-verbal,venió:forma-regularizada|«venir» es irregular en el pasado y se escribe con v: vine, viniste, {b}.',
   // Nivel 2: irregulares
   '2|andar|Hoy no he andado casi nada, pero ayer _ un montón.|anduve||andé:forma-regularizada,andube:letra-en-forma-verbal|«andar» es irregular en el pasado: {b}, anduviste, anduvo, con v como tuve y estuve. «Andé» no existe.',
-  '2|conducir|El verano pasado yo _ un coche de choque en la feria.|conduje||conducí:forma-regularizada,condugé:letra-en-forma-verbal,conduge:letra-en-forma-verbal|los verbos en -ducir hacen el pasado con j: {b}, condujiste, condujo.',
-  '2|traer|Ayer yo _ a clase la pelota de baloncesto.|traje||traí:forma-regularizada,trage:letra-en-forma-verbal|«traer» es irregular en el pasado y lleva j: {b}, trajiste, trajo.',
-  '2|saber|Ayer yo _ la noticia por la radio.|supe||sabí:forma-regularizada|«saber» es irregular en el pasado: {b}, supiste, supo.',
-  '2|querer|Anoche yo _ llamarte tres veces, pero no contestabas.|quise||querí:forma-regularizada,quize:letra-en-forma-verbal|«querer» es irregular en el pasado: {b}, quisiste, quiso.',
+  '2|conducir|El verano pasado, en la feria, yo _ un coche de choque por primera vez.|conduje||conducí:forma-regularizada,condugé:letra-en-forma-verbal,conduge:letra-en-forma-verbal|los verbos en -ducir hacen el pasado con j: {b}, condujiste, condujo.',
+  '2|traer|Ayer yo _ a clase la pelota de baloncesto, y después la perdí en el recreo.|traje||traí:forma-regularizada,trage:letra-en-forma-verbal|«traer» es irregular en el pasado y lleva j: {b}, trajiste, trajo.',
+  '2|saber|Ayer yo _ la noticia en cuanto encendí la radio.|supe||sabí:forma-regularizada|«saber» es irregular en el pasado: {b}, supiste, supo.',
+  '2|estar|Ayer mi abuela _ tres horas en la sala de espera del médico.|estuvo||estubo:letra-en-forma-verbal,estaba:otro-tiempo|«estar» es irregular en el pasado, y se escribe con v: estuve, estuviste, {b}.',
   '2|dormir|Anoche mi abuelo _ diez horas seguidas.|durmió||dormió:forma-regularizada|«dormir» cambia la o por u en el pasado de él y de ellos: {b}, durmieron.',
-  '2|pedir|Ayer Lucía _ una pizza en el restaurante.|pidió||pedió:forma-regularizada|«pedir» cambia la e por i en el pasado de él y de ellos: {b}, pidieron.',
-  '2|leer|El domingo mi abuela _ tres capítulos seguidos de su novela.|leyó||leió:letra-en-forma-verbal|entre dos vocales, la i de la terminación se escribe y: {b}, de «leer». Y lleva tilde, porque es aguda y acaba en vocal.',
-  '2|caer|Ayer Marta se _ por las escaleras del patio.|cayó||caió:letra-en-forma-verbal|entre dos vocales, la i de la terminación se escribe y: {b}, de «caer». «Calló», con ll, es de «callar».',
+  '2|pedir|Ayer en el restaurante Lucía _ una pizza y se la comió entera.|pidió||pedió:forma-regularizada|«pedir» cambia la e por i en el pasado de él y de ellos: {b}, pidieron.',
+  '2|leer|El domingo pasado mi abuela _ tres capítulos seguidos de su novela.|leyó||leió:letra-en-forma-verbal|entre dos vocales, la i de la terminación se escribe y: {b}, de «leer». Y lleva tilde, porque es aguda y acaba en vocal.',
+  '2|caer|Ayer Marta se _ por las escaleras del patio y se torció el tobillo.|cayó||caió:letra-en-forma-verbal|entre dos vocales, la i de la terminación se escribe y: {b}, de «caer». «Calló», con ll, es de «callar».',
   '2|oír|Anoche, de repente, mi padre _ un ruido en la cocina.|oyó||oió:letra-en-forma-verbal|entre dos vocales, la i de la terminación se escribe y: {b}, de «oír».',
   '2|repetir|El lunes pasado la profesora _ la explicación dos veces.|repitió||repetió:forma-regularizada|«repetir» cambia la e por i en el pasado de él y de ellos: {b}, repitieron.',
   '2|servir|Anoche el camarero nos _ la cena en diez minutos.|sirvió||servió:forma-regularizada,sirbió:letra-en-forma-verbal|«servir» cambia la e por i en el pasado de él y de ellos, y se escribe con v (es una de las excepciones de -bir): {b}.',
-  '2|elegir|Ayer mi prima _ el vestido azul para la boda.|eligió||elegió:forma-regularizada,elijió:letra-en-forma-verbal|«elegir» cambia la e por i en el pasado de él y de ellos, y lleva g delante de i: {b}.',
-  '2|poner|Ayer mi hermano se _ el jersey del revés.|puso||ponió:forma-regularizada,puzo:letra-en-forma-verbal|«poner» es irregular en el pasado: puse, pusiste, {b}.',
-  '2|traducir|Ayer yo _ una canción del inglés al español.|traduje||traducí:forma-regularizada,traduge:letra-en-forma-verbal|los verbos en -ducir hacen el pasado con j: {b}, tradujiste, tradujo.',
-  '2|traer|Ayer mi madre nos _ churros para desayunar.|trajo||trayó:forma-regularizada,trago:letra-en-forma-verbal|«traer» es irregular en el pasado y lleva j: traje, trajiste, {b}.',
-  '2|detener|Ayer el árbitro _ el partido por la lluvia.|detuvo||detenió:forma-regularizada,detubo:letra-en-forma-verbal|«detener» se conjuga como «tener», con v: detuve, detuviste, {b}.',
+  '2|elegir|Ayer, tras probarse diez vestidos, mi prima _ el azul para la boda.|eligió||elegió:forma-regularizada,elijió:letra-en-forma-verbal|«elegir» cambia la e por i en el pasado de él y de ellos, y lleva g delante de i: {b}.',
+  '2|poner|Ayer mi hermano se _ el jersey del revés y nadie se lo dijo en todo el día.|puso||ponió:forma-regularizada,puzo:letra-en-forma-verbal|«poner» es irregular en el pasado: puse, pusiste, {b}.',
+  '2|traducir|Ayer yo _ una canción entera del inglés al español en veinte minutos.|traduje||traducí:forma-regularizada,traduge:letra-en-forma-verbal|los verbos en -ducir hacen el pasado con j: {b}, tradujiste, tradujo.',
+  '2|traer|Ayer mi madre nos _ churros para desayunar y nos los comimos todos.|trajo||trayó:forma-regularizada,trago:letra-en-forma-verbal|«traer» es irregular en el pasado y lleva j: traje, trajiste, {b}.',
+  '2|detener|Ayer el árbitro _ el partido dos veces por la lluvia.|detuvo||detenió:forma-regularizada,detubo:letra-en-forma-verbal|«detener» se conjuga como «tener», con v: detuve, detuviste, {b}.',
   // Nivel 3: los difíciles
-  '3|traducir|Ayer los alumnos de 2.º _ una obra de teatro al inglés.|tradujeron||tradujieron:letra-en-forma-verbal,traducieron:forma-regularizada|los verbos en -ducir hacen el pasado con j, y detrás de j va -eron, sin i: {b}.',
-  '3|andar|El sábado mis tíos _ veinte kilómetros por la costa.|anduvieron||andaron:forma-regularizada,andubieron:letra-en-forma-verbal|«andar» es irregular en el pasado, con v: anduve, {b}.',
+  '3|traducir|Ayer los alumnos de 2.º _ al inglés una escena de teatro en dos horas.|tradujeron||tradujieron:letra-en-forma-verbal,traducieron:forma-regularizada|los verbos en -ducir hacen el pasado con j, y en ese pasado, detrás de la j, va -eron, sin i: {b}.',
+  '3|andar|El sábado pasado mis tíos _ veinte kilómetros por la costa.|anduvieron||andaron:forma-regularizada,andubieron:letra-en-forma-verbal|«andar» es irregular en el pasado, con v: anduve, {b}.',
   '3|satisfacer|Ayer, en la visita al museo, mi hermano _ por fin su curiosidad.|satisfizo||satisfació:forma-regularizada|«satisfacer» se conjuga como «hacer»: hizo, {b}.',
   '3|deshacer|Ayer el sol _ el muñeco de nieve en dos horas.|deshizo||deshació:forma-regularizada,desizo:letra-en-forma-verbal|«deshacer» se conjuga como «hacer» y lleva h: deshice, {b}.',
-  '3|prever|El lunes pasado el hombre del tiempo _ la tormenta con dos días de antelación.|previó||preveyó:forma-regularizada|«prever» es «ver antes» y se conjuga como «ver»: vio, {b}; nunca como «leer» (preveyó).',
+  '3|prever|El lunes pasado el hombre del tiempo _ la tormenta con dos días de antelación y acertó.|previó||preveyó:forma-regularizada|«prever» es «ver antes» y se conjuga como «ver»: vio, {b}; nunca como «leer» (preveyó).',
   '3|caber|Anoche, por fin, todos los platos _ en el lavavajillas.|cupieron|cabían|cabieron:forma-regularizada,cupieran:otro-tiempo|«caber» es irregular en el pasado: cupe, cupo, {b}. («Cabían» también vale aquí.)',
-  '3|reducir|Ayer la tienda _ el precio de todos los juguetes.|redujo||redució:forma-regularizada,redugo:letra-en-forma-verbal|los verbos en -ducir hacen el pasado con j: reduje, {b}.',
+  '3|reducir|Ayer la tienda _ a la mitad el precio de los juguetes y los vendió todos.|redujo||redució:forma-regularizada,redugo:letra-en-forma-verbal|los verbos en -ducir hacen el pasado con j: reduje, {b}.',
   '3|haber|Ayer por la tarde _ dos apagones en el barrio.|hubo||hubieron:haber-en-plural,huvo:letra-en-forma-verbal|cuando «haber» dice que algo existe, va siempre en singular, aunque lo que sigue sea plural: {b} dos apagones. Y se escribe con b.',
   '3|ir|Ayer, _ al instituto, me encontré con Laura.|yendo||llendo:letra-en-forma-verbal,iendo:letra-en-forma-verbal|el gerundio de «ir» es {b}, con y (como cayendo o leyendo).',
-  '3|contradecir|Ayer mi madre _ a mi padre delante de todos.|contradijo||contradició:forma-regularizada,contradigo:otro-tiempo|«contradecir» se conjuga como «decir»: dijo, {b}.',
+  '3|contradecir|Ayer mi madre _ a mi padre delante de todos y luego le pidió perdón.|contradijo||contradició:forma-regularizada,contradigo:otro-tiempo|«contradecir» se conjuga como «decir»: dijo, {b}.',
   '3|predecir|El lunes pasado la profesora _ que llovería y acertó.|predijo||predició:forma-regularizada,predigo:otro-tiempo|«predecir» se conjuga como «decir»: dijo, {b}.',
-  '3|distraer|Ayer un perro me _ en mitad del partido.|distrajo||distrayó:forma-regularizada,distrago:letra-en-forma-verbal|«distraer» se conjuga como «traer»: trajo, {b}.',
-  '3|intervenir|Ayer el director _ en la reunión de padres.|intervino||intervenió:forma-regularizada,interbino:letra-en-forma-verbal|«intervenir» se conjuga como «venir»: vino, {b}.',
-  '3|proponer|El viernes pasado mi tutora nos _ una excursión al Museo de la Ciencia.|propuso||proponió:forma-regularizada|«proponer» se conjuga como «poner»: puso, {b}.',
-  '3|obtener|Ayer el equipo _ la medalla de oro.|obtuvo||obtenió:forma-regularizada,obtubo:letra-en-forma-verbal|«obtener» se conjuga como «tener», con v: tuvo, {b}.',
-  '3|conducir|Ayer mis padres _ cinco horas para llegar a Madrid.|condujeron||conducieron:forma-regularizada,condujieron:letra-en-forma-verbal|los verbos en -ducir hacen el pasado con j, y detrás de j va -eron, sin i: {b}.',
-  '3|traer|Anoche mis primos _ pasteles para todos.|trajeron||trayeron:forma-regularizada,trajieron:letra-en-forma-verbal|«traer» es irregular en el pasado y lleva j, y detrás de j va -eron, sin i: {b}.',
+  '3|distraer|Ayer un perro me _ en mitad del partido y fallé el penalti.|distrajo||distrayó:forma-regularizada,distrago:letra-en-forma-verbal|«distraer» se conjuga como «traer»: trajo, {b}.',
+  '3|intervenir|Ayer el director _ dos veces en la reunión de padres.|intervino||intervenió:forma-regularizada,interbino:letra-en-forma-verbal|«intervenir» se conjuga como «venir»: vino, {b}.',
+  '3|proponer|El viernes pasado mi tutora nos _ una excursión al Museo de la Ciencia y todos dijimos que sí.|propuso||proponió:forma-regularizada|«proponer» se conjuga como «poner»: puso, {b}.',
+  '3|obtener|Ayer el equipo _ la medalla de oro por primera vez en su historia.|obtuvo||obtenió:forma-regularizada,obtubo:letra-en-forma-verbal|«obtener» se conjuga como «tener», con v: tuvo, {b}.',
+  '3|conducir|Ayer mis padres _ cinco horas para llegar a Madrid.|condujeron||conducieron:forma-regularizada,condujieron:letra-en-forma-verbal|los verbos en -ducir hacen el pasado con j, y en ese pasado, detrás de la j, va -eron, sin i: {b}.',
+  '3|traer|Anoche mis primos _ pasteles para todos y no sobró ninguno.|trajeron||trayeron:forma-regularizada,trajieron:letra-en-forma-verbal|«traer» es irregular en el pasado y lleva j, y en ese pasado, detrás de la j, va -eron, sin i: {b}.',
 ];
 
 function leerEscribe(linea) {
@@ -685,7 +688,8 @@ function leerEscribe(linea) {
 
 export const ESCRIBE = LINEAS_ESCRIBE.map(leerEscribe);
 
-const conMayusculaInicial = texto => texto.charAt(0).toLocaleUpperCase('es') + texto.slice(1);
+/** La primera letra en mayúscula, aunque la explicación empiece por comillas («caber» → «Caber»). */
+const conMayusculaInicial = texto => texto.replace(/^([«"¿¡(]*)(\p{L})/u, (_, signos, letra) => signos + letra.toLocaleUpperCase('es'));
 
 export const explicacionEscribe = item => conMayusculaInicial(item.explica.replaceAll('{b}', `<b>${item.buena}</b>`));
 

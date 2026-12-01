@@ -13,13 +13,13 @@ export const TX = {
   bir: {
     nombre: { es: '¿-bir o -vir?', en: 'Spanish spelling: verbs ending in -bir and -vir' },
     detalle: { es: 'escribir, recibir; vivir, servir, hervir', en: 'Spanish spelling: escribir, recibir; vivir, servir, hervir' },
-    introduccion: mismo(`<p>Los verbos acabados en <b>-bir</b> se escriben con <b>b</b>: <i>escribir, recibir, subir, prohibir</i>. Y la b se queda en todas sus formas: <i>escribo, recibió, subimos</i>.</p>
+    introduccion: mismo(`<p>Los verbos acabados en <b>-bir</b> se escriben con <b>b</b>: <i>escribir, recibir, subir, prohibir</i>. Y en sus formas, cuando suena la b, se sigue escribiendo con b: <i>escribo, recibió, subimos</i>.</p>
       <p>Solo hay tres excepciones, que van con <b>v</b>: <b>hervir</b>, <b>servir</b> y <b>vivir</b>, y los verbos que salen de ellos (<i>convivir, sobrevivir</i>): <i>hierve, sirvió, vivimos</i>.</p>`),
   },
   formasBV: {
     nombre: { es: '-aba, iba, tuve', en: 'Spanish spelling: b and v in verb forms' },
     detalle: { es: 'cantaba, íbamos; tuve, anduvo', en: 'Spanish spelling: cantaba, íbamos; tuve, anduvo' },
-    introduccion: mismo(`<p>Con <b>b</b>: el pasado en <b>-aba</b> de los verbos en -ar (<i>jugaba, estábamos</i>), el pasado de ir (<i>iba, íbamos</i>) y todas las formas de haber, deber, beber, saber y caber (<i>había, hubo, debía</i>).</p>
+    introduccion: mismo(`<p>Con <b>b</b>: el pasado en <b>-aba</b> de los verbos en -ar (<i>jugaba, estábamos</i>), el pasado de ir (<i>iba, íbamos</i>) y haber, deber, beber, saber y caber, en las formas en que suena la b (<i>había, hubo, debía, sabía</i>).</p>
       <p>Con <b>v</b>: el presente de ir (<i>voy, vamos, vaya</i>) y las formas de tener, estar y andar con «uv» (<i>tuve, estuvo, anduvieron, tuviera</i>), también en mantener, obtener o detener.</p>`),
   },
   formasGJ: {

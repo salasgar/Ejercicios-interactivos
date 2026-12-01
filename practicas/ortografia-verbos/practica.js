@@ -44,7 +44,7 @@ const montarFrase = (banco, explicar, idError, instruccion) => (contenedor, item
   montarHueco(contenedor, api, {
     antes, despues, opciones: item.orden, buena: it.buena, instruccion,
     etiqueta: etiquetaNivel(item.nivel, api.esc),
-    explicacion: () => explicar(it),
+    explicacion: puesta => explicar(it, puesta),
     idError: puesta => idError(it, puesta),
     espera: 3600,
   });

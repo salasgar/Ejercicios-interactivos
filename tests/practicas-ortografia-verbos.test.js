@@ -296,6 +296,73 @@ test('ortografía-verbos, 7: una sola forma posible, con marcador de tiempo, inf
   }
 });
 
+// Reabierta del 1-12 (hechos/reabiertas/246--s-20261201T184434-7b7e1cad.md): un día de la semana sin
+// «pasado» vale también para el que viene (caben el presente y el futuro), y un hecho sin límite admite
+// el imperfecto. Estas eran respuestas válidas que el corrector daba por malas.
+const DIAS = /\b(el|este) (lunes|martes|miércoles|jueves|viernes|sábado|domingo|fin de semana|verano|invierno|mes|año)\b(?! pasado)/i;
+const HECHO_ACABADO = /por fin|por primera vez|\b(dos|tres|cinco|diez|veinte)\b|veces|seguid|\ben (solo )?(media|una|dos|cinco|diez|veinte) (hora|horas|minutos)\b|en cuanto|, y después|\by (luego|se|nos|no|todos|los|acertó|fallé)\b|\btras\b/;
+const ALTERNATIVAS_REABIERTA = [
+  // [pista, buena, alternativa que no puede caber, 'futuro' | 'imperfecto']
+  ['venir', 'vine', 'vendré', 'futuro'], ['venir', 'vine', 'vengo', 'futuro'],
+  ['leer', 'leyó', 'leerá', 'futuro'], ['leer', 'leyó', 'lee', 'futuro'],
+  ['andar', 'anduvieron', 'andarán', 'futuro'], ['andar', 'anduvieron', 'andan', 'futuro'],
+  ['tener', 'tuve', 'tendré', 'futuro'],
+  ['cruzar', 'crucé', 'cruzaba', 'imperfecto'], ['conducir', 'conduje', 'conducía', 'imperfecto'], ['ir', 'fui', 'iba', 'imperfecto'],
+  ['saber', 'supe', 'sabía', 'imperfecto'], ['venir', 'vino', 'venía', 'imperfecto'],
+  ['traer', 'traje', 'traía', 'imperfecto'], ['traer', 'trajo', 'traía', 'imperfecto'], ['traer', 'trajeron', 'traían', 'imperfecto'],
+  ['traducir', 'traduje', 'traducía', 'imperfecto'], ['hacer', 'hizo', 'hacía', 'imperfecto'],
+];
+
+test('ortografía-verbos, 7: el marcador de tiempo solo es pasado (ayer, anoche, «… pasado»), nunca un día a secas', () => {
+  for (const m of ['hoy', 'mañana', 'ahora', 'el martes', 'el sábado', 'el domingo']) assert.ok(!MARCADORES.includes(m), m);
+  for (const it of ESCRIBE) {
+    assert.match(it.frase, /\b(ayer|anoche|pasado)\b/i, `${it.frase}: sin «ayer», «anoche» ni «pasado»`);
+    assert.doesNotMatch(it.frase, DIAS, `${it.frase}: un día sin «pasado» vale también para el que viene`);
+  }
+});
+
+test('ortografía-verbos, 7: las respuestas válidas de la reabierta del 1-12, o la frase ya no las admite o se aceptan', () => {
+  for (const [pista, buena, alternativa, tipo] of ALTERNATIVAS_REABIERTA) {
+    const items = ESCRIBE.filter(it => it.pista === pista && it.buena === buena);
+    assert.ok(items.length, `${pista} / ${buena}`);
+    for (const it of items) {
+      if (compararEscrito(alternativa, it).acierto) continue;
+      assert.ok(!it.validas.includes(alternativa), it.frase);
+      if (tipo === 'imperfecto') assert.match(it.frase, HECHO_ACABADO, `${it.frase}: «${alternativa}» cabe si el hecho no tiene límite`);
+      else assert.match(it.frase, /\b(ayer|anoche|pasado)\b/i, `${it.frase}: «${alternativa}» cabe sin «pasado»`);
+    }
+  }
+  assert.ok(!ESCRIBE.some(it => it.pista === 'querer'), '«quise» / «quería»: quitado, el imperfecto cabe casi siempre');
+});
+
+test('ortografía-verbos: ninguna explicación dice una regla falsa de la reabierta del 1-12', () => {
+  const FALSAS = [
+    [/se queda en todas sus formas/i, 'he, sé, cupe; escrito'], [/la conservan/i, 'escritor, escritura'],
+    [/todas las formas de haber/i, 'he, ha, hay; sé, supe'], [/detrás de j, el pasado/i, 'tejieron, crujieron, dibujaron'],
+    [/«resolver»[^']*todas sus formas/i, 'resuelto'], [/«escribir»[^']*todas sus formas/i, 'escrito'],
+    [/«haber» se escribe con b en todas/i, 'he, ha, hay'], [/Solo el pasado \(iba/i, 'fui'],
+  ];
+  const textos = [
+    ...EJERCICIOS.flatMap(clave => BANCOS[clave].map(it => plano(EXPLICACIONES[clave](it)))),
+    ...Object.values(RAZONES), ...Object.values(TX).map(t => t.introduccion?.es ?? ''),
+  ];
+  for (const t of textos) for (const [mala, por] of FALSAS) assert.doesNotMatch(t, mala, `${t} (falla con ${por})`);
+});
+
+test('ortografía-verbos, 7: la explicación empieza en mayúscula aunque empiece por comillas', () => {
+  for (const it of ESCRIBE) assert.match(plano(explicacionEscribe(it)), /^[«"]?\p{Lu}/u, it.frase);
+  assert.match(plano(explicacionEscribe(ESCRIBE.find(it => it.pista === 'caber'))), /^«Caber»/);
+});
+
+test('ortografía-verbos, 4: la explicación habla de la mala que ha elegido el alumno (yendo: «llendo» o «iendo»)', () => {
+  const yendo = LETRA.find(it => it.buena === 'yendo');
+  assert.match(explicacionLetra(yendo, 'iendo'), /«iendo» no existe/);
+  assert.doesNotMatch(explicacionLetra(yendo, 'iendo'), /llendo/);
+  assert.doesNotMatch(explicacionLetra(yendo, 'iendo'), /entre dos vocales/i);
+  assert.match(explicacionLetra(yendo, 'llendo'), /«llendo» no existe/);
+  assert.match(explicacionLetra(yendo, 'yendo'), /<b>yendo<\/b>/);
+});
+
 // --- Lista negra, explicaciones, idError y repetidas --------------------------------------
 
 /** Las formas que salen como opción (o se aceptan) en cada ítem: en los ejercicios de letra, la palabra con cada letra. */
