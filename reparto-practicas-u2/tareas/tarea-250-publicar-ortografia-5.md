@@ -2,7 +2,7 @@
 
 Actualizado: 2026-12-01 (alta de la coordinadora s-20261201T144803-356b7c13; encargo de Juan Luis del 1-12: «la sección de ortografía de los ejercicios interactivos debe seguir creciendo», con gramática y puntuación)
 Precondición: **245, 246 y 248 LISTAS** · **no en paralelo con nada que toque `catalogo.js`** (mira los reclamos vivos) · Disparo: MANUAL (sesión atendida) · **Sin plazo de aula**: cuanto antes se publique, antes pueden practicar por su cuenta desde la portada
-Duración esperada: 1 h (tiempo de sesión, no de persona; la 141 tardó ~35 min con dos bloques y la 196 ~25 min con tres; aquí se lee cada ítem) · Banda de modelo: ALTO · Encadenable con: 251 (después, si la 247 y la 249 están LISTAS)
+Duración esperada: 1 h (la primera pasada, 16 min; la segunda, unos 25; la tercera, si solo queda la 99, ~15; tiempo de sesión, no de persona; la 141 tardó ~35 min con dos bloques y la 196 ~25 min con tres; aquí se lee cada ítem) · Banda de modelo: ALTO · Encadenable con: 251 (después, si la 247 y la 249 están LISTAS)
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/250-publicar-ortografia-5/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
 Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/_comun/catalogo.js` (solo `disponible` de las filas 99 y 101), `docs/practicas-ortografia.md` (§5 y §7), `README.md` (filas), `tests/practicas-ortografia-comun.test.js` (solo la lista `PUBLICADOS`); y, solo para recortes de ≤ 5 ítems por bloque, `practicas/ortografia-verbos/logica.js` y `practicas/gramatica-concordancia/logica.js` (declarándolo)
 
@@ -117,6 +117,12 @@ semanales.
 - **En el DPD, lee el final del apartado**, no solo la regla: en «cada», lo que deja el ítem fuera es «menos recomendable», sin ⊗.
   Si Chrome bloquea un fragmento («Cookie/query string data»), pide uno más corto, sin codificarlo; si se vuelve a bloquear, anótalo como no cotejado.
 - Los clics de 11 ejercicios × 3 niveles × 2 anchos tardan 7 minutos: lánzalos con 10 minutos de margen.
+- **En el ej. 7 de los verbos, «y» con otro pretérito no impide el imperfecto: lo favorece** («un perro me *distraía* y fallé el penalti»). Tampoco sirven
+  «por fin» ni «por primera vez». Sí sirven «en diez minutos», «dos veces», «durante una hora» o «de repente» (s-20261201T225608-c9188a09).
+- **`npm run servir` (`http.server`) tiene una cola de 5 conexiones**: Chrome pide muchos módulos a la vez y la práctica se puede quedar en «Cargando…»
+  con `ERR_SOCKET_NOT_CONNECTED`. No es un fallo de la práctica: sirve con `ThreadingHTTPServer` y `request_queue_size = 128`.
+- **Antes de abrir un Chrome sin ventana, mira si el puerto está libre** (`lsof -nP -iTCP:<puerto>`): otra sesión puede tener el mismo, y tu script se
+  conectaría a su Chrome. Al cerrar, mata solo el tuyo (se reconoce por su `user-data-dir`) y cierra el WebSocket: si no, Node no termina.
 
 ## Prohibido (propio de esta tarea)
 

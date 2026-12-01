@@ -1,5 +1,48 @@
 # ENTREGA · Tarea 250 · Revisión de «Ortografía: los verbos» (99) y «Gramática: la concordancia» (101)
 
+## Segunda pasada (2-12-2026, s-20261201T225608-c9188a09, Opus 5.5, esfuerzo Alto)
+
+Esta sección manda sobre la primera pasada, que está debajo. **`gramatica-concordancia` (101) está publicada** en el commit **aad20ea9**.
+**`ortografia-verbos` (99) se reabre otra vez**, solo por el ejercicio 7, y la tarea sigue `PARCIAL`.
+
+| Bloque | Veredicto | Por qué |
+|---|---|---|
+| `gramatica-concordancia` | **Publicada**, con un ítem menos | Los cambios de la reabierta de la 248 están bien y el resto se ha releído. Solo había un ítem dudoso |
+| `ortografia-verbos` | **No se publica** | En el ej. 7 cabe el imperfecto en 5 frases claras y 8 dudosas, y el corrector lo da por fallo. Cada nivel tiene 17 ítems y el mínimo es 16: no se pueden quitar. Lista y arreglo en `hechos/reabiertas/246--s-20261201T225608-c9188a09.md` |
+
+- **Ítem quitado** (101, ej. 3, N2): «¿A qué hora _ los partidos del domingo?» (empiezan / empieza). *Empezar* también puede llevar complemento directo: «¿a qué
+  hora los empieza él?». La cabecera de `logica.js` excluye ese tipo de frases. No tiene fuente en el DPD: es una decisión de lectura.
+- **Se han mirado por lo mismo y se quedan**: «Se nos _ las galletas…» y «Se me _ los cordones…». Para dar por buena la mala harían falta a la vez un sujeto
+  omitido que nadie ha nombrado y un «me» o un «nos» sin función propia («el niño se nos acabó las galletas»). Nadie leería así la frase suelta.
+- **Recuentos finales de la 101** (1 / 2 / 3), 206 ítems: 19/21/18 · 18/19/18 · 17/16/21 · 13/13/13. Los de los verbos no cambian (366).
+- **Por qué han vuelto a fallar los verbos**: «y» con otro verbo en pretérito no impide el imperfecto («Un perro me *distraía* y fallé el penalti»), y
+  tampoco «por primera vez» ni «por fin». Sí lo impiden «en diez minutos», «dos veces», «durante una hora» o «de repente». La reabierta
+  propone aceptar el imperfecto en esas 13 frases y añadir un test que compruebe el límite de cada frase.
+
+**Cómo se ha revisado**: lectura de los dos bancos enteros (366 + 220) con cada opción puesta; en el ej. 7, los 51 ítems con el imperfecto, y los 13 de la lista,
+comprobados con `compararEscrito`. **No se ha vuelto a abrir el DPD**: los cambios de la 248 no traen ningún caso nuevo, y valen los cotejos de la primera pasada.
+**Clics de la 101**: Chrome sin ventana, 4 ejercicios × 3 niveles × 375 y 1100 px, con un acierto, dos fallos y «No lo sé» en cada combinación:
+**24 de 24 combinaciones, 936 de 936 comprobaciones** (resultado esperado, nivel, tamaño de los botones, desborde, textos rotos y errores de JavaScript). Se ha mirado una captura.
+**No se ha probado en un móvil de verdad**, y no se han repetido los clics de los verbos. **Portada en local**: salen los siete publicados y ninguno de los otros tres.
+**Tests**: `npm test`, 2972/2972 (con los cambios a medias de la 224 en el árbol).
+
+**Propuesta de semanas**: la de la primera pasada, que Juan Luis aprobó el 1-12. No cambia. La de la concordancia ya se puede usar (U7 · 1, 2, 4 y 5);
+la de los verbos, cuando se publiquen. El panel y el calendario no se han tocado.
+
+**Hallazgos fuera de criterio**
+- `practicas/portada.js` no tiene descripción para la 101, así que en la portada sale solo el nombre. La tarea no puede tocar ese fichero. El texto, en los dos
+  idiomas, está al final de `salidas/245-base-ortografia-gramatica/ENTREGA.md`. Lo tiene que dar de alta la coordinadora
+  (`hechos/notas/s-20261201T170204-2ca16377-portada-99-102.md`).
+- 101, ej. 1, N3: «La lista de los alumnos aprobados _ en el tablón.» Hoy los aprobados no se ponen en un tablón. Mejor, «la lista de los libros de lectura».
+- Verbos, ej. 7: «Ayer mi madre contradijo a mi padre delante de todos y luego le pidió perdón». Está en la reabierta, para cambiar la situación.
+- Fuera de «Ficheros que toca»: en el §1 de los docs se ha corregido cuántos bloques hay publicados y se ha quitado «(en construcción)» de la 101. Si no, quedaba desactualizado.
+
+**Qué sigue**: la reabierta de la **246** (ALTO, ~20 min). Después, otra pasada de la **250** (~15 min) para revisar el ej. 7, repetir los clics de los verbos y publicar la 99.
+
+---
+
+## Primera pasada (1-12-2026)
+
 Sesión `s-20261201T184434-7b7e1cad` (Opus 5.5, esfuerzo Alto), 1-12-2026. Relevo de `s-20261201T183123-f0f63390`, parada por límite de uso, con
 autorización de Juan Luis en el chat. De aquella sesión no se hereda nada: no dejó código ni notas; los dos bancos se han vuelto a leer enteros, y el
 «cotejo del DPD en Chrome» de su último latido no llegó a hacerse.
