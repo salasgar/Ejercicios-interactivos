@@ -1,4 +1,47 @@
-# ENTREGA tarea 229 · Revisión y publicación del paquete 3 de la unidad 7 — PRIMERA PASADA (PARCIAL)
+# ENTREGA tarea 229 · Revisión y publicación del paquete 3 de la unidad 7 — LISTA (segunda pasada, 1-12-2026)
+
+## Segunda pasada (1-12-2026, `s-20261201T125334-cf9099a9`, lanzador automático, sin nadie delante)
+
+**Resultado: las cuatro (`tres-escrituras`, `tanto-por-ciento`, `que-porcentaje` y `descuentos`, ids 90-93) siguen publicadas y pasan todo.**
+La publicación ya la hizo la primera pasada de la tarea 230 el 28-11 (commit **1774f6b**: `disponible: true` de las cuatro), cuando cerraron las
+ocho reabiertas de la primera pasada de esta tarea; pero la 229 seguía PARCIAL en `hechos/`. Desde entonces las cuatro han cambiado (reabiertas de
+la 230 y la 231: huellas del repaso de los exámenes 4 y 5 y de los finales, y en `descuentos`, el ejemplo del IVA; la última, la 221, cerrada hoy
+a las 12:44Z en f9500b4). Esta pasada lo vuelve a comprobar todo sobre el HEAD de hoy y cierra la 229.
+
+Commit de esta pasada: **6e2f899** (`docs/practicas-unidad7.md`: una frase en el párrafo del paquete 3). `catalogo.js` sin cambios: ya estaban
+publicadas. `npm test` 2880/2880. Pages en verde antes de empezar (y se mira otra vez tras el push).
+
+Cómo (sobre una copia de HEAD 77b670a en /tmp/pu2-229-cf90, con los guiones de la primera pasada y las mismas semillas):
+
+| Comprobación | Resultado |
+|---|---|
+| Regla de oro por valor (la buena con cada falsa y las falsas entre sí), la buena tecleada, exactitud, cotas (20 000 ítems por ejercicio) | **0 fallos** en los 17 ejercicios |
+| Cotejo con la hoja 3 (en claro) y el examen 3 (solo en /tmp), «el mismo caso» y escrito igual | **0** en los 17 ejercicios, los dos papeles |
+| Ídem, «laxo» (un valor del ítem que coincide con uno del papel, sea cual sea el tipo) | `tres-escrituras` ej. 3 y 4: 16 156 y 17 588 (hoja), 1718 y 2558 (examen): son valores sueltos de la tabla de conversiones, nunca el ítem entero (como en la primera pasada). `descuentos` ej. 2: 1599 (hoja): «calcula» con un 15 % o un 30 % sobre otro precio; el caso de la hoja (el multiplicador solo, «elegir»), 0. Ninguno es un caso del papel |
+| Repaso del examen 3 contra lo publicado de los paquetes 1 y 2 (`huellasDe` de cada práctica, 200 000 ítems por ejercicio) | **0** en los 21 ejercicios |
+| Repaso del examen 4 contra las cuatro (guion de la 230) | **0** |
+| Tipo test 5, finales (ejemplo, modelo 1, modelo 2) y repaso de la hoja 5 contra todo lo publicado de los paquetes 1-4 (guion de la 231) | **0** en todos |
+| Variedad | máximo 8,47 % (`tres-escrituras` ej. 1, que solo tiene 12 ítems posibles); los demás, ≤ 4,74 % |
+| Textos (enunciado, opciones, explicación, «No lo sé», el feedback de cada error) | ya no queda ningún «÷» ni ningún espacio corriente delante del «%» (en la primera pasada había cientos de miles). Los avisos que quedan, leídos uno a uno, son falsos positivos: fracciones apiladas que la regex lee como «1 100», decimales como «0,075» leídos como millares, y lo que tecleó el alumno («8,984375»). En inglés, «40% is not €40» es la cantidad del error dicha de palabra (en español, «40 euros»), no un precio |
+| Clics reales (Chrome sin ventana, fecha lun 15-3-2027): cada ejercicio en español y en inglés, a 375 y a 1200 px, un acierto y un fallo | **68/68**, sin errores de JavaScript, diálogos ni desbordes. Leídos a mano los feedbacks de fallo a 375 px: los porqués llevan los números del ítem, el método oficial (la regla de tres en su tabla) y el dinero con dos decimales |
+
+**Propuesta de la tarea semanal**: la de la primera pasada (abajo) sigue valiendo tal cual: los nombres de los ejercicios no han cambiado,
+y el ★ `['ortografia-tildes', 3]` sigue en la fila «U7 · 3» del calendario y con `disponible: true` (id 64). Lo único que cambia: la regla
+de sustitución de los planes B ya no hace falta, porque las cuatro están publicadas (se queda el plan A).
+
+**Hallazgos de esta pasada**
+
+1. **El regenerador del tablón** (`hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py`) pintaba la 222 y la 226 como REABIERTAS estando
+   LISTAS: quien cierra una reabierta le añade una línea con la misma hora que su terminada, y a igualdad de hora ganaba la reabierta. Lo he
+   copiado como `hechos/notas/s-20261201T125334-cf9099a9-regenerar-tablon.py`, con el desempate a favor de la terminada (una línea). Las
+   siguientes regeneraciones, mejor con esta copia.
+2. **Para Juan Luis, menor y de la base, no de esta tarea**: tras un fallo, el mensaje de ánimo a veces es «Casi. Lee la explicación…» /
+   «Almost. Read the explanation…», aunque la respuesta esté muy lejos (34 preguntas → «1»). Es la frase que toca por sorteo en la base, no algo
+   de estas prácticas.
+
+---
+
+# Primera pasada (28-11, PARCIAL), tal como quedó
 
 Sesión `s-20261128T130248-eea9cd09` (28-11-2026, desde las 13:02 UTC), lanzada por el lanzador automático, sin nadie delante. Precondiciones
 comprobadas en `hechos/`: 218, 219, 220 y 221 LISTAS (19-11) y 228 LISTA (27-11); en el reparto de la U7, la hoja 3 única de la tarea 08 (cerrada el

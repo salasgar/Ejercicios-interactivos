@@ -150,6 +150,14 @@ Las 4 prácticas con `disponible: true` (o reabiertas, con su fichero), `npm tes
 - (229) Un barrido de textos con regex no distingue «1,000» (millar inglés) de «0,075» ni «8,984375» (decimales): los avisos de «coma de millar» y
   «cinco cifras sin espacio fino» hay que leerlos. Y el espacio del «20 %» hay que mirarlo por código de carácter: `descuentos` tenía
   `const NBSP = ' '` con un espacio corriente.
+- (229, segunda pasada, 1-12, s-20261201T125334-cf9099a9) **La publicación ya la había hecho otra tarea**: la primera pasada de la 230 (28-11,
+  1774f6b) hizo la segunda del paquete 3 y publicó las cuatro, pero la 229 siguió PARCIAL en `hechos/` tres días. Antes de publicar, `git log -S`
+  sobre la línea de `catalogo.js`; si ya está, la pasada es comprobar el HEAD de hoy (las prácticas siguen cambiando con las reabiertas de los
+  repasos de los paquetes siguientes) y cerrar. Los guiones de la 230 (`barrido-repaso4.mjs`) y de la 231 (`cotejo-repaso5.mjs`) cotejan el repaso
+  de los exámenes 4 y 5 y de los finales contra estas cuatro: se copian y se cambia la ruta. El barrido de 20 000 × 17 tarda unos 7 min, y
+  `clics.mjs` volvió a dar 0 ejercicios en la primera práctica de la lista (se repite esa sola).
+- (229, segunda pasada) El regenerador de la coordinadora pinta REABIERTA lo que está LISTA cuando quien cierra la reabierta le añade una línea
+  con la misma hora que su terminada (le pasó a la 222 y la 226): usar `hechos/notas/s-20261201T125334-cf9099a9-regenerar-tablon.py`.
 
 ## Prohibido (propio de esta tarea)
 
