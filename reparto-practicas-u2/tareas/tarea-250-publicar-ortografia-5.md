@@ -111,6 +111,12 @@ semanales.
 - La portada enseña la sección desde ya: lo que publiques, los alumnos lo ven al momento.
 - La tabla del calendario de los apuntes (`comun/CALENDARIO-CURSO-2026-27.md`) **no se edita desde este reparto**.
 - Editar las tareas semanales del panel es de Juan Luis (o de la tarea del panel de cada unidad): aquí solo se propone.
+- **En un ejercicio de teclear no basta con que las malas sean malas: hay que buscar otras buenas.** Lee cada frase con el presente, el futuro y
+  el imperfecto, y pasa las que quepan por `compararEscrito`. «El domingo», sin «pasado», vale también para el que viene (s-20261201T184434-7b7e1cad).
+- **«Todas sus formas» suele ser falso** (*he, sé, quepo, escrito, resuelto*): busca «todas» y «siempre» en las explicaciones.
+- **En el DPD, lee el final del apartado**, no solo la regla: en «cada», lo que deja el ítem fuera es «menos recomendable», sin ⊗.
+  Si Chrome bloquea un fragmento («Cookie/query string data»), pide uno más corto, sin codificarlo; si se vuelve a bloquear, anótalo como no cotejado.
+- Los clics de 11 ejercicios × 3 niveles × 2 anchos tardan 7 minutos: lánzalos con 10 minutos de margen.
 
 ## Prohibido (propio de esta tarea)
 

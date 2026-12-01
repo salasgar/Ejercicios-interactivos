@@ -1,0 +1,83 @@
+# ENTREGA · Tarea 250 · Revisión de «Ortografía: los verbos» (99) y «Gramática: la concordancia» (101)
+
+Sesión `s-20261201T184434-7b7e1cad` (Opus 5.5, esfuerzo Alto), 1-12-2026. Relevo de `s-20261201T183123-f0f63390`, parada por límite de uso, con
+autorización de Juan Luis en el chat. De aquella sesión no se hereda nada: no dejó código ni notas; los dos bancos se han vuelto a leer enteros, y el
+«cotejo del DPD en Chrome» de su último latido no llegó a hacerse.
+
+**No se publica ninguno de los dos.** Los dos se reabren y esta tarea queda `PARCIAL`. Commit: **2e13b1d** (solo `docs/practicas-ortografia.md`,
+§5 y §7). El catálogo, `PUBLICADOS`, el README y los `logica.js` no se han tocado: no se ha quitado ningún ítem.
+
+## Veredicto por bloque
+
+| Bloque | Veredicto | Por qué no vale un recorte (≤ 5 ítems) | Detalle |
+|---|---|---|---|
+| `ortografia-verbos` | **No se publica** | Ej. 7: 6 ítems rechazan respuestas correctas, y hay más dudosos; además, explicaciones falsas en los ej. 1, 2 y 6 | `hechos/reabiertas/246--s-20261201T184434-7b7e1cad.md` |
+| `gramatica-concordancia` | **No se publica** | 5 ítems con «cada uno de los…» y 1 dudoso; quitar los dos del ej. 4 deja el N2 en 11 (mínimo 12) | `hechos/reabiertas/248--s-20261201T184434-7b7e1cad.md` |
+
+- **Verbos, ej. 7.** «El domingo yo _ andando desde el pueblo en una hora.» admite *vendré* y *vengo*; «El domingo mi abuela _ tres capítulos…»,
+  *leerá*; «El sábado mis tíos _ veinte kilómetros…», *andarán*; «Ayer yo _ la calle sin mirar y mi madre me regañó.», *cruzaba*; «El verano
+  pasado yo _ un coche de choque…», *conducía*; «El sábado pasado yo _ al cine…», *iba*. Con `compararEscrito`, todas dan fallo: el
+  alumno perdería una vida con una respuesta correcta.
+- **Verbos, explicaciones.** «La b se queda en todas sus formas» es falso en haber (*he, ha*), saber (*sé, supe*), caber (*quepo, cupe*) y escribir
+  (*escrito*); «resolver» con v «en todas sus formas», en *resuelto*; «detrás de j, -eron», en *tejieron* y *crujieron*.
+- **Concordancia.** DPD, «cada»: con «cada uno de los…», el verbo va «preferentemente en singular»; el plural es «menos recomendable», sin ⊗.
+  La lista negra deja fuera lo que el DPD solo desaconseja. El dudoso es «son iguales / igual» (*igual* también es adverbio).
+
+## Ítems quitados
+
+Ninguno. Los recuentos no cambian (niveles 1 / 2 / 3):
+
+- `ortografia-verbos` (366): 18/18/19 · 18/20/18 · 18/19/18 · 18/17/17 · 20/20/19 · 13/13/12 · 17/17/17.
+- `gramatica-concordancia` (220): 19/21/18 · 18/19/18 · 17/17/21 · 13/13/13.
+
+## Cómo se ha revisado
+
+1. **Lectura de los 366 + 220 ítems** con cada opción puesta, y de sus explicaciones e introducciones. En el ej. 7 se han buscado otras formas
+   (presente, futuro, imperfecto), pero la lista de dudosos de la reabierta no se da por completa: quien la coja tiene que releer los 51.
+2. **DPD, 2.ª ed., con Claude in Chrome** (1-12-2026): cada, agua, hambre, el, todo, haber, hacer, falta, faltar, olvidar, hora, igual, concordancia (§ 4.7),
+   andar y voseo. Se han leído los fragmentos que afectan a los ítems, no las entradas completas. Lo que se confirma está al final de la reabierta
+   de la 248. **Sin cotejar**: *encoger* en el DLE (verbos, ej. 3) y la entrada «uno» del DPD.
+3. **Variedad**: 3000 ítems por ejercicio y nivel. Máximo, 8,3 % en los verbos y 9,2 % en la concordancia (el umbral es el 10 %).
+4. **Clics**: Chrome sin ventana por CDP, con `?probar=1` y `?nivel=N`: los 11 ejercicios × 3 niveles × 375 y 1100 px, con un acierto, un fallo y
+   «No lo sé» en cada combinación. **66 de 66**: etiqueta de nivel correcta, sin excepciones de JavaScript, desbordes ni textos rotos.
+   **No se ha probado en un móvil de verdad**, solo con 375 px simulados. Se han mirado dos capturas.
+5. **Tests**: los dos del bloque, 28/28 antes de empezar; `npm test`, **2944/2944** al terminar. No se ha abierto la portada en local: el catálogo no
+   cambia, así que los dos bloques siguen sin publicar.
+
+## Propuesta para Juan Luis: en qué semana entra cada ejercicio
+
+Que entren como «a elegir», y no como ★ este curso, lo decidió él el 1-12. **Las semanas son una propuesta**, y solo valen cuando el
+bloque esté publicado. También están en `docs/practicas-ortografia.md`, §5. No se ha tocado ni el panel ni el calendario.
+
+| Semana (★ de ortografía) | A elegir | Por qué ahí |
+|---|---|---|
+| U7 · 1 (sílaba tónica) | `['gramatica-concordancia', 1]` | el más fácil del bloque; la semana no tiene «a elegir» de Lengua |
+| U7 · 2 (¿lleva tilde?) | `['gramatica-concordancia', 2]` | sigue el orden del bloque |
+| U7 · 3 (diptongos e hiatos) | `['ortografia-verbos', 5]` La tilde de los verbos | necesita las reglas generales (U7 · 2) y los hiatos (esta semana); las tildes las fallan 11 de 31 alumnos al escribir (252) |
+| U7 · 4 (palabras de Matemáticas) | `['gramatica-concordancia', 3]` | sigue el orden del bloque |
+| U7 · 5 (¿junto o separado?) | `['gramatica-concordancia', 4]` La frase de respuesta | cierra el bloque; vale en cualquier semana con problemas de enunciado |
+| U8 · 1 (b o v) | `['ortografia-verbos', 1]` y `['ortografia-verbos', 2]` | lo mismo que el ★; esa semana no hay ampliación |
+| U8 · 2 (g o j) | `['ortografia-verbos', 3]` | lo mismo que el ★; convive con la ampliación 2 (formas verbales) |
+| U8 · 3 (otras letras) | `['ortografia-verbos', 4]` | lo mismo que el ★ |
+| U8 · 4 (el punto y la coma) | `['ortografia-verbos', 6]` | reúne las letras de las tres semanas anteriores; no hay ampliación |
+| Junio · 1 | `['ortografia-verbos', 7]` | teclear es lo más difícil; va como repaso |
+
+Si las tildes cambian de semana, la tilde de los verbos va con «Diptongos e hiatos».
+
+**Demasiado difíciles para ser ★ en 1.º**: `ortografia-verbos` 7, porque hay que conjugar, teclear y poner las tildes sin opciones. Con dudas,
+`gramatica-concordancia` 3: su nivel 3 (haber, hacer y las perífrasis) va más allá de 1.º, aunque los niveles 1 y 2 sí son de 1.º.
+
+## Hallazgos fuera de criterio
+
+- **Para la coordinadora**: añadir «cada uno de + plural» a «Gramática: lo que nunca es distractor» (`docs/practicas-ortografia.md`, §6, y la ficha 249).
+  Una búsqueda de «cada uno / una de» en los `logica.js` de `gramatica-usos` y `ortografia-textos` (los de la 251) no encuentra nada.
+- Los detalles menores de texto están en el apartado C de cada reabierta. El más visible: «Si en el sujeto **estás tú**, el verbo va con
+  «nosotros»» se lee como el pronombre *tú*.
+- Para 1.º, el ej. 7 empieza fuerte: en el nivel 1 ya hay *hice, puse, vine, pude*. No es motivo para reabrirlo; puede servir para ver cuánto se falla cuando esté publicado.
+- El tecleo sin opciones necesita una revisión propia: buscar **otras formas correctas**, y no solo comprobar que las malas lo son. La 251 tiene
+  «Escríbela bien» (`ortografia-textos` 2), con la misma pieza.
+
+## Qué sigue
+
+1. Reabiertas de la **246** (~45 min) y la **248** (~20 min), las dos ALTO, con carpetas disjuntas: pueden ir a la vez.
+2. Cuando se cierre alguna, se vuelve a reclamar la **250** para revisar lo reabierto y publicar. Mejor con las dos cerradas, para hacerlo en una sola pasada.
