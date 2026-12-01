@@ -1,10 +1,10 @@
-# Tarea 253 · Ejercicio 5 de «Ortografía: las letras» (`ortografia-letras`, id 65): «Dos veces b o v», las palabras más comunes con dos b, dos v o una de cada (vivir, beber, volver, verbo, bravo), con los dos huecos a la vez y los botones b / v debajo de cada uno
+# Tarea 253 · Ejercicios 5 y 6 de «Ortografía: las letras» (`ortografia-letras`, id 65): «Dos veces b o v», las palabras más comunes con dos b, dos v o una de cada (vivir, beber, volver, verbo, bravo), con los dos huecos a la vez y los botones b / v debajo de cada uno; y «a, ha, ah», una frase con hueco y tres botones
 
-Actualizado: 2026-12-01 (alta de la coordinadora s-20261201T144803-356b7c13; encargo de Juan Luis del 1-12: «la sección de ortografía de los ejercicios interactivos debe seguir creciendo», con gramática y puntuación)
+Actualizado: 2026-12-01 (alta de la coordinadora s-20261201T144803-356b7c13; encargo de Juan Luis del 1-12: «la sección de ortografía de los ejercicios interactivos debe seguir creciendo», con gramática y puntuación; **ampliada el 1-12 con el ejercicio 6, «a, ha, ah»**, otra idea suya del mismo día, y por eso pasa de MEDIO a ALTO)
 Precondición: **245 LISTA** (lee su ENTREGA: la pieza `montarHuecos`) · **no en paralelo con nada que toque `catalogo.js`** ni `practicas/ortografia-letras/` (mira los reclamos vivos) · Disparo: MANUAL (sesión atendida) · **Mejor antes del lun 26-4** (U8 · 1, ★ «b o v»: puede ir esa semana como «a elegir»)
-Duración esperada: 40 min (tiempo de sesión, no de persona; un ejercicio con un banco de palabras sueltas; la 136 hizo cuatro en 20 min) · Banda de modelo: MEDIO · Encadenable con: —
+Duración esperada: 1 h 10 min (tiempo de sesión, no de persona; un ejercicio con un banco de palabras sueltas y otro de frases con tres opciones; la 136 hizo cuatro en 20 min) · Banda de modelo: ALTO (el ejercicio 6 es de frases con tres opciones: una mala que resulte válida es lo que reabrió cuatro de cinco bloques en la primera ampliación) · Encadenable con: —
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/253-letras-dos-b-v/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
-Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/ortografia-letras/logica.js`, `practica.js`, `textos.js` (solo añadir el ejercicio 5, **al final**), `tests/practicas-ortografia-letras.test.js` (solo añadir), `practicas/_comun/catalogo.js` (solo `nEjercicios: 5` en la fila 65), `docs/practicas-ortografia.md` (§1, §4 y §7: el ejercicio nuevo), `README.md` (la fila del bloque)
+Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/ortografia-letras/logica.js`, `practica.js`, `textos.js` (solo añadir los ejercicios 5 y 6, **al final** y por ese orden), `tests/practicas-ortografia-letras.test.js` (solo añadir), `practicas/_comun/catalogo.js` (solo `nEjercicios: 6` en la fila 65), `docs/practicas-ortografia.md` (§1, §4 y §7: los dos ejercicios nuevos), `README.md` (la fila del bloque)
 
 La duración esperada no es informativa: de ella sale la caducidad del reclamo (2 ×, mínimo
 45 min), el plazo tras el cual otra sesión puede relevarte si te cortas. **Este fichero es
@@ -77,10 +77,35 @@ publicada desde el 9-11), con sus tres niveles:
 
 Las listas son un punto de partida: **cada palabra se comprueba en el DLE** y tiene que tener **al menos dos** b/v.
 
+### El ejercicio 6: «a, ha, ah»
+
+Idea de Juan Luis del 1-12: «Otro ejercicio puede ser de «a», «ha» y «ah»». «a / ha» ya existe con dos botones (ejercicio
+1 de `practicas/ortografia`, y el banco `AHA` del nivel 3 del ejercicio 1 de este bloque); lo nuevo es **«ah» como tercera
+opción**, igual que «hay, ahí, ay» en el ejercicio 1 de este bloque. No se toca ninguno de los dos ejercicios viejos
+(publicados, progreso por posición, uno es ★): va **al final, en la posición 6**, detrás de «Dos veces b o v».
+
+Una frase con un hueco y tres botones, siempre en el orden **a · ha · ah**:
+
+- **Nivel 1**, los tres usos de libro: «ha» pegada al participio («Marta _ terminado los deberes.»), «a» de lugar o
+  delante de infinitivo («Voy _ casa de mi abuela.», «Empieza _ llover.») y «ah» sola entre exclamaciones y seguida de
+  coma o de cierre («¡_, ya me acuerdo!», «¡_!, ¿era hoy el examen?»).
+- **Nivel 2**: «ha» separada del participio o en pregunta («¿Te lo _ dicho ya la profesora?», «No _ venido nadie»,
+  «se _ ido»), «a» delante de persona, de hora y en «va a» + infinitivo («Llamé _ Nuria», «a las ocho», «va _ nevar»),
+  y «ah» sin signos de exclamación, con coma («_, pues entonces voy contigo.», «_, ¿sí? No lo sabía.»).
+- **Nivel 3**: «ha de» + infinitivo («_ de ser muy tarde»), «ha» seguida de «a» o al revés con **un solo hueco** y la otra
+  ya escrita («Lucas ha ido _ comprar pan», «Iba a decir que _ ganado»), «a» dentro de exclamación sin ser «ah» («¡Todos
+  _ la mesa, que se enfría!»), y «ah» en medio de la
+  frase («Y entonces pensé: _, claro, era eso.»).
+
+≥ 18 frases por nivel, **seis de cada respuesta** (un tercio cada una; ninguna por encima del 40 %). Frases nuevas:
+ninguna puede repetir una del ejercicio 1 de `practicas/ortografia` ni del banco `AHA` de este bloque.
+
 ## Siguiente paso
 
 1. Lee la ENTREGA de la 245 (`montarHuecos`), `docs/practicas-ortografia.md` (§2, §3, §6), y de
    `practicas/ortografia-letras/` el ejercicio 2 («b o v»): su banco `BV`, sus `REGLAS`, su `practica.js` y su test.
+   Para el ejercicio 6, el ejercicio 1 de este bloque (tres botones: `H1`, y el banco `AHA`) y la pareja `a_ha` de
+   `practicas/ortografia/logica.js` (frases, explicaciones e `idError`).
 2. `node --test tests/practicas-ortografia-letras.test.js` en verde antes de tocar nada.
 
 ## Qué hay que hacer
@@ -93,13 +118,22 @@ Las listas son un punto de partida: **cada palabra se comprueba en el DLE** y ti
    del «No lo sé»).
 2. **`practica.js` y `textos.js`**: el ejercicio 5, registrado detrás del 4, con `nombre` y `detalle` en `{ es, en }`
    («Dos veces b o v» / «Spanish spelling: words with two b's or v's») y la introducción.
-3. **`catalogo.js`**: `nEjercicios: 5` en la fila 65. Nada más.
+3. **`catalogo.js`**: `nEjercicios: 6` en la fila 65 (cuando estén los dos). Nada más.
 4. **Test** (añadido al del bloque): forma; ≥ 16 palabras por nivel; cada palabra con ≥ 2 huecos; **equilibrio por
    combinación** (de bb, bv, vb y vv, ninguna pasa del 40 % en su nivel ni baja del 10 %) y por hueco (b y v entre el
    40 % y el 60 % en cada posición); nunca por encima del nivel; ninguna palabra que exista con otra combinación de
    letras (lista de parejas: bobina / bovina, bacilo / vacilo, baca / vaca, bello / vello, sabia / savia, rebelar /
    revelar, grabar / gravar…: fuera); ninguna palabra del banco `BV` del ejercicio 2; lista negra; `idError` con el patrón.
-5. **Docs y README**: el ejercicio 5 en las tablas (§1, §4, §7 con sus recuentos).
+5. **El ejercicio 6, «a, ha, ah»**, después de tener el 5 con su test en verde: banco `A_HA_AH` en el formato compacto
+   del ejercicio 1 (`'1|¡_, ya me acuerdo!|ah'`), `generarAHaAh`, `explicacionAHaAh` (ligada a la frase: «Va <b>ha</b>,
+   del verbo haber: detrás viene un participio, “terminado”; se puede cambiar por “había”»; «Va <b>a</b>: dice adónde;
+   no se puede cambiar por “había”»; «Va <b>ah</b>: es una exclamación, de sorpresa o de caer en la cuenta, y por eso va
+   sola, separada por una coma»), `idErrorAHaAh` y `ayudaAHaAh`. Registrado detrás del 5, con `nombre` «a, ha, ah» y
+   `detalle` («Spanish spelling: a, ha, ah»). Se monta con la misma pieza que el ejercicio 1 del bloque. Test: forma,
+   ≥ 18 por nivel, un tercio por respuesta (cada una entre el 25 % y el 40 %), nunca por encima del nivel, ninguna frase
+   repetida de los otros dos bancos de a / ha, mayúscula inicial bien puesta cuando el hueco abre la frase, `idError`
+   con el patrón. **Lee cada frase con las tres opciones puestas** antes de darla por buena.
+6. **Docs y README**: los ejercicios 5 y 6 en las tablas (§1, §4, §7 con sus recuentos).
 
 ## Datos de entrada
 
@@ -110,28 +144,45 @@ Las listas son un punto de partida: **cada palabra se comprueba en el DLE** y ti
 
 - `node --test tests/practicas-comun.test.js tests/practicas-ortografia-letras.test.js tests/practicas-ortografia-comun.test.js` en verde y `npm test` sin fallos en tus ficheros.
 - En local, `http://localhost:8080/practicas/ortografia-letras/`: los ejercicios 1-4 siguen igual y el 5 funciona en
-  los tres niveles, a 375 px y en ancha, acertando, fallando un hueco y fallando los dos; «No lo sé».
+  los tres niveles, a 375 px y en ancha, acertando, fallando un hueco y fallando los dos; «No lo sé». El 6, en los tres
+  niveles, acertando y fallando con cada uno de los dos botones malos.
 
 ## Trampas conocidas
 
-- **La práctica está publicada**: desde tu push los alumnos ven el ejercicio 5. No lo registres en `practica.js` ni
+- **La práctica está publicada**: desde tu push los alumnos ven los ejercicios 5 y 6. No lo registres en `practica.js` ni
   cambies el catálogo hasta tener el banco entero y el test en verde; y relee el banco palabra a palabra antes del commit.
-- El progreso va por posición: el ejercicio nuevo solo puede ir **al final**. No reordenes ni toques los 1-4.
+- El progreso va por posición: el ejercicio nuevo solo puede ir **al final**. No reordenes ni toques los 1-4. Si la sesión no da para los dos, se publica el 5 solo (`nEjercicios: 5`) y el 6 queda para otra sesión, dicho en la terminada; nunca el 6 sin el 5.
 - Homófonos con b/v: una palabra que con otra letra sea otra palabra no vale aquí, porque va sin frase.
 - `idError`: `hueco-1-v-por-b`, `hueco-2-b-por-v`… estable por posición y letra, y `varios-huecos` si falla más de uno.
 - En JavaScript, `\b` no sirve con vocales con tilde.
 - El «No lo sé»: `explicacion: item => ayudaDosBV(DOS_BV[item.i])`, como los otros cuatro ejercicios del bloque.
+- **«a, ha, ah»: el DLE recoge «ha» como interjección** (entrada `ha²`, con marca de poco usada, que remite a «ah»:
+  **compruébalo en `dle.rae.es` desde Chrome**, que por `curl` da 403, y copia en la ENTREGA lo que diga hoy). Decisión
+  de la coordinadora: el ejercicio se hace igual, porque es la norma que se enseña y la que piden los libros de 1.º, con
+  dos condiciones: (1) **ninguna explicación dice que «ha» no pueda ser una exclamación** ni que sea «falta»; dicen «la
+  exclamación se escribe <b>ah</b>» y nada más; (2) el enunciado del ejercicio pregunta por la forma normal («¿Cuál va en
+  el hueco: a, ha o ah?» vale; «¿cuál es la única forma posible?», no). Va dicho a Juan Luis el 1-12; si prefiere que
+  «ha» no sea opción en las frases de «ah», esas frases salen con dos botones (a · ah) y lo dice aquí.
+- «a, ha, ah»: **nada de risas** («ja, ja»; «ha, ha» no es español), ni «a» como nombre de la letra («la letra a»), ni
+  «ha» como símbolo de hectárea, ni «ah» sin coma detrás cuando no cierra la exclamación («¡Ah qué bien!» está mal
+  puntuado). En las frases de «ah», el hueco va **seguido de coma o de `!`**, que es lo que hace imposibles «a» y «ha».
+- «a, ha, ah»: cuidado con las frases donde valen «a» y «ha» con otro sentido («Ana _ casa…», «_ ver»: «a ver» / «ha
+  ver» no, pero el alumno piensa en «haber» y eso es del ejercicio 1): fuera. Y con «ha» + participio que también es
+  adjetivo o nombre («_ helado»: «ha helado» y «a helado» no, pero confunde): fuera en los niveles 1 y 2.
+- `idError` del 6: mira cómo los nombra `idError` de `practicas/ortografia/logica.js` para la pareja a / ha y **usa los
+  mismos** para esas dos confusiones (el panel los agrupa en «Qué falla más»); los cuatro nuevos, con el mismo patrón
+  (`ah-por-a`, `ah-por-ha`, `a-por-ah`, `ha-por-ah`, o como salga de esa convención).
 
 ## Prohibido (propio de esta tarea)
 
-- Tocar los ejercicios 1-4, sus bancos o sus tests; otras prácticas; `practicas/_comun/*` salvo la línea del catálogo.
+- Tocar los ejercicios 1-4, sus bancos o sus tests (tampoco para añadir «ah» al banco `AHA`); otras prácticas, incluido el ejercicio 1 de `practicas/ortografia`; `practicas/_comun/*` salvo la línea del catálogo.
 - Meter el ejercicio como ★ de ninguna tarea semanal (lo decide Juan Luis).
 
 ## Salida esperada
 
 - Los ficheros de «Ficheros que toca» comiteados con `npm test` en verde, y
-  `reparto-practicas-u2/salidas/253-letras-dos-b-v/ENTREGA.md` (hash, recuentos por nivel y por combinación, palabras
-  descartadas y por qué, cómo probarlo en 1 minuto, y la propuesta de en qué semana ofrecerlo) con su marcador.
+  `reparto-practicas-u2/salidas/253-letras-dos-b-v/ENTREGA.md` (hash, recuentos por nivel y por combinación o por respuesta, palabras
+  y frases descartadas y por qué, lo que dice hoy el DLE de «ha» como interjección, cómo probarlo en 1 minuto, y la propuesta de en qué semana ofrecerlo) con su marcador.
 
 ## Reglas de contenido de la ortografía (copia de `proyecto.md`, «Reglas de contenido de la ortografía»; lo común no se lee, por eso va aquí)
 
@@ -201,9 +252,9 @@ Por este orden (el del repositorio git):
 
 1. `node --test tests/practicas-comun.test.js tests/practicas-ortografia-letras.test.js tests/practicas-ortografia-comun.test.js` en verde y `npm test` sin fallos en tus ficheros. `npm run servir` y
    http://localhost:8080/practicas/ortografia-letras/ con «Probar sin código» (nunca el código de un alumno ni AJJN), a
-   375 px y en ancha: el ejercicio 5 en los tres niveles (`?nivel=`) y un ítem de cada uno de los otros cuatro.
+   375 px y en ancha: los ejercicios 5 y 6 en los tres niveles (`?nivel=`) y un ítem de cada uno de los otros cuatro.
 2. Commit **solo de los ficheros de «Ficheros que toca»**, con rutas explícitas:
-   `git add <rutas> && git commit -m "Ortografía, las letras: ejercicio 5, dos veces b o v" -- <rutas>`. Apunta el hash
+   `git add <rutas> && git commit -m "Ortografía, las letras: ejercicios 5 (dos veces b o v) y 6 (a, ha, ah)" -- <rutas>`. Apunta el hash
    (`git rev-parse --short HEAD`).
 3. Escribe `$R/salidas/253-letras-dos-b-v/ENTREGA.md` y su marcador vacío `ENTREGA.md.ok-<sid>`.
 4. Escribe `$R/hechos/terminadas/253--<sid>.md`: hash del commit, ficheros (lo que dice

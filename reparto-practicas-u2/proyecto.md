@@ -1241,15 +1241,16 @@ correos, y desde la U3 la app guarda qué falla cada alumno.
    matices; su lista negra está abajo y en las fichas 248 y 249. Queda derogado el «Fuera: la gramática» del 3-11 y la regla 9
    de «Reglas de contenido de la ortografía» en lo que toca a esos bloques.
 2. **Bloques nuevos y no ejercicios al final de los viejos**, por lo mismo que el 3-11 (progreso por posición, carpetas
-   disjuntas, menús cortos). Única excepción: «Dos veces b o v» va al final de `ortografia-letras` (tarea 253), porque es
-   de b/v con palabras sueltas y no de verbos.
+   disjuntas, menús cortos). Única excepción: «Dos veces b o v» y «a, ha, ah» van al final de `ortografia-letras` (tarea 253): el primero es
+   de b/v con palabras sueltas y no de verbos, y el segundo (idea de Juan Luis del 1-12, añadida ese mismo día) es de la
+   familia de «hay, ahí, ay», el ejercicio 1 de ese bloque; «a / ha» con dos botones ya existía y no se toca.
 3. **Tres piezas comunes nuevas** en `_comun/ortografia.js` (tarea 245): `montarEscribir` (teclear, con o sin palabra mala),
    `montarPuntuar` (tocar dónde van las comas y los puntos) y `montarHuecos` (varios huecos a la vez).
 4. **Dos b/v: los dos huecos a la vista, cada uno con sus botones b / v**, y no cuatro botones «b y b», «b y v»… (pregunta de
    Juan Luis del 1-12). Porque los cuatro botones obligan a traducir la palabra a una etiqueta, que es una dificultad ajena a
    la ortografía, no dejan ver la palabra escrita antes de contestar y no dicen cuál de las dos letras falló. Los cuatro
    botones sí van donde las opciones son **palabras enteras** (ejercicio 6 de los verbos: cogiste, cogistes, cojiste, cojistes).
-5. **Todas las tareas de contenido en banda ALTO** menos la 253: en la primera ampliación, cuatro de cinco bloques se
+5. **Todas las tareas de contenido en banda ALTO** (la 253 también, desde que lleva «a, ha, ah», que es de frases): en la primera ampliación, cuatro de cinco bloques se
    reabrieron (las tildes, en MEDIO, cuatro veces) por malas que resultaron válidas; sale más barato hacerlo bien una vez.
 6. **Revisión independiente antes de publicar** (250 y 251), con lectura de todos los ítems, como la 140, la 141 y la 196.
 
@@ -1261,9 +1262,9 @@ correos, y desde la U3 la app guarda qué falla cada alumno.
 | 100 | `ortografia-textos` | Ortografía: corrige el texto | 1 caza la falta · 2 escríbela bien (teclear) · 3 pon las comas y los puntos · 4 el mensaje | 247 |
 | 101 | `gramatica-concordancia` | Gramática: la concordancia | 1 el sujeto y el verbo · 2 el, la y los adjetivos · 3 cuando el sujeto se esconde · 4 la frase de respuesta (de un problema de Matemáticas) | 248 |
 | 102 | `gramatica-usos` | Gramática: así se dice | 1 ¿cómo se dice? (me se, más mejor, vinistes, la dije) · 2 si tuviera… · 3 ¿que o de que? | 249 |
-| 65 | `ortografia-letras` (ya publicada) | Ortografía: las letras | **5 dos veces b o v** (nuevo, al final) | 253 |
+| 65 | `ortografia-letras` (ya publicada) | Ortografía: las letras | **5 dos veces b o v** y **6 a, ha, ah** (nuevos, al final) | 253 |
 
-Con esto la sección pasa de 30 a 49 ejercicios. Todos con tres niveles y con «No lo sé».
+Con esto la sección pasa de 30 a 50 ejercicios. Todos con tres niveles y con «No lo sé».
 
 ### Las tareas
 
@@ -1271,7 +1272,7 @@ Con esto la sección pasa de 30 a 49 ejercicios. Todos con tres niveles y con «
   esqueletos, docs y test común. Mientras no esté LISTA no empieza ninguna otra, salvo la 252.
 - **246, 247, 248, 249** los cuatro bloques (ALTO; carpetas disjuntas: las cuatro a la vez con la 245 LISTA). Prioridad:
   246 (lo que Juan Luis pidió por su nombre), 248 (la concordancia), 247, 249.
-- **253** «Dos veces b o v» (MEDIO, 40 min; toca `catalogo.js` y la práctica publicada `ortografia-letras`: no en paralelo
+- **253** «Dos veces b o v» y «a, ha, ah» (ALTO, 1 h 10 min; toca `catalogo.js` y la práctica publicada `ortografia-letras`: no en paralelo
   con 245, 250 ni 251).
 - **250** revisa y publica verbos y concordancia; **251**, corrige el texto y así se dice (ALTO, en cadena por
   `catalogo.js`). Cada una entrega la propuesta de en qué tareas semanales entra cada ejercicio.
