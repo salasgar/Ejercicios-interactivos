@@ -257,3 +257,40 @@ test('ej. 2: la explicación pasa el tiempo a horas y no repite «15 min = 15 mi
     }
   }
 });
+
+test('ej. 2: los pasos de la explicación no llevan fracciones, ni pasos triviales, y cada igualdad es cierta con la jerarquía', () => {
+  const NBSPS = /[   ]/g;
+  const racional = s => {
+    const [e, d = ''] = s.replace(',', '.').split('.');
+    return [BigInt(e + d), 10n ** BigInt(d.length)];
+  };
+  const evalua = txt => {
+    const toks = txt.match(/\d+(?:[.,]\d+)?|[·:]/g);
+    let [n, d] = racional(toks[0]);
+    for (let i = 1; i < toks.length; i += 2) {
+      const [a, b] = racional(toks[i + 1]);
+      if (toks[i] === '·') { n *= a; d *= b; } else { n *= b; d *= a; }
+    }
+    return [n, d];
+  };
+  const quitaUnidad = s => s.replace(/\s*(km\/h|km|min|h)\b/g, '').replace(/\s+/g, ' ').trim();
+  const evalua2 = p => (/[·:]/.test(p) ? evalua(p) : racional(p));
+  let revisados = 0;
+  for (const idioma of IDIOMAS) {
+    const rng = crearRng(224007);
+    for (let i = 0; i < 2500; i++) {
+      const it = L.generarVelocidad(rng);
+      if (it.pregunta === 't') continue;
+      for (const paso of X.pasosVelocidad(it, idioma)) {
+        const plano1 = paso.replace(/(\d)[\u00A0\u202F\u2009](\d)/g, '$1$2').replace(NBSPS, ' ');
+        assert.doesNotMatch(plano1, /\d+\/\d+/, `fracción en texto plano: ${plano1}`);
+        const partes = plano1.split(' = ').map(quitaUnidad);
+        assert.ok(partes[0] !== partes[partes.length - 1], `paso trivial: ${plano1}`);
+        const valores = partes.filter((p, k) => /[·:]/.test(p) || (k > 0 && /^\d+(?:[.,]\d+)?$/.test(p))).map(evalua2);
+        for (const [n, d] of valores) assert.equal(n * valores[0][1], valores[0][0] * d, `igualdad falsa: ${plano1}`);
+        revisados++;
+      }
+    }
+  }
+  assert.ok(revisados >= 4000, `solo ${revisados}`);
+});

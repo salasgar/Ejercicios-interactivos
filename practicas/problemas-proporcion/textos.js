@@ -53,23 +53,44 @@ const ERROR_VELOCIDAD = {
   'otra-respuesta': { es: '', en: '' },
 };
 
+// Las horas se escriben en decimal solo si lo son de verdad (15, 30, 45 min…); si no (35 min = 7/12 h) la cuenta se hace con los minutos.
+const modoHoras = minutos => {
+  let den = minutos.multiplicar(fraccion(1, 60)).simplificar().den;
+  if (den === 1) return 'enteras';
+  while (den % 2 === 0) den /= 2;
+  while (den % 5 === 0) den /= 5;
+  return den === 1 ? 'decimal' : 'minutos';
+};
+const NBSP = '\u00A0';
+
 export function pasosVelocidad(item, idioma) {
   const d = datosDe(item), n = (c, u) => aTexto(cantidad(c.valor, u), idioma), m = c => numeroATexto(c.valor, idioma);
-  const t = tiempoATexto(d.t.valor, idioma);
-  const hn = numeroATexto(d.t.valor.multiplicar(fraccion(1, 60)), idioma), horas = `${hn} h`;
-  const paso1 = t === horas ? [] : [`${t} = ${m(d.t)} : 60 = ${horas}`];
-  if (item.pregunta === 'd') return [...paso1, `${m(d.v)} · ${hn} = ${n(d.d, 'km')}`];
+  const t = tiempoATexto(d.t.valor, idioma), modo = modoHoras(d.t.valor);
   if (item.pregunta === 't') return [`${m(d.d)} : ${m(d.v)} · 60 = ${n(d.t, 'min')}${t === n(d.t, 'min') ? '' : ` = ${t}`}`];
-  return [...paso1, `${m(d.d)} : ${hn} = ${n(d.v, 'km/h')}`];
+  const hn = numeroATexto(d.t.valor.multiplicar(fraccion(1, 60)), idioma);
+  if (modo === 'minutos') {
+    return [item.pregunta === 'd' ? `${m(d.v)} · ${m(d.t)} : 60 = ${n(d.d, 'km')}` : `${m(d.d)} · 60 : ${m(d.t)} = ${n(d.v, 'km/h')}`];
+  }
+  const paso1 = modo === 'enteras' ? [] : [`${t} = ${m(d.t)} : 60 = ${hn}${NBSP}h`];
+  return [...paso1, item.pregunta === 'd' ? `${m(d.v)} · ${hn} = ${n(d.d, 'km')}` : `${m(d.d)} : ${hn} = ${n(d.v, 'km/h')}`];
 }
 export const respuestaVelocidad = (item, idioma) => (item.pregunta === 't' ? tiempoATexto(bienVelocidad(item).valor, idioma) : aTexto(bienVelocidad(item), idioma));
 
 export function explicaVelocidad(item, idioma) {
+  const modo = item.pregunta === 't' ? null : modoHoras(datosDe(item).t.valor);
   const intro = {
-    d: t2(idioma, 'La velocidad es constante: la distancia es la velocidad por las horas (los minutos se pasan a horas dividiendo entre 60).', 'The speed is constant: the distance is the speed times the hours (the minutes are changed into hours by dividing by 60).'),
-    t: t2(idioma, 'El tiempo en horas es la distancia dividida entre la velocidad; se pasa a minutos multiplicando por 60.', 'The time in hours is the distance divided by the speed; it is changed into minutes by multiplying by 60.'),
-    v: t2(idioma, 'La velocidad es la distancia dividida entre las horas (los minutos se pasan a horas dividiendo entre 60).', 'The speed is the distance divided by the hours (the minutes are changed into hours by dividing by 60).'),
-  }[item.pregunta];
+    d: {
+      enteras: t2(idioma, 'La velocidad es constante: la distancia es la velocidad por las horas.', 'The speed is constant: the distance is the speed times the hours.'),
+      decimal: t2(idioma, 'La velocidad es constante: la distancia es la velocidad por las horas (los minutos se pasan a horas dividiendo entre 60).', 'The speed is constant: the distance is the speed times the hours (the minutes are changed into hours by dividing by 60).'),
+      minutos: t2(idioma, 'La velocidad es constante y es lo que se recorre en 60 min (1 h): en 60 min se recorre 60 veces lo que en 1 min. La distancia es la velocidad por los minutos, dividido entre 60.', 'The speed is constant and it is what you travel in 60 min (1 h): in 60 min you travel 60 times what you travel in 1 min. The distance is the speed times the minutes, divided by 60.'),
+    },
+    t: { null: t2(idioma, 'El tiempo en horas es la distancia dividida entre la velocidad; se pasa a minutos multiplicando por 60.', 'The time in hours is the distance divided by the speed; it is changed into minutes by multiplying by 60.') },
+    v: {
+      enteras: t2(idioma, 'La velocidad es la distancia dividida entre las horas.', 'The speed is the distance divided by the hours.'),
+      decimal: t2(idioma, 'La velocidad es la distancia dividida entre las horas (los minutos se pasan a horas dividiendo entre 60).', 'The speed is the distance divided by the hours (the minutes are changed into hours by dividing by 60).'),
+      minutos: t2(idioma, 'La velocidad es lo que se recorre en 60 min (1 h): en 60 min se recorre 60 veces lo que en 1 min. Es la distancia por 60, dividido entre los minutos.', 'The speed is what you travel in 60 min (1 h): in 60 min you travel 60 times what you travel in 1 min. It is the distance times 60, divided by the minutes.'),
+    },
+  }[item.pregunta][modo];
   return `${intro}${pasosHtml(pasosVelocidad(item, idioma), idioma)}${t2(idioma, 'Respuesta: ', 'Answer: ')}<strong>${respuestaVelocidad(item, idioma)}</strong>.`;
 }
 export const feedbackVelocidad = (item, error, idioma) => `${ERROR_VELOCIDAD[error][idioma]} ${explicaVelocidad(item, idioma)}`.trim();
