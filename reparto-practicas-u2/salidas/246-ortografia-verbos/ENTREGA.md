@@ -114,3 +114,46 @@ del gerundio de «ir», no la de «entre dos vocales». Ej. 7: la explicación e
 lavadora» (*se encogió*, pronominal, que no deja duda) y el cotejo deja de hacer falta.
 
 **Para la 250**: la publicación sigue siendo suya (reabierta de la 248 aparte).
+
+## Segunda reabierta (2-12) (s-20261201T231812-9982ccce, commit 431ed302)
+
+Corrige `hechos/reabiertas/246--s-20261201T225608-c9188a09.md`. Los mismos tres ficheros (`logica.js`, `textos.js` y el test);
+ítems por nivel, sin cambios (escribe 17/17/17; nada quitado). `npm test`: **2974/2974**.
+
+**Las 13 del ej. 7.** Diez llevan ahora un límite de la lista y en dos se acepta el imperfecto. A la 12 se le cambia también la situación:
+- Con límite: *llegué* («… del instituto a casa en diez minutos»), *pude* («… en cuanto le di unos golpecitos»), *toqué* («… dos
+  horas seguidas»), *conduje* («… durante cinco minutos»), *traje* («El mes pasado … tres veces»), *previó* («Ayer mi abuelo _ la
+  tormenta en cuanto vio las nubes negras»), *predijo* («… en cuanto vio la alineación, mi tío _ el resultado del partido»),
+  *distrajo* («… me _ dos veces en mitad del partido»), *propuso* («… en cuanto entró en clase, mi tutora nos _ una excursión…»),
+  *obtuvo* («El curso pasado mi hermana _ dos veces la mejor nota de la clase»).
+- Imperfecto en `validas`, y la explicación lo dice («(«Traía» también vale aquí.)»): *trajo* / **traía** y *trajeron* / **traían**.
+  Con «traer» no he encontrado un límite natural: *traía* es «venía con…».
+- *contradijo*: «Ayer, en el debate de clase, Irene me _ dos veces» (ya no hay madre que pide perdón).
+- De paso, cinco de las 38 que se daban por buenas no tenían ningún límite de la lista y, sin cambiarlas, el test nuevo no habría
+  pasado: *empecé* (… en cuanto llegué a casa), *dije* (Anoche, en cuanto mi madre llegó a casa…), *hizo* (… en una hora),
+  *eligió* (… en cuanto vio el vestido azul…), *satisfizo* («Ayer mi hermano _ su curiosidad en cuanto abrió el regalo»),
+  *redujo* (… en cuanto abrió las puertas) y *pidió* («Ayer en el restaurante Lucía _ postre dos veces»: el «entera» de la frase
+  anterior estaba en la segunda acción).
+
+**El test que lo cierra.** `LIMITES` (en `logica.js`): en + tiempo, durante, N veces, seguidos / seguidas, N horas o N kilómetros,
+entero / entera, de repente, en cuanto. «Y» con otro pretérito, «por fin», «por primera vez» y «tras» no están, y el test lo
+comprueba. Cada ítem del 7 cumple **exactamente una** de estas tres cosas: tiene un límite, tiene el imperfecto en `validas` (y
+su explicación dice «también vale aquí») o está en `SIN_LIMITE`, una lista de seis excepciones escritas una a una con su motivo:
+*anduve* (la frase de Juan Luis), *tuve* (un accidente), *puso* (el jersey), *cayó*, *hubo* (dos apagones) y *yendo*. El test
+pone además un tope de seis excepciones y vuelve a probar los 13 imperfectos de la reabierta: o se aceptan o la frase tiene
+un límite. El test de la primera reabierta ya no usa su `HECHO_ACABADO` (daba por buenos «por fin», «por primera vez» y
+«y acertó»): ahora usa `LIMITES`. La cabecera de `logica.js` lo explica.
+
+**C.** `REGLAS_FORMAS['pret-j']` e introducción del ej. 3: «en decir, traer y los verbos en -ducir, el pasado *dije, traje,
+conduje* y las demás formas de ese pasado». Lo mismo en `RAZONES` (decir, traer, decir-pl, traer-pl) y en las explicaciones
+de *dije* y *traje* del 7 (««decir» hace el pasado dije, dijiste, dijo, con j»), porque decían lo mismo. Introducción del ej. 2:
+«*iba, íbamos…* (de ir)». **No tocado** (no lo pide la reabierta; lo apunto): las explicaciones del 7 con «es irregular en
+el pasado» o «cambia la e por i en el pasado de él y de ellos» no se aplican a *tenía* o *pedía*, aunque lo aclaran los
+ejemplos que van detrás.
+
+**Clics** (Chrome sin ventana, CDP; script copiado a `/tmp/pu2-246-9982/clics.mjs`): ej. 7 en los tres niveles, a 375 y a 1100 px,
+con un acierto y un fallo en cada caso y «No lo sé» en el nivel 1. A 375 px, en el nivel 2 se ha escrito **traía** (churros) y en
+el 3, **traían** (pasteles): las dos dan «✓ ¡Bien!» y la explicación dice que también valen. **6 de 6** sin errores de
+JavaScript ni desbordes, y Chrome cerrado.
+
+**Para la 250**: ya no queda nada de la 246 pendiente. Publicar «Ortografía: los verbos» (99) le toca a la 250.

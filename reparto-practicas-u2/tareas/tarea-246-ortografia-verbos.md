@@ -193,6 +193,11 @@ Siete ejercicios, de más fácil a más difícil (los tres últimos formatos son
   entera»). Con «querer» no hay manera: el imperfecto cabe casi siempre. (2) «La b se queda en todas sus formas» es falso
   para haber, saber, caber y escribir (*he*, *sé*, *cupe*, *escrito*): se dice «cuando suena la b, se escribe b». Antes de
   escribir «todas sus formas» en una explicación, buscar el participio y el presente de yo.
+- **Segunda reabierta, 2-12** (s-20261201T225608-c9188a09): una segunda acción («y acertó», «y fallé el penalti»), «por fin» y
+  «por primera vez» **no impiden el imperfecto, lo favorecen** (*preveía*, *distraía*, *traían*). Valen los límites de `LIMITES`
+  (en diez minutos, durante, dos veces, seguidas, tres horas, entero, de repente, en cuanto). Si no hay manera de ponerle un
+  límite, el imperfecto va en `validas` («Traía» también vale aquí); con «traer» casi siempre hace falta. El test exige una
+  de las tres cosas y pone un tope de seis a `SIN_LIMITE`.
 - La ampliación (68), ejercicio 2, ya enfrenta anduve / andé, conduje / conducí, dijiste / dijistes… **eligiendo** entre
   dos: aquí se cruzan dos errores (6) o se escribe (7), con frases distintas (el test de repetidas lo vigila).
 - En el 7, el teclado del móvil propone la palabra: no se puede evitar del todo (lo dice la ENTREGA de la 245).
