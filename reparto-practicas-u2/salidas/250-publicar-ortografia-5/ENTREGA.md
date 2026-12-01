@@ -46,6 +46,8 @@ Ninguno. Los recuentos no cambian (niveles 1 / 2 / 3):
 
 ## Propuesta para Juan Luis: en qué semana entra cada ejercicio
 
+**Aprobada por Juan Luis el 1-12-2026**, después de cerrar la tarea: quien la retome no tiene que volver a preguntarle las semanas.
+
 Que entren como «a elegir», y no como ★ este curso, lo decidió él el 1-12. **Las semanas son una propuesta**, y solo valen cuando el
 bloque esté publicado. También están en `docs/practicas-ortografia.md`, §5. No se ha tocado ni el panel ni el calendario.
 

@@ -274,12 +274,12 @@ elige. Además salen en la portada, con el aviso «Ampliación» en cada introdu
 ejercicio va en qué paquete: la ENTREGA de la tarea 196
 (`reparto-practicas-u2/salidas/196-publicar-ortografia-4/ENTREGA.md`).
 
-**Los verbos (99) y la concordancia (101), entre los «a elegir» (propuesta de la 250, 1-12-2026)**.
-Que entren como «a elegir», y no como ★ este curso, lo decidió Juan Luis el 1-12; las semanas
-son una propuesta. Solo vale para un bloque cuando esté publicado (§7). El porqué de cada una
+**Los verbos (99) y la concordancia (101), entre los «a elegir» (propuesta de la 250, aprobada por
+Juan Luis el 1-12-2026)**. Ese día decidió que entren como «a elegir», y no como ★ este curso, y
+dio el visto bueno a estas semanas. Solo vale para un bloque cuando esté publicado (§7). El porqué de cada una
 está en la ENTREGA de la 250 (`reparto-practicas-u2/salidas/250-publicar-ortografia-5/ENTREGA.md`).
 
-| Semana | A elegir (propuesta) |
+| Semana | A elegir |
 |---|---|
 | U7 · 1 | `['gramatica-concordancia', 1]` El sujeto y el verbo |
 | U7 · 2 | `['gramatica-concordancia', 2]` El, la y los adjetivos |
@@ -293,11 +293,11 @@ está en la ENTREGA de la 250 (`reparto-practicas-u2/salidas/250-publicar-ortogr
 | Junio · 1 | `['ortografia-verbos', 7]` Escribe el verbo |
 
 **«Corrige el texto» (100) y «Así se dice» (102), entre los «a elegir» (propuesta de la 251,
-1-12-2026)**, con las mismas condiciones: nunca ★ este curso, y cada bloque solo cuando esté
+aprobada por Juan Luis el 1-12-2026)**, con las mismas condiciones: nunca ★ este curso, y cada bloque solo cuando esté
 publicado. «Así se dice» se ofrece como la ampliación: casi todo es de 2.º-3.º. El porqué, en
 `reparto-practicas-u2/salidas/251-publicar-ortografia-6/ENTREGA.md`.
 
-| Semana | A elegir (propuesta) |
+| Semana | A elegir |
 |---|---|
 | U8 · 3 | `['gramatica-usos', 1]` ¿Cómo se dice? |
 | U8 · 4 | `['ortografia-textos', 3]` Pon las comas y los puntos |
