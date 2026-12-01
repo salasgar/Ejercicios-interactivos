@@ -62,3 +62,34 @@ Forma; ≥ 16 ítems por nivel (≥ 12 en el 4); equilibrio ≤ 60 % por botón 
 
 - **Para la 250**: cotejar en el DPD las entradas ⚑ de arriba (rae.es da 403 a WebFetch; desde Chrome, como dice la ficha). Si alguna matiza, se quitan esos ítems: todos los niveles tienen margen sobre el mínimo, salvo el nivel 1 y el 2 del ejercicio 3 (17).
 - La descripción de la portada propuesta por la 245 vale tal cual para este bloque.
+
+## Reabierta del 1-12
+
+Reabierta por la 250 (`hechos/reabiertas/248--s-20261201T184434-7b7e1cad.md`). La arregla s-20261201T190259-8442a754 en el commit **5386cec**
+(`logica.js`, `textos.js` y el test). Las citas del DPD son las de la reabierta, que lo cotejó en rae.es el 1-12; esta sesión no ha vuelto a abrirlo.
+
+Lo descartado por doble concordancia admitida: **«cada uno / cada una de» + nombre en plural**. El DPD, en «cada», dice que el verbo va
+«preferentemente en singular» y que el plural es «menos recomendable», pero no lo marca como incorrecto (sin ⊗).
+
+| Dónde | Antes | Ahora |
+|---|---|---|
+| Ej. 1, N2 | «Cada uno de los grupos _ un cartel para la feria.» (prepara / preparan) | «Cada aula del instituto _ una pizarra digital.» (tiene / tienen): «cada» + nombre, sin partitivo |
+| Ej. 1, N2 | «Cada una de las aulas _ una pizarra digital.» (tiene / tienen) | «Cada profesor _ una llave de la sala de profesores.» (tiene / tienen) |
+| Ej. 1, N3 | «Cada uno de mis primos _ un regalo distinto.» (trajo / trajeron) | «El regalo que me trajeron mis primos _ precioso.» (es / son), con la oración de relativo en medio, como los demás del N3 |
+| Ej. 4, N2 (36 huevos) | mala «Cada una de las cajas llevan 12 huevos.» | mala «Cada una de las cajas lleva 12 huevo.» (`respuesta-unidad`); se queda «Cada uno de las cajas» (`respuesta-genero`) |
+| Ej. 4, N2 (96 sillas) | mala «Cada una de las mesas tienen 4 sillas.» | mala «Cada una de las mesas tiene 4 silla.» (`respuesta-unidad`); se queda «Cada uno de las mesas» |
+| Ej. 2, N2 | «Las áreas de las dos figuras son _.» (iguales / igual) | (distintas / distinta): *igual* también es adverbio y el DPD no condena «son igual»; «distinta» no puede ser adverbio porque el adverbio sería «distinto» |
+| Ej. 1, introducción y las dos notas del N1 | «Si en el sujeto estás tú («yo»)…» | «Si en el sujeto está «yo», el verbo va con «nosotros»», como en el N3 |
+
+«Cada una de las amigas recibe…» (ej. 4, N3) se queda como estaba: su mala de verbo es «sobra 2», no el plural de «recibe».
+
+**Test nuevo**: el verbo que va detrás de «cada uno / cada una de» + nombre es el mismo en la buena y en la mala, en los cuatro bancos. Así la mala
+puede fallar en otra cosa («cada uno de las»), pero nunca en ese verbo. El test se comprueba a sí mismo con «Cada uno de los grupos preparan».
+
+Ítems por nivel: sujeto **19/21/18** (no cambia: los dos del N2 se sustituyen y no se quitan), adjetivos 18/19/18, escondido 17/17/21 y respuesta 13/13/13.
+Están todos por encima del mínimo y en equilibrio (el test lo comprueba).
+Tests propios 60/60 (con `practicas-comun`) y `npm test` 2945/2945. Clics 624/624 con el mismo script (`/tmp/rev248/clics.mjs`), a 375 y a 1100 px, en los cuatro ejercicios y los tres niveles.
+
+**Para la coordinadora**: añadir a `docs/practicas-ortografia.md`, §6 («Gramática: lo que nunca es distractor»), «cada uno / cada una de +
+plural» y los adjetivos que también son adverbios («son igual», «salieron normal»). Esta tarea no puede tocar los docs.
+**Para la 250**: se puede volver a reclamar para publicar la 101 (y la 99 cuando se cierre la reabierta de la 246).

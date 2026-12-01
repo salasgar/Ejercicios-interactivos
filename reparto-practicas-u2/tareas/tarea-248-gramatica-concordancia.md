@@ -203,6 +203,11 @@ recomendación y no regla; cópiala al test como lista negra y amplíala con lo 
 - Otras dobles lecturas que salieron al leer los ítems: un sujeto singular seguido de «con» («el chocolate con churros»
   admite a veces el plural); «salieron normal», con «normal» como adverbio coloquial; y la mala que vale si cambia el sujeto
   («En mi barrio ha abierto muchas tiendas», si el sujeto es «él»).
+- (s-20261201T190259-8442a754, reabierta del 1-12) **«Cada uno de los grupos preparan» no es incorrecto**: el DPD («cada») prefiere el
+  singular, pero sin ⊗. La trampa de arriba («compruébalo el día que lo escribas») se escribió de memoria y no se comprobó. Ahora se usa
+  «cada» + nombre («cada aula tiene / tienen»), y un test impide que el verbo tras «cada uno de» cambie entre la buena y la mala.
+  Tampoco valen como mala los adjetivos que también son adverbios («son igual», «salieron normal»): la mala tiene que ser una forma que
+  no pueda ser adverbio («distinta»).
 
 ## Prohibido (propio de esta tarea)
 
