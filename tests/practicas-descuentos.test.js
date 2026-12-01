@@ -164,7 +164,7 @@ test('ningún ejercicio saca casos de la hoja 3 ni del examen 3, y las introducc
   assert.ok(esReservado({ orden: 'sube-baja', P: 4000, p: 20 }, 5) && !esReservado({ orden: 'baja-sube', P: 4000, p: 20 }, 5));
   assert.ok(!caso('descuento', 5000, 40) && huellasDe({ tipo: 'iva', P: 3000, p: 21 }, 4).length === 1);
   const intros = [[1, caso('descuento', 2400, 25)], [2, esReservado({ modo: 'calcular', tipo: 'descuento', P: 6000, p: 40 }, 2)],
-    [3, esReservado({ r: 21, P: 2000 }, 3)], [4, caso('descuento', 2400, 25)], [5, esReservado({ orden: 'sube-baja', P: 10000, p: 10 }, 5)]];
+    [3, esReservado({ r: 21, P: 4000 }, 3)], [4, caso('descuento', 2400, 25)], [5, esReservado({ orden: 'sube-baja', P: 10000, p: 10 }, 5)]];
   for (const [n, r] of intros) assert.ok(!r, `la introducción del ej. ${n}`);
 });
 

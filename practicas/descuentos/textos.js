@@ -209,10 +209,10 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>El IVA es un impuesto que se <strong>suma</strong> al precio. Es del 4 %, del 10 % o del 21 %, según lo que se compre.</p>
-        <p>Ejemplo: un videojuego de 20,00 € sin IVA, con el 21 %: IVA ${c('21 : 100 · 20,00 € = 4,20 €')}; con IVA ${c('20,00 € + 4,20 € = 24,20 €')}.</p>`,
+        <p>Ejemplo: un videojuego de 40,00 € sin IVA, con el 21 %: IVA ${c('21 : 100 · 40,00 € = 8,40 €')}; con IVA ${c('40,00 € + 8,40 € = 48,40 €')}.</p>`,
       en: `<h2>How it works</h2>
         <p>VAT (IVA) is a tax that is <strong>added</strong> to the price. It is 4%, 10% or 21%, depending on what you buy.</p>
-        <p>Example: a €20.00 video game before VAT, with 21%: VAT ${c('21 : 100 · €20.00 = €4.20')}; with VAT ${c('€20.00 + €4.20 = €24.20')}.</p>`,
+        <p>Example: a €40.00 video game before VAT, with 21%: VAT ${c('21 : 100 · €40.00 = €8.40')}; with VAT ${c('€40.00 + €8.40 = €48.40')}.</p>`,
     },
     instruccion: ej('Escribe el precio con IVA.', 'Write the price with VAT.'),
     final: ej('Precio con IVA', 'Price with VAT'),
