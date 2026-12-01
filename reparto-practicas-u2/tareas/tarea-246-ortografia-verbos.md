@@ -204,6 +204,16 @@ Siete ejercicios, de más fácil a más difícil (los tres últimos formatos son
   podría defenderla.
 - El «No lo sé» (tareas 171-194): cada ejercicio declara `explicacion: item => ayuda(banco[item.i])`; el patrón está en
   `practicas/ortografia-palabras/practica.js` y `logica.js` (`ayudaJuntas`…). Sin `explicacion`, el botón no tiene qué decir.
+- (s-20261201T173055-7cf41572, al cerrar) **Muchos de los infinitivos que pedía esta ficha ya están sueltos en «Las letras»**
+  (escribir, recibir, subir, prohibir, describir, hervir, servir, «ser_ir» incluido) y vivir/convivir salen en sus bancos o reglas:
+  el test de repetidas (que recorre todas las cadenas de los otros bloques) los rechaza. En el 1 van formas conjugadas.
+- En el 5, la forma con tilde no puede ser la buena siempre: hacen falta monosílabos, haremos, diacríticos no verbales
+  (esta camiseta, se llama) y subjuntivos sin tilde (gane / gané) para que quede entre el 40 y el 60 % por nivel.
+- En el 7, querer, caber, tener y estar admiten el imperfecto en casi cualquier frase de estado: hechos acabados («tuve un
+  accidente», «por fin», «tres veces») o el imperfecto en `validas`.
+- Las reglas del 5 no deben poner de ejemplo la propia palabra del ítem («llegó … como llegó o comí»).
+- En los aciertos la base pasa sola al siguiente (no hay `#siguiente`): un script de clics que lo espere se queda colgado.
+- `?probar=1&nivel=N` entra sin código con el nivel forzado: así se prueban los tres niveles con clics.
 
 ## Prohibido (propio de esta tarea)
 
