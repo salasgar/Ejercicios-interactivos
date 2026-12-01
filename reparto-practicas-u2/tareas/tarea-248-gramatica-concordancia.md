@@ -2,7 +2,7 @@
 
 Actualizado: 2026-12-01 (alta de la coordinadora s-20261201T144803-356b7c13; encargo de Juan Luis del 1-12: «la sección de ortografía de los ejercicios interactivos debe seguir creciendo», con gramática y puntuación)
 Precondición: **245 LISTA** (lee su ENTREGA) · Disparo: MANUAL (sesión atendida) · **Sin plazo de aula**; tercera en prioridad (es el otro ejercicio que Juan Luis pidió por su nombre: «los errores típicos de concordancia»)
-Duración esperada: 1 h (tiempo de sesión, no de persona; la gramática tiene más dobles formas válidas que la ortografía: cuenta con cotejar en el DPD) · Banda de modelo: ALTO · Encadenable con: —
+Duración esperada: 1 h (tiempo de sesión, no de persona; la gramática tiene más dobles formas válidas que la ortografía: cuenta con cotejar en el DPD) · real: unos 30 min, sin el DPD · Banda de modelo: ALTO · Encadenable con: —
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/248-gramatica-concordancia/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
 Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/gramatica-concordancia/*` (sustituye el esqueleto de la 245), `tests/practicas-gramatica-concordancia.test.js` (nuevo)
 
@@ -192,6 +192,17 @@ recomendación y no regla; cópiala al test como lista negra y amplíala con lo 
   podría defenderla.
 - El «No lo sé» (tareas 171-194): cada ejercicio declara `explicacion: item => ayuda(banco[item.i])`; el patrón está en
   `practicas/ortografia-palabras/practica.js` y `logica.js` (`ayudaJuntas`…). Sin `explicacion`, el botón no tiene qué decir.
+- (s-20261201T173055-ef1e980a, al cerrar) **El clasificador de permisos de Claude Code denegó el `curl` a `rae.es/dpd/`**, y
+  la denegación vale también para los otros caminos al mismo sitio. Por eso el cotejo se hizo de memoria y la ENTREGA marca con ⚑
+  lo que la 250 tiene que cotejar desde Chrome. Si hay que volver a cotejar, que la sesión empiece por Chrome.
+- **Equilibrio**: si en un nivel la buena es siempre la misma forma, el alumno acierta sin leer. Pasa con el artículo delante
+  de á tónica (siempre «el») y con haber y hacer (siempre en singular). Contrapartidas: «la arena», «la harina» (idError nuevo,
+  `el-ante-a-atona`) y verbos con el sujeto detrás que sí concuerdan (ocurrir, existir, pasar, faltar, llegar).
+- **La base pone la explicación detrás de «No es correcto.»**: no puede empezar en minúscula (««área» es…»). Lo vigila el test.
+  Y la explicación también tiene que concordar: «La palabra «agua» es femenino» estaba mal; ahora dice «El nombre…».
+- Otras dobles lecturas que salieron al leer los ítems: un sujeto singular seguido de «con» («el chocolate con churros»
+  admite a veces el plural); «salieron normal», con «normal» como adverbio coloquial; y la mala que vale si cambia el sujeto
+  («En mi barrio ha abierto muchas tiendas», si el sujeto es «él»).
 
 ## Prohibido (propio de esta tarea)
 
