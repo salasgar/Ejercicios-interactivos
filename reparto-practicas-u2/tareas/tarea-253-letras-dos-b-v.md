@@ -172,6 +172,19 @@ ninguna puede repetir una del ejercicio 1 de `practicas/ortografia` ni del banco
 - `idError` del 6: mira cómo los nombra `idError` de `practicas/ortografia/logica.js` para la pareja a / ha y **usa los
   mismos** para esas dos confusiones (el panel los agrupa en «Qué falla más»); los cuatro nuevos, con el mismo patrón
   (`ah-por-a`, `ah-por-ha`, `a-por-ah`, `ha-por-ah`, o como salga de esa convención).
+- **Aprendido por las malas (s-20261201T192150-2f97de83, 1-12):**
+  - `tests/practicas-ortografia-verbos.test.js` falla si una palabra suelta de **cualquier** otro bloque coincide con
+    una de las suyas. Recorre todas las cadenas de los módulos, así que mira también los campos `palabra` de los bancos
+    nuevos. «sobrevivir» chocó y se cambió por «brevedad». Antes de añadir una palabra, `grep` en `practicas/ortografia-*/`.
+  - Hay que elegir las palabras del ejercicio 5 con cuidado: muchas de las más corrientes con dos b/v ya están en el
+    banco `BV` (burbuja, breve, convivir, vagabundo, adverbio, obvio).
+  - En el 6, la mayúscula delata a «ah» si solo salen con mayúscula las frases de «ah»: hay que poner también frases
+    de «a» y de «ha» que abran la frase, y algunas de «ah» en minúscula, en medio de la frase.
+  - Al citar la frase en la explicación: sin el punto final (si no, sale «…».) y con las comillas de dentro “inglesas”.
+  - En las sesiones del lanzador, sin nadie delante, el clasificador de permisos puede denegar el `curl` a rae.es y
+    levantar Chrome sin ventana para los clics. Así fue esta vez: los clics y el cotejo del DLE quedaron pendientes
+    (en la terminada).
+  - Duración real: unos 36 min (de 19:21:50Z a 19:58Z), contra 1 h 10 min estimada, sin clics.
 
 ## Prohibido (propio de esta tarea)
 
