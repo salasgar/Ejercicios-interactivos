@@ -1,5 +1,45 @@
 # ENTREGA · Tarea 251 · Revisión de «Ortografía: corrige el texto» (100) y «Gramática: así se dice» (102)
 
+## Segunda pasada (2-12-2026, s-20261201T231539-84bb9285, Opus 5.5, esfuerzo Alto)
+
+Esta sección manda sobre la primera pasada, que está debajo. **No se publica ninguno de los dos**, aunque a los dos les falta poco. Los dos se reabren y la tarea sigue
+`PARCIAL`. Commit: **6c44618a** (un ítem menos en `gramatica-usos` y los docs, § 7). El catálogo, `PUBLICADOS` y el README no cambian.
+
+| Bloque | Veredicto | Por qué no vale un recorte | Detalle |
+|---|---|---|---|
+| `ortografia-textos` | **No se publica**, por 1 ítem | Ej. 4, N3: «Avisame» es una forma de voseo (criterio estricto de Juan Luis del 9-11). El nivel tiene 12 mensajes, el mínimo | `hechos/reabiertas/247--s-20261201T231539-84bb9285.md` (~10 min) |
+| `gramatica-usos` | **No se publica**, por 6 ítems | Ej. 2, N3: en lo leído del DPD no hay un ⊗ para «como si» + condicional, que es la condición del bloque. Además, su explicación dice que detrás de «si» va el subjuntivo, y es falso. Sin los 6, el nivel baja a 14 (mínimo 16) | `hechos/reabiertas/249--s-20261201T231539-84bb9285.md` (~15 min) |
+
+- **Lo pedido en las dos primeras reabiertas está hecho.** No se ha visto ningún otro ítem con dos respuestas.
+- **Ítem quitado** (`gramatica-usos`, ej. 1, N1): «A Lucía _ ve muy contenta con su perro nuevo.» (se le / le se). DPD «leísmo», § 4f: con complemento
+  femenino, «lo normal es usar la(s)».
+- **Recuentos** (1 / 2 / 3): `ortografia-textos`, 206 ítems, sin cambios: 21/23/19 · 19/19/19 · 15/16/19 · 12/12/12. `gramatica-usos`, 216: 20/19/17 · 18/18/20 ·
+  18/18/19 · 17/16/16. La primera pasada decía 197 ítems en `ortografia-textos`, pero sus recuentos por nivel suman 206.
+- **«Como si»**: «como», § 2.4, y «si», § 1.6, dan ejemplos en subjuntivo, sin más. Chrome bloqueó una vez un trozo de «si» («Cookie/query string data»), y después
+  se leyeron otros más cortos: el entorno de tres de sus cuatro ⊗ y las dos veces que sale «como si» en la búsqueda. **No se ha leído la entrada entera.** Una búsqueda en la web no encontró
+  ninguna fuente que admita «como si sería», ni tampoco una condena citable. Primero lo di por bueno y preparé la publicación en local. La deshice antes de comitear.
+
+**Cómo se ha revisado**: lectura de los 206 + 217 ítems con cada opción puesta. En «Pon las comas y los puntos» se han leído otras puntuaciones, sin pasarlas por
+`compararSignos`. **DPD, 2.ª ed., con Claude in Chrome** (2-12-2026, fragmentos): confiar, queísmo, dequeísmo, leísmo, enterar, quejarse, sorprender, preocupar, mejor,
+peor, más, pronombres personales átonos, como, si, al, del y traer. Lo confirmado y lo que no tiene un ⊗ propio están en la reabierta de la 249. No se han cotejado en el DLE las
+palabras que pedía la 247. **Clics de `gramatica-usos`**: 4 ejercicios × 3 niveles × 375 y 1100 px, con un acierto, dos fallos y «No lo sé» en cada combinación: **24 de 24 combinaciones y 936 de
+936 comprobaciones**, ya sin el ítem quitado. Se ha mirado una captura con botones largos («quedamos en que») a 375 px y se ve bien. No se ha probado en un móvil de verdad. **No
+se han repetido los clics de `ortografia-textos`.** Variedad de `gramatica-usos` (3000 por ejercicio y nivel): máximo 6,8 %. **Tests**: los dos del bloque, 26/26 antes de
+empezar; `npm test`, **2974/2974** al final (con los cambios a medias de la 246 en el árbol).
+
+**Propuesta de semanas**: la de la primera pasada, que Juan Luis aprobó el 1-12. No cambia.
+
+**Hallazgos fuera de criterio**: están en el apartado B de cada reabierta: el truco de «eso» queda raro con «resulta» y «parece»; la nota de «los pretéritos de… estar»
+no vale para *estaba*; y «echar no lleva h», aunque tiene una en la «ch». Para la coordinadora: cuando se publiquen, los dos bloques también saldrán en la portada
+sin descripción, como la 101 (`practicas/portada.js`; los textos están en la ENTREGA de la 245).
+
+**Qué sigue**: las reabiertas de la **247** y la **249**, en una sola sesión ALTO (~25 min). Después, otra pasada de la **251** (~15 min) para revisar solo lo
+cambiado, hacer los clics y publicar las dos.
+
+---
+
+## Primera pasada (1-12-2026)
+
 Sesión `s-20261201T190112-c727461b` (Opus 5.5, esfuerzo Alto), 1-12-2026, encadenada tras la 250.
 
 **No se publica ninguno de los dos.** Los dos se reabren y esta tarea queda `PARCIAL`. Commit: **b7d7754** (solo `docs/practicas-ortografia.md`,

@@ -2,7 +2,7 @@
 
 Actualizado: 2026-12-01 (alta de la coordinadora s-20261201T144803-356b7c13; encargo de Juan Luis del 1-12: «la sección de ortografía de los ejercicios interactivos debe seguir creciendo», con gramática y puntuación)
 Precondición: **245, 247 y 249 LISTAS** · **250 LISTA o PARCIAL** (va antes por `catalogo.js` y los docs) · **no en paralelo con nada que toque `catalogo.js`** (mira los reclamos vivos) · Disparo: MANUAL (sesión atendida) · **Sin plazo de aula**: cuanto antes se publique, antes pueden practicar por su cuenta desde la portada
-Duración esperada: 1 h (tiempo de sesión, no de persona; la 141 tardó ~35 min con dos bloques y la 196 ~25 min con tres; aquí se lee cada ítem) · Banda de modelo: ALTO · Encadenable con: 250 (antes)
+Duración esperada: 1 h (la primera pasada, 12 min; la segunda, unos 25; la tercera, si solo queda lo reabierto, ~15; tiempo de sesión, no de persona; la 141 tardó ~35 min con dos bloques y la 196 ~25 min con tres; aquí se lee cada ítem) · Banda de modelo: ALTO · Encadenable con: 250 (antes)
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/251-publicar-ortografia-6/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
 Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/_comun/catalogo.js` (solo `disponible` de las filas 100 y 102), `docs/practicas-ortografia.md` (§5 y §7), `README.md` (filas), `tests/practicas-ortografia-comun.test.js` (solo la lista `PUBLICADOS`); y, solo para recortes de ≤ 5 ítems por bloque, `practicas/ortografia-textos/logica.js` y `practicas/gramatica-usos/logica.js` (declarándolo)
 
@@ -116,6 +116,12 @@ semanales.
 - **El DPD de memoria engaña: la 2.ª edición cambió cosas** («deber de» de obligación, admitido). Lee la entrada del verbo además de la regla
   general (*dar(se)*, § 5: «me da miedo que / de que»). Cuando dos entradas no digan lo mismo (*acordar* y *queísmo*; *sin embargo* y *coma2*), el
   ítem es dudoso. Si una voz da la página de presentación («tiene como fin dar respuesta…»), no es una entrada: prueba otra (*obstante*).
+- **Que el DPD no condene la forma mala también cuenta**: el bloque solo admite errores que el DPD dé por incorrectos. «Como si sería» suena mal, pero
+  en lo leído del DPD no hay un ⊗ para eso (el de «si» es para la condición). Comprueba la entrada **antes** de preparar la publicación (s-20261201T231539-84bb9285).
+- **La buena también se coteja, no solo la mala**: «A Lucía se le ve…» era la buena, y el DPD («leísmo», § 4f) dice que con un femenino lo normal es «la».
+- **Voseo también en los mensajes**: *avisame* es la forma de «vos» de *avísame*, como *cuidate*. Busca los imperativos con pronombre entre las faltas por falta de tilde.
+- **Suma los recuentos por nivel** en vez de copiar el total de la pasada anterior: 197 y 220 estaban mal.
+- Trampas de los clics (servidor local y puertos de Chrome): las de la ficha de la 250.
 
 ## Prohibido (propio de esta tarea)
 

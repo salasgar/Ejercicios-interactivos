@@ -19,7 +19,7 @@ Esta sección manda sobre la primera pasada, que está debajo. **`gramatica-conc
   tampoco «por primera vez» ni «por fin». Sí lo impiden «en diez minutos», «dos veces», «durante una hora» o «de repente». La reabierta
   propone aceptar el imperfecto en esas 13 frases y añadir un test que compruebe el límite de cada frase.
 
-**Cómo se ha revisado**: lectura de los dos bancos enteros (366 + 220) con cada opción puesta; en el ej. 7, los 51 ítems con el imperfecto, y los 13 de la lista,
+**Cómo se ha revisado**: lectura de los dos bancos enteros (366 + 207; la primera pasada decía 220, que no cuadra con sus recuentos por nivel) con cada opción puesta; en el ej. 7, los 51 ítems con el imperfecto, y los 13 de la lista,
 comprobados con `compararEscrito`. **No se ha vuelto a abrir el DPD**: los cambios de la 248 no traen ningún caso nuevo, y valen los cotejos de la primera pasada.
 **Clics de la 101**: Chrome sin ventana, 4 ejercicios × 3 niveles × 375 y 1100 px, con un acierto, dos fallos y «No lo sé» en cada combinación:
 **24 de 24 combinaciones, 936 de 936 comprobaciones** (resultado esperado, nivel, tamaño de los botones, desborde, textos rotos y errores de JavaScript). Se ha mirado una captura.
