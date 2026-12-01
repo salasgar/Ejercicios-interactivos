@@ -1,2 +1,26 @@
 /* Ortografía: corrige el texto. Las frases, los huecos y las piezas ya tienen sus estilos
    (../_comun/ortografia.js los pone en la página): aquí, solo lo propio del bloque. */
+
+/* Ejercicio 4: el mensaje, como un bocadillo de chat. Las palabras son los botones de montarTocar:
+   se quedan con su alto de 44 px (para el dedo), pero se leen como texto. `.salto` parte los renglones. */
+.piezas-tocar.bocadillo {
+  justify-content: flex-start; gap: .3rem .25rem; max-width: 34rem; margin: 0 auto 1rem;
+  padding: .7rem .8rem; background: var(--primario-claro); border-radius: 18px 18px 18px 4px;
+}
+.piezas-tocar.bocadillo button { min-width: 0; min-height: 44px; padding: 0 .35rem; font-size: 1.1rem; }
+/* Sin borde mientras no se ha tocado ni corregido; al corregir mandan los colores de la base (bien, falta, mal). */
+.piezas-tocar.bocadillo button:not(:disabled):not([aria-pressed="true"]) { background: #fff; border-color: transparent; }
+.piezas-tocar.bocadillo .salto { flex-basis: 100%; height: 0; }
+
+/* La corrección del mensaje: el texto bueno, también en bocadillo, y la lista de cambios. */
+.mensaje-bien {
+  margin: .4rem 0 .6rem; padding: .6rem .8rem; background: var(--correcto-claro); color: var(--texto);
+  border-radius: 14px 14px 14px 4px; line-height: 1.6; text-align: left;
+}
+.cambios { margin: 0 0 .4rem; padding-left: 1.2rem; text-align: left; }
+.cambios li { margin-bottom: .25rem; }
+
+@media (max-width: 420px) {
+  .piezas-tocar.bocadillo { padding: .55rem .5rem; }
+  .piezas-tocar.bocadillo button { font-size: 1.02rem; padding: 0 .25rem; }
+}
