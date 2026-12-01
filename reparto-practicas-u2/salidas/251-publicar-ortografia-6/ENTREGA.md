@@ -1,0 +1,78 @@
+# ENTREGA · Tarea 251 · Revisión de «Ortografía: corrige el texto» (100) y «Gramática: así se dice» (102)
+
+Sesión `s-20261201T190112-c727461b` (Opus 5.5, esfuerzo Alto), 1-12-2026, encadenada tras la 250.
+
+**No se publica ninguno de los dos.** Los dos se reabren y esta tarea queda `PARCIAL`. Commit: **b7d7754** (solo `docs/practicas-ortografia.md`,
+§5 y §7). El catálogo, `PUBLICADOS`, el README y los `logica.js` no se han tocado.
+
+## Veredicto por bloque
+
+| Bloque | Veredicto | Por qué no vale un recorte (≤ 5 ítems) | Detalle |
+|---|---|---|---|
+| `ortografia-textos` | **No se publica** | Ej. 3: 4 ítems con otra puntuación correcta y 5 dudosos; ej. 4: 1 dudoso en un nivel con los 12 mensajes mínimos | `hechos/reabiertas/247--s-20261201T190112-c727461b.md` |
+| `gramatica-usos` | **No se publica** | 24 ítems dan por falta algo que el DPD admite, y hay 10 dudosos; sin los de «deber» y «recordar», el ej. 4 se queda en 9/9/11 (mínimo 16) | `hechos/reabiertas/249--s-20261201T190112-c727461b.md` |
+
+- **Corrige el texto, ej. 3.** La pantalla admite «no falta ninguna», y «Lucía cierra la ventana.» y «Carlos trae los platos…» están bien sin la coma del
+  vocativo. También se puede puntuar «…cuida una parte este mes. Plantamos lechugas.» y «Ayer llovió. Toda la tarde mi hermano y yo…». `compararSignos` da las
+  cuatro por falladas. Dudosos: dos vocativos más y tres comas tras «sin embargo» y «no obstante». En el ej. 4, «navidad».
+- **Así se dice, ej. 4.** DPD «deber», § 2b: «deber de» «también se usa en la lengua culta para expresar obligación» (15 ítems, y la explicación dice «nunca para
+  obligar»). DPD «recordar»: «recordarse de» es la variante de algunas zonas (8 ítems). **Ej. 3**: DPD «dar(se)», § 5, «me da miedo que / de que», las dos (1 ítem).
+- **Así se dice, ej. 2.** Los ítems valen, pero la regla de 44 explicaciones no: «detrás de «si» nunca va el futuro» choca con «No sé si vendrá».
+
+## Ítems quitados
+
+Ninguno. Los recuentos no cambian (niveles 1 / 2 / 3):
+
+- `ortografia-textos` (197): 21/23/19 · 19/19/19 · 15/16/19 · 12/12/12.
+- `gramatica-usos` (220): 21/19/17 · 18/18/20 · 18/18/19 · 18/18/16.
+
+## Cómo se ha revisado
+
+1. **Lectura de los 197 + 220 ítems** con cada opción puesta (en los textos, buscando otra corrección u otra puntuación), y de sus explicaciones e
+   introducciones. La lista de dudosos del ej. 3 de los textos no se da por completa: quien la coja tiene que releer los 50.
+2. **DPD, 2.ª ed., con Claude in Chrome** (1-12-2026): se han leído fragmentos de deber, recordar, dar(se), consistir, grosso modo, más, menos, si, como, ojalá, contra, ir,
+   haber, laísmo, encantar, miedo, quedar, insistir, fijar, acuerdo, acordar, queísmo, dequeísmo, sin embargo, obstante, coma, Navidad y prever. No se han
+   leído las entradas completas, y el filtro de Chrome bloqueó un trozo de «más». **Sin cotejar**: la lista está en cada reabierta, e incluye las
+   palabras del DLE que pedía la 247.
+3. **Variedad**: 3000 ítems por ejercicio y nivel. Máximo, 9,2 % en los textos y 7,1 % en los usos (el umbral es el 10 %).
+4. **Clics**: Chrome sin ventana por CDP, con `?probar=1` y `?nivel=N`: los 8 ejercicios × 3 niveles × 375 y 1100 px, con un acierto, un fallo y «No lo
+   sé» en cada combinación. **48 de 48**, sin excepciones de JavaScript, desbordes ni textos rotos. Son los primeros clics de `gramatica-usos`. Se han mirado
+   dos capturas; **no se ha mirado una con botones largos** («insistió en que»), aunque la prueba no detecta desbordes. **No se ha probado en un móvil de verdad.**
+5. **Tests**: los dos del bloque, 25/25 antes de empezar; `npm test`, **2950/2950** al terminar, con los cambios a medias de la reabierta de la 246 en
+   el árbol. No se ha abierto la portada en local: el catálogo no cambia.
+
+## Propuesta para Juan Luis: en qué semana entra cada ejercicio
+
+Siempre como «a elegir», nunca ★ este curso (lo decidió él el 1-12). **Las semanas son una propuesta**, y solo valen cuando el bloque esté
+publicado. También están en `docs/practicas-ortografia.md`, §5. No se ha tocado ni el panel ni el calendario.
+
+| Semana | A elegir | Por qué ahí |
+|---|---|---|
+| U8 · 3 | `['gramatica-usos', 1]` ¿Cómo se dice? | el más sencillo de ese bloque |
+| U8 · 4 | `['ortografia-textos', 3]` Pon las comas y los puntos | mismo tema que el ★; el vocativo y las frases seguidas sin punto son lo que más falla al escribir (252: 20 y 16 de 31 alumnos) |
+| U8 · 5 | `['gramatica-usos', 2]` Si tuviera… | sigue el orden del bloque |
+| U8 · 6 | `['ortografia-textos', 2]` Escríbela bien y `['gramatica-usos', 3]` ¿Que o de que? | después de los ★ de letras y tildes |
+| Junio · 1 | `['ortografia-textos', 1]` Caza la falta | repaso |
+| Junio · 2 | `['ortografia-textos', 4]` El mensaje y `['gramatica-usos', 4]` ¿Con preposición o sin ella? | repaso de todo, con el ★ del correo al profesor |
+
+**«Así se dice», como la ampliación**: el bloque entero, voluntario. Los niveles 1 de los ejercicios 1 y 2 sí valen para 1.º, pero el nivel sube con los
+puntos: no se puede ofrecer solo el 1. **Demasiado difíciles para ser ★ en 1.º**: los cuatro de «Así se dice» (los niveles 2 y 3 son de 2.º-3.º) y, con
+dudas, `ortografia-textos` 3, que no da pistas de cuántos signos faltan.
+
+## Hallazgos fuera de criterio
+
+- **Para la coordinadora**:
+  - La ficha 249 dice que el DPD da por incorrecto «deber de» de obligación, y la 2.ª edición lo admite. Hay que corregirla y añadir a
+    `docs/practicas-ortografia.md`, §6: deber / deber de, recordarse de, dar miedo (vergüenza, pena…) (de) que y, si se confirma, la coma tras «sin embargo».
+  - **`ortografia-puntuacion` ya está publicada** y da por mala «Sin embargo no pude ir.» (ej. 2, N2). El DPD no es uniforme («se recomienda» en «sin embargo»;
+    «se aísla con coma» en «coma2», § 2.2.4). El criterio tiene que ser el mismo en los dos bloques.
+  - Si el ej. 4 de «así se dice» no llega a 16 ítems por nivel sin forzar, hay que decidir si el bloque se queda en tres ejercicios.
+- En el ej. 4 de los textos, la corrección de un mensaje del nivel 3 ocupa más de una pantalla a 375 px: son cinco explicaciones seguidas. No es un fallo, pero
+  un alumno de doce años puede saltárselas.
+- `NOTAS.sabía` (textos) dice que saber lleva b «en todas sus formas: sabía, sabemos, supe». Está en el apartado C de la reabierta.
+
+## Qué sigue
+
+1. Reabiertas de la **247** (~40 min) y la **249** (~1 h), las dos ALTO, con carpetas disjuntas: pueden ir a la vez.
+2. Cuando se cierre alguna, se vuelve a reclamar la **251** para revisar lo reabierto y publicar, mejor con las dos cerradas. No puede ir a la vez que la 250 ni la 253
+   (`catalogo.js`).

@@ -111,6 +111,11 @@ semanales.
 - La portada enseña la sección desde ya: lo que publiques, los alumnos lo ven al momento.
 - La tabla del calendario de los apuntes (`comun/CALENDARIO-CURSO-2026-27.md`) **no se edita desde este reparto**.
 - Editar las tareas semanales del panel es de Juan Luis (o de la tarea del panel de cada unidad): aquí solo se propone.
+- **En «pon los signos», prueba otras puntuaciones, y también «ninguno»** (s-20261201T190112-c727461b): «Lucía cierra la ventana.» está bien sin coma, y
+  un complemento junto al corte («este mes», «toda la tarde») puede ir con cualquiera de las dos frases. Compruébalo con `compararSignos`.
+- **El DPD de memoria engaña: la 2.ª edición cambió cosas** («deber de» de obligación, admitido). Lee la entrada del verbo además de la regla
+  general (*dar(se)*, § 5: «me da miedo que / de que»). Cuando dos entradas no digan lo mismo (*acordar* y *queísmo*; *sin embargo* y *coma2*), el
+  ítem es dudoso. Si una voz da la página de presentación («tiene como fin dar respuesta…»), no es una entrada: prueba otra (*obstante*).
 
 ## Prohibido (propio de esta tarea)
 
