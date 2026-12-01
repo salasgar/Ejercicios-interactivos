@@ -2,7 +2,7 @@
 
 Actualizado: 2026-12-01 (alta de la coordinadora s-20261201T144803-356b7c13; encargo de Juan Luis del 1-12: «la sección de ortografía de los ejercicios interactivos debe seguir creciendo», con gramática y puntuación)
 Precondición: **245, 246 y 248 LISTAS** · **no en paralelo con nada que toque `catalogo.js`** (mira los reclamos vivos) · Disparo: MANUAL (sesión atendida) · **Sin plazo de aula**: cuanto antes se publique, antes pueden practicar por su cuenta desde la portada
-Duración esperada: 1 h (la primera pasada, 16 min; la segunda, unos 25; la tercera, si solo queda la 99, ~15; tiempo de sesión, no de persona; la 141 tardó ~35 min con dos bloques y la 196 ~25 min con tres; aquí se lee cada ítem) · Banda de modelo: ALTO · Encadenable con: 251 (después, si la 247 y la 249 están LISTAS)
+Duración esperada: 1 h (la primera pasada, 16 min; la segunda, unos 25; la tercera, solo la 99, 20 min, 10 de ellos esperando un candado; tiempo de sesión, no de persona; la 141 tardó ~35 min con dos bloques y la 196 ~25 min con tres; aquí se lee cada ítem) · Banda de modelo: ALTO · Encadenable con: 251 (después, si la 247 y la 249 están LISTAS)
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/250-publicar-ortografia-5/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
 Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/_comun/catalogo.js` (solo `disponible` de las filas 99 y 101), `docs/practicas-ortografia.md` (§5 y §7), `README.md` (filas), `tests/practicas-ortografia-comun.test.js` (solo la lista `PUBLICADOS`); y, solo para recortes de ≤ 5 ítems por bloque, `practicas/ortografia-verbos/logica.js` y `practicas/gramatica-concordancia/logica.js` (declarándolo)
 
@@ -123,6 +123,12 @@ semanales.
   con `ERR_SOCKET_NOT_CONNECTED`. No es un fallo de la práctica: sirve con `ThreadingHTTPServer` y `request_queue_size = 128`.
 - **Antes de abrir un Chrome sin ventana, mira si el puerto está libre** (`lsof -nP -iTCP:<puerto>`): otra sesión puede tener el mismo, y tu script se
   conectaría a su Chrome. Al cerrar, mata solo el tuyo (se reconoce por su `user-data-dir`) y cierra el WebSocket: si no, Node no termina.
+- **En macOS no hay `timeout`**: `timeout 600 node clics.mjs | tail` acaba en el acto con «command not found» y código 0 (lo tapa la tubería), y parece
+  que los clics han pasado. Lánzalos sin `timeout`, en segundo plano (s-20261201T233827-9f0ea872).
+- **El candado de Claude Code** (`.claude/sesiones/<id>.json`) de una sesión que ya cerró su reclamo puede seguir bloqueando el catálogo, el README y los
+  docs hasta 30 min después de su último cambio. No lo borres: mira su `archivos` y su hora, espera a que caduque y mientras redacta la ENTREGA.
+- **El guion del tablón toma por vivo un reclamo cuya línea de cierre empieza por «- »** («- 23:13:51Z CERRADA…», la 224 del 1-12): tras regenerar,
+  coteja las filas EN CURSO con su terminada y retócalas a mano, diciéndolo en la línea «Actualizado».
 
 ## Prohibido (propio de esta tarea)
 

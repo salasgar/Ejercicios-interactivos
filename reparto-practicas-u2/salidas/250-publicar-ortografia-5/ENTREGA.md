@@ -1,5 +1,44 @@
 # ENTREGA · Tarea 250 · Revisión de «Ortografía: los verbos» (99) y «Gramática: la concordancia» (101)
 
+## Tercera pasada (2-12-2026, s-20261201T233827-9f0ea872, Opus 5.5, esfuerzo Alto)
+
+Esta sección manda sobre las dos de abajo. **`ortografia-verbos` (99) está publicada** en el commit **7d8bb36b**.
+Con eso, los dos bloques de la tarea están publicados (la 101, en la segunda pasada) y la 250 queda **LISTA**.
+
+| Bloque | Veredicto | Por qué |
+|---|---|---|
+| `ortografia-verbos` | **Publicada**, sin quitar ningún ítem | La segunda reabierta de la 246 (commit 431ed302) arregla los 13 ítems del ej. 7 y el apartado C. Releídos los 51 ítems del 7, ninguno queda dudoso |
+| `gramatica-concordancia` | Ya publicada (segunda pasada) | No se ha vuelto a tocar |
+
+- **Ej. 7, los 51 ítems, uno a uno**, con el presente, el futuro y el imperfecto puestos. Todos tienen un marcador solo de pasado
+  (ayer, anoche, «el … pasado»). 42 tienen un límite de `LIMITES` que deja fuera el imperfecto («en diez minutos», «dos veces», «durante»,
+  «seguidas», «en cuanto»…). Tres aceptan el imperfecto en `validas`: *traía* y *traían*, de la reabierta, y *cabían*, como antes. Los seis de `SIN_LIMITE`
+  (*anduve*, *tuve*, *puso*, *cayó*, *hubo*, *yendo*) se han leído con el imperfecto y no lo admiten de forma natural. *Yendo* no choca con el
+  enunciado, que pide «la forma del verbo que falta», no «el pasado».
+- **Ej. 1-6**: desde la segunda pasada solo han cambiado cuatro explicaciones e introducciones («el pasado *dije, traje, conduje* y las demás formas
+  de ese pasado llevan j»; «*iba, íbamos…* (de ir)»). Son correctas y ya no dejan fuera *decía*, *traía* ni *fui*. Los 315 ítems no han cambiado.
+- **Sin cotejo nuevo del DPD**: no hay ningún caso nuevo. Valen los cotejos de la primera pasada.
+- **Recuentos finales** (1 / 2 / 3), 366 ítems: 18/18/19 · 18/20/18 · 18/19/18 · 18/17/17 · 20/20/19 · 13/13/12 · 17/17/17.
+
+**Clics**: Chrome sin ventana por CDP (guion de la 246 con `ThreadingHTTPServer`), 7 ejercicios × 3 niveles × 375 y 1100 px, con un acierto,
+un fallo y «No lo sé» **en cada combinación**: **42 de 42**, sin problemas (etiqueta de nivel, ningún ítem de nivel superior, botones, desbordes,
+feedback y errores de JavaScript). Se ha mirado una captura (ej. 7, nivel 3, 375 px, fallo: la buena en el hueco y la mala tachada). **No se ha
+probado en un móvil de verdad.** Chrome cerrado. **Portada en local**: salen los ocho publicados, con `ortografia-verbos`, y no los otros dos (100 y 102).
+**Tests**: el de los verbos, 27/27 antes de empezar; `npm test`, **2976/2976**.
+
+**Propuesta de semanas**: la de la primera pasada, aprobada por Juan Luis el 1-12, sin cambios (§5 de los docs). Desde hoy se pueden usar las
+de los verbos: U7 · 3 (ej. 5), U8 · 1 (ej. 1 y 2), U8 · 2 (ej. 3), U8 · 3 (ej. 4), U8 · 4 (ej. 6) y junio · 1 (ej. 7). El panel y el calendario no se han tocado.
+
+**Hallazgos fuera de criterio**
+- Como con la 101, `practicas/portada.js` no tiene descripción para la 99: en la portada sale solo el nombre. Lo tiene que dar de alta la coordinadora
+  (`hechos/notas/s-20261201T170204-2ca16377-portada-99-102.md`; los textos, al final de `salidas/245-base-ortografia-gramatica/ENTREGA.md`).
+- Ej. 7: «Ayer mi hermano _ dos tartas él solo en una hora» y «Ayer el sol _ el muñeco de nieve en dos horas» están en el límite del realismo,
+  pero son posibles (dos bizcochos al horno a la vez; un muñeco pequeño al sol). No se tocan.
+- Ej. 7: hay verbos poco naturales para un alumno de 12 años donde diría otro (*detuvo* el partido por *paró*, *obtuvo* la mejor nota por *sacó*).
+  Son correctos y están en los niveles 2 y 3, que es donde tocan.
+
+**Qué sigue**: nada de esta tarea. La 251 sigue esperando a la 247.
+
 ## Segunda pasada (2-12-2026, s-20261201T225608-c9188a09, Opus 5.5, esfuerzo Alto)
 
 Esta sección manda sobre la primera pasada, que está debajo. **`gramatica-concordancia` (101) está publicada** en el commit **aad20ea9**.
