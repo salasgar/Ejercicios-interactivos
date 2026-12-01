@@ -110,6 +110,17 @@ la que usa la coordinadora para dar de alta ejercicios nuevos o reabrir bloques.
 - Los códigos de prueba (AJJN y los de las cuentas de prueba) no son alumnos: fuera del recuento.
 - Los correos que un alumno escribe desde el móvil de su madre o su padre son de un adulto: si no está claro quién
   escribe, fuera.
+- (1-12, sesión de la 252) **También al revés**: hay padres y madres que escriben desde la cuenta del alumno. Mira quién
+  firma y quién habla, no solo la dirección. Y `alu.murciaeduca.es` incluye a Bachillerato: cruza con la lista de 1.º.
+- (1-12) Conector de Gmail: una búsqueda puede devolver 50 hilos y dejar el resto sin dar página siguiente (compara con
+  `resultCountEstimate` y parte las fechas). Un hilo completo con fotos puede ocupar miles de tokens por los
+  identificadores de los adjuntos; `MINIMAL` ocupa mucho menos, pero corta el texto hacia los 200 caracteres: dilo en los
+  límites. En tandas de 10: con unas 20 a la vez falló una («Too many concurrent requests»). Casi ningún hilo con adjunto
+  lleva texto del alumno.
+- (1-12) Fallos: cuenta primero con una agregación y filtra por `practica IN […]`: son 234 documentos, no la colección
+  entera. El registro no dice cuántos alumnos han hecho cada ejercicio: eso sale del progreso.
+- (1-12) El test de nombres usa `git ls-files`: un fichero sin versionar no se comprueba. Usa un índice temporal
+  (`GIT_INDEX_FILE`) o una copia limpia con `git add`, nunca el índice compartido.
 
 ## Prohibido (propio de esta tarea)
 

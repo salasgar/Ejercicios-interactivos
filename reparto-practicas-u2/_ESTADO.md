@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-01T17:16Z por s-20261201T170210-83298047 al cerrar la 252 (LISTA: diagnóstico de faltas con la app y los correos, sin nombres; npm test 2880/2880 en copia limpia de HEAD): **retoque de su fila y del registro**, no regeneración completa (la 245 tiene reclamo vivo en el árbol, de s-20261201T170204-2ca16377, aunque su fila diga aún PENDIENTE; la fila 253 sigue pendiente de regenerar, según la coordinadora). No desbloquea ninguna tarea.
+
 Actualizado 2026-12-01T14:51Z por s-20261201T144803-356b7c13 al dar de alta las tareas 245-253 (segunda ampliación de la ortografía, con gramática; coordinadora, no reclama): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-01T14:49:48Z por s-20261201T125334-cf9099a9 al cerrar la 229 (LISTA, segunda pasada: las cuatro del paquete 3 siguen publicadas y pasan barrido, cotejo de hoja 3, examen 3 y repasos 3-5 y finales, y clics 68/68; commit 6e2f899; npm test 2880/2880): **retoque de su fila y del registro**, no regeneración completa (la coordinadora está dando de alta las 245-252 en el árbol).
@@ -385,7 +387,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 249 | Bloque «Gramática: así se dice» (`gramatica-usos`, id 102, 3 ejercicios con tres niveles): formas y construcciones que no valen («me se», «más mejor», «fuistes», «la dije»), «si tuviera» y no «si tendría», y ¿que o de que? | tareas/tarea-249-gramatica-usos.md | **245 LISTA** (lee su ENTREGA) · Disparo: MANUAL (sesión atendida) · **Sin plazo de aula**; última en prioridad de las cuatro de contenido | 1 h | ALTO | — | reparto-practicas-u2/salidas/249-gramatica-usos/ | BLOQUEADA | espera a 245 |
 | 250 | Revisión con clics, **lectura de todos los ítems** y publicación de «Ortografía: los verbos» (`ortografia-verbos`, 99) y «Gramática: la concordancia» (`gramatica-concordancia`, 101); propuesta para Juan Luis de dónde entran sus ejercicios en las tareas semanales | tareas/tarea-250-publicar-ortografia-5.md | **245, 246 y 248 LISTAS** · **no en paralelo con nada que toque `catalogo.js`** (mira los reclamos vivos) · Disparo: MANUAL (sesión atendida) · **Sin plazo de… | 1 h | ALTO | 251 (después, si la 247 y la 249 están LISTAS) | reparto-practicas-u2/salidas/250-publicar-ortografia-5/ | BLOQUEADA | espera a 245, 246, 248 |
 | 251 | Revisión con clics, **lectura de todos los ítems** y publicación de «Ortografía: corrige el texto» (`ortografia-textos`, 100) y «Gramática: así se dice» (`gramatica-usos`, 102); propuesta para Juan Luis de dónde entran sus ejercicios en las tareas semanales | tareas/tarea-251-publicar-ortografia-6.md | **245, 247 y 249 LISTAS** · **250 LISTA o PARCIAL** (va antes por `catalogo.js` y los docs) · **no en paralelo con nada que toque `catalogo.js`** (mira los rec… | 1 h | ALTO | 250 (antes) | reparto-practicas-u2/salidas/251-publicar-ortografia-6/ | BLOQUEADA | espera a 245, 247, 249, 250 |
-| 252 | Diagnóstico: qué faltas de ortografía, gramática y puntuación cometen de verdad los alumnos (registro de fallos de las prácticas de ortografía y correos de alumnos desde el 23-10), sin nombres; y qué le falta a la sección para cubrirlas | tareas/tarea-252-diagnostico-faltas.md | ninguna (independiente de 245-251; si llega antes que la 247 o las publicaciones, la usan) · Disparo: MANUAL (sesión atendida) · **Sin plazo**; es más útil cua… | 1 h | ALTO | — | reparto-practicas-u2/salidas/252-diagnostico-faltas/ | EN CURSO | s-20261201T170210-83298047 · caduca 19:02Z (1-dic) |
+| 252 | Diagnóstico: qué faltas de ortografía, gramática y puntuación cometen de verdad los alumnos (registro de fallos de las prácticas de ortografía y correos de alumnos desde el 23-10), sin nombres; y qué le falta a la sección para cubrirlas | tareas/tarea-252-diagnostico-faltas.md | ninguna (independiente de 245-251; si llega antes que la 247 o las publicaciones, la usan) · Disparo: MANUAL (sesión atendida) · **Sin plazo**; es más útil cua… | 1 h | ALTO | — | reparto-practicas-u2/salidas/252-diagnostico-faltas/ | LISTA | terminada 17:16Z (1-dic) · sin commit de código |
 | 253 | Ejercicio 5 de «Ortografía: las letras» (`ortografia-letras`, id 65): «Dos veces b o v», las palabras más comunes con dos b, dos v o una de cada (vivir, beber, volver, verbo, bravo), con los dos huecos a la vez y los botones b / v debajo de cada uno | tareas/tarea-253-letras-dos-b-v.md | **245 LISTA** (lee su ENTREGA: la pieza `montarHuecos`) · **no en paralelo con nada que toque `catalogo.js`** ni `practicas/ortografia-letras/` (mira los recla… | 40 min | MEDIO | — | reparto-practicas-u2/salidas/253-letras-dos-b-v/ | BLOQUEADA | espera a 245 |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
@@ -413,12 +415,13 @@ Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las ficha
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (467), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (468), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 252 · 2026-12-01 17:16 · s-20261201T170210-83298047 · — · salidas/252-diagnostico-faltas/ENTREGA.md y, fuera de git, el fichero con nombres · de 17:02:10Z a 17:16Z (estimada 1 h)
 LISTA · tarea 229 · 2026-12-01 14:49 · s-20261201T125334-cf9099a9 · 6e2f899 · docs/practicas-unidad7.md (1 fichero, +3 −1). catalogo.js sin cambios: las cuat… · de 12:53:34Z a 14:49Z (estimada 1 h 30 min)
 LISTA · tarea 221 · 2026-12-01 12:44 · s-20261201T124240-c8425b34 · — · — · ≈ 10 min
 LISTA · tarea 224 · 2026-11-30 12:13 · s-20261130T121005-2daa3f07 · — · — · —
