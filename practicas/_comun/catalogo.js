@@ -88,7 +88,8 @@ export const CATALOGO = [
   //
   // `seccion` (opcional; desde el 2026-11-03, tarea 134): la práctica no sale en la sección de su
   // unidad sino en una sección propia de la portada (ver SECCIONES, más abajo). La ortografía son
-  // seis prácticas («bloques»): la 45, «lo más frecuente», y las 64-68, una por tema. Son bloques
+  // diez prácticas («bloques»): la 45, «lo más frecuente», las 64-68, una por tema, y desde el
+  // 2026-12-01 las 99-102 (verbos, textos y las dos de gramática). Son bloques
   // separados y no ejercicios nuevos de la 45 porque el progreso se guarda por posición y las
   // tareas citan `['ortografia', n]`: en una práctica, lo nuevo solo podría ir al final.
   { id: 45, slug: 'ortografia', ruta: 'ortografia/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Ortografía: lo más frecuente', en: 'Spanish spelling: the most frequent slips' }, nEjercicios: 11, disponible: true },
@@ -99,6 +100,13 @@ export const CATALOGO = [
   { id: 66, slug: 'ortografia-puntuacion', ruta: 'ortografia-puntuacion/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Ortografía: puntuación y mayúsculas', en: 'Spanish spelling: punctuation and capitals' }, nEjercicios: 4, disponible: true },
   { id: 67, slug: 'ortografia-palabras', ruta: 'ortografia-palabras/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Ortografía: palabras que se confunden', en: 'Spanish spelling: confusable words' }, nEjercicios: 3, disponible: true },
   { id: 68, slug: 'ortografia-ampliacion', ruta: 'ortografia-ampliacion/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Ortografía: ampliación', en: 'Spanish spelling: going further' }, nEjercicios: 4, disponible: true },
+  // La segunda ampliación, con gramática (PU2, tareas 246-249; filas y esqueletos puestos por la 245 el
+  // 2026-12-01). La gramática va en bloques propios (`gramatica-*`) de la misma sección. Las publican
+  // la 250 (99 y 101) y la 251 (100 y 102).
+  { id: 99, slug: 'ortografia-verbos', ruta: 'ortografia-verbos/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Ortografía: los verbos', en: 'Spanish spelling: verbs' }, nEjercicios: 7, disponible: false },
+  { id: 100, slug: 'ortografia-textos', ruta: 'ortografia-textos/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Ortografía: corrige el texto', en: 'Spanish spelling: fix the text' }, nEjercicios: 4, disponible: false },
+  { id: 101, slug: 'gramatica-concordancia', ruta: 'gramatica-concordancia/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Gramática: la concordancia', en: 'Spanish grammar: agreement' }, nEjercicios: 4, disponible: false },
+  { id: 102, slug: 'gramatica-usos', ruta: 'gramatica-usos/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Gramática: así se dice', en: 'Spanish grammar: say it right' }, nEjercicios: 3, disponible: false },
   // Unidad 4, Fractions (PU2, tareas 99-108; filas puestas por la 98 el 2026-10-26, con un esqueleto en
   // cada carpeta). Cada una pone su `disponible: true` cuando la publique su tarea de la semana (109-111).
   { id: 47, slug: 'que-fraccion', ruta: 'que-fraccion/', unidad: 4, nombre: { es: '¿Qué fracción es?', en: 'What fraction is it?' }, nEjercicios: 4, disponible: true },
@@ -181,10 +189,11 @@ export const UNIDADES = [
 /**
  * Las secciones de la portada que no son una unidad (las prácticas con `seccion`). Salen debajo
  * de la unidad actual, plegadas: el alumno llega a sus ejercicios por la tarea semanal, y la
- * sección es para practicar por su cuenta.
+ * sección es para practicar por su cuenta. El `id` no se cambia (los navegadores lo guardan para
+ * recordar si el alumno la dejó abierta); el título, «Ortografía y gramática» desde el 2026-12-01.
  */
 export const SECCIONES = [
-  { id: 'ortografia', titulo: { es: 'Ortografía', en: 'Spanish spelling' } },
+  { id: 'ortografia', titulo: { es: 'Ortografía y gramática', en: 'Spanish spelling and grammar' } },
 ];
 
 /** La unidad actual el día `hoy` ('AAAA-MM-DD'): la última cuyo `desde` ya ha llegado (o la primera, antes de empezar el curso). */

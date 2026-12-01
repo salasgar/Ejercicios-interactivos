@@ -58,6 +58,8 @@ test('catálogo: los ids y los slugs fijados por el reparto, sin repetir', () =>
     // Ortografía en bloques (tarea 134): sección propia de la portada.
     [64, 'ortografia-tildes', 4], [65, 'ortografia-letras', 4], [66, 'ortografia-puntuacion', 4],
     [67, 'ortografia-palabras', 3], [68, 'ortografia-ampliacion', 4],
+    // Segunda ampliación, con gramática (tarea 245).
+    [99, 'ortografia-verbos', 7], [100, 'ortografia-textos', 4], [101, 'gramatica-concordancia', 4], [102, 'gramatica-usos', 3],
     // Unidad 4 (tarea 98).
     [47, 'que-fraccion', 4], [48, 'equivalentes', 4], [49, 'simplifica', 3], [50, 'compara', 4], [51, 'fraccion-de', 4],
     [52, 'suma-resta', 5], [53, 'multiplica-divide', 5], [54, 'combinadas-fracciones', 3], [81, 'coloca-fracciones', 3], [55, 'errores4', 3], [56, 'leelo4', 4],

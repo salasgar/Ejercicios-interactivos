@@ -276,14 +276,23 @@ destreza cubre: [docs/practicas-unidad4.md](docs/practicas-unidad4.md).
 Cada semana tiene su tarea de revisión y publicación (tareas 109-111 del reparto), que deja
 la propuesta de la tarea de la app de esa semana.
 
-## Ortografía (`practicas/`, sección propia)
+## Ortografía y gramática (`practicas/`, sección propia)
 
-La ortografía española tiene su propia sección en la portada, «Ortografía», con seis
-bloques: `ortografia` (id 45, «lo más frecuente») y `ortografia-tildes`, `-letras`,
-`-puntuacion`, `-palabras` y `-ampliacion` (ids 64-68). Publicados: la 45 y, desde el
-9-11-2026, `ortografia-letras` (65) y `ortografia-puntuacion` (66), y desde el 14-11-2026,
-`ortografia-tildes` (64), `ortografia-palabras` (67) y `ortografia-ampliacion` (68, nunca ★: va
-entre los «a elegir» de la U8): los seis. Cada ejercicio
+La ortografía y la gramática del español tienen su propia sección en la portada, «Ortografía
+y gramática», con diez bloques. Seis están publicados: `ortografia` (id 45, «lo más
+frecuente») y, desde el 9-11-2026, `ortografia-letras` (65) y `ortografia-puntuacion` (66), y
+desde el 14-11-2026, `ortografia-tildes` (64), `ortografia-palabras` (67) y
+`ortografia-ampliacion` (68, nunca ★: va entre los «a elegir» de la U8). Los otros cuatro,
+desde el 1-12-2026, están en construcción y no salen en la portada:
+
+| id | Bloque | Nombre | Ejercicios | Estado |
+|---|---|---|---|---|
+| 99 | `ortografia-verbos` | Ortografía: los verbos | 7 | en construcción |
+| 100 | `ortografia-textos` | Ortografía: corrige el texto | 4 | en construcción |
+| 101 | `gramatica-concordancia` | Gramática: la concordancia | 4 | en construcción |
+| 102 | `gramatica-usos` | Gramática: así se dice | 3 | en construcción |
+
+Cada ejercicio
 de un bloque tiene tres niveles que se eligen según cómo vaya el alumno
 (`practicas/_comun/nivel.js`), y los bloques comparten sus piezas
 (`practicas/_comun/ortografia.js`). Qué hay, los niveles y cómo se escribe un ejercicio:

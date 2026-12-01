@@ -1,4 +1,4 @@
-# La ortografía en la app (`practicas/`, sección «Ortografía»)
+# La ortografía y la gramática en la app (`practicas/`, sección «Ortografía y gramática»)
 
 Empezado el 2026-11-03 y terminado el 2026-11-05 por la tarea 134 del reparto PU2
 (`reparto-practicas-u2/`), que deja la base: el catálogo, la sección de la portada, los
@@ -8,13 +8,22 @@ el §7) y la 143 pone niveles a la práctica de siempre. La base común, el pane
 códigos son los de la unidad 2: están en [practicas-unidad2.md](practicas-unidad2.md).
 
 Las decisiones de diseño, con su porqué, están en `reparto-practicas-u2/proyecto.md`,
-«Tareas 134-143» (preguntas de Juan Luis del 3-11). Aquí se resumen.
+«Tareas 134-143» (preguntas de Juan Luis del 3-11) y «Alta del 1-12: tareas 245-253» (la
+segunda ampliación, con gramática). Aquí se resumen.
+
+La **segunda ampliación** (encargo de Juan Luis del 1-12-2026) la empieza la tarea 245, que
+deja cuatro bloques nuevos (esqueletos), el título nuevo de la sección y tres piezas comunes.
+Los bloques los escriben las tareas 246-249, los publican la 250 y la 251, y la 253 añade un
+ejercicio a `ortografia-letras`.
 
 ## 1. Qué es la sección
 
 La ortografía española no es de Matemáticas, pero lleva un ejercicio ★ en cada tarea
 semanal desde la unidad 3. Desde la tarea 134 tiene **una sección propia en la portada**,
-«Ortografía» (*Spanish spelling* en inglés), con seis prácticas («bloques»):
+«Ortografía y gramática» (*Spanish spelling and grammar* en inglés; hasta el 1-12-2026 se
+titulaba «Ortografía»), con diez prácticas («bloques»): seis publicadas y cuatro en
+construcción (99-102). El id de la sección sigue siendo `ortografia`, porque los navegadores
+de los alumnos lo guardan para recordar si la abrieron.
 
 | id | `slug` | Bloque | Ejercicios (de más fácil a más difícil) | Tarea |
 |---|---|---|---|---|
@@ -24,8 +33,19 @@ semanal desde la unidad 3. Desde la tarea 134 tiene **una sección propia en la 
 | 66 | `ortografia-puntuacion` | Ortografía: puntuación y mayúsculas | 1 mayúsculas · 2 el punto y la coma · 3 dos puntos, puntos suspensivos y el saludo · 4 el correo al profesor | 137 |
 | 67 | `ortografia-palabras` | Ortografía: palabras que se confunden | 1 ¿junto o separado? · 2 suenan igual, se escriben distinto · 3 números y símbolos | 138 |
 | 68 | `ortografia-ampliacion` | Ortografía: ampliación (más allá de 1.º; nunca ★) | 1 porque, por qué, porqué, por que · 2 formas verbales · 3 siglas, abreviaturas y prefijos · 4 puntuación avanzada | 139 |
+| 99 | `ortografia-verbos` | Ortografía: los verbos (en construcción) | 1 ¿-bir o -vir? · 2 -aba, iba, tuve · 3 g o j en los verbos · 4 la letra que cambia · 5 la tilde de los verbos · 6 ¿cuál es la forma? (cuatro botones) · 7 escribe el verbo (teclear) | 246 |
+| 100 | `ortografia-textos` | Ortografía: corrige el texto (en construcción) | 1 caza la falta · 2 escríbela bien (teclear) · 3 pon las comas y los puntos · 4 el mensaje | 247 |
+| 101 | `gramatica-concordancia` | Gramática: la concordancia (en construcción) | 1 el sujeto y el verbo · 2 el, la y los adjetivos · 3 cuando el sujeto se esconde · 4 la frase de respuesta (de un problema de Matemáticas) | 248 |
+| 102 | `gramatica-usos` | Gramática: así se dice (en construcción) | 1 ¿cómo se dice? · 2 si tuviera… · 3 ¿que o de que? | 249 |
 
-En el catálogo (`practicas/_comun/catalogo.js`) las seis llevan `unidad: 3`,
+**Por qué entra ahora la gramática**: el 3-11 se dejó fuera a propósito; el 1-12-2026 Juan
+Luis pidió trabajar también la gramática y los signos de puntuación, con un ejercicio «para
+trabajar los errores típicos de concordancia». Va en bloques propios (`gramatica-*`), en la
+misma sección, y solo con errores que el Diccionario panhispánico de dudas da por incorrectos
+sin matices (la lista de lo que nunca es distractor, en el §6). En los bloques `ortografia-*`
+sigue sin haber gramática.
+
+En el catálogo (`practicas/_comun/catalogo.js`) las diez llevan `unidad: 3`,
 `transversal: true` y `seccion: 'ortografia'`:
 
 - `seccion` saca la práctica de la sección de su unidad y la pone en la suya
@@ -46,8 +66,9 @@ tocan carpetas disjuntas. La 45 no cambia de slug, id, orden ni número de ejerc
 solo de nombre.
 
 Todas van **solo en español** (`idioma: 'es'` en `arrancar`); el `nombre` y el `detalle`
-de cada ejercicio van en `{ es, en }`, con el inglés empezando por «Spanish spelling: …»,
-porque los usan la portada y la tarea semanal.
+de cada ejercicio van en `{ es, en }`, con el inglés empezando por «Spanish spelling: …»
+(«Spanish grammar: …» en los bloques `gramatica-*`), porque los usan la portada y la tarea
+semanal.
 
 ## 2. Los niveles
 
@@ -126,6 +147,25 @@ texto o una función de lo que contestó el alumno; `etiqueta` (opcional) es el 
 | `montarElegir(contenedor, api, { instruccion, contexto, pregunta, opciones, buena, explicacion, idError })` | «¿Cuál está bien escrita?», «¿Qué frase dice esto?» | `opciones`: `[{ k, texto }]` ya barajadas (`barajarOpciones`), o `[{ k, html }]`; `buena` es una `k` |
 | `montarTocar(contenedor, api, { piezas, buenas, multiple, ninguna, unidas, explicacion, idError })` | Tocar sílabas, palabras o letras | `buenas`: índices (`[]` si es «Ninguna»); `multiple: true` añade «Comprobar» y acierta solo si coincide el conjunto; `unidas: true`, como una palabra partida (la-piz) |
 | `montarDosPasos(contenedor, api, { paso1, paso2, etiqueta })` | Primero tocar y, si se acierta, elegir | Si el primero falla, el ítem termina con su explicación; lo usa «La sílaba tónica» |
+| `montarEscribir(contenedor, api, { antes, mala, despues, pista, buena, validas, explicacion, idError })` | Teclear la palabra | Con `mala`, sale subrayada en rojo y se escribe bien; sin ella, la frase lleva un hueco y `pista` (el infinitivo) sale entre paréntesis. Acierta si lo escrito es exactamente `buena` o una de `validas` (cuentan tildes y mayúsculas; los espacios de sobra, no). Intro comprueba; vacío no se comprueba |
+| `montarPuntuar(contenedor, api, { palabras, signos, tipo, explicacion, idError })` | Tocar dónde van las comas o los puntos | `palabras`: el texto partido, sin los signos que hay que poner y con los demás pegados (también el punto final); `signos`: `{ índice: ',' }` o `{ índice: '.' }`, detrás de qué palabra. Un solo tipo por ítem; si no falta ninguno, `signos: {}` y `tipo`. Con puntos, la palabra siguiente se pone en mayúscula sola |
+| `montarHuecos(contenedor, api, { partes, huecos, explicacion, idError })` | Varios huecos a la vez, cada uno con sus botones debajo | `partes`: los trozos entre huecos (uno más que huecos); `huecos`: `[{ opciones, buena }]`. «Comprobar» se activa con todos rellenos. Una palabra no se parte entre dos renglones |
+
+**El `error` de las tres últimas** (tarea 245):
+
+| Pieza | Automático | Qué hace tu `idError` |
+|---|---|---|
+| `montarEscribir` | `sin-cambiar` (dejó la mala), `solo-falta-tilde`, `tilde-de-mas` (también si está en otra letra), `solo-mayuscula` | Si es un texto, se usa para las demás faltas. Si es una función de lo escrito, manda ella; cuando no devuelve nada, queda el automático. Sin nada, `otra` |
+| `montarPuntuar` | `falta-coma`, `sobra-coma`, `falta-y-sobra-coma` (y lo mismo con `-punto`) | Texto o función de los índices marcados: manda; si no devuelve nada, el automático |
+| `montarHuecos` | `hueco-1`, `hueco-2`… si falla uno solo; `varios-huecos` si fallan más | Texto o función de lo puesto en cada hueco: manda; si no devuelve nada, el automático |
+
+La corrección es pura y se exporta para los tests de cada bloque: `compararEscrito(escrito,
+{ buena, validas, mala })` y `compararHuecos(puestas, huecos)` devuelven `{ acierto, …,
+error }`, y `compararSignos(marcados, signos, tipo)`, además, `faltan` y `sobran`.
+`validarSignos({ palabras, signos, tipo })` lanza un error si un ítem de puntuar no se podría
+acertar (dos tipos de signo, un índice sin hueco, sin signos ni `tipo`): pásale **todo** el
+banco en el test. A la `explicacion` de `montarEscribir`, que es HTML, lo escrito le llega ya
+escapado.
 
 Las piezas ponen sus estilos en la página la primera vez (`ESTILOS`): el `estilos.css` de
 cada bloque es solo para lo propio. `TXO` tiene los textos comunes («¿Qué palabra va en el
@@ -186,11 +226,17 @@ texto literal de los decretos no se consultó.
 | Formas verbales que se escriben mal | ampliación 2 | impersonales de haber |
 | Siglas, abreviaturas, prefijos | ampliación 3 | guion ante mayúscula o cifra, currículums |
 | Punto y coma, raya, comillas, paréntesis | ampliación 4 | inciso del narrador, dos puntos frente a punto y coma |
+| Letras y tildes que dependen de conjugar (en construcción) | verbos 1-5 | verbos menos frecuentes y derivados |
+| La forma verbal, entre cuatro o tecleada (en construcción) | verbos 6 y 7 | irregulares difíciles |
+| Encontrar la falta y escribirla bien; corregir un mensaje entero (en construcción) | textos 1, 2 y 4 | faltas finas, palabras cultas y del vocabulario de Matemáticas |
+| Poner las comas y los puntos de un texto (en construcción) | textos 3 | textos de dos o tres frases sin puntos, comas de varios tipos |
+| Concordancia: sujeto y verbo; artículo, nombre y adjetivo; sujeto detrás del verbo; la frase de respuesta de un problema (en construcción) | concordancia 1-4 | sujetos largos, impersonales de haber y hacer, respuestas de dos apartados |
+| Usos: «me se», «más mejor», «fuistes»; «si tendría»; dequeísmo y queísmo (en construcción) | usos 1-3 | casi todo el bloque es de 2.º-3.º |
 
-**Fuera**: la gramática (leísmo, dequeísmo, concordancia, «si tendría»), salvo las
-impersonales de haber en la ampliación; la separación silábica a final de línea; los
-extranjerismos y los latinismos. Lo que se quiera añadir es un ejercicio más al final del
-bloque que toque, no un bloque nuevo.
+**Fuera**: el leísmo fino; la separación silábica a final de línea; los extranjerismos y los
+latinismos. La concordancia, «si tendría» y el dequeísmo, que estaban fuera, entran desde el
+1-12-2026, pero solo en los bloques `gramatica-*` (§1). Lo que se quiera añadir a un bloque
+que ya existe es un ejercicio más al final.
 
 ## 5. Plan de ★ semanales (propuesta)
 
@@ -263,6 +309,29 @@ no se consigue, la frase se descarta o va como «¿qué frase dice esto?».
 Las dudas se resuelven en `dle.rae.es`, el Diccionario panhispánico de dudas
 (`rae.es/dpd/`) y `fundeu.es`: lo que la RAE admita de dos maneras, fuera; lo dudoso, fuera;
 lo que un libro de texto viejo diga distinto que la Ortografía de 2010, fuera.
+
+### Gramática: lo que nunca es distractor
+
+Para los bloques `gramatica-*`: dos construcciones que la norma admite, variantes regionales,
+o recomendación y no regla. La lista con todos los ejemplos está en las fichas 248 y 249 del
+reparto, y cada bloque la copia a su test como lista negra. En resumen:
+
+- colectivos y cuantificadores con «de» + plural (la mayoría de, un grupo de, el 20 % de, la
+  mitad de)
+- sujetos coordinados con «o», «ni… ni», «junto con», y «tú y Ana vais / van»
+- verbo copulativo entre singular y plural (el perímetro es / son 12 cm)
+- género vacilante (el / la mar, azúcar, sartén) y «un aula / una aula»
+- colores en aposición (camisetas naranja / naranjas)
+- decimales y cero con unidad (1,5 litros / litro)
+- pasiva refleja (se vende / se venden pisos)
+- «le» por «les», salvo condena clara del DPD
+- leísmo de persona masculino singular (a Luis le vi)
+- -ra / -se (tuviera / tuviese)
+- «que» / «de que» con doble régimen (advertir, avisar, informar, dudar, antes de que / antes
+  que, después de que / después que, con tal de que / con tal que)
+- por tanto / por lo tanto, distinto de / distinto a, «a por», y «más mayor» cuando quiere
+  decir «de más edad»
+- todo lo que el DPD «recomiende» o «desaconseje» sin darlo por incorrecto
 
 ## 7. Qué hay publicado
 
