@@ -346,7 +346,6 @@ export const ESCONDIDO = [
     ['Se me _ las gafas al suelo.', 'cayeron', 'cayó', 'las gafas', '¿Qué se cayó? Las gafas.'],
     ['Se nos _ las galletas del desayuno.', 'acabaron', 'acabó', 'las galletas del desayuno', '¿Qué se acabó? Las galletas.'],
     ['¿Cuánto _ estas zapatillas?', 'cuestan', 'cuesta', 'estas zapatillas', '¿Qué cuesta? Estas zapatillas.'],
-    ['¿A qué hora _ los partidos del domingo?', 'empiezan', 'empieza', 'los partidos del domingo', '¿Qué empieza? Los partidos.'],
     ['¿Dónde _ las tijeras de la clase?', 'están', 'está', 'las tijeras de la clase', '¿Qué está? Las tijeras.'],
     ['¿Cuándo _ las notas de la evaluación?', 'salen', 'sale', 'las notas de la evaluación', '¿Qué sale? Las notas.'],
     ['Ya _ las dos y media.', 'son', 'es', 'las dos y media', 'Las horas van en plural, salvo la una: son las dos.'],

@@ -279,17 +279,18 @@ la propuesta de la tarea de la app de esa semana.
 ## Ortografía y gramática (`practicas/`, sección propia)
 
 La ortografía y la gramática del español tienen su propia sección en la portada, «Ortografía
-y gramática», con diez bloques. Seis están publicados: `ortografia` (id 45, «lo más
+y gramática», con diez bloques. Siete están publicados: `ortografia` (id 45, «lo más
 frecuente») y, desde el 9-11-2026, `ortografia-letras` (65; con seis ejercicios desde el 1-12-2026: el 5, «Dos veces b o v», y el 6, «a, ha, ah») y `ortografia-puntuacion` (66), y
 desde el 14-11-2026, `ortografia-tildes` (64), `ortografia-palabras` (67) y
-`ortografia-ampliacion` (68, nunca ★: va entre los «a elegir» de la U8). Los otros cuatro,
-desde el 1-12-2026, están en construcción y no salen en la portada:
+`ortografia-ampliacion` (68, nunca ★: va entre los «a elegir» de la U8). Y desde el
+2-12-2026, `gramatica-concordancia` (101), el primero de los cuatro que se crearon el
+1-12-2026; los otros tres están en construcción y no salen en la portada:
 
 | id | Bloque | Nombre | Ejercicios | Estado |
 |---|---|---|---|---|
 | 99 | `ortografia-verbos` | Ortografía: los verbos | 7 | en construcción |
 | 100 | `ortografia-textos` | Ortografía: corrige el texto | 4 | en construcción |
-| 101 | `gramatica-concordancia` | Gramática: la concordancia | 4 | en construcción |
+| 101 | `gramatica-concordancia` | Gramática: la concordancia | 4 | publicado (2-12-2026) |
 | 102 | `gramatica-usos` | Gramática: así se dice | 4 | en construcción |
 
 Cada ejercicio
