@@ -499,3 +499,241 @@ export function generadorDe(banco, forzado = nivelForzado) {
     return { i: banco.indexOf(item), nivel: actual, orden: rng.barajar(item.opciones) };
   };
 }
+
+/** Como `generadorDe`, sin barajar: los ejercicios 5 y 6 llevan los botones siempre en el mismo orden. Ítem: { i, nivel }. */
+export function generadorFijo(banco, forzado = nivelForzado) {
+  return (rng, sesion) => {
+    const { item, actual } = elegirDeNivel(rng, banco, sesion, { forzado: forzado() });
+    return { i: banco.indexOf(item), nivel: actual };
+  };
+}
+
+// --- Ejercicio 5: dos veces b o v (tarea 253, 2026-12-01) -------------------------------------
+//
+// La palabra sale con un hueco en cada b y cada v («_i_ir») y debajo de cada hueco sus botones b / v.
+// Cuidado al añadir palabras (lo comprueba el test, pero el significado hay que leerlo):
+//   - Todas las b y v de la palabra son huecos, y hay al menos dos.
+//   - Con otras letras en los huecos no puede salir otra palabra que exista (va sin frase):
+//     nada de bobina / bovina, bacilo / vacilo, baca / vaca… (PAREJAS_BV, en el test).
+//   - Ninguna palabra del banco BV del ejercicio 2.
+//   - La explicación dice la regla de cada letra cuando la hay y, si no, «hay que recordarla».
+
+// nivel|palabra con los huecos|letras de los huecos, en orden|explicación ({p}: la palabra, en negrita)
+const LINEAS_DOS_BV = [
+  // Nivel 1: las de todos los días
+  '1|_e_er|bb|{p} lleva <b>b</b> las dos veces, y toda su familia también: bebida, bebedero. Hay que recordarla.',
+  '1|_ar_a|bb|{p} lleva <b>b</b> las dos veces y no sigue ninguna regla: hay que recordarla, y con ella su familia (barbilla, barbero).',
+  '1|_om_illa|bb|{p}: la segunda <b>b</b> va detrás de m, y detrás de m nunca va v (no existe «mv»). La primera, como en «bomba», hay que recordarla.',
+  '1|_om_ero|bb|{p} viene de «bomba»: la segunda <b>b</b> va detrás de m, y detrás de m nunca va v (no existe «mv»). La primera, como en «bomba», hay que recordarla.',
+  '1|_i_lioteca|bb|{p} empieza por <b>biblio-</b> («libro»), que se escribe siempre con b. Además, la segunda va delante de l, y delante de l siempre va b (no existe «vl»).',
+  '1|_ra_o|bv|{p}: la primera va delante de r, y delante de r siempre va <b>b</b> (no existe «vr»). La segunda es <b>v</b> porque acaba en <b>-avo</b>, como octavo o esclavo.',
+  '1|_ien_enido|bv|{p} empieza por <b>bien-</b>, con b. Y la segunda va detrás de n, y detrás de n siempre va <b>v</b> (nunca «nb»).',
+  '1|o_ser_ar|bv|{p}: la <b>b</b> va delante de otra consonante (la s), y delante de consonante se escribe b (obtener, objeto). La <b>v</b> es la de conservar y reservar, que acaban igual, en -servar.',
+  '1|o_jeti_o|bv|{p}: la <b>b</b> va delante de otra consonante (la j), y delante de consonante se escribe b (obtener, objeto). La <b>v</b>, porque acaba en <b>-ivo</b>, como activo o positivo.',
+  '1|_er_o|vb|{p} no sigue ninguna regla: hay que recordarla. Ayuda su familia, que lleva <b>v</b> y <b>b</b> en el mismo orden: verbal, adverbio, proverbio.',
+  '1|_oca_ulario|vb|{p} es de la familia de «voz» y «vocal», que llevan <b>v</b>. La <b>b</b> no sigue ninguna regla: hay que recordarla.',
+  '1|_í_ora|vb|{p}: las palabras acabadas en -ívora llevan v (carnívora, herbívora), y víbora es la excepción: acaba con <b>b</b>. La <b>v</b> del principio hay que recordarla.',
+  '1|_i_rar|vb|{p}: la <b>b</b> va delante de r, y delante de r siempre va b (no existe «vr»). La <b>v</b> del principio no sigue ninguna regla: hay que recordarla (vibración, de su familia, también).',
+  '1|_i_ir|vv|{p} lleva <b>v</b> las dos veces. La segunda, porque es una de las tres excepciones de los verbos en -bir (con hervir y servir); la primera, como en toda su familia: vida, vivo, vivienda.',
+  '1|_ol_er|vv|{p}: los verbos acabados en <b>-olver</b> se escriben con v (volver, resolver, devolver). La primera <b>v</b>, como en toda su familia (vuelta, vuelvo), hay que recordarla.',
+  '1|_i_ienda|vv|{p} es de la familia de «vivir», que lleva <b>v</b> las dos veces: vivienda también.',
+  '1|en_ol_er|vv|{p}: la primera va detrás de n, y detrás de n siempre va <b>v</b> (nunca «nb»). La segunda, porque los verbos acabados en <b>-olver</b> se escriben con v (volver, resolver).',
+  '1|de_ol_er|vv|{p} es «volver» con de- delante: los verbos acabados en <b>-olver</b> se escriben con v, y la primera v, como en «volver», hay que recordarla.',
+  // Nivel 2: el resto de uso en 1.º
+  '2|_e_é|bb|{p} lleva <b>b</b> las dos veces: hay que recordarla.',
+  '2|_i_erón|bb|{p} lleva <b>b</b> las dos veces y no sigue ninguna regla: hay que recordarla.',
+  '2|_am_ú|bb|{p}: la segunda <b>b</b> va detrás de m, y detrás de m nunca va v (no existe «mv»). La primera no sigue ninguna regla: hay que recordarla.',
+  '2|_ár_aro|bb|{p} lleva <b>b</b> las dos veces y no sigue ninguna regla: hay que recordarla.',
+  '2|_a_osa|bb|{p} es de la familia de «baba», que lleva <b>b</b> las dos veces: babosa también.',
+  '2|_ó_eda|bv|{p} no sigue ninguna regla: hay que recordarla. Primero <b>b</b> y después <b>v</b>.',
+  '2|a_re_iar|bv|{p} viene de «breve»: la <b>b</b> va delante de r (no existe «vr»), y la <b>v</b> es la de breve, que acaba en <b>-eve</b>, como el adjetivo leve.',
+  '2|a_sol_er|bv|{p}: la <b>b</b> va delante de otra consonante (la s), y delante de consonante se escribe b. La <b>v</b>, porque los verbos acabados en <b>-olver</b> se escriben con v (volver, resolver).',
+  '2|a_usi_o|bv|{p} es de la familia de «abuso», que lleva <b>b</b> y hay que recordarla. La <b>v</b>, porque acaba en <b>-ivo</b>, como activo o positivo.',
+  '2|_aria_le|vb|{p}: acaba en <b>-ble</b>, y las palabras acabadas en -ble se escriben con b (amable, posible). La <b>v</b> del principio no sigue ninguna regla: hay que recordarla (variar, de su familia, también).',
+  '2|in_isi_le|vb|{p}: la primera va detrás de n, y detrás de n siempre va <b>v</b> (nunca «nb»). La segunda, porque acaba en <b>-ble</b>, y las palabras acabadas en -ble se escriben con b (amable, posible).',
+  '2|_erte_rado|vb|{p} es de la familia de «vértebra»: la <b>b</b> va delante de r, y delante de r siempre va b (no existe «vr»). La <b>v</b> del principio no sigue ninguna regla: hay que recordarla.',
+  '2|_estí_ulo|vb|{p} no sigue ninguna regla: hay que recordarla. Primero <b>v</b> y después <b>b</b>.',
+  '2|_i_ero|vv|{p} es de la familia de «vivir» y «vivo», que llevan <b>v</b> las dos veces: vivero también.',
+  '2|_ai_én|vv|{p} viene de «va y ven»: dos formas de los verbos ir (va) y venir (ven), que llevan <b>v</b>.',
+  '2|_ál_ula|vv|{p} lleva <b>v</b> las dos veces y no sigue ninguna regla: hay que recordarla.',
+  '2|con_i_encia|vv|{p} es de la familia de «vivir»: la primera va detrás de n, y detrás de n siempre va <b>v</b> (nunca «nb»); la segunda, como en vivir.',
+  '2|_re_edad|bv|{p} viene de «breve»: la <b>b</b> va delante de r (no existe «vr»), y la <b>v</b> es la de breve, que acaba en <b>-eve</b>, como el adjetivo leve.',
+  // Nivel 3: más allá de 1.º
+  '3|_ila_ial|bb|{p} empieza por el prefijo <b>bi-</b> («dos»), con b: se pronuncia con los dos labios. La segunda <b>b</b> es la de «labio».',
+  '3|_í_lico|bb|{p}, como «Biblia» y «biblioteca», empieza por bibl- y lleva <b>b</b> las dos veces: delante de l siempre va b (no existe «vl»), y la primera, como en toda su familia.',
+  '3|im_orra_le|bb|{p}: la primera <b>b</b> va detrás de m, y detrás de m nunca va v (no existe «mv»). La segunda, porque acaba en <b>-ble</b>, como amable o posible.',
+  '3|_a_or|bb|{p} (el lado izquierdo de un barco) lleva <b>b</b> las dos veces y no sigue ninguna regla: hay que recordarla.',
+  '3|su__ención|bv|{p} es «sub-» + la familia de «venir»: el prefijo <b>sub-</b> («debajo») se escribe con b, y venir, con <b>v</b>.',
+  '3|_ené_olo|bv|{p} empieza por <b>bene-</b> («bien»), con b. La <b>v</b> no sigue ninguna regla: hay que recordarla.',
+  '3|su_junti_o|bv|{p}: el prefijo <b>sub-</b> se escribe con b. La <b>v</b>, porque acaba en <b>-ivo</b>, como activo o positivo.',
+  '3|atri_uti_o|bv|{p} es de la familia de «atribuir», y los verbos acabados en <b>-buir</b> se escriben con b. La <b>v</b>, porque acaba en <b>-ivo</b>, como activo o positivo.',
+  '3|_er_ena|vb|{p} (la fiesta popular, o la planta) no sigue ninguna regla: hay que recordarla. Primero <b>v</b> y después <b>b</b>.',
+  '3|_islum_rar|vb|{p}: la <b>b</b> va detrás de m y delante de r, y en los dos casos se escribe b (no existen «mv» ni «vr»). La <b>v</b> del principio no sigue ninguna regla: hay que recordarla.',
+  '3|_oca_lo|vb|{p} es de la familia de «voz» y «vocal», que llevan <b>v</b>. La <b>b</b> va delante de l, y delante de l siempre va b (no existe «vl»).',
+  '3|pro_er_io|vb|{p} es «pro-» + «verbo»: lleva <b>v</b> y <b>b</b> en el mismo orden que verbo.',
+  '3|_ulnera_le|vb|{p}: acaba en <b>-ble</b>, y las palabras acabadas en -ble se escriben con b (amable, posible). La <b>v</b> del principio no sigue ninguna regla: hay que recordarla.',
+  '3|_í_ido|vv|{p} (muy vivo, muy intenso: un recuerdo vívido) es de la familia de «vivo», que lleva <b>v</b> las dos veces.',
+  '3|_i_íparo|vv|{p} (el animal cuyas crías nacen ya formadas, como el perro) es «vivo» + «parir»: lleva <b>v</b> las dos veces, como vivo.',
+  '3|_i_az|vv|{p} (lleno de vida, despierto) es de la familia de «vivo», que lleva <b>v</b> las dos veces.',
+  '3|_i_encia|vv|{p} es de la familia de «vivir», que lleva <b>v</b> las dos veces: vivencia también.',
+  '3|_i_al_o|bvv|{p} empieza por el prefijo <b>bi-</b> («dos»), con b: tiene dos valvas, las dos mitades de su concha. Y «valva» lleva <b>v</b> las dos veces.',
+];
+
+function leerDosBV(linea) {
+  const [nivel, hueco, letras, explica] = linea.split('|');
+  const partes = hueco.split('_');
+  const palabra = partes.map((p, i) => p + (letras[i] ?? '')).join('');
+  return { nivel: Number(nivel), hueco, partes, letras: [...letras], palabra, explica };
+}
+
+export const DOS_BV = LINEAS_DOS_BV.map(leerDosBV);
+for (const it of DOS_BV) {
+  if (it.partes.length !== it.letras.length + 1) throw new Error(`DOS_BV: «${it.hueco}» y «${it.letras.join('')}» no casan`);
+}
+
+/** La explicación del ejercicio 5 (HTML): la regla de cada letra de esa palabra. */
+export const explicacionDosBV = item => item.explica.replaceAll('{p}', `«<b>${item.palabra}</b>»`);
+
+/** La ayuda de «No lo sé» del ejercicio 5: la explicación y la palabra entera. */
+export const ayudaDosBV = item => `${explicacionDosBV(item)} La respuesta es <b>${item.palabra}</b>.`;
+
+/**
+ * `idError` del ejercicio 5: el hueco que falló y qué letra se puso en vez de cuál («hueco-1-v-por-b»),
+ * o `varios-huecos` si falló más de uno. Null si no hay fallo.
+ */
+export function idErrorDosBV(item, puestas) {
+  const fallos = item.letras.flatMap((l, i) => (puestas[i] === l ? [] : [i]));
+  if (!fallos.length) return null;
+  if (fallos.length > 1) return 'varios-huecos';
+  const i = fallos[0];
+  return `hueco-${i + 1}-${slug(puestas[i])}-por-${item.letras[i]}`;
+}
+
+// --- Ejercicio 6: a, ha, ah (tarea 253, 2026-12-01) ------------------------------------------
+//
+// Una frase con un hueco y tres botones, siempre en el orden a · ha · ah (con mayúscula si el hueco
+// abre la frase). Cuidado al añadir frases (lee cada una con las tres opciones puestas):
+//   - «ah»: el hueco va seguido de coma o de «!», que es lo que hace imposibles «a» y «ha».
+//   - «a» y «ha»: nada de risas, ni la letra a, ni «ha» de hectárea, ni «_ helado» ni «_ ver».
+//   - Ninguna frase del ejercicio 1 de «ortografia» ni del banco AHA de este bloque.
+//   - El DLE recoge «ha» como interjección poco usada (remite a «ah»): ninguna explicación dice
+//     que «ha» no pueda ser una exclamación; dicen que la exclamación se escribe «ah».
+
+export const OPCIONES_AHAAH = ['a', 'ha', 'ah'];
+
+// nivel|frase con _|buena|nota. La nota: con «ha», el participio que acompaña («ganado») o
+// «de:<infinitivo>» si es «ha de»; con «a», qué hace en esa frase; con «ah», nada.
+const LINEAS_AHAAH = [
+  // Nivel 1: ha pegada al participio; a de lugar o delante de infinitivo; ah entre exclamaciones
+  '1|Mi prima _ ganado el concurso de dibujo.|ha|ganado',
+  '1|El autobús _ llegado tarde otra vez.|ha|llegado',
+  '1|Mi vecino _ perdido las llaves de casa.|ha|perdido',
+  '1|La clase de Música _ empezado ya.|ha|empezado',
+  '1|Mi perro _ roto el cojín del sofá.|ha|roto',
+  '1|_ llamado tu madre por teléfono.|ha|llamado',
+  '1|Voy _ casa de mi abuela después de clase.|a|dice adónde voy: «a casa de mi abuela»',
+  '1|Empieza _ llover: coge el paraguas.|a|va delante del verbo «llover»',
+  '1|Esta tarde vamos _ la biblioteca.|a|dice adónde vamos: «a la biblioteca»',
+  '1|Mi hermano aprende _ patinar.|a|va delante del verbo «patinar»',
+  '1|_ la derecha del gimnasio está el comedor.|a|dice dónde está: «a la derecha»',
+  '1|El domingo subimos _ la montaña.|a|dice adónde subimos: «a la montaña»',
+  '1|¡_, ya me acuerdo de tu nombre!|ah|',
+  '1|¡_, qué susto me has dado!|ah|',
+  '1|¡_, ya lo entiendo!|ah|',
+  '1|¡_! Me he dejado el estuche en casa.|ah|',
+  '1|¡_, por eso no venías!|ah|',
+  '1|¡_, era eso! Ahora sí me sale la cuenta.|ah|',
+  // Nivel 2: ha separada del participio o en pregunta; a delante de persona, de hora y en «va a»; ah con coma
+  '2|¿Te lo _ contado ya tu hermana?|ha|contado',
+  '2|Todavía no _ sonado el timbre.|ha|sonado',
+  '2|Se _ ido la luz en todo el barrio.|ha|ido',
+  '2|¿_ llegado ya el paquete de tu tía?|ha|llegado',
+  '2|La profesora nos lo _ explicado dos veces.|ha|explicado',
+  '2|¿Quién te _ regalado esa sudadera?|ha|regalado',
+  '2|Esta mañana he visto _ tu hermano en el parque.|a|va delante de la persona: «a tu hermano»',
+  '2|_ las ocho y media empieza el partido.|a|dice la hora: «a las ocho y media»',
+  '2|Esta noche va _ llover mucho.|a|va entre «va» y el verbo «llover»: «va a llover»',
+  '2|Saluda _ tu abuelo de mi parte.|a|va delante de la persona: «a tu abuelo»',
+  '2|El tren sale _ las seis y cuarto.|a|dice la hora: «a las seis y cuarto»',
+  '2|Mi padre va _ recogerme a la salida.|a|va entre «va» y el verbo «recoger»: «va a recogerme»',
+  '2|_, pues entonces voy contigo al cine.|ah|',
+  '2|_, ¿en serio? No lo sabía.|ah|',
+  '2|_, vale, ya lo he entendido.|ah|',
+  '2|_, ahora entiendo por qué llegaste tarde.|ah|',
+  '2|_, se me olvidaba: mañana traed el compás.|ah|',
+  '2|_, era aquí la reunión; pensaba que era arriba.|ah|',
+  // Nivel 3: ha de; ha y a en la misma frase; a dentro de una exclamación; ah en medio
+  '3|Ya _ de estar en casa: salió hace una hora.|ha|de:estar',
+  '3|El trabajo _ de entregarse antes del viernes.|ha|de:entregarse',
+  '3|Mi tía _ venido a vernos desde Lorca.|ha|venido',
+  '3|Iba a decir que _ ganado tu equipo.|ha|ganado',
+  '3|Ya se _ puesto a llover otra vez.|ha|puesto',
+  '3|Mi primo _ vuelto a perder el autobús.|ha|vuelto',
+  '3|Nadie ha vuelto _ preguntar por ese libro.|a|va delante del verbo «preguntar»: «ha vuelto a preguntar»; el «ha» ya está escrito',
+  '3|Mi hermano ha empezado _ estudiar alemán.|a|va delante del verbo «estudiar»: «ha empezado a estudiar»; el «ha» ya está escrito',
+  '3|Mi vecina me ha enseñado _ hacer pulseras.|a|va delante del verbo «hacer»: «ha enseñado a hacer»; el «ha» ya está escrito',
+  '3|¡Todos _ la mesa, que se enfría la comida!|a|dice adónde: «a la mesa», aunque vaya entre exclamaciones',
+  '3|¡_ dormir, que mañana hay que madrugar!|a|va delante del verbo «dormir», aunque vaya entre exclamaciones',
+  '3|¡Qué ganas tengo de ir _ la playa!|a|dice adónde: «a la playa», aunque vaya entre exclamaciones',
+  '3|Te veo a las cinco. _, y trae el balón.|ah|',
+  '3|Lo vi claro y dije: «_, era eso».|ah|',
+  '3|Busqué las llaves por todas partes y, _, estaban en mi bolsillo.|ah|',
+  '3|Compra pan y leche. _, y si hay fresas, también.|ah|',
+  '3|Ya podéis salir al recreo. _, y llevad la chaqueta.|ah|',
+  '3|Mañana traed el compás y, _, también la regla.|ah|',
+];
+
+const mayuscula = t => t[0].toUpperCase() + t.slice(1);
+
+/**
+ * ¿El hueco abre la frase? Al principio (tras ¡ o ¿), tras un punto, un cierre de ? o ! y espacio,
+ * o al abrir unas comillas: entonces la palabra del hueco va con mayúscula.
+ */
+export function abreFrase(texto) {
+  const antes = texto.slice(0, texto.indexOf('_')).replace(/[¡¿]+$/, '');
+  return antes === '' || antes.endsWith('«') || /[.?!]\s+$/.test(antes);
+}
+
+function leerAHaAh(linea) {
+  const [nivel, texto, buena, nota] = linea.split('|');
+  const abre = abreFrase(texto);
+  return { nivel: Number(nivel), texto, buena, nota: nota || null, abre, opciones: abre ? OPCIONES_AHAAH.map(mayuscula) : [...OPCIONES_AHAAH] };
+}
+
+export const A_HA_AH = LINEAS_AHAAH.map(leerAHaAh);
+
+/** Lo que va en el hueco, con mayúscula si abre la frase. */
+export const formaAHaAh = (item, palabra) => (item.abre ? mayuscula(palabra) : palabra);
+
+/** La frase con `palabra` en el hueco (con la mayúscula si toca). */
+export const rellenarAHaAh = (item, palabra) => item.texto.replace('_', formaAHaAh(item, palabra));
+
+/** Una frase entre comillas: sin el punto final, y sus comillas de dentro, “inglesas”. */
+const cita = t => `«${t.replace(/\.$/, '').replaceAll('«', '“').replaceAll('»', '”')}»`;
+
+/** La explicación del ejercicio 6 (HTML), ligada a la frase. */
+export function explicacionAHaAh(item) {
+  const frase = cita(item.texto.replace('_', `<b>${formaAHaAh(item, item.buena)}</b>`));
+  if (item.buena === 'ha') {
+    if (item.nota.startsWith('de:')) {
+      const inf = item.nota.slice(3);
+      return `Va <b>ha</b>, del verbo <b>haber</b>: «ha de ${inf}» quiere decir «tiene que ${inf}», y haber se escribe con h: ${frase}.`;
+    }
+    return `Va <b>ha</b>, del verbo <b>haber</b>: acompaña al participio «${item.nota}» (ha ${item.nota}), y haber se escribe con h. Se puede cambiar por «había»: ${cita(rellenarAHaAh(item, 'había'))}. Ni la preposición «a» ni la exclamación «ah» se pueden cambiar así.`;
+  }
+  if (item.buena === 'a') {
+    return `Va <b>a</b>, sin h: ${frase}. Es la preposición, que ${item.nota}. No es el verbo haber: no se puede cambiar por «había». Y la exclamación «ah» va sola, con una coma o un signo de exclamación detrás.`;
+  }
+  const tras = item.texto[item.texto.indexOf('_') + 1];
+  const como = tras === '!' ? 'va sola, entre sus signos de exclamación' : 'va sola, separada del resto por una coma';
+  return `Va <b>ah</b>: es una exclamación, de sorpresa o de caer en la cuenta, y por eso ${como}: ${frase}. La exclamación se escribe <b>ah</b>, con la h al final.`;
+}
+
+/** La ayuda de «No lo sé» del ejercicio 6: la explicación y la respuesta, explícita al final. */
+export const ayudaAHaAh = item => `${explicacionAHaAh(item)} La respuesta es <b>${formaAHaAh(item, item.buena)}</b>.`;
+
+/**
+ * `idError` del ejercicio 6: qué puso el alumno en vez de qué, con los mismos nombres que la pareja
+ * a / ha de «ortografia» («ha-por-a», «a-por-ha») y los nuevos con ah («ah-por-a», «a-por-ah»…).
+ */
+export const idErrorAHaAh = (item, puesta) => `${slug(puesta.toLowerCase())}-por-${slug(item.buena)}`;

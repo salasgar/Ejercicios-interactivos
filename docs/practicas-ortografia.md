@@ -29,7 +29,7 @@ de los alumnos lo guardan para recordar si la abrieron.
 |---|---|---|---|---|
 | 45 | `ortografia` | Ortografía: lo más frecuente | los 11 de siempre (a/ha, e/he, echo/hecho, ¿está bien escrita?, porque/por qué, vocativo, comas de significado, interrogativos, diacrítica, ¿? ¡! y espacios, sujeto-verbo) | hecha; niveles en la 143 |
 | 64 | `ortografia-tildes` | Ortografía: las tildes | 1 la sílaba tónica · 2 ¿lleva tilde? · 3 diptongos e hiatos · 4 las palabras de Matemáticas | 135 |
-| 65 | `ortografia-letras` | Ortografía: las letras | 1 hay/ahí/ay, a ver/haber · 2 b o v · 3 g o j y la diéresis · 4 otras letras | 136 |
+| 65 | `ortografia-letras` | Ortografía: las letras | 1 hay/ahí/ay, a ver/haber · 2 b o v · 3 g o j y la diéresis · 4 otras letras · 5 dos veces b o v (varios huecos a la vez) · 6 a, ha, ah (tres botones) | 136; 5 y 6, 253 |
 | 66 | `ortografia-puntuacion` | Ortografía: puntuación y mayúsculas | 1 mayúsculas · 2 el punto y la coma · 3 dos puntos, puntos suspensivos y el saludo · 4 el correo al profesor | 137 |
 | 67 | `ortografia-palabras` | Ortografía: palabras que se confunden | 1 ¿junto o separado? · 2 suenan igual, se escriben distinto · 3 números y símbolos | 138 |
 | 68 | `ortografia-ampliacion` | Ortografía: ampliación (más allá de 1.º; nunca ★) | 1 porque, por qué, porqué, por que · 2 formas verbales · 3 siglas, abreviaturas y prefijos · 4 puntuación avanzada | 139 |
@@ -212,6 +212,8 @@ texto literal de los decretos no se consultó.
 | Vocabulario de Matemáticas y numerales con tilde | tildes 4 | raíz, isósceles, algoritmo, decimotercero… |
 | La h: hay/ahí/ay, a ver/haber; a/ha, e/he, echo/hecho | letras 1; ortografia 1-4 (hecho) | habría/abría, repaso con frases difíciles |
 | b/v | letras 2 | excepciones (árabe, hervir, movilidad) y homófonos |
+| Palabras con dos b/v (vivir, beber, verbo, bravo) | letras 5 | cultismos (subvención, benévolo, vislumbrar, bivalvo) |
+| a / ha / ah | letras 6 (a / ha, también ortografia 1) | «ha de» + infinitivo, ha y a en la misma frase, «a» entre exclamaciones, «ah» en medio de la frase |
 | g/j, gue/gui, güe/güi | letras 3 | diéresis, excepciones (tejer, crujir), palabras «de memoria» |
 | ll/y, m ante p y b, r/rr, c/z/qu, -d/-z final, cc, x/s | letras 4 | -d/-z final, cc/c, x/s |
 | Mayúsculas | puntuación 1 | cargos, genéricos geográficos, instituciones, títulos de obras, tras los dos puntos del saludo |
@@ -372,7 +374,7 @@ Este apartado lo rellenan las tareas de publicación (140, 141, 142 y 196) al pu
 | Bloque | Publicado | Ejercicios | Ítems por nivel (1 / 2 / 3) |
 |---|---|---|---|
 | `ortografia` (45), lo más frecuente | antes de la sección | los 11 de siempre | niveles de la 143 |
-| `ortografia-letras` (65), las letras | 9-11-2026 (tarea 140) | 1 hay, ahí, ay; a ver, haber · 2 b o v · 3 g o j y la diéresis · 4 otras letras | 1: 18 / 19 / 23 · 2: 25 / 46 / 29 · 3: 20 / 37 / 35 · 4: 43 / 22 / 38 |
+| `ortografia-letras` (65), las letras | 9-11-2026 (tarea 140); los ejercicios 5 y 6, 1-12-2026 (tarea 253) | 1 hay, ahí, ay; a ver, haber · 2 b o v · 3 g o j y la diéresis · 4 otras letras · 5 dos veces b o v · 6 a, ha, ah | 1: 18 / 19 / 23 · 2: 25 / 46 / 29 · 3: 20 / 37 / 35 · 4: 43 / 22 / 38 · 5: 18 / 18 / 18 · 6: 18 / 18 / 18 (6 de cada respuesta) |
 | `ortografia-puntuacion` (66), puntuación y mayúsculas | 9-11-2026 (tarea 141, tras la reabierta de la 137) | 1 mayúsculas · 2 el punto y la coma · 3 dos puntos, puntos suspensivos y el saludo · 4 el correo al profesor | 1: 15 / 16 / 18 · 2: 16 / 16 / 17 · 3: 16 / 17 / 17 · 4: 16 / 16 / 32 (16 correos y 16 asunto o cuerpo) |
 | `ortografia-tildes` (64), las tildes | 14-11-2026 (tarea 196, tercera pasada, tras la cuarta reabierta de la 135) | 1 la sílaba tónica · 2 ¿lleva tilde? · 3 diptongos e hiatos · 4 las palabras de Matemáticas | 1: 16 / 16 / 16 · 2: 16 / 16 / 16 · 3: 16 / 16 / 18 (14 palabras y 4 frases de aún / aun) · 4: 16 / 16 / 16 |
 | `ortografia-palabras` (67), palabras que se confunden | 14-11-2026 (tarea 196, tras la reabierta de la 138) | 1 ¿junto o separado? · 2 suenan igual, se escriben distinto · 3 números y símbolos | 1: 38 / 37 / 23 · 2: 24 / 29 / 30 · 3: 27 / 23 / 30 |

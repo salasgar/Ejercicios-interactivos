@@ -280,7 +280,7 @@ la propuesta de la tarea de la app de esa semana.
 
 La ortografía y la gramática del español tienen su propia sección en la portada, «Ortografía
 y gramática», con diez bloques. Seis están publicados: `ortografia` (id 45, «lo más
-frecuente») y, desde el 9-11-2026, `ortografia-letras` (65) y `ortografia-puntuacion` (66), y
+frecuente») y, desde el 9-11-2026, `ortografia-letras` (65; con seis ejercicios desde el 1-12-2026: el 5, «Dos veces b o v», y el 6, «a, ha, ah») y `ortografia-puntuacion` (66), y
 desde el 14-11-2026, `ortografia-tildes` (64), `ortografia-palabras` (67) y
 `ortografia-ampliacion` (68, nunca ★: va entre los «a elegir» de la U8). Los otros cuatro,
 desde el 1-12-2026, están en construcción y no salen en la portada:

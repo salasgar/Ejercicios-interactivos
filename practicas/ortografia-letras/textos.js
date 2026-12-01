@@ -41,4 +41,22 @@ export const TX = {
       <p><b>r / rr</b>: entre vocales, <i>pero</i> suena suave y <i>perro</i> fuerte; al principio de palabra y detrás de n, l o s, el sonido fuerte lleva una sola r (<i>ratón, Enrique</i>).</p>
       <p><b>c / z / qu</b>: <i>cielo, zapato, quince</i>. Al final, <b>-d</b> o <b>-z</b>: dilo en plural (<i>verdades, lápices</i>). Y <b>cc</b> si hay «ct» en su familia (<i>acción</i>, de <i>acto</i>), y <b>x / s</b> (<i>extraño, estrella</i>).</p>`),
   },
+  // Ejercicio 5 (tarea 253, 2026-12-01).
+  dosBV: {
+    nombre: { es: 'Dos veces b o v', en: "Spanish spelling: words with two b's or v's" },
+    detalle: { es: 'vivir, beber, verbo, bravo', en: 'vivir, beber, verbo, bravo' },
+    instruccion: '¿b o v? Elige la letra de cada hueco y pulsa «Comprobar».',
+    introduccion: mismo(`<p>Hay palabras muy corrientes con <b>dos</b> letras que suenan igual: <i>vivir</i> (v y v), <i>beber</i> (b y b), <i>verbo</i> (v y b), <i>bravo</i> (b y v).</p>
+      <p>Cada letra se decide por separado. Usa las reglas que ya conoces: <b>b</b> delante de l y de r (<i>bravo, biblioteca</i>) y detrás de m (<i>bombilla</i>); <b>v</b> detrás de n (<i>bienvenido</i>) y en los adjetivos en -avo, -ivo (<i>bravo, objetivo</i>). Y si no hay regla, ayuda la familia: <i>vivienda</i> lleva lo mismo que <i>vivir</i>.</p>
+      <p>Debajo de cada hueco tienes sus botones <b>b</b> y <b>v</b>. Rellena todos y pulsa «Comprobar».</p>`),
+  },
+  // Ejercicio 6 (tarea 253, 2026-12-01).
+  aHaAh: {
+    nombre: { es: 'a, ha, ah', en: 'Spanish spelling: a, ha, ah' },
+    detalle: { es: 'Voy a casa; ha llovido; ¡ah, ya me acuerdo!', en: 'Voy a casa; ha llovido; ¡ah, ya me acuerdo!' },
+    instruccion: '¿Cuál va en el hueco: a, ha o ah?',
+    introduccion: mismo(`<p><b>ha</b> es del verbo <b>haber</b> y va con un participio: <i>ha llovido, se ha ido</i>. Se puede cambiar por <i>había</i>.</p>
+      <p><b>a</b> es la preposición: <i>voy a casa, empieza a llover, a las ocho</i>. No se puede cambiar por <i>había</i>.</p>
+      <p><b>ah</b> es una exclamación, de sorpresa o de caer en la cuenta: <i>¡ah, ya me acuerdo!</i> Va sola, separada del resto por una coma o entre signos de exclamación, y lleva la h al final.</p>`),
+  },
 };

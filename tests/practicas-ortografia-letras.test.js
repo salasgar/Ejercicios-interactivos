@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs';
 import {
   HACHES, BV, GJ, OTRAS, BANCOS, REGLAS, EXISTEN, generadorDe, partesLetras, palabraCon,
   explicacionHaches, explicacionLetras, idErrorHaches, idErrorLetras, rellenarHaches,
+  DOS_BV, A_HA_AH, OPCIONES_AHAAH, generadorFijo, explicacionDosBV, ayudaDosBV, idErrorDosBV,
+  explicacionAHaAh, ayudaAHaAh, idErrorAHaAh, abreFrase, formaAHaAh,
 } from '../practicas/ortografia-letras/logica.js';
 import { TX } from '../practicas/ortografia-letras/textos.js';
 import { PAREJAS } from '../practicas/ortografia/logica.js';
@@ -32,10 +34,10 @@ const palabrasDe = it => [it.palabra, ...(it.mal ?? []), ...(it.opciones ?? [])]
 
 // --- Forma de los bancos --------------------------------------------------------------
 
-test('ortografía-letras: está en el catálogo con sus 4 ejercicios y sin publicar', () => {
+test('ortografía-letras: está en el catálogo con sus 6 ejercicios (el 5 y el 6, de la tarea 253)', () => {
   const ficha = CATALOGO.find(p => p.slug === 'ortografia-letras');
   assert.ok(ficha);
-  assert.equal(ficha.nEjercicios, 4);
+  assert.equal(ficha.nEjercicios, 6);
   assert.equal(ficha.id, 65);
 });
 
@@ -345,4 +347,272 @@ test('ortografía-letras: hay una palabra buena construida con cada hueco (palab
   assert.equal(rellenarHaches(HACHES[0], 'hay'), HACHES[0].texto.replace('_', 'hay'));
   const sin = partesLetras(BV.find(i => i.palabra === 'cantaba'));
   assert.deepEqual(sin, { antes: 'canta', despues: 'a' });
+});
+
+// --- Ejercicio 5: dos veces b o v (tarea 253) -------------------------------------------------
+
+// Palabras que con otras letras en los huecos dan otra que existe: ninguna puede salir, porque el
+// ejercicio va sin frase. Cada par, con las dos formas.
+const PAREJAS_BV = ['bobina', 'bovina', 'bobino', 'bovino', 'bacilo', 'vacilo', 'bacilar', 'vacilar', 'baca', 'vaca', 'bello', 'vello',
+  'sabia', 'savia', 'rebelar', 'revelar', 'grabar', 'gravar', 'tubo', 'tuvo', 'basto', 'vasto', 'bota', 'vota', 'botar', 'votar',
+  'bienes', 'vienes', 'cabo', 'cavo', 'balido', 'valido', 'bate', 'vate', 'baya', 'vaya', 'balla', 'valla', 'barón', 'varón',
+  'acerbo', 'acervo', 'combino', 'convino', 'hierba', 'hierva', 'nabal', 'naval', 'rebelo', 'revelo', 'sabia', 'savia',
+  'bobina', 'bovina', 'bello', 'vello', 'basca', 'vasca', 'bario', 'vario', 'bidente', 'vidente'];
+
+const combinacion = it => it.letras.join('');
+
+test('ortografía-letras, ejercicio 5: forma: todas las b y v de la palabra son huecos, al menos dos, y nada más', () => {
+  const vistas = new Set();
+  for (const it of DOS_BV) {
+    const id = it.palabra;
+    assert.ok([1, 2, 3].includes(it.nivel), id);
+    assert.ok(it.letras.length >= 2, `${id}: menos de dos huecos`);
+    assert.ok(it.letras.every(l => l === 'b' || l === 'v'), id);
+    assert.equal(it.partes.length, it.letras.length + 1, id);
+    for (const p of it.partes) assert.ok(!/[bv]/i.test(p), `${id}: hay una b o una v fuera de los huecos («${p}»)`);
+    assert.match(it.palabra, /^[a-záéíóúüñ]+$/, id);
+    assert.ok(!vistas.has(it.palabra), `${id}: repetida`);
+    vistas.add(it.palabra);
+  }
+});
+
+test('ortografía-letras, ejercicio 5: al menos 16 palabras por nivel', () => {
+  for (const nivel of [1, 2, 3]) {
+    const n = DOS_BV.filter(i => i.nivel === nivel).length;
+    assert.ok(n >= 16, `nivel ${nivel}: ${n} palabras`);
+  }
+});
+
+test('ortografía-letras, ejercicio 5: equilibrio por combinación (bb, bv, vb, vv entre el 10 % y el 40 %) y por hueco (b entre el 40 % y el 60 %)', () => {
+  for (const nivel of [1, 2, 3]) {
+    const items = DOS_BV.filter(i => i.nivel === nivel);
+    for (const c of ['bb', 'bv', 'vb', 'vv']) {
+      const n = items.filter(i => combinacion(i) === c).length;
+      assert.ok(n / items.length >= 0.1 && n / items.length <= 0.4, `nivel ${nivel}: «${c}» en ${n} de ${items.length}`);
+    }
+    for (const pos of [0, 1]) {
+      const b = items.filter(i => i.letras[pos] === 'b').length;
+      assert.ok(b / items.length >= 0.4 && b / items.length <= 0.6, `nivel ${nivel}, hueco ${pos + 1}: b en ${b} de ${items.length}`);
+    }
+  }
+});
+
+test('ortografía-letras, ejercicio 5: con otras letras no sale ninguna palabra de la lista de parejas', () => {
+  const pareja = new Set(PAREJAS_BV);
+  for (const it of DOS_BV) {
+    assert.ok(!pareja.has(it.palabra), `«${it.palabra}» está en la lista de parejas`);
+    const n = it.letras.length;
+    for (let m = 0; m < 2 ** n; m++) {
+      const letras = [...Array(n)].map((_, k) => ((m >> k) & 1 ? 'v' : 'b'));
+      if (letras.join('') === combinacion(it)) continue;
+      const otra = it.partes.map((p, i) => p + (letras[i] ?? '')).join('');
+      assert.ok(!pareja.has(otra), `«${it.palabra}» con otras letras es «${otra}», que existe`);
+    }
+  }
+});
+
+test('ortografía-letras, ejercicio 5: ninguna palabra del ejercicio 2 (BV) ni de la lista negra', () => {
+  const delDos = new Set(BV.map(i => i.palabra.toLowerCase()));
+  const prohibidas = new Set(LISTA_NEGRA.map(p => p.toLowerCase()));
+  for (const it of DOS_BV) {
+    assert.ok(!delDos.has(it.palabra), `«${it.palabra}» ya está en el ejercicio 2`);
+    assert.ok(!prohibidas.has(it.palabra), `«${it.palabra}» está en la lista negra`);
+  }
+});
+
+test('ortografía-letras, ejercicio 5: el generador nunca da una palabra por encima del nivel y llega a cada nivel; con ?nivel=N, igual', () => {
+  const generar = generadorFijo(DOS_BV, () => null);
+  for (const [nivel, sesion] of Object.entries(SESIONES)) {
+    const rng = crearRng(253 * 1000 + Number(nivel));
+    const vistos = new Set();
+    for (let k = 0; k < 3000; k++) {
+      const item = generar(rng, sesion);
+      const dato = DOS_BV[item.i];
+      assert.ok(dato, `ítem ${item.i} fuera del banco`);
+      assert.ok(dato.nivel <= Number(nivel), `dio una palabra de nivel ${dato.nivel} en el nivel ${nivel}`);
+      assert.equal(item.nivel, Number(nivel));
+      vistos.add(dato.nivel);
+    }
+    assert.ok(vistos.has(Number(nivel)), `el nivel ${nivel} no sale nunca`);
+  }
+  for (const forzado of [1, 2, 3]) {
+    const g = generadorFijo(DOS_BV, () => forzado);
+    const rng = crearRng(2530 + forzado);
+    for (let k = 0; k < 1000; k++) assert.ok(DOS_BV[g(rng, { puntos: 0, vidas: 5 }).i].nivel <= forzado);
+  }
+});
+
+test('ortografía-letras, ejercicio 5: la explicación y la ayuda nombran la palabra en <b> y no dejan marcas', () => {
+  for (const it of DOS_BV) {
+    const e = explicacionDosBV(it);
+    assert.ok(e.includes(`<b>${it.palabra}</b>`), it.palabra);
+    assert.ok(!/[{}_]/.test(e), `${it.palabra}: marca sin sustituir`);
+    assert.ok(e.length > 60, it.palabra);
+    assert.ok(/regla|recordar|familia|-ble|-ivo|-olver|delante|detrás|prefijo|viene|es «/.test(e), `${it.palabra}: la explicación no dice de dónde sale ninguna letra`);
+    assert.ok(ayudaDosBV(it).endsWith(`La respuesta es <b>${it.palabra}</b>.`), it.palabra);
+  }
+});
+
+test('ortografía-letras, ejercicio 5: idError por hueco y letra, o varios-huecos', () => {
+  const vivir = DOS_BV.find(i => i.palabra === 'vivir');
+  assert.equal(idErrorDosBV(vivir, ['v', 'v']), null);
+  assert.equal(idErrorDosBV(vivir, ['b', 'v']), 'hueco-1-b-por-v');
+  assert.equal(idErrorDosBV(vivir, ['v', 'b']), 'hueco-2-b-por-v');
+  assert.equal(idErrorDosBV(vivir, ['b', 'b']), 'varios-huecos');
+  assert.equal(idErrorDosBV(DOS_BV.find(i => i.palabra === 'beber'), ['b', 'v']), 'hueco-2-v-por-b');
+  for (const it of DOS_BV) {
+    for (let k = 0; k < it.letras.length; k++) {
+      const puestas = it.letras.map((l, i) => (i === k ? (l === 'b' ? 'v' : 'b') : l));
+      assert.match(idErrorDosBV(it, puestas), PATRON_ID);
+      assert.match(idErrorDosBV(it, puestas), new RegExp(`^hueco-${k + 1}-`));
+    }
+  }
+});
+
+test('ortografía-letras, ejercicio 5: nombre, detalle e introducción en { es, en }', () => {
+  for (const campo of ['nombre', 'detalle', 'introduccion']) {
+    assert.equal(typeof TX.dosBV[campo].es, 'string', campo);
+    assert.equal(typeof TX.dosBV[campo].en, 'string', campo);
+  }
+  assert.match(TX.dosBV.nombre.en, /^Spanish spelling: /);
+});
+
+// --- Ejercicio 6: a, ha, ah (tarea 253) -----------------------------------------------------
+
+const AHA_BLOQUE = HACHES.filter(i => i.clave === 'AHA');
+
+test('ortografía-letras, ejercicio 6: forma de cada frase: un hueco, ≤ 14 palabras, nota donde hace falta', () => {
+  for (const it of A_HA_AH) {
+    const id = it.texto;
+    assert.equal((it.texto.match(/_/g) ?? []).length, 1, id);
+    assert.ok([1, 2, 3].includes(it.nivel), id);
+    assert.ok(OPCIONES_AHAAH.includes(it.buena), id);
+    assert.ok(it.texto.split(/\s+/).length <= 14, `${id}: más de 14 palabras`);
+    assert.ok(/[.!?»]$/.test(it.texto), `${id}: sin punto final`);
+    if (it.buena === 'ha') {
+      assert.ok(it.nota, id);
+      if (it.nota.startsWith('de:')) assert.ok(it.texto.includes(`_ de ${it.nota.slice(3)}`), `${id}: «ha de» + infinitivo`);
+      else assert.ok(new RegExp(`_ (\\S+ ){0,3}${it.nota}\\b`).test(it.texto), `${id}: el participio «${it.nota}» no está detrás del hueco`);
+    }
+    if (it.buena === 'a') assert.ok(it.nota, id);
+    if (it.buena === 'ah') assert.equal(it.nota, null, id);
+  }
+});
+
+test('ortografía-letras, ejercicio 6: «ah» va seguida de coma o de «!»; «a» y «ha», de una palabra', () => {
+  for (const it of A_HA_AH) {
+    const tras = it.texto.slice(it.texto.indexOf('_') + 1);
+    if (it.buena === 'ah') assert.match(tras, /^[,!]/, it.texto);
+    else assert.match(tras, /^ [a-záéíóúñ]/i, it.texto);
+  }
+});
+
+test('ortografía-letras, ejercicio 6: al menos 18 frases por nivel y un tercio por respuesta (entre el 25 % y el 40 %)', () => {
+  for (const nivel of [1, 2, 3]) {
+    const items = A_HA_AH.filter(i => i.nivel === nivel);
+    assert.ok(items.length >= 18, `nivel ${nivel}: ${items.length} frases`);
+    for (const r of OPCIONES_AHAAH) {
+      const n = items.filter(i => i.buena === r).length;
+      assert.ok(n / items.length >= 0.25 && n / items.length <= 0.4, `nivel ${nivel}: «${r}» en ${n} de ${items.length}`);
+    }
+  }
+});
+
+test('ortografía-letras, ejercicio 6: los botones, siempre a · ha · ah, con mayúscula solo si el hueco abre la frase', () => {
+  assert.equal(abreFrase('¡_, ya me acuerdo!'), true);
+  assert.equal(abreFrase('_ las ocho empieza.'), true);
+  assert.equal(abreFrase('Hasta mañana. _, y trae el balón.'), true);
+  assert.equal(abreFrase('Y dijo: «_, era eso».'), true);
+  assert.equal(abreFrase('Voy _ casa.'), false);
+  assert.equal(abreFrase('Y pensé: _, claro.'), false);
+  for (const it of A_HA_AH) {
+    const esperadas = it.abre ? ['A', 'Ha', 'Ah'] : ['a', 'ha', 'ah'];
+    assert.deepEqual(it.opciones, esperadas, it.texto);
+    assert.ok(it.opciones.includes(formaAHaAh(it, it.buena)), it.texto);
+    const primera = it.texto.replace(/^[¡¿]+/, '')[0];
+    if (!it.texto.replace(/^[¡¿]+/, '').startsWith('_')) assert.match(primera, /[A-ZÁÉÍÓÚÑ]/, `${it.texto}: sin mayúscula inicial`);
+  }
+  // Mayúsculas en las tres respuestas, para que la mayúscula no delate a «ah».
+  for (const r of ['a', 'ha', 'ah']) assert.ok(A_HA_AH.some(i => i.abre && i.buena === r), r);
+  const generar = generadorFijo(A_HA_AH, () => null);
+  const rng = crearRng(2536);
+  for (let k = 0; k < 500; k++) {
+    const item = generar(rng, SESIONES[3]);
+    assert.equal(item.orden, undefined);
+    assert.ok(A_HA_AH[item.i].nivel <= 3);
+  }
+});
+
+test('ortografía-letras, ejercicio 6: ninguna frase repetida de la pareja a / ha de «ortografia», del banco AHA de este bloque ni dentro del banco', () => {
+  const ya = new Set([...PAREJAS.a_ha.frases.map(f => norm(f[0])), ...AHA_BLOQUE.map(i => norm(i.texto))]);
+  const propias = new Set();
+  for (const it of A_HA_AH) {
+    assert.ok(!ya.has(norm(it.texto)), `repetida: ${it.texto}`);
+    assert.ok(!propias.has(norm(it.texto)), `duplicada: ${it.texto}`);
+    propias.add(norm(it.texto));
+  }
+});
+
+test('ortografía-letras, ejercicio 6: nada de risas, de la letra a, de hectáreas, de «_ helado» ni de «_ ver»', () => {
+  for (const it of A_HA_AH) {
+    assert.ok(!/\b(ja|je|ha), (ja|je|ha)\b/i.test(it.texto), it.texto);
+    assert.ok(!/letra a\b/i.test(it.texto), it.texto);
+    assert.ok(!/\bha\b\s*$|\d\s*ha\b/.test(it.texto), it.texto);
+    assert.ok(!/_ (helado|ver)\b/.test(it.texto), it.texto);
+  }
+});
+
+test('ortografía-letras, ejercicio 6: el generador nunca da una frase por encima del nivel y llega a cada nivel', () => {
+  const generar = generadorFijo(A_HA_AH, () => null);
+  for (const [nivel, sesion] of Object.entries(SESIONES)) {
+    const rng = crearRng(2536 * 10 + Number(nivel));
+    const vistos = new Set();
+    for (let k = 0; k < 3000; k++) {
+      const item = generar(rng, sesion);
+      const dato = A_HA_AH[item.i];
+      assert.ok(dato.nivel <= Number(nivel), `dio una frase de nivel ${dato.nivel} en el nivel ${nivel}`);
+      vistos.add(dato.nivel);
+    }
+    assert.ok(vistos.has(Number(nivel)), `el nivel ${nivel} no sale nunca`);
+  }
+});
+
+test('ortografía-letras, ejercicio 6: la explicación, ligada a la frase; la de «ah» no dice nada de «ha»', () => {
+  for (const it of A_HA_AH) {
+    const e = explicacionAHaAh(it);
+    const forma = formaAHaAh(it, it.buena);
+    assert.ok(e.includes(`<b>${forma}</b>`) || e.includes(`<b>${it.buena}</b>`), it.texto);
+    assert.ok(!/[{}_]/.test(e), `${it.texto}: marca sin sustituir`);
+    assert.ok(e.includes(it.texto.split('_')[1].trim().split(' ')[0].replace(/[,!.]/g, '') || ''), `${it.texto}: la explicación no cita la frase`);
+    if (it.buena === 'ha' && !it.nota.startsWith('de:')) assert.ok(e.includes('había'), it.texto);
+    if (it.buena === 'ah') assert.ok(!/«ha»|\bha\b/i.test(e.replace(/<[^>]+>/g, '').replace(/«[^»]*»/g, '')), `${it.texto}: la explicación de «ah» no habla de «ha»`);
+    assert.ok(!/falta|incorrect|no puede ser una exclamaci/i.test(e), it.texto);
+    assert.ok(ayudaAHaAh(it).endsWith(`La respuesta es <b>${forma}</b>.`), it.texto);
+  }
+});
+
+test('ortografía-letras, ejercicio 6: idError con los nombres de la pareja a / ha y los nuevos con ah', () => {
+  const de = buena => A_HA_AH.find(i => i.buena === buena && !i.abre);
+  assert.equal(idErrorAHaAh(de('a'), 'ha'), 'ha-por-a');
+  assert.equal(idErrorAHaAh(de('ha'), 'a'), 'a-por-ha');
+  assert.equal(idErrorAHaAh(de('a'), 'ah'), 'ah-por-a');
+  assert.equal(idErrorAHaAh(de('ha'), 'ah'), 'ah-por-ha');
+  assert.equal(idErrorAHaAh(A_HA_AH.find(i => i.buena === 'ah' && i.abre), 'A'), 'a-por-ah');
+  assert.equal(idErrorAHaAh(A_HA_AH.find(i => i.buena === 'ah' && i.abre), 'Ha'), 'ha-por-ah');
+  for (const it of A_HA_AH) for (const o of it.opciones) if (o.toLowerCase() !== it.buena) assert.match(idErrorAHaAh(it, o), PATRON_ID);
+});
+
+test('ortografía-letras, ejercicio 6: nombre, detalle e introducción en { es, en }; el enunciado pregunta por la forma, no por «la única posible»', () => {
+  for (const campo of ['nombre', 'detalle', 'introduccion']) {
+    assert.equal(typeof TX.aHaAh[campo].es, 'string', campo);
+    assert.equal(typeof TX.aHaAh[campo].en, 'string', campo);
+  }
+  assert.match(TX.aHaAh.nombre.en, /^Spanish spelling: /);
+  assert.ok(!/única/i.test(TX.aHaAh.instruccion + TX.aHaAh.introduccion.es));
+});
+
+test('ortografía-letras: la práctica registra los seis ejercicios en orden (los 1-4 sin cambiar; 5, dos veces b o v; 6, a, ha, ah)', () => {
+  const texto = readFileSync(new URL('../practicas/ortografia-letras/practica.js', import.meta.url), 'utf8');
+  const orden = [...texto.matchAll(/ejercicio\(TX\.(\w+)/g)].map(m => m[1]);
+  assert.deepEqual(orden, ['haches', 'bv', 'gj', 'otras', 'dosBV', 'aHaAh']);
 });
