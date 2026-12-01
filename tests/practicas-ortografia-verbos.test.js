@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   BIR, FORMAS_BV, FORMAS_GJ, LETRA, TILDE, FORMA, ESCRIBE, BANCOS, LISTA_NEGRA, VERBOS_BIR_VIR, REGLAS_FORMAS,
-  REGLAS_LETRA, CLASES_TILDE, FUERZAS, SIGNIFICADO, VERBO_DIACRITICO, RAZONES, MARCADORES, EXISTEN_FORMAS,
+  REGLAS_LETRA, CLASES_TILDE, FUERZAS, SIGNIFICADO, VERBO_DIACRITICO, RAZONES, MARCADORES, LIMITES, SIN_LIMITE, EXISTEN_FORMAS,
   generadorDe, partesForma, partesFrase, rellenar, llevaTilde,
   explicacionBir, idErrorBir, ayudaBir, explicacionForma, idErrorForma, ayudaForma,
   explicacionLetra, idErrorMala, ayudaLetra, explicacionTilde, idErrorTilde, ayudaTilde,
@@ -300,7 +300,7 @@ test('ortografía-verbos, 7: una sola forma posible, con marcador de tiempo, inf
 // «pasado» vale también para el que viene (caben el presente y el futuro), y un hecho sin límite admite
 // el imperfecto. Estas eran respuestas válidas que el corrector daba por malas.
 const DIAS = /\b(el|este) (lunes|martes|miércoles|jueves|viernes|sábado|domingo|fin de semana|verano|invierno|mes|año)\b(?! pasado)/i;
-const HECHO_ACABADO = /por fin|por primera vez|\b(dos|tres|cinco|diez|veinte)\b|veces|seguid|\ben (solo )?(media|una|dos|cinco|diez|veinte) (hora|horas|minutos)\b|en cuanto|, y después|\by (luego|se|nos|no|todos|los|acertó|fallé)\b|\btras\b/;
+const conLimite = frase => LIMITES.some(re => re.test(frase));
 const ALTERNATIVAS_REABIERTA = [
   // [pista, buena, alternativa que no puede caber, 'futuro' | 'imperfecto']
   ['venir', 'vine', 'vendré', 'futuro'], ['venir', 'vine', 'vengo', 'futuro'],
@@ -328,11 +328,45 @@ test('ortografía-verbos, 7: las respuestas válidas de la reabierta del 1-12, o
     for (const it of items) {
       if (compararEscrito(alternativa, it).acierto) continue;
       assert.ok(!it.validas.includes(alternativa), it.frase);
-      if (tipo === 'imperfecto') assert.match(it.frase, HECHO_ACABADO, `${it.frase}: «${alternativa}» cabe si el hecho no tiene límite`);
+      if (tipo === 'imperfecto') assert.ok(conLimite(it.frase) || it.buena in SIN_LIMITE, `${it.frase}: «${alternativa}» cabe si el hecho no tiene límite`);
       else assert.match(it.frase, /\b(ayer|anoche|pasado)\b/i, `${it.frase}: «${alternativa}» cabe sin «pasado»`);
     }
   }
   assert.ok(!ESCRIBE.some(it => it.pista === 'querer'), '«quise» / «quería»: quitado, el imperfecto cabe casi siempre');
+});
+
+// Segunda reabierta (hechos/reabiertas/246--s-20261201T225608-c9188a09.md, 2-12): una segunda acción
+// («y acertó», «y fallé el penalti»), «por fin» y «por primera vez» no impiden el imperfecto. Cada ítem del 7
+// lleva un límite de LIMITES, o el imperfecto en `validas`, o está en SIN_LIMITE con su motivo.
+const IMPERFECTOS_DE_LA_REABIERTA = [
+  ['previó', 'preveía'], ['distrajo', 'distraía'], ['trajeron', 'traían'], ['predijo', 'predecía'], ['traje', 'traía'],
+  ['llegué', 'llegaba'], ['pude', 'podía'], ['toqué', 'tocaba'], ['conduje', 'conducía'], ['trajo', 'traía'],
+  ['propuso', 'proponía'], ['contradijo', 'contradecía'], ['obtuvo', 'obtenía'],
+];
+
+test('ortografía-verbos, 7: cada ítem tiene un límite, o el imperfecto en `validas`, o su motivo en SIN_LIMITE', () => {
+  for (const it of ESCRIBE) {
+    const casos = [conLimite(it.frase), it.validas.length > 0, it.buena in SIN_LIMITE].filter(Boolean).length;
+    assert.equal(casos, 1, `${it.frase}: ${casos ? 'más de un motivo (sobra uno)' : 'sin límite, sin imperfecto en validas y sin motivo'}`);
+    if (it.validas.length) assert.match(it.explica, /también vale aquí/, `${it.frase}: la explicación no dice que «${it.validas[0]}» vale`);
+  }
+  for (const [buena, motivo] of Object.entries(SIN_LIMITE)) {
+    assert.equal(ESCRIBE.filter(it => it.buena === buena).length, 1, `SIN_LIMITE: «${buena}» tiene que ser un solo ítem`);
+    assert.ok(motivo.length > 20, buena);
+  }
+  assert.ok(Object.keys(SIN_LIMITE).length <= 6, 'la lista de excepciones es corta: si crece, busca un límite');
+  for (const re of LIMITES) for (const no of ['por fin', 'por primera vez', 'y luego', 'y acertó', 'tras probarse']) assert.doesNotMatch(no, re, no);
+});
+
+test('ortografía-verbos, 7: los 13 imperfectos de la segunda reabierta, o la frase ya no los admite o se aceptan', () => {
+  for (const [buena, imperfecto] of IMPERFECTOS_DE_LA_REABIERTA) {
+    const [it] = ESCRIBE.filter(x => x.buena === buena);
+    assert.ok(it, buena);
+    if (compararEscrito(imperfecto, it).acierto) continue;
+    assert.ok(conLimite(it.frase), `${it.frase}: «${imperfecto}» cabe y se da por fallo`);
+    assert.doesNotMatch(it.frase, /por fin|por primera vez|acertó|fallé el penalti|pidió perdón/, it.frase);
+  }
+  assert.ok(!ESCRIBE.some(it => /pidió perdón/.test(it.frase)), 'la madre que contradice al padre y le pide perdón: otra situación');
 });
 
 test('ortografía-verbos: ninguna explicación dice una regla falsa de la reabierta del 1-12', () => {

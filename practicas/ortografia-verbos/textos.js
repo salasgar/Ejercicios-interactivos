@@ -19,14 +19,14 @@ export const TX = {
   formasBV: {
     nombre: { es: '-aba, iba, tuve', en: 'Spanish spelling: b and v in verb forms' },
     detalle: { es: 'cantaba, íbamos; tuve, anduvo', en: 'Spanish spelling: cantaba, íbamos; tuve, anduvo' },
-    introduccion: mismo(`<p>Con <b>b</b>: el pasado en <b>-aba</b> de los verbos en -ar (<i>jugaba, estábamos</i>), el pasado de ir (<i>iba, íbamos</i>) y haber, deber, beber, saber y caber, en las formas en que suena la b (<i>había, hubo, debía, sabía</i>).</p>
+    introduccion: mismo(`<p>Con <b>b</b>: el pasado en <b>-aba</b> de los verbos en -ar (<i>jugaba, estábamos</i>), <i>iba, íbamos…</i> (de ir) y haber, deber, beber, saber y caber, en las formas en que suena la b (<i>había, hubo, debía, sabía</i>).</p>
       <p>Con <b>v</b>: el presente de ir (<i>voy, vamos, vaya</i>) y las formas de tener, estar y andar con «uv» (<i>tuve, estuvo, anduvieron, tuviera</i>), también en mantener, obtener o detener.</p>`),
   },
   formasGJ: {
     nombre: { es: 'g o j en los verbos', en: 'Spanish spelling: g and j in verbs' },
     detalle: { es: 'cogiste, recojo; dije, condujo', en: 'Spanish spelling: cogiste, recojo; dije, condujo' },
     introduccion: mismo(`<p>Los verbos en <b>-ger</b> y <b>-gir</b> llevan <b>g</b> delante de e y de i (<i>coge, elegiste</i>); delante de a y de o cambian a <b>j</b> para que suene igual (<i>cojo, elija</i>). Excepciones con j: <i>tejer</i> y <i>crujir</i>.</p>
-      <p>Llevan <b>j</b> los verbos en -jar y -jear (<i>dibujé, cojeaba</i>) y el pasado de decir, traer y los verbos en -ducir (<i>dijeron, trajo, condujo</i>).</p>`),
+      <p>Llevan <b>j</b> los verbos en -jar y -jear (<i>dibujé, cojeaba</i>) y, en decir, traer y los verbos en -ducir, el pasado <i>dije, traje, conduje</i> y las demás formas de ese pasado (<i>dijeron, trajo, condujo</i>).</p>`),
   },
   letra: {
     nombre: { es: 'La letra que cambia', en: 'Spanish spelling: letters that change when you conjugate' },
