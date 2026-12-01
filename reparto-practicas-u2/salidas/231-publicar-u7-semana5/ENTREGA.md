@@ -1,3 +1,81 @@
+# ENTREGA tarea 231 · Revisión y publicación del paquete 5 de la unidad 7 — TERCERA PASADA (2-12 de madrugada, PARCIAL)
+
+Sesión `s-20261201T225623-2b156a7c` (desde las 22:56 UTC del 1-12-2026). Debajo, la segunda pasada (30-11) y la primera (29-11), que siguen
+valiendo en lo que esta no corrige.
+
+**Precondiciones**: la 224 cerró su reabierta (LISTA, 30-11 12:13Z, 567462e). El papel de la U7 (`.tex`, `.tsv` y `.md` de hojas, exámenes
+y finales) no ha cambiado desde la segunda pasada: ninguno tiene fecha posterior. Antes de empezar, la última publicación terminada de
+Pages estaba en verde, y la de 928d1bb seguía en curso. Revisión sobre una copia de HEAD 928d1bb en `/tmp/pu2-231-2b15/arbol` (con el
+parche de `window.__item` solo en la copia).
+
+## Qué se publicó
+
+**Nada. `problemas-proporcion` no se publica** (reabierta: `hechos/reabiertas/224--s-20261201T225623-2b156a7c-revision.md`, MEDIO,
+~20 min). Lo impide la explicación del ej. 2 (velocidad), que cambió en 567462e y sale tanto al acertar y al fallar como en la tarjeta
+del «No lo sé». Ningún fichero de código cambia: ni `catalogo.js` ni `docs/practicas-unidad7.md`.
+
+| Fallo (20 000 ítems del ej. 2, semilla 231302) | Ítems |
+|---|---|
+| Fracción en texto plano («35 min = 35 : 60 = 7/12 h») | 1134 (5,7 %): 597 de distancia y 537 de velocidad |
+| De esos, **igualdad falsa si se lee con la jerarquía** («1,5 : 1/6 = 9 km/h» da 0,25) | 537 (2,7 %), todos de velocidad |
+| Paso trivial («1 h = 60 : 60 = 1 h»), que la 224 daba por quitado | 3575 (17,9 %) |
+
+Parte de la culpa es de la reabierta de la segunda pasada: decía que los tiempos van de 15 en 15 min, y en `velocidad-corriendo` van de
+5 en 5. El paso trivial sigue saliendo porque se comparan dos textos con espacios distintos (uno duro y otro normal). El arreglo que
+propone la reabierta no cambia ningún ítem, así que **el cotejo de esta pasada seguirá valiendo** si solo se tocan `textos.js` y su test.
+
+## Cómo se revisó
+
+- **Tests**: `practicas-comun`, `practicas-problemas-proporcion*` y `practicas-no-lo-se`, 178/178. No detectan ninguno de los tres fallos.
+  No he pasado `npm test` entero: esta tarea no cambia código.
+- **Cotejo con todo el papel** (20 000 ítems por ejercicio, semillas 231101-231105): 570 casos, los 570 en la reserva; **0 de las hojas y
+  0 de los exámenes en los cinco ejercicios** (en la segunda pasada, 69 en el ej. 1 y 48 en el ej. 5).
+- **Barrido** (20 000 ítems por ejercicio, semillas 231201-231205): regla de oro, 0 fallos; realismo, 0; variedad 0,38 % · 0,06 % ·
+  0,12 % · 0,05 % · 0,26 %. `premio-tres` ya no sale. Los demás avisos de texto tienen el mismo patrón que el 30-11. En las muestras de los
+  de dinero, el patrón confunde «1 €» como tipo de cambio y el espacio de los miles («€11 940.00»). Los de minúscula tras dos puntos los
+  miré solo en una muestra de cuatro de los grupos. **Ese barrido no comprueba las cuentas de las explicaciones**: por eso no vio estos
+  fallos.
+- **Cuentas de la explicación del ej. 2** (`pasos2.mjs`, con `BigInt`, 66 484 pasos en los dos idiomas): todas correctas si la fracción se
+  lee como un bloque, y 537 ítems con una igualdad falsa si se lee con la jerarquía. Mis dos primeros comprobadores fallaban: el primero
+  daba por malos todos los pasos, y el segundo comparaba mal las cuentas sin unidad. Los recuentos de fracciones y jerarquía son del
+  tercero (`pasos2.mjs`); del segundo (`pasos.mjs`) solo vale el de pasos triviales, que compara textos.
+- **Clics** (CDP, fecha del navegador lun 19-4-2027): es/en, 375 y 1200 px, un acierto y un fallo por ejercicio. En la primera tanda, 19 de
+  20: el ej. 2 en inglés a 375 px dio «no está: [data-ejercicio="1"]» (no encontró el botón del ejercicio). Al repetirlo pasó, con 14
+  ítems; es posible que la página tardara en cargar, porque había barridos a la vez, pero no lo he comprobado. Con la repetición, las 20
+  combinaciones tienen acierto y fallo, sin errores de JavaScript ni desbordes.
+- **Horas vacías** (arreglo de 567462e, que no se había probado con clics): 6 comprobaciones, con la casilla de las horas vacía y los
+  minutos escritos. Las 2 acertadas salen bien y las 4 falladas, mal; con las dos casillas vacías, «Comprobar» está desactivado.
+- **Textos de fallo a 375 px**: leídos los de los cinco ejercicios (el del ej. 2 en inglés, en la repetición) y, a la vista, tres
+  capturas: ej. 2 y 4 en español y ej. 5 en inglés. El paso trivial también salió en los clics.
+- **Repaso del paquete 5 contra lo ya publicado** (`cotejo-repaso5.mjs`: 200 000 ítems por ejercicio en los paquetes 1 y 2; 20 000 en el 3
+  y el 4): **0 en los 42 ejercicios**, también en `descuentos`, que el 30-11 daba 38 · 18 · 450 · 165 · 0 y cerró su reabierta el 1-12
+  (f9500b4). Con esto se cierra el hallazgo 3 de la segunda pasada. `unidades` y `leelo7` no entran en ese guion, como en las anteriores.
+
+## Choque con la 250
+
+Las dos tocan `catalogo.js`. Se acordaron turnos por mensaje y esta tarea devolvió el suyo sin usarlo
+(`hechos/incidencias/s-20261201T225623-2b156a7c.md`).
+
+## Propuesta de la tarea semanal del lun 19-4
+
+La de la primera pasada (abajo), **sin cambios**. Hasta que se publique `problemas-proporcion`, vale el plan B «sin
+`problemas-proporcion`»; si se publica antes del jue 15-4, el plan A. El ★ de ortografía sigue siendo `['ortografia-palabras', 1]`.
+
+## Qué queda sin publicar de la unidad
+
+`problemas-proporcion`, hasta una **cuarta pasada de la 231** (ALTO, ~15 min) cuando cierre la reabierta de la 224. Si solo cambian
+`textos.js` y su test, basta con repetir `pasos2.mjs` y el recuento de pasos triviales, leer las explicaciones del ej. 2, repetir sus
+clics y publicar. Si cambian la lógica, la reserva o `_comun/proporcion.js`, hay que repetir también el barrido y el cotejo. Las otras
+catorce prácticas de la U7 están publicadas.
+
+## Cómo comprobarlo en 1 minuto
+
+`node /tmp/pu2-231-2b15/pasos2.mjs`: los recuentos y hasta ocho ejemplos de igualdades falsas. Los guiones están en
+`/tmp/pu2-231-2b15` y se pierden al reiniciar el Mac; los `*PRIVADO*` y `cotejo-repaso5.mjs` llevan casos de examen en claro y no salen de
+`/tmp`.
+
+---
+
 # ENTREGA tarea 231 · Revisión y publicación del paquete 5 de la unidad 7 — SEGUNDA PASADA (30-11, PARCIAL)
 
 Sesión `s-20261130T115033-be2bb1f9` (30-11-2026, desde las 11:50 UTC), lanzada por el lanzador automático, sin nadie delante. Debajo, la

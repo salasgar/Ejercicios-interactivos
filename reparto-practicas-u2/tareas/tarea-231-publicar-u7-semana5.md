@@ -4,7 +4,7 @@
 
 Actualizado: 2026-11-19 (adaptada a la unidad 7; alta de la montadora del reparto de la unidad 7, s-20261118T221619-b66ec280, a partir de la ficha 159 de la unidad 6, con sus trampas)
 Precondición: 224 y 225 LISTAS · la hoja 5, el tipo test 5 y el examen final (tareas 11, 26 y 29) LISTOS en el reparto de la U7 (para el cotejo de casos) · no en paralelo con nada que toque `catalogo.js` o `docs/practicas-unidad7.md` · **230 LISTA** (comparten `catalogo.js` y `docs/practicas-unidad7.md`; en cadena detrás de ella) · Disparo: MANUAL (sesión atendida) · **Plazo: jue 15-4 (la tarea semanal sale el lun 19-4 con entrega el jue 22-4, la víspera del examen final)**
-Duración esperada: 1 h (tiempo de sesión, no de persona; en la U6 la 159 necesitó cuatro pasadas de 15-40 min, casi todo esperando a las reabiertas; la primera pasada de esta, 50 min; la segunda, 16 min; la tercera, si solo queda `problemas-proporcion`, ~20 min) · Banda de modelo: ALTO · Encadenable con: 230 (antes), 232 (después, si Juan Luis está delante)
+Duración esperada: 1 h (tiempo de sesión, no de persona; en la U6 la 159 necesitó cuatro pasadas de 15-40 min, casi todo esperando a las reabiertas; la primera pasada de esta, 50 min; la segunda, 16 min; la tercera, ~15 min; la cuarta, si la reabierta solo toca `textos.js` y su test, ~15 min) · Banda de modelo: ALTO · Encadenable con: 230 (antes), 232 (después, si Juan Luis está delante)
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/231-publicar-u7-semana5/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
 Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/_comun/catalogo.js` (solo `disponible` de las 2, de `leelo7` si sigue sin publicar y de lo que la 230 dejara reabierto y ya esté cerrado), `docs/practicas-unidad7.md` (el paquete 5 y la línea «**Publicadas** (a …)») y, solo si el test de una práctica que publicas exige `disponible: false`, esa línea de `tests/practicas-<slug>.test.js`, en el mismo commit (lección de la 159)
 
@@ -159,6 +159,19 @@ Las 2 prácticas (y `leelo7`, si quedaba) con `disponible: true` (o reabiertas, 
 - (ídem) El entorno bloquea `sleep 30` en primer plano: la espera del reclamo se hace con el mismo comando en segundo plano
   (`sleep 30 && ls …`, con `run_in_background`) y se mira su salida cuando avise. Y un `node … &` lanzado dentro de una llamada puede morir
   sin salida al acabar la llamada: para los clics, `run_in_background`.
+- (U7, tarea 231, 1-12, s-20261201T225623-2b156a7c, tercera pasada) **Comprueba las cuentas de las explicaciones, no solo sus textos.** El
+  barrido buscaba textos raros y las 178 pruebas pasaban, pero la explicación del ej. 2 escribía «1,5 : 1/6 = 9 km/h», que leída con la
+  jerarquía es falsa. Calcula cada igualdad con `BigInt`, **tal como se lee en pantalla** (`a/b` en texto plano es una división más). Guion:
+  `/tmp/pu2-231-2b15/pasos2.mjs`.
+- (ídem) **Antes de escribir en una reabierta cómo son los datos, míralo en los contextos.** La segunda pasada dijo que los tiempos iban de
+  15 en 15 min, y en `velocidad-corriendo` van de 5 en 5: el arreglo se hizo sobre eso. Y lo que la terminada da por arreglado se mide
+  otra vez: el «paso trivial» seguía en el 17,9 % de los ítems, porque comparaba un texto con espacio duro y otro con espacio normal.
+- (ídem) **Si un comprobador da por malo el 100 %, desconfía del comprobador**: pruébalo con un caso que sepas que es correcto. Aquí
+  fallaron los dos primeros.
+- (ídem) La espera del reclamo en segundo plano **no vale hasta que llega su aviso**: su salida está vacía mientras espera, y eso no
+  significa que no haya otro reclamo.
+- (ídem) Si otra tarea de publicación está viva a la vez (allí, la 250), acordad turnos para `catalogo.js` por mensaje, cada una con un
+  latido al cogerlo y otro al soltarlo, y dejadlo escrito en una incidencia.
 
 ## Prohibido (propio de esta tarea)
 
