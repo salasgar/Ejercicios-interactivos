@@ -187,7 +187,7 @@ test('ortografía común: las diez prácticas de la sección, y cada esqueleto d
   }
   // Las cuatro filas de la tarea 245 (ids y número de ejercicios fijados por el reparto).
   assert.deepEqual(seccion.filter(p => p.id >= 99).map(p => [p.id, p.slug, p.nEjercicios]), [
-    [99, 'ortografia-verbos', 7], [100, 'ortografia-textos', 4], [101, 'gramatica-concordancia', 4], [102, 'gramatica-usos', 3],
+    [99, 'ortografia-verbos', 7], [100, 'ortografia-textos', 4], [101, 'gramatica-concordancia', 4], [102, 'gramatica-usos', 4],
   ]);
   for (const [slugBloque, tarea] of Object.entries(BLOQUES)) {
     const ficha = seccion.find(p => p.slug === slugBloque);

@@ -290,7 +290,7 @@ desde el 1-12-2026, están en construcción y no salen en la portada:
 | 99 | `ortografia-verbos` | Ortografía: los verbos | 7 | en construcción |
 | 100 | `ortografia-textos` | Ortografía: corrige el texto | 4 | en construcción |
 | 101 | `gramatica-concordancia` | Gramática: la concordancia | 4 | en construcción |
-| 102 | `gramatica-usos` | Gramática: así se dice | 3 | en construcción |
+| 102 | `gramatica-usos` | Gramática: así se dice | 4 | en construcción |
 
 Cada ejercicio
 de un bloque tiene tres niveles que se eligen según cómo vaya el alumno

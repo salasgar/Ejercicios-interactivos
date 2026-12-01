@@ -36,7 +36,7 @@ de los alumnos lo guardan para recordar si la abrieron.
 | 99 | `ortografia-verbos` | Ortografía: los verbos (en construcción) | 1 ¿-bir o -vir? · 2 -aba, iba, tuve · 3 g o j en los verbos · 4 la letra que cambia · 5 la tilde de los verbos · 6 ¿cuál es la forma? (cuatro botones) · 7 escribe el verbo (teclear) | 246 |
 | 100 | `ortografia-textos` | Ortografía: corrige el texto (en construcción) | 1 caza la falta · 2 escríbela bien (teclear) · 3 pon las comas y los puntos · 4 el mensaje | 247 |
 | 101 | `gramatica-concordancia` | Gramática: la concordancia (en construcción) | 1 el sujeto y el verbo · 2 el, la y los adjetivos · 3 cuando el sujeto se esconde · 4 la frase de respuesta (de un problema de Matemáticas) | 248 |
-| 102 | `gramatica-usos` | Gramática: así se dice (en construcción) | 1 ¿cómo se dice? · 2 si tuviera… · 3 ¿que o de que? | 249 |
+| 102 | `gramatica-usos` | Gramática: así se dice (en construcción) | 1 ¿cómo se dice? · 2 si tuviera… · 3 ¿que o de que? · 4 ¿con preposición o sin ella? | 249 |
 
 **Por qué entra ahora la gramática**: el 3-11 se dejó fuera a propósito; el 1-12-2026 Juan
 Luis pidió trabajar también la gramática y los signos de puntuación, con un ejercicio «para

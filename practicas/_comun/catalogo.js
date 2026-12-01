@@ -106,7 +106,7 @@ export const CATALOGO = [
   { id: 99, slug: 'ortografia-verbos', ruta: 'ortografia-verbos/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Ortografía: los verbos', en: 'Spanish spelling: verbs' }, nEjercicios: 7, disponible: false },
   { id: 100, slug: 'ortografia-textos', ruta: 'ortografia-textos/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Ortografía: corrige el texto', en: 'Spanish spelling: fix the text' }, nEjercicios: 4, disponible: false },
   { id: 101, slug: 'gramatica-concordancia', ruta: 'gramatica-concordancia/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Gramática: la concordancia', en: 'Spanish grammar: agreement' }, nEjercicios: 4, disponible: false },
-  { id: 102, slug: 'gramatica-usos', ruta: 'gramatica-usos/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Gramática: así se dice', en: 'Spanish grammar: say it right' }, nEjercicios: 3, disponible: false },
+  { id: 102, slug: 'gramatica-usos', ruta: 'gramatica-usos/', unidad: 3, transversal: true, seccion: 'ortografia', nombre: { es: 'Gramática: así se dice', en: 'Spanish grammar: say it right' }, nEjercicios: 4, disponible: false },
   // Unidad 4, Fractions (PU2, tareas 99-108; filas puestas por la 98 el 2026-10-26, con un esqueleto en
   // cada carpeta). Cada una pone su `disponible: true` cuando la publique su tarea de la semana (109-111).
   { id: 47, slug: 'que-fraccion', ruta: 'que-fraccion/', unidad: 4, nombre: { es: '¿Qué fracción es?', en: 'What fraction is it?' }, nEjercicios: 4, disponible: true },
