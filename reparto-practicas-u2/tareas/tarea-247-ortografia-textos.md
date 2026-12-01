@@ -148,6 +148,20 @@ respuesta de examen. Es el bloque que une todo lo demás: sus faltas son las de 
   podría defenderla.
 - El «No lo sé» (tareas 171-194): cada ejercicio declara `explicacion: item => ayuda(banco[item.i])`; el patrón está en
   `practicas/ortografia-palabras/practica.js` y `logica.js` (`ayudaJuntas`…). Sin `explicacion`, el botón no tiene qué decir.
+- (Aprendido al hacerla, s-20261201T173050-4cfe5753, 1-12.) **Una aposición explicativa no siempre obliga a la coma.**
+  Tras un nombre propio al principio («Ana, la delegada, …») se lee también como vocativo; tras un nombre común con
+  posesivo («mi abuela, la madre de mi padre»), también como especificativa, porque hay dos abuelas. Lo mismo con una
+  aposición al final («Ha llamado Marta, la profesora»). Valen las que solo se leen de una manera: «mi perro, un
+  labrador…», «el cuadrado, un polígono…».
+- Las frases del 1 y el 4 se escriben con las marcas de `leerTexto`: `[mala|buena|idError|fuerza]` y `{palabra|nota}`.
+  Así la frase se lee de un vistazo y el test comprueba la `fuerza` contra `PALABRAS_QUE_EXISTEN`. La explicación de las
+  tildes sale de `SILABAS`, y el test comprueba que la clase coincide con el `idError`. «País» es un hiato que **además**
+  cumple la regla de las agudas: la explicación del hiato no puede decir siempre «aunque no la pidan las reglas
+  generales».
+- En el CSS de un bloque, no toques `background` ni `border` de los botones de `montarTocar` corregidos. Con
+  `:not(:disabled)` basta. Si no, «bien» (verde relleno) y «falta» (borde de puntos) se ven iguales.
+- Si la buena lleva mayúscula solo porque empieza la frase (¿Hay…?, Por qué…), la regla la nombra en minúscula
+  (`enLaRegla`). Los nombres propios y las fiestas, no.
 
 ## Prohibido (propio de esta tarea)
 
