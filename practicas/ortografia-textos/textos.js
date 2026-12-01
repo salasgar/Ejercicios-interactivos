@@ -27,7 +27,7 @@ export const TX = {
     nombre: { es: 'Pon las comas y los puntos', en: 'Spanish spelling: add the commas and full stops' },
     detalle: { es: 'Toca dónde va cada coma o cada punto', en: 'Spanish spelling: tap where each comma or full stop goes' },
     introduccion: mismo(`<p>Al texto le faltan las <b>comas</b> (o los <b>puntos</b>). Toca el hueco entre dos palabras para poner el signo, y otra vez para quitarlo. Después, «Comprobar».</p>
-      <p>Llevan coma: <b>a quien se habla</b> (<i>Marta, ven</i>), las <b>enumeraciones</b> (<i>pan, leche y huevos</i>), lo que <b>explica algo</b> (<i>mi perro, un labrador, …</i>), <b>sin embargo</b> o <b>por ejemplo</b> al empezar, y delante de <b>pero</b>. Entre el sujeto y el verbo, nunca.</p>
+      <p>Llevan coma: <b>a quien se habla</b> (<i>Marta, ven</i>), las <b>enumeraciones</b> (<i>pan, leche y huevos</i>), lo que <b>explica algo</b> (<i>mi perro, un labrador, …</i>), <b>es decir</b> (entre dos comas) y delante de <b>pero</b>. Entre el sujeto y el verbo nunca va una sola coma.</p>
       <p>Lleva punto el final de cada idea: la frase siguiente empieza con mayúscula. Puede que no falte ningún signo.</p>`),
   },
   mensaje: {

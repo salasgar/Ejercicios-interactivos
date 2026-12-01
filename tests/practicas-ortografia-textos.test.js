@@ -83,7 +83,9 @@ const { frases: FRASES_OTROS, palabras: BUENAS_OTROS } = deLosOtros();
 const EXISTEN_TAMBIEN = ['a', 'e', 'i', 'se', 'tu', 'mas', 'que', 'cual', 'donde', 'cuando', 'cuanto', 'esta', 'este',
   'echo', 'hecho', 'ay', 'halla', 'asta', 'ora', 'bienes', 'bale', 'sino', 'porque', 'sobretodo', 'aveces', 'haber',
   'tenia', 'decima', 'ultimo', 'numero', 'ultima', 'apunte', 'deje', 'medico', 'podre', 'mandara', 'convocara',
-  'llevare', 'enseñare', 'paginas', 'navidad', 'lunes', 'marzo', 'junio', 'enero', 'sábado', 'viernes', 'jueves', 'trimestre'];
+  'llevare', 'enseñare', 'paginas', 'navidad', 'lunes', 'marzo', 'junio', 'enero', 'sábado', 'viernes', 'jueves', 'trimestre',
+  // Reabierta del 1-12 (251): «musica», de musicar, y «compas», plural de «compa».
+  'musica', 'compas'];
 const PALABRAS_QUE_EXISTEN = new Set([...BUENAS_OTROS, ...EXISTEN_TAMBIEN]);
 for (const it of [...CAZA, ...MENSAJES]) for (const p of it.bien) if (limpia(p)) PALABRAS_QUE_EXISTEN.add(limpia(p));
 for (const it of ESCRIBE) for (const p of fraseEscribe(it).split(' ')) if (limpia(p)) PALABRAS_QUE_EXISTEN.add(limpia(p));
@@ -163,6 +165,17 @@ test('ortografia-textos: pon las comas y los puntos, ≥ 12 por nivel, todos se 
   for (const it of PUNTUA.filter(x => x.nivel === 1)) for (const u of it.usos) assert.ok(['vocativo', 'enumeracion'].includes(u), it.texto);
   assert.ok(PUNTUA.some(it => it.nivel === 3 && it.tipo === '.' && Object.keys(it.signos).length));
   assert.ok(PUNTUA.some(it => it.nivel === 3 && new Set(it.usos).size > 1));
+});
+
+test('ortografia-textos: sin las comas dudosas de la reabierta del 1-12 (conectores que el DPD solo recomienda; Navidad)', () => {
+  // «Sin embargo», «no obstante» y «por ejemplo»: el DPD recomienda la coma, no la exige. «Es decir» sí la lleva.
+  for (const it of PUNTUA) assert.doesNotMatch(it.texto, /sin embargo|no obstante|por ejemplo/i, it.texto);
+  // Un vocativo con un verbo que valga también para «él» deja leer el nombre como sujeto: «Lucía cierra la ventana».
+  for (const t of ['Lucía, cierra la ventana.', 'Carlos, trae los platos, los vasos y las servilletas.', 'Sube ya, Pablo, que llegamos tarde.', 'Escribe tu nombre, Irene.']) {
+    assert.ok(!PUNTUA.some(it => it.texto === t), t);
+  }
+  // «Navidad» como temporada admite la minúscula (DPD): no puede ser falta.
+  for (const f of [...CAZA, ...MENSAJES].flatMap(it => it.faltas)) assert.notEqual(limpia(f.buena), 'navidad', f.mala);
 });
 
 test('ortografia-textos: el mensaje, ≥ 12 por nivel, con 3, 4 y 5 faltas, y en el nivel 3 una palabra que parece falta', () => {

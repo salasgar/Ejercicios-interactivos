@@ -252,7 +252,7 @@ export const NOTAS = {
   vienes: '{b} es del verbo venir: con v, como «venir» y «vengo». «Bienes» son las cosas que alguien tiene.',
   vengo: '{b} es del verbo venir: con v, como «venir» y «vienes».',
   probado: '{b} es del verbo probar: con b, como «prueba».',
-  sabía: 'El verbo saber se escribe con b en todas sus formas: {b}, sabemos, supe.',
+  sabía: '{b}, del verbo saber, se escribe con b, como «saber» y «sabemos».',
   vi: '{b}, del verbo ver, se escribe con v (veo, vi, visto) y sin tilde: tiene una sola sílaba.',
   íbamos: '{b}, del verbo ir, no lleva h. Lleva tilde porque es esdrújula (í-ba-mos).',
   había: '{b}, del verbo haber, lleva h. Y lleva tilde porque la í va junto a la a sin formar diptongo (ha-bí-a).',
@@ -274,7 +274,7 @@ export const NOTAS = {
   visto: '{b} es del verbo ver: con v, como «vi» y «ver».',
   elegir: 'Los verbos acabados en -gir se escriben con g: {b} (la excepción es crujir).',
   traeré: 'El futuro de traer conserva la e de «traer»: {b} (tra-e-ré), como «traeremos».',
-  sabíamos: 'El verbo saber se escribe con b en todas sus formas: {b}. Y lleva tilde porque es esdrújula (sa-bí-a-mos).',
+  sabíamos: '{b}, del verbo saber, se escribe con b, como «saber» y «sabemos». Y lleva tilde porque es esdrújula (sa-bí-a-mos).',
   acabes: '{b} es del verbo acabar, con b, como «acabó».',
 };
 
@@ -363,7 +363,7 @@ const CRUDO_CAZA = {
     'Quiero [mas|más|sin-tilde-diacritica|Aquí dice cantidad: más macarrones.] macarrones, por favor.',
     'Yo no [se|sé|sin-tilde-diacritica|Aquí es del verbo saber: yo sé.] la respuesta.',
     'Mi abuela vive en un [pais|país|sin-tilde-hiato] muy lejano.',
-    'La [musica|música|sin-tilde-esdrujula] de esta canción me encanta.',
+    'La [musica|música|sin-tilde-esdrujula|«Musica», sin tilde, es del verbo musicar (ponerle música a un texto); aquí es el nombre: la música.] de esta canción me encanta.',
     'El gato duerme en el [sofa|sofá|sin-tilde-aguda].',
     'Mi tío [fué|fue|tilde-en-monosilabo] campeón de natación.',
     'El [arbol|árbol|sin-tilde-llana] del patio ha perdido todas las hojas.',
@@ -537,30 +537,30 @@ export const USOS = {
 const CRUDO_PUNTUA = {
   1: [
     ['vocativo', 'Marta, ¿me prestas tu regla?', 'Marta es a quien se habla (vocativo): se separa con una coma.'],
-    ['vocativo', 'Sube ya, Pablo, que llegamos tarde.', 'Pablo es a quien se habla (vocativo) y va en medio de la frase: lleva una coma delante y otra detrás.'],
+    ['vocativo', 'Date prisa, Pablo, que llegamos tarde.', 'Pablo es a quien se habla (vocativo) y va en medio de la frase: lleva una coma delante y otra detrás.'],
     ['enumeracion', 'Necesito lápices, gomas y una regla nueva.', 'En una enumeración, las cosas se separan con comas, menos las dos últimas, que van unidas por «y» sin coma.'],
     ['enumeracion', 'Mi hermano colecciona cromos, chapas y piedras.', 'En una enumeración, las cosas se separan con comas, menos las dos últimas, que van unidas por «y» sin coma.'],
     ['enumeracion', 'Hemos comprado pan, leche, huevos y fruta.', 'Son cuatro cosas: pan, leche, huevos y fruta. Se separan con comas, menos las dos últimas, que van unidas por «y».'],
-    ['vocativo', 'Lucía, cierra la ventana.', 'Lucía es a quien se habla (vocativo): se separa con una coma.'],
+    ['vocativo', 'Lucía, has dejado la ventana abierta.', 'Lucía es a quien se habla (vocativo): se separa con una coma.'],
     ['vocativo', '¿Vienes al parque, Álvaro?', 'Álvaro es a quien se habla (vocativo) y va al final: lleva una coma delante.'],
     ['enumeracion', 'Mis colores favoritos son el rojo, el verde y el azul.', 'Son tres colores: el rojo, el verde y el azul. Se separan con comas, menos los dos últimos, que van unidos por «y».'],
     ['vocativo', 'Profe, ¿cuándo es el examen?', 'Profe es a quien se habla (vocativo): se separa con una coma. Es la coma que más falta en los correos.'],
-    ['vocativo', 'Hola, Sergio, ¿qué tal el fin de semana?', 'Detrás de «Hola» va coma, y Sergio es a quien se habla (vocativo): lleva otra coma detrás.'],
+    ['vocativo', 'Sergio, ¿qué tal el fin de semana?', 'Sergio es a quien se habla (vocativo): se separa con una coma.'],
     ['vocativo', 'Mamá, ¿has visto mis zapatillas?', 'Mamá es a quien se habla (vocativo): se separa con una coma.'],
     ['vocativo', 'Gracias, abuela, por el regalo.', 'La abuela es a quien se habla (vocativo) y va en medio de la frase: lleva una coma delante y otra detrás.'],
     ['enumeracion', 'Ana, Pedro y Luis han ganado el concurso.', 'Son tres personas: Ana, Pedro y Luis. Se separan con comas, menos las dos últimas, que van unidas por «y».'],
-    ['vocativo', 'Escribe tu nombre, Irene.', 'Irene es a quien se habla (vocativo) y va al final: lleva una coma delante.'],
+    ['vocativo', 'Te has dejado el abrigo, Irene.', 'Irene es a quien se habla (vocativo) y va al final: lleva una coma delante.'],
     ['enumeracion', 'El gato come, duerme y juega todo el día.', 'Son tres cosas que hace el gato: come, duerme y juega. Se separan con comas, menos las dos últimas, que van unidas por «y».'],
   ],
   2: [
     ['inciso', 'Mi perro, un labrador de cuatro años, se llama Trueno.', '«Un labrador de cuatro años» explica quién es mi perro: es un inciso y va entre dos comas.'],
     ['inciso', 'El Segura, el río de Murcia, pasa por Orihuela.', '«El río de Murcia» explica qué es el Segura: es un inciso y va entre dos comas.'],
     ['inciso', 'Nuestro instituto, el más antiguo del pueblo, cumple cincuenta años.', '«El más antiguo del pueblo» explica cómo es nuestro instituto: es un inciso y va entre dos comas.'],
-    ['inciso', 'El cuadrado, un polígono de cuatro lados iguales, tiene dos diagonales.', '«Un polígono de cuatro lados iguales» explica qué es el cuadrado: es un inciso y va entre dos comas.'],
-    ['conector', 'Sin embargo, el examen fue más fácil de lo esperado.', '«Sin embargo» al principio de la frase lleva coma detrás.'],
-    ['conector', 'Por ejemplo, el 7 solo tiene dos divisores.', '«Por ejemplo» al principio de la frase lleva coma detrás.'],
+    ['inciso', 'El triángulo, un polígono de tres lados, tiene tres ángulos.', '«Un polígono de tres lados» explica qué es el triángulo: es un inciso y va entre dos comas.'],
+    ['inciso', 'Madrid, la capital de España, tiene más de tres millones de habitantes.', '«La capital de España» explica qué es Madrid: es un inciso y va entre dos comas.'],
+    ['conector', 'Mi hermana tiene doce años, es decir, uno más que yo.', '«Es decir» explica lo anterior: va entre dos comas.'],
     ['conector', 'El 13 es primo, es decir, solo es divisible entre 1 y entre 13.', '«Es decir» explica lo anterior: va entre dos comas.'],
-    ['conector', 'No obstante, la excursión sigue en pie.', '«No obstante» al principio de la frase lleva coma detrás.'],
+    ['conector', 'Un hexágono tiene seis lados, es decir, dos más que un cuadrado.', '«Es decir» explica lo anterior: va entre dos comas.'],
     ['pero', 'Quería ir al cine, pero no me dejaron.', 'Delante de «pero», cuando une dos frases, va coma.'],
     ['pero', 'Estudié mucho, pero el examen me salió regular.', 'Delante de «pero», cuando une dos frases, va coma.'],
     ['pero', 'El examen era largo, pero me dio tiempo a terminarlo.', 'Delante de «pero», cuando une dos frases, va coma.'],
@@ -572,22 +572,22 @@ const CRUDO_PUNTUA = {
   ],
   3: [
     ['punto', 'El examen es el jueves. Tenemos que repasar los temas tres y cuatro.', 'Son dos frases: la primera dice cuándo es el examen y la segunda, qué hay que repasar. Entre las dos va un punto, y la segunda empieza con mayúscula.'],
-    ['punto', 'Mi perro se llama Rayo. Tiene tres años y le encanta correr.', 'Son dos frases: la primera dice cómo se llama el perro y la segunda, cómo es. Entre las dos va un punto, y la segunda empieza con mayúscula.'],
-    ['punto', 'La biblioteca abre a las cuatro. Los ordenadores están en la segunda planta.', 'Son dos frases que dicen cosas distintas: entre las dos va un punto, y la segunda empieza con mayúscula.'],
-    ['punto', 'Ayer llovió toda la tarde. Mi hermano y yo hicimos un puzle de mil piezas.', 'Son dos frases: la primera habla del tiempo y la segunda, de lo que hicimos. Entre las dos va un punto, y la segunda empieza con mayúscula.'],
-    ['punto', 'Nuestro instituto tiene un huerto. Cada clase cuida una parte. Este mes plantamos lechugas.', 'Son tres frases, cada una con su idea: entre ellas van dos puntos (uno detrás de cada frase), y cada frase empieza con mayúscula.'],
+    ['punto', 'Mi perro se llama Rayo. Le encanta correr por el campo.', 'Son dos frases: la primera dice cómo se llama el perro y la segunda, qué le gusta. Entre las dos va un punto, y la segunda empieza con mayúscula.'],
+    ['punto', 'En la biblioteca hay doce ordenadores. Los alumnos los usan en los recreos.', 'Son dos frases: la primera dice qué hay en la biblioteca y la segunda, quién los usa. Entre las dos va un punto, y la segunda empieza con mayúscula.'],
+    ['punto', 'Ayer llovió mucho. Mi hermano y yo hicimos un puzle de mil piezas.', 'Son dos frases: la primera habla del tiempo y la segunda, de lo que hicimos. Entre las dos va un punto, y la segunda empieza con mayúscula.'],
+    ['punto', 'Nuestro instituto tiene un huerto. Cada clase cuida una parte. Nosotros hemos plantado lechugas.', 'Son tres frases, cada una con su idea: entre ellas van dos puntos (uno detrás de cada frase), y cada frase empieza con mayúscula.'],
     ['punto', 'El autobús de la excursión sale a las ocho. Hay que estar en la puerta a las siete y media.', 'Son dos frases: la primera dice cuándo sale el autobús y la segunda, cuándo hay que estar. Entre las dos va un punto, y la segunda empieza con mayúscula.'],
     ['punto', 'Mi abuelo nació en un pueblo de Albacete. Allí aprendió a hacer quesos.', 'Son dos frases: entre las dos va un punto, y la segunda empieza con mayúscula.'],
     ['punto', 'El viernes hay festival de fin de trimestre. Mi clase va a cantar dos canciones.', 'Son dos frases: la primera dice qué hay el viernes y la segunda, qué hará mi clase. Entre las dos va un punto, y la segunda empieza con mayúscula.'],
     ['ninguna', 'Mi prima Laura vive en un piso muy grande cerca del puerto.', 'No falta ningún punto: es una sola frase, con un solo verbo (vive).', '.'],
     ['ninguna', 'Los alumnos que lleguen tarde no podrán entrar hasta el segundo recreo.', 'No falta ningún punto: es una sola frase. «Que lleguen tarde» dice de qué alumnos se habla.', '.'],
     ['ninguna', 'Esta tarde voy con mi padre a comprar unas zapatillas de deporte.', 'No falta ningún punto: es una sola frase, con un solo verbo principal (voy).', '.'],
-    [['vocativo', 'enumeracion'], 'Carlos, trae los platos, los vasos y las servilletas.', 'Carlos es a quien se habla (vocativo): va seguido de coma. Y en la enumeración, los platos, los vasos y las servilletas se separan con comas, menos los dos últimos, unidos por «y».'],
+    [['vocativo', 'enumeracion'], 'Carlos, tienes que traer los platos, los vasos y las servilletas.', 'Carlos es a quien se habla (vocativo): va seguido de coma. Y en la enumeración, los platos, los vasos y las servilletas se separan con comas, menos los dos últimos, unidos por «y».'],
     [['inciso', 'inciso', 'pero'], 'Mi perra, una galga muy tranquila, duerme mucho, pero corre como nadie.', '«Una galga muy tranquila» explica cómo es mi perra: es un inciso y va entre dos comas. Y delante de «pero», cuando une dos frases, va coma.'],
     [['vocativo', 'pero'], 'Mamá, he terminado los deberes, pero no encuentro el estuche.', 'Mamá es a quien se habla (vocativo): va seguido de coma. Y delante de «pero», cuando une dos frases, va coma.'],
-    [['conector', 'enumeracion'], 'Por ejemplo, el 2, el 3 y el 5 son números primos.', '«Por ejemplo» al principio de la frase lleva coma detrás. Y en la enumeración, el 2, el 3 y el 5 se separan con comas, menos los dos últimos, unidos por «y».'],
+    [['enumeracion', 'pero'], 'He traído la regla, el compás y la escuadra, pero me falta el transportador.', 'En la enumeración, la regla, el compás y la escuadra se separan con comas, menos los dos últimos, unidos por «y». Y delante de «pero», cuando une dos frases, va coma.'],
     [['vocativo', 'enumeracion'], 'Javier, el 12 es divisible entre 2, entre 3 y entre 4.', 'Javier es a quien se habla (vocativo): va seguido de coma. Y en la enumeración, «entre 2, entre 3 y entre 4» se separan con comas, menos los dos últimos, unidos por «y».'],
-    [['conector', 'enumeracion'], 'Sin embargo, Pablo trajo bocadillos, fruta y agua para todos.', '«Sin embargo» al principio de la frase lleva coma detrás. Y en la enumeración, bocadillos, fruta y agua se separan con comas, menos los dos últimos, unidos por «y».'],
+    [['vocativo', 'enumeracion'], 'Elena, has olvidado el cuaderno, el libro y la calculadora.', 'Elena es a quien se habla (vocativo): va seguida de coma. Y en la enumeración, el cuaderno, el libro y la calculadora se separan con comas, menos los dos últimos, unidos por «y».'],
     ['ninguna', 'El hermano mayor de mi mejor amigo juega en un equipo de baloncesto.', 'No falta ninguna coma: «el hermano mayor de mi mejor amigo» es el sujeto, y entre el sujeto y el verbo no va coma, aunque el sujeto sea largo.', ','],
     ['ninguna', 'Los alumnos que terminen pronto pueden empezar los ejercicios de repaso.', 'No falta ninguna coma: «los alumnos que terminen pronto» es el sujeto (dice qué alumnos pueden empezar), y entre el sujeto y el verbo no va coma.', ','],
   ],
@@ -647,7 +647,7 @@ export function idErrorPuntua(item, marcados) {
   return item.tipo === '.' ? 'punto-de-mas' : 'coma-de-mas';
 }
 
-export const ayudaPuntua = item => `<p>Lee la frase en voz alta y fíjate en a quién se habla, en las enumeraciones, en los incisos que explican algo y en dónde acaba cada idea. Entre el sujeto y el verbo nunca va coma.</p>
+export const ayudaPuntua = item => `<p>Lee la frase en voz alta y fíjate en a quién se habla, en las enumeraciones, en los incisos que explican algo y en dónde acaba cada idea. Entre el sujeto y el verbo nunca va una sola coma.</p>
   <p>${item.regla}</p><p>La respuesta es: ${citada(textoPuntuado(item))}.</p>`;
 
 // --- Ejercicio 4: el mensaje ---------------------------------------------------------------------
@@ -696,8 +696,8 @@ const CRUDO_MENSAJES = {
     ['Hola, Jaime:', '¿Has [bisto|visto|b-por-v] el mensaje del grupo? Dicen que mañana no [ay|hay|ay-por-hay|Aquí no hay ningún quejido: dice que no habrá clase.] clase por la {huelga|lleva h.}.', '¿{Tú|con tilde, es la persona.} sabes algo? Mi madre no [a|ha|a-por-ha|Aquí va delante de «recibido»: es el verbo haber.] [recivido|recibido|v-por-b] [ningun|ningún|sin-tilde-aguda] correo.'],
     ['Profe, le adjunto el trabajo de la [excursion|excursión|sin-tilde-aguda].', 'Lo hemos {hecho|con h, es del verbo hacer.} Nora, [Ivan|Iván|sin-tilde-aguda] y yo.', 'No [saviamos|sabíamos|v-por-b] si hacía falta portada [i|y|i-por-y|Aquí une dos frases: es la conjunción.] al final no la hemos puesto. Espero que [este|esté|este-por-este-con-tilde|Aquí no acompaña a ningún nombre: es el verbo estar.] bien.'],
     ['Hola, Clara:', 'Ya [e|he|e-por-he|Aquí va delante de «terminado»: es el verbo haber.] terminado el libro de lectura. El final es [buenisimo|buenísimo|sin-tilde-esdrujula].', '¿[Tu|Tú|sin-tilde-diacritica|Aquí no va delante de ningún nombre: es la persona.] por [que|qué|sin-tilde-interrogativo|Aquí pregunta: ¿por qué capítulo vas?] capítulo vas?', 'No te cuento nada {hasta|con h, marca un límite.} que lo [acaves|acabes|v-por-b].'],
-    ['Profe, ¿mañana {hay|con h, es del verbo haber.} que traer el [compas|compás|sin-tilde-aguda]?', 'No lo encuentro por [ningun|ningún|sin-tilde-aguda] lado.', 'Creo que me lo [deje|dejé|sin-tilde-aguda|«Deje», sin tilde, es otro tiempo del verbo; aquí es pasado: me lo dejé.] en clase el [Jueves|jueves|mayuscula-en-dia|Aquí no empieza frase ni es un nombre propio.].', '[Aveces|A veces|junto-por-separado|Aquí quiere decir «algunas veces»: va separado.] se me olvida en la taquilla.'],
-    ['Hola, Marcos:', '¿[Bas|Vas|b-por-v] a ir a la fiesta de [navidad|Navidad|minuscula-en-festividad|Aquí es el nombre de la fiesta.] del instituto?', 'Yo todavía no lo [e|he|e-por-he|Aquí va delante de «decidido»: es el verbo haber.] decidido. Mi madre nos [llebaría|llevaría|b-por-v] en coche.', '[Haber|A ver|haber-por-a-ver|Aquí se espera algo: «a ver si…».] si {este|sin tilde, acompaña a «año».} año hay concurso de disfraces.'],
+    ['Profe, ¿mañana {hay|con h, es del verbo haber.} que traer el [compas|compás|sin-tilde-aguda|«Compas», sin tilde, es el plural de «compa» (compañero); aquí es el compás de dibujar circunferencias.]?', 'No lo encuentro por [ningun|ningún|sin-tilde-aguda] lado.', 'Creo que me lo [deje|dejé|sin-tilde-aguda|«Deje», sin tilde, es otro tiempo del verbo; aquí es pasado: me lo dejé.] en clase el [Jueves|jueves|mayuscula-en-dia|Aquí no empieza frase ni es un nombre propio.].', '[Aveces|A veces|junto-por-separado|Aquí quiere decir «algunas veces»: va separado.] se me olvida en la taquilla.'],
+    ['Hola, Marcos:', '¿[Bas|Vas|b-por-v] a ir a la fiesta de fin de trimestre del instituto?', 'Yo [todavia|todavía|sin-tilde-hiato] no lo [e|he|e-por-he|Aquí va delante de «decidido»: es el verbo haber.] decidido. Mi madre nos [llebaría|llevaría|b-por-v] en coche.', '[Haber|A ver|haber-por-a-ver|Aquí se espera algo: «a ver si…».] si {este|sin tilde, acompaña a «año».} año hay concurso de disfraces.'],
   ],
 };
 
