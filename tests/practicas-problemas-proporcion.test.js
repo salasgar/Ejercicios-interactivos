@@ -294,3 +294,23 @@ test('ej. 2: los pasos de la explicación no llevan fracciones, ni pasos trivial
   }
   assert.ok(revisados >= 4000, `solo ${revisados}`);
 });
+
+test('ej. 2: con los minutos sin decimal exacto de hora, los fallos de la velocidad no mandan pasar a horas', () => {
+  const MANDA = /pasar los minutos a horas|change the minutes into hours/i;
+  let enMinutos = 0, otros = 0;
+  for (const idioma of IDIOMAS) {
+    const rng = crearRng(231302);
+    for (let i = 0; i < 4000; i++) {
+      const it = L.generarVelocidad(rng);
+      if (it.pregunta === 't') continue;
+      const enModoMinutos = /60 min \(1 h\)/.test(X.explicaVelocidad(it, idioma));
+      for (const error of ['minutos-sin-pasar', 'hora-decimal']) {
+        const f = X.feedbackVelocidad(it, error, idioma);
+        sana(f, `ej2 feedback ${error}`);
+        if (enModoMinutos) { assert.doesNotMatch(plano(f), MANDA, plano(f)); enMinutos++; }
+        else otros++;
+      }
+    }
+  }
+  assert.ok(enMinutos >= 200 && otros >= 200, `${enMinutos} en minutos, ${otros} en horas`);
+});

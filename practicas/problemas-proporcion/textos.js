@@ -93,7 +93,18 @@ export function explicaVelocidad(item, idioma) {
   }[item.pregunta][modo];
   return `${intro}${pasosHtml(pasosVelocidad(item, idioma), idioma)}${t2(idioma, 'Respuesta: ', 'Answer: ')}<strong>${respuestaVelocidad(item, idioma)}</strong>.`;
 }
-export const feedbackVelocidad = (item, error, idioma) => `${ERROR_VELOCIDAD[error][idioma]} ${explicaVelocidad(item, idioma)}`.trim();
+// Si la explicación va con los minutos (sin pasar a horas), el error tampoco manda pasar a horas.
+function errorVelocidadEnMinutos(item, error, idioma) {
+  if (error === 'minutos-sin-pasar') return t2(idioma, 'El tiempo está en minutos y la velocidad en kilómetros por hora: no se pueden mezclar sin tener en cuenta que 1 h son 60 min.', 'The time is in minutes and the speed is in kilometres per hour: you cannot mix them without using 1 h = 60 min.');
+  const total = datosDe(item).t.valor, h = Math.floor(total.num / total.den / 60), m = total.num / total.den - 60 * h;
+  const mal = numeroATexto(fraccion(h * 100 + m, 100).simplificar(), idioma), tiempo = tiempoATexto(total, idioma);
+  return t2(idioma, `Los minutos no son decimales de la hora: ${tiempo} y ${mal}${NBSP}h no son lo mismo, porque 1 h son 60 min.`, `Minutes are not decimals of an hour: ${tiempo} and ${mal}${NBSP}h are not the same, because 1 h is 60 min.`);
+}
+export function feedbackVelocidad(item, error, idioma) {
+  const enMinutos = item.pregunta !== 't' && modoHoras(datosDe(item).t.valor) === 'minutos' && (error === 'minutos-sin-pasar' || error === 'hora-decimal');
+  const aviso = enMinutos ? errorVelocidadEnMinutos(item, error, idioma) : ERROR_VELOCIDAD[error][idioma];
+  return `${aviso} ${explicaVelocidad(item, idioma)}`.trim();
+}
 
 // ─── Ejercicio 3: cambio de moneda ─────────────────────────────────────────────
 
