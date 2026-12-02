@@ -172,6 +172,12 @@ Las 2 prácticas (y `leelo7`, si quedaba) con `disponible: true` (o reabiertas, 
   significa que no haya otro reclamo.
 - (ídem) Si otra tarea de publicación está viva a la vez (allí, la 250), acordad turnos para `catalogo.js` por mensaje, cada una con un
   latido al cogerlo y otro al soltarlo, y dejadlo escrito en una incidencia.
+- (U7, tarea 231, 2-12, s-20261202T001834-18a81b72, cuarta pasada) **Cuando una reabierta cambia una explicación, lee también los
+  mensajes de error que van delante.** La 224 rehízo la explicación del ej. 2 con los minutos y dejó dos mensajes que mandan «pasar los
+  minutos a horas (dividir entre 60)» encima de una cuenta que no lo hace. Llama a `feedback…` con cada error en cada modo de la explicación.
+- (ídem) **Un guion de clics que no encuentra ejercicios no falla: escribe un informe vacío** (`[]`) y sale con 0. La primera vez, con el
+  Chrome recién abierto, 1,2 s de espera no bastaron para que la página pintara el menú. Mira que el informe tenga 4 × ejercicios
+  combinaciones antes de dar nada por bueno; con 4 s de espera inicial, bien.
 
 ## Prohibido (propio de esta tarea)
 

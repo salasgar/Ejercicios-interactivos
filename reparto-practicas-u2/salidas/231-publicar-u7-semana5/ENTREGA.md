@@ -1,3 +1,66 @@
+# ENTREGA tarea 231 · Revisión y publicación del paquete 5 de la unidad 7 — CUARTA PASADA (2-12 de madrugada, LISTA)
+
+Sesión `s-20261202T001834-18a81b72` (desde las 00:18 UTC del 2-12-2026), lanzada por el lanzador automático, sin nadie delante. Debajo, la
+tercera pasada (1-12), la segunda (30-11) y la primera (29-11), que siguen valiendo en lo que esta no corrige.
+
+**Precondiciones**: la reabierta de la 224 de la tercera pasada está cerrada (LISTA, 1-12 23:13Z, 6226bfdb). Desde la copia que revisó la
+tercera pasada (928d1bb), la práctica solo cambia en `practicas/problemas-proporcion/textos.js` y su test; ni `logica.js`, ni `reserva.js`,
+ni `_comun/proporcion.js`. El papel de la U7 (hojas, exámenes semanales y finales) no tiene ningún fichero posterior a su cotejo. Por eso
+**el cotejo de la tercera pasada sigue valiendo** (570 casos, los 570 en la reserva; 0 ítems del papel en los cinco ejercicios) y no se ha
+repetido. Revisión sobre una copia de HEAD 630848fc en `/tmp/pu2-231-18a8/arbol` (con el parche de `window.__item` solo en la copia). Pages:
+la ejecución de la 250 (7d8bb36b) falló en `deploy-pages` («No artifacts named github-pages»: fallo de GitHub, no de los tests); la de la
+251 (9a24d449), en curso al empezar, la vuelve a publicar.
+
+## Qué se publicó (commit f998f1f2)
+
+| Práctica | Resultado |
+|---|---|
+| `problemas-proporcion` (224) | **Publicada** (`disponible: true`), con una reabierta de redacción **que no la retira** (`hechos/reabiertas/224--s-20261202T001834-18a81b72-redaccion.md`, MEDIO, ~15 min, antes del lun 1-3) |
+
+`docs/practicas-unidad7.md`: la fila de la práctica (sin «sin publicar»; el tiempo de `velocidad-corriendo`, de 10 a 60 min de 5 en 5, que la
+fila daba de 15 en 15), «**Publicadas** (a 2026-12-02), las quince» y el párrafo del paquete 5 (tercera y cuarta pasadas).
+**Con esto están publicadas las quince prácticas de la U7.** `npm test` 2976/2976.
+
+## Cómo se revisó
+
+- **Cuentas de la explicación del ej. 2** (`pasos2.mjs` de la tercera pasada, sobre la HEAD nueva; 20 000 ítems, semilla 231302, 57 066
+  pasos en los dos idiomas, con `BigInt`): **0 fracciones en texto plano, 0 igualdades falsas leídas con la jerarquía, 0 ilegibles, 0 mal
+  como bloque** (antes, 1134, 537 y —). **Pasos triviales: 0** (antes, 3575). Ítems por modo: velocidad, 4249 con las horas en decimal,
+  1758 con horas enteras y 537 con los minutos; distancia, 4284, 1817 y 597; tiempo, 6758.
+- **Explicaciones leídas a mano** en los dos idiomas, una por pregunta y modo (`muestra2.mjs`, `muestra3.mjs`): la frase dice lo mismo que la
+  cuenta; con las horas enteras ya no habla de pasar minutos a horas; espacio duro entre número y unidad.
+- **Tests**: `practicas-comun`, `practicas-problemas-proporcion*` y `practicas-no-lo-se`, 179/179; `npm test` 2976/2976 con el catálogo nuevo.
+- **Clics** (CDP, fecha del navegador lun 19-4-2027): **20/20** (cinco ejercicios, es/en, 375 y 1200 px, un acierto y un fallo cada uno), sin
+  errores de JavaScript ni desbordes. Los fallos del ej. 2 salieron en los tres modos (horas enteras, tiempo y, en inglés a 375 px, el modo con
+  minutos: «10 · 60 : 50 = 12 km/h»); captura leída. (El primer intento dio 0 combinaciones: la espera inicial de 1,2 s no bastó con el
+  Chrome recién abierto; con 4 s, bien.)
+
+## Hallazgo (la reabierta que no retira)
+
+En los ítems del ej. 2 que se explican con los minutos (597 de distancia y 537 de velocidad de 20 000), los mensajes de los errores
+`minutos-sin-pasar` y `hora-decimal` siguen diciendo «hay que pasar los minutos a horas (dividir entre 60)», y la cuenta de debajo no pasa a
+horas (en la velocidad, multiplica por 60). No es falso, por eso no la retira; pero confunde. El arreglo, solo en `textos.js` y sin cambiar
+ningún ítem, está en la reabierta; cuando se cierre **no hace falta otra pasada de la 231**.
+
+## Propuesta de la tarea semanal del lun 19-4
+
+**Vale el plan A** de la primera pasada (abajo), sin cambios: todo lo que usa está publicado (`problemas-proporcion`, `errores7`, `unidades`,
+`escalas`) y el ★ de ortografía, `['ortografia-palabras', 1]` ¿Junto o separado?, es la fila «U7 · 5 · lun 19-4» de
+`comun/CALENDARIO-CURSO-2026-27.md` y su bloque (id 67) sigue con `disponible: true` (comprobado hoy). Los planes B y C ya no hacen falta.
+El nombre de la tarea lo decide Juan Luis en la 232.
+
+## Qué queda sin publicar de la unidad
+
+Nada: las quince prácticas de la U7 están publicadas. Solo queda abierta la reabierta de redacción de `problemas-proporcion`, que no la
+retira (antes del lun 1-3); las tareas de las otras catorce (211-223, 225 y 226) están LISTAS en `hechos/`.
+
+## Cómo comprobarlo en 1 minuto
+
+`npm run servir` y http://localhost:8080/practicas/problemas-proporcion/?probar=1&idioma=en → ej. 2, falla uno y lee la explicación.
+`node /tmp/pu2-231-18a8/pasos2.mjs` (mientras no se reinicie el Mac): los recuentos, todos en 0.
+
+---
+
 # ENTREGA tarea 231 · Revisión y publicación del paquete 5 de la unidad 7 — TERCERA PASADA (2-12 de madrugada, PARCIAL)
 
 Sesión `s-20261201T225623-2b156a7c` (desde las 22:56 UTC del 1-12-2026). Debajo, la segunda pasada (30-11) y la primera (29-11), que siguen
