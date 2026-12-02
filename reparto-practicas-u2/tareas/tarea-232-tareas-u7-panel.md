@@ -110,6 +110,16 @@ Las seis tareas en el panel con los campos de su propuesta, leídas de vuelta, c
 - (U6, 160, 18-11, tercera vuelta) Encadenada tras la publicación en la misma sesión, salió sin tropiezos: `curl` en bucle hasta ver `disponible: true` (unos 3 min tras el push), `fetch` con `cache: 'reload'` y recarga **antes** de abrir el editor, y rellenar con `value` + eventos `input` y `change` en un `javascript_tool`, sin guardar. Se le enseña el resumen a Juan Luis y, con su sí, otro `javascript_tool` comprueba de nuevo las marcas esperadas (allí, 14) y que `#f-avisos` esté vacío antes de pulsar `#f-guardar`.
 - (U6, 160) El editor guarda los ejercicios en el orden del catálogo, no en el de la propuesta (la ortografía sale la última de los ★ y los de repaso, los primeros): no cambia los puntos ni el contenido; se anota como desviación de orden y ya está.
 - Las dos tareas del paquete 3 (15-3 y 5-4) salen de una sola publicación (229) y se montan en la misma vuelta; la del 5-4 es de abril: revisa el año y el mes de `desde` y `hasta` al leerla de vuelta («desde 05-04 · plazo 08-04»).
+- (U7, 232, 2-12) **«Editar» carga la tarea de la nube y tarda.** Si un guion lee `#f-es` justo tras el clic, sale `null` o vacío. Hay que
+  esperar, en bucle, a que `#f-es` tenga valor. Además, al pulsar `#f-guardar` el formulario desaparece: todo lo que se quiera comprobar
+  (marcas, `#f-nelegir`, `#f-avisos`) se lee **antes** de pulsar.
+- (U7, 232, 2-12) Montar varias tareas seguidas con una función en la página que rellena, comprueba y guarda (y, si algo no cuadra,
+  pulsa «Cancelar» y se para) salió sin tropiezos: cuatro tareas en una sola llamada. La relectura, también por guion, compara las
+  marcas guardadas con la propuesta. La página del alumno se puede mirar sin empezar nada con un `iframe` oculto a `semana.html?t=<id>`.
+- (U7, 232, 2-12) Las preguntas a Juan Luis pueden tardar horas: el reclamo caducó mientras esperaba su sí (nadie lo relevó). Conviene
+  estirar `caduca:` antes de preguntar.
+- (U6/U7, 232, 2-12) Si se cambia una tarea ya publicada en Classroom, el recuento de su descripción queda viejo. Lo saca el
+  `publicar_tareas_app.py` de la unidad, de la carpeta de apuntes (en la U6, «you choose 2 of the other 6»). Hay que avisar a Juan Luis, sin tocar Classroom.
 - (U6, del 14 al 16-11; historia) Varias sesiones escribieron en este árbol y comitearon y empujaron desde worktrees: `main` se separó de `origin/main` y el lanzador dejó de ver tareas. Regla vigente (`CLAUDE.md` de la raíz y `proyecto.md`, «Se sube desde el mismo árbol en el que se escribe»): tus rastros (`hechos/`, la ENTREGA, el tablón) se escriben, se comitean con rutas explícitas y se empujan desde aquí.
 
 ## Prohibido (propio de esta tarea)
