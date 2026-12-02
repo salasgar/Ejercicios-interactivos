@@ -85,6 +85,9 @@ jue 25-2) se le añadió `['ortografia-letras', 6]` «a, ha, ah» como «a elegi
   La tarea de Classroom 162850402100 («… Week 4») se publicó con `elegir=6` en `6. Algebra/publicar_tareas_app.py`, así que
   su descripción dice «you choose 2 of the other 6». Hay que corregirla a 7. Esta tarea no lo hace: ni toca Classroom ni la carpeta
   de apuntes. Se le avisa a Juan Luis.
+- **Hecho el 2-12, con su sí** (después del cierre): `publicar_tareas_app.py` lleva `elegir=7` en la semana 4 y una opción nueva,
+  `--texto N`, que reescribe solo la descripción. Se ejecutó `--texto 4`: la tarea 162850402100 dice ahora «you choose 2 of the
+  other 7» y sigue igual en lo demás (borrador programado para el 22-2 a las 07:00Z, entrega 25-2 22:59Z, sobre 100).
 
 ## Para la tarea 40 del reparto de la U7 (Classroom, F13)
 
