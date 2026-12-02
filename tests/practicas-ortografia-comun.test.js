@@ -194,7 +194,8 @@ test('ortografía común: las diez prácticas de la sección, y cada esqueleto d
     // Los publicados tras su revisión (140-142); los demás, no hasta entonces.
     const PUBLICADOS = ['ortografia-letras', 'ortografia-puntuacion', // 140 y 141, 9-11-2026
       'ortografia-palabras', 'ortografia-ampliacion', 'ortografia-tildes', // 196, 14-11-2026
-      'gramatica-concordancia', 'ortografia-verbos']; // 250, 2-12-2026
+      'gramatica-concordancia', 'ortografia-verbos', // 250, 2-12-2026
+      'ortografia-textos', 'gramatica-usos']; // 251, 2-12-2026
     assert.equal(ficha.disponible, PUBLICADOS.includes(slugBloque), `${slugBloque}: se publica solo tras su revisión (140-142, 196, 250-251)`);
     assert.equal(ficha.ruta, `${slugBloque}/`);
     const gramatica = slugBloque.startsWith('gramatica-');
