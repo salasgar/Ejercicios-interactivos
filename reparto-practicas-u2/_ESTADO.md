@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-02T00:31Z por s-20261202T002812-c29b6369 al cerrar la 224 (LISTA, reabierta de redacción del 2-dic, commit 14048162; npm test 2977/2977): **retoque de su fila, la foto y el registro**, no regeneración completa (el script daba la 224 «EN CURSO» por el reclamo 893f0262, cerrado en un latido sin línea propia, y reabría la 222 y la 226).
+
 Actualizado 2026-12-02T00:25Z por s-20261202T001834-18a81b72 al cerrar la 231 (LISTA, cuarta pasada: publicada problemas-proporcion, 96, commit f998f1f2; con ella, las quince de la U7; npm test 2976/2976; clics 20/20; reabierta de redacción de la 224 que no la retira; con la copia cf9099a9 del guion): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas). Retocadas a mano después la fila 224 (REABIERTA: el guion la toma por EN CURSO porque su último reclamo cierra con «- … CERRADA») y la foto.
 
 Actualizado 2026-12-02T00:19Z por s-20261202T001834-18a81b72 al reclamar la 231 (cuarta pasada: publicar problemas-proporcion tras la reabierta 224, LISTA 1-12 23:13Z, commit 6226bfdb; con la copia cf9099a9 del guion): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas). Retocadas a mano después la fila 224 (LISTA: su reclamo cierra con «- … CERRADA», que el guion toma por vivo) y la foto.
@@ -357,7 +359,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 221 | Práctica de la unidad 7 «Descuentos y aumentos» (descuentos) | tareas/tarea-221-descuentos.md | 211 LISTA · mejor con la hoja y el examen de su paquete ya LISTOS en el reparto de la U7 (paquete 3: la parte 2 de la hoja 3, tarea 09, y el examen 3, tarea 20… | 1 h 30 min | MEDIO | — | reparto-practicas-u2/salidas/221-descuentos/ | LISTA | terminada 12:44Z (1-dic) |
 | 222 | Práctica de la unidad 7 «Escalas» (escalas) | tareas/tarea-222-escalas.md | 211 LISTA · mejor con la hoja y el examen de su paquete ya LISTOS en el reparto de la U7 (paquete 4: tareas 10 y 23 de aquel reparto): si existen, excluye sus… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/222-escalas/ | LISTA | terminada 11:44Z (30-nov) · commit bd61952 |
 | 223 | Práctica de la unidad 7 «Cambia de unidad» (unidades) | tareas/tarea-223-unidades.md | 211 LISTA · **solo si el acta de la 02 de la U7 (`/Users/salasgar/Library/Mobile Documents/com~apple~CloudDocs/ex Dropbox/mat/1º ESO/apuntes-1eso-bilingue/7. P… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/223-unidades/ | LISTA | terminada 19:39Z (29-nov) |
-| 224 | Práctica de la unidad 7 «Problemas de toda la unidad» (problemas-proporcion) | tareas/tarea-224-problemas-proporcion.md | 211 LISTA · mejor con la hoja y el examen de su paquete ya LISTOS en el reparto de la U7 (paquete 5: tareas 11 y 26 de aquel reparto, la hoja 5 y el tipo test… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/224-problemas-proporcion/ | REABIERTA | reabierta 00:24Z (2-dic) de la 231, de redacción: **no retira la práctica** (publicada, f998f1f2); solo textos.js y su test (los mensajes de dos errores del ej. 2 en el modo con minutos), MEDIO ~15 min, antes del lun 1-3; al cerrarla no hace falta otra pasada de la 231 |
+| 224 | Práctica de la unidad 7 «Problemas de toda la unidad» (problemas-proporcion) | tareas/tarea-224-problemas-proporcion.md | 211 LISTA · mejor con la hoja y el examen de su paquete ya LISTOS en el reparto de la U7 (paquete 5: tareas 11 y 26 de aquel reparto, la hoja 5 y el tipo test… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/224-problemas-proporcion/ | REABIERTA | LISTA | terminada 00:30Z (2-dic): reabierta de redacción cerrada (commit 14048162; feedback de la velocidad en minutos); no hace falta otra pasada de la 231 
 | 225 | Práctica de la unidad 7 «Caza el error» (errores7) | tareas/tarea-225-errores7.md | 211 LISTA · mejor con las hojas y los exámenes ya LISTOS en el reparto de la U7 (es de toda la unidad: las cinco hojas, tareas 06 a 11 de aquel reparto, con la… | 45 min | MEDIO | — | reparto-practicas-u2/salidas/225-errores7/ | LISTA | terminada 11:07Z (30-nov) · commit 8e056f3 |
 | 226 | Práctica de la unidad 7 «Léelo en inglés» (leelo7) | tareas/tarea-226-leelo7.md | 211 LISTA · mejor con las hojas y los exámenes ya LISTOS en el reparto de la U7 (es de toda la unidad, pero **se publica con el paquete 1**: al menos la hoja 1… | 15 min | MEDIO | — | reparto-practicas-u2/salidas/226-leelo7/ | LISTA | terminada 11:45Z (30-nov) |
 | 227 | Revisión a mano (con clics) y publicación de las prácticas del paquete 1 de la unidad 7 (`razones`, `tabla-proporcional`, `regla-de-tres`, `leelo7`), con la propuesta de la tarea semanal del lun 1-3 | tareas/tarea-227-publicar-u7-semana1.md | 212, 213, 214 y 226 LISTAS · la hoja 1 y el examen 1 (tareas 06 y 14) LISTOS en el reparto de la U7 (para el cotejo de casos) · no en paralelo con nada que toq… | 1 h 15 min | ALTO | 228 | reparto-practicas-u2/salidas/227-publicar-u7-semana1/ | LISTA | terminada 21:44Z (26-nov) |
@@ -391,7 +393,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-02 00:25Z**: REABIERTA 1 (224, de redacción, no retira la práctica) · LISTA 231, 251 · PENDIENTE 1 (232). Las quince prácticas de la U7, publicadas.
+**Foto a 2026-12-02 00:31Z**: LISTA 224, 231, 251 · PENDIENTE 1 (232). Las quince prácticas de la U7, publicadas.
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -412,12 +414,13 @@ Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las ficha
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (490), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (491), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 224 · 2026-12-02 00:30 · s-20261202T002812-c29b6369 · 14048162 · practicas/problemas-proporcion/textos.js, tests/practicas-problemas-proporcion.test.js · ~3 min (estimada 1 h 15 min; reabierta de redacción)
 LISTA · tarea 231 · 2026-12-02 00:25 · s-20261202T001834-18a81b72 · — · — · de 00:18:34Z a 00:25:19Z (estimada ~15 min para e…
 LISTA · tarea 251 · 2026-12-02 00:15 · s-20261202T000007-55b6dc57 · 9a24d449 · README.md, docs/practicas-ortografia.md (§1, §4 y §7), practicas/_comun/catalog… · de 2026-12-02T00:00:07Z a 2026-12-02T00:15:46Z. E…
 LISTA · tarea 250 · 2026-12-01 23:58 · s-20261201T233827-9f0ea872 · 7d8bb36b · README.md, docs/practicas-ortografia.md (§1 y §7), practicas/_comun/catalogo.js… · de 2026-12-01T23:38:27Z a 2026-12-01T23:58:49Z. E…
