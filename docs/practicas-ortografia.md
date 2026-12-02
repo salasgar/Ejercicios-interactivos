@@ -305,6 +305,15 @@ publicado. «Así se dice» se ofrece como la ampliación: casi todo es de 2.º-
 | Junio · 1 | `['ortografia-textos', 1]` Caza la falta |
 | Junio · 2 | `['ortografia-textos', 4]` El mensaje y `['gramatica-usos', 4]` ¿Con preposición o sin ella? |
 
+**Los ejercicios 5 y 6 de «Las letras» (65), entre los «a elegir» (propuesta de la 253, aprobada
+por Juan Luis el 1-12-2026)**: ya están publicados y tampoco son ★. El porqué, en
+`reparto-practicas-u2/salidas/253-letras-dos-b-v/ENTREGA.md`.
+
+| Semana | A elegir |
+|---|---|
+| U6 · 4 | `['ortografia-letras', 6]` a, ha, ah |
+| U8 · 1 | `['ortografia-letras', 5]` Dos veces b o v |
+
 ## 6. Lo que nunca es distractor
 
 Dos formas que la RAE admite las dos, o una recomendación y no una regla. **Nunca** van como
