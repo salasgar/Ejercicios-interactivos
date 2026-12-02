@@ -12,6 +12,10 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-02T00:15Z por s-20261202T000007-55b6dc57 al cerrar la 251 (LISTA, tercera pasada: publicadas ortografia-textos, 100, y gramatica-usos, 102, commit 9a24d449, sin quitar ítems; npm test 2976/2976; clics 24/24 y 24/24; con la copia cf9099a9 del guion; los diez bloques de la sección, publicados): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas). Retocadas a mano después las filas 224 (LISTA: su reclamo cierra con «- … CERRADA», que el guion toma por vivo) y 231 (ya reclamable), y la foto.
+
+Actualizado 2026-12-02T00:00Z por s-20261202T000007-55b6dc57 al reclamar la 251 (tercera pasada, encadenada tras la 250, LISTA; 247 y 249 LISTAS; con la copia cf9099a9 del guion): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas). Retocadas a mano después las filas 224 (LISTA: su reclamo cierra con «- … CERRADA», que el guion toma por vivo) y 231 (ya reclamable), y la foto.
+
 Actualizado 2026-12-01T23:59Z por s-20261201T233827-9f0ea872 al cerrar la 250 (LISTA, tercera pasada: publicada ortografia-verbos, 99, commit 7d8bb36b, sin quitar ítems; npm test 2976/2976; clics 42/42; con la copia cf9099a9 del guion; la 251 ya puede reclamarse para publicar la 100 y la 102): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas). Retocadas a mano después las filas 224 (LISTA: su reclamo cierra con «- … CERRADA», que el guion toma por vivo), 231 y 251 (ya reclamables) y la foto.
 
 Actualizado 2026-12-01T23:39Z por s-20261201T232848-4790a014 al cerrar la 247 (LISTA, segunda reabierta arreglada, commit 8566b9a5; npm test 2976/2976; clics 24/24, con el mensaje de Rubén en el ej. 4, N3, a los dos anchos): **retoque de las filas 247 y 251 y del registro**, no regeneración completa (la 250 tiene reclamo vivo en el árbol).
@@ -31,10 +35,6 @@ Actualizado 2026-12-01T23:26Z por s-20261201T231812-9982ccce al cerrar la 246 (L
 Actualizado 2026-12-01T23:18Z por s-20261201T231812-9982ccce al reclamar la 246 (segunda reabierta del 1-12, ej. 7 «teclear»): **retoque de su fila y de la foto**, no regeneración completa (hay otras sesiones en el árbol; la 251 tiene reclamo vivo).
 
 Actualizado 2026-12-01T23:16Z por s-20261201T231539-84bb9285 al reclamar la 251 (segunda pasada, encadenada tras la 250; su precondición admite «250 LISTA o PARCIAL»): **retoque de su fila**, no regeneración completa (hay otras sesiones en el árbol).
-
-Actualizado 2026-12-01T23:15Z por s-20261201T225608-c9188a09 al cerrar la 250 (PARCIAL, commit aad20ea9): publicada gramatica-concordancia (101); reabierta la 246; npm test 2972/2972. **Retoque de las filas 246 y 250 y del registro**, no regeneración completa (la 224 tiene reclamo vivo en el árbol).
-
-Actualizado 2026-12-01T23:07Z por s-20261201T225623-2b156a7c al cerrar la 231 (PARCIAL, tercera pasada: no publica nada; reabierta la 224 por la explicación del ej. 2 de problemas-proporcion; cotejo 0; clics, las 20 combinaciones con acierto y fallo, una de ellas al repetirla): **retoque de las filas 224 y 231, la foto, las prácticas sin publicar y el registro**, no regeneración completa (la 250 tiene reclamo vivo en el árbol).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -384,14 +384,14 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 248 | Bloque «Gramática: la concordancia» (`gramatica-concordancia`, id 101, 4 ejercicios con tres niveles): el sujeto y el verbo, el / la y los adjetivos, cuando el sujeto se esconde, y la frase de respuesta de un problema | tareas/tarea-248-gramatica-concordancia.md | **245 LISTA** (lee su ENTREGA) · Disparo: MANUAL (sesión atendida) · **Sin plazo de aula**; tercera en prioridad (es el otro ejercicio que Juan Luis pidió por… | 1 h | ALTO | — | reparto-practicas-u2/salidas/248-gramatica-concordancia/ | LISTA | terminada 19:09Z (1-dic) · commit 5386cec |
 | 249 | Bloque «Gramática: así se dice» (`gramatica-usos`, id 102, 4 ejercicios con tres niveles): formas y construcciones que no valen («me se», «más mejor», «fuistes», «la dije»), «si tuviera» y no «si tendría», y ¿que o de que? | tareas/tarea-249-gramatica-usos.md | **245 LISTA** (lee su ENTREGA) · Disparo: MANUAL (sesión atendida) · **Sin plazo de aula**; última en prioridad de las cuatro de contenido | 1 h 15 min | ALTO | — | reparto-practicas-u2/salidas/249-gramatica-usos/ | LISTA | terminada 23:36Z (1-dic) · commit a3caf9b |
 | 250 | Revisión con clics, **lectura de todos los ítems** y publicación de «Ortografía: los verbos» (`ortografia-verbos`, 99) y «Gramática: la concordancia» (`gramatica-concordancia`, 101); propuesta para Juan Luis de dónde entran sus ejercicios en las tareas semanales | tareas/tarea-250-publicar-ortografia-5.md | **245, 246 y 248 LISTAS** · **no en paralelo con nada que toque `catalogo.js`** (mira los reclamos vivos) · Disparo: MANUAL (sesión atendida) · **Sin plazo de… | 1 h | ALTO | 251 (después, si la 247 y la 249 están LISTAS) | reparto-practicas-u2/salidas/250-publicar-ortografia-5/ | LISTA | terminada 23:58Z (1-dic) · commit 7d8bb36 |
-| 251 | Revisión con clics, **lectura de todos los ítems** y publicación de «Ortografía: corrige el texto» (`ortografia-textos`, 100) y «Gramática: así se dice» (`gramatica-usos`, 102); propuesta para Juan Luis de dónde entran sus ejercicios en las tareas semanales | tareas/tarea-251-publicar-ortografia-6.md | **245, 247 y 249 LISTAS** · **250 LISTA o PARCIAL** (va antes por `catalogo.js` y los docs) · **no en paralelo con nada que toque `catalogo.js`** (mira los rec… | 1 h | ALTO | 250 (antes) | reparto-practicas-u2/salidas/251-publicar-ortografia-6/ | PARCIAL | PARCIAL: no se publica ninguno de los dos bloques. ortografia-textos (100) y gramatica-usos (102) quedan reabiertos (247 y 249), con pocos cambios pendientes.… · lo que falta: nada (247, 249 y 250 LISTAS): **reclamable** para publicar la 100 y la 102 |
+| 251 | Revisión con clics, **lectura de todos los ítems** y publicación de «Ortografía: corrige el texto» (`ortografia-textos`, 100) y «Gramática: así se dice» (`gramatica-usos`, 102); propuesta para Juan Luis de dónde entran sus ejercicios en las tareas semanales | tareas/tarea-251-publicar-ortografia-6.md | **245, 247 y 249 LISTAS** · **250 LISTA o PARCIAL** (va antes por `catalogo.js` y los docs) · **no en paralelo con nada que toque `catalogo.js`** (mira los rec… | 1 h | ALTO | 250 (antes) | reparto-practicas-u2/salidas/251-publicar-ortografia-6/ | LISTA | terminada 00:15Z (2-dic) · commit 9a24d44 |
 | 252 | Diagnóstico: qué faltas de ortografía, gramática y puntuación cometen de verdad los alumnos (registro de fallos de las prácticas de ortografía y correos de alumnos desde el 23-10), sin nombres; y qué le falta a la sección para cubrirlas | tareas/tarea-252-diagnostico-faltas.md | ninguna (independiente de 245-251; si llega antes que la 247 o las publicaciones, la usan) · Disparo: MANUAL (sesión atendida) · **Sin plazo**; es más útil cua… | 1 h | ALTO | — | reparto-practicas-u2/salidas/252-diagnostico-faltas/ | LISTA | terminada 17:16Z (1-dic) |
 | 253 | Ejercicios 5 y 6 de «Ortografía: las letras» (`ortografia-letras`, id 65): «a, ha, ah» (frase con hueco y tres botones) y «Dos veces b o v», las palabras más comunes con dos b, dos v o una de cada (vivir, beber, volver, verbo, bravo), con los dos huecos a la vez y los botones b / v debajo de cada uno | tareas/tarea-253-letras-dos-b-v.md | **245 LISTA** (lee su ENTREGA: la pieza `montarHuecos`) · **no en paralelo con nada que toque `catalogo.js`** ni `practicas/ortografia-letras/` (mira los recla… | 1 h 10 min | ALTO | — | reparto-practicas-u2/salidas/253-letras-dos-b-v/ | LISTA | terminada 19:57Z (1-dic) · commit 6c91bfd |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-01 23:59Z**: LISTA 224, 247, 249, 250 · PARCIAL 2 (231 y 251, las dos reclamables) · PENDIENTE 1 (232).
+**Foto a 2026-12-02 00:15Z**: LISTA 224, 250, 251 · PARCIAL 1 (231, reclamable) · PENDIENTE 1 (232).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -409,18 +409,17 @@ apartado 2): los decide la coordinadora.
 
 Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las fichas que lo cambian («Ficheros que toca»).
 
-- `ortografia-textos` (tarea ?, ?): la publica la 251 (PARCIAL)
-- `gramatica-usos` (tarea ?, ?): la publica la 251 (PARCIAL)
 - `problemas-proporcion` (tarea ?, ?): la publica la 231 (PARCIAL)
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (488), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (489), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 251 · 2026-12-02 00:15 · s-20261202T000007-55b6dc57 · 9a24d449 · README.md, docs/practicas-ortografia.md (§1, §4 y §7), practicas/_comun/catalog… · de 2026-12-02T00:00:07Z a 2026-12-02T00:15:46Z. E…
 LISTA · tarea 250 · 2026-12-01 23:58 · s-20261201T233827-9f0ea872 · 7d8bb36b · README.md, docs/practicas-ortografia.md (§1 y §7), practicas/_comun/catalogo.js… · de 2026-12-01T23:38:27Z a 2026-12-01T23:58:49Z. E…
 LISTA · tarea 247 · 2026-12-01 23:39 · s-20261201T232848-4790a014 · 8566b9a5 (ortografia-textos: segunda reabierta) · practicas/ortografia-textos/logica.js | 12 +++++------ · de 2026-12-01T23:28:48Z a 2026-12-01T23:39:09Z (e…
 LISTA · tarea 249 · 2026-12-01 23:36 · s-20261201T232854-4e1ac4a7 · a3caf9bb · practicas/gramatica-usos/logica.js, practicas/gramatica-usos/practica.js (un co… · —

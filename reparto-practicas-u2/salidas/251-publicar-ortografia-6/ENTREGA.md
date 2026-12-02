@@ -1,5 +1,46 @@
 # ENTREGA · Tarea 251 · Revisión de «Ortografía: corrige el texto» (100) y «Gramática: así se dice» (102)
 
+## Tercera pasada (2-12-2026, s-20261202T000007-55b6dc57, Opus 5.5, esfuerzo Alto)
+
+Encadenada tras la 250, en la misma sesión. Esta sección manda sobre las dos de abajo. **Los dos bloques están publicados** en el commit **9a24d449**,
+sin quitar ningún ítem, y la 251 queda **LISTA**. Con esto, los diez bloques de «Ortografía y gramática» están publicados.
+
+| Bloque | Veredicto | Por qué |
+|---|---|---|
+| `ortografia-textos` | **Publicada**, sin quitar ítems | La segunda reabierta de la 247 (8566b9a5) cambia «Avisame» por «Dimelo». *Dimelo* sin tilde no es voseo (el imperativo de vos es *decí*: «decímelo»). Un test nuevo comprueba que ninguna falta de tilde es una forma de voseo |
+| `gramatica-usos` | **Publicada**, sin quitar ítems | La segunda reabierta de la 249 (a3caf9bb) quita los 6 «como si» y pone 6 de «si» con la condición al final, en negativa o con «yo» y «nosotros». En los seis, la mala (*tendría, sería, tomaríamos, habrías, habríamos, habría*) va en la condición, donde el DPD («si», 1.1) sí la da por incorrecta |
+
+- **Lo releído en esta pasada**: los cambios de los dos commits, con cada opción puesta. Son los 6 ítems nuevos del ej. 2 de `gramatica-usos`, la introducción
+  y la ayuda sin «como si», las notas de «parece» y «resulta» (DPD «dequeísmo», 1b: la oración sujeto no lleva «de»), el mensaje de «Dimelo» y las notas de
+  *estuvo* y *echar* («no lleva h al principio»). Todo está bien.
+- **El ej. 3 de `ortografia-textos` (50 ítems), releído entero** porque la segunda pasada no había probado otras puntuaciones: en cada frase he buscado
+  otra coma, otro punto o ninguno. No hay otra puntuación correcta. Los vocativos con verbo en segunda persona («Lucía, has dejado…», «Mamá, he
+  terminado…») no se pueden leer como sujeto, y en los de punto ningún complemento puede ir con la otra frase.
+- El resto de los dos bancos lo leyó entero la segunda pasada, con cada opción puesta, y no ha cambiado. **No se ha vuelto a abrir el DPD**: los ítems nuevos son la regla
+  general de «si» (1.1), ya cotejada por la segunda pasada. Las palabras del DLE que quedaban sin cotejar en la 247 (*aveces, podre, bale…*) solo
+  sostienen la `fuerza` de la explicación: no cambian la respuesta.
+- **Recuentos finales** (1 / 2 / 3), sumados por nivel: `ortografia-textos`, 206: 21/23/19 · 19/19/19 · 15/16/19 · 12/12/12 (mensajes).
+  `gramatica-usos`, 216: 20/19/17 · 18/18/20 · 18/18/19 · 17/16/16.
+
+**Clics**: Chrome sin ventana por CDP, 4 ejercicios × 3 niveles × 375 y 1100 px en cada bloque, con un acierto, un fallo y «No lo sé» en cada combinación.
+`ortografia-textos`, con el guion de la 247: **24 de 24**. Una combinación (ej. 3, nivel 3, 375 px) dio «el ítem no cambia» la primera vez, y repetida tres
+veces salió bien las tres: salió el mismo ítem dos veces seguidas, cosa que la base permite, y el guion esperaba a que cambiara el texto.
+`gramatica-usos`, con el guion de la 249 para los cuatro ejercicios: **24 de 24**. Sin desbordes, ni textos rotos, ni errores de JavaScript, ni ítems de un nivel superior.
+Se ha mirado una captura (el mensaje del nivel 1 con un fallo, a 375 px). **No se ha probado en un móvil de verdad.** Chrome cerrado.
+**Portada en local**: salen los diez bloques. **Tests**: los dos del bloque, 28/28 antes de empezar; `npm test`, **2976/2976**.
+
+**Propuesta de semanas**: la de la primera pasada, que Juan Luis aprobó el 1-12, sin cambios (§5 de los docs). Desde hoy se pueden usar: U8 · 3 a U8 · 6 y
+junio · 1 y 2. El panel y el calendario no se han tocado.
+
+**Hallazgos fuera de criterio**
+- `practicas/portada.js` no tiene descripción para la 100 ni para la 102, igual que para la 99 y la 101. En la portada salen solo con el nombre. Las cuatro
+  descripciones las tiene que dar de alta la coordinadora (`hechos/notas/s-20261201T170204-2ca16377-portada-99-102.md`).
+- Fuera de «Ficheros que toca», en los docs: §1 («todas publicadas») y §4, donde he quitado los seis «(en construcción)». Si no, quedaban mal.
+- La base no evita que salga el mismo ítem dos veces seguidas. No es un fallo de esta tarea, pero a un alumno le puede parecer que la práctica se ha atascado.
+  Si Juan Luis quiere, sería una tarea de base.
+
+**Qué sigue**: nada de esta tarea.
+
 ## Segunda pasada (2-12-2026, s-20261201T231539-84bb9285, Opus 5.5, esfuerzo Alto)
 
 Esta sección manda sobre la primera pasada, que está debajo. **No se publica ninguno de los dos**, aunque a los dos les falta poco. Los dos se reabren y la tarea sigue

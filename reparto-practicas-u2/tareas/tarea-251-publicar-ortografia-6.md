@@ -2,7 +2,7 @@
 
 Actualizado: 2026-12-01 (alta de la coordinadora s-20261201T144803-356b7c13; encargo de Juan Luis del 1-12: «la sección de ortografía de los ejercicios interactivos debe seguir creciendo», con gramática y puntuación)
 Precondición: **245, 247 y 249 LISTAS** · **250 LISTA o PARCIAL** (va antes por `catalogo.js` y los docs) · **no en paralelo con nada que toque `catalogo.js`** (mira los reclamos vivos) · Disparo: MANUAL (sesión atendida) · **Sin plazo de aula**: cuanto antes se publique, antes pueden practicar por su cuenta desde la portada
-Duración esperada: 1 h (la primera pasada, 12 min; la segunda, unos 25; la tercera, si solo queda lo reabierto, ~15; tiempo de sesión, no de persona; la 141 tardó ~35 min con dos bloques y la 196 ~25 min con tres; aquí se lee cada ítem) · Banda de modelo: ALTO · Encadenable con: 250 (antes)
+Duración esperada: 1 h (la primera pasada, 12 min; la segunda, unos 25; la tercera, 16 min; tiempo de sesión, no de persona; la 141 tardó ~35 min con dos bloques y la 196 ~25 min con tres; aquí se lee cada ítem) · Banda de modelo: ALTO · Encadenable con: 250 (antes)
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/251-publicar-ortografia-6/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
 Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/_comun/catalogo.js` (solo `disponible` de las filas 100 y 102), `docs/practicas-ortografia.md` (§5 y §7), `README.md` (filas), `tests/practicas-ortografia-comun.test.js` (solo la lista `PUBLICADOS`); y, solo para recortes de ≤ 5 ítems por bloque, `practicas/ortografia-textos/logica.js` y `practicas/gramatica-usos/logica.js` (declarándolo)
 
@@ -122,6 +122,10 @@ semanales.
 - **Voseo también en los mensajes**: *avisame* es la forma de «vos» de *avísame*, como *cuidate*. Busca los imperativos con pronombre entre las faltas por falta de tilde.
 - **Suma los recuentos por nivel** en vez de copiar el total de la pasada anterior: 197 y 220 estaban mal.
 - Trampas de los clics (servidor local y puertos de Chrome): las de la ficha de la 250.
+- **«El ítem no cambia» en el guion de clics de la 247 no es un fallo de la práctica**: la base puede sacar el mismo ítem dos veces seguidas, y el guion
+  espera a que cambie el texto. Repite esa combinación antes de reabrir nada (s-20261202T000007-55b6dc57: repetida 3/3, bien).
+- **En los guiones de clics, lo que va dentro de `ev(\`…\`)` corre en la página**: una constante del guion (`BANCO[n - 1]`) hay que interpolarla con `${…}`;
+  si no, sale «BANCO is not defined» en todas las combinaciones.
 
 ## Prohibido (propio de esta tarea)
 
