@@ -109,6 +109,14 @@ ejercicios 1-4 siguen igual.
 - **La práctica está publicada**: el progreso va por posición; el ejercicio nuevo solo **al final**. No registres nada en
   `practica.js` ni cambies el catálogo hasta tener el banco entero y el test en verde.
 - Meterlo como ★ en la tarea semanal de la U4 semana 3 lo decide Juan Luis: propónselo en la ENTREGA.
+- (s-20261207T073308-fbca26be, 7-12) `tests/practicas-comun.test.js` no está en «Ficheros que toca», pero fija
+  `nEjercicios` de cada práctica y la suma de la U4: con `nEjercicios: 5` hay que cambiar ahí `[51, 'fraccion-de', 5]`
+  y el total (39 → 40) o `npm test` falla.
+- (ídem) Un distractor tiene que salir de un camino que un alumno de la U4 pueda recorrer: «c/d de lo que queda»
+  con N no divisible entre d da 2,5 € por medio (decimales, U5). Pasos enteros o no se ofrece.
+- (ídem) Sin cota en la segunda compra, los libros del cumpleaños llegaban a 162 €: cada compra con su cota creíble.
+- (ídem) El paso 3 de «Al terminar» dice `254-letras-dos-b-v` (errata de la plantilla); la carpeta es la de la cabecera,
+  `salidas/254-fraccion-del-resto/`. En zsh, `P="a b"; git add $P` no parte las rutas: usa un array.
 
 ## Prohibido (propio de esta tarea)
 
