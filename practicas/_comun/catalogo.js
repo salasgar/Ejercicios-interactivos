@@ -126,7 +126,7 @@ export const CATALOGO = [
   { id: 57, slug: 'lee-decimales', ruta: 'lee-decimales/', unidad: 5, nombre: { es: 'Lee y escribe decimales', en: 'Read and write decimals' }, nEjercicios: 4, disponible: true },
   { id: 58, slug: 'compara-decimales', ruta: 'compara-decimales/', unidad: 5, nombre: { es: 'Compara, ordena y redondea', en: 'Compare, order and round' }, nEjercicios: 4, disponible: true },
   { id: 59, slug: 'suma-resta-decimales', ruta: 'suma-resta-decimales/', unidad: 5, nombre: { es: 'Suma y resta decimales', en: 'Add and subtract decimals' }, nEjercicios: 4, disponible: true },
-  { id: 60, slug: 'multiplica-divide-decimales', ruta: 'multiplica-divide-decimales/', unidad: 5, nombre: { es: 'Multiplica y divide decimales', en: 'Multiply and divide decimals' }, nEjercicios: 6, disponible: true },
+  { id: 60, slug: 'multiplica-divide-decimales', ruta: 'multiplica-divide-decimales/', unidad: 5, nombre: { es: 'Multiplica y divide decimales', en: 'Multiply and divide decimals' }, nEjercicios: 7, disponible: true },
   // Coloca los paréntesis con decimales (PU2: fila y esqueleto de la 199; la escribe la 202 y la publica la 204).
   { id: 82, slug: 'coloca-decimales', ruta: 'coloca-decimales/', unidad: 5, nombre: { es: 'Coloca los paréntesis. Con decimales', en: 'Place the brackets: with decimals' }, nEjercicios: 3, disponible: true },
   { id: 61, slug: 'fraccion-decimal', ruta: 'fraccion-decimal/', unidad: 5, nombre: { es: 'De fracción a decimal y vuelta', en: 'Fractions and decimals' }, nEjercicios: 4, disponible: true },

@@ -7,7 +7,7 @@
 // matemática que decide la respuesta se aclara entre paréntesis; el feedback habla de LOS NÚMEROS DE ESE ÍTEM.
 
 import { aTexto, decimal, sumar, multiplicar, porPotenciaDe10, dividir } from '../_comun/decimales.js';
-import { D, pasosNatural, pasosDivision, pasosCombinada, textoExpresion, tienParentesis } from './logica.js';
+import { D, pasosNatural, pasosDivision, pasosCombinada, textoExpresion, tienParentesis, PRODUCTOS_KILO } from './logica.js';
 
 const n = (d, idioma) => aTexto(D(d).normalizar(), idioma);
 const n2 = (d, idioma) => aTexto(D(d).conCifras(2), idioma);
@@ -326,6 +326,26 @@ export const TX = {
       'otra-respuesta': otra,
     },
   },
+
+  // ─── Ejercicio 7 (tarea 255) ───────────────────────────────────────────────────────────────
+  // Los textos que dependen del ítem (enunciado, solución, por qué) están al final del fichero.
+  ej7: {
+    nombre: { es: '¿Qué sale más barato?', en: 'Which is cheaper?' },
+    detalle: { es: 'El precio de una unidad o de un kilo', en: 'The price of one item or one kilogram' },
+    introduccion: {
+      es: `<h2>Cómo se hace</h2>
+        <p>Para saber qué oferta sale más barata, <strong>calcula lo que cuesta una unidad</strong> (o un kilo) en cada una: <strong>precio : número de unidades</strong>. Sale más barata la que da el precio menor.</p>
+        <p>Ejemplo: un pack de 4 yogures por 1,80 € y otro de 6 por 2,58 €. ${c('1,80 : 4 = 0,45 €')} cada uno y ${c('2,58 : 6 = 0,43 €')} cada uno: sale más barato el pack de 6.</p>
+        <p><strong>Ojo:</strong> el pack que cuesta menos en total no es siempre el más barato, y el grande tampoco.</p>`,
+      en: `<h2>How it works</h2>
+        <p>To find which offer is cheaper, <strong>work out the price of one item</strong> (or one kilogram) in each offer: <strong>price : number of items</strong>. The cheaper offer is the one with the lower price.</p>
+        <p>Example: a pack of 4 yogurts for €1.80 and a pack of 6 for €2.58. ${c('1.80 : 4 = 0.45 euros')} each and ${c('2.58 : 6 = 0.43 euros')} each: the pack of 6 is cheaper.</p>
+        <p><strong>Careful:</strong> the pack that costs less in total is not always the cheaper one, and the bigger pack is not always cheaper either.</p>`,
+    },
+    paso1: bi((i, item) => (i === 'es' ? `Calcula el precio de ${UNO[item.contexto].es} en cada oferta.` : `Work out the price of ${UNO[item.contexto].en} in each offer.`)),
+    paso2: { es: '¿Qué oferta sale más barata?', en: 'Which offer is cheaper?' },
+    campo: bi((i, item, j) => `${LETRAS[j]}: ${i === 'es' ? `precio de ${UNO[item.contexto].es}, en euros` : `price of ${UNO[item.contexto].en}, in euros`}`),
+  },
 };
 
 // ─── Soluciones (después de TX: usan funciones de arriba) ──────────────────────────────────────
@@ -522,4 +542,135 @@ export function explicaCombinada(item, { idioma }) {
     ? dos('Primero lo de dentro del paréntesis, luego · y :, y al final + y −.', 'First what is inside the brackets, then · and :, and last + and −.', idioma)
     : dos('Primero se hacen · y :, y al final + y −.', 'First do · and :, and last + and −.', idioma);
   return `${regla} ${pasosDe(item, idioma)}.${respuesta(idioma, n(item.resultado, idioma))}`;
+}
+
+// ─── Ejercicio 7: ¿qué sale más barato? (tarea 255) ────────────────────────────────────────────
+// Toda frase lleva los números del ítem: «Pack de 6 yogures, 2,70 €: 2,70 : 6 = 0,45 € cada uno».
+
+export const LETRAS = ['A', 'B'];
+const UNO = {
+  yogures: { es: 'un yogur', en: 'one yogurt' }, latas: { es: 'una lata', en: 'one can' },
+  cuadernos: { es: 'un cuaderno', en: 'one notebook' }, fruta: { es: 'un kilo', en: 'one kilogram' },
+};
+const CADA = {
+  yogures: { es: 'cada uno', en: 'each' }, latas: { es: 'cada una', en: 'each' },
+  cuadernos: { es: 'cada uno', en: 'each' }, fruta: { es: 'el kilo', en: 'per kilogram' },
+};
+const COSAS = {
+  yogures: { es: 'yogures', en: 'yogurts' }, latas: { es: 'latas', en: 'cans' }, cuadernos: { es: 'cuadernos', en: 'notebooks' },
+};
+const SUELTO = { latas: { es: 'lata suelta', en: 'single can' }, cuadernos: { es: 'cuaderno suelto', en: 'single notebook' } };
+const DE_QUE = {
+  yogures: { es: 'yogures', en: 'yogurts' }, latas: { es: 'latas de refresco', en: 'cans of fizzy drink (refresco)' },
+  cuadernos: { es: 'cuadernos', en: 'notebooks' },
+};
+
+const productoKilo = item => PRODUCTOS_KILO[item.producto];
+const ofertaDe = (item, j) => item.ofertas[j];
+
+/** Lo que es la oferta, sin precio: «pack de 6 yogures», «lata suelta», «naranjas sueltas», «bolsa de 1,5 kg». */
+export function nombreOferta(item, j, idioma) {
+  const o = ofertaDe(item, j), es = idioma === 'es';
+  if (item.contexto === 'fruta') {
+    const p = productoKilo(item);
+    if (o.suelta) return es ? `${p.es} sueltas` : `loose ${p.en}`;
+    return es ? `bolsa de ${n(o.cantidad, idioma)} kg` : `${n(o.cantidad, idioma)} kg bag`;
+  }
+  if (o.suelta) return SUELTO[item.contexto][idioma];
+  return es ? `pack de ${o.cantidad.m} ${COSAS[item.contexto].es}` : `pack of ${o.cantidad.m} ${COSAS[item.contexto].en}`;
+}
+
+/** El texto de un botón del paso 2 (y de la respuesta del «No lo sé»): «A: pack de 6 yogures». */
+export const opcionBarato = (item, j, idioma) => `${LETRAS[j]}: ${nombreOferta(item, j, idioma)}`;
+
+/** El precio que se lee en el enunciado: «2,70 €», o «2,15 € el kilo» en la fruta suelta. */
+function precioOferta(item, j, idioma) {
+  const o = ofertaDe(item, j);
+  if (item.contexto === 'fruta' && o.suelta) return idioma === 'es' ? `${eur(o.unidad, idioma)} el kilo` : `${eur(o.unidad, idioma)} per kilogram (por kilo)`;
+  return eur(o.total, idioma);
+}
+
+/** El enunciado: las dos ofertas, una por línea. */
+export function enunciadoBarato(item, idioma) {
+  const es = idioma === 'es';
+  const de = item.contexto === 'fruta' ? (es ? productoKilo(item).es : productoKilo(item).en) : DE_QUE[item.contexto][idioma];
+  const intro = es ? `En el súper hay dos ofertas de ${de}:` : `The supermarket has two offers (ofertas) of ${de}:`;
+  const lineas = [0, 1].map(j => {
+    const nombre = nombreOferta(item, j, idioma);
+    const aclara = !es && item.contexto === 'fruta' && ofertaDe(item, j).suelta ? ' (sueltas)' : '';
+    return `<li><strong>${LETRAS[j]}</strong>: ${nombre}${aclara}, ${precioOferta(item, j, idioma)}</li>`;
+  });
+  return `${intro}<ul class="pasos-ayuda">${lineas.join('')}</ul>`;
+}
+
+/** El precio de una unidad de la oferta j, con la cuenta: «2,70 : 6 = 0,45 € cada uno»; si es suelta, «0,65 € cada una». */
+export function cuentaUnidad(item, j, idioma) {
+  const o = ofertaDe(item, j), E = idioma === 'en' ? ' euros' : ' €';
+  const cada = CADA[item.contexto][idioma];
+  if (o.suelta) return `${c(`${euros(o.unidad, idioma)}${E}`)} ${cada}`;
+  return `${c(`${divisionSinComa(decimal(o.total, 2), o.cantidad, idioma)} = ${euros(o.unidad, idioma)}${E}`)} ${cada}`;
+}
+
+/** La solución entera: el precio de una unidad en cada oferta, la comparación y la oferta más barata. */
+export function solucionBarato(item, idioma) {
+  const es = idioma === 'es';
+  const lineas = [0, 1].map(j => `<li><strong>${LETRAS[j]}</strong>, ${nombreOferta(item, j, idioma)}: ${cuentaUnidad(item, j, idioma)}.</li>`).join('');
+  const b = item.barata, otra = 1 - b;
+  const menor = c(`${eur(item.ofertas[b].unidad, idioma)} &lt; ${eur(item.ofertas[otra].unidad, idioma)}`);
+  const final = es ? `${menor}: sale más barata la oferta ${LETRAS[b]} (${nombreOferta(item, b, idioma)}).`
+    : `${menor}: offer ${LETRAS[b]} (${nombreOferta(item, b, idioma)}) is cheaper.`;
+  return `<ul class="pasos-ayuda">${lineas}</ul>${final}`;
+}
+
+/** Por qué está mal el precio de una unidad `v` escrito para la oferta j (antes de la solución). */
+export function porQueUnidad(item, j, error, v, idioma) {
+  const es = idioma === 'es', o = ofertaDe(item, j), L = LETRAS[j];
+  const T = euros(o.total, idioma), q = n(o.cantidad, idioma), uno = UNO[item.contexto][idioma];
+  switch (error) {
+    case 'da-el-total': return es
+      ? `${eur(o.total, idioma)} es lo que cuesta la oferta ${L} entera. Para el precio de ${uno} hay que dividir: ${T} : ${q}. `
+      : `${eur(o.total, idioma)} is the price of the whole of offer ${L}. For the price of ${uno}, divide: ${T} : ${q}. `;
+    case 'multiplica-en-vez-de-divide': return es
+      ? `${n(v, idioma)} sale de multiplicar ${T} · ${q}. Para el precio de ${uno} se divide: ${T} : ${q}. `
+      : `${n(v, idioma)} comes from multiplying ${T} · ${q}. For the price of ${uno}, divide: ${T} : ${q}. `;
+    case 'coma-solo-en-divisor': return es
+      ? `${n(v, idioma)} sale de mover la coma solo en el divisor. Hay que moverla en los dos: ${divisionSinComa(decimal(o.total, 2), o.cantidad, idioma)}. `
+      : `${n(v, idioma)} comes from moving the point in the divisor only. Move it in both: ${divisionSinComa(decimal(o.total, 2), o.cantidad, idioma)}. `;
+    case 'olvida-coma-cociente': return es
+      ? `${n(v, idioma)} tiene las cifras bien, pero falta la coma del cociente: ${uno} no cuesta ${n(v, idioma)} €. `
+      : `${n(v, idioma)} has the right digits, but the point of the quotient is missing: ${uno} does not cost €${n(v, idioma)}. `;
+    case 'coma-corrida': return es
+      ? `En ${n(v, idioma)} las cifras están bien, pero la coma no está en su sitio. `
+      : `In ${n(v, idioma)} the digits are right, but the decimal point is in the wrong place. `;
+    default: return es
+      ? `${n(v, idioma)} no es el precio de ${uno} en la oferta ${L}. `
+      : `${n(v, idioma)} is not the price of ${uno} in offer ${L}. `;
+  }
+}
+
+/** Por qué está mal elegir la oferta j (la cara), con los dos precios del ítem. */
+export function porQueEleccion(item, j, error, idioma) {
+  const es = idioma === 'es', otra = 1 - j, o = ofertaDe(item, j), x = ofertaDe(item, otra);
+  const uno = UNO[item.contexto][idioma];
+  switch (error) {
+    case 'compara-por-cifras': return es
+      ? `Compara los precios con dos decimales: ${eur(o.unidad, idioma)} es más que ${eur(x.unidad, idioma)}. `
+      : `Compare the prices with two decimal places: ${eur(o.unidad, idioma)} is more than ${eur(x.unidad, idioma)}. `;
+    case 'compara-sin-dividir': return es
+      ? `La oferta ${LETRAS[j]} cuesta menos en total (${eur(o.total, idioma)}), pero trae menos. Hay que comparar el precio de ${uno}. `
+      : `Offer ${LETRAS[j]} costs less in total (${eur(o.total, idioma)}), but you get less. Compare the price of ${uno}. `;
+    default: return es
+      ? `Comprar más no siempre sale más barato: aquí ${uno} cuesta ${eur(o.unidad, idioma)} en la oferta ${LETRAS[j]} y ${eur(x.unidad, idioma)} en la ${LETRAS[otra]}. `
+      : `Buying more is not always cheaper: here ${uno} costs ${eur(o.unidad, idioma)} in offer ${LETRAS[j]} and ${eur(x.unidad, idioma)} in offer ${LETRAS[otra]}. `;
+  }
+}
+
+/** Ejercicio 7, «No lo sé»: la regla, las dos cuentas y la oferta que hay que elegir, como sale en el botón. */
+export function explicaBarato(item, { idioma }) {
+  const regla = item.contexto === 'fruta'
+    ? dos('Se calcula lo que cuesta un kilo en cada oferta (precio : kilos) y sale más barata la que da el precio menor.',
+      'Work out the price of one kilogram in each offer (price : kilograms); the cheaper offer is the one with the lower price.', idioma)
+    : dos('Se calcula lo que cuesta una unidad en cada oferta (precio : número de unidades) y sale más barata la que da el precio menor.',
+      'Work out the price of one item in each offer (price : number of items); the cheaper offer is the one with the lower price.', idioma);
+  return `${regla} ${solucionBarato(item, idioma)}${respuesta(idioma, opcion(opcionBarato(item, item.barata, idioma), idioma))}`;
 }

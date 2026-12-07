@@ -395,3 +395,184 @@ test('todo error con nombre lo tiene en los dos idiomas', () => {
   assert.ok(nombreDe('coma-mal-puesta') && nombreDe('resto-sin-deshacer'));
   assert.equal(nombreDe('no-existe'), null);
 });
+
+// ─── Ejercicio 7: ¿qué sale más barato? (tarea 255) ─────────────────────────────────────────
+// Comprobado aquí con BigInt, aparte del generador: la división del alumno es exacta y da céntimos, cada contexto
+// respeta su cota, nunca empatan, la pequeña cuesta menos en total y gana en un tercio de los ítems.
+
+import * as L7 from '../practicas/multiplica-divide-decimales/logica.js';
+import * as X7 from '../practicas/multiplica-divide-decimales/textos.js';
+import { deTexto } from '../practicas/_comun/decimales.js';
+
+const eurosDe = cents => ({ m: cents, k: 2 });
+/** Las dos ofertas por el precio de una unidad, comparado con BigInt: −1, 0 o 1. */
+const cmpUnidad = (a, b) => (B(a.unidad) < B(b.unidad) ? -1 : B(a.unidad) > B(b.unidad) ? 1 : 0);
+/** La cantidad de la oferta como racional (m / 10^k) comparada con otra. */
+const cmpCantidad = (a, b) => { const [x, y] = igualar(a.cantidad, b.cantidad); return x < y ? -1 : x > y ? 1 : 0; };
+
+test('ej. 7: la forma del ítem, la división exacta en céntimos y la barata es la de menor precio por unidad', () => {
+  for (const it of lote(L7.generarMasBarato, 701)) {
+    assert.equal(it.ejercicio, 7);
+    assert.ok(['yogures', 'latas', 'cuadernos', 'fruta'].includes(it.contexto));
+    assert.equal(it.ofertas.length, 2);
+    assert.ok(it.barata === 0 || it.barata === 1);
+    assert.ok(!(it.ofertas[0].suelta && it.ofertas[1].suelta), 'las dos sueltas');
+    assert.notEqual(cmpCantidad(it.ofertas[0], it.ofertas[1]), 0, 'misma cantidad en las dos');
+    for (const o of it.ofertas) {
+      assert.ok(Number.isInteger(o.total) && Number.isInteger(o.unidad) && o.unidad > 0, JSON.stringify(o));
+      // total = cantidad · unidad, exacto: la división del alumno da el precio de una unidad en céntimos enteros.
+      assert.ok(esCociente(eurosDe(o.total), o.cantidad, eurosDe(o.unidad)), JSON.stringify(o));
+      assert.equal(o.suelta, canon(o.cantidad) === '1e0');
+      if (!o.suelta) assert.ok(!L7.esDivisionReservada(eurosDe(o.total), o.cantidad), `división de la hoja o del examen: ${JSON.stringify(o)}`);
+    }
+    const [a, b] = it.ofertas;
+    assert.notEqual(cmpUnidad(a, b), 0, 'empate');
+    assert.equal(cmpUnidad(it.ofertas[it.barata], it.ofertas[1 - it.barata]), -1);
+    // La pequeña (menos unidades o kilos) cuesta menos en total: «comparar sin dividir» es elegirla.
+    const p = cmpCantidad(a, b) < 0 ? 0 : 1;
+    assert.equal(L7.pequenaDe(it), p);
+    assert.ok(it.ofertas[p].total < it.ofertas[1 - p].total, JSON.stringify(it));
+  }
+});
+
+test('ej. 7: cada contexto respeta su cota de realismo y la diferencia es de 1 céntimo a un 20 %', () => {
+  const vistos = new Set();
+  let decimal = 0;
+  for (const it of lote(L7.generarMasBarato, 702)) {
+    const [a, b] = it.ofertas;
+    const barato = Math.min(a.unidad, b.unidad), dif = Math.abs(a.unidad - b.unidad);
+    assert.ok(dif >= 1 && dif <= Math.max(1, Math.floor(barato / 5)), `diferencia ${dif} sobre ${barato}`);
+    if (it.contexto === 'fruta') {
+      const p = L7.PRODUCTOS_KILO[it.producto];
+      assert.ok(p, `producto ${it.producto}`);
+      const [lo, hi] = L7.CONTEXTOS_BARATO.fruta.kilo;
+      assert.ok(p.kilo[0] >= lo && p.kilo[1] <= hi, p.es);
+      for (const o of it.ofertas) {
+        assert.ok(o.unidad >= p.kilo[0] && o.unidad <= p.kilo[1], `${p.es} a ${o.unidad} céntimos el kilo`);
+        if (o.suelta) continue;
+        assert.ok(p.bolsas.some(w => canon(w) === canon(o.cantidad)), `${p.es}: bolsa de ${txt(o.cantidad, 'es')} kg`);
+        assert.ok(!['1e0'].includes(canon(o.cantidad)));
+        if (o.cantidad.k > 0) decimal++;
+      }
+      assert.equal(it.ofertas.filter(o => o.suelta).length, 1, 'fruta: una suelta y una bolsa');
+      vistos.add(`fruta:${p.es}`);
+    } else {
+      const c = L7.CONTEXTOS_BARATO[it.contexto];
+      for (const o of it.ofertas) {
+        assert.equal(o.cantidad.k, 0);
+        assert.ok(c.packs.includes(o.cantidad.m), `${it.contexto}: pack de ${o.cantidad.m}`);
+        assert.ok(o.unidad >= c.unidad[0] && o.unidad <= c.unidad[1], `${it.contexto} a ${o.unidad} céntimos`);
+        assert.ok(o.total <= c.maxPack, `${it.contexto}: pack de ${o.total} céntimos`);
+      }
+      vistos.add(it.contexto);
+    }
+  }
+  // Las cotas mismas, contra la ficha: yogures 0,25-0,80 € en packs de 2 a 12; latas 0,40-1,20 € en 1, 6, 12 o 24;
+  // cuadernos 0,90-3,50 € sueltos o de 3 a 5; fruta 0,80-6,00 €/kg en bolsas de más de 1 kg y hasta 5.
+  assert.deepEqual(L7.CONTEXTOS_BARATO.yogures.unidad, [25, 80]);
+  assert.ok(L7.CONTEXTOS_BARATO.yogures.packs.every(n => n >= 2 && n <= 12));
+  assert.deepEqual(L7.CONTEXTOS_BARATO.latas.unidad, [40, 120]);
+  assert.ok(L7.CONTEXTOS_BARATO.latas.packs.every(n => [1, 6, 12, 24].includes(n)));
+  assert.deepEqual(L7.CONTEXTOS_BARATO.cuadernos.unidad, [90, 350]);
+  assert.ok(L7.CONTEXTOS_BARATO.cuadernos.packs.every(n => n === 1 || (n >= 3 && n <= 5)));
+  assert.deepEqual(L7.CONTEXTOS_BARATO.fruta.kilo, [80, 600]);
+  for (const p of L7.PRODUCTOS_KILO) for (const w of p.bolsas) { const [x, y] = igualar(w, natural(1)); assert.ok(x > y && x <= y * 5n, `${p.es}: ${canon(w)}`); }
+  assert.equal(vistos.size, 3 + L7.PRODUCTOS_KILO.length, [...vistos].join(' '));
+  assert.ok(decimal > 100, `bolsas con coma: ${decimal}`);
+});
+
+test('ej. 7: en un tercio de los ítems (25-40 %) gana la pequeña, y la barata sale tanto de A como de B', () => {
+  const items = lote(L7.generarMasBarato, 703);
+  const pequena = items.filter(it => it.barata === L7.pequenaDe(it)).length / N;
+  assert.ok(pequena >= 0.25 && pequena <= 0.4, `gana la pequeña en el ${Math.round(pequena * 100)} %`);
+  const enA = items.filter(it => it.barata === 0).length / N;
+  assert.ok(enA > 0.4 && enA < 0.6, `la barata es la A en el ${Math.round(enA * 100)} %`);
+});
+
+test('ej. 7: regla de oro de los dos botones, y cada elección mala tiene su error con nombre', () => {
+  for (const it of lote(L7.generarMasBarato, 704)) {
+    for (const idioma of ['es', 'en']) {
+      const [a, b] = [0, 1].map(j => X7.opcionBarato(it, j, idioma));
+      assert.notEqual(a, b);
+      assert.ok(a.startsWith('A: ') && b.startsWith('B: '));
+    }
+    assert.equal(L7.errorDeEleccion(it, it.barata), null);
+    const mala = 1 - it.barata;
+    const e = L7.errorDeEleccion(it, mala);
+    // Sin el truco de las cifras: si gana la grande, elegir la pequeña es mirar el total; si gana la pequeña, creer que el grande siempre sale mejor.
+    assert.equal(e, it.barata === L7.pequenaDe(it) ? 'grande-siempre-mas-barato' : 'compara-sin-dividir');
+    assert.ok(nombreDe(e)?.es && nombreDe(e)?.en, e);
+  }
+  // Comparar por cifras lo que ha escrito el alumno: 0,5 frente a 0,45 («45 es más que 5»).
+  const it = { ejercicio: 7, contexto: 'yogures', ofertas: [
+    { cantidad: natural(4), unidad: 50, total: 200, suelta: false }, { cantidad: natural(6), unidad: 45, total: 270, suelta: false }], barata: 1 };
+  assert.equal(L7.errorDeEleccion(it, 0, [deTexto('0,5'), deTexto('0,45')]), 'compara-por-cifras');
+  assert.equal(L7.errorDeEleccion(it, 0, [deTexto('0,50'), deTexto('0,45')]), 'compara-sin-dividir');
+  assert.ok(nombreDe('compara-por-cifras'));
+});
+
+test('ej. 7: el precio de una unidad escrito se corrige por valor y cada error nace de los números del ítem', () => {
+  for (const it of lote(L7.generarMasBarato, 705)) {
+    for (const j of [0, 1]) {
+      const o = it.ofertas[j];
+      if (o.suelta) continue;
+      const buena = eurosDe(o.unidad);
+      assert.equal(L7.errorDeUnidad(it, j, D(buena)), null);
+      assert.equal(L7.errorDeUnidad(it, j, D(buena).normalizar()), null, '0,5 y 0,50 son la misma respuesta');
+      for (const c of L7.candidatosUnidad(it, j)) {
+        if (!c.valor) continue;
+        const e = L7.errorDeUnidad(it, j, c.valor);
+        if (mismo(c.valor, buena)) { assert.equal(e, null); continue; }
+        assert.ok(e && e !== 'otra-respuesta' && nombreDe(e), `${c.error}: ${e}`);
+      }
+      // El total del pack sin dividir y el producto, con su nombre.
+      assert.equal(L7.errorDeUnidad(it, j, D(eurosDe(o.total))), 'da-el-total');
+      const producto = mulBig(eurosDe(o.total), o.cantidad);
+      assert.equal(L7.errorDeUnidad(it, j, D({ m: Number(producto.m), k: producto.k })), 'multiplica-en-vez-de-divide');
+      assert.equal(L7.errorDeUnidad(it, j, D({ m: 123457, k: 3 })), 'otra-respuesta');
+    }
+  }
+});
+
+test('ej. 7: los textos salen en los dos idiomas, con los números del ítem, sin ×, sin % y con su coma o su punto', () => {
+  const rng = crearRng(706);
+  const ERRORES_UNIDAD = ['da-el-total', 'multiplica-en-vez-de-divide', 'coma-solo-en-divisor', 'olvida-coma-cociente', 'coma-corrida', 'otra-respuesta'];
+  for (let i = 0; i < 600; i++) {
+    const it = L7.generarMasBarato(rng);
+    for (const idioma of ['es', 'en']) {
+      const enun = X7.enunciadoBarato(it, idioma), sol = X7.solucionBarato(it, idioma);
+      SIN_PROHIBIDO(enun, idioma, 'ej7 enunciado');
+      SIN_PROHIBIDO(sol, idioma, 'ej7 solucion');
+      SIN_PROHIBIDO(TX.ej7.paso1[idioma](it), idioma, 'ej7 paso1');
+      for (const j of [0, 1]) {
+        SIN_PROHIBIDO(TX.ej7.campo[idioma](it, j), idioma, 'ej7 campo');
+        SIN_PROHIBIDO(X7.cuentaUnidad(it, j, idioma), idioma, 'ej7 cuenta');
+        for (const e of ERRORES_UNIDAD) SIN_PROHIBIDO(X7.porQueUnidad(it, j, e, { m: 12345, k: 3 }, idioma), idioma, `ej7 ${e}`);
+        for (const e of ['compara-por-cifras', 'compara-sin-dividir', 'grande-siempre-mas-barato']) SIN_PROHIBIDO(X7.porQueEleccion(it, j, e, idioma), idioma, `ej7 ${e}`);
+        // El enunciado da el precio de cada oferta, con sus dos decimales; la solución, el de una unidad.
+        const o = it.ofertas[j];
+        const precio = txt(eurosDe(o.suelta ? o.unidad : o.total), idioma);
+        assert.ok(sinHtml(enun).includes(precio), `ej7 enunciado sin ${precio}: ${sinHtml(enun)}`);
+        assert.ok(sinHtml(sol).includes(txt(eurosDe(o.unidad), idioma)), `ej7 solución sin el precio de una unidad: ${sinHtml(sol)}`);
+      }
+      // La solución nombra la oferta barata y dice que su precio por unidad es el menor.
+      const b = it.ofertas[it.barata], m = it.ofertas[1 - it.barata];
+      assert.ok(sinHtml(sol).includes(`${txt(eurosDe(b.unidad), idioma)}${idioma === 'es' ? ' €' : ''} < ${idioma === 'en' ? '€' : ''}${txt(eurosDe(m.unidad), idioma)}`), sinHtml(sol));
+      assert.ok(sinHtml(sol).includes(X7.nombreOferta(it, it.barata, idioma)));
+    }
+  }
+  assert.ok(TX.ej7.nombre.es === '¿Qué sale más barato?' && TX.ej7.nombre.en === 'Which is cheaper?');
+  for (const idioma of ['es', 'en']) {
+    const t = sinHtml(TX.ej7.introduccion[idioma]);
+    assert.ok(t.length > 120 && !t.includes('×') && !/%/.test(t));
+    if (idioma === 'es') assert.ok(!/\d\.\d/.test(t), t); else assert.ok(!/\d,\d/.test(t), t);
+    assert.ok(!/value for money/i.test(t), 'value for money es de la U7');
+  }
+});
+
+test('ej. 7: la clave de repetición distingue ítems distintos y es estable', () => {
+  const rng = crearRng(707);
+  const claves = new Set();
+  for (let i = 0; i < 200; i++) { const it = L7.generarMasBarato(rng); assert.equal(claveDe(it), claveDe(JSON.parse(JSON.stringify(it)))); claves.add(claveDe(it)); }
+  assert.ok(claves.size > 150, String(claves.size));
+});

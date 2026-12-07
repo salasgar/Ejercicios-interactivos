@@ -1,6 +1,6 @@
 // PRÁCTICA «Multiplica y divide decimales» (unidad 5, semana 2, sesiones 5 y 6): colocar la coma, dividir
 // entre un natural, dividir entre un decimal, comprobar una división, problemas (fruta al peso y gasolina)
-// y combinadas con decimales. Seis ejercicios.
+// y combinadas con decimales; y ¿qué sale más barato? (tarea 255). Siete ejercicios.
 //
 // Reparto de ficheros: logica.js (puro: ítems, errores, corrección), textos.js, practica.js (interfaz),
 // estilos.css (el hueco de la cuenta).
@@ -11,11 +11,12 @@ import { aTexto, deTexto } from '../_comun/decimales.js';
 import {
   TX, enunciadoComa, cuentaEntre, cuentaDecimal, divisionHecha, enunciadoProblema,
   explicaComa, explicaEntre, explicaDecimal, explicaEstaBien, explicaProblema, explicaCombinada,
+  LETRAS, enunciadoBarato, cuentaUnidad, solucionBarato, porQueUnidad, porQueEleccion, opcionBarato, explicaBarato,
 } from './textos.js';
 import { textoExpresion } from './logica.js';
 import {
-  D, claveDe, generarComa, generarEntre, generarDecimal, generarEstaBien, generarProblema, generarCombinada,
-  errorDeComa, errorDeEntre, errorDeDecimal, errorDeEstaBien, errorDeProblema, errorDeCombinada,
+  D, claveDe, generarComa, generarEntre, generarDecimal, generarEstaBien, generarProblema, generarCombinada, generarMasBarato,
+  errorDeComa, errorDeEntre, errorDeDecimal, errorDeEstaBien, errorDeProblema, errorDeCombinada, errorDeUnidad, errorDeEleccion,
 } from './logica.js';
 
 const HUECO = '<span class="hueco-fd">?</span>';
@@ -125,6 +126,78 @@ function montarEstaBien(contenedor, item, api) {
   });
 }
 
+// ─── Ejercicio 7: ¿qué sale más barato? (tarea 255) ──────────────────────────────────────────
+// Dos pasos y UNA sola llamada a `api.responder`: si un precio de una unidad está mal, el ítem termina ahí con su
+// explicación; si están bien, salen los dos botones. Una oferta suelta no lleva campo: su precio ya es el de una unidad.
+
+const enunciado7 = (item, { tt, idioma }) => `<div class="instruccion instruccion--enunciado">${enunciadoBarato(item, idioma)}</div>
+  <p class="instruccion">${tt(TX.ej7.paso1)(item)}</p>`;
+
+function montarBarato(contenedor, item, api) {
+  const { tt, idioma } = api;
+  const filas = [0, 1].map(j => (item.ofertas[j].suelta
+    ? `<p class="instruccion"><strong>${LETRAS[j]}</strong>: ${cuentaUnidad(item, j, idioma)}</p>`
+    : `<label class="instruccion" for="campo-${j}">${api.esc(tt(TX.ej7.campo)(item, j))}</label>
+      <input type="text" class="campo-numero campo-numero--decimal" id="campo-${j}" data-j="${j}" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false">`));
+  contenedor.innerHTML = `${enunciado7(item, api)}${filas.join('')}
+    <button type="button" class="comprobar" id="comprobar" disabled>${api.t.comprobar}</button><div id="paso2"></div>`;
+  const campos = [...contenedor.querySelectorAll('input[data-j]')];
+  const boton = contenedor.querySelector('#comprobar');
+  const leer = campo => deTexto(campo.value);
+  const actualizar = () => {
+    for (const campo of campos) {
+      const malo = campo.value.trim() !== '' && leer(campo) === null;
+      campo.classList.toggle('campo-numero--malo', malo);
+      campo.setAttribute('aria-invalid', String(malo));
+    }
+    boton.disabled = campos.some(campo => leer(campo) === null) || api.respondido();
+  };
+  const comprobar = () => {
+    if (api.respondido() || campos.some(campo => leer(campo) === null)) return;
+    campos.forEach(campo => { campo.disabled = true; });
+    boton.hidden = true;
+    const escritos = [null, null];
+    for (const campo of campos) {
+      const j = Number(campo.dataset.j), valor = leer(campo);
+      escritos[j] = valor;
+      const error = errorDeUnidad(item, j, valor);
+      if (error) {
+        const v = { m: valor.m, k: valor.k };
+        return api.responder({
+          acierto: false, error, respuesta: `${LETRAS[j]}: ${campo.value.trim()}`, espera: 3500,
+          html: ({ idioma: i }) => `${porQueUnidad(item, j, error, v, i)}${solucionBarato(item, i)}`,
+        });
+      }
+    }
+    elegirBarata(contenedor.querySelector('#paso2'), item, api, escritos);
+  };
+  campos.forEach(campo => {
+    campo.addEventListener('input', actualizar);
+    campo.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); comprobar(); } });
+  });
+  boton.addEventListener('click', comprobar);
+  actualizar();
+}
+
+/** Paso 2: dos botones, A y B. */
+function elegirBarata(zona, item, api, escritos) {
+  const { tt, idioma } = api;
+  zona.innerHTML = `<p class="instruccion">${tt(TX.ej7.paso2)}</p>`;
+  const botones = elecciones(zona, {
+    clase: 'elecciones elecciones--2',
+    opciones: [0, 1].map(j => ({ valor: j, html: opcionBarato(item, j, idioma) })),
+    alElegir(j) {
+      if (api.respondido()) return;
+      botones.marcar([item.barata], j);
+      const error = errorDeEleccion(item, j, escritos);
+      api.responder({
+        acierto: error === null, error: error ?? undefined, respuesta: opcionBarato(item, j, 'es'), espera: error ? 3500 : 2800,
+        html: ({ idioma: i }) => `${error ? porQueEleccion(item, j, error, i) : ''}${solucionBarato(item, i)}`,
+      });
+    },
+  });
+}
+
 // ─── La práctica ─────────────────────────────────────────────────────────────────────────────
 
 const NO_SE_HACERLO = { es: 'No sé hacerlo', en: 'I don’t know how' };
@@ -143,5 +216,6 @@ arrancar({
     ejercicio(TX.ej4, generarEstaBien, montarEstaBien, enunciado4, explicaEstaBien),
     ejercicio(TX.ej5, generarProblema, montarDe(enunciado5, TX.ej5, errorDeProblema, TX.campos.resultado), enunciado5, explicaProblema, NO_SE_HACERLO),
     ejercicio(TX.ej6, generarCombinada, montarDe(enunciado6, TX.ej6, errorDeCombinada), enunciado6, explicaCombinada, NO_SE_HACERLO),
+    ejercicio(TX.ej7, generarMasBarato, montarBarato, enunciado7, explicaBarato, NO_SE_HACERLO),
   ],
 });

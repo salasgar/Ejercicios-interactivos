@@ -1,11 +1,12 @@
 // Práctica «Multiplica y divide decimales» de la unidad 5 (Decimals): lógica pura (sin DOM ni red).
-// Seis ejercicios de la semana 2 (sesiones 5 y 6):
+// Siete ejercicios de la semana 2 (sesiones 5 y 6):
 //   1. Coloca la coma    1,2 · 0,3 con el producto de enteros hecho; 3,2 · 0,01 y 0,56 : 0,1 (escribir o elegir)
 //   2. Divide entre un natural    9,6 : 8; 7 : 4 (escribir o elegir)
 //   3. Divide entre un decimal    7,5 : 0,25 → 750 : 25 (elegir la división equivalente o escribir el cociente)
 //   4. ¿Está bien?       una división con dos decimales cortados y su resto: bien o mal
 //   5. Problemas         fruta al peso y gasolina: importe, precio, litros y gasto de un viaje (escribir)
 //   6. Combinadas        2,5 + 1,2 · 3; (2,5 + 1,5) · 0,3 (escribir o elegir)
+//   7. ¿Qué sale más barato?  dos ofertas: el precio de una unidad (o de un kilo) de cada una y elegir (tarea 255)
 //
 // Un ítem es DATOS: decimales { m, k } (m / 10^k, entero escalado) y el dinero en céntimos enteros. Nada de
 // `Number` con coma flotante: todo se calcula y se compara con `decimales.js`. Todo error lleva un nombre de
@@ -13,7 +14,7 @@
 
 import {
   decimal, sumar, restar, multiplicar, dividir, comparar, porPotenciaDe10, redondear, truncar, mismoValor,
-  deTexto, aTexto, ERRORES_TIPICOS as ERRORES_BASE,
+  deTexto, aTexto, compararPorCifras, ERRORES_TIPICOS as ERRORES_BASE,
 } from '../_comun/decimales.js';
 
 export const D = ({ m, k }) => decimal(m, k);
@@ -42,6 +43,8 @@ export const ERRORES_PROPIOS = {
   'suma-en-vez-de-multiplica': { nombre: { es: 'Ha sumado en lugar de multiplicar', en: 'Added instead of multiplying' } },
   'multiplica-en-vez-de-divide': { nombre: { es: 'Ha multiplicado en lugar de dividir', en: 'Multiplied instead of dividing' } },
   'da-el-total': { nombre: { es: 'Ha dado el total, sin repartirlo', en: 'Gave the total without sharing it out' } },
+  'compara-sin-dividir': { nombre: { es: 'Ha comparado los precios de los packs sin dividir', en: 'Compared the prices of the packs without dividing' } },
+  'grande-siempre-mas-barato': { nombre: { es: 'Ha dado por hecho que el pack grande siempre sale más barato', en: 'Assumed that the bigger pack is always cheaper' } },
   'otra-respuesta': { nombre: { es: 'Ha dado otra respuesta', en: 'Gave a different answer' } },
 };
 
@@ -638,6 +641,120 @@ export function generarCombinada(rng) {
 
 export const errorDeCombinada = (item, valor) => clasificar(candidatosCombinada(item), D(item.resultado), valor);
 
+// ─── Ejercicio 7: ¿qué sale más barato? (tarea 255) ──────────────────────────────────────────
+// El generador parte del precio de una unidad (o de un kilo) en céntimos y multiplica: la división del alumno
+// siempre es exacta y da céntimos enteros. La oferta «pequeña» es el pack con menos unidades, la unidad suelta o
+// la fruta suelta; su precio total es siempre menor que el de la grande (así «comparar sin dividir» es elegirla).
+
+/**
+ * Cotas del repaso de realismo. Packs: el precio de una unidad (céntimos), los tamaños que se venden (1 = suelto) y
+ * lo que cuesta como mucho un pack. Fruta y verdura: el precio del kilo (céntimos) y las bolsas que se venden de
+ * cada una (kg; las de 1 kg no, porque ahí no hay nada que dividir).
+ */
+export const CONTEXTOS_BARATO = {
+  yogures: { unidad: [25, 80], packs: [2, 4, 6, 8, 12], maxPack: 600 },     // los de 0,80 € van de 2 o de 4; un pack de 12, a 0,50 € como mucho
+  latas: { unidad: [40, 120], packs: [1, 6, 12, 24], maxPack: 2200 },      // un pack de 24, a 0,91 € la lata como mucho
+  cuadernos: { unidad: [90, 350], packs: [1, 3, 4, 5], maxPack: 1500 },
+  fruta: { kilo: [80, 600] },
+};
+export const PRODUCTOS_KILO = [
+  { es: 'naranjas', en: 'oranges', kilo: [80, 200], bolsas: ['2', '3', '5'] },
+  { es: 'mandarinas', en: 'mandarins', kilo: [120, 300], bolsas: ['1.5', '2'] },
+  { es: 'manzanas', en: 'apples', kilo: [120, 300], bolsas: ['1.5', '2'] },
+  { es: 'patatas', en: 'potatoes', kilo: [80, 150], bolsas: ['2', '3', '5'] },
+  { es: 'cebollas', en: 'onions', kilo: [80, 180], bolsas: ['2', '3'] },
+].map(p => ({ ...p, bolsas: p.bolsas.map(t => datos(deTexto(t))) }));
+
+/** El mayor salto entre los dos precios de una unidad: un 20 % del más barato (y 1 céntimo como poco). */
+const saltoMaximo = barato => Math.max(1, Math.floor(barato / 5));
+
+/** [precio de la pequeña, precio de la grande] en céntimos, distintos; `ganaPequena` dice cuál es el menor. */
+function dosPrecios(rng, [lo, hi], ganaPequena) {
+  const barato = rng.entero(lo, hi - 1);
+  const caro = barato + rng.entero(1, saltoMaximo(barato));
+  if (caro > hi) return null;
+  return ganaPequena ? [barato, caro] : [caro, barato];
+}
+
+const oferta = (cantidad, unidad) => ({
+  cantidad, unidad, total: D(cantidad).m * unidad / pot(D(cantidad).k), suelta: D(cantidad).m === 1 && D(cantidad).k === 0,
+});
+
+/**
+ * { ejercicio: 7, contexto: 'yogures' | 'latas' | 'cuadernos' | 'fruta', producto (solo fruta: índice de PRODUCTOS_KILO),
+ *   ofertas: [A, B], barata (0 | 1) }, con cada oferta { cantidad ({m,k}: unidades o kg), total (céntimos), unidad
+ *   (céntimos de una unidad o de un kilo), suelta (cantidad 1: el precio ya es el de una unidad) }.
+ * Nunca empatan (1 céntimo por unidad como poco) y nunca son sueltas las dos.
+ */
+export function generarMasBarato(rng) {
+  for (;;) {
+    const contexto = rng.elegir(['yogures', 'latas', 'cuadernos', 'fruta']);
+    const ganaPequena = rng.azar() < 1 / 3;
+    const item = { ejercicio: 7, contexto };
+    let pequena, grande;
+    if (contexto === 'fruta') {
+      item.producto = rng.entero(0, PRODUCTOS_KILO.length - 1);
+      const p = PRODUCTOS_KILO[item.producto];
+      const bolsa = rng.elegir(p.bolsas);
+      // Con 1,5 kg el precio del kilo tiene que ser par para que la bolsa cueste céntimos enteros: se repiten
+      // los precios aquí (y no el ítem entero) para que las bolsas con coma no salgan menos que las demás.
+      for (let intento = 0; intento < 50 && !(grande && Number.isInteger(grande.total)); intento++) {
+        const precios = dosPrecios(rng, p.kilo, ganaPequena);
+        if (!precios) continue;
+        pequena = oferta({ m: 1, k: 0 }, precios[0]);
+        grande = oferta(bolsa, precios[1]);
+      }
+      if (!grande) continue;
+    } else {
+      const c = CONTEXTOS_BARATO[contexto];
+      const [n1, n2] = rng.barajar(c.packs).slice(0, 2).sort((a, b) => a - b);
+      const precios = dosPrecios(rng, c.unidad, ganaPequena);
+      if (!precios) continue;
+      pequena = oferta({ m: n1, k: 0 }, precios[0]);
+      grande = oferta({ m: n2, k: 0 }, precios[1]);
+      if (grande.total > c.maxPack) continue;
+    }
+    if (!Number.isInteger(grande.total) || pequena.total >= grande.total) continue;
+    if ([pequena, grande].some(o => !o.suelta && esDivisionReservada(euros(o.total), o.cantidad))) continue;
+    const pequenaPrimero = rng.azar() < 0.5;
+    item.ofertas = pequenaPrimero ? [pequena, grande] : [grande, pequena];
+    item.barata = (ganaPequena === pequenaPrimero) ? 0 : 1;
+    return item;
+  }
+}
+
+/** La oferta pequeña (0 o 1): la de menos unidades o kilos. */
+export const pequenaDe = item => (comparar(D(item.ofertas[0].cantidad), D(item.ofertas[1].cantidad)) < 0 ? 0 : 1);
+
+/** Lo que puede escribir el alumno como precio de una unidad de la oferta `i`, con el error que lo explica. */
+export function candidatosUnidad(item, i) {
+  const o = item.ofertas[i], T = euros(o.total), q = D(o.cantidad);
+  return [
+    { error: 'da-el-total', valor: T },
+    { error: 'multiplica-en-vez-de-divide', valor: multiplicar(T, q) },
+    { error: 'coma-solo-en-divisor', valor: ERRORES_BASE['coma-solo-en-divisor'].fn(T, q) },
+    { error: 'olvida-coma-cociente', valor: ERRORES_BASE['olvida-coma-cociente'].fn(T, q) },
+    ...comaCorrida(euros(o.unidad).normalizar()),
+  ];
+}
+
+/** El nombre del error del precio de una unidad que ha escrito el alumno para la oferta `i` (null si acierta). */
+export const errorDeUnidad = (item, i, valor) => clasificar(candidatosUnidad(item, i), euros(item.ofertas[i].unidad), valor);
+
+/**
+ * El nombre del error de elegir la oferta `i` (null si es la barata). `escritos` son los precios de una unidad tal
+ * como los ha escrito el alumno (en una oferta suelta, el del enunciado, con sus dos decimales): si comparándolos
+ * «por cifras» (0,5 < 0,45) sale la que ha elegido, es ese error; si no, o ha mirado el precio del pack (la
+ * pequeña, que cuesta menos en total) o ha creído que el pack grande siempre sale mejor.
+ */
+export function errorDeEleccion(item, i, escritos = null) {
+  if (i === item.barata) return null;
+  const otra = 1 - i;
+  const escrito = j => escritos?.[j] ?? euros(item.ofertas[j].unidad);
+  if (compararPorCifras(escrito(i), escrito(otra)) === -1) return 'compara-por-cifras';
+  return item.ofertas[i].total < item.ofertas[otra].total ? 'compara-sin-dividir' : 'grande-siempre-mas-barato';
+}
+
 // ─── Clave para no repetir ítem seguido ──────────────────────────────────────────────────────
 
 export function claveDe(item) {
@@ -648,6 +765,7 @@ export function claveDe(item) {
     case 3: return `3|${item.tipo}|${t(item.dividendo)}|${t(item.divisor)}`;
     case 4: return `4|${t(item.a)}|${t(item.b)}|${item.estaBien}|${item.error}`;
     case 5: return `5|${item.tipo}|${item.precio}|${item.importe ?? ''}|${item.litros?.m ?? item.litros ?? ''}|${item.personas ?? ''}|${item.peso ? t(item.peso) : ''}`;
+    case 7: return `7|${item.contexto}|${item.producto ?? ''}|${item.ofertas.map(o => `${t(o.cantidad)}@${o.unidad}`).join('|')}`;
     default: return `6|${item.tipo}|${textoExpresion(item.expresion, 'en')}`;
   }
 }

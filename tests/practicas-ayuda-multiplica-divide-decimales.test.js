@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { T } from '../practicas/_comun/textos.js';
 import { crearRng } from '../practicas/_comun/rng.js';
-import { aTexto, deTexto, sumar, multiplicar, porPotenciaDe10, comparar } from '../practicas/_comun/decimales.js';
+import { aTexto, deTexto, sumar, multiplicar, porPotenciaDe10, comparar, dividir } from '../practicas/_comun/decimales.js';
 import * as L from '../practicas/multiplica-divide-decimales/logica.js';
 import * as X from '../practicas/multiplica-divide-decimales/textos.js';
 
@@ -163,6 +163,31 @@ test('ej. 6: la explicación acaba con el resultado de la combinada, por jerarqu
       // Del paréntesis solo se habla si lo hay; nada de «un paso por línea» (los pasos van en una línea).
       assert.equal(/paréntesis|brackets/.test(html), L.tienParentesis(item.expresion), `ej6 ${idioma}: ${plano(html)}`);
       assert.doesNotMatch(html, /por línea|per line/);
+    }
+  }
+});
+
+test('ej. 7: la explicación da el precio de una unidad de cada oferta y acaba con la barata, como sale en su botón', () => {
+  for (const item of items(L.generarMasBarato, 7)) {
+    // La barata, calculada aquí: total : cantidad en cada oferta, y la de menor precio.
+    const unidad = item.ofertas.map(o => {
+      const r = dividir(L.D({ m: o.total, k: 2 }), L.D(o.cantidad), 2);
+      assert.ok(r.exacta, `división no exacta: ${JSON.stringify(o)}`);
+      return r.cociente;
+    });
+    assert.notEqual(comparar(unidad[0], unidad[1]), 0);
+    const barata = comparar(unidad[0], unidad[1]) < 0 ? 0 : 1;
+    assert.equal(barata, item.barata);
+    for (const idioma of IDIOMAS) {
+      const html = X.explicaBarato(item, ctx(idioma));
+      comprobar(html, idioma, OPCION[idioma](X.opcionBarato(item, barata, idioma)), `ej7 ${idioma}`);
+      // Los dos precios de una unidad, con sus dos decimales; y la división, si la oferta no es suelta.
+      for (const j of [0, 1]) {
+        assert.ok(plano(html).includes(conDos(unidad[j], idioma)), `ej7 ${idioma}: falta ${conDos(unidad[j], idioma)} — ${plano(html)}`);
+        const o = item.ofertas[j];
+        if (!o.suelta) assert.ok(plano(html).includes(`${aTexto(L.D({ m: o.total, k: 2 }), idioma)} : ${aTexto(L.D(o.cantidad), idioma)}`), `ej7 ${idioma}: sin la división — ${plano(html)}`);
+      }
+      assert.match(plano(html), idioma === 'es' ? (item.contexto === 'fruta' ? /un kilo/ : /una unidad/) : (item.contexto === 'fruta' ? /one kilogram/ : /one item/));
     }
   }
 });
