@@ -113,7 +113,7 @@ export const CATALOGO = [
   { id: 48, slug: 'equivalentes', ruta: 'equivalentes/', unidad: 4, nombre: { es: 'Fracciones equivalentes', en: 'Equivalent fractions' }, nEjercicios: 4, disponible: true },
   { id: 49, slug: 'simplifica', ruta: 'simplifica/', unidad: 4, nombre: { es: 'Simplifica', en: 'Simplify' }, nEjercicios: 3, disponible: true },
   { id: 50, slug: 'compara', ruta: 'compara/', unidad: 4, nombre: { es: 'Compara y ordena', en: 'Compare and order' }, nEjercicios: 4, disponible: true },
-  { id: 51, slug: 'fraccion-de', ruta: 'fraccion-de/', unidad: 4, nombre: { es: 'La fracción de una cantidad', en: 'A fraction of a quantity' }, nEjercicios: 4, disponible: true },
+  { id: 51, slug: 'fraccion-de', ruta: 'fraccion-de/', unidad: 4, nombre: { es: 'La fracción de una cantidad', en: 'A fraction of a quantity' }, nEjercicios: 5, disponible: true },
   { id: 52, slug: 'suma-resta', ruta: 'suma-resta/', unidad: 4, nombre: { es: 'Suma y resta', en: 'Adding and subtracting' }, nEjercicios: 5, disponible: true },
   { id: 53, slug: 'multiplica-divide', ruta: 'multiplica-divide/', unidad: 4, nombre: { es: 'Multiplica y divide', en: 'Multiply and divide' }, nEjercicios: 5, disponible: true },
   { id: 54, slug: 'combinadas-fracciones', ruta: 'combinadas-fracciones/', unidad: 4, nombre: { es: '¿Qué se hace primero? Con fracciones', en: 'What comes first? With fractions' }, nEjercicios: 3, disponible: true },

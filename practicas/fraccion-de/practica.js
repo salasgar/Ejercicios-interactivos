@@ -1,20 +1,22 @@
-// «La fracción de una cantidad» (PU2, tarea 103). Cuatro ejercicios de la unidad 4:
+// «La fracción de una cantidad» (PU2, tarea 103; el 5, tarea 254). Cinco ejercicios de la unidad 4:
 //   1. Calcula         3/5 de 40; el alumno escribe el resultado (con pistas)         (U4-1C-08, 1C-09)
 //   2. Con contexto    la misma cuenta dentro de un problema                          (U4-1A-01)
 //   3. ¿Qué fracción?  la parte y el total → la fracción irreducible, en dos casillas  (U4-1C-04, 1A-03)
 //   4. El problema     dos pasos, cuatro respuestas: lo que queda, el resto, el total  (U4-1A-01, 1A-02, 2A-02, 2A-03)
+//   5. Del resto       c/d de lo que queda, hacia delante y hacia atrás; cuatro respuestas (U4-3A-03, 3A-04; tarea 254)
 // La lógica (generadores, cotas, errores) está en `logica.js`; las frases, en `textos.js`.
 
 import { arrancar } from '../_comun/base.js';
 import { elecciones, campoNumero, leerNumero } from '../_comun/piezas.js';
 import { fraccion, htmlFraccion, htmlRaya, aTexto } from '../_comun/fracciones.js';
 import {
-  F, ESCENARIOS, generarCalculo, generarContexto, generarParte, generarProblema,
+  F, ESCENARIOS, generarCalculo, generarContexto, generarParte, generarProblema, generarResto,
   errorDeCalculo, errorDeParte,
 } from './logica.js';
 import {
   TX, enunciadoContexto, enunciadoParte, enunciadoProblema, solucionProblema, explicaOpcion,
   explicaCalculo, explicaParte, explicaProblema,
+  enunciadoResto, solucionResto, explicaOpcionResto, explicaResto, htmlBarraResto,
 } from './textos.js';
 
 const frItem = x => htmlFraccion(fraccion(x.n, x.d));
@@ -179,6 +181,46 @@ function montarProblema(contenedor, item, api) {
   });
 }
 
+// ─── Ejercicio 5: «del resto» (tarea 254) ──────────────────────────────────────
+
+const enunciadoRestoHtml = (item, { idioma, tt }) => {
+  const e = enunciadoResto(item, idioma);
+  return `
+    <p class="instruccion">${tt(TX.resto.instruccion)}</p>
+    <p class="instruccion instruccion--enunciado">${e.texto}</p>
+    <p class="instruccion"><strong>${e.pregunta}</strong></p>`;
+};
+
+function montarResto(contenedor, item, api) {
+  const { tt, idioma } = api;
+  contenedor.innerHTML = enunciadoRestoHtml(item, api);
+  const buena = item.opciones.findIndex(o => o.error === null);
+  const euros = v => (idioma === 'es' ? `${v} €` : `€${v}`);
+  const botones = elecciones(contenedor, {
+    opciones: item.opciones.map((o, i) => ({
+      valor: i,
+      html: o.tipo === 'cantidad' ? euros(o.v) : htmlFraccion(F(o)),
+    })),
+    alElegir(i) {
+      if (api.respondido()) return;
+      const elegida = item.opciones[i];
+      botones.marcar([buena], i);
+      // El feedback, con la barra partida dos veces (la segunda, solo en lo que queda tras la primera compra).
+      const solucion = idi => `${solucionResto(item, idi)}${htmlBarraResto(item, idi)}`;
+      if (elegida.error === null) {
+        return api.responder({ acierto: true, html: ({ idioma }) => solucion(idioma) });
+      }
+      api.responder({
+        acierto: false,
+        error: elegida.error,
+        respuesta: elegida.tipo === 'cantidad' ? String(elegida.v) : aTexto(F(elegida)),
+        html: ({ idioma }) => `${explicaOpcionResto(item, elegida, idioma)} ${solucion(idioma)}`,
+        espera: 3500,
+      });
+    },
+  });
+}
+
 // ─── La práctica ───────────────────────────────────────────────────────────────
 
 arrancar({
@@ -226,6 +268,17 @@ arrancar({
       montar: montarProblema,
       enunciado: enunciadoProblemaHtml,
       explicacion: (item, { idioma }) => explicaProblema(item, idioma),
+      noLoSe: TX.no_se_hacerlo,
+    },
+    {
+      nombre: TX.resto.nombre,
+      detalle: TX.resto.detalle,
+      introduccion: TX.resto.introduccion,
+      generar: generarResto,
+      clave: item => `${item.sentido}:${item.esc}:${item.total}:${item.f1.n}/${item.f1.d}:${item.f2.n}/${item.f2.d}`,
+      montar: montarResto,
+      enunciado: enunciadoRestoHtml,
+      explicacion: (item, { idioma }) => explicaResto(item, idioma),
       noLoSe: TX.no_se_hacerlo,
     },
   ],

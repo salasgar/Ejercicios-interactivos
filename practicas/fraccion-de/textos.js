@@ -8,7 +8,7 @@
 // con ordinales («three fifths») en la introducción.
 
 import { fraccion, htmlFraccion } from '../_comun/fracciones.js';
-import { CONTEXTOS, ESCENARIOS, F } from './logica.js';
+import { CONTEXTOS, ESCENARIOS, F, fraccionQueda, barraResto, aplicaALoQueQueda } from './logica.js';
 
 const fr = (n, d) => htmlFraccion(fraccion(n, d));
 const frItem = x => fr(x.n, x.d);
@@ -323,7 +323,186 @@ export function explicaOpcion(item, opcion, idioma) {
   }
 }
 
-// ─── Los textos de los cuatro ejercicios ───────────────────────────────────────
+// ─── Ejercicio 5: «del resto» (tarea 254) ──────────────────────────────────────
+
+/**
+ * Texto y pregunta de cada escenario, hacia delante (T = lo que tenía) y hacia atrás (N = lo que queda); F1 y
+ * F2, las fracciones en HTML. `compras`: el nombre corto de cada compra, para la leyenda de la barra.
+ */
+export const RESTO_TX = {
+  cumple: {
+    compras: { es: ['ropa', 'libros'], en: ['clothes', 'books'] },
+    es: {
+      delante: (T, F1, F2) => `Por su cumpleaños, a Lucía le han regalado ${T} €. Gasta ${F1} del dinero en ropa y ${F2} de lo que le queda en libros.`,
+      atras: (N, F1, F2) => `Por su cumpleaños, a Lucía le han regalado dinero. Gasta ${F1} del dinero en ropa y ${F2} de lo que le queda en libros. Al final le quedan ${N} €.`,
+      preguntaDelante: '¿Cuántos euros le quedan al final?',
+      preguntaAtras: '¿Cuántos euros le han regalado?',
+    },
+    en: {
+      delante: (T, F1, F2) => `For her birthday, Lucía gets €${T}. She spends ${F1} of the money on clothes (ropa) and ${F2} of what is left (de lo que le queda) on books.`,
+      atras: (N, F1, F2) => `For her birthday, Lucía gets some money. She spends ${F1} of the money on clothes (ropa) and ${F2} of what is left (de lo que le queda) on books. At the end she has €${N} left.`,
+      preguntaDelante: 'How many euros has she got left at the end?',
+      preguntaAtras: 'How many euros does she get for her birthday?',
+    },
+  },
+  paga: {
+    compras: { es: ['regalo', 'cine'], en: ['present', 'cinema'] },
+    es: {
+      delante: (T, F1, F2) => `Hugo ha ahorrado ${T} € de su paga. Gasta ${F1} en un regalo para su hermana y ${F2} de lo que le queda en ir al cine con sus amigos.`,
+      atras: (N, F1, F2) => `Hugo ha ahorrado dinero de su paga. Gasta ${F1} en un regalo para su hermana y ${F2} de lo que le queda en ir al cine con sus amigos. Al final le quedan ${N} €.`,
+      preguntaDelante: '¿Cuántos euros le quedan al final?',
+      preguntaAtras: '¿Cuántos euros había ahorrado?',
+    },
+    en: {
+      delante: (T, F1, F2) => `Hugo has saved €${T} from his pocket money (paga). He spends ${F1} on a present for his sister and ${F2} of what is left (de lo que le queda) on going to the cinema with his friends.`,
+      atras: (N, F1, F2) => `Hugo has saved some pocket money (paga). He spends ${F1} on a present for his sister and ${F2} of what is left (de lo que le queda) on going to the cinema with his friends. At the end he has €${N} left.`,
+      preguntaDelante: 'How many euros has he got left at the end?',
+      preguntaAtras: 'How many euros had he saved?',
+    },
+  },
+  fiesta: {
+    compras: { es: ['comida', 'decoración'], en: ['food', 'decorations'] },
+    es: {
+      delante: (T, F1, F2) => `Los alumnos de una clase han reunido ${T} € para la fiesta de fin de curso. Gastan ${F1} en comida y bebida y ${F2} de lo que les queda en decoración.`,
+      atras: (N, F1, F2) => `Los alumnos de una clase han reunido dinero para la fiesta de fin de curso. Gastan ${F1} en comida y bebida y ${F2} de lo que les queda en decoración. Al final les quedan ${N} €.`,
+      preguntaDelante: '¿Cuántos euros les quedan al final?',
+      preguntaAtras: '¿Cuántos euros habían reunido?',
+    },
+    en: {
+      delante: (T, F1, F2) => `The students in a class have collected (han reunido) €${T} for the end-of-year party. They spend ${F1} on food and drinks and ${F2} of what is left (de lo que les queda) on decorations.`,
+      atras: (N, F1, F2) => `The students in a class have collected (han reunido) some money for the end-of-year party. They spend ${F1} on food and drinks and ${F2} of what is left (de lo que les queda) on decorations. At the end they have €${N} left.`,
+      preguntaDelante: 'How many euros have they got left at the end?',
+      preguntaAtras: 'How many euros had they collected?',
+    },
+  },
+};
+
+/** El enunciado de un ítem del ejercicio 5 en un idioma. */
+export function enunciadoResto(item, idioma) {
+  const p = RESTO_TX[item.esc][idioma];
+  const F1 = frItem(item.f1), F2 = frItem(item.f2);
+  return item.sentido === 'delante'
+    ? { texto: p.delante(item.total, F1, F2), pregunta: p.preguntaDelante }
+    : { texto: p.atras(item.queda, F1, F2), pregunta: p.preguntaAtras };
+}
+
+/** «x : m · d = r» (o «x · d = r» si m es 1): deshacer una fracción m/d de algo. */
+const cuentaAtras = (x, m, d) => (m === 1 ? `${x} · ${d} = ${x * d}` : `${x} : ${m} · ${d} = ${(x / m) * d}`);
+
+/** Si la segunda fracción se tomara del total, ¿no quedaría nada? (el aviso de la ficha: 647 de los 1428 casos). */
+export const delTotalSinNada = item => item.total - item.gasto1 - (item.total * item.f2.n) / item.f2.d <= 0;
+
+/** El paso a paso de la respuesta buena del ejercicio 5, en un idioma. */
+export function solucionResto(item, idioma) {
+  const es = idioma === 'es';
+  const { total: T, gasto1: g1, resto: R, gasto2: g2, queda: N } = item;
+  const { n: a, d: b } = item.f1, { n: c, d } = item.f2;
+  const F1 = frItem(item.f1), F2 = frItem(item.f2);
+  if (item.sentido === 'delante') {
+    const aviso = delTotalSinNada(item)
+      ? (es ? ` Si fuera ${F2} del total, no quedaría nada.` : ` If it were ${F2} of the whole, there would be nothing left.`)
+      : '';
+    return es
+      ? `${F1} de ${T}: ${cuentaDe(T, a, b)}. Quedan ${T} − ${g1} = ${R}. ${F2} es de lo que queda, de ${R}: ${cuentaDe(R, c, d)}. Al final quedan ${R} − ${g2} = ${cuenta(N)}.${aviso}`
+      : `${F1} of ${T}: ${cuentaDe(T, a, b)}. Left: ${T} − ${g1} = ${R}. ${F2} is of what is left, of ${R}: ${cuentaDe(R, c, d)}. At the end there is ${R} − ${g2} = ${cuenta(N)} left.${aviso}`;
+  }
+  // Hacia atrás: lo que queda al final son (d − c)/d de lo de antes de la segunda compra, y eso, (b − a)/b del principio.
+  const Q2 = fr(d - c, d), Q1 = fr(b - a, b);
+  const ultima = `${b - a === 1 ? `${R} · ${b}` : `${R} : ${b - a} · ${b}`} = ${cuenta(T)}`;
+  return es
+    ? `Si se gasta ${F2}, queda ${Q2}: ${N} € son ${Q2} de lo que había antes de la segunda compra, ${cuentaAtras(N, d - c, d)}. Si se gasta ${F1}, queda ${Q1}: ${R} € son ${Q1} del dinero del principio, ${ultima}.`
+    : `If ${F2} is spent, ${Q2} is left: €${N} is ${Q2} of what there was before the second purchase, ${cuentaAtras(N, d - c, d)}. If ${F1} is spent, ${Q1} is left: €${R} is ${Q1} of what there was at the start, ${ultima}.`;
+}
+
+/** Por qué está mal una opción del ejercicio 5 (con los números del ítem), en un idioma. */
+export function explicaOpcionResto(item, opcion, idioma) {
+  const es = idioma === 'es';
+  const v = opcion.v;
+  const { total: T, gasto1: g1, resto: R, gasto2: g2, queda: N } = item;
+  const F1 = frItem(item.f1), F2 = frItem(item.f2);
+  const q = fraccionQueda(item);
+  const Q = fr(q.num, q.den), m = q.num, k = N / q.num;
+  switch (opcion.error) {
+    case 'del-resto-como-del-total':
+      return item.sentido === 'delante'
+        ? (es ? `${v} sale de tomar ${F2} de los ${T} € del principio, pero ${F2} es de lo que queda tras la primera compra (${R} €).` : `${v} comes from taking ${F2} of the €${T} at the start, but ${F2} is of what is left after the first purchase (€${R}).`)
+        : (es ? `${v} sale de tomar ${F1} y ${F2} las dos del total, pero ${F2} es de lo que quedaba tras la primera compra.` : `${v} comes from taking both ${F1} and ${F2} of the whole, but ${F2} is of what was left after the first purchase.`);
+    case 'olvida-restar-la-segunda':
+      return es ? `${R} € es lo que queda tras la primera compra; falta restar la segunda (${g2} €).` : `€${R} is what is left after the first purchase; you still have to subtract the second one (€${g2}).`;
+    case 'gastado-como-queda':
+      return es ? `${v} € es lo que se gasta en las dos compras (${g1} + ${g2}), no lo que queda.` : `€${v} is what is spent on the two purchases (${g1} + ${g2}), not what is left.`;
+    case 'da-la-segunda-compra':
+      return es ? `${v} € es lo que cuesta la segunda compra, no lo que queda.` : `€${v} is what the second purchase costs, not what is left.`;
+    case 'da-la-fraccion-en-vez-de-la-cantidad':
+      return es ? 'Eso es la fracción que queda, y la pregunta pide cuántos euros son.' : 'That is the fraction that is left, and the question asks how many euros it is.';
+    case 'aplica-la-fraccion-a-lo-que-queda': {
+      const p = aplicaALoQueQueda(item);
+      const b = item.f1.d, a = item.f1.n;
+      const luego = p.dos
+        ? (es ? ` y después ${F1} de eso, ${p.suma} + ${p.otro} = ${v}` : ` and then ${F1} of that, ${p.suma} + ${p.otro} = ${v}`)
+        : (es ? ` y deshacer después la primera compra, ${b - a === 1 ? `${p.suma} · ${b}` : `${p.suma} : ${b - a} · ${b}`} = ${v}` : ` and then undoing the first purchase, ${b - a === 1 ? `${p.suma} · ${b}` : `${p.suma} : ${b - a} · ${b}`} = ${v}`);
+      return es
+        ? `${v} € sale de sumar ${F2} de ${N} € a los ${N} € (${N} + ${p.mas} = ${p.suma})${luego}. Pero ${F2} no es de lo que queda al final: es de lo que había antes de la segunda compra.`
+        : `€${v} comes from adding ${F2} of €${N} to the €${N} (${N} + ${p.mas} = ${p.suma})${luego}. But ${F2} is not of what is left at the end: it is of what there was before the second purchase.`;
+    }
+    case 'olvida-deshacer-la-primera':
+      return es ? `${R} € es lo que había después de la primera compra; falta deshacerla.` : `€${R} is what there was after the first purchase; you still have to undo it.`;
+    case 'cuenta-una-parte-de-menos':
+    case 'cuenta-una-parte-de-mas': {
+      const menos = opcion.error === 'cuenta-una-parte-de-menos';
+      const p = menos ? q.den - 1 : q.den + 1;
+      const queda = es
+        ? `Al final queda ${Q} del total: ${m === 1 ? `${N} € es una de las ${q.den} partes` : `${N} € son ${m} partes de ${k} € cada una`}.`
+        : `At the end, ${Q} of the whole is left: ${m === 1 ? `€${N} is one of the ${q.den} parts` : `€${N} is ${m} parts of €${k} each`}.`;
+      return es
+        ? `${queda} ${v} son ${p} ${partes(p, es)} de ${k} €, y el total tiene ${menos ? '' : 'solo '}${q.den}.`
+        : `${queda} ${v} is ${p} ${partes(p, es)} of €${k}, and the whole has ${menos ? '' : 'only '}${q.den}.`;
+    }
+    case 'duplica-el-dato':
+      return es ? `${v} = 2 · ${N} solo valdría si lo que queda fuera la mitad del total; aquí es ${Q}.` : `${v} = 2 · ${N} would only work if what is left were half of the whole; here it is ${Q}.`;
+    default:
+      return '';
+  }
+}
+
+// La barra partida dos veces: la primera compra, la segunda y lo que queda (colores con los de `dibujo-fracciones.js`).
+const COLOR_RESTO = {
+  gasto1: 'fill:var(--primario,#1d4ed8);fill-opacity:.55',
+  gasto2: 'fill:#f59e0b;fill-opacity:.75',
+  queda: 'fill:var(--tarjeta,#fff)',
+};
+const TRAZO = 'stroke:var(--texto,#1f2933);stroke-width:1.5;stroke-linejoin:round';
+const muestra = tipo => `<span aria-hidden="true" style="display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;border:1px solid var(--texto,#1f2933);border-radius:2px;${COLOR_RESTO[tipo].replace(/fill-opacity/, 'opacity').replace(/fill:/, 'background:')}"></span>`;
+
+/** La barra del ejercicio 5 en SVG, con su leyenda (las compras con lo que cuestan y lo que queda). */
+export function htmlBarraResto(item, idioma) {
+  const es = idioma === 'es';
+  const geo = barraResto(item);
+  const [c1, c2] = RESTO_TX[item.esc].compras[idioma];
+  const euros = x => (es ? `${x} €` : `€${x}`);
+  const rects = geo.trozos.map(t => `<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" style="${COLOR_RESTO[t.tipo]};${TRAZO}"/>`).join('');
+  const nombre = es ? `Barra: ${c1}, ${c2} y lo que queda` : `Bar: ${c1}, ${c2} and what is left`;
+  const queda = es ? 'queda' : 'left';
+  return `<svg class="barra-resto" viewBox="0 0 ${geo.ancho} ${geo.alto}" role="img" aria-label="${nombre}" style="display:block;width:100%;height:auto;max-width:520px;margin:.5rem auto .2rem">${rects}</svg>`
+    + `<span class="leyenda-resto" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1rem;font-size:.95rem">`
+    + `<span>${muestra('gasto1')} ${c1} (${euros(item.gasto1)})</span><span>${muestra('gasto2')} ${c2} (${euros(item.gasto2)})</span><span>${muestra('queda')} ${queda} (${euros(item.queda)})</span></span>`;
+}
+
+/** La regla de cada sentido del ejercicio 5, delante del paso a paso. */
+const REGLA_RESTO = {
+  delante: { es: 'La segunda fracción se calcula sobre lo que queda tras la primera compra, no sobre el total.', en: 'The second fraction is worked out on what is left after the first purchase, not on the whole.' },
+  atras: { es: 'Se deshace el camino desde el final: lo que queda es una fracción de lo que había antes de la segunda compra, y eso es una fracción del total.', en: 'Undo the steps from the end: what is left is a fraction of what there was before the second purchase, and that is a fraction of the whole.' },
+};
+
+/** Ejercicio 5 («No lo sé»): la regla, el paso a paso, la respuesta con su unidad y la barra. */
+export function explicaResto(item, idioma) {
+  const es = idioma === 'es';
+  const v = item.sentido === 'delante' ? item.queda : item.total;
+  const fin = es ? `La respuesta es ${cuenta(`${v} euros`)}.` : `The answer is ${cuenta(`${v} euros`)}.`;
+  return `${REGLA_RESTO[item.sentido][idioma]} ${solucionResto(item, idioma)} ${fin}${htmlBarraResto(item, idioma)}`;
+}
+
+// ─── Los textos de los cinco ejercicios ────────────────────────────────────────
 
 export const TX = {
   pista: { es: 'Pista', en: 'Hint' },
@@ -461,6 +640,22 @@ export const TX = {
         <p>Each problem has two steps and <strong>four answers</strong>: only one is right. Read the <strong>question</strong> carefully: sometimes it asks for what is <strong>left</strong> or what is <strong>NOT</strong>, and sometimes it asks for the <strong>whole</strong>.</p>
         <p>For example: in a class of 24 students, ${fr(3, 4)} go on the trip. How many do <strong>NOT</strong> go? <strong>24 : 4 · 3 = 18</strong> go, so <strong>24 − 18 = 6</strong> do not.</p>
         <p>And if ${fr(3, 5)} of the students in another class are 15 girls, ${fr(1, 5)} is <strong>15 : 3 = 5</strong> and the whole is <strong>5 · 5 = 25</strong>.</p>`,
+    },
+    instruccion: { es: 'Lee el problema y elige la respuesta.', en: 'Read the problem and choose the answer.' },
+  },
+
+  resto: {
+    nombre: { es: 'Fracción del resto', en: 'A fraction of what is left' },
+    detalle: { es: 'Problemas «del resto», hacia delante y hacia atrás: elige la respuesta', en: '“Of the rest” problems, forwards and backwards: choose the answer' },
+    introduccion: {
+      es: `<h2>Cómo se hace</h2>
+        <p>Lucía tiene 60 €. Gasta ${fr(1, 4)} en ropa y ${fr(2, 3)} <strong>de lo que le queda</strong> en libros. La segunda fracción es <strong>del resto</strong>, no del total.</p>
+        <p><strong>Hacia delante</strong>: ropa, <strong>60 : 4 = 15</strong>; le quedan <strong>60 − 15 = 45</strong>. Libros, ${fr(2, 3)} de 45: <strong>45 : 3 · 2 = 30</strong>. Al final le quedan <strong>45 − 30 = 15 €</strong>.</p>
+        <p><strong>Hacia atrás</strong>: si al final le quedan 15 €, como gasta ${fr(2, 3)}, le queda ${fr(1, 3)}: antes de los libros tenía <strong>15 · 3 = 45</strong>. Como gasta ${fr(1, 4)}, le quedan ${fr(3, 4)}: al principio tenía <strong>45 : 3 · 4 = 60 €</strong>.</p>`,
+      en: `<h2>How it works</h2>
+        <p>Lucía has €60. She spends ${fr(1, 4)} on clothes and ${fr(2, 3)} <strong>of what is left</strong> on books. The second fraction is <strong>of the rest</strong>, not of the whole.</p>
+        <p><strong>Forwards</strong>: clothes, <strong>60 : 4 = 15</strong>; she has <strong>60 − 15 = 45</strong> left. Books, ${fr(2, 3)} of 45: <strong>45 : 3 · 2 = 30</strong>. At the end she has <strong>45 − 30 = 15</strong> euros left.</p>
+        <p><strong>Backwards</strong>: if she has €15 left at the end, as she spends ${fr(2, 3)}, ${fr(1, 3)} is left: before the books she had <strong>15 · 3 = 45</strong>. As she spends ${fr(1, 4)}, ${fr(3, 4)} is left: at the start she had <strong>45 : 3 · 4 = 60</strong> euros.</p>`,
     },
     instruccion: { es: 'Lee el problema y elige la respuesta.', en: 'Read the problem and choose the answer.' },
   },

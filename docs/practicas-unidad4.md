@@ -135,7 +135,7 @@ de su tarea (`reparto-practicas-u2/salidas/NN-<slug>/`).
 | 1 | `equivalentes` | 48 | 100 | El término que falta (hueco □) · ¿Son equivalentes? · Equipos (tarjetas en cajas) · Común denominador (m.c.m. y numeradores) | denominadores ≤ 60, factor 2-6 |
 | 1 | `simplifica` | 49 | 101 | Paso a paso (dividir entre 2, 3, 5 o 7) · ¿Irreducible? · De una vez (entre el m.c.d.) | términos 1-100, m.c.d. 2-25 |
 | 1 | `compara` | 50 | 102 | Mayor o menor · Frente a 1 y a un medio · Ordena · En la recta (de 0 a 1, de 0 a 2 y de −1 a 1) | denominadores 2-12; en la recta, 13 marcas como mucho |
-| 2 | `fraccion-de` | 51 | 103 | Calcula (3/5 de 40) · Con contexto · ¿Qué fracción es? · El problema (lo que queda, el total) | depósito de coche 20-90 L, garrafa 5-50 L, botella hasta 3 L, clase 12-36, instituto 200-3000, pizza 3-15 trozos, ahorro hasta 2000 €, bici hasta 50 km, coche hasta 1000 km |
+| 2 | `fraccion-de` | 51 | 103, 254 | Calcula (3/5 de 40) · Con contexto · ¿Qué fracción es? · El problema (lo que queda, el total) · Fracción del resto (c/d de lo que queda, hacia delante y hacia atrás; tarea 254, para la semana 3) | depósito de coche 20-90 L, garrafa 5-50 L, botella hasta 3 L, clase 12-36, instituto 200-3000, pizza 3-15 trozos, ahorro hasta 2000 €, bici hasta 50 km, coche hasta 1000 km; del resto, 20-200 € en múltiplos de 10, cada gasto y lo que queda ≥ 5 € (libros ≤ 80 €, regalo ≤ 60 €, cine ≤ 30 €, decoración ≤ 60 €) |
 | 2 | `suma-resta` | 52 | 104 | Mismo denominador · Distinto denominador, paso a paso · Con naturales · ¿Qué queda? · Caza el error | denominadores 2-12, m.c.m. ≤ 60 |
 | 3 | `multiplica-divide` | 53 | 105 | Multiplica (con «Simplifica antes») · La fracción de una fracción (cuadrícula) · La inversa · Divide (por la inversa o en cruz) · Potencias | términos 1-12; tableta y huerto ≤ 24 trozos, bandeja ≤ 20; potencias de base positiva hasta 9² y 5³ |
 | 3 | `combinadas-fracciones` | 54 | 106 | ¿Cuál primero? · Un paso cada vez · Caza el error (orden o cálculo) | 2-3 operaciones, denominadores 2-12, pasos ≤ 72, final con denominador ≤ 36 |
@@ -278,7 +278,12 @@ Y cuatro que ninguna ficha recoge, **dos de ellas nucleares**, pendientes de que
 coordinadora decidan dónde van (propuesta en la ENTREGA de la tarea 98):
 
 - **U4-3A-03** y **U4-3A-04** (nucleares, sesión 10) — el problema «del resto» y el total al
-  final de un problema «del resto». No caben en `fraccion-de`, que se publica en la semana 2.
+  final de un problema «del resto». **Resuelto el 7-12** (Juan Luis aprueba la propuesta D4.1;
+  tarea 254): son el ejercicio 5 de `fraccion-de`, «Fracción del resto», añadido al final. La
+  práctica sale en la semana 2 y el ejercicio se ve desde ya, pero es de la semana 3: si entra
+  como ★ en una tarea semanal, en la de la semana 3. En la tabla de arriba siguen con «—» hasta
+  que una tarea de base añada las dos a `DESTREZAS['fraccion-de']` de `_comun/registro.js` (el
+  test de `practicas-registro` exige que las dos digan lo mismo).
 - **U4-1A-04** — comparar las fracciones de dos grupos en un problema.
 - **U4-3C-08** — elegir la operación en un problema («cuántas veces cabe» es dividir).
 

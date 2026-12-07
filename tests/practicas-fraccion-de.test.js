@@ -492,3 +492,224 @@ test('la práctica declara los cuatro ejercicios del catálogo con sus textos bi
   assert.equal(TX.parte.nombre.es, '¿Qué fracción es?');
   assert.equal(TX.problema.nombre.es, 'El problema');
 });
+
+// --- Ejercicio 5: «del resto», hacia delante y hacia atrás (tarea 254) ------------------
+
+import {
+  RESTO, ESCENARIOS_RESTO, IDS_RESTO, casosResto, cuentasResto, casoEnEscenario, candidatosResto, opcionRestoValida,
+  generarResto, respuestaResto, fraccionQueda, barraResto, esCasoExamenResto, esReservadoResto,
+} from '../practicas/fraccion-de/logica.js';
+import {
+  RESTO_TX, enunciadoResto, solucionResto, explicaOpcionResto, explicaResto, htmlBarraResto, delTotalSinNada,
+} from '../practicas/fraccion-de/textos.js';
+import { CATALOGO } from '../practicas/_comun/catalogo.js';
+import { declaracionDe } from '../practicas/_comun/base.js';
+
+const parejaDe = c => `${c.f1.n}/${c.f1.d}>${c.f2.n}/${c.f2.d}`;
+
+test('ejercicio 5: el universo de las cotas es el de la ficha (1428 casos, 317 parejas, 19 totales; 647 sin nada «del total»)', () => {
+  const todos = casosResto({ sinExcluir: true });
+  assert.equal(todos.length, 1428);
+  assert.equal(new Set(todos.map(parejaDe)).size, 317);
+  assert.equal(new Set(todos.map(c => c.total)).size, 19);
+  let sinNada = 0;
+  for (const c of todos) {
+    for (const f of [c.f1, c.f2]) assert.ok([2, 3, 4, 5, 6, 8, 10].includes(f.d) && f.n >= 1 && f.n < f.d && mcd(f.n, f.d) === 1, parejaDe(c));
+    assert.ok(c.total >= 20 && c.total <= 200 && c.total % 10 === 0, `${c.total}`);
+    // Recalculado aquí: cada gasto y lo que queda, enteros y de 5 € como mínimo.
+    const g1 = (c.total * c.f1.n) / c.f1.d, r = c.total - g1, g2 = (r * c.f2.n) / c.f2.d;
+    assert.deepEqual([c.gasto1, c.resto, c.gasto2, c.queda], [g1, r, g2, r - g2]);
+    for (const x of [g1, g2, r - g2]) assert.ok(Number.isInteger(x) && x >= RESTO.gastoMin, `${parejaDe(c)} de ${c.total}: ${x}`);
+    if (c.total - g1 - (c.total * c.f2.n) / c.f2.d <= 0) sinNada++;
+    assert.equal(delTotalSinNada(c), c.total - g1 - (c.total * c.f2.n) / c.f2.d <= 0);
+  }
+  assert.equal(sinNada, 647);
+  assert.deepEqual(cuentasResto({ n: 1, d: 4 }, { n: 2, d: 3 }, 60), { gasto1: 15, resto: 45, gasto2: 30, queda: 15 });   // el ejemplo de «Cómo se hace»
+});
+
+test('ejercicio 5: las parejas de las hojas y de los exámenes de la U4 no salen con ninguna cantidad', () => {
+  // Las de las hojas, en claro (semana 3 y su ejemplo); las de los exámenes, por huella.
+  assert.deepEqual(RESERVADOS.delResto, ['1/5>1/4', '3/8>2/5', '1/3>3/4', '2/5>1/2']);
+  const todos = casosResto({ sinExcluir: true });
+  const parejas = new Map(todos.map(c => [parejaDe(c), c]));
+  const deExamen = [...parejas.values()].filter(c => esCasoExamenResto(c.f1, c.f2));
+  assert.ok(deExamen.length >= 20, `el filtro tiene que conocer las parejas de los exámenes (${deExamen.length})`);
+  assert.equal([...parejas.values()].filter(c => esReservadoResto(c.f1, c.f2)).length, 4);
+  const quedan = casosResto();
+  assert.ok(quedan.length > 1000, `quedan pocos casos: ${quedan.length}`);
+  assert.ok(quedan.every(c => !esCasoExamenResto(c.f1, c.f2) && !esReservadoResto(c.f1, c.f2)));
+  assert.ok(quedan.every(c => !esCasoExamenCalculo(c.f1.n, c.f1.d, c.total) && !esCasoExamenCalculo(c.f2.n, c.f2.d, c.resto)), 'un paso de un examen');
+  for (const semilla of [254001, 254002, 254003]) {
+    for (const it of generar(generarResto, semilla)) assert.ok(!esCasoExamenResto(it.f1, it.f2) && !esReservadoResto(it.f1, it.f2), JSON.stringify(it));
+  }
+});
+
+test('ejercicio 5: cada escenario con su cota (repaso de realismo), comprobada en 3000 ítems', () => {
+  assert.deepEqual(ESCENARIOS_RESTO.cumple, { min: 20, max: 200, gasto2Max: 80 });               // dinero del cumpleaños: ropa y libros ≤ 80 €
+  assert.deepEqual(ESCENARIOS_RESTO.paga, { min: 20, max: 200, gasto1Max: 60, gasto2Max: 30 });  // paga ahorrada; el regalo ≤ 60 €, el cine ≤ 30 €
+  assert.deepEqual(ESCENARIOS_RESTO.fiesta, { min: 60, max: 200, gasto1Min: 20, gasto2Max: 60 }); // fiesta de clase; decoración ≤ 60 €
+  for (const esc of IDS_RESTO) {
+    for (const idioma of IDIOMAS) {
+      const p = RESTO_TX[esc][idioma];
+      assert.ok(typeof p.delante === 'function' && typeof p.atras === 'function' && p.preguntaDelante && p.preguntaAtras, `${esc} ${idioma}`);
+      assert.equal(RESTO_TX[esc].compras[idioma].length, 2);
+    }
+  }
+  const porEsc = {};
+  for (const it of generar(generarResto, 254010)) {
+    const e = ESCENARIOS_RESTO[it.esc];
+    assert.ok(casoEnEscenario(it, it.esc), JSON.stringify(it));
+    assert.ok(it.total >= e.min && it.total <= e.max && it.total % 10 === 0);
+    if (e.gasto1Min) assert.ok(it.gasto1 >= e.gasto1Min, `${it.esc}: ${it.gasto1}`);
+    if (e.gasto1Max) assert.ok(it.gasto1 <= e.gasto1Max, `${it.esc}: ${it.gasto1}`);
+    if (e.gasto2Max) assert.ok(it.gasto2 <= e.gasto2Max, `${it.esc}: ${it.gasto2}`);
+    for (const x of [it.gasto1, it.gasto2, it.queda]) assert.ok(Number.isInteger(x) && x >= 5);
+    porEsc[it.esc] = (porEsc[it.esc] ?? 0) + 1;
+  }
+  for (const esc of IDS_RESTO) assert.ok(porEsc[esc] > 700, `${esc} casi no sale: ${porEsc[esc]}`);
+});
+
+/** El valor de cada error, recalculado aquí desde los datos del ítem (no con el generador). */
+function valorError(it, error) {
+  const T = it.total, { n: a, d: b } = it.f1, { n: c, d } = it.f2;
+  const g1 = (T * a) / b, R = T - g1, g2 = (R * c) / d, N = R - g2;
+  const q = fraccion((b - a) * (d - c), b * d).simplificar();
+  switch (error) {
+    case 'del-resto-como-del-total': return it.sentido === 'delante' ? [T - g1 - (T * c) / d] : [N / (1 - a / b - c / d)];
+    case 'olvida-restar-la-segunda': case 'olvida-deshacer-la-primera': return [R];
+    case 'gastado-como-queda': return [g1 + g2];
+    case 'da-la-segunda-compra': return [g2];
+    case 'aplica-la-fraccion-a-lo-que-queda': {
+      // Solo con pasos enteros (sin decimales, que son de la U5): c/d de N, y después a/b de la suma o deshacer la primera.
+      const mas = (N * c) / d, r2 = N + mas;
+      if (!Number.isInteger(mas)) return [];
+      if (Number.isInteger((r2 * a) / b)) return [r2 + (r2 * a) / b];
+      return r2 % (b - a) === 0 ? [(r2 / (b - a)) * b] : [];
+    }
+    case 'cuenta-una-parte-de-menos': return [T - N / q.num];
+    case 'cuenta-una-parte-de-mas': return [T + N / q.num];
+    case 'duplica-el-dato': return [2 * N];
+    default: return [];
+  }
+}
+
+test('ejercicio 5: cuatro opciones, una buena (la de verdad), tres errores con nombre y ninguno vale lo mismo (regla de oro)', () => {
+  const sentidos = { delante: 0, atras: 0 };
+  const vistos = { delante: new Set(), atras: new Set() };
+  for (const semilla of [254020, 254021]) {
+    for (const it of generar(generarResto, semilla)) {
+      sentidos[it.sentido]++;
+      assert.equal(it.opciones.length, 4);
+      assert.equal(it.opciones.filter(o => o.error === null).length, 1);
+      const T = it.total, g1 = (T * it.f1.n) / it.f1.d, R = T - g1, N = R - (R * it.f2.n) / it.f2.d;
+      const buena = it.sentido === 'delante' ? N : T;
+      assert.equal(respuestaResto(it), buena, JSON.stringify(it));
+      // Hacia atrás, la buena no se puede «comprobar» mal: rehaciendo el camino hacia delante sale lo que queda.
+      if (it.sentido === 'atras') assert.equal(cuentasResto(it.f1, it.f2, respuestaResto(it)).queda, it.queda);
+      const cantidades = it.opciones.filter(o => o.tipo === 'cantidad').map(o => o.v);
+      assert.equal(new Set(cantidades).size, cantidades.length, JSON.stringify(it.opciones));
+      for (const o of it.opciones) {
+        if (o.error === null) continue;
+        vistos[it.sentido].add(o.error);
+        assert.ok(errorConNombre(o.error) && errorValido(o.error) === o.error, o.error);
+        if (o.tipo === 'fraccion') {
+          assert.equal(it.sentido, 'delante');
+          assert.equal(o.error, 'da-la-fraccion-en-vez-de-la-cantidad');
+          assert.ok(F(o).equals(fraccionQueda(it)) && F(o).esIrreducible() && F(o).esPropia());
+          continue;
+        }
+        assert.ok(Number.isInteger(o.v), `${o.error}: ${o.v}`);
+        assert.ok(valorError(it, o.error).some(x => Math.abs(x - o.v) < 1e-9), `${o.error}: ${o.v} en ${JSON.stringify(it)}`);
+        if (it.sentido === 'delante') assert.ok(o.v >= 2 && o.v < T, `«lo que queda» entre 2 € y el total: ${o.v}`);
+        else {
+          const e = ESCENARIOS_RESTO[it.esc];
+          assert.ok(o.v > it.queda && o.v >= e.min && o.v <= e.max, `«lo que tenía», mayor que lo que queda y en la cota: ${o.v}`);
+        }
+      }
+      // Los dos errores de la ficha van siempre que valen.
+      const fijo = id => {
+        const cand = candidatosResto(it.sentido, it).find(o => o.error === id);
+        return cand && opcionRestoValida(it.sentido, it, it.esc, cand) && Math.round(cand.v) !== buena;
+      };
+      for (const id of ['del-resto-como-del-total', 'aplica-la-fraccion-a-lo-que-queda']) {
+        if (fijo(id)) assert.ok(it.opciones.some(o => o.error === id), `${id} vale y no está: ${JSON.stringify(it)}`);
+      }
+      // Hacia atrás: la buena no es la única múltiplo de 10, y una parte de menos y una de más no van juntas.
+      if (it.sentido === 'atras') assert.ok(it.opciones.filter(o => o.v % 10 === 0).length >= 2, JSON.stringify(it.opciones));
+      assert.ok(it.opciones.filter(o => /^cuenta-una-parte/.test(o.error ?? '')).length <= 1);
+    }
+  }
+  const total = sentidos.delante + sentidos.atras;
+  for (const s of ['delante', 'atras']) assert.ok(sentidos[s] > total * 0.45 && sentidos[s] < total * 0.55, `mitad de cada: ${JSON.stringify(sentidos)}`);
+  assert.deepEqual([...vistos.delante].sort(), ['da-la-fraccion-en-vez-de-la-cantidad', 'da-la-segunda-compra', 'del-resto-como-del-total', 'gastado-como-queda', 'olvida-restar-la-segunda']);
+  assert.deepEqual([...vistos.atras].sort(), ['aplica-la-fraccion-a-lo-que-queda', 'cuenta-una-parte-de-mas', 'cuenta-una-parte-de-menos', 'del-resto-como-del-total', 'duplica-el-dato', 'olvida-deshacer-la-primera']);
+});
+
+test('ejercicio 5: textos limpios en los dos idiomas; hacia atrás el enunciado no dice el total', () => {
+  for (const idioma of IDIOMAS) {
+    for (const campo of ['nombre', 'detalle', 'introduccion', 'instruccion']) limpio(TX.resto[campo][idioma], `TX.resto ${campo} ${idioma}`);
+    for (const it of generar(generarResto, 254030).slice(0, 1500)) {
+      const e = enunciadoResto(it, idioma);
+      const texto = `${e.texto} ${e.pregunta}`;
+      limpio(texto, `enunciado5 ${it.sentido}.${it.esc} ${idioma}`);
+      for (const f of [it.f1, it.f2]) assert.ok(texto.includes(htmlFraccion(fraccion(f.n, f.d))), 'las dos fracciones, con raya');
+      assert.ok(/del resto|lo que (le|les) queda|what is left/.test(texto));
+      const euros = x => (idioma === 'es' ? `${x} €` : `€${x}`);
+      const dice = x => new RegExp(idioma === 'es' ? `(?<!\\d)${x} €` : `€${x}(?!\\d)`).test(texto);
+      if (it.sentido === 'delante') assert.ok(dice(it.total) && !dice(it.queda), `lo que queda se ve: ${texto}`);
+      else assert.ok(dice(it.queda) && !dice(it.total), `el total se ve: ${texto}`);
+      const sol = solucionResto(it, idioma);
+      limpio(sol, `solucion5 ${it.sentido} ${idioma}`);
+      assert.ok(sol.includes(`<span class="cuenta">${respuestaResto(it)}</span>`), `la solución acaba en la buena: ${sol}`);
+      // El aviso de la ficha: si «del total» no deja nada, la solución lo dice (solo hacia delante).
+      const aviso = idioma === 'es' ? 'no quedaría nada' : 'nothing left';
+      assert.equal(sol.includes(aviso), it.sentido === 'delante' && delTotalSinNada(it), sol);
+      for (const o of it.opciones) {
+        if (o.error === null) continue;
+        const exp = explicaOpcionResto(it, o, idioma);
+        assert.ok(exp.length > 20, `sin explicación para ${o.error}`);
+        limpio(exp, `explica5 ${o.error} ${idioma}`);
+        assert.ok(!/\b1 partes\b|\b1 parts\b/.test(exp), exp);
+        if (o.tipo === 'cantidad') assert.ok(exp.includes(String(o.v)), `${o.error}: la explicación no nombra ${o.v}`);
+        if (o.error === 'aplica-la-fraccion-a-lo-que-queda') {
+          // Las cuentas del error, con los números del ítem: N + c/d de N, y el paso siguiente hasta la opción.
+          const mas = (it.queda * it.f2.n) / it.f2.d;
+          assert.ok(exp.includes(`${it.queda} + ${mas} = ${it.queda + mas}`) && exp.includes(`= ${o.v}`), exp);
+          assert.ok(!/\d[.,]\d/.test(exp.replace(/<[^>]*>/g, '')), `sin decimales: ${exp}`);
+        }
+      }
+      const barra = htmlBarraResto(it, idioma);
+      limpio(barra, `barra5 ${idioma}`);
+      for (const x of [it.gasto1, it.gasto2, it.queda]) assert.ok(barra.includes(euros(x)), `la leyenda dice ${x}`);
+    }
+  }
+});
+
+test('ejercicio 5: la barra está partida dos veces, la segunda solo en lo que queda tras la primera compra', () => {
+  for (const it of generar(generarResto, 254040).slice(0, 1000)) {
+    const geo = barraResto(it);
+    const ancho = tipo => geo.trozos.filter(t => t.tipo === tipo).reduce((s, t) => s + t.w, 0);
+    const total = ancho('gasto1') + ancho('gasto2') + ancho('queda');
+    const cerca = (x, y) => Math.abs(x - y) < 1e-6;
+    assert.equal(geo.trozos.filter(t => t.tipo === 'gasto1').length, it.f1.n);
+    assert.equal(geo.trozos.filter(t => t.tipo !== 'gasto1').length, it.f2.d);
+    assert.equal(geo.trozos.filter(t => t.tipo === 'gasto2').length, it.f2.n);
+    // Cada zona mide lo que su parte del dinero.
+    assert.ok(cerca(ancho('gasto1') / total, it.gasto1 / it.total), 'primera compra');
+    assert.ok(cerca(ancho('gasto2') / total, it.gasto2 / it.total), 'segunda compra');
+    assert.ok(cerca(ancho('queda') / total, it.queda / it.total), 'lo que queda');
+    // Sin huecos ni solapes, de izquierda a derecha.
+    for (let i = 1; i < geo.trozos.length; i++) assert.ok(cerca(geo.trozos[i].x, geo.trozos[i - 1].x + geo.trozos[i - 1].w));
+  }
+});
+
+test('la práctica declara cinco ejercicios (el 5, al final) y el catálogo lo sabe', async () => {
+  assert.equal(CATALOGO.find(f => f.slug === 'fraccion-de').nEjercicios, 5);
+  const practica = await declaracionDe(CATALOGO.find(f => f.slug === 'fraccion-de'));
+  assert.equal(practica.ejercicios.length, 5);
+  const nombres = practica.ejercicios.map(e => e.nombre.es);
+  assert.deepEqual(nombres, ['Calcula', 'Con contexto', '¿Qué fracción es?', 'El problema', 'Fracción del resto']);
+  assert.equal(TX.resto.nombre.en, 'A fraction of what is left');
+  for (const campo of ['nombre', 'detalle', 'introduccion']) assert.ok(typeof TX.resto[campo].es === 'string' && typeof TX.resto[campo].en === 'string');
+  assert.equal(typeof explicaResto, 'function');
+});

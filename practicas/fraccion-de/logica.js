@@ -6,6 +6,8 @@
 //   3. generarParte     { ctx, tipo, parte, total [, otra] }          ¿qué fracción es? (U4-1C-04, 1A-03)
 //   4. generarProblema  { variante, esc, total, f1, [f2], [dato],     el problema de cuatro respuestas
 //                         opciones }                                  (U4-1A-01, 1A-02, 2A-02, 2A-03)
+//   5. generarResto     { sentido, esc, total, f1, f2, gasto1, resto,  «del resto», hacia delante y hacia
+//                         gasto2, queda, opciones }                   atrás (U4-3A-03, 3A-04; tarea 254)
 //
 // Cada contexto lleva su cota creíble (`min`–`max`, de la regla de realismo del 16-10 y del
 // acta del 26-10, punto j); la cantidad de la que se toma la fracción es siempre múltiplo del
@@ -15,6 +17,7 @@
 // caben en la cota del contexto.
 
 import { fraccion, ERRORES_TIPICOS } from '../_comun/fracciones.js';
+import { geometriaFigura } from '../_comun/dibujo-fracciones.js';
 
 const DENOMINADORES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12];
 // Para dos fracciones de la misma cantidad: denominadores cuyo m.c.m. no se dispara.
@@ -140,6 +143,19 @@ export const ERRORES_PROPIOS = {
   },
   'da-la-parte-ya-hecha': {
     nombre: { es: 'Ha dado la parte que ya hay en vez del total', en: 'Gave the part that is already there instead of the whole' },
+  },
+  // Ejercicio 5 («del resto»; tarea 254).
+  'del-resto-como-del-total': {
+    nombre: { es: 'Ha calculado la fracción del resto sobre el total', en: 'Worked out the fraction of the rest on the whole' },
+  },
+  'aplica-la-fraccion-a-lo-que-queda': {
+    nombre: { es: 'Ha aplicado la fracción a lo que queda al final', en: 'Applied the fraction to what is left at the end' },
+  },
+  'olvida-deshacer-la-primera': {
+    nombre: { es: 'Ha deshecho solo la segunda compra', en: 'Only undid the second purchase' },
+  },
+  'da-la-segunda-compra': {
+    nombre: { es: 'Ha dado lo que gasta en la segunda compra', en: 'Gave what the second purchase costs' },
   },
   'otro-error': {
     nombre: { es: 'Otro error', en: 'Another mistake' },
@@ -454,3 +470,240 @@ export function generarProblema(rng) {
 
 /** La cantidad buena de un ítem del ejercicio 4. */
 export const respuestaProblema = item => item.opciones.find(o => o.error === null).v;
+
+// ─── Ejercicio 5: «del resto», hacia delante y hacia atrás (tarea 254) ─────────
+//
+// Gasta a/b de su dinero en una cosa y c/d DE LO QUE LE QUEDA en otra (U4-3A-03, 3A-04).
+//   delante  tenía T €: ¿cuánto le queda al final?          (la respuesta es N)
+//   atras    le quedan N €: ¿cuánto tenía al principio?      (la respuesta es T)
+// Cotas probadas el 6-12 (`comun/IDEAS-DE-LA-WEB.md`, D4.1, del repositorio de los apuntes): denominadores
+// 2, 3, 4, 5, 6, 8 y 10, fracciones irreducibles; T de 20 a 200 € en múltiplos de 10; cada gasto y lo que
+// queda, enteros y de 5 € como mínimo. Son 1428 casos (317 parejas de fracciones y 19 totales), antes de
+// quitar las parejas de las hojas y de los exámenes de la U4.
+
+const DEN_RESTO = [2, 3, 4, 5, 6, 8, 10];
+export const RESTO = { min: 20, max: 200, paso: 10, gastoMin: 5 };
+
+/**
+ * Las parejas «del resto» de las hojas de la U4 (semana 3 y su ejemplo): no salen con ninguna cantidad.
+ * Clave «a/b>c/d»: primero la fracción del total, después la del resto.
+ */
+RESERVADOS.delResto = ['1/5>1/4', '3/8>2/5', '1/3>3/4', '2/5>1/2'];
+
+/**
+ * Las parejas «del resto» de los exámenes de la U4 (semanales de la semana 3, sus cuestionarios y extras, y
+ * los modelos del final), por su huella (clave `resto:a/b>c/d`, irreducibles): no salen con ninguna cantidad.
+ */
+const HUELLAS_EJ5 = new Set(["159q18f","1b9v8ik","1azvmtl","huyf5f","hkytgg","jiw1b9","s2b023","1ju1tt0","1w28rvr","1k51ghh","1i748mo","189qcbd","u5k660","rzuuh3","84bybv","83pov2","197ltin","18nmm4p","nz5u4c","189hpxz","cwnoq1","tcf3wc"]);
+
+const claveResto = (f1, f2) => `${f1.n}/${f1.d}>${f2.n}/${f2.d}`;
+/** ¿Es la pareja (f1 del total, f2 del resto) de un examen? */
+export const esCasoExamenResto = (f1, f2) => HUELLAS_EJ5.has(huella(`resto:${claveResto(f1, f2)}`));
+/** ¿Es la pareja de una hoja? */
+export const esReservadoResto = (f1, f2) => RESERVADOS.delResto.includes(claveResto(f1, f2));
+
+/** Los números de un caso: lo gastado en cada compra, lo que queda tras la primera (resto) y al final (queda). */
+export function cuentasResto(f1, f2, total) {
+  const gasto1 = (total / f1.d) * f1.n;
+  const resto = total - gasto1;
+  const gasto2 = (resto / f2.d) * f2.n;
+  return { gasto1, resto, gasto2, queda: resto - gasto2 };
+}
+
+/** Todos los casos de las cotas: { f1, f2, total, gasto1, resto, gasto2, queda } con todo entero y ≥ 5 €. */
+export function casosResto({ sinExcluir = false } = {}) {
+  const fracs = [];
+  for (const d of DEN_RESTO) for (let n = 1; n < d; n++) if (mcd(n, d) === 1) fracs.push({ n, d });
+  const lista = [];
+  for (const f1 of fracs) for (const f2 of fracs) {
+    if (!sinExcluir && (esReservadoResto(f1, f2) || esCasoExamenResto(f1, f2))) continue;
+    for (let total = RESTO.min; total <= RESTO.max; total += RESTO.paso) {
+      if (total % f1.d !== 0) continue;
+      const c = cuentasResto(f1, f2, total);
+      if (c.resto % f2.d !== 0) continue;
+      if (c.gasto1 < RESTO.gastoMin || c.gasto2 < RESTO.gastoMin || c.queda < RESTO.gastoMin) continue;
+      // Un paso de un problema de examen de la U4 (la fracción suelta con su cantidad) tampoco sale.
+      if (!sinExcluir && (esCasoExamenCalculo(f1.n, f1.d, total) || esCasoExamenCalculo(f2.n, f2.d, c.resto))) continue;
+      lista.push({ f1, f2, total, ...c });
+    }
+  }
+  return lista;
+}
+
+/**
+ * Escenarios del ejercicio 5, con su cota del total y, si hace falta, de cada compra (`gasto1Max`, `gasto2Max`).
+ * Las frases, en `textos.js` (RESTO_TX). Cumpleaños (ropa y libros): de 20 a 200 €; los libros, 80 € como mucho
+ * (sin cota llegaban a 162 €, y eso no se gasta en libros a los 12 años). Paga ahorrada (un regalo
+ * para su hermana y el cine con los amigos): de 20 a 200 €; el regalo, 60 € como mucho, y el cine, 30 €. Fiesta
+ * de clase (comida y decoración): el fondo, de 60 a 200 €; la comida, 20 € como poco, y la decoración, 60 € como mucho.
+ */
+export const ESCENARIOS_RESTO = {
+  cumple: { min: 20, max: 200, gasto2Max: 80 },
+  paga: { min: 20, max: 200, gasto1Max: 60, gasto2Max: 30 },
+  fiesta: { min: 60, max: 200, gasto1Min: 20, gasto2Max: 60 },
+};
+export const IDS_RESTO = Object.keys(ESCENARIOS_RESTO);
+
+/** ¿Cabe el caso en el escenario (total y compras dentro de sus cotas)? */
+export const casoEnEscenario = (caso, esc) => {
+  const e = ESCENARIOS_RESTO[esc];
+  return caso.total >= e.min && caso.total <= e.max
+    && (!e.gasto1Min || caso.gasto1 >= e.gasto1Min) && (!e.gasto1Max || caso.gasto1 <= e.gasto1Max)
+    && (!e.gasto2Max || caso.gasto2 <= e.gasto2Max);
+};
+
+const CASOS_RESTO = casosResto();
+const CASOS_POR_ESC = Object.fromEntries(IDS_RESTO.map(esc => [esc, CASOS_RESTO.filter(c => casoEnEscenario(c, esc))]));
+
+/** La fracción que queda al final: (1 − a/b) · (1 − c/d), irreducible. */
+export const fraccionQueda = item => fraccion(1, 1).restar(F(item.f1)).multiplicar(fraccion(1, 1).restar(F(item.f2))).simplificar();
+
+/** ¿Es `x` un número entero (con margen para las cuentas en coma flotante)? */
+const casiEntero = x => Number.isFinite(x) && Math.abs(x - Math.round(x)) < 1e-9;
+
+/**
+ * El error «aplica la fracción a lo que queda», hacia atrás, con sus pasos: { suma, mas, dos, otro, v }.
+ *   suma = N + mas, con mas = c/d de N (la segunda fracción, tomada de lo que queda al final);
+ *   dos  true: a eso le suma a/b de sí mismo (otro = a/b de suma; v = suma + otro);
+ *        false: deshace bien la primera compra (v = suma : (b − a) · b).
+ * Solo si todos los pasos son enteros: con 2,5 € por medio no es un camino que siga un alumno de la U4
+ * (los decimales son de la U5). Si no, null.
+ */
+export function aplicaALoQueQueda(caso) {
+  const { f1, f2, queda: N } = caso;
+  const mas = (N * f2.n) / f2.d;
+  if (!casiEntero(mas)) return null;
+  const suma = N + mas;
+  const otro = (suma * f1.n) / f1.d;
+  if (casiEntero(otro)) return { suma, mas, dos: true, otro, v: suma + otro };
+  if (suma % (f1.d - f1.n) === 0) return { suma, mas, dos: false, v: (suma / (f1.d - f1.n)) * f1.d };
+  return null;
+}
+
+/**
+ * Los candidatos a distractor de un caso, con su error, sin filtrar:
+ *   delante  del-resto-como-del-total  T − a/b de T − c/d de T (la segunda fracción, sobre el total)
+ *            olvida-restar-la-segunda  lo que queda tras la primera compra
+ *            gastado-como-queda        lo gastado en las dos compras
+ *            da-la-segunda-compra      lo gastado en la segunda
+ *            da-la-fraccion-…          la fracción que queda, sin pasar a euros
+ *   atras    del-resto-como-del-total  N : (1 − a/b − c/d) (las dos fracciones, del total)
+ *            aplica-la-fraccion-a-lo-que-queda   N + c/d de N, y a eso se le suma a/b de sí mismo (o, si no
+ *                                      sale entero, se deshace bien la primera compra); ver aplicaALoQueQueda
+ *            olvida-deshacer-la-primera  lo que tenía antes de la segunda compra (el resto)
+ *            cuenta-una-parte-de-menos / de-mas  con la fracción que queda m/q: una parte de N : m de menos o de más
+ *            duplica-el-dato          2 · N, como si lo que queda fuera la mitad
+ */
+export function candidatosResto(sentido, caso) {
+  const { f1, f2, total: T, gasto1, resto, gasto2, queda: N } = caso;
+  if (sentido === 'delante') {
+    const delTotal = T - gasto1 - (T * f2.n) / f2.d;
+    return [
+      { tipo: 'cantidad', v: delTotal, error: 'del-resto-como-del-total' },
+      { tipo: 'cantidad', v: resto, error: 'olvida-restar-la-segunda' },
+      { tipo: 'cantidad', v: gasto1 + gasto2, error: 'gastado-como-queda' },
+      { tipo: 'cantidad', v: gasto2, error: 'da-la-segunda-compra' },
+      comoFraccion(fraccionQueda(caso), 'da-la-fraccion-en-vez-de-la-cantidad'),
+    ];
+  }
+  const gastadoTotal = f1.n / f1.d + f2.n / f2.d;
+  const delTotal = gastadoTotal < 1 ? N / (1 - gastadoTotal) : NaN;
+  const aplica = aplicaALoQueQueda(caso);
+  const q = fraccionQueda(caso);
+  const parte = N / q.num;
+  // Una parte de menos o de más, solo si el total tiene como mucho 12 partes (una barra que se puede contar;
+  // con 2/5 y 3/10 quedan 21/50, y «49 partes de 1 €» no lo piensa nadie).
+  const partes = q.den <= 12
+    ? [{ tipo: 'cantidad', v: T - parte, error: 'cuenta-una-parte-de-menos' }, { tipo: 'cantidad', v: T + parte, error: 'cuenta-una-parte-de-mas' }]
+    : [];
+  return [
+    { tipo: 'cantidad', v: delTotal, error: 'del-resto-como-del-total' },
+    { tipo: 'cantidad', v: aplica ? aplica.v : NaN, error: 'aplica-la-fraccion-a-lo-que-queda' },
+    { tipo: 'cantidad', v: resto, error: 'olvida-deshacer-la-primera' },
+    ...partes,
+    { tipo: 'cantidad', v: 2 * N, error: 'duplica-el-dato' },
+  ];
+}
+
+/** Los errores que van siempre que valen (los dos que pide la ficha): el resto, de todo el pool, se baraja. */
+const FIJOS_RESTO = ['del-resto-como-del-total', 'aplica-la-fraccion-a-lo-que-queda'];
+
+/**
+ * ¿Vale `o` como opción del ejercicio 5? Una cantidad entera; hacia delante, de 2 € al total sin llegar;
+ * hacia atrás, mayor que lo que queda y dentro de la cota del escenario (es un total posible). La fracción,
+ * propia.
+ */
+export function opcionRestoValida(sentido, caso, esc, o) {
+  if (o.tipo === 'fraccion') return sentido === 'delante' && o.n < o.d;
+  if (!casiEntero(o.v)) return false;
+  if (sentido === 'delante') return o.v >= 2 && o.v < caso.total;
+  const e = ESCENARIOS_RESTO[esc];
+  return o.v > caso.queda && o.v >= e.min && o.v <= e.max;
+}
+
+/** Una parte de menos y una de más no van juntas: la buena quedaría en medio de las dos y se adivinaría. */
+const PAREJA_PARTES = ['cuenta-una-parte-de-menos', 'cuenta-una-parte-de-mas'];
+
+/**
+ * Las cuatro opciones de un caso (la buena y tres errores distintos por valor), o null si no salen. Hacia
+ * atrás el total es siempre múltiplo de 10: entre los errores barajados van primero los que también lo son,
+ * y si ninguno lo es, el caso no vale (la buena sería la única «redonda» y se adivinaría).
+ */
+function opcionesResto(rng, sentido, caso, esc) {
+  const buena = cantidad(sentido === 'delante' ? caso.queda : caso.total, null);
+  const validos = candidatosResto(sentido, caso)
+    .filter(o => opcionRestoValida(sentido, caso, esc, o))
+    .map(o => (o.tipo === 'cantidad' ? { ...o, v: Math.round(o.v) } : o));
+  const fijos = validos.filter(o => FIJOS_RESTO.includes(o.error));
+  let resto = rng.barajar(validos.filter(o => !FIJOS_RESTO.includes(o.error)));
+  if (sentido === 'atras') resto = [...resto.filter(o => o.v % 10 === 0), ...resto.filter(o => o.v % 10 !== 0)];
+  const vistos = new Set([`c${buena.v}`]);
+  const elegidas = [];
+  for (const o of [...fijos, ...resto]) {
+    const clave = o.tipo === 'cantidad' ? `c${o.v}` : `f${o.n}/${o.d}`;
+    if (vistos.has(clave)) continue;
+    if (PAREJA_PARTES.includes(o.error) && elegidas.some(e => PAREJA_PARTES.includes(e.error))) continue;
+    vistos.add(clave);
+    elegidas.push(o);
+    if (elegidas.length === 3) break;
+  }
+  if (elegidas.length < 3) return null;
+  if (sentido === 'atras' && !elegidas.some(o => o.v % 10 === 0)) return null;
+  return rng.barajar([buena, ...elegidas]);
+}
+
+/**
+ * Ítem del ejercicio 5: { sentido, esc, total, f1, f2, gasto1, resto, gasto2, queda, opciones }. La mitad de
+ * las veces hacia delante y la otra mitad hacia atrás; reintenta hasta que salen las cuatro opciones.
+ */
+export function generarResto(rng) {
+  // El sentido se elige una vez: si se eligiera en cada intento, los que fallan más (hacia atrás) saldrían menos.
+  const sentido = rng.azar() < 0.5 ? 'delante' : 'atras';
+  for (let intento = 0; intento < 1000; intento++) {
+    const esc = rng.elegir(IDS_RESTO);
+    const caso = rng.elegir(CASOS_POR_ESC[esc]);
+    const opciones = opcionesResto(rng, sentido, caso, esc);
+    if (opciones) return { sentido, esc, ...caso, opciones };
+  }
+  throw new Error('generarResto: sin ítem posible');
+}
+
+/** La cantidad buena de un ítem del ejercicio 5. */
+export const respuestaResto = item => item.opciones.find(o => o.error === null).v;
+
+/**
+ * La barra del feedback, partida dos veces (la segunda, solo en lo que queda tras la primera compra): las
+ * partes de la primera fracción son las de `geometriaFigura` (dibujo-fracciones.js); lo que queda se parte
+ * otra vez en `f2.d` trozos iguales. Cada trozo: { x, y, w, h, tipo: 'gasto1' | 'gasto2' | 'queda' }.
+ */
+export function barraResto(item) {
+  const geo = geometriaFigura({ tipo: 'barra', partes: item.f1.d });
+  const primeras = geo.partes.slice(0, item.f1.n).map(p => ({ x: p.x, y: p.y, w: p.w, h: p.h, tipo: 'gasto1' }));
+  const ultima = geo.partes[geo.partes.length - 1];
+  const x0 = geo.partes[item.f1.n].x, x1 = ultima.x + ultima.w;
+  const w = (x1 - x0) / item.f2.d;
+  const segundas = Array.from({ length: item.f2.d }, (_, j) => ({
+    x: x0 + j * w, y: ultima.y, w, h: ultima.h, tipo: j < item.f2.n ? 'gasto2' : 'queda',
+  }));
+  return { ancho: geo.ancho, alto: geo.alto, trozos: [...primeras, ...segundas] };
+}

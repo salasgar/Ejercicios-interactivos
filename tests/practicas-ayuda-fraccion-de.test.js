@@ -123,3 +123,49 @@ test('fraccion-de · ejercicio 4: la regla de su variante delante, la respuesta 
   }
   assert.deepEqual([...vistas].sort(), ['dos', 'parte', 'queda', 'restante']);
 });
+
+// Ejercicio 5 («del resto», tarea 254): la regla de su sentido, el paso a paso, la respuesta en euros y la barra.
+const ej5 = practica.ejercicios[4];
+const REGLAS5 = {
+  es: {
+    delante: 'La segunda fracción se calcula sobre lo que queda tras la primera compra, no sobre el total.',
+    atras: 'Se deshace el camino desde el final: lo que queda es una fracción de lo que había antes de la segunda compra, y eso es una fracción del total.',
+  },
+  en: {
+    delante: 'The second fraction is worked out on what is left after the first purchase, not on the whole.',
+    atras: 'Undo the steps from the end: what is left is a fraction of what there was before the second purchase, and that is a fraction of the whole.',
+  },
+};
+
+test('fraccion-de · ejercicio 5: la regla delante, los pasos con los números del ítem, la respuesta en euros y la barra', () => {
+  const vistos = new Set();
+  for (const idioma of IDIOMAS) for (const item of items(ej5, 15)) {
+    vistos.add(item.sentido);
+    const html = ej5.explicacion(item, textosDe(idioma));
+    sana(html, `resto ${idioma}`);
+    // La solución, calculada aquí con fracciones.
+    const T = item.total;
+    const g1 = fraccion(item.f1.n, item.f1.d).multiplicar(T).aEntero();
+    const r = T - g1;
+    const g2 = fraccion(item.f2.n, item.f2.d).multiplicar(r).aEntero();
+    const v = item.sentido === 'delante' ? r - g2 : T;
+    assert.equal(item.opciones.find(o => o.error === null).v, v, 'la respuesta es la opción buena');
+    assert.ok(html.startsWith(REGLAS5[idioma][item.sentido]), `la regla delante: ${plano(html)}`);
+    const fin = `${idioma === 'es' ? 'La respuesta es' : 'The answer is'} ${cuenta(`${v} euros`)}.`;
+    assert.ok(html.includes(fin), `la respuesta: ${plano(html)}`);
+    if (item.sentido === 'delante') {
+      assert.ok(html.includes(`${T} − ${g1} = ${r}`) && html.includes(`${r} − ${g2} = ${cuenta(r - g2)}`), `los pasos: ${plano(html)}`);
+    } else {
+      // Hacia atrás se deshace primero la segunda compra (lo que queda → el resto) y después la primera (el resto → el total).
+      const m2 = item.f2.d - item.f2.n, m1 = item.f1.d - item.f1.n;
+      assert.ok(html.includes(m2 === 1 ? `${item.queda} · ${item.f2.d} = ${r}` : `${item.queda} : ${m2} · ${item.f2.d} = ${r}`), `deshace la segunda: ${plano(html)}`);
+      assert.ok(html.includes(m1 === 1 ? `${r} · ${item.f1.d} = ${cuenta(T)}` : `${r} : ${m1} · ${item.f1.d} = ${cuenta(T)}`), `deshace la primera: ${plano(html)}`);
+    }
+    // La barra, al final: tres zonas (las dos compras y lo que queda) con lo que vale cada una.
+    assert.ok(/<svg class="barra-resto"[\s\S]*<\/svg>/.test(html), 'falta la barra');
+    assert.equal((html.match(/<rect /g) || []).length, item.f1.n + item.f2.d);
+    const euros = x => (idioma === 'es' ? `${x} €` : `€${x}`);
+    for (const x of [g1, g2, r - g2]) assert.ok(plano(html).includes(euros(x)), `la leyenda: ${x}`);
+  }
+  assert.deepEqual([...vistos].sort(), ['atras', 'delante']);
+});
