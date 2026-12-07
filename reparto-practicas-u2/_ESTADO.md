@@ -416,7 +416,9 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-07 19:02Z**: BLOQUEADA 20 (258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277) · LISTA 256 · PENDIENTE 2 (257, 278).
+**Foto a 2026-12-07 19:02Z**: BLOQUEADA 20 (258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277) · LISTA 256 · PENDIENTE 2 (257, 278). **LIBRES ahora: la 257** (base de la unidad 8, ALTO) **y la 278** (generadores de geometría de la app principal, MEDIO).
+
+Foto anterior, que se conserva por lo que deja pendiente con Juan Luis: a 2026-12-07T08:15Z: nada EN CURSO del reparto y nada LIBRE. LISTAS el 7-12: la 255 (`multiplica-divide-decimales`, ejercicio 7, «¿qué sale más barato?», commit d8bccef3; clics headless hechos; propone a Juan Luis el ★ en la tarea semanal de la U5, semana 2, y U5-1A-03 en `registro.js`), la 256 (acertijos por unidad) y la 254 (`fraccion-de`, ejercicio 5 «del resto»; clics pendientes; propone el ★ en la U4, semana 3). Las demás, LISTAS (256 en total).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
