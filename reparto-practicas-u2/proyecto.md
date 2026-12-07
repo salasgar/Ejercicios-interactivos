@@ -1315,3 +1315,20 @@ que) · por tanto / por lo tanto, distinto de / a, a por, «más mayor» = de m�
 2. Con la 245 LISTA, a la vez: **246**, **248**, **247**, **249** (por ese orden si no caben las cuatro). La **253**, cuando
    no haya otra tocando `catalogo.js`.
 3. **250** (con 246 y 248 LISTAS) → **251** (con 247 y 249 LISTAS).
+
+## Alta del 7-12: tareas 254-256 (coordinadora s-20261207T005127-1d55621f)
+
+Juan Luis aprobó el 7-12 («Hagamos todo lo que me has recomendado») las propuestas de la mejora de fin de semana del
+repositorio de los apuntes que tocan la app: de `comun/IDEAS-DE-LA-WEB.md` («Notas de entrada para la app»), los ejercicios
+**D4.1 «del resto»** (U4-3A-03 y 3A-04, nucleares sin práctica) y **D5.3 «¿qué sale más barato?»** (U5-2A-02, 2A-03); y de
+`comun/AUDITORIA-WEB.md` (propuesta 3), el **filtro de unidad por la dirección en los acertijos** (`#unidad=N`), para que las
+páginas de unidad de la web enlacen sus acertijos.
+
+| Tarea | Qué | Plazo | Banda |
+|---|---|---|---|
+| 254 | `fraccion-de`, ejercicio 5: «del resto» hacia delante y hacia atrás | lun 11-1 (U4, semana 3) | ALTO |
+| 255 | `multiplica-divide-decimales`, ejercicio 7: «¿qué sale más barato?» | lun 25-1 (U5, semana 2) | ALTO |
+| 256 | `acertijos/#unidad=N` | antes de la sesión de web | MEDIO |
+
+Las tres van en paralelo (ficheros distintos). Que los ejercicios nuevos sean ★ de una tarea semanal lo decide Juan Luis
+al verlos: cada ENTREGA se lo propone.
