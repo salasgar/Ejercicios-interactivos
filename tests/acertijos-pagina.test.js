@@ -120,3 +120,17 @@ test('enlaces: solo https y con texto; imágenes extra y de la solución, con va
   assert.deepEqual([s.enlaces, s.imagenes, s.imagen_solucion], [[], [], '']);
   assert.deepEqual(enlacesDe(null), []);
 });
+
+import { filtroDeHash } from '../acertijos/logica.js';
+
+test('filtroDeHash: #unidad=N de 1 a 8; otra cosa, null; los ids de acertijo siguen abriendo su acertijo', () => {
+  assert.deepEqual(filtroDeHash('#unidad=3'), { unidad: 3 });
+  assert.deepEqual(filtroDeHash('unidad=8'), { unidad: 8 });
+  for (const mal of ['#unidad=0', '#unidad=9', '#unidad=x', '#unidad=', '#unidad=10', '#unidad=3x', '#02', '', undefined]) assert.equal(filtroDeHash(mal), null, String(mal));
+  const real = normalizarCatalogo(JSON.parse(readFileSync(new URL('../acertijos/catalogo.json', import.meta.url), 'utf8')));
+  for (const a of real) {
+    assert.equal(filtroDeHash(enlaceDe(a)), null, a.id);
+    assert.equal(deHash(enlaceDe(a), real).id, a.id);
+  }
+  assert.equal(deHash('#unidad=3', real), null);
+});

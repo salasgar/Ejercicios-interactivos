@@ -94,6 +94,11 @@ export function alAzar(lista, azar = Math.random) {
 
 /** Enlace directo: `#id`. Y el camino de vuelta: el acertijo cuyo id está en el hash (o null). */
 export const enlaceDe = a => `#${encodeURIComponent(a.id)}`;
+/** `#unidad=N` (N de 1 a 8) → `{ unidad: N }`; cualquier otra cosa, null. */
+export function filtroDeHash(hash) {
+  const m = /^#?unidad=([1-8])$/.exec(String(hash || ''));
+  return m ? { unidad: Number(m[1]) } : null;
+}
 export function deHash(hash, catalogo) {
   let id = String(hash || '').replace(/^#/, '');
   try { id = decodeURIComponent(id); } catch { return null; }

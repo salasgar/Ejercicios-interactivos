@@ -1,5 +1,5 @@
 // Página de acertijos: carga catalogo.json (o catalogo-ejemplo.json si no existe) y pinta tarjetas con filtros.
-import { TIPOS, NIVELES, IDIOMAS, normalizarCatalogo, unidadesDe, filtrar, ordenar, contador, alAzar, enlaceDe, deHash } from './logica.js';
+import { TIPOS, NIVELES, IDIOMAS, normalizarCatalogo, unidadesDe, filtrar, ordenar, contador, alAzar, enlaceDe, deHash, filtroDeHash } from './logica.js';
 
 const $ = id => document.getElementById(id);
 let catalogo = [];
@@ -80,8 +80,24 @@ async function iniciar() {
     if (!a) return;
     history.replaceState(null, '', enlaceDe(a)); pintar([a], a.id);
   });
-  window.addEventListener('hashchange', () => { const a = deHash(location.hash, catalogo); if (a) { $('filtros').reset(); pintar(ordenar(catalogo), a.id); } });
-  const a = deHash(location.hash, catalogo);
-  if (a) pintar(ordenar(catalogo), a.id); else actualizar();
+  const aplicarUnidad = ({ unidad }) => {
+    $('filtros').reset();
+    const sel = $('f-unidad');
+    if (![...sel.options].some(o => o.value === String(unidad))) {
+      opciones(sel, [[unidad, `Unidad ${unidad}`]]);
+      [...sel.options].sort((x, y) => (x.value === '') ? -1 : (y.value === '') ? 1 : x.value - y.value).forEach(o => sel.append(o));
+    }
+    sel.value = String(unidad);
+    actualizar();
+  };
+  const alCambiarHash = () => {
+    const f = filtroDeHash(location.hash);
+    if (f) { aplicarUnidad(f); return true; }
+    const a = deHash(location.hash, catalogo);
+    if (a) { $('filtros').reset(); pintar(ordenar(catalogo), a.id); return true; }
+    return false;
+  };
+  window.addEventListener('hashchange', alCambiarHash);
+  if (!alCambiarHash()) actualizar();
 }
 iniciar();
