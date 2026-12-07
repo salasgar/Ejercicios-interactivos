@@ -10,7 +10,7 @@
 import {
   MENOS, fmt, fmtPar, evaluar, analizar, aTexto, nodoEn,
   potenciaParNegativa, potenciaImparPositiva, basePorExponente,
-  menosEnLaBase, signosAntesDeLaPotencia,
+  menosEnLaBase, signosAntesDeLaPotencia, menosEnLaBaseDentro,
 } from '../_comun/enteros.js';
 
 export const MAX_VALOR = 1000;
@@ -88,8 +88,8 @@ export function errorPotencia(item, valor) {
 
 // --- Ejercicio 3: ¿cuál es la base? ----------------------------------------------
 
-/** tipo 'a': (−a)ⁿ · tipo 'b': −aⁿ · tipo 'c': −(−a)ⁿ. */
-export const TIPOS_BASE = ['a', 'b', 'c'];
+/** tipo 'a': (−a)ⁿ · tipo 'b': −aⁿ · tipo 'c': −(−a)ⁿ · tipo 'd': −(−aⁿ). */
+export const TIPOS_BASE = ['a', 'b', 'c', 'd'];
 
 const CASOS_BASE = [];
 for (const tipo of TIPOS_BASE) {
@@ -103,21 +103,25 @@ export function generarBase(rng) {
   return { ...rng.elegir(CASOS_BASE) };
 }
 
-/** El texto de la expresión, que `analizar` entiende: «(−3)²», «−3²», «−(−3)²». */
+/** El texto de la expresión, que `analizar` entiende: «(−3)²», «−3²», «−(−3)²», «−(−3²)». */
 export function textoBase(item) {
   const sup = SUPERINDICE[item.exp];
   if (item.tipo === 'a') return `(${fmt(-item.a)})${sup}`;
   if (item.tipo === 'b') return `${fmt(-item.a)}${sup}`;
+  if (item.tipo === 'd') return `${MENOS}(${fmt(-item.a)}${sup})`;
   return `${MENOS}(${fmt(-item.a)})${sup}`;
 }
 
 export const arbolBase = item => analizar(textoBase(item));
 export const valorBase = item => evaluar(arbolBase(item));
 
-/** Ruta de la base dentro del árbol: en (−a)ⁿ es 'base'; con un menos delante, 'arg.base'. */
-export const rutaBase = item => (item.tipo === 'a' ? 'base' : 'arg.base');
+/**
+ * Ruta de la base dentro del árbol: en (−a)ⁿ es 'base'; con un menos delante, 'arg.base';
+ * en −(−aⁿ), menos → paréntesis → menos → potencia: 'arg.arg.arg.base'.
+ */
+export const rutaBase = item => ({ a: 'base', b: 'arg.base', c: 'arg.base', d: 'arg.arg.arg.base' }[item.tipo]);
 
-/** Lo que vale la base: −a en 'a' y 'c', a en 'b'. */
+/** Lo que vale la base: −a en 'a' y 'c', a en 'b' y 'd'. */
 export const baseDeItem = item => evaluar(nodoEn(arbolBase(item), rutaBase(item)));
 
 /** Id del error típico que explica lo que escribió el alumno (o 'otro-error-base'). */
@@ -125,6 +129,7 @@ export function errorBase(item, valor) {
   const { tipo, a, exp } = item;
   if (tipo === 'b' && valor === menosEnLaBase(a, exp)) return 'menos-en-la-base';
   if (tipo === 'c' && valor === signosAntesDeLaPotencia(-a, exp)) return 'signos-antes-de-la-potencia';
+  if (tipo === 'd' && valor === menosEnLaBaseDentro(a, exp)) return 'menos-en-la-base-dentro';
   if (tipo === 'a') {
     if (valor === potenciaParNegativa(-a, exp)) return 'potencia-par-negativa';
     if (valor === potenciaImparPositiva(-a, exp)) return 'potencia-impar-positiva';

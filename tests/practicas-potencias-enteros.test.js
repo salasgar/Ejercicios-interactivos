@@ -100,14 +100,14 @@ test('ej. 2: el signo lo decide el exponente y los errores típicos nunca dan la
 
 // --- Ejercicio 3 -----------------------------------------------------------------------
 
-test('ej. 3: los tres tipos salen, el valor coincide con el evaluador y |valor| ≤ 1000', () => {
+test('ej. 3: los cuatro tipos salen, el valor coincide con el evaluador y |valor| ≤ 1000', () => {
   const items = generarN(generarBase);
-  assert.deepEqual([...new Set(items.map(i => i.tipo))].sort(), ['a', 'b', 'c']);
+  assert.deepEqual([...new Set(items.map(i => i.tipo))].sort(), ['a', 'b', 'c', 'd']);
   for (const item of items) {
     assert.ok(item.a >= 2 && item.a <= 10 && item.exp >= 2 && item.exp <= 4);
     const cuando = item.exp % 2 === 0 ? 1 : -1;
-    // (−a)ⁿ, −aⁿ y −(−a)ⁿ, calculados por su cuenta
-    const valor = { a: cuando * item.a ** item.exp, b: -(item.a ** item.exp), c: -(cuando * item.a ** item.exp) }[item.tipo];
+    // (−a)ⁿ, −aⁿ, −(−a)ⁿ y −(−aⁿ), calculados por su cuenta
+    const valor = { a: cuando * item.a ** item.exp, b: -(item.a ** item.exp), c: -(cuando * item.a ** item.exp), d: item.a ** item.exp }[item.tipo];
     assert.equal(valorBase(item), valor);
     assert.ok(Math.abs(valor) <= MAX_VALOR);
   }
@@ -116,7 +116,7 @@ test('ej. 3: los tres tipos salen, el valor coincide con el evaluador y |valor| 
 test('ej. 3: con −a², la base resaltada es a; con (−a)², −a; la ruta señala esa base en el árbol', () => {
   for (const item of generarN(generarBase)) {
     const base = baseDeItem(item);
-    assert.equal(base, item.tipo === 'b' ? item.a : -item.a);
+    assert.equal(base, item.tipo === 'b' || item.tipo === 'd' ? item.a : -item.a);
     const nodo = nodoEn(arbolBase(item), rutaBase(item));
     assert.equal(evaluar(nodo), base);
     // el árbol: la base es lo que lleva el exponente pegado
@@ -143,9 +143,15 @@ test('ej. 3: los errores típicos del ítem dan un valor distinto del bueno', ()
       assert.notEqual(mal, v);
       if (mal !== null) assert.equal(errorBase(item, mal), 'signos-antes-de-la-potencia');
     }
+    if (item.tipo === 'd') {
+      const mal = ERRORES_TIPICOS['menos-en-la-base-dentro'].fn(item.a, item.exp);
+      assert.notEqual(mal, v);
+      if (mal !== null) assert.equal(errorBase(item, mal), 'menos-en-la-base-dentro');
+    }
   }
   assert.equal(errorBase({ tipo: 'b', a: 3, exp: 2 }, 9), 'menos-en-la-base');
   assert.equal(errorBase({ tipo: 'c', a: 3, exp: 2 }, 9), 'signos-antes-de-la-potencia');
+  assert.equal(errorBase({ tipo: 'd', a: 3, exp: 2 }, -9), 'menos-en-la-base-dentro');
 });
 
 // --- Ejercicio 4 -----------------------------------------------------------------------

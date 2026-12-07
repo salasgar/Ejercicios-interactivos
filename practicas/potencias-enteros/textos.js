@@ -72,14 +72,16 @@ export const TX = {
   },
   ej3: {
     nombre: { es: '¿Cuál es la base?', en: 'What is the base?' },
-    detalle: { es: '(−3)² frente a −3²', en: '(−3)² against −3²' },
+    detalle: { es: '(−3)², −3², −(−3)² y −(−3²)', en: '(−3)², −3², −(−3)² and −(−3²)' },
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>El exponente solo afecta a lo que tiene <strong>justo debajo</strong>: la base.</p>
-        <p>En <strong>(−3)<sup>2</sup></strong> la base es −3: (−3) · (−3) = 9. En <strong>−3<sup>2</sup></strong> la base es 3 y el menos se queda fuera: −(3 · 3) = −9.</p>`,
+        <p>En <strong>(−3)<sup>2</sup></strong> la base es −3: (−3) · (−3) = 9. En <strong>−3<sup>2</sup></strong> la base es 3 y el menos se queda fuera: −(3 · 3) = −9.</p>
+        <p>Con un menos delante del paréntesis pasa lo mismo. En <strong>−(−3)<sup>2</sup></strong> la base es −3: −(9) = −9. En <strong>−(−3<sup>2</sup>)</strong> la base es 3: −(−9) = 9.</p>`,
       en: `<h2>How it works</h2>
         <p>The exponent only affects what is <strong>right below it</strong>: the base.</p>
-        <p>In <strong>(−3)<sup>2</sup></strong> the base is −3: (−3) · (−3) = 9. In <strong>−3<sup>2</sup></strong> the base is 3 and the minus sign stays outside: −(3 · 3) = −9.</p>`,
+        <p>In <strong>(−3)<sup>2</sup></strong> the base is −3: (−3) · (−3) = 9. In <strong>−3<sup>2</sup></strong> the base is 3 and the minus sign stays outside: −(3 · 3) = −9.</p>
+        <p>With a minus sign in front of the brackets it works the same way. In <strong>−(−3)<sup>2</sup></strong> the base is −3: −(9) = −9. In <strong>−(−3<sup>2</sup>)</strong> the base is 3: −(−9) = 9.</p>`,
     },
     pregunta: { es: '¿Cuál es la base?', en: 'What is the base?' },
     valor: { es: 'Ahora calcula el valor.', en: 'Now work out the value.' },
@@ -100,6 +102,10 @@ export const TX = {
     dentro: {
       es: 'Se hace la potencia de la base entre paréntesis y después se cambia el signo del resultado',
       en: 'Work out the power of the base in brackets, then change the sign of the result',
+    },
+    doble: {
+      es: 'Dentro del paréntesis, el menos no es de la base: se hace la potencia, se le pone el menos y después el menos de fuera cambia el signo',
+      en: 'Inside the brackets, the minus sign is not part of the base: work out the power, put the minus sign, and then the minus sign outside changes the sign',
     },
   },
   ej4: {
@@ -226,12 +232,17 @@ export function explicaBase(item, { tt }) {
     a: { es: `El exponente afecta a todo el paréntesis: la base es ${B}`, en: `The exponent affects the whole bracket: the base is ${B}` },
     b: { es: `El exponente solo afecta al ${B}, no al menos: la base es ${B}`, en: `The exponent only affects the ${B}, not the minus sign: the base is ${B}` },
     c: { es: `El exponente afecta al paréntesis, no al menos de fuera: la base es ${B}`, en: `The exponent affects the bracket, not the minus sign outside: the base is ${B}` },
+    d: { es: `Dentro del paréntesis, el exponente solo afecta al ${B}, no al menos: la base es ${B}`, en: `Inside the brackets, the exponent only affects the ${B}, not the minus sign: the base is ${B}` },
   }[item.tipo];
   const laPotencia = cuenta(`${potencia} = ${veces} = ${fmt(pot)}`);
   const todo = cuenta(`${htmlEntero(textoBase(item))} = ${fmt(v)}`);
+  const dentro = cuenta(fmt(-pot));
   const paso2 = item.tipo === 'a'
     ? `${laPotencia}.`
-    : tt({
+    : item.tipo === 'd' ? tt({
+      es: `Primero la potencia, ${laPotencia}; con el menos de dentro queda ${dentro}, y el menos de fuera le cambia el signo: ${todo}.`,
+      en: `First the power, ${laPotencia}; with the minus sign inside it becomes ${dentro}, and the minus sign outside changes its sign: ${todo}.`,
+    }) : tt({
       es: `Primero la potencia y después el menos de fuera, que cambia el signo: ${laPotencia}, así que ${todo}.`,
       en: `First the power, then the minus sign outside, which changes the sign: ${laPotencia}, so ${todo}.`,
     });

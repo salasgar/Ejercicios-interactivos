@@ -188,7 +188,7 @@ function explicarBase(item, baseElegida, valor, { tt }) {
   const pot = b ** item.exp;
   if (item.tipo === 'a') partes.push(cuenta(`${potencia} = ${veces} = ${fmt(pot)}`) + '.');
   else {
-    partes.push(`${tt(item.tipo === 'b' ? x.fuera : x.dentro)}.`);
+    partes.push(`${tt({ b: x.fuera, c: x.dentro, d: x.doble }[item.tipo])}.`);
     partes.push(cuenta(`${htmlEntero(textoBase(item), { envolver: { [rutaBase(item)]: 'base-resaltada' } })} = ${fmt(v)}`) + '.');
   }
   return partes.join(' ');

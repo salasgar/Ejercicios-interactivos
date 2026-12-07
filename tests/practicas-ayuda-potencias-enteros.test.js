@@ -64,7 +64,11 @@ test('potencias-enteros · ejercicio 3: la explicación lleva la base y el valor
       if (item.tipo !== 'a') {
         const b = L.baseDeItem(item);
         assert.ok(plano(html).includes(`= ${fmt(b ** item.exp)}`), 'la potencia sin el menos de fuera');
-        assert.equal(-(b ** item.exp), L.valorBase(item), 'el menos de fuera cambia el signo');
+        if (item.tipo === 'd') {
+          // −(−aⁿ): el menos de dentro y el de fuera; la explicación enseña el paso intermedio −aⁿ.
+          assert.ok(plano(html).includes(fmt(-(b ** item.exp))), 'el valor con el menos de dentro');
+          assert.equal(b ** item.exp, L.valorBase(item), 'los dos menos se anulan');
+        } else assert.equal(-(b ** item.exp), L.valorBase(item), 'el menos de fuera cambia el signo');
       }
     }
   }
