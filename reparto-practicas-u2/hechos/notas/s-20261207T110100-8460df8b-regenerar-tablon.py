@@ -42,7 +42,7 @@ MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', '
 EXTERNO = {
     # U8 (alta del 7-12 por s-20261207T110100-8460df8b, coordinadora del reparto de la U8). Las de la U6 y la U7 ya no hacen
     # falta: sus tareas están LISTAS en hechos/. Quien vea que una de estas ha cambiado, copia este fichero con su sid y la pone al día.
-    257: (False, 'la tarea 04 del reparto de la U8 (base de figuras: `8. Geometry/figuras/LISTA-DE-FIGURAS.md`) aún no está LISTA (7-12: EN CURSO)'),
+    257: (True, 'la tarea 04 del reparto de la U8 cerró el 7-12 a las 12:46Z: existe `8. Geometry/figuras/LISTA-DE-FIGURAS.md`'),
     271: (False, 'la hoja 1 y el examen 1 de la U8 aún no existen (tareas 08 y 16 de su reparto; 7-12)'),
     272: (False, 'la hoja 2 y el examen 2 de la U8 aún no existen (tareas 09 y 19; 7-12)'),
     273: (False, 'la hoja 3 y el examen 3 de la U8 aún no existen (tareas 10 y 22; 7-12)'),
