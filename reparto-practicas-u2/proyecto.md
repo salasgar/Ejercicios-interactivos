@@ -1332,3 +1332,96 @@ páginas de unidad de la web enlacen sus acertijos.
 
 Las tres van en paralelo (ficheros distintos). Que los ejercicios nuevos sean ★ de una tarea semanal lo decide Juan Luis
 al verlos: cada ENTREGA se lo propone.
+
+## Tareas 257-278: la unidad 8 (Geometry) en la app (2026-12-07, coordinadora del reparto de la U8 s-20261207T110100-8460df8b)
+
+Dadas de alta el 7-12, **el mismo día de la firma F0** del reparto de la unidad 8
+(`apuntes-1eso-bilingue/8. Geometry/reparto-unidad8/`), por la regla de Juan Luis del 2-11 («las piezas de la app se dan de alta
+como fichas en `reparto-practicas-u2/`, no en el reparto de la unidad») y como manda el acta de la 02 de aquella unidad
+(`8. Geometry/inventario-unidad8-revision.md`, apartado «Prácticas de la app por paquete»). **Al contrario que en la U7, aquí el
+alta se hizo con el acta y el inventario aprobado delante** (88 destrezas, 41 nucleares; ids definitivos): las fichas citan las
+destrezas por su id y nada de su contenido es «propuesta hasta el acta». Lo único que Juan Luis no decidió, y que las fichas
+marcan como propuesta de la coordinadora: los slugs, los ids de catálogo (103-115) y el número de ejercicios; en qué práctica
+entran las paralelas (`U8-1C-13`: ejercicio 4 de la 259) y la descripción de los movimientos (`U8-5C-12`: ejercicio 3 de la 267);
+con qué paquete se publica «Caza el error» (con el 3, antes del final A); los nombres de las seis tareas del panel (277: «U8 · 1»
+a «U8 · 6»); y los generadores de la app principal (278).
+
+La unidad 8 se da del **lun 26-4 al vie 4-6-2027** (23 clases; el lun 3-5 es festivo) en **seis paquetes** y dos bloques que solo
+existen por dentro: **A · La medida** (paquetes 1-3; pruebas tipo test los viernes 30-4 y 7-5; **final A el vie 14-5**) y **B ·
+Figuras planas y movimientos** (paquetes 4-6; pruebas los viernes 21-5 y 28-5; **final B el vie 4-6**). La app lleva **seis tareas
+semanales, una por paquete**, de lunes a las 8:00 a jueves a las 23:59: 26-4 → 29-4, **mar 4-5** → 6-5, 10-5 → 13-5, 17-5 → 20-5,
+24-5 → 27-5 y 31-5 → 3-6.
+
+**Lo nuevo de esta unidad es la figura.** Casi todos los ítems llevan un dibujo, y toda figura de la app es un **SVG generado
+desde los números del ítem** por `practicas/_comun/geometria.js` (tarea 257), con las mismas figuras y parámetros que
+`figuras_u8.py` en el papel (`8. Geometry/figuras/LISTA-DE-FIGURAS.md`, de la tarea 04 del reparto de la U8, es el contrato).
+Ninguna práctica dibuja por su cuenta. Por el punto (r) del acta, la app lleva las figuras simples y repetibles y los contextos de
+una sola figura; las figuras compuestas, Pitágoras de varios pasos y el dibujo en cuadrícula grande son del papel.
+
+| id | slug | nombre (es / en) | nEj. | paquete | destrezas | tarea |
+|---|---|---|---|---|---|---|
+| 103 | `clasifica-angulo` | Clasifica el ángulo / Classify the angle | 3 | 1 | `U8-1C-04` | 258 |
+| 104 | `angulo-que-falta` | El ángulo que falta / The missing angle | 4 | 1 | `U8-1C-07`, `U8-1C-08` (y `U8-1C-13`, propuesta) | 259 |
+| 105 | `unidades-superficie` | Unidades de superficie / Units of area | 4 | 2 | `U8-2C-02`, `U8-2C-03` | 260 |
+| 106 | `perimetro-o-area` | ¿Perímetro o área? / Perimeter or area? | 3 | 2 | `U8-2A-03` | 261 |
+| 107 | `hipotenusa-o-cateto` | ¿Hipotenusa o cateto? / Hypotenuse or leg? | 3 | 3 | `U8-3C-01`, `U8-3A-03` | 262 |
+| 108 | `pitagoras-figura` | Pitágoras en la figura / Pythagoras in the shape | 4 | 3 | `U8-3C-02`, `U8-3C-06`, `U8-3C-07` | 263 |
+| 109 | `nombra-poligono` | Nombra el polígono / Name the polygon | 3 | 4 | `U8-4C-01` | 264 |
+| 110 | `nombre-mas-preciso` | El nombre más preciso / The most precise name | 4 | 4 | `U8-4C-12` | 265 |
+| 111 | `elementos-circunferencia` | Elementos de la circunferencia / Parts of a circle | 3 | 5 | `U8-5C-01` | 266 |
+| 112 | `que-movimiento` | ¿Qué movimiento es? / Which transformation? | 3 | 5 | `U8-5C-11` (y `U8-5C-12`, propuesta) | 267 |
+| 113 | `cuenta-ejes` | Cuenta los ejes / Count the lines of symmetry | 3 | 6 | `U8-6C-03` | 268 |
+| 114 | `errores8` | Caza el error / Spot the mistake | 3 | toda la unidad (con el paquete 3) | errores típicos de la columna `nota` | 269 |
+| 115 | `leelo8` | Léelo en inglés / Say it in English | 4 | toda la unidad (con el paquete 1) | vocabulario y lectura | 270 |
+
+Son 44 ejercicios. Las once primeras las eligió Juan Luis por su nombre (acta, punto r).
+
+- **257** base de la unidad (ALTO, 2 h): `_comun/geometria.js` (figuras en SVG desde los datos, con validación y texto
+  alternativo; comprobaciones exactas; `TERNAS` con el criterio del acta; clasificación inclusiva de los cuadriláteros;
+  movimientos en cuadrícula con enteros; `ejesDeSimetria` calculado; `ERRORES_TIPICOS`; `huellaCaso` por valor y por figura;
+  `CONTEXTOS` con las cotas aprobadas), catálogo (ids 103-115, `disponible: false`), `UNIDADES` (la 8 desde el `2027-04-26`),
+  siete bloques de portada, `DESTREZAS`, trece esqueletos con `sinAyuda`, `docs/practicas-unidad8.md` y los tests que cuentan
+  unidades. **Espera a la tarea 04 del reparto de la U8** (la lista de figuras). Plazo: vie 29-1 (ideal); límite vie 5-3.
+- **258-270** las trece prácticas (MEDIO; en paralelo, con la 257 LISTA): cada una es dueña de su carpeta `practicas/<slug>/` y
+  de sus dos tests. Mejor con la hoja y el examen de su paquete ya cerrados en el reparto de la U8 (hojas: tareas 08-13;
+  exámenes: 16, 19, 22, 25, 28 y 31): si existen, excluyen sus casos desde el principio (hoja en claro; examen por huella, nunca
+  en claro). `errores8` (269) lleva el ejercicio 1 en columnas (formato M24) y, como `leelo8` (270), **filtra por fecha**
+  (`PAQUETES_DESDE`, `paqueteHoy`). Plazo: vie 19-3 (ideal); límite por paquete: vie 9-4, 16-4, 23-4, 30-4, 7-5 y 14-5.
+- **271 → 272 → 273 → 274 → 275 → 276** revisión con clics y publicación por paquete (ALTO; nunca dos a la vez, por
+  `catalogo.js`), **mirando cada figura a 375 px y en ancho**, con el cotejo contra las hojas y los exámenes de la U8 (por valor y
+  por figura) y la propuesta de la tarea semanal con su ★ de ortografía: 271 publica el paquete 1 y `leelo8` antes del **mié
+  21-4** (tarea del lun 26-4); 272, el paquete 2 antes del **jue 29-4** (mar 4-5); 273, el paquete 3 y `errores8` antes del **jue
+  6-5** (lun 10-5); 274, el paquete 4 antes del **jue 13-5** (lun 17-5); 275, el paquete 5 antes del **jue 20-5** (lun 24-5); 276,
+  el paquete 6 antes del **jue 27-5** (lun 31-5), con el cotejo final contra todo el papel. La portada no enseña la U8 hasta el
+  26-4.
+- **277** las seis tareas de la U8 en el panel, con Juan Luis delante (ALTO, MANUAL), calcada de la 232; se puede montar por
+  paquetes; **cómo se llaman las seis lo decide él allí**; desbloquea la tarea 50 del reparto de la U8 (Classroom, firma F16).
+- **278** los generadores `src/ejercicios/angulos.js`, `perimetros_areas.js`, `poligonos_triangulos.js` y `teorema_pitagoras.js`
+  de la app principal (ya existen, de antes de las decisiones del curso) al día con el inventario (MEDIO; **libre desde hoy**: F0
+  está firmada), como la 233 con los de la U7: `items`, distractores de errores típicos, ninguna opción con el mismo valor ni
+  verdadera por inclusión, aritmética exacta, solo ternas del acta y cada contexto con su cota. Sin figuras (la app principal no
+  las tiene): lo que necesite dibujo no entra. Plazo: vie 9-4.
+
+**Reglas de contenido de la unidad 8**: en cada ficha 257-278 (sección propia, copiada de las reglas ya corregidas con el acta)
+y en `8. Geometry/reparto-unidad8/proyecto.md`. Las trampas propias de la unidad: **la figura y los datos tienen que decir lo
+mismo, y la figura tiene que existir** (se comprueba con enteros o fracciones; la coma flotante, solo para dibujar; lo que se
+pide no se saca midiendo ni del texto alternativo); **las clases de figuras se contienen unas a otras** (cuadriláteros con la
+definición inclusiva y «el nombre más preciso»; ninguna opción enfrenta una figura con la clase que la contiene: ni «rectángulo»
+con un cuadrado, ni «cuerda» con un diámetro); **una medida tiene muchas escrituras** (`2 m²` y `20 000 cm²` son la misma
+respuesta, pero `40 m` y `40 m²` son dos: se compara por valor y por dimensión); sin calculadora (**solo las ternas del acta**);
+inglés británico (*trapezium*, nunca *trapezoid*); el ángulo con gorro en los dos idiomas; y el realismo, con las cotas
+aprobadas en el acta.
+
+## Orden de prioridad de la unidad 8 (por los plazos de publicación)
+
+1. **278** (MEDIO; libre ya) y, en cuanto cierre la tarea 04 del reparto de la U8, **257** (base; ALTO).
+2. **Paquete 1**: 258, 259, 270 → **271** publica antes del mié 21-4.
+3. **Paquete 2**: 260, 261 → **272** (jue 29-4). **Paquete 3**: 262, 263, 269 → **273** (jue 6-5).
+4. **Paquete 4**: 264, 265 → **274** (jue 13-5). **Paquete 5**: 266, 267 → **275** (jue 20-5). **Paquete 6**: 268 → **276**
+   (jue 27-5).
+5. **277** con Juan Luis, por paquetes, cuando cada publicación diga qué queda publicado (la primera tarea antes del mié 21-4).
+
+Las tareas de Classroom de cada semana las programa la tarea 50 del reparto de la U8 cuando la 277 las haya montado. Las
+precondiciones que no están en `hechos/` de aquí (la tarea 04, las hojas y los exámenes de la U8, «Juan Luis delante») están en
+el diccionario `EXTERNO` de `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py`: quien vea que una ha cambiado, copia
+ese fichero con su sid y la pone al día.
