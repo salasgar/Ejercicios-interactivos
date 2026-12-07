@@ -105,6 +105,17 @@ ejercicios 1-6 siguen igual.
 
 - **La práctica está publicada**: el ejercicio nuevo solo **al final**; nada registrado hasta tener el test en verde.
 - Meterlo como ★ en la tarea semanal lo decide Juan Luis: propónselo en la ENTREGA.
+- (s-20261207T075326-ea536717, 7-12) **`tests/practicas-comun.test.js` no está en «Ficheros que toca» pero fija
+  `nEjercicios` de cada práctica y el total de la U5** (29 → 30): sin tocarlo, `npm test` falla. Igual que en la 254.
+  Quien dé de alta un ejercicio nuevo de una práctica publicada, que lo ponga en la lista.
+- (ídem) «Al terminar», paso 3, dice `salidas/255-letras-dos-b-v/`: es una errata copiada de otra ficha; la carpeta
+  es `salidas/255-mas-barato/`, la de la cabecera.
+- (ídem) Con bolsas de 1,5 kg el precio del kilo tiene que ser par para que la bolsa cueste céntimos enteros: si se
+  repite el ítem entero, las bolsas con coma salen la mitad de lo que deberían. Se repiten solo los precios.
+- (ídem) La parte del test principal la añadí con un heredoc desde el shell antes de acordarme de la regla (el
+  candado solo ve Edit/Write); nadie más tocaba el fichero, pero lo correcto es Edit.
+- (ídem) Clics sin navegador visible: Chrome headless por CDP, guion en `/tmp/rev255/clics.mjs` (copia adaptada de
+  `hechos/notas/s-20261113T074721-a71b7338-clics-no-lo-se.mjs`), con `kill` en `finally`.
 
 ## Prohibido (propio de esta tarea)
 

@@ -12,6 +12,10 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-07T08:15Z por s-20261207T075326-ea536717 al cerrar la 255 (LISTA: `multiplica-divide-decimales`, ejercicio 7, «¿qué sale más barato?», commit d8bccef3; npm test 2994/2994; clics headless 375/1200): **retoque de su fila, la foto y el registro**, no regeneración completa (hay otras sesiones en el árbol).
+
+Actualizado 2026-12-07T07:53Z por s-20261207T075326-ea536717 al reclamar la 255 (`multiplica-divide-decimales`, ejercicio 7, «¿qué sale más barato?»): **retoque de su fila**, no regeneración completa (hay otras sesiones en el árbol).
+
 Actualizado 2026-12-07T07:49Z por s-20261207T073308-fbca26be al cerrar la 254 (LISTA, relevo de s-20261207T005244-6e3af077: fraccion-de, ejercicio 5 «del resto», commit 4fcdcbec; npm test 2986/2986; clics pendientes; con la copia cf9099a9 del guion): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-02T14:54Z por s-20261202T104554-137cf098 al cerrar la 232 (LISTA: cinco tareas de la U7 en el panel, ids 29-33, con un «a elegir» de gramática u ortografía cada una; y, con el sí de Juan Luis, la 28 de la U6 con «a, ha, ah»; sin commit de código; con la copia cf9099a9 del guion): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -388,13 +392,13 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 252 | Diagnóstico: qué faltas de ortografía, gramática y puntuación cometen de verdad los alumnos (registro de fallos de las prácticas de ortografía y correos de alumnos desde el 23-10), sin nombres; y qué le falta a la sección para cubrirlas | tareas/tarea-252-diagnostico-faltas.md | ninguna (independiente de 245-251; si llega antes que la 247 o las publicaciones, la usan) · Disparo: MANUAL (sesión atendida) · **Sin plazo**; es más útil cua… | 1 h | ALTO | — | reparto-practicas-u2/salidas/252-diagnostico-faltas/ | LISTA | terminada 17:16Z (1-dic) |
 | 253 | Ejercicios 5 y 6 de «Ortografía: las letras» (`ortografia-letras`, id 65): «a, ha, ah» (frase con hueco y tres botones) y «Dos veces b o v», las palabras más comunes con dos b, dos v o una de cada (vivir, beber, volver, verbo, bravo), con los dos huecos a la vez y los botones b / v debajo de cada uno | tareas/tarea-253-letras-dos-b-v.md | **245 LISTA** (lee su ENTREGA: la pieza `montarHuecos`) · **no en paralelo con nada que toque `catalogo.js`** ni `practicas/ortografia-letras/` (mira los recla… | 1 h 10 min | ALTO | — | reparto-practicas-u2/salidas/253-letras-dos-b-v/ | LISTA | terminada 19:57Z (1-dic) · commit 6c91bfd |
 | 254 | Ejercicio 5 de «La fracción de una cantidad» (`fraccion-de`, 51): «del resto», hacia delante y hacia atrás (U4-3A-03, 3A-04) | tareas/tarea-254-fraccion-del-resto.md | ninguna · no en paralelo con nada que toque `practicas/fraccion-de/` ni `catalogo.js` · plazo lun 11-1 | 50 min | ALTO | — | reparto-practicas-u2/salidas/254-fraccion-del-resto/ | LISTA | terminada 07:49Z (7-dic) · commit 4fcdcbe |
-| 255 | Ejercicio 7 de «Multiplica y divide decimales» (`multiplica-divide-decimales`, 60): «¿Qué sale más barato?» (U5-2A-02, 2A-03) | tareas/tarea-255-mas-barato.md | ninguna · no en paralelo con nada que toque esa práctica ni `catalogo.js` · plazo lun 25-1 | 50 min | ALTO | — | reparto-practicas-u2/salidas/255-mas-barato/ | PENDIENTE | — |
+| 255 | Ejercicio 7 de «Multiplica y divide decimales» (`multiplica-divide-decimales`, 60): «¿Qué sale más barato?» (U5-2A-02, 2A-03) | tareas/tarea-255-mas-barato.md | ninguna · no en paralelo con nada que toque esa práctica ni `catalogo.js` · plazo lun 25-1 | 50 min | ALTO | — | reparto-practicas-u2/salidas/255-mas-barato/ | LISTA | terminada 08:15Z (7-dic) · commit d8bccef3 |
 | 256 | Acertijos: filtro de unidad por la dirección (`acertijos/#unidad=N`) | tareas/tarea-256-acertijos-por-unidad.md | ninguna · no en paralelo con nada que toque `acertijos/` | 25 min | MEDIO | — | reparto-practicas-u2/salidas/256-acertijos-por-unidad/ | LISTA | terminada 00:56Z (7-dic) · commit 1e47804 |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-07 07:49Z**: nada EN CURSO. LIBRE: la 255 (ALTO; `multiplica-divide-decimales`, ejercicio 7, «¿qué sale más barato?», plazo lun 25-1). LISTAS el 7-12: la 256 (acertijos por unidad) y la 254 (`fraccion-de`, ejercicio 5 «del resto», relevo; clics pendientes; propone a Juan Luis el ★ en la tarea semanal de la U4, semana 3). Las demás, LISTAS (255 en total).
+**Foto a 2026-12-07T08:15Z**: nada EN CURSO del reparto y nada LIBRE. LISTAS el 7-12: la 255 (`multiplica-divide-decimales`, ejercicio 7, «¿qué sale más barato?», commit d8bccef3; clics headless hechos; propone a Juan Luis el ★ en la tarea semanal de la U5, semana 2, y U5-1A-03 en `registro.js`), la 256 (acertijos por unidad) y la 254 (`fraccion-de`, ejercicio 5 «del resto»; clics pendientes; propone el ★ en la U4, semana 3). Las demás, LISTAS (256 en total).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -415,12 +419,13 @@ Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las ficha
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (494), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (495), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 255 · 2026-12-07 08:15 · s-20261207T075326-ea536717 · d8bccef3 · practicas/multiplica-divide-decimales/{logica,practica,textos}.js, tests (2 propios + practicas-comun), catalogo.js, docs… · ~21 min (estimada 50)
 LISTA · tarea 254 · 2026-12-07 07:49 · s-20261207T073308-fbca26be · 4fcdcbec · docs/practicas-unidad4.md (+7/-2), practicas/_comun/catalogo.js (+1/-1), practi… · ~17 min de esta sesión (la anterior, ~20 min hast…
 LISTA · tarea 256 · 2026-12-07 00:56 · s-20261207T005235-7d90aaf7 · 1e478041 · acertijos/logica.js (+5), acertijos/pagina.js (+20/-4), tests/acertijos-pagina.… · ~10 min (estimada 25)
 LISTA · tarea 232 · 2026-12-02 14:54 · s-20261202T104554-137cf098 · — · — · de 10:45:54Z a 14:54Z de reloj, casi todo esperan…
