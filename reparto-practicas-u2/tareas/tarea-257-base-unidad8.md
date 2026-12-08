@@ -155,6 +155,11 @@ ves una nuclear que cabría bien en una práctica existente como ejercicio extra
 - Un polígono regular no tiene vértices enteros (salvo el cuadrado): sus datos son `{ n, radio, giro }` y lo exacto es `n`; no intentes comprobar sus lados con enteros.
 - Los rótulos que se pisan son el fallo más probable de una figura girada: coloca cada rótulo hacia fuera de la figura (en la bisectriz exterior del vértice o en la normal del lado) y que el test mida la distancia mínima entre cajas de texto.
 - Duración real de la 211 en la U7: 34 min de 1 h 30 min, con un subagente que leyó las fichas en paralelo. Esta base es mayor por las figuras (cada una con su validación y su texto alternativo): la estimación sube a 2 h.
+- (257, 8-12) **Duración real: 1 h 54 min**, con un subagente que resumió las fichas 258-270. Las fichas pedían 35 errores típicos y tres figuras (cuadrilátero por ángulos, cuadrado partido, polígono generado) que esta ficha no listaba: en una base nueva, **lee antes lo que piden las prácticas** y cuenta con ello.
+- (257) En JS, `o.rotulo ?? true` convierte `rotulo: null` en `true`: para «sin rótulo» hay que mirar `'rotulo' in o`. El test no lo vio; la hoja de muestra, sí.
+- (257) **Un nombre de opción no puede servir para dos cosas**: `ancho` era el número de cuadros de la cuadrícula y el ancho máximo en px, y las cuadrículas salían de 12 px. El de px es `anchoMax`.
+- (257) **Chrome headless sí funcionó** esta vez (sin servidor: una página estática con los SVG dentro, en el scratchpad; `--window-size` no baja de unos 500 px, así que para mirar a 375 px se pone el `body` a 351 px). Mirar la hoja encontró seis fallos de dibujo que los tests no veían (marcas que se pisan, rótulos pegados a un lado, elementos del círculo amontonados): **las figuras se miran, no basta con medirlas**.
+- (257) En `paralelasYSecante`, `cuadrilatero` y las demás, las rayitas de lados iguales van en el centro del lado y las flechas de paralelas a un tercio: si se cambia una, que no vuelvan a coincidir.
 
 ## Prohibido (propio de esta tarea)
 
