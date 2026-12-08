@@ -1,0 +1,15 @@
+/* «Clasifica el ángulo»: cinco casillas fijas (2 + 3 a 375 px, una fila en ancho), el número grande y los ángulos tocables. */
+.elecciones--cinco { grid-template-columns: repeat(6, 1fr); gap: .4rem; }
+.elecciones--cinco .eleccion { grid-column: span 2; font-size: 1rem; padding: .5rem .25rem; min-height: 56px; }
+.elecciones--cinco .eleccion:nth-child(n+4) { grid-column: span 3; }
+@media (min-width: 620px) {
+  .elecciones--cinco { grid-template-columns: repeat(5, 1fr); }
+  .elecciones--cinco .eleccion, .elecciones--cinco .eleccion:nth-child(n+4) { grid-column: span 1; }
+}
+.angulo-numero { font-size: 2.6rem; font-weight: 700; text-align: center; margin: .5rem 0 1rem; }
+.angulo-figura { margin: .25rem auto 1rem; max-width: 280px; }
+.elecciones--angulos .eleccion { min-height: 44px; padding: .4rem; }
+.opcion-angulo { display: flex; flex-direction: column; align-items: center; gap: .25rem; }
+.letra-angulo { font-weight: 700; font-size: 1.1rem; }
+.angulos-fila { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+@media (min-width: 620px) { .angulos-fila { grid-template-columns: repeat(4, 1fr); } }
