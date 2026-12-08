@@ -1425,3 +1425,13 @@ Las tareas de Classroom de cada semana las programa la tarea 50 del reparto de l
 precondiciones que no están en `hechos/` de aquí (la tarea 04, las hojas y los exámenes de la U8, «Juan Luis delante») están en
 el diccionario `EXTERNO` de `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py`: quien vea que una ha cambiado, copia
 ese fichero con su sid y la pone al día.
+
+## Alta del 8-12: tarea 279, el tiempo por ejercicio (por encargo de Juan Luis)
+
+Juan Luis preguntó el 8-12 si se puede medir cuánto tardan los alumnos en los ejercicios de la app y cuáles llevan mucho más o mucho
+menos tiempo que el resto (una familia le había dicho que hay muchas tareas). Hoy no se puede: el progreso guarda aciertos y fallos,
+pero ninguna hora por respuesta. Contestó «sí» a añadirlo. La 279 (ALTO, 2 h 30 min, sin plazo, toca `base.js`, `contador.js`,
+`nube.js`, `informe-actividad.mjs` y sus tests) añade a cada ejercicio `seg`, los segundos de trabajo activo hasta terminarlo (tope por
+respuesta, sin contar la página oculta ni las repeticiones), guardado con las escrituras que ya hay, y una opción `--tiempos` en el
+informe que da la mediana por ejercicio y por tarea y señala los ejercicios y los alumnos fuera de rango. Solo mide desde que se
+publique. Puede ir en paralelo con las 259-270 (ficheros distintos).
