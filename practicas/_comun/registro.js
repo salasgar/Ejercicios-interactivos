@@ -40,9 +40,10 @@ export const VERSION = 1;
  * las de la unidad 5, como en el §7 de docs/practicas-unidad5.md (tarea 122, fichas 123-129 e
  * inventario aprobado el 3-11), las de la unidad 6, como en el §7 de docs/practicas-unidad6.md
  * (tarea 144, fichas 145-155 e inventario PROPUESTO el 6-11, sin F0: la 156 los comprueba antes de
- * publicar), y las de la unidad 7, como en el §7 de docs/practicas-unidad7.md (tarea 211, fichas
- * 212-226 e inventario PROPUESTO el 19-11, sin F0: la 227 los comprueba antes de publicar). En el
- * orden del inventario.
+ * publicar), las de la unidad 7, como en el §7 de docs/practicas-unidad7.md (tarea 211, fichas
+ * 212-226 e inventario PROPUESTO el 19-11, sin F0: la 227 los comprueba antes de publicar), y las de la
+ * unidad 8, como en el §7 de docs/practicas-unidad8.md (tarea 257, fichas 258-270 e inventario aprobado
+ * con la F0 del 7-12). En el orden del inventario.
  */
 export const DESTREZAS = {
   arbol: ['U2-2B-02', 'U2-2C-08', 'U2-2C-09', 'U2-2C-11', 'U2-2C-13'],
@@ -125,6 +126,20 @@ export const DESTREZAS = {
   'tanto-por-ciento': ['U7-3A-01', 'U7-3C-02', 'U7-3C-04', 'U7-3C-05'],
   'tres-escrituras': ['U7-3C-01', 'U7-3C-02', 'U7-3C-14'],
   unidades: ['U7-1C-12', 'U7-4C-03', 'U7-4C-04', 'U7-4C-05', 'U7-4C-06', 'U7-4C-07', 'U7-4C-08', 'U7-4C-10'],
+  // Unidad 8
+  'angulo-que-falta': ['U8-1C-07', 'U8-1C-08', 'U8-1C-13'],
+  'clasifica-angulo': ['U8-1C-04'],
+  'cuenta-ejes': ['U8-6C-03'],
+  'elementos-circunferencia': ['U8-5C-01'],
+  errores8: ['U8-1C-07', 'U8-1C-08', 'U8-1C-11', 'U8-2C-02', 'U8-2C-05', 'U8-2C-07', 'U8-2A-03', 'U8-3C-02', 'U8-3C-06', 'U8-4C-14', 'U8-5C-02'],
+  'hipotenusa-o-cateto': ['U8-3C-01', 'U8-3A-03'],
+  leelo8: ['U8-1B-01', 'U8-1B-02', 'U8-2B-01', 'U8-3B-01', 'U8-4B-01', 'U8-4B-02', 'U8-5B-01', 'U8-6B-01'],
+  'nombra-poligono': ['U8-4C-01'],
+  'nombre-mas-preciso': ['U8-4C-12', 'U8-4A-01'],
+  'perimetro-o-area': ['U8-2A-03'],
+  'pitagoras-figura': ['U8-3C-02', 'U8-3C-06', 'U8-3C-07'],
+  'que-movimiento': ['U8-5C-11', 'U8-5C-12'],
+  'unidades-superficie': ['U8-2C-02', 'U8-2C-03'],
 };
 
 // --- Qué se guarda -------------------------------------------------------------------

@@ -182,6 +182,43 @@ export const BLOQUES = [
     titulo: { es: 'Para toda la unidad · Errores y vocabulario', en: 'For the whole unit · Mistakes and vocabulary' },
     slugs: ['errores7', 'leelo7'],
   },
+  // Unidad 8 (PU2, tarea 257): cada práctica sale en su bloque cuando su tarea de publicación la publica (271-276).
+  // «Semana N» es el paquete N; la semana 2 empieza el martes 4-5 (el lunes 3-5 es festivo).
+  {
+    unidad: 8,
+    titulo: { es: 'Semana 1 · Ángulos y perímetros', en: 'Week 1 · Angles and perimeters' },
+    slugs: ['clasifica-angulo', 'angulo-que-falta'],
+  },
+  {
+    unidad: 8,
+    titulo: { es: 'Semana 2 · Áreas y unidades de superficie', en: 'Week 2 · Areas and units of area' },
+    slugs: ['unidades-superficie', 'perimetro-o-area'],
+  },
+  {
+    unidad: 8,
+    titulo: { es: 'Semana 3 · Teorema de Pitágoras', en: 'Week 3 · Pythagoras’ theorem' },
+    slugs: ['hipotenusa-o-cateto', 'pitagoras-figura'],
+  },
+  {
+    unidad: 8,
+    titulo: { es: 'Semana 4 · Polígonos, triángulos y cuadriláteros', en: 'Week 4 · Polygons, triangles and quadrilaterals' },
+    slugs: ['nombra-poligono', 'nombre-mas-preciso'],
+  },
+  {
+    unidad: 8,
+    titulo: { es: 'Semana 5 · Círculo, semejanza y movimientos', en: 'Week 5 · Circles, similarity and transformations' },
+    slugs: ['elementos-circunferencia', 'que-movimiento'],
+  },
+  {
+    unidad: 8,
+    titulo: { es: 'Semana 6 · Simetría, frisos y mosaicos', en: 'Week 6 · Symmetry, friezes and tessellations' },
+    slugs: ['cuenta-ejes'],
+  },
+  {
+    unidad: 8,
+    titulo: { es: 'Para toda la unidad · Errores y vocabulario', en: 'For the whole unit · Mistakes and vocabulary' },
+    slugs: ['errores8', 'leelo8'],
+  },
 ];
 const OTRAS = { es: 'Otras', en: 'Others' };
 
@@ -282,6 +319,20 @@ export const DESCRIPCION = {
   'problemas-proporcion': { es: 'Problemas de toda la unidad: qué tipo de problema es, velocidad, tiempo y distancia, cambio de moneda, la mejor oferta y si la respuesta tiene sentido.', en: 'Problems from the whole unit: what kind of problem it is, speed, time and distance, changing money, the best buy and whether the answer makes sense.' },
   errores7: { es: 'Resoluciones de la unidad 7 con un paso mal: dónde está el error, qué error es y cómo se corrige.', en: 'Worked solutions from unit 7 with one wrong step: where the mistake is, what the mistake is and how to fix it.' },
   leelo7: { es: 'El vocabulario de la proporcionalidad y los porcentajes en inglés: la palabra, lee razones, porcentajes y escalas, entiende la consigna y completa la frase.', en: 'Proportion and percentage vocabulary in English: learn the words, read ratios, percentages and scales, understand the instruction and fill in the sentence.' },
+  // Unidad 8 (tarea 257), sacadas de las fichas 258-270.
+  'clasifica-angulo': { es: 'Agudo, recto, obtuso, llano o completo: clasifica el ángulo por su medida y en la figura, aunque esté girado, y elige el que se pide.', en: 'Acute, right, obtuse, straight or full turn: classify the angle by its size and in the picture, even when it is turned, and pick the one asked for.' },
+  'angulo-que-falta': { es: 'Halla el ángulo que falta entre dos rectas que se cortan, en un triángulo, sobre una recta y entre dos paralelas.', en: 'Find the missing angle between two crossing lines, in a triangle, on a straight line and between two parallel lines.' },
+  'unidades-superficie': { es: 'Cambia de unidad de superficie de cien en cien, pasa a hectáreas y al revés, y decide qué superficie es mayor.', en: 'Convert units of area in steps of a hundred, change to and from hectares, and decide which area is bigger.' },
+  'perimetro-o-area': { es: 'Decide si un problema pide el perímetro, que es el borde, o el área, que es lo de dentro, y calcula los dos con su unidad.', en: 'Decide whether a problem asks for the perimeter, the edge, or the area, the inside, and work out both with their units.' },
+  'hipotenusa-o-cateto': { es: 'Señala la hipotenusa en cualquier posición, decide si se suma o se resta y elige el planteamiento de un problema de Pitágoras.', en: 'Find the hypotenuse in any position, decide whether to add or subtract and pick the set-up for a Pythagoras problem.' },
+  'pitagoras-figura': { es: 'Calcula con el teorema de Pitágoras la hipotenusa, un cateto y la diagonal de un rectángulo, sin calculadora.', en: 'Use Pythagoras’ theorem to work out the hypotenuse, a leg and the diagonal of a rectangle, without a calculator.' },
+  'nombra-poligono': { es: 'Del triángulo al decágono: nombra el polígono por sus lados, aunque sea irregular o cóncavo, y elige el que se pide.', en: 'From the triangle to the decagon: name the polygon by its sides, even if it is irregular or concave, and pick the one asked for.' },
+  'nombre-mas-preciso': { es: 'Cuadrado, rectángulo, rombo o romboide: el nombre más preciso por las marcas, las propiedades y todos los nombres que le valen.', en: 'Square, rectangle, rhombus or rhomboid: the most precise name from the marks, the properties, and all the names that fit.' },
+  'elementos-circunferencia': { es: 'Centro, radio, diámetro, cuerda y arco: reconoce lo resaltado, distingue circunferencia de círculo y elige en la figura.', en: 'Centre, radius, diameter, chord and arc: recognise what is highlighted, tell a circle’s edge from its inside and pick it in the picture.' },
+  'que-movimiento': { es: 'Traslación, giro o simetría: qué movimiento lleva una figura a otra en la cuadrícula, cuál es la imagen y cómo se describe.', en: 'Translation, rotation or reflection: which transformation takes one shape to another on the grid, which is the image and how to describe it.' },
+  'cuenta-ejes': { es: 'Cuenta los ejes de simetría de cuadriláteros, triángulos, polígonos regulares y letras, y decide si una recta es un eje.', en: 'Count the lines of symmetry of quadrilaterals, triangles, regular polygons and letters, and decide whether a line is a line of symmetry.' },
+  errores8: { es: 'Resoluciones de la unidad 8 con un paso mal: quién se ha equivocado, qué error es y cómo se corrige.', en: 'Worked solutions from unit 8 with one wrong step: who got it wrong, what the mistake is and how to fix it.' },
+  leelo8: { es: 'El vocabulario de la geometría en inglés: la palabra, lee ángulos, medidas y fórmulas, entiende la consigna y completa la frase.', en: 'Geometry vocabulary in English: learn the words, read angles, measurements and formulas, understand the instruction and fill in the sentence.' },
   // La sección «Ortografía» (tarea 134): las prácticas van solo en español; la descripción, en los dos idiomas.
   ortografia: { es: 'Lo que más se escribe mal: a o ha, e o he, echo o hecho, porque o por qué, las comas, los signos ¿ ¡ y las tildes de qué, cómo, tú, él…', en: 'The most common slips in Spanish: a or ha, e or he, echo or hecho, porque or por qué, commas, ¿ ¡ and the accents on qué, cómo, tú, él…' },
   'ortografia-tildes': { es: 'La sílaba tónica, cuándo lleva tilde una palabra, diptongos e hiatos, y las palabras de Matemáticas.', en: 'The stressed syllable, when a word takes an accent, diphthongs and hiatus, and maths words.' },

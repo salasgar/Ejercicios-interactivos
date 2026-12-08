@@ -163,6 +163,21 @@ export const CATALOGO = [
   { id: 96, slug: 'problemas-proporcion', ruta: 'problemas-proporcion/', unidad: 7, nombre: { es: 'Problemas de toda la unidad', en: 'Mixed problems' }, nEjercicios: 5, disponible: true },
   { id: 97, slug: 'errores7', ruta: 'errores7/', unidad: 7, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 3, disponible: true },
   { id: 98, slug: 'leelo7', ruta: 'leelo7/', unidad: 7, nombre: { es: 'Léelo en inglés', en: 'Say it in English' }, nEjercicios: 4, disponible: true },
+  // Unidad 8, Geometry (PU2, tareas 258-270; filas puestas por la 257 el 2026-12-08, con un esqueleto en cada
+  // carpeta). Cada una pone su `disponible: true` cuando la publique su tarea de publicación (271-276).
+  { id: 103, slug: 'clasifica-angulo', ruta: 'clasifica-angulo/', unidad: 8, nombre: { es: 'Clasifica el ángulo', en: 'Classify the angle' }, nEjercicios: 3, disponible: false },
+  { id: 104, slug: 'angulo-que-falta', ruta: 'angulo-que-falta/', unidad: 8, nombre: { es: 'El ángulo que falta', en: 'The missing angle' }, nEjercicios: 4, disponible: false },
+  { id: 105, slug: 'unidades-superficie', ruta: 'unidades-superficie/', unidad: 8, nombre: { es: 'Unidades de superficie', en: 'Units of area' }, nEjercicios: 4, disponible: false },
+  { id: 106, slug: 'perimetro-o-area', ruta: 'perimetro-o-area/', unidad: 8, nombre: { es: '¿Perímetro o área?', en: 'Perimeter or area?' }, nEjercicios: 3, disponible: false },
+  { id: 107, slug: 'hipotenusa-o-cateto', ruta: 'hipotenusa-o-cateto/', unidad: 8, nombre: { es: '¿Hipotenusa o cateto?', en: 'Hypotenuse or leg?' }, nEjercicios: 3, disponible: false },
+  { id: 108, slug: 'pitagoras-figura', ruta: 'pitagoras-figura/', unidad: 8, nombre: { es: 'Pitágoras en la figura', en: 'Pythagoras in the shape' }, nEjercicios: 4, disponible: false },
+  { id: 109, slug: 'nombra-poligono', ruta: 'nombra-poligono/', unidad: 8, nombre: { es: 'Nombra el polígono', en: 'Name the polygon' }, nEjercicios: 3, disponible: false },
+  { id: 110, slug: 'nombre-mas-preciso', ruta: 'nombre-mas-preciso/', unidad: 8, nombre: { es: 'El nombre más preciso', en: 'The most precise name' }, nEjercicios: 4, disponible: false },
+  { id: 111, slug: 'elementos-circunferencia', ruta: 'elementos-circunferencia/', unidad: 8, nombre: { es: 'Elementos de la circunferencia', en: 'Parts of a circle' }, nEjercicios: 3, disponible: false },
+  { id: 112, slug: 'que-movimiento', ruta: 'que-movimiento/', unidad: 8, nombre: { es: '¿Qué movimiento es?', en: 'Which transformation?' }, nEjercicios: 3, disponible: false },
+  { id: 113, slug: 'cuenta-ejes', ruta: 'cuenta-ejes/', unidad: 8, nombre: { es: 'Cuenta los ejes', en: 'Count the lines of symmetry' }, nEjercicios: 3, disponible: false },
+  { id: 114, slug: 'errores8', ruta: 'errores8/', unidad: 8, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 3, disponible: false },
+  { id: 115, slug: 'leelo8', ruta: 'leelo8/', unidad: 8, nombre: { es: 'Léelo en inglés', en: 'Say it in English' }, nEjercicios: 4, disponible: false },
   // La plantilla es el ejemplo del contrato: funciona, pero no sale en la portada.
   { id: 31, slug: 'plantilla', ruta: 'plantilla/', unidad: null, nombre: { es: 'Práctica de plantilla', en: 'Template practice' }, nEjercicios: 2, disponible: true },
 ];
@@ -173,7 +188,7 @@ export const ID_PLANTILLA = 31;
 /**
  * Las unidades del curso. `desde` ('AAAA-MM-DD') es el día en que la portada
  * pasa a tenerla por unidad actual. Las fechas de la 1 y la 2 son de relleno
- * (importan las de las unidades 3 a 7: el 16-11, el 14-12, el 18-1, el 1-2 y el 1-3 la portada cambia sola). Una
+ * (importan las de las unidades 3 a 8: el 16-11, el 14-12, el 18-1, el 1-2, el 1-3 y el 26-4 la portada cambia sola). Una
  * unidad sin prácticas ni tareas publicadas no sale.
  */
 export const UNIDADES = [
@@ -184,6 +199,7 @@ export const UNIDADES = [
   { n: 5, desde: '2027-01-18', titulo: { es: 'Números decimales', en: 'Decimals' } },
   { n: 6, desde: '2027-02-01', titulo: { es: 'Álgebra', en: 'Algebra' } },
   { n: 7, desde: '2027-03-01', titulo: { es: 'Proporcionalidad y porcentajes', en: 'Proportionality and percentages' } },
+  { n: 8, desde: '2027-04-26', titulo: { es: 'Geometría', en: 'Geometry' } },
 ];
 
 /**

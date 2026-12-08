@@ -511,3 +511,13 @@ test('proporción: el banco de contextos, con su cota, completo en los dos idiom
   assert.throws(() => P.contexto('no-existe'), /No hay contexto/);
   assert.ok(P.NOMBRES.length >= 10 && new Set(P.NOMBRES).size === P.NOMBRES.length);
 });
+
+test('proporción: la hectárea (U8, tarea 257) es el hm² exacto, fuera de la escalera', () => {
+  assert.ok(P.mismoValor(c(1, 'ha'), c(10000, 'm²')) && P.mismoValor(c(1, 'ha'), c(1, 'hm²')));
+  assert.ok(!P.mismoValor(c(1, 'ha'), c(100, 'm²')));
+  assert.equal(es(P.deTexto('2,5 ha')), `2,5${N}ha`);
+  assert.ok(P.mismoValor(P.deTexto('3 hectáreas'), c(30000, 'm²')));
+  assert.equal(es(P.cambiarUnidad(c('2,5', 'ha'), 'm²').resultado), `25${T}000${N}m²`);
+  assert.equal(es(P.cambiarUnidad(c(4500, 'm²'), 'ha').resultado), `0,45${N}ha`);
+  assert.ok(!P.ESCALERAS.superficie.includes('ha'));
+});

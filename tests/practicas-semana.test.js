@@ -206,7 +206,7 @@ test('estadoPlazo: repaso, obligatoria y obligatoria para ti, con los días de r
 });
 
 test('unidades: la actual es la última cuyo desde ha llegado, y todas las filas del catálogo tienen la suya', () => {
-  assert.deepEqual(UNIDADES.map(u => u.n), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(UNIDADES.map(u => u.n), [1, 2, 3, 4, 5, 6, 7, 8]);
   assert.equal(unidadActual('2026-10-15'), 2);
   assert.equal(unidadActual('2026-11-15'), 2);
   assert.equal(unidadActual('2026-11-16'), 3);
@@ -217,6 +217,8 @@ test('unidades: la actual es la última cuyo desde ha llegado, y todas las filas
   assert.equal(unidadActual('2027-02-01'), 6);
   assert.equal(unidadActual('2027-02-28'), 6);
   assert.equal(unidadActual('2027-03-01'), 7);
+  assert.equal(unidadActual('2027-04-25'), 7);
+  assert.equal(unidadActual('2027-04-26'), 8);
   assert.equal(unidadActual('2026-09-01'), 1, 'antes del curso: la primera');
   for (const u of UNIDADES) assert.ok(u.titulo.es && u.titulo.en && /^\d{4}-\d{2}-\d{2}$/.test(u.desde));
   assert.deepEqual(CATALOGO.filter(p => p.id <= 15).map(p => p.unidad), Array(16).fill(2));
@@ -647,7 +649,7 @@ test('portada: tareas de la unidad actual, de la más nueva a la más antigua; l
 
 test('portada: los bloques de la unidad 2 se conservan y la unidad 1 va en una lista sin subtítulos', async () => {
   const { bloquesPublicados, BLOQUES } = await import('../practicas/portada.js');
-  assert.ok(BLOQUES.every(b => b.unidad >= 2 && b.unidad <= 7), 'ya no hay bloque «Repaso de la unidad 1»');
+  assert.ok(BLOQUES.every(b => b.unidad >= 2 && b.unidad <= 8), 'ya no hay bloque «Repaso de la unidad 1»');
   assert.deepEqual(BLOQUES.filter(b => b.unidad === 2).map(b => b.slugs), [
     ['semaforo', 'rectangulos', 'recta'], ['criba', 'arbol', 'divisiones', 'fabrica', 'factorizaciones'],
     ['venn', 'imposibles', 'por-primos'], ['clasificador', 'reloj', 'baldosas', 'errores'], ['leelo', 'divisores'],
@@ -817,6 +819,37 @@ test('portada: los seis bloques de la unidad 7 (tarea 211), con las quince prác
   const bloques = bloquesPublicados(publicadas, 7);
   assert.equal(bloques.length, 6);
   assert.deepEqual(bloques[2].practicas.map(p => p.slug), ['tres-escrituras', 'tanto-por-ciento', 'que-porcentaje', 'descuentos']);
+});
+
+test('portada: los siete bloques de la unidad 8 (tarea 257), con las trece prácticas, ninguna publicada todavía', async () => {
+  const { bloquesPublicados, BLOQUES, DESCRIPCION } = await import('../practicas/portada.js');
+  const u8 = BLOQUES.filter(b => b.unidad === 8);
+  assert.deepEqual(u8.map(b => b.titulo.es), [
+    'Semana 1 · Ángulos y perímetros', 'Semana 2 · Áreas y unidades de superficie', 'Semana 3 · Teorema de Pitágoras',
+    'Semana 4 · Polígonos, triángulos y cuadriláteros', 'Semana 5 · Círculo, semejanza y movimientos', 'Semana 6 · Simetría, frisos y mosaicos',
+    'Para toda la unidad · Errores y vocabulario',
+  ]);
+  assert.deepEqual(u8.map(b => b.slugs), [
+    ['clasifica-angulo', 'angulo-que-falta'], ['unidades-superficie', 'perimetro-o-area'], ['hipotenusa-o-cateto', 'pitagoras-figura'],
+    ['nombra-poligono', 'nombre-mas-preciso'], ['elementos-circunferencia', 'que-movimiento'], ['cuenta-ejes'], ['errores8', 'leelo8'],
+  ]);
+  const trece = CATALOGO.filter(p => p.unidad === 8);
+  assert.equal(trece.length, 13);
+  assert.deepEqual(trece.map(p => p.slug).sort(), u8.flatMap(b => b.slugs).sort());
+  for (const p of trece) {
+    const d = DESCRIPCION[p.slug];
+    assert.ok(d?.es && d?.en, p.slug);
+    assert.ok(!/-\d|×|\d\/\d|%|\^|²|\d\s*:\s*\d|trapezoid|∠/.test(d.es + d.en), `${p.slug}: el menos es −, el producto ·, ninguna fracción con barra, porcentaje, potencia, razón, trapezoid ni ∠`);
+  }
+  // Cada una se publica en su tarea de publicación (271-276): la portada enseña justo las publicadas.
+  assert.deepEqual(bloquesPublicados(CATALOGO, 8).flatMap(b => b.practicas.map(p => p.slug)).sort(),
+    CATALOGO.filter(p => p.unidad === 8 && p.disponible).map(p => p.slug).sort());
+  const sinPublicar = CATALOGO.map(p => (p.unidad === 8 ? { ...p, disponible: false } : p));
+  assert.deepEqual(bloquesPublicados(sinPublicar, 8), [], 'sin publicadas, la unidad 8 no enseña ninguna');
+  const publicadas = CATALOGO.map(p => (p.unidad === 8 ? { ...p, disponible: true } : p));
+  const bloques = bloquesPublicados(publicadas, 8);
+  assert.equal(bloques.length, 7);
+  assert.deepEqual(bloques[5].practicas.map(p => p.slug), ['cuenta-ejes']);
 });
 
 test('portada: se recuerda qué unidades plegables ha abierto el alumno', () => conAlmacen(() => {

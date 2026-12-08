@@ -1,0 +1,201 @@
+# Prácticas interactivas de la unidad 8 (`practicas/`)
+
+Empezado el 2026-12-08 por la tarea 257 del reparto PU2 (`reparto-practicas-u2/`), que deja la base de la unidad 8:
+el catálogo, la portada, los esqueletos, la pieza común `geometria.js` y la tabla de destrezas (§7). Los apartados 1-6 y
+8 los escriben las tareas de publicación (271-276), al revisar cada paquete, con el mismo espíritu que
+[practicas-unidad7.md](practicas-unidad7.md). La base común, el panel, los dos sistemas de códigos y los varios profesores
+son los de la unidad 2: están en [practicas-unidad2.md](practicas-unidad2.md), y aquí solo se cuenta lo que cambia.
+
+Son trece mini-aplicaciones para 1.º ESO bilingüe sobre la unidad 8, **Geometría** (ids 103-115 del catálogo, tareas
+258-270 de PU2; la portada las enseña por paquetes desde el lunes 26-4-2027), con una pieza común nueva en
+`practicas/_comun/`:
+
+- `geometria.js`: **toda figura de la app es un SVG generado desde los números del ítem**, con las mismas figuras, los
+  mismos parámetros y las mismas comprobaciones que `figuras_u8.py` en el papel (el contrato es
+  `8. Geometry/figuras/LISTA-DE-FIGURAS.md`, de la tarea 04 del reparto de la U8). Dos capas que no se mezclan: los datos
+  (enteros y `Fraccion`), con los que se comprueba y se compara todo, y el dibujo (coma flotante), que solo sirve para
+  pintar. Cada figura valida sus datos (lanza si no existe o si lo rotulado no coincide con lo dibujado), va a escala
+  (los ángulos a ±1°), lleva su texto alternativo, que describe lo que se ve y nunca la respuesta, y se lee a 375 px.
+  Trae además las comprobaciones exactas (el triángulo que existe, Pitágoras, **las ternas del acta**, la raíz exacta),
+  la clasificación (**inclusiva** en los cuadriláteros, con el nombre más preciso; **exclusiva** en los triángulos por
+  sus lados), los movimientos en cuadrícula con enteros y el tipo de movimiento por la orientación, **los ejes de
+  simetría calculados** (polígonos, regulares, letras de palo), **los errores típicos** (de donde salen los
+  distractores, cada uno con `null` cuando no sirve), la huella FNV-1a del caso normalizado por valor y por figura, y
+  **el banco de contextos con la cota del acta**. La API está en su cabecera y en la ENTREGA de la tarea 257.
+
+## 1. Qué ve el alumno
+
+Por escribir (tareas 271-276).
+
+## 2. Cómo lee el profesor los resultados
+
+Por escribir (tareas 271-276).
+
+## 3. La base común de la unidad 8
+
+Por escribir (tareas 271-276). Mientras tanto: la cabecera de `practicas/_comun/geometria.js` y la ENTREGA de la 257.
+
+## 4. El contrato de una práctica
+
+El de siempre ([practicas-unidad2.md](practicas-unidad2.md)). Lo nuevo: ninguna práctica dibuja por su cuenta; toda
+figura sale de `geometria.js`.
+
+## 5. Cómo se añade una práctica
+
+Por escribir (tareas 271-276).
+
+## 6. Las trece prácticas
+
+Por escribir (tareas 271-276).
+
+## 7. Qué práctica cubre qué destreza de la unidad 8
+
+Una fila por destreza de `inventario-unidad8.tsv` (88; **aprobado por Juan Luis en la tarea 02 del reparto de la U8,
+firma F0 del 2026-12-07**, acta `inventario-unidad8-revision.md`), con las prácticas que la trabajan según la ficha de
+cada tarea (258-270). «—» quiere decir que ninguna práctica la trabaja de forma expresa.
+`practicas/_comun/registro.js` (`DESTREZAS`) tiene que coincidir con esta tabla: lo comprueba
+`tests/practicas-registro.test.js`. De las 41 nucleares, 19 tienen práctica; las otras 22 son del papel por el punto r
+del acta (abajo).
+
+| Destreza | Sem. | Nuclear | Qué es | Prácticas |
+|---|---|---|---|---|
+| U8-1C-01 | 1 | no | Reconocer recta, semirrecta y segmento, y si dos rectas son paralelas, secantes o perpendiculares | — |
+| U8-1C-02 | 1 | no | Nombrar un ángulo por la letra de su vértice o por tres letras con la del vértice en medio | — |
+| U8-1C-03 | 1 | no | Medir un ángulo con el transportador, leyendo la escala que empieza en 0 sobre uno de sus lados | — |
+| U8-1C-04 | 1 | sí | Clasificar un ángulo por su amplitud: agudo, recto, obtuso, llano o completo | `clasifica-angulo` |
+| U8-1C-05 | 1 | no | Dibujar un ángulo de amplitud dada con el transportador | — |
+| U8-1C-06 | 1 | sí | Hallar el complementario y el suplementario de un ángulo | — |
+| U8-1C-07 | 1 | sí | Usar que los ángulos opuestos por el vértice son iguales y que dos ángulos que forman un llano suma… | `angulo-que-falta`, `errores8` |
+| U8-1C-08 | 1 | sí | Hallar el ángulo que falta en un triángulo con la suma de 180° | `angulo-que-falta`, `errores8` |
+| U8-1C-13 | 1 | no | Hallar ángulos entre dos rectas paralelas cortadas por una secante: los correspondientes y los alte… | `angulo-que-falta` |
+| U8-1A-01 | 1 | sí | Hallar varios ángulos de una figura encadenando relaciones: llano, opuestos por el vértice, suma de… | — |
+| U8-1C-10 | 1 | sí | Calcular el perímetro de un polígono sumando sus lados, también el del rectángulo y el cuadrado | — |
+| U8-1C-11 | 1 | sí | Calcular la longitud de una circunferencia con L = 2 · π · r o con el diámetro, con π ≈ 3,14 | `errores8` |
+| U8-1C-12 | 1 | no | Calcular el perímetro de un semicírculo y de una figura con un semicírculo | — |
+| U8-1A-02 | 1 | sí | Resolver problemas de perímetros con contexto (vallas, cintas, bordes), con un cambio de unidad de … | — |
+| U8-1A-03 | 1 | no | Contestar con una frase y la unidad, y decidir si el resultado es creíble | — |
+| U8-1B-01 | 1 | no | Usar en inglés el vocabulario de los ángulos y sus relaciones | `leelo8` |
+| U8-1B-02 | 1 | no | Leer y escribir en inglés perímetros y circunferencias | `leelo8` |
+| U8-2C-01 | 2 | no | Hallar el área de una figura en cuadrícula contando cuadrados enteros y medios | — |
+| U8-2C-02 | 2 | sí | Cambiar de unidad de superficie de 100 en 100 (m², dm², cm²) | `unidades-superficie`, `errores8` |
+| U8-2C-03 | 2 | no | Usar la hectárea: 1 ha = 10 000 m² | `unidades-superficie` |
+| U8-2C-04 | 2 | no | Reconocer y cambiar las unidades de superficie menos frecuentes (km², dam², mm²) | — |
+| U8-2C-05 | 2 | sí | Calcular el área del rectángulo y del cuadrado con su unidad al cuadrado | `errores8` |
+| U8-2C-06 | 2 | no | Calcular el área del paralelogramo con la base y su altura | — |
+| U8-2C-07 | 2 | sí | Calcular el área del triángulo con una base y su altura | `errores8` |
+| U8-2C-08 | 2 | sí | Calcular el área del rombo con sus diagonales | — |
+| U8-2C-09 | 2 | no | Saber que las diagonales del rombo se cortan en ángulo recto y en su punto medio | — |
+| U8-2C-10 | 2 | sí | Calcular el área del trapecio con sus dos bases y la altura | — |
+| U8-2C-11 | 2 | sí | Calcular el área del círculo con A = π · r², con π ≈ 3,14 | — |
+| U8-2C-12 | 2 | sí | Calcular el área de una figura compuesta sumando o restando áreas de rectángulos, triángulos y semi… | — |
+| U8-2C-13 | 2 | sí | Calcular el área y el perímetro de una figura de lados rectos en cuadrícula | — |
+| U8-2A-01 | 2 | sí | Resolver problemas de áreas con contexto: precio por metro cuadrado, baldosas, césped | — |
+| U8-2A-02 | 2 | no | Resolver problemas de superficies grandes pasando a hectáreas | — |
+| U8-2A-03 | 2 | sí | Decidir si un problema pide un perímetro (longitud) o un área (superficie) | `perimetro-o-area`, `errores8` |
+| U8-2B-01 | 2 | no | Leer y escribir en inglés áreas, unidades de superficie y fórmulas | `leelo8` |
+| U8-3C-01 | 3 | sí | Reconocer en un triángulo rectángulo los catetos y la hipotenusa | `hipotenusa-o-cateto` |
+| U8-3C-02 | 3 | sí | Hallar la hipotenusa con el teorema de Pitágoras | `pitagoras-figura`, `errores8` |
+| U8-3C-03 | 3 | no | Usar el teorema de Pitágoras con lados decimales que salen de una terna (por 0,1 o por 0,5) | — |
+| U8-3C-04 | 3 | no | Comprobar con el teorema de Pitágoras si un triángulo es rectángulo | — |
+| U8-3C-05 | 3 | no | Explicar el teorema de Pitágoras con las áreas de los cuadrados sobre los lados | — |
+| U8-3C-06 | 3 | sí | Hallar un cateto con el teorema de Pitágoras (restando) | `pitagoras-figura`, `errores8` |
+| U8-3C-07 | 3 | sí | Hallar la diagonal de un rectángulo con el teorema de Pitágoras | `pitagoras-figura` |
+| U8-3C-08 | 3 | no | Hallar el lado de un rombo con sus semidiagonales y el teorema de Pitágoras | — |
+| U8-3C-09 | 3 | no | Hallar la altura de un triángulo con dos lados iguales con el teorema de Pitágoras | — |
+| U8-3C-10 | 3 | no | Usar el teorema de Pitágoras en un trapecio rectángulo (lado oblicuo o altura) | — |
+| U8-3A-01 | 3 | sí | Hallar el área y el perímetro de una figura usando antes el teorema de Pitágoras | — |
+| U8-3A-02 | 3 | sí | Resolver problemas del teorema de Pitágoras con contexto (escaleras, rampas, distancias en línea re… | — |
+| U8-3A-03 | 3 | no | Elegir si en un problema se busca la hipotenusa o un cateto antes de calcular | `hipotenusa-o-cateto` |
+| U8-3A-04 | 3 | sí | Hallar el área y el perímetro de una figura en cuadrícula con un lado oblicuo | — |
+| U8-3B-01 | 3 | no | Usar en inglés el vocabulario del teorema de Pitágoras y leer la fórmula | `leelo8` |
+| U8-4C-01 | 4 | sí | Nombrar un polígono por su número de lados (hasta el decágono) | `nombra-poligono` |
+| U8-4C-02 | 4 | no | Reconocer los elementos de un polígono y contar sus diagonales dibujándolas | — |
+| U8-4C-03 | 4 | sí | Distinguir polígonos cóncavos y convexos, y regulares e irregulares | — |
+| U8-4C-04 | 4 | no | Calcular la suma de los ángulos de un polígono partiéndolo en triángulos, y el ángulo de un polígon… | — |
+| U8-4C-05 | 4 | no | Calcular el área de un polígono regular partiéndolo en triángulos isósceles iguales con el lado y l… | — |
+| U8-4C-06 | 4 | sí | Clasificar triángulos por sus lados: equilátero, isósceles y escaleno | — |
+| U8-4C-07 | 4 | sí | Clasificar triángulos por sus ángulos: acutángulo, rectángulo y obtusángulo | — |
+| U8-4C-08 | 4 | no | Decidir qué combinaciones de las dos clasificaciones de triángulos pueden existir | — |
+| U8-4C-09 | 4 | no | Comprobar si existe un triángulo con tres lados dados (desigualdad triangular) | — |
+| U8-4C-11 | 4 | sí | Clasificar cuadriláteros por sus lados paralelos: paralelogramos, trapecios y trapezoides | — |
+| U8-4C-12 | 4 | sí | Distinguir los paralelogramos (cuadrado, rectángulo, rombo, romboide) y dar el nombre más preciso | `nombre-mas-preciso` |
+| U8-4C-13 | 4 | no | Conocer las propiedades de las diagonales de los paralelogramos | — |
+| U8-4C-14 | 4 | no | Hallar el ángulo que falta en un cuadrilátero con la suma de 360° | `errores8` |
+| U8-4A-01 | 4 | sí | Reconocer y clasificar una figura dibujada en cualquier posición, por sus marcas y no por cómo está… | `nombre-mas-preciso` |
+| U8-4A-02 | 4 | no | Resolver problemas de perímetros con triángulos y cuadriláteros (el lado que falta) | — |
+| U8-4B-01 | 4 | no | Usar en inglés los nombres de los polígonos y de sus elementos | `leelo8` |
+| U8-4B-02 | 4 | sí | Completar en inglés frases que definen triángulos y cuadriláteros con su nombre | `leelo8` |
+| U8-5C-01 | 5 | sí | Reconocer los elementos de la circunferencia y el círculo: centro, radio, diámetro, cuerda y arco | `elementos-circunferencia` |
+| U8-5C-02 | 5 | no | Pasar del radio al diámetro y al revés | `errores8` |
+| U8-5C-03 | 5 | no | Decidir la posición de una recta y una circunferencia comparando la distancia al centro con el radio | — |
+| U8-5C-05 | 5 | sí | Reconocer figuras congruentes (misma forma y mismo tamaño), aunque estén giradas o dadas la vuelta | — |
+| U8-5C-06 | 5 | sí | Reconocer figuras semejantes: mismos ángulos y lados proporcionales (el doble, el triple, la mitad) | — |
+| U8-5C-07 | 5 | no | Ampliar o reducir una figura en cuadrícula (al doble, a la mitad) | — |
+| U8-5C-08 | 5 | no | Reconocer que un plano o una maqueta es una figura semejante a la real y hallar una medida real con… | — |
+| U8-5C-09 | 5 | sí | Trasladar una figura en cuadrícula un número de cuadros dado en horizontal y en vertical | — |
+| U8-5C-10 | 5 | no | Girar una figura 90° o 180° alrededor de un punto en cuadrícula, en el sentido dicho | — |
+| U8-5C-11 | 5 | sí | Reconocer qué movimiento (traslación, giro o simetría) lleva una figura a otra | `que-movimiento` |
+| U8-5C-12 | 5 | no | Describir con palabras una traslación (cuadros y dirección) o un giro (centro, ángulo y sentido) | `que-movimiento` |
+| U8-5A-01 | 5 | no | Resolver problemas con circunferencias y círculos usando sus elementos (vueltas de una rueda, pizza… | — |
+| U8-5B-01 | 5 | no | Seguir y dar en inglés instrucciones de movimientos, y nombrar los elementos de la circunferencia | `leelo8` |
+| U8-6C-01 | 6 | sí | Dibujar la figura simétrica de otra respecto de un eje vertical u horizontal en cuadrícula | — |
+| U8-6C-02 | 6 | no | Reconocer si dos figuras son simétricas respecto de un eje | — |
+| U8-6C-03 | 6 | sí | Contar los ejes de simetría de una figura, de un polígono regular o de una letra | `cuenta-ejes` |
+| U8-6C-04 | 6 | sí | Reconocer el movimiento que genera un friso (traslación, y además simetría o giro) | — |
+| U8-6C-05 | 6 | no | Decidir qué polígonos regulares teselan el plano y explicarlo con sus ángulos | — |
+| U8-6C-06 | 6 | no | Reconocer un mosaico: cubre el plano sin huecos ni piezas montadas | — |
+| U8-6C-07 | 6 | no | Continuar un friso en cuadrícula con un motivo dado | — |
+| U8-6A-01 | 6 | no | Reconocer simetrías y movimientos en objetos reales (señales, logotipos, azulejos) | — |
+| U8-6B-01 | 6 | no | Usar en inglés el vocabulario de la simetría, los frisos y los mosaicos | `leelo8` |
+
+### Lo que este reparto añade a las fichas
+
+Las fichas 258-270 citan sus destrezas por id; estas son las que la tabla les asigna sin que la ficha las nombre del todo:
+
+- `nombre-mas-preciso`: **U8-4A-01** (reconocer y clasificar una figura en cualquier posición, por sus marcas): es lo
+  que hace el ejercicio 1, «Por sus marcas», con los cuadriláteros girados (un tercio de los cuadrados a 45°).
+- `errores8`: las destrezas donde se comete cada error de sus plantillas (ficha 269): **U8-1C-07** (el contiguo por el
+  opuesto), **U8-1C-08** (restar de 360°), **U8-1C-11** (la longitud con el diámetro como radio), **U8-2C-02** (de 10 en
+  10), **U8-2C-05** (la unidad cambiada), **U8-2C-07** (olvidar el : 2), **U8-2A-03** (perímetro por área),
+  **U8-3C-02** y **U8-3C-06** (Pitágoras), **U8-4C-14** (el cuadrilátero con 180°) y **U8-5C-02** (radio y diámetro).
+- `leelo8`: las ocho de inglés (**U8-1B-01** a **U8-6B-01**).
+- `angulo-que-falta`: **U8-1C-13** (las paralelas) en el ejercicio 4 es propuesta de la coordinadora (el acta no lo
+  decidió); si Juan Luis lo quita, sale de la fila.
+- `que-movimiento`: **U8-5C-12** (describir el movimiento) en el ejercicio 3, también propuesta.
+
+### Destrezas de la unidad 8 sin práctica
+
+**Nucleares, del papel por el punto r del acta** («la app lleva las figuras simples y repetibles y los contextos de una
+sola figura; las figuras compuestas, Pitágoras de varios pasos y el dibujo en cuadrícula grande son del papel»; Juan Luis
+eligió por su nombre las once prácticas, y estas no están entre ellas):
+
+- **U8-1C-06** (complementario y suplementario) y **U8-1A-01** (encadenar relaciones de ángulos): cabrían en
+  `angulo-que-falta` (el 1A-01 es de varios pasos: papel).
+- **U8-1C-10** (perímetro sumando lados) y **U8-1A-02** (problemas de perímetros): `perimetro-o-area` los toca sin
+  nombrarlos (el perímetro del rectángulo); cabrían en su ejercicio 3.
+- **U8-2C-08**, **U8-2C-10**, **U8-2C-11** (áreas del rombo, del trapecio y del círculo, con su fórmula), **U8-2C-12**
+  (figuras compuestas), **U8-2C-13** (área y perímetro en cuadrícula) y **U8-2A-01** (problemas de áreas con precio):
+  papel (compuestas y cuadrícula grande, punto r). `geometria.js` ya trae `rombo`, `area` y los contextos con precio.
+- **U8-3A-01** (área y perímetro con Pitágoras antes), **U8-3A-02** (problemas de Pitágoras con contexto) y
+  **U8-3A-04** (cuadrícula con un lado oblicuo): varios pasos, papel. **U8-3A-02** cabría en `hipotenusa-o-cateto` 3
+  (que ya usa los contextos de Pitágoras), como ítem que además se calcula.
+- **U8-4C-03** (cóncavos y convexos, regulares e irregulares): `nombra-poligono` dibuja los tres tipos; cabría como
+  pregunta en su ejercicio 1.
+- **U8-4C-06** y **U8-4C-07** (clasificar triángulos por lados y por ángulos) y **U8-4C-11** (paralelogramos,
+  trapecios y trapezoides): cabrían en `nombre-mas-preciso` como ejercicio extra (la base trae `claseTrianguloPorLados`,
+  `claseTrianguloPorAngulos` y `clasesCuadrilatero` con los trapecios).
+- **U8-5C-05** y **U8-5C-06** (congruentes y semejantes): la base trae `relacion`; papel por ahora.
+- **U8-5C-09** (trasladar) y **U8-6C-01** (la simétrica respecto de un eje): DIBUJAR, `tipo_test = no`: papel.
+- **U8-6C-04** (el movimiento que genera un friso): papel (la base no dibuja frisos).
+
+**No nucleares sin práctica**: U8-1C-01, U8-1C-02, U8-1C-03, U8-1C-05, U8-1C-12, U8-1A-03, U8-2C-01, U8-2C-04, U8-2C-06,
+U8-2C-09, U8-2A-02, U8-3C-03, U8-3C-04, U8-3C-05, U8-3C-08, U8-3C-09, U8-3C-10, U8-4C-02, U8-4C-04, U8-4C-05, U8-4C-08,
+U8-4C-09, U8-4C-13, U8-4A-02, U8-5C-03, U8-5C-07, U8-5C-08, U8-5C-10, U8-5A-01, U8-6C-02, U8-6C-05, U8-6C-06, U8-6C-07 y
+U8-6A-01. Las que cabrían sin cambiar el número de ejercicios: **U8-2A-02** (superficies grandes en hectáreas) en
+`unidades-superficie` 3, con los contextos `finca-ha` y `parque-m2`; **U8-3C-03** (Pitágoras con decimales de una terna)
+ya sale en `pitagoras-figura` 4 (las ternas por 0,1 y 0,5); **U8-5C-02** (radio y diámetro) en
+`elementos-circunferencia` 1; **U8-6C-02** (¿son simétricas?) en `que-movimiento` 1.
+
+## 8. Dónde está lo demás
+
+Por escribir (tareas 271-276).

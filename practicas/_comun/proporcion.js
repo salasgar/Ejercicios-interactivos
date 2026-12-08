@@ -167,6 +167,8 @@ export const UNIDADES_MEDIDA = Object.freeze({
   mL: U('mL', 'capacidad', fraccion(1, 1000), ['mililitro', 'mililitros'], ['millilitre', 'millilitres']),
   'km²': U('km²', 'superficie', 1000000, ['kilómetro cuadrado', 'kilómetros cuadrados'], ['square kilometre', 'square kilometres']),
   'hm²': U('hm²', 'superficie', 10000, ['hectómetro cuadrado', 'hectómetros cuadrados'], ['square hectometre', 'square hectometres']),
+  // La hectárea (U8, tarea 257): sinónimo exacto del hm², fuera de la escalera (1 ha = 10 000 m²).
+  ha: U('ha', 'superficie', 10000, ['hectárea', 'hectáreas'], ['hectare', 'hectares']),
   'dam²': U('dam²', 'superficie', 100, ['decámetro cuadrado', 'decámetros cuadrados'], ['square decametre', 'square decametres']),
   'm²': U('m²', 'superficie', 1, ['metro cuadrado', 'metros cuadrados'], ['square metre', 'square metres']),
   'dm²': U('dm²', 'superficie', fraccion(1, 100), ['decímetro cuadrado', 'decímetros cuadrados'], ['square decimetre', 'square decimetres']),
@@ -224,6 +226,7 @@ const ALIAS = (() => {
   pon('€/L', 'euros/l', '€/litro', 'euros el litro', '€ el litro', 'eur/l');
   pon('€/h', 'euros/h', '€/hora', 'euros la hora', '€ la hora', 'eur/h');
   for (const m of ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm']) pon(`${m}²`, `${m}2`, `${m}^2`);
+  pon('ha', 'hectarea', 'hectareas', 'hectares');
   return a;
 })();
 
