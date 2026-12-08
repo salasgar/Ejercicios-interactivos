@@ -354,3 +354,7 @@ Heredadas de las fichas de la U6 y la U7 de las que sale esta (las de la app, lo
 - (U7, 214 y 218) En zsh, `git commit -- $VARIABLE` no separa palabras: las rutas, en la propia línea. **Un fichero nuevo (un `reserva.js`) no entra en `git commit -- rutas` si no se ha hecho antes `git add -- rutas`** (la publicación de Pages estuvo siete horas en rojo por uno).
 - (U7, 214 y 218) `aTexto` escribe las unidades con espacio duro, y `\s` en JS casa con él: normaliza los blancos antes de un `includes`, y para distinguir `75 %` de `75%` mira el texto sin normalizar.
 - (U7, 215) Si esta ficha da un nombre de error o de función y la base trae otro para lo mismo, **manda la base** (su ENTREGA): usa sus ids y dilo en la terminada.
+- (258) 86° no vale en `anguloValido`: la frontera cercana es 85. 90°, 180° y 360° son la única medida de su clase, así que los casos de la hoja con esas medidas no se pueden apartar; solo se aparta el resto (75, 160, 25, 100).
+- (258) El `alt` que genera `geometria.angulo` dice «con la marca de ángulo recto» y el rótulo: en los ejercicios sin valor, pásale `alt` propio y neutro, o regala la respuesta a un lector de pantalla.
+- (258) La regla de «No lo sé» pide que la explicación acabe en «La respuesta es …»; al reutilizarla en el feedback del fallo, antepón solo «No es X.». El test de ayuda no debe prohibir `\d°` en el ejercicio sin valor: la regla de las clases cita 90° y 180°.
+- (258) Retocar código con `python3` se salta la regla de editar solo con Edit/Write; en macOS, `sed -i` sin sufijo falla.
