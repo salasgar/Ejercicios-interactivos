@@ -91,6 +91,15 @@ y una de «escribe la factorización» no cuestan lo mismo: el número de respue
 - Las tareas 259-270 de la U8 escriben prácticas nuevas que usan `base.js`: tu cambio no debe pedirles nada. Si una práctica llama
   a la API de otra forma (`api.sumar`, `intentoFallido`…), comprueba que también mide.
 
+- **Vistas al hacerla (9-12, s-20261209T002155-efd5be4c)**: (1) poner `seg: 0` en `ejercicioNuevo` haría que todo progreso
+  viejo cargado (`{ ...nuevo, ...guardado }`) saliera con `seg: 0` y distinto del de la nube: una escritura de más por alumno y
+  práctica al entrar, y «no medido» indistinguible de 0. Por eso `seg` se crea en la primera respuesta de un ejercicio sin
+  empezar (`medible`). (2) Con `?probar=1` no se guarda nada: para ver `seg` en el navegador, entrar con un código de prueba y
+  bloquear `*googleapis.com*` (CDP `Network.setBlockedURLs`): la app sigue «sin red» y guarda solo en `localStorage`. La
+  pantalla tarda unos 10 s en pasar de «Cargando…» con la red bloqueada. (3) En `semaforo`, tocar un número solo lo marca: la
+  respuesta es «Comprobar». (4) Un test de la 205 buscaba la línea literal `actual.sesion = sumar(…)`.
+- **Duración real**: unos 16 min de sesión para 2 h 30 min estimadas.
+
 ## Al terminar
 
 1. Los tests de tus ficheros en verde y `npm test` sin fallos en tus ficheros.

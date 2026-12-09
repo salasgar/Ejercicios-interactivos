@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-09T00:37Z por s-20261209T002155-efd5be4c al cerrar la 279 (LISTA: tiempo activo por ejercicio, seg, tope 180 s, y --tiempos en el informe; commit c84dbfa8; npm test 3056/3056; clics headless con Firestore bloqueado; datos desde el 9-12): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-09T00:24Z por s-20261207T005244-6e3af077 al dar de alta la 280 (destrezas de fraccion-de 5 y multiplica-divide-decimales 7 en registro.js y en los docs de la U4 y la U5; por encargo de Juan Luis del 9-12): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-09T00:22Z por s-20261209T002155-efd5be4c al reclamar la 279 (tiempo activo por ejercicio y --tiempos en el informe): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -33,8 +35,6 @@ Actualizado 2026-12-07T07:53Z por s-20261207T075326-ea536717 al reclamar la 255 
 Actualizado 2026-12-07T07:49Z por s-20261207T073308-fbca26be al cerrar la 254 (LISTA, relevo de s-20261207T005244-6e3af077: fraccion-de, ejercicio 5 «del resto», commit 4fcdcbec; npm test 2986/2986; clics pendientes; con la copia cf9099a9 del guion): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-02T14:54Z por s-20261202T104554-137cf098 al cerrar la 232 (LISTA: cinco tareas de la U7 en el panel, ids 29-33, con un «a elegir» de gramática u ortografía cada una; y, con el sí de Juan Luis, la 28 de la U6 con «a, ha, ah»; sin commit de código; con la copia cf9099a9 del guion): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-02T10:47Z por s-20261202T104554-137cf098 al reclamar la 232 (montar en el panel las cinco tareas de la U7, con Juan Luis delante; 227-231 LISTAS; con la copia cf9099a9 del guion): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -412,13 +412,13 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 276 | Revisión a mano (con clics) y publicación de las prácticas del paquete 6 de la unidad 8 (`cuenta-ejes`), con la propuesta de la tarea semanal del lun 31-5 | tareas/tarea-276-publicar-u8-semana6.md | 268 LISTA · la hoja 6 y el examen 6 (tareas 13 y 31) LISTOS en el reparto de la U8 (para el cotejo de casos) y los finales del bloque B (tareas 39-42) · no en… | 1 h 15 min | ALTO | 277 (si Juan Luis está delante) | reparto-practicas-u2/salidas/276-publicar-u8-semana6/ | BLOQUEADA | espera a 268; la hoja 6, el examen 6 y los finales de la U8 aún no existen (tareas 13, 31 y 39; 7-12) |
 | 277 | Montar en el panel de la app las seis tareas semanales de la unidad 8, con Juan Luis delante (Claude en Chrome) | tareas/tarea-277-tareas-u8-panel.md | **271 LISTA** para la primera tarea (y 272-276 para las siguientes: las propuestas dependen de qué prácticas quedan publicadas; se puede montar por paquetes y… | 1 h | ALTO | la publicación que acabe de cerrar (271-276), en la misma sesión, si… | reparto-practicas-u2/salidas/277-tareas-u8-panel/ | BLOQUEADA | espera a 271; Juan Luis delante, con la 271 LISTA para la primera tarea |
 | 278 | Generadores de geometría de la app principal (`angulos.js`, `perimetros_areas.js`, `poligonos_triangulos.js`, `teorema_pitagoras.js`) al día con el inventario de la U8 (`items`, distractores = errores típicos, ninguna opción con el mismo valor ni verdadera por inclusión, aritmética exacta, cada contexto con su cota) | tareas/tarea-278-generadores-geometria.md | F0 del reparto de la U8 firmada (lo está desde el 7-12-2026: ids definitivos y acta) · no en paralelo con otra tarea que toque esos cuatro ficheros · Disparo:… | 1 h 30 min | MEDIO | — | reparto-practicas-u2/salidas/278-generadores-geometria/ | PENDIENTE | — · F0 del reparto de la U8 firmada el 7-12 |
-| 279 | Medir cuánto tardan los alumnos en cada ejercicio (tiempo activo, guardado con el progreso) y sacarlo en el informe | tareas/tarea-279-tiempo-por-ejercicio.md | ningún reclamo vivo sobre los «Ficheros que toca» (a 8-12 no había ninguno EN CURSO; las 259-270 de la U8 trabajan en sus carpetas y en `catalogo.js`/`registro… | 2 h 30 min | ALTO (toca el núcleo de la app de los alumnos, `base.js` y la fusión de `nube.js`: un error aquí pierde progreso y es caro de detectar) | — | reparto-practicas-u2/salidas/279-tiempo-por-ejercicio/ | EN CURSO | s-20261209T002155-efd5be4c · caduca 05:21:55Z (9-dic) |
+| 279 | Medir cuánto tardan los alumnos en cada ejercicio (tiempo activo, guardado con el progreso) y sacarlo en el informe | tareas/tarea-279-tiempo-por-ejercicio.md | ningún reclamo vivo sobre los «Ficheros que toca» (a 8-12 no había ninguno EN CURSO; las 259-270 de la U8 trabajan en sus carpetas y en `catalogo.js`/`registro… | 2 h 30 min | ALTO (toca el núcleo de la app de los alumnos, `base.js` y la fusión de `nube.js`: un error aquí pierde progreso y es caro de detectar) | — | reparto-practicas-u2/salidas/279-tiempo-por-ejercicio/ | LISTA | terminada 00:37Z (9-dic) · commit c84dbfa |
 | 280 | Destrezas de los ejercicios nuevos de la 254 y la 255 en `registro.js` y en los docs de la U4 y la U5 | tareas/tarea-280-destrezas-254-255.md | 254 y 255 LISTAS (lo están desde el 7-12) · ningún reclamo vivo de otra tarea que toque `practicas/_comun/registro.js`, `docs/practicas-unidad4.md` o `docs/pra… | 30 min | MEDIO | — | reparto-practicas-u2/salidas/280-destrezas-254-255/ | PENDIENTE | — |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-09 00:24Z**: BLOQUEADA 7 (271, 272, 273, 274, 275, 276, 277) · EN CURSO 1 (279) · LISTA 258 · PENDIENTE 14 (259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 278, 280).
+**Foto a 2026-12-09 00:37Z**: BLOQUEADA 7 (271, 272, 273, 274, 275, 276, 277) · LISTA 259 · PENDIENTE 14 (259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 278, 280).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -452,12 +452,13 @@ Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las ficha
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (497), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (498), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 279 · 2026-12-09 00:37 · s-20261209T002155-efd5be4c · c84dbfa8 · practicas/_comun/{base.js,contador.js,nube.js}, herramientas/informe-actividad.… · de 00:22Z a ~00:38Z (unos 16 min) para 2 h 30 min…
 LISTA · tarea 258 · 2026-12-08 01:12 · s-20261208T010441-ae7b821d · 94236b79 · practicas/clasifica-angulo/{index.html,practica.js,logica.js,textos.js,estilos.… · de 01:04Z a ~01:15Z (unos 11 min) para 45 estimad…
 LISTA · tarea 257 · 2026-12-08 00:57 · s-20261207T230325-f8d5d042 · d9d7520a · docs/practicas-unidad8.md | 201 +++ · de 23:03Z (7-dic) a 00:57Z (8-dic), unas 3 h para…
 LISTA · tarea 255 · 2026-12-07 08:14 · s-20261207T075326-ea536717 · d8bccef3 · docs/practicas-unidad5.md (+1/-1), practicas/_comun/catalogo.js (+1/-1), practi… · de 07:53:26Z a 08:14:44Z (estimada 50 min)
