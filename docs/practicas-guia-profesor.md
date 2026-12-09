@@ -122,6 +122,18 @@ la portada o una tarea) ya lleva su código y no tiene que escribir nada.
 - En la **nube** (Firebase, de Google; el centro autorizó usarla): los códigos, el número de
   lista, lo que hace cada alumno en las prácticas (aciertos, fallos y lo que tecleó al fallar) y
   tus tareas. **Ningún nombre legible**: tu lista va cifrada con tu contraseña.
+- **El tiempo de cada ejercicio** (desde el 9-12-2026): con lo demás se guarda cuántos segundos
+  ha trabajado el alumno en cada ejercicio hasta terminarlo. Cuenta el tiempo con la página a la
+  vista entre una respuesta y la siguiente (también leer la introducción, el feedback y las
+  explicaciones del «No lo sé»), con un **tope de 3 minutos por respuesta**: si deja la pestaña
+  abierta y se va, no suma más. **No cuenta** el tiempo con la pestaña oculta o en otra
+  aplicación del móvil, el del menú, ni lo que haga **después de terminar** el ejercicio
+  (repetirlo para practicar). Los reinicios por quedarse sin vidas sí cuentan. Lo hecho **antes
+  del 9-12-2026 no se midió**: esos ejercicios salen «sin tiempo», no con 0, y uno que se
+  empezó antes y se termina después tampoco se mide. De momento solo lo saca el informe de
+  Juan Luis (`herramientas/informe-actividad.mjs --tiempos`: mediana por ejercicio y por tarea,
+  los ejercicios que tardan más del doble o menos de la mitad que el resto, y los alumnos que
+  tardan más del doble); en el panel todavía no se ve.
 - En **tu navegador**: tu lista sin cifrar y lo ya leído de la nube, para no volver a pedirlo.
 - **Nadie más ve tus alumnos ni sus resultados**: ni los demás profesores ni Juan Luis desde su
   panel. Juan Luis es el dueño del proyecto de Firebase y desde su consola podría ver códigos y

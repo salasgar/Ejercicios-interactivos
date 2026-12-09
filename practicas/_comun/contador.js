@@ -1,4 +1,4 @@
-// Contador de un ejercicio: puntos, vidas y racha. Y las fechas.
+// Contador de un ejercicio: puntos, vidas y racha. Y el tiempo y las fechas.
 //
 // Modelo (decisión de Juan Luis del 2026-10-08, antes de que ningún alumno
 // usara las prácticas; sustituye al «10 aciertos, +2 por fallo, tope 20»):
@@ -125,6 +125,70 @@ export function migrarProgreso(ej, { objetivo = OBJETIVO, vidas = VIDAS } = {}) 
   if (ej.puntos === undefined) return { ...ejercicioNuevo(objetivo, vidas), fallos: ej.fallos ?? 0 };
   if (ej.objetivo === objetivo && ej.vidas <= vidas) return ej;
   return { ...ej, objetivo, puntos: Math.min(ej.puntos, objetivo - 1), vidas: Math.min(ej.vidas, vidas) };
+}
+
+// --- Tiempo (tarea 279, 2026-12-09) -----------------------------------------
+//
+// `seg`: segundos de trabajo activo en un ejercicio hasta terminarlo. Cada
+// respuesta (también un intento fallido, una suma de golpe y un «No lo sé»)
+// suma el tiempo con la página a la vista desde la respuesta anterior (o desde
+// que se abrió el ejercicio), con un tope de TOPE_SEG por respuesta: quien deja
+// la pestaña abierta y se va no suma media hora. Leer la introducción, el
+// feedback y la explicación de la ayuda entra en la respuesta siguiente.
+// No se mide lo que se hace después de terminar (repeticiones) ni un ejercicio
+// que se empezó sin medir (antes de la tarea 279): sin `seg` es «no medido»,
+// que no es lo mismo que 0. Por eso `ejercicioNuevo` no lo lleva: se crea en la
+// primera respuesta de un ejercicio sin empezar (`medible`, `sumarSeg`).
+
+/** Tope de segundos por respuesta (ver ENTREGA de la tarea 279: por qué 180 y no 120). */
+export const TOPE_SEG = 180;
+
+const n0 = x => (Number.isFinite(x) ? x : 0);
+
+/** ¿Hay algo hecho en el ejercicio? (terminado, una respuesta, un reinicio o una ayuda). */
+export const empezado = ej => Boolean(ej?.terminado) || n0(ej?.aciertos) + n0(ej?.fallos) + n0(ej?.reinicios) + n0(ej?.ayudas) > 0;
+
+/**
+ * ¿Se mide el tiempo de este ejercicio? Sí si ya se está midiendo (`seg` es un
+ * número) o si está sin empezar; no si está terminado o si se empezó antes de
+ * medir (contaría solo una parte, como si fuera el total).
+ */
+export const medible = ej => !ej?.terminado && (Number.isFinite(ej?.seg) || !empezado(ej));
+
+/** El ejercicio con `s` segundos más en `seg` (el de entrada no se toca). */
+export const sumarSeg = (ej, s) => ({ ...ej, seg: n0(ej.seg) + Math.max(0, Math.round(n0(s))) });
+
+/**
+ * Cronómetro de trabajo activo. `marcar()` devuelve los segundos (redondeados,
+ * con el tope) desde la marca anterior, sin contar el tiempo con la página
+ * oculta, y vuelve a empezar. Parado (`parar`, o recién creado) no cuenta nada;
+ * `arrancar(oculta)` empieza de cero. `ahora` es inyectable para los tests.
+ */
+export function crearCronometro({ ahora = () => Date.now(), tope = TOPE_SEG } = {}) {
+  let enMarcha = false;
+  let oculta = false;
+  let acumulado = 0;   // ms a la vista ya contados desde la última marca
+  let desde = 0;       // desde cuándo corre el tramo a la vista en curso
+  const tramo = () => (enMarcha && !oculta ? Math.max(0, ahora() - desde) : 0);
+  return {
+    arrancar(estaOculta = false) { enMarcha = true; oculta = Boolean(estaOculta); acumulado = 0; desde = ahora(); },
+    parar() { enMarcha = false; acumulado = 0; },
+    /** La página se oculta (`true`) o vuelve a verse (`false`). */
+    visibilidad(estaOculta) {
+      const o = Boolean(estaOculta);
+      if (o === oculta) return;
+      acumulado += tramo();
+      oculta = o;
+      desde = ahora();
+    },
+    marcar() {
+      if (!enMarcha) return 0;
+      const ms = acumulado + tramo();
+      acumulado = 0;
+      desde = ahora();
+      return Math.min(tope, Math.round(ms / 1000));
+    },
+  };
 }
 
 // --- Fechas -----------------------------------------------------------------

@@ -18,7 +18,7 @@
 //
 // Uso:
 //   node herramientas/informe-actividad.mjs --espacio <uid> [--alumnos 51 | --codigos <CSV>]
-//        [--grupos "1.º A:1-29,E1CB:30-46,E1DB:47-51"] [--tarea N] [--horas 24] [--json]
+//        [--grupos "1.º A:1-29,E1CB:30-46,E1DB:47-51"] [--tarea N] [--horas 24] [--tiempos] [--json]
 //
 //   --espacio  uid del profesor (obligatorio)
 //   --alumnos  (Juan Luis, desde su paso al sistema nuevo) sus códigos de siempre 1..N
@@ -32,6 +32,12 @@
 //              (o sin ninguno), el JSON es el resumen de siempre.
 //   --horas    ventana de «actividad reciente» (desde hace tantas horas)
 //   --grupos   nombre:desde-hasta por grupo, con los números de lista
+//   --tiempos  (tarea 279) añade a cada informe el tiempo de trabajo activo (`seg`): por ejercicio,
+//              cuántos lo han terminado con tiempo medido, la mediana y el percentil 75; la mediana
+//              de la tarea entera; los ejercicios que tardan más del doble o menos de la mitad que la
+//              mediana de los ejercicios de la tarea (⬆/⬇), y los alumnos (por número) con más del
+//              doble de la mediana de la tarea. Solo hay datos desde el 9-12-2026 (TIEMPOS_DESDE).
+//              Con --json, en `resumen.tiempos` (segundos). No lee nada más de Firestore.
 //   --json     además del informe, el resumen completo en JSON (última línea)
 //   --cache    lee a través de la caché local (herramientas/cache-lecturas.mjs, fuera del
 //              repo, en ~/.claude/cache/firestore-practicas/): la primera vez todo; después
@@ -52,7 +58,7 @@ import { codigoAlumno } from '../practicas/_comun/codigos.js';
 import { TAREAS, tareaPorId, PUNTOS_POR_EJERCICIO, estadoTarea, estadoPlazo, diaDeFecha, configDeJSON } from '../practicas/_comun/tareas.js';
 import { idDocumentoPractica, idDocumentoTarea, leerConfig, leerAsignacionRest, coleccionEspacio, motivoDeFallo } from '../practicas/_comun/nube.js';
 import { firebaseConfig } from '../src/config.js';
-import { diaDe, fechaDeDia } from '../practicas/_comun/contador.js';
+import { diaDe, fechaDeDia, TOPE_SEG } from '../practicas/_comun/contador.js';
 
 // --- Umbrales de las alertas (se pueden ajustar) --------------------------------
 
@@ -326,6 +332,111 @@ export function formatear(r, { tarea, ahora = Date.now(), horas = 24, motivo = n
   return L.join('\n');
 }
 
+// --- Tiempo por ejercicio (tarea 279, `--tiempos`) -------------------------------------
+//
+// Desde la tarea 279 la app guarda en cada ejercicio `seg`: los segundos de trabajo activo
+// hasta terminarlo (tope de TOPE_SEG por respuesta, sin la pestaña oculta, sin las
+// repeticiones; ver contador.js). Un ejercicio sin `seg`, o terminado con `seg` 0, es «no
+// medido» (hecho antes de publicar la medida) y no entra en ninguna cuenta.
+
+/** Desde qué día hay datos de `seg` (el de la publicación de la tarea 279). */
+export const TIEMPOS_DESDE = '2026-12-09';
+
+/** Percentil `p` (0-1) de una lista de números, con interpolación lineal (el de las hojas de cálculo); null si está vacía. */
+export function percentil(valores, p) {
+  const v = valores.filter(Number.isFinite).sort((a, b) => a - b);
+  if (!v.length) return null;
+  const pos = (v.length - 1) * p;
+  const i = Math.floor(pos);
+  return i + 1 < v.length ? v[i] + (v[i + 1] - v[i]) * (pos - i) : v[i];
+}
+export const mediana = valores => percentil(valores, 0.5);
+
+/** Los segundos medidos de un ejercicio terminado, o null (sin terminar, sin `seg` o con `seg` 0: no medido). */
+export const segMedido = e => (e && typeof e === 'object' && e.terminado && Number.isFinite(e.seg) && e.seg > 0 ? e.seg : null);
+
+/**
+ * El tiempo de una tarea, con los mismos documentos y la misma lista que `agregar`.
+ *   ejercicios  por ejercicio: cuántos lo han terminado con tiempo medido (`medidos`), la mediana y
+ *               el percentil 75 en segundos (null sin datos), y `fuera`: 'mas' | 'menos' | null.
+ *   referencia  la mediana de las medianas de los ejercicios (sin el reto) con datos suficientes:
+ *               un ejercicio está `fuera` si su mediana pasa del doble o no llega a la mitad de ella.
+ *   tarea       la mediana del tiempo de la tarea de quien la ha completado con todo medido. El tiempo
+ *               de un alumno es la suma de sus ★ más nElegir veces la media de los de elegir que ha
+ *               terminado (quien hace más de los que pide la tarea no sale más lento por eso).
+ *   lentos      los alumnos con más del doble de esa mediana: [{ numero, codigo, grupo, seg }].
+ * Hacen falta `umbrales.minimoIntentos` medidos para opinar (señalar un ejercicio o un alumno).
+ */
+export function tiemposDeTarea({ docs, tarea, alumnos, lista = null, grupos = [], asignaciones = null, umbrales = UMBRALES, factor = 2 }) {
+  const alumnosDe = sinAlumnosDePrueba(lista ?? listaDeSiempre(alumnos));
+  const ejercicios = ejerciciosDe(tarea);
+  const porEjercicio = ejercicios.map(() => []);
+  const porAlumno = [];
+  for (const { numero, codigo } of alumnosDe) {
+    if (tarea.asignada && !asignaciones?.get(codigo)?.tareas?.includes(tarea.id)) continue;
+    const ej = ejercicios.map(e => docs.get(claveDocumento(tarea, e.slug, codigo))?.ej?.[e.n - 1]);
+    ej.forEach((x, k) => { const s = segMedido(x); if (s !== null) porEjercicio[k].push(s); });
+    const estrella = ej.filter((_, k) => ejercicios[k].estrella);
+    const elegidos = ej.filter((x, k) => !ejercicios[k].estrella && !ejercicios[k].reto && x?.terminado);
+    const completa = estrella.every(x => x?.terminado) && elegidos.length >= tarea.nElegir;
+    const medida = completa && estrella.every(x => segMedido(x) !== null) && elegidos.every(x => segMedido(x) !== null);
+    if (!medida) continue;
+    const segElegir = elegidos.length ? elegidos.reduce((a, x) => a + x.seg, 0) / elegidos.length : 0;
+    const seg = Math.round(estrella.reduce((a, x) => a + x.seg, 0) + tarea.nElegir * segElegir);
+    porAlumno.push({ numero, codigo, grupo: numero ? grupoDe(numero, grupos) : '?', seg });
+  }
+  const filas = ejercicios.map((e, k) => ({
+    slug: e.slug, n: e.n, estrella: e.estrella, reto: e.reto,
+    medidos: porEjercicio[k].length, mediana: mediana(porEjercicio[k]), p75: percentil(porEjercicio[k], 0.75), fuera: null,
+  }));
+  const conDatos = filas.filter(f => f.medidos >= umbrales.minimoIntentos);
+  const referencia = mediana(conDatos.filter(f => !f.reto).map(f => f.mediana));
+  if (referencia !== null) {
+    for (const f of conDatos) f.fuera = f.mediana > factor * referencia ? 'mas' : f.mediana < referencia / factor ? 'menos' : null;
+  }
+  const medianaTarea = mediana(porAlumno.map(a => a.seg));
+  const lentos = medianaTarea !== null && porAlumno.length >= umbrales.minimoIntentos
+    ? porAlumno.filter(a => a.seg > factor * medianaTarea).sort((a, b) => b.seg - a.seg) : [];
+  return { ejercicios: filas, referencia, tarea: { completas: porAlumno.length, mediana: medianaTarea }, lentos, factor };
+}
+
+/** Segundos → «4,1 min» (o «—» sin dato). */
+export const minutos = s => (Number.isFinite(s) ? `${(s / 60).toFixed(1).replace('.', ',')} min` : '—');
+
+/** La sección «Tiempo» del informe, en Markdown. */
+export function formatearTiempos(t, { desde = TIEMPOS_DESDE } = {}) {
+  const L = [];
+  const nombre = e => `${e.slug} ej. ${e.n}${e.estrella ? ' ★' : e.reto ? ' (reto)' : ''}`;
+  L.push('## Tiempo (trabajo activo hasta terminar cada ejercicio)');
+  L.push(`Solo cuenta lo hecho desde el ${desde}: lo de antes no se midió. Tope de ${TOPE_SEG} s por respuesta, sin la pestaña oculta ni las repeticiones.`);
+  L.push('');
+  L.push('| Ejercicio | Terminan con tiempo | Mediana | P75 |');
+  L.push('|---|---|---|---|');
+  for (const e of t.ejercicios) {
+    const marca = e.fuera === 'mas' ? ' ⬆' : e.fuera === 'menos' ? ' ⬇' : '';
+    L.push(`| ${nombre(e)}${marca} | ${e.medidos} | ${minutos(e.mediana)} | ${minutos(e.p75)} |`);
+  }
+  L.push('');
+  L.push(t.tarea.mediana === null
+    ? '- Tarea entera: nadie la ha completado todavía con todo medido.'
+    : `- Tarea entera: mediana **${minutos(t.tarea.mediana)}** (${t.tarea.completas} alumnos con la tarea completa y medida).`);
+  if (t.referencia !== null) {
+    const mas = t.ejercicios.filter(e => e.fuera === 'mas').map(e => `${nombre(e)} (${minutos(e.mediana)})`);
+    const menos = t.ejercicios.filter(e => e.fuera === 'menos').map(e => `${nombre(e)} (${minutos(e.mediana)})`);
+    L.push(`- Mediana de los ejercicios: ${minutos(t.referencia)}. ` + (mas.length || menos.length
+      ? `Fuera de rango (más del doble o menos de la mitad): ${[...mas.map(x => `⬆ ${x}`), ...menos.map(x => `⬇ ${x}`)].join('; ')}.`
+      : 'Ninguno tarda más del doble ni menos de la mitad.'));
+  } else {
+    L.push('- Aún no hay ejercicios con datos suficientes para compararlos.');
+  }
+  if (t.lentos.length) {
+    L.push(`- Alumnos con más del doble de la mediana de la tarea (pueden necesitar ayuda): ${t.lentos.map(a => `${a.numero ?? a.codigo} (${a.grupo}, ${minutos(a.seg)})`).join(', ')}.`);
+  } else if (t.tarea.mediana !== null) {
+    L.push('- Ningún alumno pasa del doble de la mediana de la tarea' + (t.tarea.completas < UMBRALES.minimoIntentos ? ' (aún son pocos para comparar).' : '.'));
+  }
+  return L.join('\n');
+}
+
 // --- Datos del espacio de un profesor (varios profesores, tarea 68) -----------------
 //
 // Los mismos cálculos de arriba sirven a la pestaña «Hoy» del panel (en el navegador)
@@ -564,7 +675,7 @@ export function leerIdsTareas(texto) {
  * [{ tarea, motivo, resumen, texto }], en el orden pedido. `ids` null: la vigente.
  * Lanza si un id no es de una tarea del espacio.
  */
-export function informesDeTareas({ tareas, ids = null, docs, asignaciones, listaFija = [], horas = 24, grupos = [], ahora = Date.now(), fuente = null }) {
+export function informesDeTareas({ tareas, ids = null, docs, asignaciones, listaFija = [], horas = 24, grupos = [], ahora = Date.now(), fuente = null, tiempos = false }) {
   const elegidas = ids === null ? [tareaVigente(fechaMadrid(ahora), tareas)] : ids.map(id => ({ tarea: tareaPorId(id, tareas), motivo: null, id }));
   const falta = elegidas.find(e => !e.tarea);
   if (falta) throw new Error(falta.id === undefined ? 'Ese espacio no tiene ninguna tarea' : `Ese espacio no tiene la tarea ${falta.id}`);
@@ -572,7 +683,12 @@ export function informesDeTareas({ tareas, ids = null, docs, asignaciones, lista
   return elegidas.map(({ tarea, motivo }) => {
     const lista = listaCompleta ? listaFija : listaDeDocumentos(docs, tarea.asignada ? asignaciones : null);
     const resumen = agregar({ docs, tarea, lista, listaCompleta, desde: ahora - horas * 3600 * 1000, grupos, asignaciones, ahora });
-    return { tarea, motivo, resumen, texto: formatear(resumen, { tarea, ahora, horas, motivo, fuente }) };
+    const texto = formatear(resumen, { tarea, ahora, horas, motivo, fuente });
+    if (!tiempos) return { tarea, motivo, resumen, texto };
+    // --tiempos (tarea 279): la sección de tiempo, antes de la línea de la fuente; y en el JSON, `resumen.tiempos`.
+    resumen.tiempos = tiemposDeTarea({ docs, tarea, lista, grupos, asignaciones });
+    const corte = texto.lastIndexOf('\n_Fuente:');
+    return { tarea, motivo, resumen, texto: `${texto.slice(0, corte)}\n${formatearTiempos(resumen.tiempos)}\n${texto.slice(corte)}` };
   });
 }
 
@@ -614,7 +730,7 @@ async function mainEspacio(uid) {
   // `--alumnos N` (sin CSV): los códigos de siempre 1..N, los del espacio de Juan Luis (tarea 70).
   const alumnos = Number(argumento('alumnos', 0));
   const listaFija = listaCsv.length ? listaCsv : alumnos > 0 ? listaDeSiempre(alumnos) : [];
-  const informes = informesDeTareas({ tareas, ids, docs, asignaciones, listaFija, horas, grupos, ahora,
+  const informes = informesDeTareas({ tareas, ids, docs, asignaciones, listaFija, horas, grupos, ahora, tiempos: process.argv.includes('--tiempos'),
     fuente: `practicas-espacios/${uid}/progreso-tareas y progreso-libre (cuenta lectora)` });
   console.log(informes.map(i => i.texto).join('\n\n---\n\n'));
   if (process.argv.includes('--json')) {
@@ -626,7 +742,7 @@ async function mainEspacio(uid) {
 }
 
 const USO = 'Uso: node herramientas/informe-actividad.mjs --espacio <uid> [--alumnos 51 | --codigos <CSV>] [--grupos "1.º A:1-29,…"]\n'
-  + '       [--tarea N | --tareas 1,2,3] [--horas 24] [--json] [--cache | --leer-todo]\n'
+  + '       [--tarea N | --tareas 1,2,3] [--horas 24] [--tiempos] [--json] [--cache | --leer-todo]\n'
   + '(con LECTOR_EMAIL y LECTOR_CLAVE de la cuenta lectora en el entorno). Desde la tarea 71 no hay modo sin --espacio.';
 
 async function main() {

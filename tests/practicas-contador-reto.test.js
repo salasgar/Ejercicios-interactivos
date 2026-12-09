@@ -85,7 +85,8 @@ test('base: api.sumar e api.intentoFallido están en la api, usan el contador y 
   const base = readFileSync(new URL('../practicas/_comun/base.js', import.meta.url), 'utf8');
   assert.match(base, /sumar: \(k, \{ html = '', espera = 'boton' \} = \{\}\) =>/);
   assert.match(base, /intentoFallido: \(\{ html = '', error, respuesta \} = \{\}\) =>/);
-  assert.match(base, /actual\.sesion = sumar\(actual\.sesion, k, diaDe\(new Date\(\)\)\)/);
+  // Desde la tarea 279, envuelta en `conTiempo` (el tiempo activo, `seg`).
+  assert.match(base, /actual\.sesion = conTiempo\(sumar\(actual\.sesion, k, diaDe\(new Date\(\)\)\)\)/);
   assert.match(base, /sinVidas: p\.sinVidas/);
   const plantilla = readFileSync(new URL('../practicas/plantilla/practica.js', import.meta.url), 'utf8');
   for (const c of ['api.sumar(k', 'api.intentoFallido(', 'sinVidas']) assert.ok(plantilla.includes(c), c);

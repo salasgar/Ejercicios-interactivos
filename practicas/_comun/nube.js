@@ -22,8 +22,11 @@ import { adaptarProgreso } from './catalogo.js';
 /** Lo que espera como mucho la lectura antes de seguir con lo del navegador. */
 export const ESPERA_LECTURA = 4000;
 
-/** Campos que se acumulan: en la fusión, el máximo de los dos. */
-const ACUMULADOS = ['fallos', 'reinicios', 'repeticiones', 'rapidos', 'en_aciertos', 'en_fallos', 'ayudas'];
+/**
+ * Campos que se acumulan: en la fusión, el máximo de los dos. `seg` (tarea 279) es el
+ * tiempo activo; si un lado no lo tiene (no medido, o de antes de medir), se queda el del otro.
+ */
+const ACUMULADOS = ['fallos', 'reinicios', 'repeticiones', 'rapidos', 'en_aciertos', 'en_fallos', 'ayudas', 'seg'];
 
 const esObjeto = x => x !== null && typeof x === 'object' && !Array.isArray(x);
 const numero = x => (Number.isFinite(x) ? x : 0);
@@ -81,7 +84,7 @@ function sinAcumulados(e) {
  * { puntos, objetivo, vidas, racha, aciertos, fallos, reinicios, terminado, dia… }).
  * Gana entero el más avanzado (puntos, vidas, racha, aciertos y día van juntos:
  * los ejercicios por pasos usan `aciertos` como número de paso); de los
- * acumulados (fallos, reinicios, repeticiones…) se queda el máximo.
+ * acumulados (fallos, reinicios, repeticiones, seg…) se queda el máximo.
  * Conmutativa, asociativa e idempotente; nunca deja sin terminar algo terminado.
  * Un lado nulo (no lo ha empezado en ese aparato) no cuenta.
  */

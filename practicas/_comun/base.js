@@ -28,7 +28,10 @@
 
 import { practicaPorSlug, adaptarProgreso } from './catalogo.js';
 import { leerCodigoSecreto, formatoDeCodigo } from './codigos.js';
-import { ejercicioNuevo, anotar, sumar, ayudar, ayudasDelGrupo, queHaPasado, migrarProgreso, diaDe, OBJETIVO, PENALIZACION, VIDAS, RACHA, EXTRA, AYUDAS_POR_PUNTO } from './contador.js';
+import {
+  ejercicioNuevo, anotar, sumar, ayudar, ayudasDelGrupo, queHaPasado, migrarProgreso, diaDe, medible, sumarSeg, crearCronometro,
+  OBJETIVO, PENALIZACION, VIDAS, RACHA, EXTRA, AYUDAS_POR_PUNTO,
+} from './contador.js';
 import { resolverCodigo } from './espacio.js';
 import {
   leerNube, escribirNube, subirFusionado, fusionarProgreso, canonico,
@@ -341,9 +344,14 @@ export function arrancar(practica) {
     espacio: null,     // código registrado (4 u 8): { profesor, n, config, sinConfig } de resolverCodigo; null si no se sabe
     ej: nuevos(),
   };
-  let actual = null;    // ejercicio en curso: { n, sesion, practica, item, idioma, respondido }
+  let actual = null;    // ejercicio en curso: { n, sesion, practica, medir, item, idioma, respondido }
   let turno = 0;        // invalida los temporizadores y las respuestas al cambiar de pantalla
   let sinSubir = 0;
+  // Tiempo activo del ejercicio en curso (tarea 279, `seg`): corre solo con un ejercicio
+  // abierto que se mide (`actual.medir`) y se para con la página oculta.
+  const reloj = crearCronometro();
+  const paginaOculta = () => document.visibilityState === 'hidden';
+  addEventListener('visibilitychange', () => reloj.visibilidad(paginaOculta()));
 
   // `?ejercicio=n` (empezando en 1) abre ese ejercicio en cuanto se sabe quién
   // es el alumno, en vez del menú. Con `&semana=<id>` además se viene de una
@@ -379,6 +387,7 @@ export function arrancar(practica) {
 
   /** Al salir de un ejercicio: a la tarea de la semana si se vino de ella; si no, al menú. */
   function salirDelEjercicio() {
+    reloj.parar();
     if (semana === null) return pintarMenu();
     turno++;
     location.replace(urlSemana(semana, estado.codigo));
@@ -507,6 +516,7 @@ export function arrancar(practica) {
   function pintarEntrada(error = null) {
     turno++;
     actual = null;
+    reloj.parar();
     pintarCabecera();
     const aviso = error === 'no-existe' ? t().entrada_no_existe : error ? t().entrada_error : '';
     app.innerHTML = `
@@ -651,6 +661,7 @@ export function arrancar(practica) {
   function pintarMenu() {
     turno++;
     actual = null;
+    reloj.parar();
     pintarCabecera();
     const regla = htmlRegla();
     const varia = regla === t().menu_regla_varia(RACHA, EXTRA);
@@ -698,7 +709,10 @@ export function arrancar(practica) {
   function abrirEjercicio(n) {
     // Un ejercicio ya terminado se puede repetir para practicar, sin tocar lo guardado.
     const repeticion = estado.ej[n].terminado;
-    actual = { n, practica: repeticion, sesion: repeticion ? ejercicioNuevo(params[n].objetivo, params[n].vidas) : estado.ej[n], item: null, idioma: null, respondido: false };
+    // El tiempo se mide desde que se abre (la introducción cuenta) y solo si el ejercicio se mide (`medible`).
+    const medir = !repeticion && medible(estado.ej[n]);
+    actual = { n, practica: repeticion, medir, sesion: repeticion ? ejercicioNuevo(params[n].objetivo, params[n].vidas) : estado.ej[n], item: null, idioma: null, respondido: false };
+    if (medir) reloj.arrancar(paginaOculta()); else reloj.parar();
     if (defs[n].introduccion) pintarIntroduccion(); else siguiente();
   }
 
@@ -878,7 +892,7 @@ export function arrancar(practica) {
     zonaItem.classList.add('item--ayudado');
     app.querySelector('#ayuda').innerHTML = '';
     const antes = actual.sesion;
-    actual.sesion = ayudar(actual.sesion);
+    actual.sesion = conTiempo(ayudar(actual.sesion));
     guardarSesion(antes);
     const pagada = ayudasDelGrupo(actual.sesion) === 0;
     const usadas = ayudasDelGrupo(actual.sesion);
@@ -909,7 +923,7 @@ export function arrancar(practica) {
   function anotarRespuesta(acierto, pistas) {
     const p = params[actual.n];
     const antes = actual.sesion;
-    actual.sesion = anotar(actual.sesion, acierto, diaDe(new Date()), { penalizacion: p.penalizacion, vidas: p.vidas, pistas, sinVidas: p.sinVidas });
+    actual.sesion = conTiempo(anotar(actual.sesion, acierto, diaDe(new Date()), { penalizacion: p.penalizacion, vidas: p.vidas, pistas, sinVidas: p.sinVidas }));
     contarIdioma(acierto);
     guardarSesion(antes);
   }
@@ -918,9 +932,21 @@ export function arrancar(practica) {
   function registrarSuma(k) {
     actual.respondido = true;
     const antes = actual.sesion;
-    actual.sesion = sumar(actual.sesion, k, diaDe(new Date()));
+    actual.sesion = conTiempo(sumar(actual.sesion, k, diaDe(new Date())));
     contarIdioma(true);
     guardarSesion(antes);
+  }
+
+  /**
+   * El ejercicio recién anotado (respuesta, suma o ayuda) con el tiempo activo desde la
+   * marca anterior en `seg` (tarea 279). Al terminarlo se para el reloj: lo que venga
+   * después (repetirlo) no se mide.
+   */
+  function conTiempo(sig) {
+    if (!actual.medir) return sig;
+    const conSeg = sumarSeg(sig, reloj.marcar());
+    if (conSeg.terminado) { actual.medir = false; reloj.parar(); }
+    return conSeg;
   }
 
   /** Para saber cuánto se ha hecho en inglés (no entra en el código de resultado). */
