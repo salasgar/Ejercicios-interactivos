@@ -1,25 +1,62 @@
-// ESQUELETO de «El ángulo que falta» de la unidad 8 (PU2, tarea 257). Solo existe para que su fila del
-// catálogo cargue (`disponible: false`: no la ve nadie). La tarea 259
-// (`reparto-practicas-u2/tareas/tarea-259-angulo-que-falta.md`) sustituye esta carpeta entera, empezando por
-// `logica.js` y su test, y cambia cada `sinAyuda` por su `explicacion` («No lo sé», M22).
+// Práctica «El ángulo que falta» (PU2, tarea 259, unidad 8): la interfaz y la llamada a `arrancar`. La lógica está
+// en logica.js, los textos y las figuras en textos.js; pruebas en tests/practicas-angulo-que-falta.test.js y
+// tests/practicas-ayuda-angulo-que-falta.test.js.
 
 import { arrancar } from '../_comun/base.js';
+import {
+  generarCruce, claveCruce, generarTriangulo, claveTriangulo, generarLlano, claveLlano, generarParalelas, claveParalelas,
+  errorGrados, leerGrados, sinReservados,
+} from './logica.js';
+import { TX, enunciado, explicacion, feedback } from './textos.js';
 
-const EN_PREPARACION = { es: 'Este ejercicio está en preparación.', en: 'This exercise is not ready yet.' };
-const ejercicio = (es, en) => ({
-  nombre: { es, en },
-  detalle: EN_PREPARACION,
-  sinAyuda: 'Esqueleto en preparación: la explicación la escribe la tarea 259.',
-  generar: () => ({}),
-  montar(contenedor, item, api) { contenedor.innerHTML = `<p class="instruccion">${api.tt(EN_PREPARACION)}</p>`; },
+const noLoSe = { es: 'No sé hacerlo', en: 'I don’t know how' };
+
+function montar(contenedor, item, api) {
+  contenedor.innerHTML = `${enunciado(item, { idioma: api.idioma })}
+    <div class="respuesta-x"><span class="respuesta-x__x">x =</span><input type="text" class="campo-numero" id="x" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="${api.tt(TX.campo)}" style="--cifras:4"><span aria-hidden="true">°</span></div>
+    <button type="button" class="comprobar" id="comprobar">${api.t.comprobar}</button>`;
+  const boton = contenedor.querySelector('#comprobar');
+  const campo = contenedor.querySelector('#x');
+  const actualizar = () => { boton.disabled = leerGrados(campo.value) === null; };
+  campo.addEventListener('input', actualizar);
+  actualizar();
+
+  function comprobar() {
+    const valor = leerGrados(campo.value);
+    if (api.respondido() || valor === null) return;
+    const error = errorGrados(item, valor);
+    campo.disabled = true;
+    campo.classList.add(error === null ? 'respuesta--bien' : 'respuesta--mal');
+    boton.hidden = true;
+    api.responder({
+      acierto: error === null,
+      html: ({ idioma }) => feedback(item, error, valor, idioma),
+      espera: 3200,
+      ...(error === null ? {} : { error, respuesta: `${valor}°` }),
+    });
+  }
+  boton.addEventListener('click', comprobar);
+  campo.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); comprobar(); } });
+}
+
+const ejercicio = (tx, generar, clave) => ({
+  nombre: tx.nombre,
+  detalle: tx.detalle,
+  introduccion: tx.introduccion,
+  generar: sinReservados(generar),
+  clave,
+  montar,
+  enunciado,
+  explicacion,
+  noLoSe,
 });
 
 arrancar({
   slug: 'angulo-que-falta',
   ejercicios: [
-    ejercicio('Dos rectas que se cortan', 'Two lines that cross'),
-    ejercicio('En el triángulo', 'In the triangle'),
-    ejercicio('En línea recta', 'On a straight line'),
-    ejercicio('Entre paralelas', 'Between parallel lines'),
+    ejercicio(TX.cruce, generarCruce, claveCruce),
+    ejercicio(TX.triangulo, generarTriangulo, claveTriangulo),
+    ejercicio(TX.llano, generarLlano, claveLlano),
+    ejercicio(TX.paralelas, generarParalelas, claveParalelas),
   ],
 });

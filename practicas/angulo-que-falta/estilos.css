@@ -1,0 +1,7 @@
+/* Práctica «El ángulo que falta»: solo lo que no esté ya en ../_comun/estilos.css. */
+
+.respuesta-x { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: 1rem 0; font-size: 1.4rem; font-weight: 700; }
+.campo-numero.respuesta--bien { border-color: var(--correcto); background: var(--correcto-claro); color: var(--correcto); }
+.campo-numero.respuesta--mal { border-color: var(--error); background: var(--error-claro); color: var(--error); }
+.figura-angulo { display: flex; justify-content: center; margin: .5rem 0; }
+.figura-angulo svg { max-width: 100%; height: auto; }
