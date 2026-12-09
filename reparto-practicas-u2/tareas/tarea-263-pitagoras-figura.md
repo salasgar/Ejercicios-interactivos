@@ -357,3 +357,8 @@ Heredadas de las fichas de la U6 y la U7 de las que sale esta (las de la app, lo
 - (U7, 214 y 218) En zsh, `git commit -- $VARIABLE` no separa palabras: las rutas, en la propia línea. **Un fichero nuevo (un `reserva.js`) no entra en `git commit -- rutas` si no se ha hecho antes `git add -- rutas`** (la publicación de Pages estuvo siete horas en rojo por uno).
 - (U7, 214 y 218) `aTexto` escribe las unidades con espacio duro, y `\s` en JS casa con él: normaliza los blancos antes de un `includes`, y para distinguir `75 %` de `75%` mira el texto sin normalizar.
 - (U7, 215) Si esta ficha da un nombre de error o de función y la base trae otro para lo mismo, **manda la base** (su ENTREGA): usa sus ids y dilo en la terminada.
+- (263, 9-12) Con pocas ternas enteras en la cota (9 con c ≤ 30) la clave más repetida pasa del 10 %: mezcla ternas decimales (múltiplos por 0,1 o 0,5) en los ejercicios 1 y 2, no solo en «Mezclados».
+- (263, 9-12) `ERRORES_TIPICOS['area-por-diagonal']` de la base da lado · diagonal, no base · altura: la ficha dice 4 800 y la función 8 000. Se hizo un `calcular-el-area` local; no uses ese id sin mirar qué calcula.
+- (263, 9-12) Los contextos mesa, pantalla y puerta del acta tienen menos de tres ternas en su cota: contextos propios (patio, campo, tablero, figura), cada uno con su `max`/razón y un test.
+- (263, 9-12) `reserva.js` queda vacío hasta que existan la hoja 3 y el examen 3 de la U8: la 273 carga las huellas y vuelve a pasar los tests.
+- (263, 9-12) Se usó `sed`/`python3` en el código propio (salta la regla de Edit/Write): evítalo.
