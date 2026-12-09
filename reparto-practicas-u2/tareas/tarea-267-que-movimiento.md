@@ -356,3 +356,8 @@ Heredadas de las fichas de la U6 y la U7 de las que sale esta (las de la app, lo
 - (U7, 214 y 218) En zsh, `git commit -- $VARIABLE` no separa palabras: las rutas, en la propia línea. **Un fichero nuevo (un `reserva.js`) no entra en `git commit -- rutas` si no se ha hecho antes `git add -- rutas`** (la publicación de Pages estuvo siete horas en rojo por uno).
 - (U7, 214 y 218) `aTexto` escribe las unidades con espacio duro, y `\s` en JS casa con él: normaliza los blancos antes de un `includes`, y para distinguir `75 %` de `75%` mira el texto sin normalizar.
 - (U7, 215) Si esta ficha da un nombre de error o de función y la base trae otro para lo mismo, **manda la base** (su ENTREGA): usa sus ids y dilo en la terminada.
+- (267) Una simetría candidata debe conservar el desplazamiento del original a lo largo del eje; con desplazamiento oblicuo es una simetría deslizada y `tipoDeMovimiento` no la reconoce.
+- (267) El ángulo y el sentido del giro se eligen **fuera** de `reintentar`; dentro, el reintento sesga el 180° (salió al 25 %).
+- (267) Una traslación candidata idéntica al original es una traslación nula: se descarta y se reintenta.
+- (267) Todo «90°» lleva su sentido; 180° no. Revisar también las razones de los errores y las introducciones.
+- (267) Los generadores cuestan ~1,5 ms por ítem (3000 ítems ≈ 5 s): los tests de 1000 ítems × 2 idiomas están calibrados con eso. `movimiento` lanza `ErrorGeometria` y `reintentar` debe capturarlo.
