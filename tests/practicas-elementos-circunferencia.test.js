@@ -1,0 +1,128 @@
+// «Elementos de la circunferencia» (PU2 tarea 266): opciones sin ambigüedad (un diámetro es cuerda), figura y
+// ítem de acuerdo, ejercicio 3 con exactamente una respuesta, variedad, casos reservados y textos sanos.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { crearRng } from '../practicas/_comun/rng.js';
+import { CATALOGO } from '../practicas/_comun/catalogo.js';
+import { declaracionDe } from '../practicas/_comun/base.js';
+import * as L from '../practicas/elementos-circunferencia/logica.js';
+import * as X from '../practicas/elementos-circunferencia/textos.js';
+import { CASOS_HOJA, HUELLAS_EXAMEN } from '../practicas/elementos-circunferencia/reserva.js';
+
+const N = 3000;
+const practica = await declaracionDe(CATALOGO.find(f => f.slug === 'elementos-circunferencia'));
+const [ej1, ej2, ej3] = practica.ejercicios;
+const items = (def, semilla) => {
+  const rng = crearRng(semilla);
+  return Array.from({ length: N }, (_, i) => def.generar(rng, { aciertos: i % 10, fallos: 0, puntos: 0, vidas: 5, anterior: null, idioma: i % 2 ? 'en' : 'es' }));
+};
+const dif = (a, b) => { const d = (((a - b) % 360) + 360) % 360; return Math.min(d, 360 - d); };
+
+test('elementos-circunferencia · la práctica declara tres ejercicios y sin sinAyuda', () => {
+  assert.equal(practica.ejercicios.length, 3);
+  for (const e of practica.ejercicios) { assert.equal(typeof e.explicacion, 'function'); assert.equal(e.sinAyuda, undefined); }
+});
+
+test('elementos-circunferencia · ej. 1: nunca «cuerda» con un diámetro; cinco elementos salen; errores con nombre', () => {
+  const its = items(ej1, 1);
+  const vistos = new Set();
+  for (const it of its) {
+    vistos.add(it.elemento);
+    assert.ok(it.opciones.includes(it.elemento));
+    assert.equal(new Set(it.opciones).size, it.opciones.length);
+    if (it.elemento === 'diametro') assert.ok(!it.opciones.includes('cuerda'));
+    else assert.equal(it.opciones.length, 5);
+    L.erroresQue(it).forEach((e, i) => assert.equal(e === null, it.opciones[i] === it.elemento));
+    if (it.elemento === 'cuerda') assert.ok(it.distancia >= 0.5 && it.distancia <= 0.7);
+    if (it.elemento === 'arco') assert.ok(it.amplitud >= 60 && it.amplitud <= 120);
+  }
+  assert.deepEqual([...vistos].sort(), [...L.ELEMENTOS].sort());
+});
+
+test('elementos-circunferencia · ej. 1: la figura se dibuja y su texto alternativo no da la respuesta', () => {
+  for (const it of items(ej1, 2).slice(0, 400)) for (const idioma of ['es', 'en']) {
+    const svg = X.figuraQue(it, idioma);
+    assert.ok(svg.startsWith('<svg') && !/NaN|undefined/.test(svg));
+    const html = X.enunciadoQue(it, idioma).toLowerCase();
+    for (const e of L.ELEMENTOS) assert.ok(!html.replace(/<svg[\s\S]*?<\/svg>/, '').includes(L.nombreDe(e, idioma)), html);
+  }
+});
+
+test('elementos-circunferencia · ej. 2: las frases se reparten y cada parte sale en figura y en frase', () => {
+  const its = items(ej2, 3);
+  for (const t of ['figura', 'frase']) for (const p of ['circunferencia', 'circulo']) assert.ok(its.filter(i => i.tipo === t && i.parte === p).length > N * 0.15, `${t} ${p}`);
+  assert.ok(L.BANCO.filter(f => f.parte === 'borde').length >= 6 && L.BANCO.filter(f => f.parte === 'superficie').length >= 6);
+  assert.equal(new Set(L.BANCO.map(f => f.id)).size, L.BANCO.length);
+  for (const it of its) {
+    assert.equal(L.errorCual(it, it.parte), null);
+    const otra = it.parte === 'circunferencia' ? 'circulo' : 'circunferencia';
+    assert.ok(typeof L.errorCual(it, otra) === 'string');
+    const svg = it.tipo === 'figura' ? X.figuraCual(it, 'es') : '';
+    assert.ok(!/NaN|undefined/.test(svg));
+  }
+});
+
+test('elementos-circunferencia · ej. 3: exactamente un elemento cumple; sin diámetro cuando se pide cuerda; letras sin chocar', () => {
+  const its = items(ej3, 4);
+  for (const it of its) {
+    assert.equal(it.elementos.length, 4);
+    assert.equal(new Set(it.elementos).size, 4);
+    assert.equal(it.elementos.filter(e => L.cumple(e, it.pregunta)).length, 1);
+    assert.equal(it.elementos[it.buena], it.pregunta);
+    if (it.pregunta === 'cuerda') assert.ok(!it.elementos.includes('diametro'));
+    const etq = L.etiquetas(it, 'es');
+    assert.equal(new Set(etq).size, 4);
+    assert.ok(L.erroresElige(it).every((e, i) => (e === null) === (i === it.buena)));
+    const svg = X.figuraElige(it, 'es');
+    assert.ok(!/NaN|undefined/.test(svg));
+    assert.ok(it.distancia >= 0.5 && it.distancia <= 0.7);
+  }
+  assert.ok(L.PREGUNTAS.every(p => its.filter(i => i.pregunta === p).length > N * 0.2));
+});
+
+test('elementos-circunferencia · ej. 3: las puntas de la figura están separadas al menos 26°', () => {
+  for (const it of items(ej3, 5).slice(0, 800)) {
+    const h = Math.round(Math.acos(it.distancia) * 180 / Math.PI);
+    const puntas = [];
+    it.elementos.forEach(e => {
+      const a = it.angulos[e];
+      if (e === 'radio' || e === 'senuelo-interior') puntas.push(a);
+      else if (e === 'diametro' || e === 'senuelo-centro') puntas.push(a, a + 180);
+      else if (e === 'cuerda') puntas.push(a - h, a + h);
+      else puntas.push(a[0], a[1]);
+    });
+    for (let i = 0; i < puntas.length; i++) for (let j = i + 1; j < puntas.length; j++) assert.ok(dif(puntas[i], puntas[j]) >= 26, `${i} ${j} ${JSON.stringify(it.angulos)}`);
+  }
+});
+
+test('elementos-circunferencia · variedad: ningún ítem en más del 10 % por clave', () => {
+  for (const [def, s] of [[ej1, 10], [ej2, 11], [ej3, 12]]) {
+    const cuenta = new Map();
+    for (const it of items(def, s)) cuenta.set(def.clave(it), (cuenta.get(def.clave(it)) ?? 0) + 1);
+    assert.ok(Math.max(...cuenta.values()) <= N * 0.1, `${def.nombre.es}: ${Math.max(...cuenta.values())}`);
+  }
+});
+
+test('elementos-circunferencia · casos reservados: hoja y examen no salen nunca (con listas de prueba)', () => {
+  assert.equal(CASOS_HOJA.length, 0);
+  assert.equal(HUELLAS_EXAMEN.size, 0);
+  const its = items(ej2, 13);
+  const caso = L.casoCual(its.find(i => i.tipo === 'frase'));
+  CASOS_HOJA.push([2, caso]);
+  try {
+    assert.ok(L.esReservado(2, caso));
+    assert.ok(items(ej2, 14).every(it => L.casoCual(it) !== caso));
+  } finally { CASOS_HOJA.pop(); }
+  const h = L.huellaDe(1, 'radio:0');
+  HUELLAS_EXAMEN.add(h);
+  try {
+    assert.ok(L.esReservado(1, 'radio:0'));
+    assert.ok(items(ej1, 15).every(it => L.casoQue(it) !== 'radio:0'));
+  } finally { HUELLAS_EXAMEN.delete(h); }
+});
+
+test('elementos-circunferencia · errores con nombre', () => {
+  assert.equal(L.errorPor('cuerda', 'diametro'), 'diametro-por-cuerda');
+  assert.equal(L.errorPor('cuerda', 'arco'), 'arco-por-cuerda');
+});

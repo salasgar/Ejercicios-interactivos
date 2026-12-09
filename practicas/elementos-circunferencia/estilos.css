@@ -1,0 +1,6 @@
+/* «Elementos de la circunferencia»: solo lo que no está ya en ../_comun/estilos.css. */
+
+.figura-geo { text-align: center; margin: 0 0 .8rem; }
+.figura-geo svg { max-width: 100%; height: auto; max-height: 240px; }
+.dos-botones { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0 0 .8rem; }
+.frase-grande { font-size: 1.15rem; text-align: center; margin: .4rem 0 1rem; }
