@@ -1,0 +1,7 @@
+/* «¿Hipotenusa o cateto?»: solo lo que no está ya en ../_comun/estilos.css. */
+
+.figura-geo { text-align: center; margin: 0 0 .8rem; }
+.figura-geo svg { max-width: 100%; height: auto; }
+.elecciones.letras-lados { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.letras-lados .eleccion { min-width: 56px; min-height: 48px; font-size: 1.2rem; }
+.planteamientos .ecuacion { font-family: var(--fuente-mate, inherit); white-space: nowrap; }
