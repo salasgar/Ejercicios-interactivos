@@ -354,3 +354,7 @@ Heredadas de las fichas de la U6 y la U7 de las que sale esta (las de la app, lo
 - (U7, 214 y 218) En zsh, `git commit -- $VARIABLE` no separa palabras: las rutas, en la propia línea. **Un fichero nuevo (un `reserva.js`) no entra en `git commit -- rutas` si no se ha hecho antes `git add -- rutas`** (la publicación de Pages estuvo siete horas en rojo por uno).
 - (U7, 214 y 218) `aTexto` escribe las unidades con espacio duro, y `\s` en JS casa con él: normaliza los blancos antes de un `includes`, y para distinguir `75 %` de `75%` mira el texto sin normalizar.
 - (U7, 215) Si esta ficha da un nombre de error o de función y la base trae otro para lo mismo, **manda la base** (su ENTREGA): usa sus ids y dilo en la terminada.
+- (262) El alt por defecto de `trianguloRectangulo` con `letrasLados` dice qué lados forman el ángulo recto y cuál es el opuesto: delata la hipotenusa. Se pasa `alt: { es, en }` propio (el resultado trae `alt` ya en el idioma pedido).
+- (262) `elecciones(..., { clase })` **sustituye** el `className` entero: para una fila de botones hay que escribir `elecciones …` en la clase propia.
+- (262) Los datos de las figuras van en décimas enteras en el ítem (JSON plano) y se pasan a `trianguloRectangulo` como `Fraccion` con `fraccion(t, 10).simplificar()`; el límite 1 : 6 entre catetos y el de 12° de `trianguloLados` lanzan: se reintenta el sorteo con `try/catch`.
+- (262) Chrome headless se lanzó sin problema, pero la página del navegador se quedó en «Cargando…»; los restos de headless se matan con `pkill -f "Chrome-headless/scoped_dir"`.
