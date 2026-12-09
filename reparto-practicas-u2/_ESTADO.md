@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-09T00:24Z por s-20261207T005244-6e3af077 al dar de alta la 280 (destrezas de fraccion-de 5 y multiplica-divide-decimales 7 en registro.js y en los docs de la U4 y la U5; por encargo de Juan Luis del 9-12): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-09T00:22Z por s-20261209T002155-efd5be4c al reclamar la 279 (tiempo activo por ejercicio y --tiempos en el informe): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-08T18:23Z por s-20261208T182307-bba75bff al dar de alta la 279 (tiempo activo por ejercicio y --tiempos en el informe; por encargo de Juan Luis del 8-12): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -33,8 +35,6 @@ Actualizado 2026-12-07T07:49Z por s-20261207T073308-fbca26be al cerrar la 254 (L
 Actualizado 2026-12-02T14:54Z por s-20261202T104554-137cf098 al cerrar la 232 (LISTA: cinco tareas de la U7 en el panel, ids 29-33, con un «a elegir» de gramática u ortografía cada una; y, con el sí de Juan Luis, la 28 de la U6 con «a, ha, ah»; sin commit de código; con la copia cf9099a9 del guion): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-02T10:47Z por s-20261202T104554-137cf098 al reclamar la 232 (montar en el panel las cinco tareas de la U7, con Juan Luis delante; 227-231 LISTAS; con la copia cf9099a9 del guion): **regeneración completa** con `hechos/notas/s-20261111T215225-39c1f4f5-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-02T00:31Z por s-20261202T002812-c29b6369 al cerrar la 224 (LISTA, reabierta de redacción del 2-dic, commit 14048162; npm test 2977/2977): **retoque de su fila, la foto y el registro**, no regeneración completa (el script daba la 224 «EN CURSO» por el reclamo 893f0262, cerrado en un latido sin línea propia, y reabría la 222 y la 226).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -413,11 +413,12 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 277 | Montar en el panel de la app las seis tareas semanales de la unidad 8, con Juan Luis delante (Claude en Chrome) | tareas/tarea-277-tareas-u8-panel.md | **271 LISTA** para la primera tarea (y 272-276 para las siguientes: las propuestas dependen de qué prácticas quedan publicadas; se puede montar por paquetes y… | 1 h | ALTO | la publicación que acabe de cerrar (271-276), en la misma sesión, si… | reparto-practicas-u2/salidas/277-tareas-u8-panel/ | BLOQUEADA | espera a 271; Juan Luis delante, con la 271 LISTA para la primera tarea |
 | 278 | Generadores de geometría de la app principal (`angulos.js`, `perimetros_areas.js`, `poligonos_triangulos.js`, `teorema_pitagoras.js`) al día con el inventario de la U8 (`items`, distractores = errores típicos, ninguna opción con el mismo valor ni verdadera por inclusión, aritmética exacta, cada contexto con su cota) | tareas/tarea-278-generadores-geometria.md | F0 del reparto de la U8 firmada (lo está desde el 7-12-2026: ids definitivos y acta) · no en paralelo con otra tarea que toque esos cuatro ficheros · Disparo:… | 1 h 30 min | MEDIO | — | reparto-practicas-u2/salidas/278-generadores-geometria/ | PENDIENTE | — · F0 del reparto de la U8 firmada el 7-12 |
 | 279 | Medir cuánto tardan los alumnos en cada ejercicio (tiempo activo, guardado con el progreso) y sacarlo en el informe | tareas/tarea-279-tiempo-por-ejercicio.md | ningún reclamo vivo sobre los «Ficheros que toca» (a 8-12 no había ninguno EN CURSO; las 259-270 de la U8 trabajan en sus carpetas y en `catalogo.js`/`registro… | 2 h 30 min | ALTO (toca el núcleo de la app de los alumnos, `base.js` y la fusión de `nube.js`: un error aquí pierde progreso y es caro de detectar) | — | reparto-practicas-u2/salidas/279-tiempo-por-ejercicio/ | EN CURSO | s-20261209T002155-efd5be4c · caduca 05:21:55Z (9-dic) |
+| 280 | Destrezas de los ejercicios nuevos de la 254 y la 255 en `registro.js` y en los docs de la U4 y la U5 | tareas/tarea-280-destrezas-254-255.md | 254 y 255 LISTAS (lo están desde el 7-12) · ningún reclamo vivo de otra tarea que toque `practicas/_comun/registro.js`, `docs/practicas-unidad4.md` o `docs/pra… | 30 min | MEDIO | — | reparto-practicas-u2/salidas/280-destrezas-254-255/ | PENDIENTE | — |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-09 00:22Z**: BLOQUEADA 7 (271, 272, 273, 274, 275, 276, 277) · EN CURSO 1 (279) · LISTA 258 · PENDIENTE 13 (259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 278).
+**Foto a 2026-12-09 00:24Z**: BLOQUEADA 7 (271, 272, 273, 274, 275, 276, 277) · EN CURSO 1 (279) · LISTA 258 · PENDIENTE 14 (259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 278, 280).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.

@@ -1435,3 +1435,12 @@ pero ninguna hora por respuesta. Contestó «sí» a añadirlo. La 279 (ALTO, 2 
 respuesta, sin contar la página oculta ni las repeticiones), guardado con las escrituras que ya hay, y una opción `--tiempos` en el
 informe que da la mediana por ejercicio y por tarea y señala los ejercicios y los alumnos fuera de rango. Solo mide desde que se
 publique. Puede ir en paralelo con las 259-270 (ficheros distintos).
+
+## Alta del 9-12: tarea 280, las destrezas de los ejercicios nuevos de la 254 y la 255 (por encargo de Juan Luis)
+
+La 254 (`fraccion-de`, ejercicio 5 «del resto») y la 255 (`multiplica-divide-decimales`, ejercicio 7 «¿qué sale más barato?»)
+dejaron como propuesta lo que no podían tocar: añadir sus destrezas a `DESTREZAS` de `practicas/_comun/registro.js` y a la tabla
+del §7 de `docs/practicas-unidad4.md` y `docs/practicas-unidad5.md` (U4-3A-03 y 3A-04 a `fraccion-de`; U5-1A-03 a
+`multiplica-divide-decimales`). Como propuesta no la recogía ninguna sesión. Juan Luis pidió el 9-12 que se diera de alta como
+tarea. La 280 (MEDIO, 30 min, plazo lun 11-1, cuando el ejercicio 5 de `fraccion-de` entra como ★ en la tarea 22 del panel) no va
+en paralelo con una de las 259-270 EN CURSO, que también tocan `registro.js`.
