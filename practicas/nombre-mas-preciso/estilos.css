@@ -1,0 +1,7 @@
+/* «El nombre más preciso»: solo lo que no está ya en ../_comun/estilos.css. */
+
+.figura-geo { text-align: center; margin: 0 0 .8rem; }
+.figura-geo svg { max-width: 100%; height: auto; max-height: 240px; }
+.descripcion, .frase { font-size: 1.1rem; text-align: center; margin: 0 0 .8rem; }
+.elecciones--4 { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.eleccion--falta { border-style: dashed; border-color: #15803d; opacity: 1 !important; }

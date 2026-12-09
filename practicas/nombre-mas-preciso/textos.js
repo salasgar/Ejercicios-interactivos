@@ -1,0 +1,249 @@
+// «El nombre más preciso»: textos propios, siempre { es, en }. Producto con «·», nunca «×». Inglés sencillo.
+// Las figuras son de `geometria.js` (nunca un SVG escrito aquí). Las preguntas de elegir nombre piden siempre
+// «el nombre más preciso» / «the most precise name».
+
+import { paralelogramo, NOMBRES_CUADRILATERO } from '../_comun/geometria.js';
+import { CLASES, CASILLAS, PROPS, ORDEN_PROPS, fraseDe, valen, errorDeNombre } from './logica.js';
+
+const lista = items => `<ol class="pasos-ayuda">${items.map(l => `<li>${l}</li>`).join('')}</ol>`;
+const respuesta = (texto, idioma) => `${idioma === 'es' ? 'La respuesta es' : 'The answer is'}: ${texto}.`;
+const dato = c => `<span class="cuenta">${c}</span>`;
+
+const N = c => NOMBRES_CUADRILATERO[c];
+export const nombreDe = (c, idioma) => N(c)[idioma];
+const art = (c, idioma) => (idioma === 'es' ? `un ${N(c).es}` : `a ${N(c).en}`);
+
+/** Qué exige cada propiedad, en las dos lenguas. */
+export const PROP = Object.freeze({
+  lados4: { es: 'cuatro lados iguales', en: 'four equal sides' },
+  rectos4: { es: 'cuatro ángulos rectos', en: 'four right angles' },
+  paralelos: { es: 'los lados opuestos paralelos', en: 'opposite sides parallel' },
+});
+const propsTexto = (lista_, idioma) => lista_.map(p => PROP[p][idioma]).join(idioma === 'es' ? ' y ' : ' and ');
+/** Lo que tiene la figura DE MÁS que `elegido` no pide (o lo que le falta). */
+const PROPS_FIGURA = Object.freeze({ cuadrado: PROPS.cuadrado, rectangulo: PROPS.rectangulo, rombo: PROPS.rombo, romboide: ['paralelos'], paralelogramo: PROPS.paralelogramo });
+
+export const TX = {
+  marcas: {
+    nombre: { es: 'Por sus marcas', en: 'By its marks' },
+    detalle: { es: 'Mira las marcas de la figura y elige su nombre más preciso', en: 'Look at the marks on the shape and pick its most precise name' },
+  },
+  propiedades: {
+    nombre: { es: 'Por sus propiedades', en: 'By its properties' },
+    detalle: { es: 'Lee cómo es la figura y elige su nombre más preciso', en: 'Read what the shape is like and pick its most precise name' },
+  },
+  vf: {
+    nombre: { es: '¿Verdadero o falso?', en: 'True or false?' },
+    detalle: { es: 'Decide si la frase sobre cuadriláteros es verdadera', en: 'Decide whether the sentence about quadrilaterals is true' },
+    verdadero: { es: 'Verdadero', en: 'True' }, falso: { es: 'Falso', en: 'False' },
+  },
+  seleccion: {
+    nombre: { es: '¿Qué nombres le valen?', en: 'Which names fit?' },
+    detalle: { es: 'Marca todos los nombres que valen para la figura', en: 'Mark every name that fits the shape' },
+    grupo: { es: 'Nombres', en: 'Names' },
+  },
+};
+
+// ─── La figura ─────────────────────────────────────────────────────────────────
+
+export const figuraDe = (it, idioma) => paralelogramo({ tipo: it.clase, ...it.m, giro: it.giro, reflejo: it.reflejo, idioma, esperado: it.clase });
+export const figuraHtml = (it, idioma) => `<div class="figura-geo">${figuraDe(it, idioma).svg}</div>`;
+export const altDe = (it, idioma) => figuraDe(it, idioma).alt;
+
+// ─── Ejercicio 1: Por sus marcas ───────────────────────────────────────────────
+
+const PREGUNTA = { es: '¿Cuál es el nombre más preciso de esta figura?', en: 'What is the most precise name for this shape?' };
+export const preguntaNombre = idioma => `<p class="instruccion instruccion--enunciado">${PREGUNTA[idioma]}</p>`;
+export const enunciadoMarcas = (it, idioma) => `${figuraHtml(it, idioma)}${preguntaNombre(idioma)}`;
+
+/** Los dos pasos de mirar la figura: lados y ángulos. */
+function pasosFigura(clase, idioma, marcas = true) {
+  const es = idioma === 'es';
+  const lados = PROPS_FIGURA[clase].includes('lados4');
+  const rectos = PROPS_FIGURA[clase].includes('rectos4');
+  return [
+    es ? `¿Tiene los cuatro lados iguales${marcas ? ' (las mismas rayitas)' : ''}? ${lados ? 'Sí' : 'No'}.` : `Are all four sides equal${marcas ? ' (the same little marks)' : ''}? ${lados ? 'Yes' : 'No'}.`,
+    es ? `¿Tiene cuatro ángulos rectos${marcas ? ' (los cuadraditos)' : ''}? ${rectos ? 'Sí' : 'No'}.` : `Does it have four right angles${marcas ? ' (the little squares)' : ''}? ${rectos ? 'Yes' : 'No'}.`,
+  ];
+}
+const CONCLUSION = {
+  cuadrado: { es: 'Las dos cosas a la vez: es un cuadrado (también es rectángulo y rombo, pero «cuadrado» es lo más preciso).', en: 'Both at once: it is a square (it is also a rectangle and a rhombus, but “square” is the most precise).' },
+  rectangulo: { es: 'Solo los ángulos rectos: es un rectángulo.', en: 'Only the right angles: it is a rectangle.' },
+  rombo: { es: 'Solo los lados iguales: es un rombo.', en: 'Only the equal sides: it is a rhombus.' },
+  romboide: { es: 'Ninguna de las dos, pero tiene los lados opuestos paralelos: es un romboide.', en: 'Neither, but its opposite sides are parallel: it is a rhomboid.' },
+};
+export function explicaMarcas(it, idioma) {
+  const pasos = [...pasosFigura(it.clase, idioma), CONCLUSION[it.clase][idioma]];
+  return `${figuraHtml(it, idioma)}${lista(pasos)}${respuesta(nombreDe(it.clase, idioma), idioma)}`;
+}
+
+/** Lo que dice el feedback de elegir `elegido` cuando la figura es `clase`. */
+export function motivoNombre(clase, elegido, idioma) {
+  const es = idioma === 'es';
+  const tiene = PROPS_FIGURA[clase];
+  if (elegido === 'romboide') {
+    const extra = tiene.filter(p => p !== 'paralelos');
+    return es ? `un romboide no tiene lados iguales ni ángulos rectos, y esta figura tiene ${propsTexto(extra, 'es')}.`
+      : `a rhomboid has no equal sides and no right angles, and this shape has ${propsTexto(extra, 'en')}.`;
+  }
+  const pide = PROPS[elegido];
+  const falta = pide.filter(p => !tiene.includes(p));
+  if (falta.length) {
+    return es ? `${art(elegido, 'es')} necesita ${propsTexto(falta, 'es')} y esta figura no lo cumple.`
+      : `${art(elegido, 'en')} needs ${propsTexto(falta, 'en')} and this shape does not have that.`;
+  }
+  const mas = tiene.filter(p => !pide.includes(p) && p !== 'paralelos');
+  return es ? `es verdad que cumple lo de ${N(elegido).es}, pero no es el nombre más preciso: tiene además ${propsTexto(mas, 'es')}.`
+    : `it is true that it fits “${N(elegido).en}”, but it is not the most precise name: it also has ${propsTexto(mas, 'en')}.`;
+}
+export function feedbackMarcas(it, elegido, idioma) {
+  const es = idioma === 'es';
+  return `${es ? `Has elegido ${N(elegido).es}: ` : `You picked ${N(elegido).en}: `}${motivoNombre(it.clase, elegido, idioma)} ${explicaMarcas(it, idioma)}`;
+}
+
+// ─── Ejercicio 2: Por sus propiedades ──────────────────────────────────────────
+
+const DESCRIPCIONES = {
+  cuadrado: {
+    es: ['Tiene los cuatro lados iguales y los cuatro ángulos rectos.', 'Sus cuatro lados miden lo mismo y todos sus ángulos son rectos.', 'Todos sus lados son iguales, y sus cuatro ángulos miden 90°.'],
+    en: ['It has four equal sides and four right angles.', 'All four sides have the same length and all its angles are right angles.', 'All its sides are equal, and its four angles measure 90°.'],
+  },
+  rectangulo: {
+    es: ['Tiene los cuatro ángulos rectos y sus lados no son todos iguales.', 'Sus cuatro ángulos miden 90°, pero hay lados de distinta longitud.', 'Todos sus ángulos son rectos y los lados no miden todos lo mismo.'],
+    en: ['It has four right angles and its sides are not all equal.', 'All four angles measure 90°, but some sides have a different length.', 'All its angles are right angles and the sides are not all the same length.'],
+  },
+  rombo: {
+    es: ['Tiene los cuatro lados iguales y ningún ángulo recto.', 'Sus cuatro lados miden lo mismo, pero ninguno de sus ángulos es recto.', 'Todos sus lados son iguales y sus ángulos no miden 90°.'],
+    en: ['It has four equal sides and no right angle.', 'All four sides have the same length, but none of its angles is a right angle.', 'All its sides are equal and its angles are not 90°.'],
+  },
+  romboide: {
+    es: ['Tiene los lados opuestos paralelos, sus lados no son todos iguales y no tiene ningún ángulo recto.', 'Sus lados opuestos son paralelos e iguales dos a dos, pero no todos miden lo mismo y ningún ángulo es recto.', 'Los lados opuestos son paralelos; no tiene los cuatro lados iguales ni ángulos rectos.'],
+    en: ['Its opposite sides are parallel, its sides are not all equal and it has no right angle.', 'Its opposite sides are parallel and equal in pairs, but not all sides are the same length and no angle is a right angle.', 'Its opposite sides are parallel; it does not have four equal sides or right angles.'],
+  },
+};
+export const descripcionDe = (it, idioma) => DESCRIPCIONES[it.clase][idioma][it.redaccion];
+export const enunciadoPropiedades = (it, idioma) => `<p class="descripcion">${descripcionDe(it, idioma)}</p>${preguntaNombre(idioma)}`;
+export function explicaPropiedades(it, idioma) {
+  const pasos = [...pasosFigura(it.clase, idioma, false), CONCLUSION[it.clase][idioma]];
+  return `${lista(pasos)}${respuesta(nombreDe(it.clase, idioma), idioma)}`;
+}
+export function feedbackPropiedades(it, elegido, idioma) {
+  const es = idioma === 'es';
+  return `${es ? `Has elegido ${N(elegido).es}: ` : `You picked ${N(elegido).en}: `}${motivoNombre(it.clase, elegido, idioma)} ${explicaPropiedades(it, idioma)}`;
+}
+
+// ─── Ejercicio 3: ¿Verdadero o falso? ──────────────────────────────────────────
+
+const POSICION = {
+  'cuadrado-girado-sigue': { es: 'Un cuadrado apoyado en un vértice sigue siendo un cuadrado.', en: 'A square resting on a corner is still a square.' },
+  'rectangulo-inclinado-sigue': { es: 'Un rectángulo inclinado sigue siendo un rectángulo.', en: 'A tilted rectangle is still a rectangle.' },
+  'cuadrado-girado-rombo': { es: 'Un cuadrado girado 45° deja de ser un cuadrado y pasa a ser un rombo.', en: 'A square turned 45° stops being a square and becomes a rhombus.' },
+  'rectangulo-girado-deja': { es: 'Un rectángulo deja de ser rectángulo si lo giras.', en: 'A rectangle stops being a rectangle if you turn it.' },
+};
+const mayus = s => s.charAt(0).toUpperCase() + s.slice(1);
+const PLURAL_ES = { cuadrado: 'cuadrados', rectangulo: 'rectángulos', rombo: 'rombos', paralelogramo: 'paralelogramos' };
+const PLURAL_EN = { cuadrado: 'squares', rectangulo: 'rectangles', rombo: 'rhombuses', paralelogramo: 'parallelograms' };
+const pl = (c, idioma) => (idioma === 'es' ? PLURAL_ES[c] : PLURAL_EN[c]);
+export function textoFrase(f, idioma) {
+  const es = idioma === 'es';
+  switch (f.tipo) {
+    case 'todo': return es ? `Todo ${N(f.a).es} es ${art(f.b, 'es')}.` : `Every ${N(f.a).en} is ${art(f.b, 'en')}.`;
+    case 'algunos': return es ? `Algunos ${pl(f.a, 'es')} son ${pl(f.b, 'es')}.` : `Some ${pl(f.a, 'en')} are ${pl(f.b, 'en')}.`;
+    case 'ninguno': return es ? `Ningún ${N(f.a).es} es ${art(f.b, 'es')}.` : `No ${N(f.a).en} is ${art(f.b, 'en')}.`;
+    case 'tienen': return es ? `Todos los ${pl(f.a, 'es')} tienen ${PROP[f.p].es}.` : `All ${pl(f.a, 'en')} have ${PROP[f.p].en}.`;
+    default: return POSICION[f.id.split(':')[1]][idioma];
+  }
+}
+const CONTRAEJEMPLO = {
+  lados4: { es: 'Un rectángulo de 3 cm por 5 cm tiene los lados distintos.', en: 'A rectangle of 3 cm by 5 cm has different sides.' },
+  rectos4: { es: 'Un rombo con ángulos de 60° y 120° no tiene ningún ángulo recto.', en: 'A rhombus with angles of 60° and 120° has no right angle.' },
+};
+export const enunciadoVF = (it, idioma) => `<p class="instruccion">${idioma === 'es' ? 'Decide si la frase es verdadera o falsa:' : 'Decide whether the sentence is true or false:'}</p><p class="frase">${textoFrase(fraseDe(it.id), idioma)}</p>`;
+export function explicaVF(it, idioma) {
+  const f = fraseDe(it.id);
+  const es = idioma === 'es';
+  const pasos = [];
+  if (f.tipo === 'todo' || f.tipo === 'tienen') {
+    const pide = f.tipo === 'todo' ? PROPS[f.b] : [f.p];
+    const falta = pide.filter(p => !PROPS[f.a].includes(p));
+    pasos.push(es ? `Un ${N(f.a).es} tiene ${propsTexto(PROPS[f.a], 'es')}.` : `A ${N(f.a).en} has ${propsTexto(PROPS[f.a], 'en')}.`);
+    if (f.tipo === 'todo') pasos.push(es ? `${mayus(art(f.b, 'es'))} pide ${propsTexto(pide, 'es')}.` : `${mayus(art(f.b, 'en'))} needs ${propsTexto(pide, 'en')}.`);
+    if (falta.length) pasos.push(es ? `Le falta ${propsTexto(falta, 'es')}. ${CONTRAEJEMPLO[falta[0]].es}` : `It lacks ${propsTexto(falta, 'en')}. ${CONTRAEJEMPLO[falta[0]].en}`);
+    else pasos.push(es ? 'No le falta nada: lo cumple.' : 'Nothing is missing: it fits.');
+  } else if (f.tipo === 'algunos' || f.tipo === 'ninguno') {
+    pasos.push(es ? 'Un cuadrado es a la vez rectángulo, rombo y paralelogramo (tiene todas las propiedades).' : 'A square is a rectangle, a rhombus and a parallelogram at the same time (it has all the properties).');
+    pasos.push(f.tipo === 'algunos'
+      ? (es ? `Un cuadrado es ${N(f.a).es} y también ${N(f.b).es}, así que algunos sí lo son.` : `A square is a ${N(f.a).en} and also a ${N(f.b).en}, so some of them are.`)
+      : (es ? `Un cuadrado es ${N(f.a).es} y también ${N(f.b).es}, así que decir «ninguno» es falso.` : `A square is a ${N(f.a).en} and also a ${N(f.b).en}, so saying “none” is false.`));
+  } else {
+    pasos.push(es ? 'Girar o inclinar una figura no cambia sus lados ni sus ángulos: sigue siendo la misma figura.' : 'Turning or tilting a shape does not change its sides or angles: it is still the same shape.');
+  }
+  return `${lista(pasos)}${respuesta(fraseDe(it.id).v ? (es ? 'verdadero' : 'true') : (es ? 'falso' : 'false'), idioma)}`;
+}
+export function feedbackVF(it, contesto, idioma) {
+  const es = idioma === 'es';
+  return `${es ? `Has dicho «${contesto ? 'verdadero' : 'falso'}»: ` : `You said “${contesto ? 'true' : 'false'}”: `}${es ? `la frase es ${fraseDe(it.id).v ? 'verdadera' : 'falsa'}.` : `the sentence is ${fraseDe(it.id).v ? 'true' : 'false'}.`} ${explicaVF(it, idioma)}`;
+}
+
+// ─── Ejercicio 4: ¿Qué nombres le valen? ───────────────────────────────────────
+
+export const enunciadoSeleccion = (it, idioma) => `${figuraHtml(it, idioma)}<p class="instruccion instruccion--enunciado">${idioma === 'es'
+  ? 'Marca todos los nombres que valen para esta figura.' : 'Mark every name that fits this shape.'}</p>`;
+export function lineaNombre(clase, c, idioma) {
+  const es = idioma === 'es';
+  const tiene = PROPS_FIGURA[clase];
+  const ok = valen(clase).includes(c);
+  const pide = c === 'paralelogramo' ? PROPS.paralelogramo : PROPS[c];
+  return es ? `${mayus(N(c).es)} pide ${propsTexto(pide, 'es')}: ${ok ? 'lo cumple' : 'no lo cumple'}.` : `${mayus(N(c).en)} needs ${propsTexto(pide, 'en')}: ${ok ? 'it fits' : 'it does not fit'}.`;
+}
+export function explicaSeleccion(it, idioma) {
+  const buenos = valen(it.clase);
+  const texto = buenos.map(c => N(c)[idioma]).join(', ');
+  return `${figuraHtml(it, idioma)}${lista(CASILLAS.map(c => lineaNombre(it.clase, c, idioma)))}${respuesta(texto, idioma)}`;
+}
+export function feedbackSeleccion(it, marcados, idioma) {
+  const es = idioma === 'es';
+  const buenos = valen(it.clase);
+  const de_mas = marcados.filter(c => !buenos.includes(c)), de_menos = buenos.filter(c => !marcados.includes(c));
+  const nom = l => l.map(c => N(c)[idioma]).join(', ');
+  const partes = [];
+  if (de_mas.length) partes.push(es ? `no valen: ${nom(de_mas)}` : `do not fit: ${nom(de_mas)}`);
+  if (de_menos.length) partes.push(es ? `faltaban: ${nom(de_menos)}` : `missing: ${nom(de_menos)}`);
+  return `${partes.join('; ')}. ${explicaSeleccion(it, idioma)}`.replace(/^./, ch => ch.toUpperCase());
+}
+
+// ─── Introducciones ────────────────────────────────────────────────────────────
+
+const EJEMPLO = { clase: 'rombo', m: { D: 8, d: 4 }, giro: 0, reflejo: false };
+const MARCAS = {
+  es: `<p>Las <strong>rayitas</strong> iguales marcan lados que miden lo mismo; el <strong>cuadradito</strong> marca un ángulo recto; las <strong>flechas</strong> marcan lados paralelos.</p>
+       <p>Se clasifica por las marcas, no por cómo está colocada la figura.</p>`,
+  en: `<p>Equal <strong>little marks</strong> show sides with the same length; a <strong>little square</strong> shows a right angle; <strong>arrows</strong> show parallel sides.</p>
+       <p>You classify a shape by its marks, not by how it is placed.</p>`,
+};
+const PRECISO = {
+  es: `<p>Aquí valen todos los nombres que cumplen, así que el <strong>cuadrado</strong> también es rectángulo, rombo y paralelogramo. Por eso se pide <strong>el nombre más preciso</strong>: el que dice más de la figura.</p>
+       <p><strong>Romboide</strong>: paralelogramo que no es ni rectángulo ni rombo.</p>`,
+  en: `<p>Every name that fits is correct, so a <strong>square</strong> is also a rectangle, a rhombus and a parallelogram. That is why we ask for <strong>the most precise name</strong>: the one that says the most about the shape.</p>
+       <p><strong>Rhomboid</strong>: a parallelogram that is neither a rectangle nor a rhombus.</p>`,
+};
+const intro = (clave, es, en) => ({
+  es: `<h2>Cómo se hace</h2>${figuraHtml(EJEMPLO, 'es')}${es}${MARCAS.es}${PRECISO.es}`,
+  en: `<h2>How it works</h2>${figuraHtml(EJEMPLO, 'en')}${en}${MARCAS.en}${PRECISO.en}`,
+});
+export const INTRO = {
+  marcas: intro('marcas',
+    `<p>Esta figura tiene los cuatro lados iguales (rayitas) y ningún ángulo recto: es un <strong>rombo</strong>.</p>`,
+    `<p>This shape has four equal sides (little marks) and no right angle: it is a <strong>rhombus</strong>.</p>`),
+  propiedades: intro('propiedades',
+    `<p>Pregúntate dos cosas: ¿los cuatro lados son iguales? ¿hay ángulos rectos? Este ejemplo tiene lados iguales y ningún ángulo recto: es un <strong>rombo</strong>.</p>`,
+    `<p>Ask yourself two things: are all four sides equal? Are there right angles? This example has equal sides and no right angle: it is a <strong>rhombus</strong>.</p>`),
+  vf: intro('vf',
+    `<p>Piensa qué pide cada nombre: un cuadrado cumple todo, así que «todo cuadrado es rectángulo» es <strong>verdadero</strong>, pero «todo rectángulo es cuadrado» es <strong>falso</strong>.</p>`,
+    `<p>Think about what each name needs: a square has everything, so “every square is a rectangle” is <strong>true</strong>, but “every rectangle is a square” is <strong>false</strong>.</p>`),
+  seleccion: intro('seleccion',
+    `<p>Marca todos los nombres que valen. Para este rombo: <strong>paralelogramo</strong> y <strong>rombo</strong>.</p>`,
+    `<p>Mark every name that fits. For this rhombus: <strong>parallelogram</strong> and <strong>rhombus</strong>.</p>`),
+};
+
+export { errorDeNombre, CLASES, CASILLAS, ORDEN_PROPS };
