@@ -357,3 +357,7 @@ Heredadas de las fichas de la U6 y la U7 de las que sale esta (las de la app, lo
 - (U7, 214 y 218) En zsh, `git commit -- $VARIABLE` no separa palabras: las rutas, en la propia línea. **Un fichero nuevo (un `reserva.js`) no entra en `git commit -- rutas` si no se ha hecho antes `git add -- rutas`** (la publicación de Pages estuvo siete horas en rojo por uno).
 - (U7, 214 y 218) `aTexto` escribe las unidades con espacio duro, y `\s` en JS casa con él: normaliza los blancos antes de un `includes`, y para distinguir `75 %` de `75%` mira el texto sin normalizar.
 - (U7, 215) Si esta ficha da un nombre de error o de función y la base trae otro para lo mismo, **manda la base** (su ENTREGA): usa sus ids y dilo en la terminada.
+- (260, 9-dic) Al repartir un 20 % de «iguales» en un generador con `continue` por cotas, **el sorteo se hace fuera del bucle**: dentro, los casos con error se rechazan más y los iguales salían al 26 %.
+- (260) Con 2 saltos `superficie-por-diez` y `un-solo-salto` valen lo mismo (100): se usa `un-solo-salto`. Un test que escribe «3 m²» en un campo de dm² recibe `null` de `errorCambio` (mismo valor): el aviso de otra unidad lo da `esOtraUnidad`, antes de corregir.
+- (260) En el texto de las explicaciones el signo va como `&gt;`/`&lt;`; el test lo compara con `signoHtml`, no con `>`.
+- (260) Las huellas del examen 2 de la U8 no existían: `HUELLAS_EXAMEN` está vacío; la 272 las carga.
