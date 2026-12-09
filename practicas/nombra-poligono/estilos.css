@@ -1,0 +1,10 @@
+/* «Nombra el polígono»: solo lo que no está ya en ../_comun/estilos.css. */
+
+.figura-geo { text-align: center; margin: 0 0 .8rem; }
+.figura-geo svg { max-width: 100%; height: auto; max-height: 240px; }
+.fila-campo { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: 0 0 .9rem; }
+.fila-campo input.campo-numero { margin: 0; }
+.figuras-4 { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0 0 .8rem; }
+.figura-opcion { position: relative; min-height: 44px; padding: .4rem; display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+.figura-opcion__letra { font-weight: 700; }
+.figura-opcion svg { width: 100%; max-width: 150px; height: auto; max-height: 130px; }
