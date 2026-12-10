@@ -23,17 +23,76 @@ Son trece mini-aplicaciones para 1.º ESO bilingüe sobre la unidad 8, **Geometr
   distractores, cada uno con `null` cuando no sirve), la huella FNV-1a del caso normalizado por valor y por figura, y
   **el banco de contextos con la cota del acta**. La API está en su cabecera y en la ENTREGA de la tarea 257.
 
+**Publicadas** (a 2026-12-10): ninguna. La tarea 271 revisó el paquete 1 (`clasifica-angulo`, `angulo-que-falta` y `leelo8`)
+y reabrió las tres (`reparto-practicas-u2/hechos/reabiertas/258--…`, `259--…` y `270--…`); las publica la siguiente
+publicación de la cadena (272-276) en cuanto cierren.
+
 ## 1. Qué ve el alumno
 
-Por escribir (tareas 271-276).
+Lo mismo que en la unidad 2 (§1 de [practicas-unidad2.md](practicas-unidad2.md)): código, 10 puntos por ejercicio con 5
+vidas, el idioma de cada ítem sorteado, el feedback con los números del ítem, el botón «No lo sé» y la tarea de la semana.
+Lo propio de la unidad 8 (apartados 1-3, 5, 6 y 8 escritos por la tarea 271 el 2026-12-10, al revisar el paquete 1):
+
+1. **La portada enseña la unidad 8 desde el lunes 26-4-2027** (`desde` de la unidad 8 en `UNIDADES`, `catalogo.js`), con
+   una sola «UD 8. Geometría» hacia fuera (los bloques A y B solo existen por dentro). Las prácticas salen por **paquetes**
+   (`BLOQUES` en `practicas/portada.js`): paquete 1 (`clasifica-angulo`, `angulo-que-falta`), 2 (`unidades-superficie`,
+   `perimetro-o-area`), 3 (`hipotenusa-o-cateto`, `pitagoras-figura`), 4 (`nombra-poligono`, `nombre-mas-preciso`), 5
+   (`elementos-circunferencia`, `que-movimiento`), 6 (`cuenta-ejes`) y «Para toda la unidad» (`errores8`, `leelo8`).
+   `leelo8` filtra su vocabulario por fecha (`PAQUETES_DESDE`): el 26-4 solo saca lo del paquete 1.
+2. **Casi todos los ítems llevan una figura**, generada desde los números del ítem por `geometria.js` (nunca una imagen
+   fija): sale girada o reflejada, a escala, con todo lo que nombra el enunciado rotulado y **sin que lo que se pregunta se
+   pueda medir** en ella. Se clasifica por las marcas (el cuadradito del recto, las flechas de las paralelas), nunca por la
+   posición.
+3. **Una medida tiene muchas escrituras y todas son la misma respuesta** (`2 m²` y `20 000 cm²`; `90°` y «recto»), pero
+   `12 cm` y `12 cm²` son dos opciones distintas. Los grados se teclean como `55`, `55°` o `55º`.
+4. **La notación del acta de la unidad** (punto o): el ángulo con gorro en los dos idiomas (`Â`, `AB̂C`; nunca `∠`),
+   grados pegados al número, `·` para multiplicar, la unidad detrás del resultado y al cuadrado en el área, `π ≈ 3,14`
+   dicho en el enunciado, coma decimal en español y punto en inglés, espacio fino desde las cinco cifras. Inglés británico:
+   *trapezium* (nunca *trapezoid*), *centre*, *metre*, *anticlockwise*.
+5. **Realismo**: cada contexto con su cota del acta (habitación de 2 a 8 m, valla de 3 a 40 € el metro…); ángulos enteros
+   de 5° a 175°, a 5° o más de 90° y de 180° salvo que sean justo 90° o 180°.
 
 ## 2. Cómo lee el profesor los resultados
 
-Por escribir (tareas 271-276).
+Igual que en las unidades 2-7 (§2 de [practicas-unidad2.md](practicas-unidad2.md)): el panel `practicas/profesor.html`, la
+nube del espacio de cada profesor y la vista «Fallos» con «qué falla más». **Cada fallo lleva el id de un error típico** en
+el campo `error` (`api.responder({ error })`): los de la unidad, en `ERRORES_TIPICOS` de `geometria.js` (restar de 360° en el
+triángulo, dar al opuesto el valor del contiguo, confundir complementario y suplementario, perímetro por área, de 10 en 10 en
+la superficie, sumar sin elevar en Pitágoras, juzgar por la posición…), cada uno con su nombre `{ es, en }`; y los propios de
+una práctica, en su `logica.js` (`ERRORES_LEELO` de `leelo8`, `errorDe` de `clasifica-angulo`). Como en las unidades 3-7, el
+panel no traduce todavía los ids propios a su nombre. Desde la tarea 279 se guarda además el tiempo activo de cada ejercicio
+(`informe-actividad.mjs --tiempos`).
 
 ## 3. La base común de la unidad 8
 
-Por escribir (tareas 271-276). Mientras tanto: la cabecera de `practicas/_comun/geometria.js` y la ENTREGA de la 257.
+Un módulo nuevo en `practicas/_comun/` (tarea 257), puro salvo el SVG que devuelve: **`geometria.js`** (descrito arriba). La
+API completa está en su cabecera y en la ENTREGA de la tarea 257 (`reparto-practicas-u2/salidas/257-base-unidad8/ENTREGA.md`);
+lo esencial:
+
+| Qué | Cómo |
+|---|---|
+| Las figuras | `angulo`, `angulosQueSeCortan`, `paralelasYSecante`, `trianguloAngulos`, `circulo`, `rectangulo`, `poligono`, `cuadricula`…: SVG desde los datos, con `aria-label` en el idioma del ítem que no da la respuesta; lanzan `ErrorGeometria` si la figura no existe o lo rotulado no cuadra |
+| Lo exacto | `exacto`, `sumanAngulos`, `anguloValido`, `claseAngulo`, el triángulo que existe, Pitágoras y las ternas del acta, con enteros y `Fraccion` |
+| Las medidas | `Cantidad` y `mismoValor` de `proporcion.js` (por valor y por dimensión) |
+| Los errores típicos | `ERRORES_TIPICOS` (§2) y `distractores(candidatos, correcta, { validas })` (sin dos que valgan lo mismo ni ninguna verdadera por inclusión) |
+| Lo que nunca es error | `NO_ES_ERROR` (*right triangle* / *right-angled triangle*, octógono / octágono…) |
+| Los contextos | `CONTEXTOS`, cada uno con su cota del acta, `generarDatos`, `dentroDeCota`; `NOMBRES` inventados |
+| Los casos reservados | `huellaCaso(tipo, datos)`: la FNV-1a del caso **normalizado por valor y por figura** (el mismo triángulo girado o reflejado, el rectángulo de 6 por 4 y el de 4 por 6), para apartar los casos de examen sin escribirlos |
+
+Lo aprendido en la revisión del paquete 1 (tarea 271):
+
+- **Las figuras solo se revisan mirándolas.** Los tests de las tres prácticas pasaban y ninguna se había abierto en el
+  navegador: `angulo-que-falta` no enlazaba su `estilos.css` (el «°» salía suelto bajo el campo) y en el ej. 3 de
+  `clasifica-angulo` los rótulos de medida encogían con la figura hasta unos 7 px. Captura a 375 px de cada ejercicio.
+- **En inglés, *right* es «recto»**: «The answer is right», «81° is not right» o «the shape that fits is the right one»
+  se leen como «correcto». Con las clases de ángulo, el sustantivo y el artículo: «a right angle», «a full turn».
+- **La inclusión también vale para el vocabulario**: *angle* frente a *right angle*, *line segment* frente a *diameter*,
+  *ray* frente a *arm* son dos respuestas defendibles en «¿qué significa…?».
+- «El mismo caso» en geometría es también **la misma figura sin valor que hay que clasificar** (el 40° de la hoja 1 que se
+  mide y se clasifica es el mismo caso que el ej. 2 de `clasifica-angulo`), y la misma frase de definición con la misma palabra
+  que falta, aunque cambie la redacción.
+
+Tests: `tests/practicas-geometria.test.js` (la base de la unidad) y dos por práctica (lógica y «No lo sé»).
 
 ## 4. El contrato de una práctica
 
@@ -42,11 +101,48 @@ figura sale de `geometria.js`.
 
 ## 5. Cómo se añade una práctica
 
-Por escribir (tareas 271-276).
+Como en la unidad 2 (§5 de [practicas-unidad2.md](practicas-unidad2.md)): copiar `practicas/plantilla/`, fila en
+`catalogo.js` con `unidad: 8` y `disponible: false`, `logica.js` y su test antes que la interfaz, la línea de `DESTREZAS` en
+`registro.js` y la fila de §7 en el mismo commit (lo exige `tests/practicas-registro.test.js`), su `slug` en un bloque de
+`BLOQUES`, **el `<link>` a su `estilos.css` en `index.html`** si lo tiene y, al publicarla, `disponible: true`. Lo propio de la
+unidad 8:
+
+1. Toda figura, de `geometria.js` con los datos del ítem; lo que se comprueba, con enteros y `Fraccion` (**nunca coma
+   flotante, `Math.sqrt`, `toFixed` ni `eval`**); la coma flotante, solo para dibujar. Cada resultado, comprobado en el test
+   por un segundo camino.
+2. **Cada distractor, de un error típico** de `ERRORES_TIPICOS` (o uno propio con su nombre `{ es, en }`), y el mismo id en
+   `api.responder({ error })`. Ninguna opción que valga lo mismo que otra por valor y dimensión, **ninguna enfrentada a la
+   clase que la contiene** (un cuadrado y «rectángulo»; *angle* y *right angle*) ni ninguna pareja válida de `NO_ES_ERROR`.
+3. Las reglas de contenido de la unidad 8 (en cada ficha 257-278 y, por encima, el acta de la unidad, firma F0 del 7-12,
+   `8. Geometry/inventario-unidad8-revision.md`): cada ejercicio respeta la `sesion` de sus destrezas (ningún área ni unidad
+   de superficie antes de la sesión 5, ningún Pitágoras antes de la 8), solo las ternas del acta y raíces exactas, y cada
+   contexto con su cota, que el test comprueba.
+4. **Los casos fijos no copian las hojas ni los exámenes** de la unidad, por valor y por figura: los de las hojas, en claro;
+   los de los exámenes semanales y de los finales, por `huellaCaso`, calculada fuera del repositorio. Si la clave de la reserva
+   no distingue una frase o una figura concreta, no sirve.
+5. Probarla en el navegador **pulsando cada botón con un clic**, a 375 px y en ancho, en los dos idiomas, mirando cada
+   figura y leyendo el feedback de un acierto y el de un fallo.
 
 ## 6. Las trece prácticas
 
-Por escribir (tareas 271-276).
+Una fila por práctica, en el orden de los paquetes de la portada. Los ejercicios y las cotas de cada una están en su ENTREGA
+(`reparto-practicas-u2/salidas/NN-<slug>/`) y los escribe aquí la tarea que la publique (271-276).
+
+| id | Práctica | Ejercicios | Paquete | Estado (10-12-2026) |
+|---|---|---|---|---|
+| 103 | `clasifica-angulo` | 3: por su medida, en la figura, ¿cuál es…? | 1 | reabierta por la 271 (rótulos del ej. 3, inglés, un caso de la hoja) |
+| 104 | `angulo-que-falta` | 4: dos rectas que se cortan, en el triángulo, en línea recta, entre paralelas | 1 | reabierta por la 271 (falta su `estilos.css`; dos frases de feedback) |
+| 105 | `unidades-superficie` | 4 | 2 | lista (260); la revisa la 272 |
+| 106 | `perimetro-o-area` | 3 | 2 | lista (261); la revisa la 272 |
+| 107 | `hipotenusa-o-cateto` | 3 | 3 | lista (262); la revisa la 273 |
+| 108 | `pitagoras-figura` | 4 | 3 | lista (263); la revisa la 273 |
+| 109 | `nombra-poligono` | 3 | 4 | lista (264); la revisa la 274 |
+| 110 | `nombre-mas-preciso` | 4 | 4 | lista (265); la revisa la 274 |
+| 111 | `elementos-circunferencia` | 3 | 5 | lista (266); la revisa la 275 |
+| 112 | `que-movimiento` | 3 | 5 | lista (267); la revisa la 275 |
+| 113 | `cuenta-ejes` | 3 | 6 | lista (268); la revisa la 276 |
+| 114 | `errores8` | 3 | toda la unidad (se publica con el 3) | lista (269); la revisa la 273 |
+| 115 | `leelo8` | 4: la palabra, léelo, la consigna, completa | toda la unidad | reabierta por la 271 (inclusiones en «La palabra», casos del papel en «Completa») |
 
 ## 7. Qué práctica cubre qué destreza de la unidad 8
 
@@ -198,4 +294,14 @@ ya sale en `pitagoras-figura` 4 (las ternas por 0,1 y 0,5); **U8-5C-02** (radio 
 
 ## 8. Dónde está lo demás
 
-Por escribir (tareas 271-276).
+- El reparto con el que se hacen: `reparto-practicas-u2/` (tareas 257-278; las reglas de la unidad 8 en cada ficha, lo
+  entregado en `salidas/NN-<slug>/ENTREGA.md`, las revisiones en `hechos/reabiertas/`). El reparto de la unidad en el material
+  del curso (`8. Geometry/reparto-unidad8/`) no toca la app.
+- La revisión y publicación de cada paquete, con la **propuesta de la tarea de la app** de ese paquete (seis, una por
+  paquete): tareas 271-276; la 277 las monta en el panel con Juan Luis.
+- El inventario de la unidad (solo lectura, fuera del repositorio):
+  `<iCloud>/mat/1º ESO/apuntes-1eso-bilingue/8. Geometry/inventario-unidad8.tsv`, con el acta de su revisión
+  (`inventario-unidad8-revision.md`, firma F0 del 7-12: la clasificación inclusiva y exclusiva, la notación, las ternas, las
+  cotas y las prácticas por paquete) y el contrato de las figuras (`8. Geometry/figuras/LISTA-DE-FIGURAS.md`).
+- Tests: `tests/practicas-geometria.test.js` (la base de la unidad), `tests/practicas-<slug>.test.js` y
+  `tests/practicas-ayuda-<slug>.test.js` (por práctica) y `tests/practicas-registro.test.js` (§7 contra `DESTREZAS`).
