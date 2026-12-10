@@ -1,0 +1,17 @@
+/* «Cuenta los ejes»: solo lo que no está ya en ../_comun/estilos.css. */
+
+.figura-geo { text-align: center; margin: 0 0 .8rem; }
+.figura-geo svg { max-width: 100%; height: auto; max-height: 240px; }
+.tarjetas { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0 0 .8rem; }
+.tarjeta-figura {
+  min-height: 44px; padding: .4rem; border: 2px solid var(--borde, #cbd5e1); border-radius: 12px;
+  background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.tarjeta-figura svg, .tarjeta--explica svg { max-width: 100%; height: auto; max-height: 110px; }
+.tarjeta-figura--marcada { border-color: var(--primario, #1d4ed8); background: var(--primario-claro, #dbeafe); }
+.tarjeta-figura--bien { border-color: var(--correcto); background: var(--correcto-claro); }
+.tarjeta-figura--falta { border-color: var(--correcto); border-style: dashed; }
+.tarjeta-figura--mal { border-color: var(--error); background: var(--error-claro); }
+.tarjeta-figura:focus-visible { outline: 3px solid var(--primario, #1d4ed8); outline-offset: 2px; }
+.tarjetas--explica { grid-template-columns: repeat(4, 1fr); gap: .3rem; }
+.tarjeta--explica { text-align: center; }
