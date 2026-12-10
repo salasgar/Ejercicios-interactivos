@@ -1,0 +1,12 @@
+/* Práctica «Léelo en inglés» (unidad 8): solo lo que no está ya en ../_comun/estilos.css. */
+
+/* Frases y términos en inglés (o en español) que hay que leer. */
+.texto-en { font-size: 1.15rem; line-height: 1.9; margin: .4rem 0 1rem; overflow-wrap: anywhere; }
+
+/* Cuatro opciones largas (lecturas, traducciones): siempre en una columna (a 375 px no caben dos). */
+.elecciones--1 { grid-template-columns: 1fr; }
+.elecciones--1 .eleccion { text-align: left; overflow-wrap: anywhere; }
+
+/* Figuras dentro de las opciones y del enunciado: caben en 375 px. */
+.eleccion svg, .app .texto-fig svg { max-width: 100%; height: auto; max-height: 9rem; }
+.elecciones--fig { grid-template-columns: repeat(2, 1fr); }
