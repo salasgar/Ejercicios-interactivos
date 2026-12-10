@@ -19,8 +19,8 @@ export const rangoSin90 = (min, max, margen = 5) => {
 };
 /** Los ángulos que se dibujan: de 20° a 160°, a 5° o más de 90° (el 90° no entra en los cruces ni en las paralelas). */
 export const ANGULOS_CRUCE = rangoSin90(20, 160);
-/** Entre paralelas: de 25° a 155° y a 15° o más de 90° (si no, no se distingue el agudo del obtuso). */
-export const ANGULOS_PARALELAS = rangoSin90(25, 155, 15);
+/** Entre paralelas: de 35° a 145° y a 15° o más de 90° (si no, no se distingue el agudo del obtuso). */
+export const ANGULOS_PARALELAS = rangoSin90(35, 145, 15);
 
 const giroAzar = rng => (rng.azar() < 0.25 ? 0 : rng.entero(3, 34) * 5);
 
@@ -119,7 +119,7 @@ export const claveLlano = it => `l|${[...it.dados].sort((p, q) => p - q).join('-
 export function candidatosLlano(it) {
   const c = [['restar-de-360', ...it.dados], ['restar-de-90', ...it.dados]];
   if (it.dados.length === 1) c.push(['copiar-el-dato', it.dados[0]]);
-  else { c.push(['restar-solo-uno', it.dados[0], it.dados[1]], ['restar-solo-uno', it.dados[1], it.dados[0]]); }
+  else { c.push(['restar-solo-uno', it.dados[0], it.dados[1]], ['restar-solo-uno', it.dados[1], it.dados[0]], ['sumar-sin-restar', ...it.dados]); }
   return c;
 }
 

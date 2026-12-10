@@ -152,9 +152,12 @@ const APARTE = {
   'sumar-sin-restar': (it, m, i) => dos(`${gr(m)} es lo que suman los dos ángulos que se ven: falta restarlo de 180°.`, `${gr(m)} is what the two angles you can see add up to: you still have to subtract it from 180°.`, i),
   'restar-solo-uno': (it, m, i) => dos('Hay que restar de 180° todos los ángulos que se ven, no solo uno.', 'You have to subtract all the angles you can see from 180°, not just one.', i),
   'copiar-el-dato': (it, m, i) => dos(`${gr(m)} es el ángulo que ya te dan: <strong>x</strong> es el que falta.`, `${gr(m)} is the angle you are already given: <strong>x</strong> is the one that is missing.`, i),
-  'contiguo-por-correspondiente': (it, m, i) => dos(`${gr(m)} es el ángulo de al lado: estos dos ángulos miden lo mismo.`, `${gr(m)} is the angle next to it: these two angles are equal.`, i),
+  'contiguo-por-correspondiente': (it, m, i) => dos(`${gr(m)} es el ángulo de al lado; <strong>x</strong> y el ángulo de ${gr(it.dado)} miden lo mismo.`, `${gr(m)} is the angle next to it; <strong>x</strong> and the ${gr(it.dado)} angle are equal.`, i),
   'correspondiente-por-contiguo': (it, m, i) => dos('Estos dos ángulos están uno al lado del otro: suman 180° y no miden lo mismo.', 'These two angles are next to each other: they add up to 180° and are not equal.', i),
-  'otro-valor': (it, m, i) => dos(`${gr(m)} no es. Mira cómo están colocados <strong>x</strong> y el ángulo que te dan.`, `${gr(m)} is not right. Look at where <strong>x</strong> and the given angle are.`, i),
+  'otro-valor': (it, m, i) => {
+    const varios = (it.dados?.length ?? 1) > 1;
+    return dos(`${gr(m)} no es. Mira cómo están colocados <strong>x</strong> y ${varios ? 'los ángulos que te dan' : 'el ángulo que te dan'}.`, `${gr(m)} is not correct. Look at where <strong>x</strong> and ${varios ? 'the given angles are' : 'the given angle is'}.`, i);
+  },
 };
 export function feedback(it, error, mia, idioma) {
   const aparte = error && APARTE[error] ? `<p>${APARTE[error](it, mia, idioma)}</p>` : '';
