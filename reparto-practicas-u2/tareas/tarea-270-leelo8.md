@@ -365,3 +365,7 @@ Heredadas de las fichas de la U6 y la U7 de las que sale esta (las de la app, lo
 - (U7, 214 y 218) En zsh, `git commit -- $VARIABLE` no separa palabras: las rutas, en la propia línea. **Un fichero nuevo (un `reserva.js`) no entra en `git commit -- rutas` si no se ha hecho antes `git add -- rutas`** (la publicación de Pages estuvo siete horas en rojo por uno).
 - (U7, 214 y 218) `aTexto` escribe las unidades con espacio duro, y `\s` en JS casa con él: normaliza los blancos antes de un `includes`, y para distinguir `75 %` de `75%` mira el texto sin normalizar.
 - (U7, 215) Si esta ficha da un nombre de error o de función y la base trae otro para lo mismo, **manda la base** (su ENTREGA): usa sus ids y dilo en la terminada.
+- (U8, 270) Ni vocabulario ni consignas pueden ir juntos si comparten **familia** (perimeter/circumference, area/superficie, nombrar…): cada término y consigna declara sus `fam`, y el test lleva su propia lista de solapes. Una distractora de la misma familia es la segunda respuesta correcta.
+- (U8, 270) Un distractor de «Completa» puede ser verdadero en un paquete que aún no toca (rombo con «hexagon» antes del P4): el test de palabras por paquete lo caza; revisa los falsos, no solo la buena.
+- (U8, 270) Isósceles exclusivo en el vocabulario («exactamente dos»): así equilátero/isósceles/escaleno pueden enfrentarse; con el inclusivo serían dos buenas.
+- (U8, 270) Retocar código con `python3` se salta la regla de Edit/Write (me pasó otra vez con las familias de consignas): usar Edit.
