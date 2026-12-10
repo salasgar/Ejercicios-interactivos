@@ -1,99 +1,132 @@
-// Teorema de Pitágoras: hallar la hipotenusa o un cateto de un triángulo
-// rectángulo. Usa ternas pitagóricas (escaladas) para que la raíz cuadrada
-// final salga siempre exacta.
+// Teorema de Pitágoras (unidad 8): la hipotenusa y un cateto, en figura y en contexto (cable, cometa,
+// diagonal de una parcela, escalera), y con lados decimales que salen de una terna (por 0,1 y 0,5).
+// Solo las ternas del acta (contextos_geometria.js): ninguna raíz sale inexacta ni fuera de cota.
+// Todo es entero: lados enteros en unidades y lados decimales en décimas; las claves son valor + unidad.
 
-import { construirOpciones, conReintentos, erroresDe, tex } from './index.js';
+import { construirOpciones, conReintentos, erroresDe } from './index.js';
+import { PITAGORAS, PITAGORAS_DEC, TERNAS_DECIMALES, ternasEn, dec, conUnidad, entTexto, decEs, decEn } from './contextos_geometria.js';
 
-export const errores = {
-  no_eleva_al_cuadrado: { concepto: 'teorema_pitagoras',
-    es: 'El teorema de Pitágoras trabaja con los cuadrados de los lados, no con los lados directamente.', en: "Pythagoras' theorem works with the squares of the sides, not with the sides directly." },
-  olvida_raiz_cuadrada: { concepto: 'teorema_pitagoras',
-    es: 'Te falta el último paso: la raíz cuadrada.', en: 'You are missing the last step: the square root.' },
-};
+const e = (id, es, en) => [id, { concepto: 'teorema_pitagoras', es, en }];
+export const errores = Object.fromEntries([
+  e('no_eleva_al_cuadrado', 'El teorema de Pitágoras trabaja con los cuadrados de los lados, no con los lados directamente.', "Pythagoras' theorem works with the squares of the sides, not with the sides directly."),
+  e('olvida_raiz_cuadrada', 'Te falta el último paso: la raíz cuadrada.', 'You are missing the last step: the square root.'),
+  e('multiplica_por_dos_en_vez_de_elevar', 'Elevar un número al cuadrado es multiplicarlo por sí mismo, no por 2.', 'Squaring a number means multiplying it by itself, not by 2.'),
+  e('resta_los_lados', 'Para hallar un cateto hay que restar los cuadrados, no los lados: primero elevas al cuadrado y después restas.', 'To find a leg you subtract the squares, not the sides: first you square and then you subtract.'),
+  e('suma_al_buscar_cateto', 'Un cateto es más corto que la hipotenusa: no se halla sumando. Es la hipotenusa al cuadrado menos el otro cateto al cuadrado.', 'A leg is shorter than the hypotenuse, so it is not found by adding. It is the hypotenuse squared minus the other leg squared.'),
+]);
 const E = erroresDe(errores);
 
 export const preguntas = {
-  hipotenusa: { es: 'En un triángulo rectángulo, los catetos miden {a} y {b} cm. ¿Cuánto mide la hipotenusa?', en: 'In a right triangle, the legs measure {a} and {b} cm. What is the length of the hypotenuse?' },
-  cateto: { es: 'En un triángulo rectángulo, la hipotenusa mide {c} cm y un cateto mide {a} cm. ¿Cuánto mide el otro cateto?', en: 'In a right triangle, the hypotenuse measures {c} cm and one leg measures {a} cm. What is the length of the other leg?' },
+  ...Object.fromEntries(PITAGORAS.flatMap(c => [
+    [`${c.id}_hip`, { es: c.hip_es, en: c.hip_en }],
+    [`${c.id}_cat`, { es: c.cat_es, en: c.cat_en }],
+  ])),
+  ...Object.fromEntries(PITAGORAS_DEC.flatMap(c => [
+    [`dec_${c.id}_hip`, { es: c.hip_es, en: c.hip_en }],
+    [`dec_${c.id}_cat`, { es: c.cat_es, en: c.cat_en }],
+  ])),
 };
 
-// Notas de los pasos de la solución (sin números: los números van en el paso).
 export const notas = {
   suma_cuadrados: { es: 'La hipotenusa al cuadrado es la suma de los cuadrados de los catetos.', en: 'The hypotenuse squared is the sum of the squares of the legs.' },
   resta_cuadrados: { es: 'Un cateto al cuadrado es la hipotenusa al cuadrado menos el otro cateto al cuadrado.', en: 'One leg squared is the hypotenuse squared minus the other leg squared.' },
   raiz_cuadrada: { es: 'Y hacemos la raíz cuadrada.', en: 'And we take the square root.' },
 };
 
-const T = tex;
-const num = (v, error, pasos) => ({ tex: T(v), clave: v, error, pasos });
 const paso = (tex, nota = null, calculo = null) => ({ tex, nota, calculo });
 const mal = (tex, calculo = null) => ({ tex, mal: true, calculo });
 
-const TERNAS = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [7, 24, 25], [9, 12, 15], [20, 21, 29], [12, 16, 20]];
-
-function hipotenusa(rng) {
-  const [a, b, c] = rng.elegir(TERNAS);
-  const k = rng.entero(1, 10);
-  const A = a * k, B = b * k, C = c * k;
+/** f = 100 con lados enteros (centésimas de unidad por unidad), f = 10 con lados en décimas. */
+function construir(rng, ctx, tipo, decimal) {
+  const f = decimal ? 10 : 100;
+  const ternas = decimal
+    ? TERNAS_DECIMALES.filter(([a, b, c]) => c >= ctx.hip[0] && c <= ctx.hip[1] && a >= ctx.cat[0] && b <= ctx.cat[1]
+      && (!ctx.pie || (a >= ctx.pie[0] && a <= ctx.pie[1] && a < b)))
+    : ternasEn(ctx);
+  if (!ternas.length) return null;
+  const [a0, b0, C] = rng.elegir(ternas);
+  const val = v => dec(v * f);
+  const sq = v => dec((v * v * f * f) / 100);
+  const sqC = (v) => (v * v * f * f) / 100;
+  const op = (v, error, pasos) => ({ tex: conUnidad(v, ctx.u, 1), clave: `${v}|${ctx.u}`, error, pasos });
+  const [A, B] = ctx.dadoMenor || rng.moneda() ? [a0, b0] : [b0, a0];
+  const par = x => (decimal ? { [x.k]: decEs(x.v * f), [`${x.k}_en`]: decEn(x.v * f) } : { [x.k]: entTexto(x.v) });
+  const prefijo = decimal ? 'dec_' : '';
+  const nuevo = (v, error, calculo) => { const o = op(v, error); o.pasos = [mal(`${calculo} = ${o.tex}`)]; return o; };
+  const cuadrado = v => `${val(v)}^{2}`;
+  if (tipo === 'hip') {
+    const S = sqC(A) + sqC(B);
+    const correcta = op(C * f);
+    return {
+      texto: { clave: `${prefijo}${ctx.id}_hip`, params: ctx.dadoMenor
+        ? { ...par({ k: 'a', v: B }), ...par({ k: 'b', v: A }) }
+        : { ...par({ k: 'a', v: A }), ...par({ k: 'b', v: B }) } },
+      enunciado: '',
+      correcta,
+      solucion: [
+        paso(`${cuadrado(A)} + ${cuadrado(B)} = ${sq(A)} + ${sq(B)} = ${dec(S)}`, 'suma_cuadrados'),
+        paso(`\\sqrt{${dec(S)}} = ${correcta.tex}`, 'raiz_cuadrada'),
+      ],
+      distractores: rng.barajar([
+        nuevo((A + B) * f, E('no_eleva_al_cuadrado'), `${val(A)} + ${val(B)}`),
+        nuevo(S, E('olvida_raiz_cuadrada'), `${cuadrado(A)} + ${cuadrado(B)}`),
+        nuevo(2 * (A + B) * f, E('multiplica_por_dos_en_vez_de_elevar'), `${val(A)} \\cdot 2 + ${val(B)} \\cdot 2`),
+      ]).filter(o => o.clave !== correcta.clave),
+    };
+  }
+  const D = sqC(C) - sqC(A);
+  const correcta = op(B * f);
   return {
-    texto: { clave: 'hipotenusa', params: { a: A, b: B } },
+    texto: { clave: `${prefijo}${ctx.id}_cat`, params: { ...par({ k: 'c', v: C }), ...par({ k: 'a', v: A }) } },
     enunciado: '',
-    correcta: num(C),
+    correcta,
     solucion: [
-      paso(`${A}^{2} + ${B}^{2} = ${T(A * A)} + ${T(B * B)} = ${T(A * A + B * B)}`, 'suma_cuadrados'),
-      paso(`\\sqrt{${A * A + B * B}} = ${T(C)}`, 'raiz_cuadrada'),
+      paso(`${cuadrado(C)} - ${cuadrado(A)} = ${sq(C)} - ${sq(A)} = ${dec(D)}`, 'resta_cuadrados'),
+      paso(`\\sqrt{${dec(D)}} = ${correcta.tex}`, 'raiz_cuadrada'),
     ],
-    distractores: [
-      num(A + B, E('no_eleva_al_cuadrado'), [
-        mal(`${A} + ${B} = ${T(A + B)}`),
-      ]),
-      num(A * A + B * B, E('olvida_raiz_cuadrada'), [
-        paso(`${A}^{2} + ${B}^{2} = ${T(A * A)} + ${T(B * B)} = ${T(A * A + B * B)}`),
-        mal(`x = ${T(A * A + B * B)}`),
-      ]),
-    ],
-    genericos: [num(C + 1), num(Math.max(1, C - 1))],
+    distractores: rng.barajar([
+      nuevo((C - A) * f, E('resta_los_lados'), `${val(C)} - ${val(A)}`),
+      nuevo(D, E('olvida_raiz_cuadrada'), `${cuadrado(C)} - ${cuadrado(A)}`),
+      nuevo((C + A) * f, E('suma_al_buscar_cateto'), `${val(C)} + ${val(A)}`),
+    ]).filter(o => o.clave !== correcta.clave),
   };
 }
 
-function cateto(rng) {
-  const [a, b, c] = rng.elegir(TERNAS);
-  const k = rng.entero(1, 10);
-  const A = a * k, B = b * k, C = c * k;
-  return {
-    texto: { clave: 'cateto', params: { a: A, c: C } },
-    enunciado: '',
-    correcta: num(B),
-    solucion: [
-      paso(`${C}^{2} - ${A}^{2} = ${T(C * C)} - ${T(A * A)} = ${T(C * C - A * A)}`, 'resta_cuadrados'),
-      paso(`\\sqrt{${C * C - A * A}} = ${T(B)}`, 'raiz_cuadrada'),
-    ],
-    distractores: [
-      num(C - A, E('no_eleva_al_cuadrado'), [
-        mal(`${C} - ${A} = ${T(C - A)}`),
-      ]),
-      num(C * C - A * A, E('olvida_raiz_cuadrada'), [
-        paso(`${C}^{2} - ${A}^{2} = ${T(C * C)} - ${T(A * A)} = ${T(C * C - A * A)}`),
-        mal(`x = ${T(C * C - A * A)}`),
-      ]),
-    ],
-    genericos: [num(B + 1), num(Math.max(1, B - 1))],
-  };
-}
+const subtipo = (id, items, contextos, tipo, decimal = false) => ({
+  id, items,
+  generar: conReintentos(rng => {
+    const datos = construir(rng, rng.elegir(contextos), tipo, decimal);
+    if (!datos) return null;
+    const opciones = construirOpciones(rng, datos.correcta, datos.distractores);
+    return opciones && { texto: datos.texto, enunciado: datos.enunciado, solucion: datos.solucion, opciones };
+  }),
+});
 
-const FORMAS = [hipotenusa, hipotenusa, cateto, cateto];
+const de = ids => PITAGORAS.filter(c => ids.includes(c.id));
+const deDec = ids => PITAGORAS_DEC.filter(c => ids.includes(c.id));
+
+export const SUBTIPOS = [
+  subtipo('hipotenusa', ['U8-3C-02'], de(['figura']), 'hip'),
+  subtipo('cateto', ['U8-3C-06'], de(['figura']), 'cat'),
+  subtipo('contexto_hipotenusa', ['U8-3A-02'], de(['cable', 'cometa']), 'hip'),
+  subtipo('contexto_cateto', ['U8-3A-02'], de(['cable', 'cometa']), 'cat'),
+  subtipo('diagonal_rectangulo', ['U8-3C-07'], de(['parcela']), 'hip'),
+  subtipo('lado_desde_diagonal', ['U8-3C-07'], de(['parcela']), 'cat'),
+  subtipo('decimales_hipotenusa', ['U8-3C-03'], deDec(['figura']), 'hip', true),
+  subtipo('decimales_cateto', ['U8-3C-03'], deDec(['figura']), 'cat', true),
+  subtipo('escalera', ['U8-3A-02'], deDec(['escalera']), 'hip', true),
+  subtipo('escalera_altura', ['U8-3A-02'], deDec(['escalera']), 'cat', true),
+];
 
 export default {
   id: 'teorema_pitagoras',
   nombre: { es: 'Teorema de Pitágoras', en: "Pythagoras' theorem" },
   curso: 1,
   concepto: 'teorema_pitagoras',
+  items: [...new Set(SUBTIPOS.flatMap(s => s.items))].sort(),
+  subtipos: SUBTIPOS.map(({ id, items }) => ({ id, items })),
   preguntas,
   errores,
   notas,
-  generar: conReintentos(rng => {
-    const { texto, enunciado, correcta, solucion, distractores, genericos } = rng.elegir(FORMAS)(rng);
-    const opciones = construirOpciones(rng, correcta, distractores, genericos);
-    return opciones && { texto, enunciado, solucion, opciones };
-  }),
+  generar: rng => rng.elegir(SUBTIPOS).generar(rng),
 };
