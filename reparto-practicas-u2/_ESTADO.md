@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-10T09:23Z por s-20261210T090231-11b8c6a3 al cerrar la 258 (LISTA, reabierta del 10-12 corregida: rótulos del ej. 3 en HTML, inglés con artículo, 40° y huellas del examen 1 reservados; commit c01b213a; npm test 3318/3318; sin captura a 375 px): **retoque de su fila, la foto y el registro**, no regeneración completa (hay otras sesiones en el árbol).
+
 Actualizado 2026-12-10T09:03Z por s-20261210T080710-4c12ce03 al cerrar la 271 (LISTA sin publicar nada: clasifica-angulo, angulo-que-falta y leelo8 revisadas con barridos de 20 000 ítems y clics a 375/1200 px, y las tres REABIERTAS; docs/practicas-unidad8.md 162e6bd7; npm test 3317/3317): **retoque de sus filas (258, 259, 270, 271), la foto y el registro**, no regeneración completa (hay otras sesiones en el árbol).
 
 Actualizado 2026-12-10T08:37Z por s-20261210T080705-ff93c3da al cerrar la 280 (LISTA: destrezas de fraccion-de 5 y multiplica-divide-decimales 7 en registro.js y docs; commit dd31e0ad; npm test 3277/3277): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).

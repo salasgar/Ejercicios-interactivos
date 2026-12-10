@@ -358,3 +358,4 @@ Heredadas de las fichas de la U6 y la U7 de las que sale esta (las de la app, lo
 - (258) El `alt` que genera `geometria.angulo` dice «con la marca de ángulo recto» y el rótulo: en los ejercicios sin valor, pásale `alt` propio y neutro, o regala la respuesta a un lector de pantalla.
 - (258) La regla de «No lo sé» pide que la explicación acabe en «La respuesta es …»; al reutilizarla en el feedback del fallo, antepón solo «No es X.». El test de ayuda no debe prohibir `\d°` en el ejercicio sin valor: la regla de las clases cita 90° y 180°.
 - (258) Retocar código con `python3` se salta la regla de editar solo con Edit/Write; en macOS, `sed -i` sin sufijo falla.
+- (258, reabierta 10-12) Los rótulos de un SVG que se encoge con su casilla encogen con él: para que cuatro figuras muestren la medida con el mismo cuerpo, el valor va en HTML al lado del dibujo. En inglés «right» suelto es «correcto»: en las frases, «a right angle».

@@ -27,3 +27,9 @@ Sesión `s-20261208T010441-ae7b821d` (Sonnet 5.5, MEDIO, abierta por el lanzador
 ```
 node --test tests/practicas-clasifica-angulo.test.js tests/practicas-ayuda-clasifica-angulo.test.js
 ```
+
+## Corrección del 10-12 (reabierta de la 271), commit c01b213a
+- Ej. 3 con valores: el rótulo ya no va dentro del SVG (que se encogía con su casilla) sino en HTML (`.valor-angulo`, 1,15 rem), igual en las cuatro figuras.
+- Inglés: en las frases, «a right angle», «an acute angle», «a full turn»…; «Which of these is a right angle?»; las casillas siguen con la palabra suelta.
+- `CASOS_HOJA` incluye 40 (hoja 1, ej. 2 b); `reserva.js` lleva las huellas del examen 1 (`ywd8be`, `1auhf4m`). Test nuevo.
+- Pendiente: captura a 375 px del ej. 3 con valores, en es y en (no pude lanzar Chrome headless en esta sesión).
