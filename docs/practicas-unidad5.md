@@ -178,7 +178,7 @@ esta tabla: lo comprueba `tests/practicas-registro.test.js`.
 |---|---|---|---|---|
 | U5-1A-01 | 1 | sí | Resolver un problema de dinero con sumas y restas: el total de una compra y la vuelta | `suma-resta-decimales` |
 | U5-1A-02 | 1 |  | Resolver un problema de medidas (longitud, peso, capacidad) con sumas y restas | `suma-resta-decimales` |
-| U5-1A-03 | 1 |  | Comparar y ordenar decimales en contexto (tiempos de una carrera, alturas, precios) | — |
+| U5-1A-03 | 1 |  | Comparar y ordenar decimales en contexto (tiempos de una carrera, alturas, precios) | `multiplica-divide-decimales` |
 | U5-1A-04 | 1 |  | Cambiar de unidad de medida multiplicando o dividiendo por 10, 100 o 1000 (km-m, m-cm, kg-g, L-mL, euro… | — |
 | U5-1B-01 | 1 | sí | Leer y escribir un decimal en inglés: el punto decimal y las cifras de después del punto una a una | `lee-decimales`, `leelo5` |
 | U5-1B-02 | 1 |  | Leer y escribir un decimal en español con los nombres de los órdenes (décimas, centésimas, milésimas) | `lee-decimales`, `leelo5` |
@@ -276,10 +276,10 @@ Ocho de las 54, a propósito (eran once: U5-2C-14 y 2C-15 pasaron a `multiplica-
   dividir, combinadas → `multiplica-divide-decimales`), **U5-1A-04** (cambios de unidad, solo
   km-m, m-cm, kg-g, L-mL y euros-céntimos → `suma-resta-decimales` 4). **U5-2C-13** (cuadrado y
   cubo) ya tiene práctica: el ej. 2 de `coloca-decimales`, «Con un cuadrado» (tarea 199).
-- **No nucleares que ninguna ficha recoge**: **U5-1A-03** (comparar y ordenar en contexto; cabría
-  en `compara-decimales` 2), **U5-1C-02** (un decimal en décimas, centésimas o milésimas; cabría
+- **No nucleares que ninguna ficha recoge**: **U5-1C-02** (un decimal en décimas, centésimas o milésimas; cabría
   en `lee-decimales` 3) y **U5-2A-04** (cuántas veces cabe es dividir; su ejemplo es de botellas,
-  contexto que el acta reserva al papel).
+  contexto que el acta reserva al papel). **U5-1A-03** (comparar en contexto) ya la cubre el ej. 7
+  de `multiplica-divide-decimales`, «¿Qué sale más barato?» (tarea 255; tabla y `DESTREZAS` desde el 10-12, tarea 280).
 
 Las dos **nucleares** que la ficha 122 no recogía, **U5-2C-14** y **U5-2C-15** (las combinadas con
 decimales, sin paréntesis y con un paréntesis; sesión 6), las trabaja desde el 6-11 el ej. 6

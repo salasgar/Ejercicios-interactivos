@@ -227,8 +227,8 @@ comprueba `tests/practicas-registro.test.js`.
 | U4-2C-12 | 2 |  | Calcular la potencia de una fracción de base positiva: se elevan el numerador y el denominador | `multiplica-divide` |
 | U4-3A-01 | 3 | sí | Calcular una combinada sin paréntesis respetando la jerarquía | `combinadas-fracciones`, `coloca-fracciones` |
 | U4-3A-02 | 3 | sí | Calcular una combinada con un paréntesis | `combinadas-fracciones`, `coloca-fracciones` |
-| U4-3A-03 | 3 | sí | Resolver un problema «del resto»: la fracción del resto se calcula sobre lo que queda, no sobre el tota… | — |
-| U4-3A-04 | 3 | sí | Hallar el total conociendo lo que queda al final de un problema «del resto» | — |
+| U4-3A-03 | 3 | sí | Resolver un problema «del resto»: la fracción del resto se calcula sobre lo que queda, no sobre el tota… | `fraccion-de` |
+| U4-3A-04 | 3 | sí | Hallar el total conociendo lo que queda al final de un problema «del resto» | `fraccion-de` |
 | U4-3A-06 | 3 |  | Escribir una combinada paso a paso, una operación por línea, copiando el resto | — |
 | U4-3A-07 | 3 |  | Comprobar que el resultado de un problema es razonable (una parte no pasa del todo; lo que queda no es… | — |
 | U4-3B-01 | 3 | sí | Vocabulario del cociente: to divide, divided by, quotient, reciprocal | `leelo4` |
@@ -274,16 +274,15 @@ Once de las 73. Siete son de papel o de estrategia, y a propósito:
 - **U4-1C-06** y **U4-1C-07** — el natural como fracción y la fracción como división exacta
   (salen dentro de otras: `suma-resta` 3, `multiplica-divide` 3).
 
-Y cuatro que ninguna ficha recoge, **dos de ellas nucleares**, pendientes de que Juan Luis o la
-coordinadora decidan dónde van (propuesta en la ENTREGA de la tarea 98):
+Y cuatro que ninguna ficha recogía (propuesta en la ENTREGA de la tarea 98); las **dos nucleares** ya
+tienen práctica y las otras dos siguen sin ella:
 
 - **U4-3A-03** y **U4-3A-04** (nucleares, sesión 10) — el problema «del resto» y el total al
   final de un problema «del resto». **Resuelto el 7-12** (Juan Luis aprueba la propuesta D4.1;
   tarea 254): son el ejercicio 5 de `fraccion-de`, «Fracción del resto», añadido al final. La
   práctica sale en la semana 2 y el ejercicio se ve desde ya, pero es de la semana 3: si entra
-  como ★ en una tarea semanal, en la de la semana 3. En la tabla de arriba siguen con «—» hasta
-  que una tarea de base añada las dos a `DESTREZAS['fraccion-de']` de `_comun/registro.js` (el
-  test de `practicas-registro` exige que las dos digan lo mismo).
+  como ★ en una tarea semanal, en la de la semana 3. La tabla y
+  `DESTREZAS['fraccion-de']` de `_comun/registro.js` lo dicen desde el 10-12 (tarea 280).
 - **U4-1A-04** — comparar las fracciones de dos grupos en un problema.
 - **U4-3C-08** — elegir la operación en un problema («cuántas veces cabe» es dividir).
 
