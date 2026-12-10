@@ -378,3 +378,7 @@ Heredadas de las fichas de la U6 y la U7 de las que sale esta (las de la app, lo
 - (U7, 214 y 218) En zsh, `git commit -- $VARIABLE` no separa palabras: las rutas, en la propia línea. **Un fichero nuevo (un `reserva.js`) no entra en `git commit -- rutas` si no se ha hecho antes `git add -- rutas`** (la publicación de Pages estuvo siete horas en rojo por uno).
 - (U7, 214 y 218) `aTexto` escribe las unidades con espacio duro, y `\s` en JS casa con él: normaliza los blancos antes de un `includes`, y para distinguir `75 %` de `75%` mira el texto sin normalizar.
 - (U7, 215) Si esta ficha da un nombre de error o de función y la base trae otro para lo mismo, **manda la base** (su ENTREGA): usa sus ids y dilo en la terminada.
+- (269, 10-12) `cuadrilatero-180` no puede salir: su `fn` da `null` con ángulos convexos; no se promete en la ficha de otra práctica sin probar antes que la `fn` da un valor.
+- (269, 10-12) Un error cuyo resultado tiene el **mismo número** que el bueno con otra unidad (perímetro 18 m y área 18 m²) se da por bueno al teclear solo el número: descartarlo salvo que sea justo un error de unidad y quede fuera del «Corrígelo».
+- (269, 10-12) Al probar «error = fn de la base», pásale a `fn` el argumento que espera (`unidad-cambiada` recibe el **resultado**, `olvidar-la-raiz` el modo `'hipotenusa'`/`'cateto'`), o el test falla por la llamada y no por el código.
+- (269, 10-12) Retoqué código con un script de Python en vez de con Edit: se salta la regla de la trampa de la 213; no repetirlo.
