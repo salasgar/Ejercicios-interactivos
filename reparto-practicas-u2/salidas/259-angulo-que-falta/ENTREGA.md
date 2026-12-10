@@ -25,3 +25,9 @@ Los cuatro con campo numérico (acepta 55, 55°, 55º), «Comprobar», feedback 
 
 ## No comprobado
 No se ha probado en navegador (sesión sin nadie delante): ni a 375 px ni en ventana ancha. Comprobar con `npm run servir` → http://localhost:8080/practicas/angulo-que-falta/ → `?ejercicio=1..4`, en los dos idiomas, que las figuras caben y el campo con «°» se ve bien.
+
+## Corrección del 10-12 (reabierta de la 271), commit d101d580
+- `index.html` enlaza `./estilos.css` (sin él, «x =», el campo y el «°» salían en tres líneas y sin color de bien o mal).
+- Feedback: `contiguo-por-correspondiente` nombra los dos ángulos que miden lo mismo; `otro-valor` en inglés dice «is not correct» (en esta unidad «right» es «recto») y habla en plural con dos ángulos dados; el llano de tres partes tiene `sumar-sin-restar`.
+- Ejercicio 4: ángulos de 35° a 145° (a 15° o más de 90°), para que las cuñas no queden estrechas.
+- Pendiente: captura a 375 y 1200 px, es y en (no hubo navegador en esta sesión).
