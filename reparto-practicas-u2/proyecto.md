@@ -1444,3 +1444,16 @@ del §7 de `docs/practicas-unidad4.md` y `docs/practicas-unidad5.md` (U4-3A-03 y
 `multiplica-divide-decimales`). Como propuesta no la recogía ninguna sesión. Juan Luis pidió el 9-12 que se diera de alta como
 tarea. La 280 (MEDIO, 30 min, plazo lun 11-1, cuando el ejercicio 5 de `fraccion-de` entra como ★ en la tarea 22 del panel) no va
 en paralelo con una de las 259-270 EN CURSO, que también tocan `registro.js`.
+
+## Alta del 10-12: tarea 281, la versión breve de las tareas para los alumnos marcados (por encargo de Juan Luis)
+
+Juan Luis habló el 10-12 con la orientadora: el plan de un alumno pide no sobrecargarlo de tareas. Decidió que los dos alumnos de la
+versión breve del examen final tengan material distinto en todas las tareas (hojas más cortas, un Forms con la mitad de preguntas) y,
+en la app, que «si entran con su código, les aparezcan solamente los imprescindibles y les puntúe como si los hicieran todos».
+Preguntó si había que cambiar los puntos de cada ejercicio. No hace falta: la tarea ya vale 100 con los ejercicios que tenga, así
+que basta con que a un alumno marcado le salgan menos (con 5, cada uno pesa 20). La 281 (ALTO, 3 h, **plazo lun 14-12**) añade la
+marca `breve` al documento de asignaciones del alumno (la pone el profesor en el panel; reglas de Firestore con una clave más, que
+publica Juan Luis), el campo opcional `breve` de la tarea (por defecto, la primera mitad de los ★) y una función única por la que
+pasa todo lo que calcula la nota (página, portada, panel, informe y el paso a Classroom de `comun/gestion/` de los apuntes). Ningún
+nombre en el repositorio. Toca `tareas.js`, `semana.js`, `vista-tareas.js`, `resultados.js` y `profesor*.js`: no va en paralelo con
+otra tarea que los toque (las 259-270 de la U8 trabajan en sus carpetas).
