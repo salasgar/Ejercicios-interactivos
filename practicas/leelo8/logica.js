@@ -69,8 +69,12 @@ export const ESTA_DEFINIDO = id => Boolean(nombreDe(id));
 
 // ─── Casos reservados ─────────────────────────────────────────────────────────────────────
 
-export const HUELLAS_EXAMEN = new Set([]);
-export const RESERVADOS_HOJA = new Set([]);
+export const HUELLAS_EXAMEN = new Set(['1lglz4e']);
+export const RESERVADOS_HOJA = new Set([
+  'completa-perimetro-cuenta:7,12',
+  ...[75, 160, 25, 100, 40].map(g => `completa-clase-angulo:${g}`),
+  'completa-complementarios:25', 'completa-complementarios:35', 'completa-suplementarios:35',
+]);
 export const claveCaso = (tipo, datos) => `${tipo}:${datos.join(',')}`;
 export function esReservado(tipo, datos) {
   try { if (HUELLAS_EXAMEN.has(huellaCaso(tipo, datos))) return true; } catch { /* sin huella */ }
@@ -122,18 +126,18 @@ const decimal = (n, idioma) => (idioma === 'en' ? String(n) : String(n).replace(
 // que más se confunde y entra siempre como distractor (si ya se ha dado y no comparte familia).
 
 const T1 = (en, es, paquete, sesion, fam, extra = {}) => ({ id: en, en, es, paquete, sesion, fam: [].concat(fam), ...extra });
-const TRI = ['tri', 'tri-eq', 'tri-is', 'tri-es'];
-const CUAD = ['cuad'];
+const TRI = ['tri', 'tri-eq', 'tri-is', 'tri-es', 'poligono'];
+const CUAD = ['cuad', 'poligono'];
 
 export const VOCABULARIO = [
   // Paquete 1
-  T1('line', 'la recta (no tiene extremos)', 1, 1, 'recta'),
-  T1('ray', 'la semirrecta (empieza en un punto y no acaba)', 1, 1, 'semirrecta'),
-  T1('line segment', 'el segmento (tiene dos extremos)', 1, 1, 'segmento'),
-  T1('parallel lines', 'las rectas paralelas (nunca se cortan)', 1, 1, 'paralelas'),
-  T1('intersecting lines', 'las rectas secantes (se cortan en un punto)', 1, 1, ['cortan']),
-  T1('perpendicular lines', 'las rectas perpendiculares (se cortan y forman un ángulo recto)', 1, 1, ['cortan']),
-  T1('angle', 'el ángulo (dos semirrectas que salen del mismo punto)', 1, 1, 'angulo'),
+  T1('line', 'la recta (no tiene extremos)', 1, 1, ['recta', 'transversal', 'paralelas', 'cortan', 'eje']),
+  T1('ray', 'la semirrecta (empieza en un punto y no acaba)', 1, 1, ['semirrecta', 'lado-angulo']),
+  T1('line segment', 'el segmento (tiene dos extremos)', 1, 1, ['segmento', 'radio', 'diametro', 'lado', 'diagonal', 'cuerda']),
+  T1('parallel lines', 'las rectas paralelas (nunca se cortan)', 1, 1, ['paralelas', 'recta']),
+  T1('intersecting lines', 'las rectas secantes (se cortan en un punto)', 1, 1, ['cortan', 'recta']),
+  T1('perpendicular lines', 'las rectas perpendiculares (se cortan y forman un ángulo recto)', 1, 1, ['cortan', 'recta']),
+  T1('angle', 'el ángulo (dos semirrectas que salen del mismo punto)', 1, 1, ['angulo', 'ang-agudo', 'ang-recto', 'ang-obtuso', 'ang-llano', 'ang-completo', 'complementarios', 'suplementarios', 'opuestos', 'correspondientes', 'alternos']),
   T1('vertex', 'el vértice (el punto donde se unen los dos lados de un ángulo)', 1, 1, 'vertice'),
   T1('arm', 'el lado de un ángulo (cada una de sus dos semirrectas)', 1, 1, 'lado-angulo'),
   T1('protractor', 'el transportador (sirve para medir ángulos)', 1, 1, 'transportador'),
@@ -146,16 +150,16 @@ export const VOCABULARIO = [
   T1('complementary angles', 'los ángulos complementarios (suman 90°)', 1, 2, 'complementarios', { contrario: 'supplementary angles' }),
   T1('supplementary angles', 'los ángulos suplementarios (suman 180°)', 1, 2, 'suplementarios', { contrario: 'complementary angles' }),
   T1('vertically opposite angles', 'los ángulos opuestos por el vértice (los que se miran frente a frente al cortarse dos rectas)', 1, 2, 'opuestos'),
-  T1('transversal', 'la secante (la recta que corta a dos paralelas)', 1, 2, 'transversal'),
+  T1('transversal', 'la secante (la recta que corta a dos paralelas)', 1, 2, ['transversal', 'recta']),
   T1('corresponding angles', 'los ángulos correspondientes (ocupan el mismo lugar en cada paralela)', 1, 2, 'correspondientes', { contrario: 'alternate interior angles' }),
   T1('alternate interior angles', 'los ángulos alternos internos (entre las paralelas y en lados distintos de la secante)', 1, 2, 'alternos', { contrario: 'corresponding angles' }),
-  T1('triangle', 'el triángulo (figura de tres lados)', 1, 2, 'tri-basico'),
+  T1('triangle', 'el triángulo (figura de tres lados)', 1, 2, ['tri-basico', 'tri', 'tri-eq', 'tri-is', 'tri-es']),
   T1('perimeter', 'el perímetro (la suma de las longitudes de todos los lados de una figura)', 1, 3, 'contorno'),
   T1('circumference', 'la circunferencia (la línea redonda, y su longitud)', 1, 3, 'contorno'),
-  T1('radius', 'el radio (del centro a la circunferencia)', 1, 3, 'radio', { contrario: 'diameter' }),
-  T1('diameter', 'el diámetro (de un lado a otro de la circunferencia, pasando por el centro)', 1, 3, 'diametro', { contrario: 'radius' }),
+  T1('radius', 'el radio (del centro a la circunferencia)', 1, 3, ['radio', 'segmento'], { contrario: 'diameter' }),
+  T1('diameter', 'el diámetro (de un lado a otro de la circunferencia, pasando por el centro)', 1, 3, ['diametro', 'segmento'], { contrario: 'radius' }),
   T1('semicircle', 'el semicírculo (la mitad de un círculo)', 1, 3, 'semicirculo'),
-  T1('edge', 'el borde (el contorno de algo)', 1, 3, 'borde'),
+  T1('edge', 'el borde (el contorno de algo)', 1, 3, ['borde', 'contorno']),
   T1('fence', 'la valla (lo que rodea un terreno)', 1, 3, 'valla'),
   // Paquete 2
   T1('area', 'el área (cuánta superficie cubre una figura)', 2, 5, 'area', { contrario: 'perimeter' }),
@@ -167,7 +171,7 @@ export const VOCABULARIO = [
   T1('width', 'la anchura (lo ancho de algo)', 2, 5, 'anchura', { contrario: 'length' }),
   T1('rhombus', 'el rombo (cuatro lados iguales)', 2, 6, CUAD),
   T1('trapezium', 'el trapecio (un solo par de lados paralelos)', 2, 6, CUAD),
-  T1('diagonal', 'la diagonal (une dos vértices que no son vecinos)', 2, 6, 'diagonal'),
+  T1('diagonal', 'la diagonal (une dos vértices que no son vecinos)', 2, 6, ['diagonal', 'segmento']),
   // Paquete 3
   T1('right-angled triangle', 'el triángulo rectángulo (tiene un ángulo recto)', 3, 8, TRI),
   T1('hypotenuse', 'la hipotenusa (el lado que está frente al ángulo recto)', 3, 8, 'hipotenusa', { contrario: 'leg' }),
@@ -176,20 +180,20 @@ export const VOCABULARIO = [
   T1('squared', 'al cuadrado (el número multiplicado por sí mismo)', 3, 8, ['cuadrado', 'al-cuadrado']),
   T1('square root', 'la raíz cuadrada (el número que, al cuadrado, da el dado)', 3, 8, ['cuadrado', 'raiz']),
   // Paquete 4
-  T1('polygon', 'el polígono (figura plana cerrada de lados rectos)', 4, 12, 'poligono'),
-  T1('side', 'el lado (cada segmento del contorno de un polígono)', 4, 12, 'lado'),
-  T1('regular', 'regular (todos sus lados y todos sus ángulos son iguales)', 4, 12, 'regular'),
+  T1('polygon', 'el polígono (figura plana cerrada de lados rectos)', 4, 12, ['poligono', 'tri', 'tri-eq', 'tri-is', 'tri-es', 'cuad', 'pentagono', 'hexagono', 'regular']),
+  T1('side', 'el lado (cada segmento del contorno de un polígono)', 4, 12, ['lado', 'segmento']),
+  T1('regular', 'regular (todos sus lados y todos sus ángulos son iguales)', 4, 12, ['regular', 'poligono']),
   T1('quadrilateral', 'el cuadrilátero (polígono de cuatro lados)', 4, 12, CUAD),
-  T1('pentagon', 'el pentágono (cinco lados)', 4, 12, 'pentagono'),
-  T1('hexagon', 'el hexágono (seis lados)', 4, 12, 'hexagono'),
-  T1('equilateral triangle', 'el triángulo equilátero (tres lados iguales)', 4, 13, ['tri-eq']),
-  T1('isosceles triangle', 'el triángulo isósceles (exactamente dos lados iguales)', 4, 13, ['tri-is']),
-  T1('scalene triangle', 'el triángulo escaleno (los tres lados distintos)', 4, 13, ['tri-es']),
+  T1('pentagon', 'el pentágono (cinco lados)', 4, 12, ['pentagono', 'poligono']),
+  T1('hexagon', 'el hexágono (seis lados)', 4, 12, ['hexagono', 'poligono']),
+  T1('equilateral triangle', 'el triángulo equilátero (tres lados iguales)', 4, 13, ['tri-eq', 'poligono']),
+  T1('isosceles triangle', 'el triángulo isósceles (exactamente dos lados iguales)', 4, 13, ['tri-is', 'poligono']),
+  T1('scalene triangle', 'el triángulo escaleno (los tres lados distintos)', 4, 13, ['tri-es', 'poligono']),
   T1('parallelogram', 'el paralelogramo (dos pares de lados paralelos)', 4, 14, CUAD),
   T1('rhomboid', 'el romboide (paralelogramo de lados contiguos distintos y sin ángulos rectos)', 4, 14, CUAD),
   // Paquete 5
   T1('centre', 'el centro (el punto del medio de un círculo)', 5, 16, 'centro'),
-  T1('chord', 'la cuerda (une dos puntos de la circunferencia)', 5, 16, ['cuerda', 'diametro']),
+  T1('chord', 'la cuerda (une dos puntos de la circunferencia)', 5, 16, ['cuerda', 'diametro', 'segmento']),
   T1('arc', 'el arco (un trozo de circunferencia)', 5, 16, 'arco'),
   T1('similar', 'semejantes (misma forma y distinto tamaño)', 5, 17, 'semejantes'),
   T1('enlarge', 'ampliar (hacer más grande conservando la forma)', 5, 17, 'ampliar'),
@@ -199,7 +203,7 @@ export const VOCABULARIO = [
   T1('anticlockwise', 'en el sentido contrario a las agujas del reloj', 5, 18, 'antihorario', { contrario: 'clockwise' }),
   // Paquete 6
   T1('reflection', 'la simetría axial (la figura se refleja como en un espejo)', 6, 20, 'reflexion'),
-  T1('line of symmetry', 'el eje de simetría (la recta que parte una figura en dos mitades iguales)', 6, 20, 'eje'),
+  T1('line of symmetry', 'el eje de simetría (la recta que parte una figura en dos mitades iguales)', 6, 20, ['eje', 'recta']),
   T1('frieze', 'el friso (una franja con un motivo que se repite)', 6, 21, 'friso'),
   T1('tessellation', 'el mosaico (figuras que cubren el plano sin huecos ni solapes)', 6, 21, 'mosaico'),
 ];
@@ -283,7 +287,7 @@ function palabraConFigura(rng, banco, fecha, idioma) {
     plantilla: `palabra_figuras_${g.paquete}`, instruccion: 'palabra_figuras', notacion: frase(t.en),
     correcta: { texto: opcion(t).texto, html: opcion(t).html, figura: opcion(t).figura },
     falsas: otros.map(v => ({ ...opcion(v), por_que: par(`Esa figura es «${v.en}», no «${t.en}».`, `That shape is “${v.en}”, not “${t.en}”.`) })),
-    solucion: par(`«${t.en}» significa «${t.es}»: la figura que lo cumple es la buena.`, `“${t.en}” means “${t.es}”: the shape that fits is the right one.`),
+    solucion: par(`«${t.en}» significa «${t.es}»: la figura que lo cumple es la buena.`, `“${t.en}” means “${t.es}”: the shape that fits is the correct one.`),
     sesion: t.sesion, paquete: t.paquete, idioma,
   });
 }
@@ -579,7 +583,7 @@ export const CONSIGNAS = [
   C('circunferencia', 1, 3, ['circunferencia', 'perimetro', 'longitud'], 'Calcula la longitud de la circunferencia (con π ≈ 3,14).',
     rng => { const r = rng.elegir([2, 3, 4, 5, 6, 8, 10]); return { datos: [r], en: `Find the circumference of a circle with radius ${r} cm. Use π ≈ 3.14.` }; }),
   C('valla', 1, 3, ['valla', 'perimetro', 'longitud'], 'Calcula cuántos metros de valla hacen falta para rodear el terreno.',
-    rng => { const [a, b] = [rng.entero(10, 60), rng.entero(10, 60)]; if (a === b) throw new ItemPobre('igual'); return { datos: [a, b], en: `How much fence (valla) is needed to go round a field ${a} m long and ${b} m wide?` }; }),
+    rng => { const [a, b] = [rng.entero(10, 60), rng.entero(10, 60)].sort((x, y) => y - x); if (a === b) throw new ItemPobre('igual'); return { datos: [a, b], en: `How much fence (valla) is needed to go round a field ${a} m long and ${b} m wide?` }; }),
   C('area-rect', 2, 5, ['area', 'superficie'], 'Calcula cuánta superficie cubre el rectángulo.',
     rng => { const [a, b] = [lado(rng), lado(rng)]; if (a === b) throw new ItemPobre('igual'); return { datos: [a, b], en: `Find the area of the rectangle: ${a} cm long and ${b} cm wide.` }; }, { contrario: 'perimetro-rect' }),
   C('area-tri', 2, 5, ['area-tri', 'area', 'superficie'], 'Calcula cuánta superficie cubre el triángulo.',
@@ -621,7 +625,7 @@ function consigna(rng, sesion) {
   const banco = activos(CONSIGNAS, fecha);
   const c = rng.elegir(banco);
   const { datos, en } = c.crear(rng);
-  libre('consigna', [c.id.length, ...datos]);
+  libre(`consigna-${c.id}`, datos);
   const opcion = (v, error) => ({
     texto: v.es, error,
     por_que: par(`«${v.es}» es otra tarea: la consigna pide «${c.es.replace(/\.$/, '')}».`, `“${v.es}” is a different task: the instruction asks for “${c.es.replace(/\.$/, '')}”.`),
@@ -666,12 +670,12 @@ export const COMPLETAS = [
     rng => ({ datos: [rng.entero(1, 2)], frase: rng.elegir([`You use a ${HUECO} to measure an angle.`, `To measure an angle you need a ${HUECO}.`]), correcta: 'protractor', falsas: ['ruler', 'calculator', 'thermometer'] })),
   P('vertice', 1, 1, par('El vértice es el punto donde se unen los dos lados del ángulo.', 'The vertex is the point where the two arms of the angle meet.'),
     rng => ({ datos: [rng.entero(1, 2)], frase: rng.elegir([`The point where the two arms of an angle meet is the ${HUECO}.`, `The two arms of an angle meet at the ${HUECO}.`]), correcta: 'vertex', falsas: ['protractor', 'degree', 'perimeter'] })),
-  P('vuelta', 1, 1, par('Un ángulo llano mide 180°, uno recto 90° y una vuelta entera 360°.', 'A straight angle is 180°, a right angle is 90° and a full turn is 360°.'),
-    rng => { const [nombre, g] = rng.elegir([['A full turn', 360], ['A straight angle', 180], ['A right angle', 90]]); return { datos: [g], frase: `${nombre} is ${HUECO} degrees.`, correcta: String(g), falsas: ['90', '180', '360', '270'].filter(x => x !== String(g)) }; }),
+  P('vuelta', 1, 1, par('Una vuelta entera mide 360°.', 'A full turn is 360°.'),
+    rng => ({ datos: [rng.entero(1, 2)], frase: rng.elegir([`A full turn is ${HUECO} degrees.`, `One whole turn is ${HUECO} degrees.`]), correcta: '360', falsas: ['90', '180', '270'] })),
   P('perimetro', 1, 3, par('El perímetro es la suma de las longitudes de todos los lados.', 'The perimeter is the sum of the lengths of all the sides.'),
     rng => ({ datos: [rng.entero(1, 2)], frase: rng.elegir([`The ${HUECO} of a shape is the total length of all its sides.`, `The ${HUECO} is what you get by adding up all the sides of a shape.`]), correcta: 'perimeter', falsas: ['vertex', 'angle', 'degree'] })),
   P('circunferencia', 1, 3, par('La longitud de la línea redonda del círculo es la circunferencia.', 'The length of the round line of a circle is the circumference.'),
-    rng => ({ datos: [rng.entero(1, 2)], frase: rng.elegir([`The ${HUECO} of a circle is the length of its round line.`, `The distance round a circle is its ${HUECO}.`]), correcta: 'circumference', falsas: ['vertex', 'protractor', 'degree'] })),
+    rng => ({ datos: [rng.entero(1, 2)], frase: `The ${HUECO} of a circle is the length of its round line.`, correcta: 'circumference', falsas: ['vertex', 'protractor', 'degree'] })),
   P('rectangulo', 1, 3, par('Un rectángulo tiene cuatro ángulos rectos.', 'A rectangle has four right angles.'),
     rng => ({ datos: [rng.entero(1, 2)], frase: rng.elegir([`A rectangle has ${HUECO} right angles.`, `A square has ${HUECO} right angles.`]), correcta: 'four', falsas: ['two', 'three', 'five'] })),
   P('perimetro-cuenta', 1, 3, par('El perímetro de un rectángulo es el doble de la suma de su largo y su ancho.', 'The perimeter of a rectangle is twice the sum of its length and its width.'),
@@ -706,8 +710,8 @@ export const COMPLETAS = [
   P('isosceles', 4, 13, par('El triángulo isósceles tiene exactamente dos lados iguales.', 'An isosceles triangle has exactly two equal sides.'),
     rng => { const [a, b] = rng.elegir([[5, 8], [6, 9], [7, 4], [8, 10]]); return { datos: [a, b], frase: `A triangle with sides ${a} cm, ${a} cm and ${b} cm is ${HUECO} triangle.`, correcta: 'an isosceles', falsas: ['an equilateral', 'a scalene', 'a right-angled'] }; }),
   // Paquete 5
-  P('radio-circ', 5, 16, par('El radio une el centro con un punto de la circunferencia.', 'A radius joins the centre to a point on the circumference.'),
-    rng => ({ datos: [rng.entero(1, 2)], frase: `A ${HUECO} joins the centre to a point on the circumference.`, correcta: 'radius', falsas: ['diameter', 'vertex', 'arc'] })),
+  P('arco', 5, 16, par('Un arco es un trozo de la circunferencia.', 'An arc is a part of the circumference.'),
+    rng => ({ datos: [rng.entero(1, 2)], frase: `A part of the circumference of a circle is called ${HUECO}.`, correcta: 'an arc', falsas: ['a radius', 'a chord', 'a vertex'] })),
   P('antihorario', 5, 18, par('Anticlockwise es el sentido contrario a las agujas del reloj.', 'Anticlockwise is the opposite direction to the hands of a clock.'),
     rng => ({ datos: [rng.entero(1, 2)], frase: `The hands of a clock turn ${HUECO}.`, correcta: 'clockwise', falsas: ['anticlockwise', 'upwards', 'sideways'] })),
   // Paquete 6
@@ -722,7 +726,7 @@ export function generarCompleta(rng, sesion) {
     const c = rng.elegir(banco);
     try {
       const m = c.crear(rng);
-      libre('completa', [c.id.length, ...m.datos]);
+      libre(`completa-${c.id}`, [...m.datos].sort((x, y) => x - y));
       const falsas = m.falsas.map(f => ({
         texto: f, error: 'palabra-que-no-encaja',
         por_que: par(`«${f}» no encaja en la frase: aquí va «${m.correcta}».`, `“${f}” does not fit the sentence: “${m.correcta}” goes here.`),

@@ -261,3 +261,64 @@ test('Sin prohibiciones de redacción en ningún texto fijo (≠ trapezoid, ∠,
   assert.ok(terminoDe('anticlockwise') && terminoDe('trapezium') && terminoDe('centre'));
   assert.ok(OBJETOS.every(o => o.paquete >= 1));
 });
+
+// ─── Revisión de la 271 (10-12): inclusiones en «La palabra» y casos del papel en «Completa» ───
+
+const INCLUSIONES = [
+  ['angle', ['acute angle', 'right angle', 'obtuse angle', 'straight angle', 'full turn', 'complementary angles', 'supplementary angles']],
+  ['line segment', ['radius', 'diameter', 'side', 'diagonal', 'chord']],
+  ['ray', ['arm']], ['line', ['transversal', 'parallel lines']], ['edge', ['circumference', 'perimeter']],
+  ['polygon', ['triangle', 'quadrilateral', 'pentagon', 'hexagon']],
+  ['triangle', ['equilateral triangle', 'isosceles triangle', 'scalene triangle', 'right-angled triangle']],
+];
+
+test('palabra: nunca enfrenta un término con la clase que lo contiene', () => {
+  const rng = crearRng(5);
+  for (const fecha of ['2027-04-26', '2027-05-31']) {
+    for (let i = 0; i < 4000; i++) {
+      const it = generarPalabra(rng, { fecha, idioma: i % 2 ? 'en' : 'es' });
+      const textos = [plano(it.notacion), ...it.opciones.map(o => o.texto)];
+      const ids = VOCABULARIO.filter(v => textos.some(t => t === v.en || t === v.es)).map(v => v.en);
+      for (const [g, hijos] of INCLUSIONES) {
+        if (ids.includes(g)) assert.deepEqual(hijos.filter(h => ids.includes(h)), [], `${g} con ${hijos.filter(h => ids.includes(h))}: ${textos.join(' | ')}`);
+      }
+    }
+  }
+});
+
+test('completa: no saca los casos de la hoja 1 ni del examen 1', () => {
+  const rng = crearRng(6);
+  const MAL = /rectangle (12 cm long and 7|7 cm long and 12|13 cm long and 5|5 cm long and 13)|angle of (75|160|25|100|40)°|complement of (25|35)°|supplement of 35°|distance round|joins the centre|A right angle is|A straight angle is/;
+  for (let i = 0; i < 6000; i++) {
+    const n = plano(generarCompleta(rng, { fecha: '2027-05-31', idioma: 'es' }).notacion);
+    assert.doesNotMatch(n, MAL, n);
+  }
+});
+
+test('completa: la reserva distingue las frases por su id y apartan por valor sin importar el orden', () => {
+  assert.equal(esReservado('completa-perimetro-cuenta', [13, 5]), true);
+  assert.equal(esReservado('completa-perimetro-cuenta', [5, 13]), true);
+  assert.equal(esReservado('completa-perimetro-cuenta', [7, 12]), true);
+  assert.equal(esReservado('completa-perimetro-cuenta', [7, 13]), false);
+  assert.equal(esReservado('completa-clase-angulo', [75]), true);
+  assert.equal(esReservado('completa-clase-angulo', [70]), false);
+});
+
+test('consigna «valla»: el campo siempre es más largo que ancho', () => {
+  const rng = crearRng(8);
+  let vistas = 0;
+  for (let i = 0; i < 4000; i++) {
+    const n = plano(generarConsigna(rng, { fecha: '2027-04-26', idioma: 'en' }).notacion);
+    const m = n.match(/field (\d+) m long and (\d+) m wide/);
+    if (m) { vistas++; assert.ok(Number(m[1]) > Number(m[2]), n); }
+  }
+  assert.ok(vistas > 20);
+});
+
+test('palabra → figuras: la solución dice «the correct one», no «the right one»', () => {
+  const rng = crearRng(10);
+  for (let i = 0; i < 2000; i++) {
+    const it = generarPalabra(rng, { fecha: '2027-04-26', idioma: 'en' });
+    assert.doesNotMatch(it.solucion.en, /the right one/);
+  }
+});
