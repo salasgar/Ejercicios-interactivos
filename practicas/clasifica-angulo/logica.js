@@ -10,8 +10,8 @@ import { HUELLAS_EXAMEN } from './reserva.js';
 /** Las cinco casillas, siempre las mismas y en este orden. */
 export const CLASES = Object.freeze(['agudo', 'recto', 'obtuso', 'llano', 'completo']);
 
-/** Los ángulos de la hoja 1, ejercicio 1 (en claro: no hay nada que ocultar). */
-export const CASOS_HOJA = Object.freeze([75, 160, 90, 25, 180, 100, 360]);
+/** Los ángulos de la hoja 1, ejercicios 1 y 2 b) (en claro: no hay nada que ocultar). */
+export const CASOS_HOJA = Object.freeze([75, 160, 90, 25, 180, 100, 360, 40]);
 const UNICOS = new Set([90, 180, 360]);   // la única medida de su clase: no se pueden apartar
 
 const huellaAngulo = g => huellaCaso('angulo', { grados: g });

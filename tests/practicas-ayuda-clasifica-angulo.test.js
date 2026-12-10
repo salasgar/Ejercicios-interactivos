@@ -32,7 +32,8 @@ test('clasifica-angulo · ej. 1 y 2: la explicación acaba con la clase de verda
     const html = def.explicacion(item, textosDe(idioma));
     sana(html, `${idioma}`);
     assert.equal(claseAngulo(item.g), item.clase);
-    assert.ok(plano(html).endsWith(`${NOMBRES_ANGULO[item.clase][idioma]}.`), plano(html));
+    const EN = { agudo: 'an acute angle', recto: 'a right angle', obtuso: 'an obtuse angle', llano: 'a straight angle', completo: 'a full turn' };
+    assert.ok(plano(html).endsWith(`${idioma === 'es' ? NOMBRES_ANGULO[item.clase].es : EN[item.clase]}.`), plano(html));
     assert.match(plano(html), fin(idioma));
     if (def === ej1) assert.ok(plano(html).includes(`${item.g}°`), plano(html));
   }

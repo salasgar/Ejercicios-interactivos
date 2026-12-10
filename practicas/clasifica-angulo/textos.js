@@ -7,7 +7,11 @@ import { CLASES, claseDe, letraDe } from './logica.js';
 const L = (es, en) => ({ es, en });
 const ALT = L('Un ángulo, sin su medida.', 'An angle, without its size.');
 const lista = (pasos, antes = '') => `${antes}<ol class="pasos-ayuda">${pasos.map(p => `<li>${p}</li>`).join('')}</ol>`;
-const fuerte = (c, idioma) => `<strong>${NOMBRES_ANGULO[c][idioma]}</strong>`;
+// En inglés, «right» suelto es «correcto»: en las frases va con su sustantivo y su artículo.
+const SIN_ARTICULO = { agudo: 'acute angle', recto: 'right angle', obtuso: 'obtuse angle', llano: 'straight angle', completo: 'full turn' };
+const CON_ARTICULO = { agudo: 'an acute angle', recto: 'a right angle', obtuso: 'an obtuse angle', llano: 'a straight angle', completo: 'a full turn' };
+const nombre = (c, idioma) => (idioma === 'es' ? NOMBRES_ANGULO[c].es : CON_ARTICULO[c]);
+const fuerte = (c, idioma) => `<strong>${nombre(c, idioma)}</strong>`;
 
 const cierre = (clase, idioma) => `<p>${idioma === 'es' ? 'La respuesta es' : 'The answer is'} ${fuerte(clase, idioma)}.</p>`;
 
@@ -24,6 +28,9 @@ const REGLAS = L(
 export function figura(a, idioma, conValor, anchoMax = 240) {
   return angulo({ grados: a.g, giro: a.giro, brazos: a.brazos, rotulo: conValor ? true : null, idioma, anchoMax, alt: ALT }).svg;
 }
+
+/** Ejercicio 3 con valores: el rótulo va fuera del dibujo, en HTML, para que tenga el mismo cuerpo de letra en las cuatro figuras. */
+const figuraSinRotulo = (a, idioma, anchoMax) => angulo({ grados: a.g, giro: a.giro, brazos: a.brazos, rotulo: null, idioma, anchoMax, alt: ALT }).svg;
 
 // ─── Ejercicio 1: por su medida ───────────────────────────────────────────────
 
@@ -61,7 +68,7 @@ export function explicaMedida(item, idioma) {
 }
 
 export function feedbackMedida(item, elegida, idioma) {
-  const dicho = idioma === 'es' ? `No es ${NOMBRES_ANGULO[elegida][idioma]}.` : `It is not ${NOMBRES_ANGULO[elegida][idioma]}.`;
+  const dicho = idioma === 'es' ? `No es ${nombre(elegida, idioma)}.` : `It is not ${nombre(elegida, idioma)}.`;
   return `<p>${dicho}</p>${explicaMedida(item, idioma)}`;
 }
 
@@ -91,18 +98,18 @@ export function explicaFigura(item, idioma) {
 }
 
 export function feedbackFigura(item, elegida, idioma) {
-  const dicho = idioma === 'es' ? `No es ${NOMBRES_ANGULO[elegida][idioma]}.` : `It is not ${NOMBRES_ANGULO[elegida][idioma]}.`;
+  const dicho = idioma === 'es' ? `No es ${nombre(elegida, idioma)}.` : `It is not ${nombre(elegida, idioma)}.`;
   return `<p>${dicho}</p>${explicaFigura(item, idioma)}`;
 }
 
 // ─── Ejercicio 3: ¿cuál es…? ──────────────────────────────────────────────────
 
 export const preguntaCual = (item, idioma) => `<p class="instruccion">${idioma === 'es'
-  ? `¿Cuál de estos ángulos es ${fuerte(item.pedido, idioma)}?` : `Which of these angles is ${fuerte(item.pedido, idioma)}?`}</p>`;
+  ? `¿Cuál de estos ángulos es ${fuerte(item.pedido, idioma)}?` : `Which of these is ${fuerte(item.pedido, idioma)}?`}</p>`;
 
 /** El ángulo i con su letra de pie. */
 export const opcionCual = (item, i, idioma) =>
-  `<span class="opcion-angulo">${figura(item.angulos[i], idioma, item.conValor, 170)}<span class="letra-angulo">${letraDe(i)}</span></span>`;
+  `<span class="opcion-angulo">${figuraSinRotulo(item.angulos[i], idioma, 170)}${item.conValor ? `<span class="valor-angulo">${item.angulos[i].g}°</span>` : ''}<span class="letra-angulo">${letraDe(i)}</span></span>`;
 
 export function enunciadoCual(item, idioma) {
   return `${preguntaCual(item, idioma)}<div class="angulos-fila">${item.angulos.map((_, i) => opcionCual(item, i, idioma)).join('')}</div>`;
@@ -125,15 +132,15 @@ export function explicaCual(item, idioma) {
     ? (es ? `El <strong>${letraDe(item.correcta)}</strong> mide ${a.g}°: ${REGLA_CLASE[item.pedido].es}.` : `<strong>${letraDe(item.correcta)}</strong> measures ${a.g}°: ${REGLA_CLASE[item.pedido].en}.`)
     : (es ? `El <strong>${letraDe(item.correcta)}</strong> ${REGLA_FIGURA[item.pedido].es}.` : `<strong>${letraDe(item.correcta)}</strong> ${REGLA_FIGURA[item.pedido].en}.`);
   return lista([
-    es ? `Busca el ángulo ${fuerte(item.pedido, idioma)}: ${REGLA_CLASE[item.pedido].es}.` : `Look for the ${fuerte(item.pedido, idioma)} angle: ${REGLA_CLASE[item.pedido].en}.`,
+    es ? `Busca el ángulo ${fuerte(item.pedido, idioma)}: ${REGLA_CLASE[item.pedido].es}.` : `Look for ${fuerte(item.pedido, idioma)}: ${REGLA_CLASE[item.pedido].en}.`,
     donde,
   ]) + `<p>${es ? 'La respuesta es el' : 'The answer is'} <strong>${letraDe(item.correcta)}</strong>.</p>`;
 }
 
 export function feedbackCual(item, elegida, idioma) {
-  const c = claseDe(item.angulos[elegida].g), n = NOMBRES_ANGULO[c][idioma];
-  const dicho = idioma === 'es' ? `El <strong>${letraDe(elegida)}</strong> es ${n}, no ${NOMBRES_ANGULO[item.pedido].es}.`
-    : `<strong>${letraDe(elegida)}</strong> is ${n}, not ${NOMBRES_ANGULO[item.pedido].en}.`;
+  const c = claseDe(item.angulos[elegida].g), n = nombre(c, idioma);
+  const dicho = idioma === 'es' ? `El <strong>${letraDe(elegida)}</strong> es ${n}, no ${nombre(item.pedido, 'es')}.`
+    : `<strong>${letraDe(elegida)}</strong> is ${n}, not ${nombre(item.pedido, 'en')}.`;
   return `<p>${dicho}</p>${explicaCual(item, idioma)}`;
 }
 

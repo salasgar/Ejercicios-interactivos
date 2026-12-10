@@ -120,3 +120,20 @@ test('ej. 3: cuatro ángulos distintos, exactamente uno de la clase pedida, nunc
     for (let k = 0; k < 4; k++) sano(X.feedbackCual(item, k, idioma), 'ej3 feedback');
   }
 });
+
+test('clasifica-angulo · el 40° de la hoja 1 no sale en los ej. 1 y 2, y el inglés no dice «right» suelto', async () => {
+  const { generarMedida, generarFigura, CASOS_HOJA } = await import('../practicas/clasifica-angulo/logica.js');
+  const { TX, feedbackFigura, feedbackMedida } = await import('../practicas/clasifica-angulo/textos.js');
+  assert.ok(CASOS_HOJA.includes(40));
+  let n = 0;
+  const rng = { azar: () => Math.random(), elegir: l => l[Math.floor(Math.random() * l.length)], barajar: l => [...l].sort(() => Math.random() - 0.5) };
+  for (let i = 0; i < 5000; i++) {
+    assert.notEqual(generarMedida(rng).g, 40);
+    const f = generarFigura(rng);
+    assert.notEqual(f.g, 40);
+    n++;
+    const html = feedbackFigura(f, 'recto', 'en') + feedbackMedida({ ...f, g: f.g }, 'agudo', 'en');
+    assert.doesNotMatch(html.replace(/<[^>]+>/g, ' '), /\bis right\b|\bnot right\b|not full turn|is full turn|answer is right/);
+  }
+  assert.ok(n && TX);
+});
