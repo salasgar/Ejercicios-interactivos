@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-11T17:21Z por s-20261211T172121-316c9469 al dar de alta la 283 (una sola pregunta por respuesta: regla 10 de contenido, repaso de todas las prácticas y arreglo de la U3 y la U4; espera a la 281; por encargo de Juan Luis del 11-12) y ampliar la ficha de la 281 con la nota del 11-12: **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-11T16:22Z por s-20261211T162206-a72f750d al dar de alta y reclamar la 282 (los tiempos de la 279 en la pestaña «Hoy» del panel y en el correo diario; por encargo de Juan Luis del 11-12): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-10T10:31Z por s-20261210T103103-0099412b al dar de alta la 281 (versión breve de las tareas para los alumnos marcados: menos ejercicios, misma nota sobre 100; por encargo de Juan Luis del 10-12): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -33,8 +35,6 @@ Actualizado 2026-12-09T00:22Z por s-20261209T002155-efd5be4c al reclamar la 279 
 Actualizado 2026-12-08T18:23Z por s-20261208T182307-bba75bff al dar de alta la 279 (tiempo activo por ejercicio y --tiempos en el informe; por encargo de Juan Luis del 8-12): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-08T00:57Z por s-20261207T230325-f8d5d042 al cerrar la 257 (LISTA: base de la unidad 8, geometria.js, catálogo 103-115 sin publicar, U8 desde el 26-4, esqueletos, portada, destrezas, la hectárea; commit d9d7520a; npm test 3027/3027; figuras miradas en headless a 375 y 1200 px; con la copia 8460df8b del guion): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-07T23:04Z por s-20261207T230325-f8d5d042 al reclamar la 257 (base de la unidad 8: geometria.js, catálogo 103-115, portada, destrezas, esqueletos; con la copia 8460df8b del guion): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -416,11 +416,12 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 280 | Destrezas de los ejercicios nuevos de la 254 y la 255 en `registro.js` y en los docs de la U4 y la U5 | tareas/tarea-280-destrezas-254-255.md | 254 y 255 LISTAS (lo están desde el 7-12) · ningún reclamo vivo de otra tarea que toque `practicas/_comun/registro.js`, `docs/practicas-unidad4.md` o `docs/pra… | 30 min | MEDIO | — | reparto-practicas-u2/salidas/280-destrezas-254-255/ | LISTA | terminada 08:26Z (10-dic) · commit dd31e0a |
 | 281 | Versión breve de las tareas semanales para los alumnos marcados (menos ejercicios, misma nota sobre 100) | tareas/tarea-281-version-breve.md | ningún reclamo vivo sobre los «Ficheros que toca» · `git status --short practicas/_comun/tareas.js practicas/semana.js practicas/vista-tareas.js practicas/port… | 3 h | ALTO (toca cómo se calcula la nota de una tarea en la página del alumno, en el panel y en el paso a Classroom: un error aquí cambia notas sin que nadie lo vea) | — | reparto-practicas-u2/salidas/281-version-breve/ | PENDIENTE | — |
 | 282 | Los tiempos de la 279 en la pestaña «Hoy» del panel y en el correo diario | tareas/tarea-282-tiempos-en-panel-y-correo.md | 279 LISTA (lo está desde el 9-12) · ningún reclamo vivo de otra tarea que toque `practicas/profesor-hoy.js` (la 281 lo tiene entre sus ficheros: **no en parale… | 45 min | MEDIO | — | reparto-practicas-u2/salidas/282-tiempos-panel-correo/ | EN CURSO | s-20261211T162206-a72f750d · caduca 17:52:06Z (11-dic) |
+| 283 | Una sola pregunta por respuesta: fuera las repreguntas (regla, repaso de todas las prácticas y arreglo de la U3 y la U4) | tareas/tarea-283-una-pregunta-por-respuesta.md | 281 LISTA (esta tarea usa su `tareaPara` y su campo `breve`) · ningún reclamo vivo de otra tarea sobre las carpetas de práctica que vayas a tocar ni sobre `pra… | 3 h | ALTO (cambia qué se le pregunta al alumno en ejercicios que cuentan para nota y que tienen progreso guardado; decidir qué repregunta es «realmente necesaria» es criterio, no mecánica) | — | reparto-practicas-u2/salidas/283-una-pregunta-por-respuesta/ | BLOQUEADA | espera a 281 |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-11 16:22Z**: BLOQUEADA 6 (272, 273, 274, 275, 276, 277) · EN CURSO 1 (282) · LISTA 274 · PENDIENTE 1 (281).
+**Foto a 2026-12-11 17:21Z**: BLOQUEADA 7 (272, 273, 274, 275, 276, 277, 283) · EN CURSO 1 (282) · LISTA 274 · PENDIENTE 1 (281).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.

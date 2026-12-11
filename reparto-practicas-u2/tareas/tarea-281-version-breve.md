@@ -1,6 +1,6 @@
 # Tarea 281 · Versión breve de las tareas semanales para los alumnos marcados (menos ejercicios, misma nota sobre 100)
 
-Actualizado: 2026-12-10 (alta por encargo de Juan Luis del 10-12; ver `proyecto.md`, «Alta del 10-12: tarea 281»)
+Actualizado: 2026-12-11 (nota «Añadido el 11-12»; alta por encargo de Juan Luis del 10-12; ver `proyecto.md`, «Alta del 10-12: tarea 281»)
 Precondición: ningún reclamo vivo sobre los «Ficheros que toca» · `git status --short practicas/_comun/tareas.js practicas/semana.js practicas/vista-tareas.js practicas/portada.js practicas/resultados.js practicas/profesor.js practicas/profesor-tareas.js practicas/profesor-hoy.js herramientas firestore.rules` vacío · Disparo: MANUAL · **Plazo: lun 14-12** (empieza la unidad 4 y la tarea de su semana 1 vence el jue 17-12; si no llega al 14, que esté antes del 17)
 Duración esperada: 3 h (tiempo de sesión, no de persona) · Banda de modelo: ALTO (toca cómo se calcula la nota de una tarea en la página del alumno, en el panel y en el paso a Classroom: un error aquí cambia notas sin que nadie lo vea) · Encadenable con: —
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/281-version-breve/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
@@ -46,6 +46,20 @@ No hace falta tocar los puntos de los ejercicios: una tarea ya vale 100 puntos *
 reparte los 100 entre los que cuentan). Basta con que, para un alumno marcado, la tarea tenga menos ejercicios: con 5, cada uno
 pesa 20. Mismo enlace, misma tarea de Classroom, misma columna en el panel, y 100 = hecha ([[tarea-app-sin-100-es-pendiente]] sigue
 valiendo tal cual).
+
+## Añadido el 11-12 (no cambia el diseño)
+
+- **Desde la tarde del 10-12 es un solo alumno**, no dos (segunda decisión de Juan Luis ese día; quién, en
+  `<datos_curso>/adaptaciones-tareas-breves.json`). Donde esta ficha dice «los dos alumnos», léase «los alumnos marcados»: el
+  mecanismo es el mismo para uno que para varios.
+- **Vale también para las tareas ya vencidas que no ha hecho** (Juan Luis, 11-12, tras reunirse con la familia y la orientadora):
+  al marcarlo, las tareas de la U2 y la U3 de su panel le salen en versión breve y lo que haga cuenta sobre 100. Comprueba que el
+  reparto por defecto funciona con ellas y **amplía la tabla del punto 9 a las tareas de la U2 y la U3**, no solo de la U4 a la U8.
+  Los días de retraso los sigue midiendo la app; qué se hace con ellos lo decide él.
+- **Tarea 283** (alta del 11-12, espera a esta): una sola pregunta por respuesta. Añadirá una lista de ejercicios de varios pasos
+  que la versión breve no lleva; deja `tareaPara` fácil de filtrar (que el reparto por defecto sea una función pequeña y probada).
+- **Urge**: Juan Luis habla con el alumno el lun 14-12 para explicarle sus tareas, y los repartos están en pausa hasta ese día a
+  las 13:00 (`~/.claude/lanzador/config.json`).
 
 ## Qué hay que hacer (diseño decidido por la sesión del alta; lo técnico no se le vuelve a preguntar a Juan Luis)
 

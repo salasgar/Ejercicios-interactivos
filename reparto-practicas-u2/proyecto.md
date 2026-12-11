@@ -239,6 +239,14 @@ fuente es esta:
    absurdo «el mayor número de pulseras»). Si el rango común no le vale a un contexto, ese
    contexto lleva su propia cota o se cambia de contexto; nunca se deja. Lo revisa la
    sesión que escribe el banco y lo comprueba el test cuando la cota es numérica.
+10. **Una sola pregunta por respuesta (regla de Juan Luis, 2026-12-11):** preguntas rápidas de
+   contestar. Un ítem pide **una** respuesta y se comprueba una vez; nada de «repreguntas»
+   (acertar el signo de (−3)² y que entonces pida el resultado; «clasifica y ahora
+   justifica»; «elige la operación y ahora haz la cuenta»). Si las dos cosas son destrezas
+   del ejercicio, cada ítem pregunta una de las dos. Solo se encadenan pasos cuando la
+   destreza **es** el procedimiento (jerarquía paso a paso, árbol de factores, combinadas
+   línea a línea), y entonces la ficha lo dice y el ejercicio va a la lista de varios
+   pasos, que la versión breve de las tareas nunca lleva (tareas 281 y 283).
 
 ## Reglas de contenido de la unidad 3 (tareas 79-96)
 
@@ -1465,3 +1473,15 @@ el panel y en el correo de cada noche. Juan Luis lo pidió el 11-12. La 282 (MED
 panel (`profesor-hoy.js`, con las cuentas de `tiemposDeTarea`, sin lecturas nuevas) y al prompt de la rutina de la nube (`--tiempos`).
 La rutina está desactivada desde el 19-11: la tarea no la enciende; eso lo decide él. No va en paralelo con la 281, que también toca
 `profesor-hoy.js`.
+
+## Alta del 11-12: tarea 283, una sola pregunta por respuesta (por encargo de Juan Luis)
+
+Juan Luis se reunió el 11-12 con la familia del alumno de la versión breve y con la orientadora. Decidieron bajarle la carga y
+cambiarle el formato de las tareas, **también las pasadas que no ha entregado**. Para la app pidió, además de menos ejercicios (281),
+que no haya «repreguntas»: si el ejercicio pregunta el signo de (−3)² y el alumno acierta, no se le pide después el resultado; «no le
+hagas dos preguntas en el mismo ejercicio». Y para los demás: «salvo que tú lo veas realmente necesario, también prefiero que sean
+preguntas más rápidas de contestar». Queda como **regla 10** de «Reglas de contenido comunes a todas las prácticas» (vale desde hoy
+para toda práctica nueva o reabierta, también las de la U8 que están en marcha). La 283 (ALTO, 3 h, plazo jue 17-12 para la U4, espera
+a la 281) repasa todas las prácticas, quita las repreguntas de la U3 y la U4, deja una lista de los ejercicios que conservan varios
+pasos por necesidad, hace que la versión breve los evite y propone una ficha por cada una de las demás unidades. La 281 se amplía con
+una nota del 11-12 (un solo alumno desde la tarde del 10-12; la versión breve vale también para las tareas ya vencidas).
