@@ -1457,3 +1457,11 @@ publica Juan Luis), el campo opcional `breve` de la tarea (por defecto, la prime
 pasa todo lo que calcula la nota (página, portada, panel, informe y el paso a Classroom de `comun/gestion/` de los apuntes). Ningún
 nombre en el repositorio. Toca `tareas.js`, `semana.js`, `vista-tareas.js`, `resultados.js` y `profesor*.js`: no va en paralelo con
 otra tarea que los toque (las 259-270 de la U8 trabajan en sus carpetas).
+
+## Alta del 11-12: tarea 282, los tiempos en el panel y en el correo diario (por encargo de Juan Luis)
+
+La 279 dejó la medida del tiempo por ejercicio (`seg`, desde el 9-12) y `--tiempos` en el informe, y propuso sin hacer que se viera en
+el panel y en el correo de cada noche. Juan Luis lo pidió el 11-12. La 282 (MEDIO, 45 min, sin plazo) lo añade a la pestaña «Hoy» del
+panel (`profesor-hoy.js`, con las cuentas de `tiemposDeTarea`, sin lecturas nuevas) y al prompt de la rutina de la nube (`--tiempos`).
+La rutina está desactivada desde el 19-11: la tarea no la enciende; eso lo decide él. No va en paralelo con la 281, que también toca
+`profesor-hoy.js`.
