@@ -136,7 +136,7 @@ valiendo tal cual).
 Decisión de Juan Luis del 11-12-2026: al alumno de la versión breve, las tareas de la app que tiene sin entregar de las
 unidades 2 y 3 se le reparten entre las semanas siguientes (calendario en la carpeta de datos del curso, «Atención a la
 diversidad», plan de tareas del alumno; termina en marzo de 2027) y se califican según esa **nueva fecha de entrega**,
-no según el plazo original. En Classroom cada una será una tarea nueva solo para él («… (short version)»), que crea otra
+no según el plazo original. En Classroom cada una será una tarea nueva solo para él («… (versión reducida)»), que crea otra
 sesión. Lo que esta tarea tiene que garantizar: (1) que la versión breve existe también para las tareas de semanas ya
 cerradas de la U2 y la U3; (2) que la nota y el retraso de un alumno marcado se pueden calcular respecto de una fecha de
 entrega propia (por alumno y tarea), no solo respecto del plazo común; si eso no cabe aquí, proponer la ficha que lo haga
