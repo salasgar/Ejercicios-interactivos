@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-14T12:01Z por s-20261214T120024-95ef1add al reclamar la 272 (publicación del paquete 2 de la U8: unidades-superficie y perimetro-o-area; la hoja 2 y el examen 2 de la U8 ya están LISTOS): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-14T12:00Z por s-20261214T120011-d9145b09 al reclamar la 281 (versión breve de las tareas para los alumnos marcados; plazo lun 14-12): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-11T17:21Z por s-20261211T172121-316c9469 al dar de alta la 283 (una sola pregunta por respuesta: regla 10 de contenido, repaso de todas las prácticas y arreglo de la U3 y la U4; espera a la 281; por encargo de Juan Luis del 11-12) y ampliar la ficha de la 281 con la nota del 11-12: **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -33,8 +35,6 @@ Actualizado 2026-12-09T00:37Z por s-20261209T002155-efd5be4c al cerrar la 279 (L
 Actualizado 2026-12-09T00:24Z por s-20261207T005244-6e3af077 al dar de alta la 280 (destrezas de fraccion-de 5 y multiplica-divide-decimales 7 en registro.js y en los docs de la U4 y la U5; por encargo de Juan Luis del 9-12): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-09T00:22Z por s-20261209T002155-efd5be4c al reclamar la 279 (tiempo activo por ejercicio y --tiempos en el informe): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-08T18:23Z por s-20261208T182307-bba75bff al dar de alta la 279 (tiempo activo por ejercicio y --tiempos en el informe; por encargo de Juan Luis del 8-12): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -421,7 +421,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-14 12:00Z**: BLOQUEADA 6 (273, 274, 275, 276, 277, 283) · EN CURSO 2 (272, 281) · LISTA 274 · RELEVABLE 1 (282).
+**Foto a 2026-12-14 12:01Z**: BLOQUEADA 6 (273, 274, 275, 276, 277, 283) · EN CURSO 2 (272, 281) · LISTA 274 · RELEVABLE 1 (282).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
