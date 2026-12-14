@@ -17,7 +17,13 @@ El campo avisa si se escribe la misma cantidad en otra unidad (no es fallo ni ac
 
 ## Casos reservados
 - **Hoja 2 de la U8**: sus 15 cantidades se excluyen **por valor** (6 m², 9,5 m², 27 000 cm², 480 dm², 5 m², 8 m², 3500 cm², 0,35 m², 3 ha, 0,4 ha, 35 000 m², 7700 m², 0,77 ha, 14 m², 0,25 m²), con cualquier unidad equivalente. Ningún ítem las lleva en ninguna posición (test).
-- **Examen 2 de la U8**: no existía el fichero de casos; `HUELLAS_EXAMEN` está vacío y el mecanismo está probado con un caso inventado. **La tarea 272 debe cargar las huellas del examen 2 en `logica.js` antes de publicar.**
+- **Examen 2 de la U8 y final A (reabierta del 14-12, sesión s-20261214T143740-85210844)**: `HUELLAS_EXAMEN` lleva ya las 195 huellas calculadas por la 272 (`hechos/notas/s-20261214T120024-95ef1add-reserva-260-261.md`); solo huellas, ningún caso en claro. El test ya no exige el conjunto vacío: añade y quita solo su huella inventada.
+
+## Arreglos de la reabierta del 14-12
+- Introducciones en inglés de los ej. 1, 3 y 4: «10 000» y «25 000» con espacio fino (U+202F), no con coma; test que lo comprueba.
+- Ej. 4: `errorComparar` devuelve `it.error` solo si el alumno elige `=`; con el signo contrario devuelve `signo-al-reves` («Es al revés: … la cantidad de la izquierda es la menor/mayor»), con su nombre `{ es, en }` y test. Si la pareja es de iguales, cualquier signo equivocado sigue siendo `iguales-sin-ver`.
+- Para mirar: en el ej. 1 con figura el cuadrado partido deja contar los 100 cuadraditos (es la idea de la destreza; se acepta). Ej. 4: la pareja sin contexto puede sacar 463,4 ha frente a 4 634 000 m² (no choca con ninguna cota; sin acotar).
+- Sin probar en navegador en esta sesión: los clics y las capturas a 375/1200 px los hizo la 272 sobre el código anterior; los cambios son de texto y de lógica del feedback.
 
 ## Decisiones a revisar (propuestas)
 - El ejercicio 1 lleva una cantidad en el enunciado («Quieres pasar 3 m² a dm²…») para llegar al límite de variedad (ningún ítem > 10 %).
