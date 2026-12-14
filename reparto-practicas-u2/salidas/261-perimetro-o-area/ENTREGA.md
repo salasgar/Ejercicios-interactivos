@@ -30,3 +30,9 @@ Sustituyen el esqueleto de la 257. No se ha tocado `_comun/`, catálogo, portada
 
 ## Probarla en 1 minuto
 `npm run servir` → http://localhost:8080/practicas/perimetro-o-area/ → «Probar sin código» (`?probar=1`) → `?ejercicio=1..3`; acertar, fallar y pulsar «No lo sé» en el 3.
+
+## Reapertura del 14-12-2026 (sesión s-20261214T144749-d7911d23, commit 737d33bc)
+- Ejercicio 3 pasa a «Calcula lo que piden»: cada ítem pide el perímetro **o** el área (mitad y mitad), con un campo y su selector de unidad (m / m², cm / cm²). Regla 10.
+- `reserva.js` rellena con la lista calculada por la 272 (11 casos de hoja en claro, 30 huellas de examen); los ej. 2 y 3 no sacan ningún caso del papel.
+- El feedback de «unidad cambiada» usa la unidad del ítem (cm con la mesa y la baldosa).
+- Probar: `node --test tests/practicas-perimetro-o-area.test.js tests/practicas-ayuda-perimetro-o-area.test.js`. Sin comprobar en navegador.
