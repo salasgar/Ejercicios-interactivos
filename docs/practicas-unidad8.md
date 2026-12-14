@@ -23,9 +23,11 @@ Son trece mini-aplicaciones para 1.º ESO bilingüe sobre la unidad 8, **Geometr
   distractores, cada uno con `null` cuando no sirve), la huella FNV-1a del caso normalizado por valor y por figura, y
   **el banco de contextos con la cota del acta**. La API está en su cabecera y en la ENTREGA de la tarea 257.
 
-**Publicadas** (a 2026-12-10): ninguna. La tarea 271 revisó el paquete 1 (`clasifica-angulo`, `angulo-que-falta` y `leelo8`)
-y reabrió las tres (`reparto-practicas-u2/hechos/reabiertas/258--…`, `259--…` y `270--…`); las publica la siguiente
-publicación de la cadena (272-276) en cuanto cierren.
+**Publicadas** (a 2026-12-14): ninguna. La tarea 271 revisó el paquete 1 (`clasifica-angulo`, `angulo-que-falta` y `leelo8`)
+y reabrió las tres (`reparto-practicas-u2/hechos/reabiertas/258--…`, `259--…` y `270--…`; cerradas el 10-12, falta volver a
+revisarlas y publicarlas). La tarea 272 revisó el paquete 2 (`unidades-superficie` y `perimetro-o-area`) y reabrió las dos
+(`…/260--s-20261214T120024-95ef1add-revision.md` y `261--…`): sacaban casos del papel y les faltaba una lista de reserva que
+ya está calculada en `hechos/notas/`. Las publica la siguiente publicación de la cadena (273-276) en cuanto cierren.
 
 ## 1. Qué ve el alumno
 
@@ -92,6 +94,20 @@ Lo aprendido en la revisión del paquete 1 (tarea 271):
   mide y se clasifica es el mismo caso que el ej. 2 de `clasifica-angulo`), y la misma frase de definición con la misma palabra
   que falta, aunque cambie la redacción.
 
+Lo aprendido en la revisión del paquete 2 (tarea 272, 2026-12-14):
+
+- **Una práctica escrita antes que su hoja y su examen sale con la reserva vacía**, y sus contextos (habitación, campo de
+  fútbol, baldosa) son justo los del papel: sin reserva, uno de cada siete rectángulos de `perimetro-o-area` era de las hojas
+  1-2, de los exámenes 1-2 o del final A. La publicación calcula la lista (con las funciones de la propia práctica) y la prueba
+  contra ella; la pega la reabierta. Si un test exige que la lista esté vacía, hay que cambiarlo.
+- **La misma igualdad al revés es el mismo caso**: «2 m² = … cm²» y «20 000 cm² = … m²» (el ejemplo del acta) dicen lo mismo; las
+  huellas de `unidades-superficie` apartan las dos direcciones y, en «¿Cuál es mayor?», la pareja con cada error típico.
+- **En inglés, los millares también con espacio fino** («10 000»): «10,000» se lee como un decimal en español.
+- **El error con nombre tiene que ser el del alumno**: en una pregunta de tres signos, el error que lleva a «=» no explica a
+  quien elige el signo contrario.
+- **Regla 10 (una sola pregunta por respuesta, 11-12-2026)**: «calcula el perímetro y el área» en un mismo ítem son dos
+  preguntas; cada ítem pide una de las dos.
+
 Tests: `tests/practicas-geometria.test.js` (la base de la unidad) y dos por práctica (lógica y «No lo sé»).
 
 ## 4. El contrato de una práctica
@@ -132,8 +148,8 @@ Una fila por práctica, en el orden de los paquetes de la portada. Los ejercicio
 |---|---|---|---|---|
 | 103 | `clasifica-angulo` | 3: por su medida, en la figura, ¿cuál es…? | 1 | reabierta por la 271 (rótulos del ej. 3, inglés, un caso de la hoja) |
 | 104 | `angulo-que-falta` | 4: dos rectas que se cortan, en el triángulo, en línea recta, entre paralelas | 1 | reabierta por la 271 (falta su `estilos.css`; dos frases de feedback) |
-| 105 | `unidades-superficie` | 4 | 2 | lista (260); la revisa la 272 |
-| 106 | `perimetro-o-area` | 3 | 2 | lista (261); la revisa la 272 |
+| 105 | `unidades-superficie` | 4: ¿por cuánto se multiplica?, cambia de unidad (m², dm², cm²), la hectárea, ¿cuál es mayor? | 2 | reabierta por la 272 (casos del examen 2 y del final A, «10,000» en inglés, un feedback del ej. 4) |
+| 106 | `perimetro-o-area` | 3: ¿qué te piden?, elige la respuesta, calcula las dos | 2 | reabierta por la 272 (casos del papel, regla 10 en el ej. 3, «(m)» con figuras en cm) |
 | 107 | `hipotenusa-o-cateto` | 3 | 3 | lista (262); la revisa la 273 |
 | 108 | `pitagoras-figura` | 4 | 3 | lista (263); la revisa la 273 |
 | 109 | `nombra-poligono` | 3 | 4 | lista (264); la revisa la 274 |
