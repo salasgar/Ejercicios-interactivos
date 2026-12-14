@@ -39,7 +39,27 @@ export const CASOS_HOJA = [
   [35, 100, 'm²'], [3, 1, 'ha'], [2, 5, 'ha'], [4, 10, 'ha'], [35000, 1, 'm²'], [7700, 1, 'm²'], [77, 100, 'ha'],
   [14, 1, 'm²'], [25, 100, 'm²'],
 ].map(([n, d, u]) => ({ x: F(n, d), u }));
-export const HUELLAS_EXAMEN = new Set();
+export const HUELLAS_EXAMEN = new Set([
+  '10h6e8c', '10u0kty', '11a8mp7', '11aj8jg', '11jceqc', '120nf9k', '12zjdni', '134c1qa', '135boas', '13tp2hw',
+  '14szthp', '14yunkf', '150uc5l', '1534154', '156s3ty', '15b7bnv', '16bq5tq', '16femtu', '16gmicf', '173fzyo',
+  '189knk0', '19jcpit', '19z42ea', '1a4mx96', '1b1perh', '1b64hl0', '1buveyv', '1c9i3vn', '1cfvd5q', '1cnv2g6',
+  '1csifac', '1cuaarv', '1emu9pg', '1encrlt', '1endc3g', '1eooroo', '1eyysuc', '1f04o39', '1f761xq', '1fbktqo',
+  '1gb0nc4', '1gels3t', '1ghanh0', '1ghlg4c', '1gk00mv', '1gl8s1o', '1gzwzpo', '1htuym1', '1hvsdwm', '1hyei4',
+  '1idyq6e', '1ig45ns', '1ikc8rx', '1ikoq6k', '1jca0e1', '1jsg7v9', '1jvvc6p', '1k24l6f', '1khckfg', '1kuxcig',
+  '1l5bg2z', '1l7vx8e', '1lfopy', '1lizr7c', '1lrk2vc', '1m05tbo', '1m0ymtm', '1mfdj24', '1mlj83r', '1mqlhi4',
+  '1n1uds4', '1n4ztxy', '1nlf74g', '1nze446', '1o03rbs', '1o0m1z2', '1ogw7mu', '1ohl1j3', '1p28n7q', '1qips5m',
+  '1qtfeqs', '1qtixw4', '1r980fd', '1rmgxp1', '1s7ppys', '1t0e898', '1t1145y', '1th84zc', '1tjaqg4', '1uxzj4m',
+  '1v8uag0', '1vcp8qx', '1w9lse6', '1w9uzbq', '1woq2hb', '1wwbqjc', '1x5p0wo', '1xf4ho7', '1xfl9ar', '1xx7a3i',
+  '1yged0e', '1yorxyw', '21o0xf', '2boehm', '2ilyii', '2moaai', '2s7pwm', '2v7kw', '3vwid4', '42qjdb', '45sqfi',
+  '4851il', '4c14em', '4fww8d', '4ixdte', '4vy1pt', '55vq8e', '5nlu53', '5wuxjr', '64j7q6', '6jioi0', '6rn6ck',
+  '71ph18', '73ebyn', '7vahzg', '8kht98', '9299a6', '9p7t5w', 'adb4k9', 'ae14ig', 'asrnja', 'aubepo', 'b13iy9',
+  'bqh6ay', 'bypwo6', 'c5yogi', 'cpg78i', 'cw8xac', 'd02ueo', 'd8hxga', 'dgtzwc', 'dlj4cv', 'dmr11s', 'dopc5i',
+  'enzi02', 'fp32w6', 'g2anz7', 'g9zyra', 'glia4n', 'hhcck2', 'hk3cii', 'i47j1', 'ifv6s', 'itzkcc', 'j7xeg3', 'jc5wi7',
+  'jrj7is', 'k0gmrg', 'kb3sp2', 'kfx0v', 'kul2pm', 'm5gnb8', 'nbkbtk', 'nvdupk', 'ofgmcc', 'p34bka', 'p454g1',
+  'p9wpfg', 'pq71o8', 'q2962o', 'r9dbju', 'rl596y', 's3b1j2', 's9hz44', 'stfyb6', 'to7rxy', 'u137md', 'u18skl',
+  'uyf7nr', 'uyku5q', 'vq8e5i', 'vrlzng', 'vw45y6', 'wbapfz', 'wt832o', 'xi325x', 'xn9x3g', 'xwsbn3', 'y8z5w',
+  'yd8j84', 'ydp9d2', 'yhhfsc', 'yygfdc', 'z5srja', 'z7tqtk'
+]);
 
 const cantidadesDe = it => (it.tipo === 'comparar' ? [EN(it.izq.x, it.izq.u), EN(it.der.x, it.der.u)] : [EN(it.x, it.de)]);
 const base = q => q.valorBase();
@@ -244,4 +264,8 @@ export function relacion(it) {
 }
 export const claveComparar = it => `${it.izq.u}|${it.izq.x.num}/${it.izq.x.den}|${it.der.u}|${it.der.x.num}/${it.der.x.den}`;
 export const respuestaComparar = it => it.relacion;
-export const errorComparar = (it, signoElegido) => (signoElegido === it.relacion ? null : it.error ?? 'iguales-sin-ver');
+export const errorComparar = (it, signoElegido) => {
+  if (signoElegido === it.relacion) return null;
+  if (signoElegido === '=') return it.error ?? 'iguales-sin-ver';
+  return it.relacion === '=' ? 'iguales-sin-ver' : 'signo-al-reves';
+};

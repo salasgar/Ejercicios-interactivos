@@ -70,6 +70,7 @@ export const NOMBRE_ERROR = {
   'diez-con-dos-escalones': { es: 'Hay dos saltos, y cada uno es por 100', en: 'There are two steps, and each one is by 100' },
   'saltos-de-longitud-mal-contados': { es: 'Has contado mal los saltos', en: 'You counted the steps wrongly' },
   'iguales-sin-ver': { es: 'Son la misma superficie', en: 'They are the same area' },
+  'signo-al-reves': { es: 'Has puesto el signo al revés', en: 'You put the sign the wrong way round' },
   'otra-respuesta': { es: 'Ese número no sale de ningún camino habitual', en: 'That number does not come from any usual method' },
 };
 
@@ -101,6 +102,9 @@ export function quePaso(id, it, i) {
         `From ${it.de} to ${it.a} there are two steps, and each one is by 100 (not by 10): 100 · 100 = ${N(10000, 'en')}.`);
     case 'saltos-de-longitud-mal-contados':
       return t(i, `Cada salto es por 100, y aquí hay dos: 100 · 100 = ${N(10000, 'es')}, no 1000.`, `Each step is by 100, and there are two here: 100 · 100 = ${N(10000, 'en')}, not 1000.`);
+    case 'signo-al-reves':
+      return t(i, `Es al revés: pasadas a la misma unidad, la cantidad de la izquierda es la ${it.relacion === '<' ? 'menor' : 'mayor'}.`,
+        `It is the other way round: changed to the same unit, the amount on the left is the ${it.relacion === '<' ? 'smaller' : 'larger'} one.`);
     case 'iguales-sin-ver':
       return t(i, 'Pasadas a la misma unidad, las dos cantidades valen lo mismo.', 'Changed to the same unit, both amounts are worth the same.');
     default:
@@ -197,7 +201,7 @@ export const TX = {
       en: `<h2>How it works</h2>
         <p>The steps of area: ${c('m² → dm² → cm²')}. <strong>Each step is by 100</strong>, not by 10: there are two measures (length and width).</p>
         ${fig('1 m', '1 dm', 'en')}
-        <p>Along each side of 1 m there are 10 dm; in the square, ${c('10 · 10 = 100')} small squares of 1 dm². With two steps: ${c('100 · 100 = 10,000')}.</p>
+        <p>Along each side of 1 m there are 10 dm; in the square, ${c('10 · 10 = 100')} small squares of 1 dm². With two steps: ${c('100 · 100 = 10 000')}.</p>
         <p>Going down you <strong>multiply</strong>; going up you <strong>divide</strong>.</p>`,
     },
   },
@@ -225,9 +229,9 @@ export const TX = {
         <p>Ejemplo: ${c('2,5 ha')} a m². El número se hace más grande: ${c('2,5 · 10 000 = 25 000')}. Son ${c('25 000 m²')}.</p>
         <p>Ejemplo: ${c('8000 m²')} a ha. El número se hace más pequeño: ${c('8000 : 10 000 = 0,8')}. Son ${c('0,8 ha')}.</p>`,
       en: `<h2>How it works</h2>
-        <p>The <strong>hectare</strong> (ha) measures large pieces of land: ${c('1 ha = 10,000 m²')}. It is a square of side 100 m: ${c('100 · 100 = 10,000')}.</p>
-        <p>Example: ${c('2.5 ha')} to m². The number gets bigger: ${c('2.5 · 10,000 = 25,000')}. It is ${c('25,000 m²')}.</p>
-        <p>Example: ${c('8000 m²')} to ha. The number gets smaller: ${c('8000 : 10,000 = 0.8')}. It is ${c('0.8 ha')}.</p>`,
+        <p>The <strong>hectare</strong> (ha) measures large pieces of land: ${c('1 ha = 10 000 m²')}. It is a square of side 100 m: ${c('100 · 100 = 10 000')}.</p>
+        <p>Example: ${c('2.5 ha')} to m². The number gets bigger: ${c('2.5 · 10 000 = 25 000')}. It is ${c('25 000 m²')}.</p>
+        <p>Example: ${c('8000 m²')} to ha. The number gets smaller: ${c('8000 : 10 000 = 0.8')}. It is ${c('0.8 ha')}.</p>`,
     },
     instruccion: ej('Escribe el número (si quieres, con la unidad).', 'Write the number (you can add the unit).'),
   },
@@ -240,7 +244,7 @@ export const TX = {
         <p>Ejemplo: ${c('3 m²')} y ${c('30 dm²')}. ${c('3 m² = 300 dm²')}, y ${c('300 dm² &gt; 30 dm²')}: gana ${c('3 m²')}.</p>
         <p>Ejemplo: ${c('3 m²')} y ${c('300 dm²')}: son la misma superficie, ${c('=')}.</p>`,
       en: `<h2>How it works</h2>
-        <p><strong>Change both to the same unit</strong> and compare the numbers. Each step is by 100; ${c('1 ha = 10,000 m²')}.</p>
+        <p><strong>Change both to the same unit</strong> and compare the numbers. Each step is by 100; ${c('1 ha = 10 000 m²')}.</p>
         <p>Example: ${c('3 m²')} and ${c('30 dm²')}. ${c('3 m² = 300 dm²')}, and ${c('300 dm² &gt; 30 dm²')}: ${c('3 m²')} is bigger.</p>
         <p>Example: ${c('3 m²')} and ${c('300 dm²')}: they are the same area, ${c('=')}.</p>`,
     },

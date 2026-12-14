@@ -201,6 +201,11 @@ test('ej. 4: la relación sale de comparar los dos valores con enteros; entre el
     assert.deepEqual(SIGNOS, ['<', '=', '>']);
     assert.equal(errorComparar(it, esperado), null);
     for (const s of SIGNOS.filter(s => s !== esperado)) assert.ok(errorComparar(it, s));
+    if (esperado !== '=') {
+      assert.equal(errorComparar(it, '='), it.error);
+      const contrario = esperado === '<' ? '>' : '<';
+      assert.equal(errorComparar(it, contrario), 'signo-al-reves', claveComparar(it));
+    } else for (const s of ['<', '>']) assert.equal(errorComparar(it, s), 'iguales-sin-ver');
     if (esperado === '=') { iguales++; assert.equal(it.error, null); } else assert.ok(it.error && ERRORES_TIPICOS[it.error], it.error);
     assert.ok(decimales(izq.x) <= 2 && decimales(der.x) <= 2);
   }
@@ -218,6 +223,21 @@ test('ej. 4: las parejas con error salen de un error típico del dato y los dos 
     const base = ERRORES_TIPICOS[it.error].fn(cantidad(dato.x, dato.u), otra.u);
     if (base) assert.ok(mismoValor(base, cantidad(otra.x, otra.u)), `${it.error} ${claveComparar(it)}`);
   }
+});
+
+test('ej. 4: «signo al revés» tiene nombre y explicación en los dos idiomas y no cita ningún error del dato', () => {
+  assert.ok(NOMBRE_ERROR['signo-al-reves'].es && NOMBRE_ERROR['signo-al-reves'].en);
+  for (const it of lote(generarComparar, 43).filter(it => it.relacion !== '=').slice(0, 200)) for (const i of IDIOMAS) {
+    const f = sinHtml(quePaso('signo-al-reves', it, i));
+    assert.ok(/al revés|other way round/.test(f), f);
+    assert.ok(!/hectárea por|hectare as/.test(f), f);
+  }
+});
+
+test('las introducciones en inglés escriben las cinco cifras con espacio fino, no con coma', () => {
+  const todo = JSON.stringify(TX);
+  assert.ok(!/\d,\d{3}\b/.test(todo.replace(/\d+,\d{1,2}(?!\d)/g, '')), 'coma de millares');
+  assert.ok(!/10,000|25,000/.test(todo));
 });
 
 // ─── Todos los ejercicios ────────────────────────────────────────────────────────────────────────
@@ -253,21 +273,23 @@ test('los casos de la hoja no salen nunca, ni con otra escritura del mismo valor
 });
 
 test('el mecanismo de la huella de examen funciona (con un caso inventado, solo durante el test)', () => {
-  assert.equal(HUELLAS_EXAMEN.size, 0);
+  const antes = HUELLAS_EXAMEN.size;
+  assert.ok(antes > 0, 'la reserva real de los casos de examen está puesta');
   const it = { tipo: 'cambio', de: 'm²', a: 'dm²', x: F(37), res: F(3700) };
   assert.ok(!esReservado(it));
   const h = huella(claveExamen(it));
   HUELLAS_EXAMEN.add(h);
+  let h2;
   try {
     assert.ok(esReservado(it));
     assert.ok(esReservado({ ...it, x: F(37) }));
     assert.ok(!esReservado({ ...it, x: F(38), res: F(3800) }));
     const cmp = { tipo: 'comparar', izq: { x: F(2), u: 'm²' }, der: { x: F(20), u: 'dm²' } };
-    const h2 = huella(claveExamen(cmp));
+    h2 = huella(claveExamen(cmp));
     HUELLAS_EXAMEN.add(h2);
     assert.ok(esReservado({ ...cmp, izq: cmp.der, der: cmp.izq }), 'el orden no cuenta');
-  } finally { HUELLAS_EXAMEN.clear(); }
-  assert.equal(HUELLAS_EXAMEN.size, 0);
+  } finally { HUELLAS_EXAMEN.delete(h); if (h2) HUELLAS_EXAMEN.delete(h2); }
+  assert.equal(HUELLAS_EXAMEN.size, antes);
 });
 
 test('textos: cada error con nombre tiene su frase en los dos idiomas y la introducción lleva figura y ejemplo', () => {
