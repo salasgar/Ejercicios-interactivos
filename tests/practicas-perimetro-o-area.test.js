@@ -11,6 +11,7 @@ import { dentroDeCota } from '../practicas/_comun/geometria.js';
 import { aTexto } from '../practicas/_comun/proporcion.js';
 import * as L from '../practicas/perimetro-o-area/logica.js';
 import * as X from '../practicas/perimetro-o-area/textos.js';
+import { CASOS_HOJA } from '../practicas/perimetro-o-area/reserva.js';
 
 const N = 3000;
 const practica = await declaracionDe(CATALOGO.find(f => f.slug === 'perimetro-o-area'));
@@ -101,4 +102,32 @@ test('perimetro-o-area · las lecturas de campo aceptan enteros, espacio de mill
   assert.ok(L.leerNumero('7,5', 'es').valor.equals(fraccion(15, 2)));
   assert.equal(L.leerNumero('doce', 'es'), null);
   assert.equal(L.leerNumero('', 'es'), null);
+});
+
+test('perimetro-o-area · ej. 3: una sola pregunta por ítem (mitad y mitad), sin casos del papel y con la unidad del ítem', () => {
+  const its = items(ej3, 8);
+  const peri = its.filter(i => i.pregunta === 'perimetro').length;
+  assert.ok(peri > N * 0.45 && peri < N * 0.55, `perímetro ${peri} de ${N}`);
+  for (const it of its) {
+    assert.ok(L.PIDEN.includes(it.pregunta));
+    assert.equal(L.esReservado(it), false, `${it.ctx} ${it.b}x${it.h}`);
+    for (const idioma of ['es', 'en']) {
+      const texto = X.enunciadoCalcula(it, idioma);
+      assert.ok(texto.length > 0);
+      const mal = L.errorCampo(it, it.pregunta, fraccion(it.pregunta === 'perimetro' ? 2 * (it.b + it.h) : it.b * it.h, 1), it.pregunta === 'perimetro' ? `${it.u}²` : it.u);
+      assert.equal(mal, 'unidad-cambiada');
+      const fb = X.feedbackCalcula(it, { ok: false, error: mal }, '0', idioma);
+      if (it.u === 'cm') assert.doesNotMatch(fb, /\(m\)|\(m²\)|\bm²/, fb);
+    }
+  }
+});
+
+test('perimetro-o-area · ej. 2: ningún ítem es un caso del papel y el feedback de unidad cambiada usa la unidad del ítem', () => {
+  for (const it of items(ej2, 9)) {
+    assert.equal(L.esReservado(it), false);
+    if (it.u !== 'cm') continue;
+    const o = L.opcionesDe(it).find(x => x.error === 'unidad-cambiada');
+    assert.doesNotMatch(X.feedbackElige(it, o.valor, o.error, 'es'), /\(m\)|\(m²\)/);
+  }
+  assert.ok(CASOS_HOJA.length > 0 && L.esReservado({ b: 13, h: 4 }) && L.esReservado({ b: 4, h: 13 }));
 });

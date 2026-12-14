@@ -41,8 +41,8 @@ export const TX = {
     detalle: { es: 'Calcula lo que piden y elige la opción con su unidad', en: 'Work out what is asked and pick the option with its unit' },
   },
   calcula: {
-    nombre: { es: 'Calcula las dos', en: 'Work out both' },
-    detalle: { es: 'Perímetro y área de la misma figura, cada uno con su unidad', en: 'Perimeter and area of the same shape, each with its unit' },
+    nombre: { es: 'Calcula lo que piden', en: 'Work out what is asked' },
+    detalle: { es: 'El perímetro o el área de la figura, con su unidad', en: 'The perimeter or the area of the shape, with its unit' },
     campo: { es: 'Resultado', en: 'Result' },
     unidad: { es: 'Unidad', en: 'Unit' },
   },
@@ -63,7 +63,7 @@ export const figuraHtml = (it, idioma) => `<div class="figura-geo">${figuraDe(it
 
 export const enunciadoPiden = (it, idioma) => situacionDe(it.id)[idioma];
 export const enunciadoElige = (it, idioma) => enunciado(ctxDe(it), datosDe(it), idioma, it.pregunta);
-export const enunciadoCalcula = (it, idioma, pide) => enunciado(ctxDe(it), datosDe(it), idioma, pide);
+export const enunciadoCalcula = (it, idioma) => enunciado(ctxDe(it), datosDe(it), idioma, it.pregunta);
 
 /** Cada cuenta del ítem con su unidad: perímetro y área, en una línea cada una. */
 export function cuentas(it, idioma) {
@@ -119,8 +119,8 @@ export function feedbackElige(it, elegida, error, idioma) {
   const x = aTexto(elegida, idioma);
   let motivo;
   if (error === 'unidad-cambiada') {
-    motivo = es ? `el número es el bueno, pero la unidad no: ${pide === 'perimetro' ? 'un perímetro es una longitud (m)' : 'un área es una superficie (m²)'}`
-      : `the number is right, but the unit is not: ${pide === 'perimetro' ? 'a perimeter is a length (m)' : 'an area is a surface (m²)'}`;
+    motivo = es ? `el número es el bueno, pero la unidad no: ${pide === 'perimetro' ? `un perímetro es una longitud (${it.u})` : `un área es una superficie (${it.u}²)`}`
+      : `the number is right, but the unit is not: ${pide === 'perimetro' ? `a perimeter is a length (${it.u})` : `an area is a surface (${it.u}²)`}`;
   } else if (error === pide + '-unidad-cambiada' || error.endsWith('-unidad-cambiada')) {
     motivo = es ? `ese número es el ${otro === 'area' ? 'del área' : 'del perímetro'} y, además, la unidad no es la de ${NOMBRE[pide].es.replace('el ', '')}`
       : `that number is the ${otro}’s and the unit is not the ${pide}’s either`;
@@ -136,11 +136,14 @@ export function feedbackElige(it, elegida, error, idioma) {
 export function explicaCalcula(it, idioma) {
   const c = cuentas(it, idioma);
   const es = idioma === 'es';
+  const pide = it.pregunta;
+  const otro = pide === 'perimetro' ? 'area' : 'perimetro';
   const pasos = [
-    `${CAMPO.perimetro[idioma]} (${es ? 'el borde, una longitud' : 'the edge, a length'}): ${cuenta(c.perimetro)}`,
-    `${CAMPO.area[idioma]} (${es ? 'lo de dentro, una superficie' : 'the inside, a surface'}): ${cuenta(c.area)}`,
+    es ? `Piden ${NOMBRE[pide].es}: ${queEs(pide, it, idioma)}.` : `You are asked for ${NOMBRE[pide].en}: ${queEs(pide, it, idioma)}.`,
+    `${CAMPO[pide][idioma]}: ${cuenta(c[pide])}`,
+    es ? `${CAMPO[otro].es} (${cuenta(c[otro])}) es otra cosa: no es lo que piden.` : `${CAMPO[otro].en} (${cuenta(c[otro])}) is something else: it is not what is asked.`,
   ];
-  return `${lista(pasos)}${respuesta(`${CAMPO.perimetro[idioma].toLowerCase()} ${c.P}; ${CAMPO.area[idioma].toLowerCase()} ${c.A}`, idioma)}`;
+  return `${lista(pasos)}${respuesta(pide === 'perimetro' ? c.P : c.A, idioma)}`;
 }
 
 const MOTIVO = {
@@ -155,20 +158,12 @@ const MOTIVO = {
   otro: { es: 'ese número no sale', en: 'that number is not right' },
 };
 
-/** Una línea por campo: bien, o qué le pasa y su cuenta. `escrito` = { perimetro: texto, area: texto } ya con unidad. */
-export function feedbackCalcula(it, resultado, escrito, idioma) {
-  const c = cuentas(it, idioma);
+/** Qué le pasa a lo escrito y su cuenta. `escrito` = texto ya con unidad; `r` = { ok, error }. */
+export function feedbackCalcula(it, r, escrito, idioma) {
   const es = idioma === 'es';
-  const unidad = unidadesDe(it);
-  const lineas = ['perimetro', 'area'].map(pide => {
-    const r = resultado[pide];
-    const bien = pide === 'perimetro' ? c.P : c.A;
-    if (r.ok) return `<li>${CAMPO[pide][idioma]}: ${es ? 'bien' : 'right'}, ${bien}.</li>`;
-    const m = r.error === 'unidad-cambiada' ? MOTIVO['unidad-cambiada'][pide][idioma].replace('{u}', it.u) : MOTIVO[r.error][idioma];
-    return `<li>${CAMPO[pide][idioma]}: ${es ? 'has escrito' : 'you wrote'} ${escrito[pide]}; ${m}. ${es ? 'Sale' : 'It is'} ${cuenta(c[pide])}.</li>`;
-  });
-  void unidad;
-  return `<ol class="pasos-ayuda">${lineas.join('')}</ol>${respuesta(`${CAMPO.perimetro[idioma].toLowerCase()} ${c.P}; ${CAMPO.area[idioma].toLowerCase()} ${c.A}`, idioma)}`;
+  const pide = it.pregunta;
+  const m = r.error === 'unidad-cambiada' ? MOTIVO['unidad-cambiada'][pide][idioma].replace('{u}', it.u) : MOTIVO[r.error][idioma];
+  return `${es ? 'Has escrito' : 'You wrote'} ${escrito}: ${m}. ${explicaCalcula(it, idioma)}`;
 }
 
 // ─── Introducciones (con un ejemplo resuelto y su figura) ──────────────────────
@@ -198,10 +193,10 @@ export const INTRO = {
       <p>If you are asked for the fence to go round it, the answer is <strong>40 m</strong>; if you are asked for the lawn to cover it, <strong>96 m²</strong>. Look at the unit too: <strong>40 m²</strong> and <strong>96 m</strong> are wrong.</p>`,
   },
   calcula: {
-    es: `<h2>Cómo se hace</h2><p>Un jardín rectangular mide 12 m por 8 m. Hay que calcular las dos cosas.</p>${introCalculo('es')}
-      <p>Escribe cada número y elige su unidad con los botones <strong>m</strong> y <strong>m²</strong>.</p>`,
-    en: `<h2>How it works</h2><p>A rectangular garden is 12 m by 8 m. You have to work out both things.</p>${introCalculo('en')}
-      <p>Write each number and choose its unit with the <strong>m</strong> and <strong>m²</strong> buttons.</p>`,
+    es: `<h2>Cómo se hace</h2><p>Un jardín rectangular mide 12 m por 8 m. Cada vez piden una sola cosa: el perímetro o el área.</p>${introCalculo('es')}
+      <p>Escribe el número y elige su unidad con los botones <strong>m</strong> y <strong>m²</strong>.</p>`,
+    en: `<h2>How it works</h2><p>A rectangular garden is 12 m by 8 m. Each time you are asked for just one thing: the perimeter or the area.</p>${introCalculo('en')}
+      <p>Write the number and choose its unit with the <strong>m</strong> and <strong>m²</strong> buttons.</p>`,
   },
 };
 

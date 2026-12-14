@@ -1,7 +1,7 @@
 // «¿Perímetro o área?» (PU2, tarea 261), unidad 8: la lógica de los tres ejercicios.
 //   1. ¿Qué te piden?     una situación sin números: ¿el perímetro (una longitud) o el área (una superficie)?  (U8-2A-03)
 //   2. Elige la respuesta  un rectángulo con sus lados y cuatro opciones, con unidad                          (U8-2A-03)
-//   3. Calcula las dos     perímetro y área de la misma situación, con su unidad                              (U8-2A-03)
+//   3. Calcula lo que piden  el perímetro o el área (uno por ítem, mitad y mitad), con su unidad               (U8-2A-03)
 // Solo el rectángulo y el cuadrado, con lados enteros. Los datos y las comprobaciones, exactos (Fraccion);
 // la figura sale de `geometria.js`. Los ítems son JSON plano.
 
@@ -123,9 +123,10 @@ export function generarElige(rng) {
 
 // ─── Ejercicio 3: calcula las dos ──────────────────────────────────────────────
 
-/** Un tercio de los ítems es un cuadrado (un solo dato). */
+/** Un tercio de los ítems es un cuadrado (un solo dato). Cada ítem pide una sola cosa: el perímetro o el área. */
 export function generarCalcula(rng) {
-  return rng.azar() < 1 / 3 ? generarRectangulo(rng, ['baldosa']) : generarRectangulo(rng, IDS_CALCULA);
+  const pregunta = rng.elegir(PIDEN);
+  return rng.azar() < 1 / 3 ? generarRectangulo(rng, ['baldosa'], pregunta) : generarRectangulo(rng, IDS_CALCULA, pregunta);
 }
 
 /** Lo que teclea el alumno: un número, con coma o punto decimal; null si no se entiende. */

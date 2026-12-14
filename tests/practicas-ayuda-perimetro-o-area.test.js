@@ -63,21 +63,22 @@ test('perimetro-o-area · ej. 3: la explicación da las dos cuentas y las dos re
 });
 
 test('perimetro-o-area · ej. 3: cada fallo posible se explica sin restos', () => {
-  const rng = crearRng(34);
   for (const idioma of IDIOMAS) for (const it of items(ej3, 35).slice(0, 300)) {
-    const u = L.unidadesDe(it);
+    const pide = it.pregunta;
     const P = fraccion(2 * (it.b + it.h), 1), A = fraccion(it.b * it.h, 1);
+    const [buena, otra] = pide === 'perimetro' ? [P, A] : [A, P];
+    const [uBuena, uOtra] = pide === 'perimetro' ? [it.u, `${it.u}²`] : [`${it.u}²`, it.u];
     const casos = [
-      { perimetro: { valor: A, unidad: u.perimetro }, area: { valor: P, unidad: u.area } },
-      { perimetro: { valor: P, unidad: u.area }, area: { valor: A, unidad: u.perimetro } },
-      { perimetro: { valor: fraccion(it.b + it.h, 1), unidad: u.perimetro }, area: { valor: fraccion(7, 1), unidad: u.area } },
-      { perimetro: { valor: fraccion(4 * it.b, 1), unidad: u.perimetro }, area: { valor: A, unidad: u.area } },
+      [otra, uBuena],
+      [buena, uOtra],
+      [fraccion(it.b + it.h, 1), uBuena],
+      [fraccion(4 * it.b, 1), uBuena],
+      [fraccion(7, 1), uBuena],
     ];
-    void rng;
-    for (const e of casos) {
-      const r = L.comprobarCalcula(it, e);
-      const escrito = { perimetro: '1 m', area: '1 m²' };
-      sana(X.feedbackCalcula(it, r, escrito, idioma), `fb3 ${JSON.stringify(r)}`);
+    for (const [v, u] of casos) {
+      const error = L.errorCampo(it, pide, v, u);
+      if (error === null) continue;
+      sana(X.feedbackCalcula(it, { ok: false, error }, `1 ${u}`, idioma), `fb3 ${pide} ${error}`);
     }
   }
 });
