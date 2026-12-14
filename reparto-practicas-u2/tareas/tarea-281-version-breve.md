@@ -119,6 +119,14 @@ valiendo tal cual).
   breve a medias, lo que falta son solo sus ejercicios.
 - **Nombres**: ni en el código, ni en los tests, ni en la ENTREGA, ni en el mensaje de commit. «Los dos alumnos de la versión breve».
 
+- **(14-12, al cerrarla)** `notas_tarea_app.mjs` no está en los apuntes sino en `~/.claude/lanzador/`; en `comun/gestion/`
+  no hay nada que calcule notas de la app.
+- **(14-12)** `guardarAsignacion` de `src/firebase.js` hace `setDoc` del documento entero: quien guarde la asignación tiene
+  que pasar también la marca, o la borra. Por eso entró `src/firebase.js` en el commit.
+- **(14-12)** En zsh, `git add $F` con `F="a b c"` no parte las rutas: usar un array (`F=(a b c)`).
+- **(14-12)** Para probar páginas con código en Chrome sin ventana sin tocar la nube: CDP `Fetch.enable` sobre
+  `*googleapis.com*` y contestar desde el guion (con CORS completo para los OPTIONS de las escrituras), y esperas de ~8 s.
+
 ## Al terminar
 
 1. Los tests de tus ficheros en verde y `npm test` sin fallos en tus ficheros.
