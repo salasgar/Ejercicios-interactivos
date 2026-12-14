@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-14T14:33Z por s-20261214T120024-95ef1add al cerrar la 272 (LISTA sin publicar: unidades-superficie y perimetro-o-area REABIERTAS, con sus reservas calculadas en notas/; docs/practicas-unidad8.md 0039477e; npm test 3342/3342): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-14T12:01Z por s-20261214T120024-95ef1add al reclamar la 272 (publicación del paquete 2 de la U8: unidades-superficie y perimetro-o-area; la hoja 2 y el examen 2 de la U8 ya están LISTOS): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-14T12:00Z por s-20261214T120011-d9145b09 al reclamar la 281 (versión breve de las tareas para los alumnos marcados; plazo lun 14-12): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -33,8 +35,6 @@ Actualizado 2026-12-10T08:27Z por s-20261210T080705-ff93c3da al cerrar la 280 (L
 Actualizado 2026-12-09T00:37Z por s-20261209T002155-efd5be4c al cerrar la 279 (LISTA: tiempo activo por ejercicio, seg, tope 180 s, y --tiempos en el informe; commit c84dbfa8; npm test 3056/3056; clics headless con Firestore bloqueado; datos desde el 9-12): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-09T00:24Z por s-20261207T005244-6e3af077 al dar de alta la 280 (destrezas de fraccion-de 5 y multiplica-divide-decimales 7 en registro.js y en los docs de la U4 y la U5; por encargo de Juan Luis del 9-12): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-09T00:22Z por s-20261209T002155-efd5be4c al reclamar la 279 (tiempo activo por ejercicio y --tiempos en el informe): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -393,8 +393,8 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 257 | Base de la unidad 8: catálogo, portada, destrezas y `_comun/geometria.js` (figuras en SVG generadas desde los datos del ítem, comprobaciones exactas, ternas del acta, errores típicos, contextos con su cota) | tareas/tarea-257-base-unidad8.md | **tarea 04 del reparto de la unidad 8 LISTA** (existe `/Users/salasgar/Library/Mobile Documents/com~apple~CloudDocs/ex Dropbox/mat/1º ESO/apuntes-1eso-bilingue… | 2 h | ALTO | — | reparto-practicas-u2/salidas/257-base-unidad8/ | LISTA | terminada 00:57Z (8-dic) · commit d9d7520 |
 | 258 | Práctica de la unidad 8 «Clasifica el ángulo» (clasifica-angulo) | tareas/tarea-258-clasifica-angulo.md | 257 LISTA · mejor con la hoja 1 y el examen 1 de la U8 ya LISTOS (tareas 08 y 16 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 45 min | MEDIO | — | reparto-practicas-u2/salidas/258-clasifica-angulo/ | LISTA | terminada 09:23Z (10-dic) · commit c01b213 |
 | 259 | Práctica de la unidad 8 «El ángulo que falta» (angulo-que-falta) | tareas/tarea-259-angulo-que-falta.md | 257 LISTA · mejor con la hoja 1 y el examen 1 de la U8 ya LISTOS (tareas 08 y 16 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/259-angulo-que-falta/ | LISTA | terminada 09:31Z (10-dic) · commit d101d58 |
-| 260 | Práctica de la unidad 8 «Unidades de superficie» (unidades-superficie) | tareas/tarea-260-unidades-superficie.md | 257 LISTA · mejor con la hoja 2 y el examen 2 de la U8 ya LISTOS (tareas 09 y 19 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/260-unidades-superficie/ | LISTA | terminada 01:25Z (9-dic) · commit 4af5f0d |
-| 261 | Práctica de la unidad 8 «¿Perímetro o área?» (perimetro-o-area) | tareas/tarea-261-perimetro-o-area.md | 257 LISTA · mejor con la hoja 2 y el examen 2 de la U8 ya LISTOS (tareas 09 y 19 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/261-perimetro-o-area/ | LISTA | terminada 00:56Z (9-dic) · commit 977bb25 |
+| 260 | Práctica de la unidad 8 «Unidades de superficie» (unidades-superficie) | tareas/tarea-260-unidades-superficie.md | 257 LISTA · mejor con la hoja 2 y el examen 2 de la U8 ya LISTOS (tareas 09 y 19 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/260-unidades-superficie/ | REABIERTA | reabierta 14:28Z (14-dic): `hechos/reabiertas/260--s-20261214T120024-95ef1add-revision.md` |
+| 261 | Práctica de la unidad 8 «¿Perímetro o área?» (perimetro-o-area) | tareas/tarea-261-perimetro-o-area.md | 257 LISTA · mejor con la hoja 2 y el examen 2 de la U8 ya LISTOS (tareas 09 y 19 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/261-perimetro-o-area/ | REABIERTA | reabierta 14:28Z (14-dic): `hechos/reabiertas/261--s-20261214T120024-95ef1add-revision.md` |
 | 262 | Práctica de la unidad 8 «¿Hipotenusa o cateto?» (hipotenusa-o-cateto) | tareas/tarea-262-hipotenusa-o-cateto.md | 257 LISTA · mejor con la hoja 3 y el examen 3 de la U8 ya LISTOS (tareas 10 y 22 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/262-hipotenusa-o-cateto/ | LISTA | terminada 01:31Z (9-dic) · commit a98d9ab |
 | 263 | Práctica de la unidad 8 «Pitágoras en la figura» (pitagoras-figura) | tareas/tarea-263-pitagoras-figura.md | 257 LISTA · mejor con la hoja 3 y el examen 3 de la U8 ya LISTOS (tareas 10 y 22 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/263-pitagoras-figura/ | LISTA | terminada 03:06Z (9-dic) · commit e9d591d |
 | 264 | Práctica de la unidad 8 «Nombra el polígono» (nombra-poligono) | tareas/tarea-264-nombra-poligono.md | 257 LISTA · mejor con la hoja 4 y el examen 4 de la U8 ya LISTOS (tareas 11 y 25 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 45 min | MEDIO | — | reparto-practicas-u2/salidas/264-nombra-poligono/ | LISTA | terminada 01:19Z (9-dic) · commit b837199 |
@@ -405,7 +405,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 269 | Práctica de la unidad 8 «Caza el error» (errores8) | tareas/tarea-269-errores8.md | 257 LISTA · mejor con las hojas y los exámenes ya LISTOS en el reparto de la U8 (es de toda la unidad, pero **se publica con el paquete 3**: las hojas son sus… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/269-errores8/ | LISTA | terminada 07:56Z (10-dic) · commit e289152 |
 | 270 | Práctica de la unidad 8 «Léelo en inglés» (leelo8) | tareas/tarea-270-leelo8.md | 257 LISTA · mejor con las hojas y los exámenes ya LISTOS en el reparto de la U8 (es de toda la unidad, pero **se publica con el paquete 1**: las hojas son sus… | 45 min | MEDIO | — | reparto-practicas-u2/salidas/270-leelo8/ | LISTA | terminada 09:34Z (10-dic) · commit bd086e2 |
 | 271 | Revisión a mano (con clics) y publicación de las prácticas del paquete 1 de la unidad 8 (`clasifica-angulo`, `angulo-que-falta`, `leelo8`), con la propuesta de la tarea semanal del lun 26-4 | tareas/tarea-271-publicar-u8-semana1.md | 258, 259 y 270 LISTAS · la hoja 1 y el examen 1 (tareas 08 y 16) LISTOS en el reparto de la U8 (para el cotejo de casos) · no en paralelo con nada que toque `c… | 1 h 15 min | ALTO | 272 | reparto-practicas-u2/salidas/271-publicar-u8-semana1/ | LISTA | terminada 09:01Z (10-dic) · commit 162e6bd |
-| 272 | Revisión a mano (con clics) y publicación de las prácticas del paquete 2 de la unidad 8 (`unidades-superficie`, `perimetro-o-area`), con la propuesta de la tarea semanal del mar 4-5 | tareas/tarea-272-publicar-u8-semana2.md | 260 y 261 LISTAS · la hoja 2 y el examen 2 (tareas 09 y 19) LISTOS en el reparto de la U8 (para el cotejo de casos) · no en paralelo con nada que toque `catalo… | 1 h 15 min | ALTO | 273 | reparto-practicas-u2/salidas/272-publicar-u8-semana2/ | EN CURSO | s-20261214T120024-95ef1add · caduca 14:30:24Z (14-dic) |
+| 272 | Revisión a mano (con clics) y publicación de las prácticas del paquete 2 de la unidad 8 (`unidades-superficie`, `perimetro-o-area`), con la propuesta de la tarea semanal del mar 4-5 | tareas/tarea-272-publicar-u8-semana2.md | 260 y 261 LISTAS · la hoja 2 y el examen 2 (tareas 09 y 19) LISTOS en el reparto de la U8 (para el cotejo de casos) · no en paralelo con nada que toque `catalo… | 1 h 15 min | ALTO | 273 | reparto-practicas-u2/salidas/272-publicar-u8-semana2/ | LISTA | terminada 14:33Z (14-dic) · commit 0039477 |
 | 273 | Revisión a mano (con clics) y publicación de las prácticas del paquete 3 de la unidad 8 (`hipotenusa-o-cateto`, `pitagoras-figura`, `errores8`), con la propuesta de la tarea semanal del lun 10-5 | tareas/tarea-273-publicar-u8-semana3.md | 262, 263 y 269 LISTAS · la hoja 3 y el examen 3 (tareas 10 y 22) LISTOS en el reparto de la U8 (para el cotejo de casos) y, si existen ya, los finales del bloq… | 1 h 15 min | ALTO | 274 | reparto-practicas-u2/salidas/273-publicar-u8-semana3/ | BLOQUEADA | la hoja 3 y el examen 3 de la U8 aún no existen (tareas 10 y 22; 7-12) |
 | 274 | Revisión a mano (con clics) y publicación de las prácticas del paquete 4 de la unidad 8 (`nombra-poligono`, `nombre-mas-preciso`), con la propuesta de la tarea semanal del lun 17-5 | tareas/tarea-274-publicar-u8-semana4.md | 264 y 265 LISTAS · la hoja 4 y el examen 4 (tareas 11 y 25) LISTOS en el reparto de la U8 (para el cotejo de casos) · no en paralelo con nada que toque `catalo… | 1 h 15 min | ALTO | 275 | reparto-practicas-u2/salidas/274-publicar-u8-semana4/ | BLOQUEADA | la hoja 4 y el examen 4 de la U8 aún no existen (tareas 11 y 25; 7-12) |
 | 275 | Revisión a mano (con clics) y publicación de las prácticas del paquete 5 de la unidad 8 (`elementos-circunferencia`, `que-movimiento`), con la propuesta de la tarea semanal del lun 24-5 | tareas/tarea-275-publicar-u8-semana5.md | 266 y 267 LISTAS · la hoja 5 y el examen 5 (tareas 12 y 28) LISTOS en el reparto de la U8 (para el cotejo de casos) · no en paralelo con nada que toque `catalo… | 1 h 15 min | ALTO | 276 | reparto-practicas-u2/salidas/275-publicar-u8-semana5/ | BLOQUEADA | la hoja 5 y el examen 5 de la U8 aún no existen (tareas 12 y 28; 7-12) |
@@ -421,7 +421,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-14 12:01Z**: BLOQUEADA 6 (273, 274, 275, 276, 277, 283) · EN CURSO 2 (272, 281) · LISTA 274 · RELEVABLE 1 (282).
+**Foto a 2026-12-14 14:33Z**: BLOQUEADA 6 (273, 274, 275, 276, 277, 283) · EN CURSO 1 (281) · LISTA 273 · REABIERTA 2 (260, 261) · RELEVABLE 1 (282).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -441,8 +441,8 @@ Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las ficha
 
 - `clasifica-angulo` (tarea ?, ?): **sin publicador** (lo intentaron: 117, 119, 162, 169, 271)
 - `angulo-que-falta` (tarea ?, ?): **sin publicador** (lo intentaron: 117, 119, 162, 169, 271)
-- `unidades-superficie` (tarea ?, ?): la publica la 272 (EN CURSO)
-- `perimetro-o-area` (tarea ?, ?): la publica la 272 (EN CURSO)
+- `unidades-superficie` (tarea ?, ?): **sin publicador** (lo intentaron: 118, 120, 163, 170, 272)
+- `perimetro-o-area` (tarea ?, ?): **sin publicador** (lo intentaron: 118, 120, 163, 170, 272)
 - `hipotenusa-o-cateto` (tarea ?, ?): la publica la 273 (BLOQUEADA)
 - `pitagoras-figura` (tarea ?, ?): la publica la 273 (BLOQUEADA)
 - `nombra-poligono` (tarea ?, ?): la publica la 274 (BLOQUEADA)
@@ -455,12 +455,13 @@ Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las ficha
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (516), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (517), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 272 · 2026-12-14 14:33 · s-20261214T120024-95ef1add · 0039477e (git show --stat: docs/practicas-unidad8… · — · de 12:00:24Z a 14:33Z (unos 153 min) para 1 h 15…
 LISTA · tarea 270 · 2026-12-10 09:34 · s-20261210T092841-f89c42da · bd086e2f · practicas/leelo8/logica.js, tests/practicas-leelo8.test.js · reclamo abierto 09:28Z (~25 min)
 LISTA · tarea 259 · 2026-12-10 09:31 · s-20261210T092838-afb28435 · d101d580 · practicas/angulo-que-falta/{index.html,logica.js,textos.js} · unos 35 min
 LISTA · tarea 258 · 2026-12-10 09:23 · s-20261210T090231-11b8c6a3 · c01b213a · practicas/clasifica-angulo/{textos.js,logica.js,reserva.js,estilos.css}, tests/… · unos 85 min (con el árbol cargado: load 46-80; np…
