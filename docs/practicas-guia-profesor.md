@@ -102,6 +102,36 @@ la portada o una tarea) ya lleva su código y no tiene que escribir nada.
 - «Idioma de los enlaces»: «Alterno» (cada ejercicio en español o en inglés, al azar) es lo
   normal; «Español» o «Inglés» lo fija para ese alumno.
 
+### Alumnos con menos ejercicios (versión breve) y plazos propios
+
+**Para qué**: un alumno al que su plan de apoyo pide no sobrecargarlo de tareas. Con la marca
+**«Versión breve»** hace en cada tarea solo los ejercicios imprescindibles y **puntúa sobre 100 como
+los demás**: con los suyos hechos tiene 100 (una tarea vale 100 tenga los ejercicios que tenga; con 5,
+cada uno pesa 20). Mismo enlace, misma tarea de Classroom, misma columna en los resultados.
+
+**Cómo se marca**: «2. Resultados» → «Cargar de la nube» y, en **«Asignar tareas»**, la casilla
+«Versión breve» de ese alumno → «Guardar asignaciones». Vale para todas sus tareas, también las que
+ya pasaron. En la misma fila, **«Plazos propios»** le da su propio plazo en algunas tareas (por ejemplo
+`5: 15/01/2027, 6: 22/01/2027`, número de tarea y fecha): sirve para repartirle las tareas pasadas con
+fecha nueva. Con plazo propio la tarea es obligatoria para él y el retraso se mide contra ese día.
+
+**Qué ve el alumno**: su tarea con menos ejercicios, todos con ★, sin los de elegir ni el reto, y el
+marcador sobre 100. **Ningún aviso** de que sea una versión distinta. Lo que hubiera hecho antes en
+esos ejercicios cuenta; lo hecho en los demás no se borra, solo deja de contar. La práctica libre no
+cambia. Su aparato se entera de la marca la primera vez que entra después de guardarla (o, si ya
+había entrado, en media hora como mucho).
+
+**Qué ejercicios lleva**: los que marques en la columna «Versión breve» del formulario de la tarea
+(«Tareas» → «Editar»), entre 2 y la mitad de los que cuentan. Si no marcas ninguno, los primeros
+obligatorios hasta la mitad (con 6 ★ y 4 a elegir, los 5 primeros ★). Se puede cambiar aunque la
+tarea ya haya empezado. Conviene elegir uno por cada destreza de la semana, el más básico, y evitar
+los de leer o escribir mucho.
+
+**En los resultados**: su nota lleva «(b)» (versión breve) o «(plazo …)» (plazo propio). El
+informe de cada noche y las notas que se pasan a Classroom usan también su versión. El código de
+resultado de la tarea (el de respaldo) sigue siendo el de la tarea entera: de un alumno con versión
+breve, la nota es la de la nube.
+
 ## 5. Ver cómo van
 
 - **«Hoy»**: la tarea vigente de un vistazo: quién no ha entrado, quién la ha terminado, y cada

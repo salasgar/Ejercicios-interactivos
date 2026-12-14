@@ -18,11 +18,11 @@ import { practicaPorSlug } from './_comun/catalogo.js';
 import { codigoTarea, formatoDeCodigo } from './_comun/codigos.js';
 import { leer, escribir, borrar, cerrarSesion, claveIdiomaFijo, modoIdioma, sincronizarGuardado, declaracionDe, URL_PORTADA } from './_comun/base.js';
 import { T, esc } from './_comun/textos.js';
-import { TAREAS, tareaPorId, tareasPublicadas, estadoTarea, enlaceEjercicio, fechaISO, configDeJSON, puntosExtra } from './_comun/tareas.js';
+import { TAREAS, tareaPorId, tareasPublicadas, estadoTarea, enlaceEjercicio, fechaISO, configDeJSON, puntosExtra, tareaPara } from './_comun/tareas.js';
 import { leerConfig } from './_comun/nube.js';
 import { PROFESOR_UID } from '../src/config.js';
 import { diaDe, OBJETIVO } from './_comun/contador.js';
-import { ambitoDeTarea, progresoDeTarea, asignacionGuardada, cargarAsignacion, asignadaAMi, vistaPlazo, ejercicioFueraDePlazo, esRepasoDeOtraUnidad, identificar } from './vista-tareas.js';
+import { ambitoDeTarea, progresoDeTarea, asignacionGuardada, cargarAsignacion, asignadaAMi, vistaPlazo, ejercicioFueraDePlazo, esRepasoDeOtraUnidad, identificar, alumnoGuardado, tocaLeerAsignacion } from './vista-tareas.js';
 
 const app = document.querySelector('#app');
 const params = new URLSearchParams(location.search);
@@ -39,6 +39,7 @@ let sinConfig = false;           // el espacio no pudo dar las tareas del profes
 let codigo = null, indice = null;
 let idioma = 'es';
 let asignacion = null;           // ids de las tareas asignadas a este alumno (copia del navegador o de la nube)
+let alumno = null;               // su marca (tarea 281): { breve, plazos } del mismo documento, o null
 const nombres = new Map();       // 'slug/n' → { es, en }: el nombre de cada ejercicio, de su práctica
 const objetivos = new Map();     // 'slug/n' → el objetivo de ese ejercicio (para lo que puede dar un reto)
 
@@ -62,11 +63,13 @@ let ultimaLectura = 0;
 async function sincronizar() {
   const slugs = slugsDe(tarea);
   const suyo = codigo;
+  // La asignación, siempre en una tarea `asignada`; en las demás, por la marca del alumno, solo si hace mucho que no se mira.
+  const mirar = tocaLeerAsignacion(suyo, { asignada: Boolean(tarea.asignada) });
   const [, asignada] = await Promise.all([
     Promise.all(slugs.map(slug => sincronizarGuardado(slug, suyo, { tareaId: ambitoDeTarea(tarea), profesor }))),
-    tarea.asignada ? cargarAsignacion(suyo, { profesor }) : null,
+    mirar ? cargarAsignacion(suyo, { profesor }) : null,
   ]);
-  if (suyo === codigo && tarea.asignada) asignacion = asignada;
+  if (suyo === codigo && mirar) { asignacion = asignada; alumno = alumnoGuardado(suyo); }
   ultimaLectura = Date.now();
   return suyo === codigo;
 }
@@ -93,6 +96,7 @@ async function entrar(texto) {
   tarea = tareaPorId(idTarea, tareas);
   escribir('practicas.codigo', codigo);
   asignacion = asignacionGuardada(codigo);
+  alumno = alumnoGuardado(codigo);
   aplicarIdioma();
   if (!tarea) return pintar();
   cabecera(tarea.titulo[idioma]);
@@ -154,8 +158,15 @@ function pintarEntrada(error = false) {
 
 // --- La tarea -------------------------------------------------------------------------
 
+/**
+ * La tarea tal como es para este alumno (tarea 281): con la marca «versión breve», solo sus
+ * ejercicios, todos obligatorios y sobre 100; con plazo propio, ese plazo. Sin marca, la misma.
+ * Lo que se pinta sale de aquí; el código de resultado, de la tarea entera (`cajaCodigo`).
+ */
+const tareaVista = () => tareaPara(tarea, alumno);
+
 /** Cuántos ejercicios cuentan para los 100 (★ + los que hay que elegir): de ahí sale el peso de un punto del reto. */
-const ejerciciosQueCuentan = () => tarea.estrella.length + tarea.nElegir;
+const ejerciciosQueCuentan = () => tareaVista().estrella.length + tareaVista().nElegir;
 
 /** «No hace falta… hasta N puntos más»: N, con el objetivo de cada reto (el de su práctica, o el que guarda su progreso). */
 function textoRetoAyuda(est) {
@@ -168,7 +179,7 @@ function filaEjercicio(e, estrella, num, tipo, reto = false) {
   const t = T[idioma];
   const ficha = practicaPorSlug(e.slug);
   const nombre = nombres.get(`${e.slug}/${e.n}`);
-  const tarde = ejercicioFueraDePlazo(tarea, e.ej, tipo) ? ` <span class="etiqueta etiqueta--tarde">${t.tarea_ejercicio_fuera_de_plazo}</span>` : '';
+  const tarde = ejercicioFueraDePlazo(tareaVista(), e.ej, tipo) ? ` <span class="etiqueta etiqueta--tarde">${t.tarea_ejercicio_fuera_de_plazo}</span>` : '';
   const extra = reto ? puntosExtra(e.puntosReto, ejerciciosQueCuentan()) : 0;
   const deReto = extra ? ` <span class="etiqueta etiqueta--ok">${t.semana_reto_extra(extra)}</span>` : '';
   const etiqueta = e.terminado ? `<span class="etiqueta etiqueta--ok">${t.semana_terminado(e.ej.fallos ?? 0)}</span>${deReto}${tarde}`
@@ -186,10 +197,13 @@ function filaEjercicio(e, estrella, num, tipo, reto = false) {
     </li>`;
 }
 
+/** `est`: el de la tarea del alumno (decide si está cumplida); el código se calcula siempre sobre la tarea entera. */
 function cajaCodigo(est) {
   const t = T[idioma];
   // Sin número de lista que quepa en el código de resultado (código de 8 fuera de rango), no hay código.
   if (!est.cumplida || indice === null) return '';
+  // Versión breve (tarea 281): el código de respaldo no cambia; dice lo hecho de la tarea entera.
+  if (tareaVista() !== tarea) est = estadoTarea(tarea, progresoDeTarea(tarea, codigo));
   const texto = codigoTarea(tarea.id, indice, {
     estrella: est.estrella.map(e => e.terminado),
     elegir: est.elegir.map(e => e.terminado),
@@ -215,20 +229,21 @@ function cajaCodigo(est) {
 function pintarTarea() {
   const t = T[idioma];
   cabecera(tarea.titulo[idioma]);
-  const est = estadoTarea(tarea, progresoDeTarea(tarea, codigo));
-  const plazo = vistaPlazo(tarea, est, diaDe(new Date()), asignadaAMi(tarea, asignacion), t);
-  const elegidos = Math.min(est.elegirHechos, tarea.nElegir);
+  const suya = tareaVista();   // la del alumno (versión breve, plazo propio): todo lo que se pinta sale de aquí
+  const est = estadoTarea(suya, progresoDeTarea(suya, codigo));
+  const plazo = vistaPlazo(suya, est, diaDe(new Date()), asignadaAMi(suya, asignacion), t);
+  const elegidos = Math.min(est.elegirHechos, suya.nElegir);
   const marcador = [
     est.estrella.length ? `<span class="${est.estrellaHechos === est.estrella.length ? 'listo' : ''}">${t.semana_marcador_estrella(est.estrellaHechos, est.estrella.length)}</span>` : '',
-    tarea.nElegir ? `<span class="${elegidos === tarea.nElegir ? 'listo' : ''}">${t.semana_marcador_elegir(elegidos, tarea.nElegir)}</span>` : '',
+    suya.nElegir ? `<span class="${elegidos === suya.nElegir ? 'listo' : ''}">${t.semana_marcador_elegir(elegidos, suya.nElegir)}</span>` : '',
     // Con reto, la nota se enseña como «base + extra = total»; la barra es solo la base (sobre 100).
-    `<strong>${tarea.reto?.length ? t.semana_marcador_puntos_reto(est.base, est.maximo, est.extra) : t.semana_marcador_puntos(est.puntos, est.maximo)}</strong>`,
+    `<strong>${suya.reto?.length ? t.semana_marcador_puntos_reto(est.base, est.maximo, est.extra) : t.semana_marcador_puntos(est.puntos, est.maximo)}</strong>`,
   ].join('');
   app.innerHTML = `
     <section>
       <h2>${esc(tarea.titulo[idioma])}</h2>
       <p class="semana__tipo"><span class="etiqueta etiqueta--${plazo.tipo}">${plazo.etiqueta}</span>${plazo.frase ? ` <span class="semana__plazo semana__plazo--${plazo.estado}">${plazo.frase}</span>` : ''}</p>
-      <p class="semana__objetivo">${t.semana_objetivo(est.estrella.length, tarea.nElegir, est.maximo)}</p>
+      <p class="semana__objetivo">${t.semana_objetivo(est.estrella.length, suya.nElegir, est.maximo)}</p>
       <div class="tarjeta">
         <div class="semana__marcador" aria-live="polite">${marcador}</div>
         <div class="barra"><div style="width: ${Math.round(100 * est.base / Math.max(1, est.maximo))}%"></div></div>
@@ -238,8 +253,8 @@ function pintarTarea() {
         <h3 class="semana__bloque">${t.semana_estrella}</h3>
         <ul class="lista">${est.estrella.map((e, i) => filaEjercicio(e, true, i + 1, plazo.tipo)).join('')}</ul>` : ''}
       ${est.elegir.length ? `
-        <h3 class="semana__bloque">${t.semana_elegir(tarea.nElegir)}</h3>
-        <p class="pequeno semana__ayuda">${t.semana_elegir_ayuda(tarea.nElegir)}</p>
+        <h3 class="semana__bloque">${t.semana_elegir(suya.nElegir)}</h3>
+        <p class="pequeno semana__ayuda">${t.semana_elegir_ayuda(suya.nElegir)}</p>
         <ul class="lista">${est.elegir.map((e, i) => filaEjercicio(e, false, est.estrella.length + i + 1, plazo.tipo)).join('')}</ul>` : ''}
       ${est.reto.length ? `
         <h3 class="semana__bloque">${t.semana_reto}</h3>
@@ -264,6 +279,7 @@ function pintarTarea() {
     codigo = null;
     indice = null;
     profesor = null;
+    alumno = null;
     tareas = tareasSinCodigo;
     sinConfig = false;
     tarea = tareaPorId(idTarea, tareas);
@@ -287,7 +303,7 @@ async function cargarNombres() {
   }));
   // Lo que puede dar el reto depende del objetivo de sus ejercicios, que dice su práctica.
   const ayuda = app.querySelector('[data-reto-ayuda]');
-  if (ayuda && tarea.reto?.length) ayuda.textContent = textoRetoAyuda(estadoTarea(tarea, progresoDeTarea(tarea, codigo)));
+  if (ayuda && tareaVista().reto?.length) ayuda.textContent = textoRetoAyuda(estadoTarea(tareaVista(), progresoDeTarea(tarea, codigo)));
 }
 
 function pintar() {

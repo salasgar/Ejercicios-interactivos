@@ -3,7 +3,7 @@
 
 import { practicaPorSlug, adaptarProgreso } from './_comun/catalogo.js';
 import { leerCodigoTarea } from './_comun/codigos.js';
-import { estadoTarea, estadoPlazo, diaDeFecha } from './_comun/tareas.js';
+import { estadoTarea, estadoPlazo, diaDeFecha, tareaPara } from './_comun/tareas.js';
 import { diaDe } from './_comun/contador.js';
 
 const hechosDe = ejercicios => ejercicios.filter(e => e.terminado).length;
@@ -89,16 +89,22 @@ export function juntarResumen(nombres, deCodigos, deNube, practicas) {
  *
  * @param tareas          las columnas, en orden (de `_comun/tareas.js`)
  * @param opciones        { deNubeTareas: [{ tarea, practica, indice, ej }] (colección `progreso-tareas`, modelo v2),
- *                          asignaciones: [{ indice, tareas: [ids] }] (`practicas-asignaciones`),
+ *                          asignaciones: [{ indice, tareas: [ids], breve?, plazos? }] (`asignaciones` del espacio),
  *                          hoyDia: número de día de hoy (contador.js) }
  *
  * Modelo v2 (DISENO.md, C): una tarea SIN `progresoPorPractica` solo cuenta lo
  * que hay en sus propios documentos (`deNubeTareas`) y en su código de tarea;
  * lo hecho en la práctica libre no le cuenta. La tarea 1 sigue como siempre
  * (códigos y nube de práctica).
+ *
+ * Versión breve y plazo propio (tarea 281): cada columna se calcula con la tarea
+ * de ESE alumno (`tareaPara` con su asignación): con «versión breve», solo sus
+ * ejercicios cuentan (y la nota sigue siendo sobre 100); con plazo propio, el
+ * retraso se mide contra él. Los códigos de la tarea siguen siendo de la tarea
+ * entera: de ellos se mira cada ejercicio por su sitio en la tarea entera.
  * @returns [{ indice, nombre, tareas: [{ id, estrellaHechos, nEstrella, elegirHechos, nElegir,
  *            cumplida, empezada, puntos, base, extra, nReto, maximo, fallos, tope, dia, fuente,
- *            tipo, noAsignado, conPlazo, plazo, diaEntrega, diasRetraso, entrega }] }]
+ *            tipo, noAsignado, conPlazo, plazo, diaEntrega, diasRetraso, entrega, breve, plazoPropio }] }]
  *          `noAsignado`: la tarea es `asignada` y este alumno no está marcado (no cuenta).
  *          `entrega`: '' (sin plazo para él), 'a tiempo', 'con retraso', 'sin entregar'
  *          (plazo pasado) o 'pendiente' (plazo sin llegar).
@@ -106,6 +112,7 @@ export function juntarResumen(nombres, deCodigos, deNube, practicas) {
 export function juntarTareas(nombres, deCodigosTarea, deCodigos, deNube, tareas, opciones = {}) {
   const { deNubeTareas = [], asignaciones = [], hoyDia = diaDe(new Date()) } = opciones;
   const asignadasA = new Map(asignaciones.map(a => [a.indice, new Set(a.tareas)]));
+  const marcaDe = new Map(asignaciones.map(a => [a.indice, a]));
   // Lo que se sabe de cada ejercicio por su práctica: «practica|indice» →
   // [{ terminado, empezado, fallos, dia, puntos, objetivo }] (puntos y objetivo:
   // los del intento a medias que va mejor, para los puntos de la tarea). Las
@@ -140,17 +147,21 @@ export function juntarTareas(nombres, deCodigosTarea, deCodigos, deNube, tareas,
   for (const d of [...deCodigos, ...deNube]) if (enAlgunaTarea.has(d.practica)) indices.add(d.indice);
   for (const d of deNubeTareas) indices.add(d.indice);
 
-  const columna = (tarea, indice) => {
+  const columna = (general, indice) => {
+    // La tarea de este alumno (versión breve, plazo propio); sin marca, la misma.
+    const tarea = tareaPara(general, marcaDe.get(indice) ?? null);
     const suyos = deCodigosTarea.filter(c => c.tarea === tarea.id && c.indice === indice);
-    const deTarea = (lista, i) => suyos.some(c => c[lista][i]);
+    // El código de la tarea dice «el i-ésimo ★ / de elegir» de la tarea ENTERA.
+    const sitio = new Map([...general.estrella.map((p, i) => [`${p[0]}/${p[1]}`, ['estrella', i]]), ...general.elegir.map((p, i) => [`${p[0]}/${p[1]}`, ['elegir', i]])]);
+    const enCodigo = (c, [slug, n]) => { const s = sitio.get(`${slug}/${n}`); return Boolean(s && c[s[0]]?.[s[1]]); };
     const v2 = !tarea.progresoPorPractica;
     const dePractica = ([slug, n]) => {
       const id = practicaPorSlug(slug)?.id;
       return (v2 ? porTarea.get(`${tarea.id}|${id}|${indice}`) : porPractica.get(`${id}|${indice}`))?.[n - 1] ?? null;
     };
-    const hecho = (lista, par, i) => deTarea(lista, i) || Boolean(dePractica(par)?.terminado);
-    const estrella = tarea.estrella.map((par, i) => hecho('estrella', par, i));
-    const elegir = tarea.elegir.map((par, i) => hecho('elegir', par, i));
+    const hecho = par => suyos.some(c => enCodigo(c, par)) || Boolean(dePractica(par)?.terminado);
+    const estrella = tarea.estrella.map(hecho);
+    const elegir = tarea.elegir.map(hecho);
     const practicas = [...tarea.estrella, ...tarea.elegir].map(dePractica);
     const estrellaHechos = estrella.filter(Boolean).length;
     const elegirHechos = elegir.filter(Boolean).length;
@@ -170,10 +181,10 @@ export function juntarTareas(nombres, deCodigosTarea, deCodigos, deNube, tareas,
     const cumplida = estrellaHechos === tarea.estrella.length && elegirHechos >= tarea.nElegir;
     // Día de entrega: el de las prácticas (o de la tarea v2) y, si el código de la tarea
     // ya la daba por cumplida, el de ese código (su `dia` es el de entrega); el más temprano que se sepa.
-    const codigoCumplida = suyos.filter(c => c.estrella.every(Boolean) && c.elegir.filter(Boolean).length >= tarea.nElegir && c.dia > 0);
+    const codigoCumplida = suyos.filter(c => tarea.estrella.every(p => enCodigo(c, p)) && tarea.elegir.filter(p => enCodigo(c, p)).length >= tarea.nElegir && c.dia > 0);
     const candidatos = [marcador.diaEntrega, ...codigoCumplida.map(c => c.dia)].filter(d => d > 0);
     const diaEntrega = cumplida && candidatos.length ? Math.min(...candidatos) : 0;
-    const asignadoAMi = Boolean(asignadasA.get(indice)?.has(tarea.id));
+    const asignadoAMi = Boolean(asignadasA.get(indice)?.has(general.id));
     const plazo = estadoPlazo(tarea, { cumplida, diaEntrega }, hoyDia, asignadoAMi);
     const conPlazo = plazo.tipo !== 'repaso' && Boolean(tarea.hasta);
     return {
@@ -201,6 +212,8 @@ export function juntarTareas(nombres, deCodigosTarea, deCodigos, deNube, tareas,
       diaEntrega,
       diasRetraso: conPlazo ? plazo.diasRetraso : 0,
       entrega: !conPlazo ? '' : cumplida ? (plazo.diasRetraso > 0 ? 'con retraso' : 'a tiempo') : (plazo.diasRetraso > 0 ? 'sin entregar' : 'pendiente'),
+      breve: Boolean(tarea.versionBreve),
+      plazoPropio: Boolean(tarea.plazoPropio),
     };
   };
   return [...indices].sort((a, b) => a - b).map(indice => ({
@@ -452,14 +465,77 @@ export function leerDocumentos(docs, coleccion, indiceDe) {
   }).filter(Boolean);
 }
 
-/** Documentos de `asignaciones` (id = código, `tareas` = ids) → [{ indice, tareas }]. `indiceDe`, como en `leerDocumentos`. */
+/**
+ * Documentos de `asignaciones` (id = código, `tareas` = ids) → [{ indice, tareas }]. `indiceDe`, como en `leerDocumentos`.
+ * Con la marca del alumno (tarea 281), además `breve: true` y `plazos` ({ id: 'AAAA-MM-DD' }), solo si están.
+ */
 export function leerAsignaciones(docs, indiceDe) {
   return docs.map(doc => {
     const indice = indiceDe(String(doc.id));
     if (indice === null || indice === undefined || !Array.isArray(doc.tareas)) return null;
-    return { indice, tareas: doc.tareas.map(Number).filter(Number.isInteger) };
+    const plazos = limpiarPlazos(doc.plazos);
+    return { indice, tareas: doc.tareas.map(Number).filter(Number.isInteger), ...(doc.breve === true && { breve: true }), ...(plazos && { plazos }) };
   }).filter(Boolean);
 }
+
+// --- La marca del alumno en «Asignar tareas» (tarea 281) -----------------------------
+
+const FECHA_ISO = /^\d{4}-\d{2}-\d{2}$/;
+const fechaReal = iso => {
+  if (!FECHA_ISO.test(iso)) return false;
+  const [a, m, d] = iso.split('-').map(Number);
+  const f = new Date(Date.UTC(a, m - 1, d));
+  return f.getUTCFullYear() === a && f.getUTCMonth() === m - 1 && f.getUTCDate() === d;
+};
+
+/** Los plazos propios de un documento: { '<id>': 'AAAA-MM-DD' } solo con lo que vale, o null si no queda nada. */
+export function limpiarPlazos(plazos) {
+  if (!plazos || typeof plazos !== 'object' || Array.isArray(plazos)) return null;
+  const buenos = Object.entries(plazos).filter(([id, f]) => /^\d{1,4}$/.test(id) && typeof f === 'string' && fechaReal(f));
+  return buenos.length ? Object.fromEntries(buenos.sort((a, b) => Number(a[0]) - Number(b[0]))) : null;
+}
+
+/** «5: 15/01/2027, 6: 22/01/2027»: los plazos propios como se escriben en la tabla. */
+export function plazosATexto(plazos) {
+  const limpios = limpiarPlazos(plazos);
+  if (!limpios) return '';
+  return Object.entries(limpios).map(([id, f]) => `${id}: ${f.split('-').reverse().join('/')}`).join(', ');
+}
+
+/**
+ * Lo que se ha escrito en la casilla de plazos propios → { plazos, errores }.
+ * Cada plazo es «número de tarea: día/mes/año» (o «número: AAAA-MM-DD»), separados
+ * por comas o punto y coma. `ids`: los números de las tareas del profesor (otra cosa es error).
+ * `plazos` es null si no hay ninguno.
+ */
+export function leerPlazosTexto(texto, ids) {
+  const validos = new Set(ids);
+  const plazos = {};
+  const errores = [];
+  for (const trozo of String(texto ?? '').split(/[,;\n]+/).map(x => x.trim()).filter(Boolean)) {
+    const m = trozo.match(/^T?(\d{1,4})\s*[:=]\s*(?:(\d{1,2})\/(\d{1,2})\/(\d{4})|(\d{4})-(\d{2})-(\d{2}))$/i);
+    if (!m) { errores.push(`«${trozo}» no es «tarea: día/mes/año»`); continue; }
+    const id = Number(m[1]);
+    const fecha = m[2] ? `${m[4]}-${m[3].padStart(2, '0')}-${m[2].padStart(2, '0')}` : `${m[5]}-${m[6]}-${m[7]}`;
+    if (!validos.has(id)) errores.push(`no tienes ninguna tarea ${id}`);
+    else if (!fechaReal(fecha)) errores.push(`«${trozo}»: esa fecha no existe`);
+    else if (plazos[id] && plazos[id] !== fecha) errores.push(`la tarea ${id} tiene dos plazos`);
+    else plazos[id] = fecha;
+  }
+  return { plazos: limpiarPlazos(plazos), errores };
+}
+
+/**
+ * El documento de asignaciones que se guarda para un alumno (sin `actualizado`, que pone la nube):
+ * `tareas` siempre; `breve` y `plazos` solo si los tiene. Así un alumno sin marca queda como antes.
+ */
+export function asignacionAGuardar({ tareas = [], breve = false, plazos = null } = {}) {
+  const limpios = limpiarPlazos(plazos);
+  return { tareas: [...tareas], ...(breve === true && { breve: true }), ...(limpios && { plazos: limpios }) };
+}
+
+/** ¿Dicen lo mismo dos asignaciones (tareas, breve y plazos)? Para no escribir sin cambios. */
+export const mismaAsignacion = (a, b) => JSON.stringify(asignacionAGuardar(a ?? {})) === JSON.stringify(asignacionAGuardar(b ?? {}));
 
 // --- Espacio del profesor (varios profesores, tarea 66; DISENO.md, B.2 y F.1) ----------
 //

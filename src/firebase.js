@@ -232,11 +232,18 @@ export function crearAccesoPanel({ Fs, db, auth, esAdmin }) {
     return snap.docs.map(datosDe);
   }
 
-  /** Tareas asignadas a un alumno en el espacio propio (sustituye a las que tuviera). Devuelve los ids guardados. */
-  async function guardarAsignacion(codigo, tareas) {
+  /**
+   * Tareas asignadas a un alumno en el espacio propio (sustituye el documento entero). Devuelve los ids guardados.
+   * `marca` (tarea 281): { breve: true, plazos: { '<id>': 'AAAA-MM-DD' } }; lo que no venga no se guarda,
+   * así que quien guarda tiene que pasar también la marca que ya tenía (si no, se pierde).
+   */
+  async function guardarAsignacion(codigo, tareas, { breve = false, plazos = null } = {}) {
     const ids = [...new Set(tareas.map(Number))].filter(n => Number.isInteger(n) && n >= 1).sort((a, b) => a - b);
     if (ids.length > 1023) throw new Error('Demasiadas tareas asignadas (máximo 1023).');
-    await Fs.setDoc(docRef('practicas-espacios', miUid(), 'asignaciones', codigo), { tareas: ids, actualizado: ahora() });
+    const conPlazos = plazos && typeof plazos === 'object' && Object.keys(plazos).length > 0;
+    await Fs.setDoc(docRef('practicas-espacios', miUid(), 'asignaciones', codigo), {
+      tareas: ids, ...(breve === true && { breve: true }), ...(conPlazos && { plazos: { ...plazos } }), actualizado: ahora(),
+    });
     return ids;
   }
 

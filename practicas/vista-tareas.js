@@ -45,19 +45,56 @@ export function asignacionGuardada(codigo, leerClave = leer) {
  * devuelve la lista de ids. Sin red, sin documento o sin permiso se sigue con
  * la copia (o null si tampoco hay copia: todas las asignadas salen como repaso).
  */
-export async function cargarAsignacion(codigo, { profesor = null, leerRemota, leerClave = leer, escribirClave = escribir } = {}) {
+export async function cargarAsignacion(codigo, { profesor = null, leerRemota, leerClave = leer, escribirClave = escribir, ahora = Date.now() } = {}) {
   // La asignación está en el espacio del profesor; sin profesor conocido, solo vale la copia.
   const leerDeNube = leerRemota ?? (profesor ? c => leerAsignacion(c, { coleccion: coleccionEspacio(profesor, 'asignaciones') }) : async () => null);
   const remota = await leerDeNube(codigo);
   if (remota && Array.isArray(remota.tareas)) {
     escribirClave(claveAsignacion(codigo), JSON.stringify(remota.tareas));
+    // La marca del alumno (tarea 281) viaja en el mismo documento: se copia aparte.
+    escribirClave(claveAlumno(codigo), JSON.stringify({
+      ...(remota.breve === true && { breve: true }), ...(remota.plazos && { plazos: remota.plazos }), leida: ahora,
+    }));
     return remota.tareas;
   }
+  // Sin documento, sin red o sin permiso: la copia se queda como estaba; se apunta solo cuándo se ha mirado.
+  if (profesor || leerRemota) escribirClave(claveAlumno(codigo), JSON.stringify({ ...(alumnoGuardado(codigo, leerClave) ?? {}), leida: ahora }));
   return asignacionGuardada(codigo, leerClave);
 }
 
 /** ¿Está el alumno marcado en esta tarea? (Solo tiene sentido en las `asignada`.) */
 export const asignadaAMi = (tarea, asignacion) => Boolean(tarea.asignada && asignacion?.includes(tarea.id));
+
+// --- La marca del alumno: versión breve y plazos propios (tarea 281) -------------------
+//
+// Viaja en su documento de asignaciones, que el alumno ya leía en las tareas `asignada`.
+// Para enterarse de la marca, ahora se lee también en las demás, pero como mucho una vez
+// cada `CADA_CUANTO_ASIGNACION` (cuota de Firestore: ni una lectura más por cada página
+// que abre); entre una y otra vale la copia del navegador.
+
+export const claveAlumno = codigo => `practicas.alumno.${codigo}`;
+export const CADA_CUANTO_ASIGNACION = 30 * 60 * 1000;
+
+/** La marca guardada en el navegador: { breve?, plazos?, leida } (leida: cuándo se miró la nube, ms), o null. */
+export function alumnoGuardado(codigo, leerClave = leer) {
+  try {
+    const v = JSON.parse(leerClave(claveAlumno(codigo)));
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    return {
+      ...(v.breve === true && { breve: true }),
+      ...(v.plazos && typeof v.plazos === 'object' && !Array.isArray(v.plazos) && { plazos: v.plazos }),
+      leida: Number.isFinite(v.leida) ? v.leida : 0,
+    };
+  } catch { return null; }
+}
+
+/** ¿Hay que mirar la asignación en la nube? Siempre en una tarea `asignada` (como antes); en las demás, si hace mucho. */
+export function tocaLeerAsignacion(codigo, { asignada = false, ahora = Date.now(), leerClave = leer } = {}) {
+  if (asignada) return true;
+  const guardado = alumnoGuardado(codigo, leerClave);
+  // (Con el reloj atrasado desde la última vez, también: valor absoluto.)
+  return !guardado || Math.abs(ahora - guardado.leida) >= CADA_CUANTO_ASIGNACION;
+}
 
 // --- Quién es el alumno y cuáles son sus tareas ----------------------------------------
 

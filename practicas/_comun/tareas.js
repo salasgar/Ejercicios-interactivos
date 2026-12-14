@@ -41,6 +41,14 @@
 //             [slug, n] del reto no puede estar también en `estrella` ni en
 //             `elegir`. No viaja en el código de resultado de la tarea (que
 //             es de respaldo): el extra solo se sabe por la nube.
+//   breve     opcional (tarea 281, 2026-12-14): los ejercicios de la VERSIÓN
+//             BREVE de la tarea, la que ven los alumnos marcados con «Versión
+//             breve» en el panel: lista de [slug, n] sacados de `estrella` o de
+//             `elegir`, entre `minimoBreve` y `topeBreve` (la mitad, redondeada
+//             hacia arriba, de los que cuentan). Sin el campo, los de
+//             `breveDeTarea` (los primeros ★). Para esos alumnos la tarea son
+//             solo esos ejercicios, todos obligatorios, sin reto, y vale 100
+//             igual (`tareaPara`).
 //
 // Toda tarea vale 100 puntos (`PUNTOS_TAREA`), tenga los ejercicios que tenga:
 // cada ejercicio que cuenta (los ★ y los `nElegir` mejores de elegir) pesa lo
@@ -281,7 +289,7 @@ export function estadoTarea(tarea, progresoDe) {
   const diaEntrega = cumplida
     ? Math.max(0, ...estrella.map(dia), tarea.nElegir > 0 ? diasElegidos[tarea.nElegir - 1] : 0)
     : 0;
-  const n = estrella.length + tarea.nElegir;
+  const n = ejerciciosQueCuentan(tarea);
   const base = puntosSobreCien(estrella.reduce((s, e) => s + e.puntos, 0) + mejores.reduce((s, p) => s + p, 0), n);
   const puntosReto = reto.reduce((s, e) => s + e.puntosReto, 0);
   const extra = RETO_SUMA_SIEMPRE || cumplida ? puntosExtra(puntosReto, n) : 0;
@@ -302,6 +310,98 @@ export function estadoTarea(tarea, progresoDe) {
     fallos: todos.reduce((s, e) => s + (e.ej?.fallos ?? 0), 0),
     dia: Math.max(0, ...todos.filter(e => e.terminado).map(e => e.ej.dia ?? 0)),
   };
+}
+
+// --- Versión breve y plazo propio de un alumno (tarea 281) ----------------------------
+//
+// Lo que el profesor marca a un alumno en el panel («Asignar tareas») viaja en su
+// documento de asignaciones, junto a `tareas`:
+//   breve   true: todas sus tareas le salen en versión breve (menos ejercicios,
+//           misma nota sobre 100).
+//   plazos  { '<id de tarea>': 'AAAA-MM-DD' }: su propio plazo en esas tareas (las
+//           tareas pasadas que se le reparten con fecha nueva). Con plazo propio la
+//           tarea es obligatoria para él aunque no lo sea para los demás.
+// TODO lo que calcula la nota o el retraso de un alumno concreto pasa antes por
+// `tareaPara(tarea, alumno)`: la página de la tarea, la portada, el panel, el
+// informe y las notas que se pasan a Classroom. Si algo se lo salta, a ese alumno
+// le sale la tarea entera (50 sobre 100 con su versión hecha).
+
+/** Cuántos ejercicios cuentan para los 100 en una tarea: los ★ y los que hay que elegir. */
+export const ejerciciosQueCuentan = tarea => tarea.estrella.length + tarea.nElegir;
+/** Lo más que puede llevar la versión breve: la mitad, redondeada hacia arriba, pero nunca menos de `minimoBreve`. */
+export const topeBreve = tarea => Math.max(minimoBreve(tarea), Math.ceil(ejerciciosQueCuentan(tarea) / 2));
+/** Lo menos: 2 (o los que haya, si la tarea pide menos). */
+export const minimoBreve = tarea => Math.min(2, ejerciciosQueCuentan(tarea), tarea.estrella.length + tarea.elegir.length);
+
+const clavePar = ([slug, n]) => `${slug}/${n}`;
+
+/**
+ * Los ejercicios de la versión breve de una tarea: los de su campo `breve` si lo
+ * lleva y, si no, el reparto por defecto: los primeros `topeBreve` de los ★ (y,
+ * si no hay bastantes ★, los primeros de elegir). `evitar(slug, n)` (opcional,
+ * para la tarea 283) aparta del reparto por defecto los ejercicios que no
+ * convienen; solo se cogen si no hay otros con los que llegar al número.
+ */
+export function breveDeTarea(tarea, { evitar = null } = {}) {
+  if (Array.isArray(tarea.breve) && tarea.breve.length) return tarea.breve.map(([slug, n]) => [slug, n]);
+  const candidatos = [...tarea.estrella, ...tarea.elegir];
+  const k = Math.min(topeBreve(tarea), candidatos.length);
+  const buenos = evitar ? candidatos.filter(([slug, n]) => !evitar(slug, n)) : candidatos;
+  const elegidos = new Set(buenos.slice(0, k).map(clavePar));
+  for (const par of candidatos) if (elegidos.size < k) elegidos.add(clavePar(par));
+  // En el orden de la tarea: primero los ★, después los de elegir.
+  return candidatos.filter(par => elegidos.has(clavePar(par))).map(([slug, n]) => [slug, n]);
+}
+
+/** El plazo propio de un alumno en una tarea ('AAAA-MM-DD'), o null si no tiene (o no es una fecha). */
+export function plazoPropio(tarea, alumno) {
+  const valor = alumno?.plazos?.[String(tarea?.id)];
+  return typeof valor === 'string' && fechaValida(valor) ? valor : null;
+}
+
+/**
+ * La tarea tal como es para un alumno: `alumno` es lo que dice su documento de
+ * asignaciones ({ breve, plazos, … }) o null. Sin marca ni plazo propio, la misma
+ * tarea (el mismo objeto). Con `breve: true`, su versión breve: `estrella` = los
+ * de `breveDeTarea`, sin ejercicios de elegir ni reto, y `versionBreve: true`.
+ * Con plazo propio, `hasta` = ese plazo, `plazoPropio: true` y sin `asignada`
+ * (es obligatoria para él). El id no cambia
+ * (el progreso, los enlaces y el código de la tarea son los de siempre).
+ */
+export function tareaPara(tarea, alumno = null, opciones = {}) {
+  if (!tarea) return tarea;
+  const breve = alumno?.breve === true;
+  const hasta = plazoPropio(tarea, alumno);
+  if (!breve && !hasta) return tarea;
+  const t = { ...tarea };
+  // Con plazo propio es obligatoria para él, también si la tarea es `asignada` o de repaso.
+  if (hasta) { t.hasta = hasta; t.plazoPropio = true; delete t.asignada; }
+  if (breve) {
+    t.estrella = breveDeTarea(tarea, opciones);
+    t.elegir = [];
+    t.nElegir = 0;
+    delete t.reto;
+    t.versionBreve = true;
+  }
+  return t;
+}
+
+/** Lo que está mal en el campo `breve` de una tarea, en frases. */
+function erroresBreve(t, nombre) {
+  if (t.breve === undefined) return [];
+  if (!Array.isArray(t.breve) || !t.breve.every(Array.isArray)) return [`${nombre}: «breve» tiene que ser una lista de ejercicios`];
+  const errores = [];
+  const deLaTarea = new Set([...t.estrella, ...t.elegir].map(clavePar));
+  const vistos = new Set();
+  for (const par of t.breve) {
+    const clave = clavePar(par);
+    if (!deLaTarea.has(clave)) errores.push(`${nombre}: ${clave} está en «breve» y no es ni ★ ni de elegir`);
+    if (vistos.has(clave)) errores.push(`${nombre}: ${clave} está repetido en «breve»`);
+    vistos.add(clave);
+  }
+  if (t.breve.length > topeBreve(t)) errores.push(`${nombre}: la versión breve lleva como mucho ${topeBreve(t)} ejercicios (la mitad de los que cuentan)`);
+  if (t.breve.length < minimoBreve(t)) errores.push(`${nombre}: la versión breve lleva al menos ${minimoBreve(t)} ejercicios`);
+  return errores;
 }
 
 /**
@@ -353,6 +453,7 @@ export function erroresTareas(tareas = TAREAS, { tareaUnoAntigua = true } = {}) 
       if (vistos.has(`${slug}/${n}`)) errores.push(`${nombre}: ${slug}/${n} está repetido`);
       vistos.add(`${slug}/${n}`);
     }
+    errores.push(...erroresBreve(t, nombre));
   }
   return errores;
 }

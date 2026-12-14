@@ -226,13 +226,25 @@ export async function leerConfig(uid, { config = firebaseConfig, ...opciones } =
   return texto === null ? { estado: 'error', json: null } : { estado: 'ok', json: texto };
 }
 
-/** Lo que dice una asignación leída por REST: { tareas: [ids] } o null si no se entiende. */
+/**
+ * Lo que dice una asignación leída por REST: { tareas: [ids] } o null si no se entiende.
+ * Con la marca del alumno (tarea 281), además `breve: true` y `plazos: { id: 'AAAA-MM-DD' }`
+ * (solo si están: un documento antiguo da lo de siempre). Un plazo que no es texto se ignora.
+ */
 export function leerAsignacionRest(json) {
-  const valores = json?.fields?.tareas?.arrayValue?.values;
-  if (valores === undefined && json?.fields?.tareas?.arrayValue) return { tareas: [] };   // lista vacía: Firestore omite «values»
-  if (!Array.isArray(valores)) return null;
-  const tareas = valores.map(v => Number(v?.integerValue));
-  return tareas.every(Number.isInteger) ? { tareas } : null;
+  const campos = json?.fields;
+  const valores = campos?.tareas?.arrayValue?.values;
+  let tareas;
+  if (valores === undefined && campos?.tareas?.arrayValue) tareas = [];   // lista vacía: Firestore omite «values»
+  else if (!Array.isArray(valores)) return null;
+  else tareas = valores.map(v => Number(v?.integerValue));
+  if (!tareas.every(Number.isInteger)) return null;
+  const r = { tareas };
+  if (campos.breve?.booleanValue === true) r.breve = true;
+  const plazos = Object.entries(campos.plazos?.mapValue?.fields ?? {})
+    .filter(([, v]) => typeof v?.stringValue === 'string').map(([id, v]) => [id, v.stringValue]);
+  if (plazos.length) r.plazos = Object.fromEntries(plazos);
+  return r;
 }
 
 /**

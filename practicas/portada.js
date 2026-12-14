@@ -16,9 +16,9 @@ import { CATALOGO, ID_PLANTILLA, UNIDADES } from './_comun/catalogo.js';
 import { leerCodigoSecreto } from './_comun/codigos.js';
 import { leer, escribir, borrar, cerrarSesion, progresoGuardado } from './_comun/base.js';
 import { T, esc } from './_comun/textos.js';
-import { TAREAS, estadoTarea, fechaISO } from './_comun/tareas.js';
+import { TAREAS, estadoTarea, fechaISO, tareaPara } from './_comun/tareas.js';
 import { diaDe } from './_comun/contador.js';
-import { progresoDeTarea, asignacionGuardada, cargarAsignacion, asignadaAMi, vistaPlazo, seccionesPorUnidad, seccionesPropias, unidadesAbiertas, recordarUnidad, contextoGuardado, identificar } from './vista-tareas.js';
+import { progresoDeTarea, asignacionGuardada, cargarAsignacion, asignadaAMi, alumnoGuardado, tocaLeerAsignacion, vistaPlazo, seccionesPorUnidad, seccionesPropias, unidadesAbiertas, recordarUnidad, contextoGuardado, identificar } from './vista-tareas.js';
 
 // El orden de la portada no es el del catálogo (que no se puede renumerar):
 // es el de la unidad. Cada bloque es de una unidad (`unidad`); las unidades sin
@@ -396,6 +396,8 @@ function hechos(practica) {
 
 // Ids de las tareas asignadas a este alumno (copia del navegador; la nube la pone al día en `arrancar`).
 let asignacion = codigo ? asignacionGuardada(codigo) : null;
+// Su marca (tarea 281: versión breve, plazos propios), del mismo documento; copia del navegador.
+let alumno = codigo ? alumnoGuardado(codigo) : null;
 
 /**
  * En qué orden salen las tareas de una unidad: en la actual, de la más nueva a la más
@@ -410,7 +412,9 @@ export const ordenTareas =(tareas, actual) => (actual ? [...tareas].reverse() : 
 function htmlTareas(t, tareas, actual) {
   if (!tareas.length) return '';
   const hoyDia = diaDe(new Date());
-  const fila = tarea => {
+  const fila = general => {
+    // La tarea del alumno (versión breve, plazo propio; tarea 281): de ella salen su nota y su plazo.
+    const tarea = codigo ? tareaPara(general, alumno) : general;
     const est = codigo ? estadoTarea(tarea, progresoDeTarea(tarea, codigo)) : null;
     const plazo = est ? vistaPlazo(tarea, est, hoyDia, asignadaAMi(tarea, asignacion), t) : null;
     // Con reto (tarea 205), lo que suma encima de los 100.
@@ -498,6 +502,7 @@ function pintar() {
     codigo = null;
     ponerContexto(null);
     asignacion = null;
+    alumno = null;
     pintar();
   });
 }
@@ -543,14 +548,18 @@ async function arrancar() {
     ponerContexto(c);
     avisoEspacio = c.sinConfig ? 'sin-red' : tareas.length ? null : 'sin-tareas';
     asignacion = asignacionGuardada(codigo);
+    alumno = alumnoGuardado(codigo);
     pintar();
   }
   // Con alguna tarea asignada, se mira la asignación en la nube (como mucho 4 s) y se repinta si cambia.
-  if (codigo && tareas.some(x => x.asignada)) {
+  // Sin ninguna, también, por la marca del alumno (tarea 281), pero como mucho una vez cada media hora.
+  if (codigo && tocaLeerAsignacion(suyo, { asignada: tareas.some(x => x.asignada) })) {
+    const antes = JSON.stringify([asignacion, alumno?.breve, alumno?.plazos]);
     cargarAsignacion(suyo, { profesor }).then(lista => {
-      if (suyo !== codigo || JSON.stringify(lista) === JSON.stringify(asignacion)) return;
+      if (suyo !== codigo) return;
       asignacion = lista;
-      pintar();
+      alumno = alumnoGuardado(suyo);
+      if (JSON.stringify([asignacion, alumno?.breve, alumno?.plazos]) !== antes) pintar();
     });
   }
 }

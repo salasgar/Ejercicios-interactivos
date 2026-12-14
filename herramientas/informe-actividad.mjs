@@ -55,7 +55,7 @@
 // están probadas en tests/herramientas-informe.test.js.
 
 import { codigoAlumno } from '../practicas/_comun/codigos.js';
-import { TAREAS, tareaPorId, PUNTOS_POR_EJERCICIO, estadoTarea, estadoPlazo, diaDeFecha, configDeJSON } from '../practicas/_comun/tareas.js';
+import { TAREAS, tareaPorId, PUNTOS_POR_EJERCICIO, estadoTarea, estadoPlazo, diaDeFecha, configDeJSON, tareaPara } from '../practicas/_comun/tareas.js';
 import { idDocumentoPractica, idDocumentoTarea, leerConfig, leerAsignacionRest, coleccionEspacio, motivoDeFallo } from '../practicas/_comun/nube.js';
 import { firebaseConfig } from '../src/config.js';
 import { diaDe, fechaDeDia, TOPE_SEG } from '../practicas/_comun/contador.js';
@@ -161,7 +161,10 @@ export const sinAlumnosDePrueba = lista => lista.filter(a => !(a.numero >= PRIME
  *   alumnos  sin `lista`, cuántos: los códigos de siempre 1..alumnos (`listaDeSiempre`)
  *   desde    ms: desde cuándo cuenta como actividad reciente
  *   grupos   [{ nombre, desde, hasta }]
- *   asignaciones  Map código → { tareas: [ids] } | null; solo se mira si la tarea es `asignada`
+ *   asignaciones  Map código → { tareas: [ids], breve?, plazos? } | null: si la tarea es `asignada`, quién
+ *                 la tiene; y la marca de cada alumno (tarea 281): su nota, su plazo y si está completa
+ *                 salen de su tarea (`tareaPara`: versión breve, plazo propio). Las cifras por ejercicio,
+ *                 de todos los que lo han hecho.
  *   ahora    ms: «hoy», para el plazo y el retraso (por defecto, ahora mismo)
  */
 export function agregar({ docs, tarea, alumnos, lista = null, listaCompleta = true, nombres = null, desde, grupos = [], asignaciones = null, ahora = Date.now(), umbrales = UMBRALES }) {
@@ -176,7 +179,11 @@ export function agregar({ docs, tarea, alumnos, lista = null, listaCompleta = tr
   const filas = [];
   let noAsignados = 0;
   for (const { numero, codigo } of alumnosDe) {
-    if (tarea.asignada && !asignaciones?.get(codigo)?.tareas?.includes(tarea.id)) { noAsignados++; continue; }
+    // La tarea de este alumno (tarea 281); con plazo propio es obligatoria para él aunque sea `asignada`.
+    const suya = tareaPara(tarea, asignaciones?.get(codigo) ?? null);
+    if (suya.asignada && !asignaciones?.get(codigo)?.tareas?.includes(tarea.id)) { noAsignados++; continue; }
+    const deSuya = lista => new Set((lista ?? []).map(([slug, n]) => `${slug}/${n}`));
+    const suyaEstrella = deSuya(suya.estrella), suyaElegir = deSuya(suya.elegir), suyaReto = deSuya(suya.reto);
     let existe = false, ultima = 0;
     const porSlug = new Map();
     for (const slug of slugs) {
@@ -188,7 +195,7 @@ export function agregar({ docs, tarea, alumnos, lista = null, listaCompleta = tr
     }
     let puntosEstrella = 0, terminadosEstrella = 0, fallos = 0, reinicios = 0, terminadosHoy = 0;
     let retoProbado = false, retoTerminado = false;
-    const nReto = ejercicios.filter(e => e.reto).length;
+    const nReto = suyaReto.size;
     let retoHechos = 0;
     const puntosElegir = [];
     let terminadosElegir = 0;
@@ -199,22 +206,24 @@ export function agregar({ docs, tarea, alumnos, lista = null, listaCompleta = tr
         fallos += r.fallos; reinicios += r.reinicios;
         if (r.terminado && r.dia >= diaDesde) terminadosHoy++;
       }
-      if (e.reto) { if (r.intentado) retoProbado = true; if (r.terminado) retoHechos++; }
-      else if (e.estrella) { puntosEstrella += r.puntos; if (r.terminado) terminadosEstrella++; }
-      else { puntosElegir.push(r.puntos); if (r.terminado) terminadosElegir++; }
+      const clave = `${e.slug}/${e.n}`;
+      if (suyaReto.has(clave)) { if (r.intentado) retoProbado = true; if (r.terminado) retoHechos++; }
+      else if (suyaEstrella.has(clave)) { puntosEstrella += r.puntos; if (r.terminado) terminadosEstrella++; }
+      else if (suyaElegir.has(clave)) { puntosElegir.push(r.puntos); if (r.terminado) terminadosElegir++; }
       const pe = porEjercicio[k];
       if (r.intentado) { pe.intentan++; pe.aciertos += r.aciertos; pe.fallos += r.fallos; pe.reinicios += r.reinicios; if (r.reinicios > 0) pe.reinician++; }
       if (r.terminado) pe.terminan++;
     });
     retoTerminado = nReto > 0 && retoHechos === nReto;
     puntosElegir.sort((a, b) => b - a);
-    const puntos = puntosEstrella + puntosElegir.slice(0, tarea.nElegir).reduce((a, b) => a + b, 0);
-    const estado = estadoTarea(tarea, (slug, n) => porSlug.get(slug)?.[n - 1] ?? null);
-    const entrega = estadoPlazo(tarea, estado, hoyDia, true);
+    const puntos = puntosEstrella + puntosElegir.slice(0, suya.nElegir).reduce((a, b) => a + b, 0);
+    const estado = estadoTarea(suya, (slug, n) => porSlug.get(slug)?.[n - 1] ?? null);
+    const entrega = estadoPlazo(suya, estado, hoyDia, true);
     filas.push({
       numero, codigo, ...(nombres?.get(numero) && { nombre: nombres.get(numero) }), grupo: numero ? grupoDe(numero, grupos) : '?', existe, activo: existe && ultima >= desde, ultima, entrega,
-      puntos, puntosReto: estado.puntosReto, nota: estado.puntos, retoProbado, retoTerminado, terminadosEstrella, terminadosElegir: Math.min(terminadosElegir, tarea.nElegir), terminadosHoy, fallos, reinicios,
-      completa: terminadosEstrella === tarea.estrella.length && terminadosElegir >= tarea.nElegir,
+      puntos, puntosReto: estado.puntosReto, nota: estado.puntos, retoProbado, retoTerminado, terminadosEstrella, terminadosElegir: Math.min(terminadosElegir, suya.nElegir), terminadosHoy, fallos, reinicios,
+      completa: terminadosEstrella === suya.estrella.length && terminadosElegir >= suya.nElegir,
+      nEstrella: suya.estrella.length, ...(suya.versionBreve && { breve: true }), ...(suya.plazoPropio && { plazo: suya.hasta }),
     });
   }
   for (const pe of porEjercicio) {
@@ -319,7 +328,7 @@ export function formatear(r, { tarea, ahora = Date.now(), horas = 24, motivo = n
   L.push('## Alumnos (número de lista · grupo · pt = puntos de la tarea, sin el reto' + (r.ejercicios.some(e => e.reto) ? ' · nota = la que ve el alumno, con el extra del reto · reto +X pt = contador del reto' : '') + ' · ★ terminadas · fallos · última actividad)');
   const orden = [...r.alumnos].filter(f => f.existe).sort((a, b) => b.puntos - a.puntos || a.numero - b.numero);
   for (const f of orden) {
-    L.push(`- ${f.numero ?? f.codigo} · ${f.grupo} · ${f.puntos} pt${r.ejercicios.some(e => e.reto) ? ` · nota ${f.nota}${f.puntosReto > 0 ? ` · reto +${f.puntosReto} pt` : ''}` : ''} · ${f.terminadosEstrella}/${r.ejercicios.filter(e => e.estrella).length} ★ + ${f.terminadosElegir} · ${f.fallos} fallos · ${fecha(f.ultima)}${f.activo ? ' ✓ (activo en la ventana)' : ''}${textoEntrega(f.entrega) ? ` · ${textoEntrega(f.entrega)}` : ''}`);
+    L.push(`- ${f.numero ?? f.codigo} · ${f.grupo} · ${f.puntos} pt${r.ejercicios.some(e => e.reto) ? ` · nota ${f.nota}${f.puntosReto > 0 ? ` · reto +${f.puntosReto} pt` : ''}` : ''} · ${f.terminadosEstrella}/${f.nEstrella ?? r.ejercicios.filter(e => e.estrella).length} ★${f.breve ? ' (versión breve)' : ''} + ${f.terminadosElegir} · ${f.fallos} fallos · ${fecha(f.ultima)}${f.activo ? ' ✓ (activo en la ventana)' : ''}${textoEntrega(f.entrega) ? ` · ${textoEntrega(f.entrega)}${f.plazo ? ` (plazo propio: ${f.plazo})` : ''}` : ''}`);
   }
   if (!orden.length) L.push('- (nadie ha entrado todavía)');
   const nunca = r.alumnos.filter(f => !f.existe).map(f => f.numero);
@@ -373,9 +382,12 @@ export function tiemposDeTarea({ docs, tarea, alumnos, lista = null, grupos = []
   const porEjercicio = ejercicios.map(() => []);
   const porAlumno = [];
   for (const { numero, codigo } of alumnosDe) {
-    if (tarea.asignada && !asignaciones?.get(codigo)?.tareas?.includes(tarea.id)) continue;
+    const suya = tareaPara(tarea, asignaciones?.get(codigo) ?? null);
+    if (suya.asignada && !asignaciones?.get(codigo)?.tareas?.includes(tarea.id)) continue;
     const ej = ejercicios.map(e => docs.get(claveDocumento(tarea, e.slug, codigo))?.ej?.[e.n - 1]);
     ej.forEach((x, k) => { const s = segMedido(x); if (s !== null) porEjercicio[k].push(s); });
+    // Con la versión breve (tarea 281) su tiempo de la tarea no se compara con el de los demás.
+    if (suya.versionBreve) continue;
     const estrella = ej.filter((_, k) => ejercicios[k].estrella);
     const elegidos = ej.filter((x, k) => !ejercicios[k].estrella && !ejercicios[k].reto && x?.terminado);
     const completa = estrella.every(x => x?.terminado) && elegidos.length >= tarea.nElegir;
@@ -456,10 +468,14 @@ export function documentosAMapa(...listas) {
   return docs;
 }
 
-/** Asignaciones crudas ({ id: código, tareas: [ids] }) → Map código → { tareas }. */
+/** Asignaciones crudas ({ id: código, tareas: [ids], breve?, plazos? }) → Map código → { tareas, breve?, plazos? }. */
 export function asignacionesAMapa(crudas) {
   const mapa = new Map();
-  for (const a of crudas ?? []) if (Array.isArray(a?.tareas)) mapa.set(String(a.id), { tareas: a.tareas.map(Number).filter(Number.isInteger) });
+  for (const a of crudas ?? []) {
+    if (!Array.isArray(a?.tareas)) continue;
+    const plazos = a.plazos && typeof a.plazos === 'object' && !Array.isArray(a.plazos) ? a.plazos : null;
+    mapa.set(String(a.id), { tareas: a.tareas.map(Number).filter(Number.isInteger), ...(a.breve === true && { breve: true }), ...(plazos && { plazos }) });
+  }
   return mapa;
 }
 
@@ -646,18 +662,25 @@ export async function leerEspacio(uid, subs, token, { cache = false, leerTodo = 
 /**
  * Las notas de una tarea, como las saca `~/.claude/lanzador/notas_tarea_app.mjs` para calificar
  * (skill atender-correo): por alumno, la nota que ve en la app (`estadoTarea`, base + extra del reto).
+ * `asignaciones` (Map código → { breve, plazos }, de `asignacionesAMapa`; tarea 281): la nota de un
+ * alumno con versión breve es la de su versión (`breve: true` en su fila; `de` = sus ejercicios), y
+ * con plazo propio su fila lleva `hasta` (su plazo). Sin `asignaciones`, la tarea entera para todos.
  */
-export function notasDeTarea(tarea, docs, lista = listaDeSiempre(51)) {
+export function notasDeTarea(tarea, docs, lista = listaDeSiempre(51), asignaciones = null) {
   const slugs = [...new Set(ejerciciosDe(tarea).map(e => e.slug))];
   const alumnos = [];
   for (const { numero, codigo } of lista) {
+    const suya = tareaPara(tarea, asignaciones?.get(codigo) ?? null);
     const porSlug = new Map(); let existe = false;
     for (const slug of slugs) {
       const d = docs.get(claveDocumento(tarea, slug, codigo));
       if (d) { existe = true; porSlug.set(slug, Array.isArray(d.ej) ? d.ej : []); }
     }
-    const e = estadoTarea(tarea, (slug, n) => porSlug.get(slug)?.[n - 1] ?? null);
-    alumnos.push({ numero, existe, puntos: e.puntos, base: e.base, extra: e.extra, cumplida: e.cumplida, hechos: e.estrellaHechos, de: tarea.estrella.length });
+    const e = estadoTarea(suya, (slug, n) => porSlug.get(slug)?.[n - 1] ?? null);
+    alumnos.push({
+      numero, existe, puntos: e.puntos, base: e.base, extra: e.extra, cumplida: e.cumplida, hechos: e.estrellaHechos, de: suya.estrella.length,
+      ...(suya.versionBreve && { breve: true }), ...(suya.plazoPropio && { hasta: suya.hasta }),
+    });
   }
   return { titulo: tarea.titulo.es, hasta: tarea.hasta, alumnos };
 }

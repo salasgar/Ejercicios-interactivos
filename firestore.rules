@@ -224,11 +224,16 @@ service cloud.firestore {
         allow get: if codigoSecreto(codigo);
         allow read: if esDueno(uid) || esLector(uid);
         allow delete: if esDueno(uid);
+        // Tarea 281: la marca del alumno, opcional: «breve» (versión breve de
+        // todas sus tareas) y «plazos» (mapa id de tarea → 'AAAA-MM-DD').
         allow create, update: if esDueno(uid) && alumnoDe(uid, codigo)
-          && request.resource.data.keys().hasOnly(['tareas', 'actualizado'])
+          && request.resource.data.keys().hasOnly(['tareas', 'actualizado', 'breve', 'plazos'])
           && request.resource.data.tareas is list
           && request.resource.data.tareas.size() <= 1023
-          && request.resource.data.actualizado is int;
+          && request.resource.data.actualizado is int
+          && (!('breve' in request.resource.data) || request.resource.data.breve is bool)
+          && (!('plazos' in request.resource.data) || (request.resource.data.plazos is map
+                && request.resource.data.plazos.size() <= 1023));
       }
 
       // Registro de fallos (practicas/_comun/registro.js): un documento por

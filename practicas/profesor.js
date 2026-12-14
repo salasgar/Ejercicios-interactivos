@@ -18,7 +18,7 @@ import { esc } from './_comun/textos.js';
 import { tareaPorId, fechaISO, configDeJSON, configAJSON, longitudDeCodigos } from './_comun/tareas.js';
 import {
   juntarResultados, juntarResumen, juntarTareas, juntarFallos, agruparFallos, filtrarFallos, leerDocumentos, leerAsignaciones,
-  calcularRetrasos, asignacionesParaGuardar, tareaPublicada, cumplidasDe,
+  calcularRetrasos, asignacionesParaGuardar, tareaPublicada, cumplidasDe, plazosATexto, leerPlazosTexto, asignacionAGuardar, mismaAsignacion,
   indicesDeCodigos, filasMisAlumnos, faltanCodigos, repartirCodigos, fusionarLeidos, desdeParaLeer, leerCodigoTareaEspacio,
 } from './resultados.js';
 import { DESTREZAS } from './_comun/registro.js';
@@ -48,7 +48,7 @@ function escribirLocal(clave, valor) {
 const datosVacios = () => ({
   nube: [],                    // datos de práctica libre ya leídos: [{ practica, indice, ej, actualizado }]
   nubeTareas: [],              // los de las tareas v2: [{ tarea, practica, indice, ej, actualizado }]
-  asignaciones: [],            // [{ indice, tareas: [ids] }]
+  asignaciones: [],            // [{ indice, tareas: [ids], breve?, plazos? }] (breve y plazos: la marca del alumno, tarea 281)
   asignacionesCargadas: false, // hasta cargar la nube no se pueden guardar (se machacaría lo que hubiera)
   registro: [],                // fallos leídos de la nube, uno a uno
 });
@@ -258,17 +258,19 @@ function textoRetraso(c) {
 }
 
 /** «112» o, con reto y extra, «112» y debajo «100 + 12 del reto»: la nota puede pasar de 100 (tarea 205). */
-const notaTarea = c => `<strong>${c.puntos}</strong> pt${c.extra ? ` <span class="pequeno">(${c.base} + ${c.extra} del reto)</span>` : ''}`;
+const notaTarea = c => `<strong>${c.puntos}</strong> pt${c.extra ? ` <span class="pequeno">(${c.base} + ${c.extra} del reto)</span>` : ''}${marcaAlumno(c)}`;
+/** Tarea 281: «(b)» si la nota es la de su versión breve; «(plazo propio)» si su plazo no es el de la tarea. */
+const marcaAlumno = c => `${c.breve ? ' <span class="pequeno" title="versión breve">(b)</span>' : ''}${c.plazoPropio ? ` <span class="pequeno" title="plazo propio de este alumno">(plazo ${fechaCorta(c.plazo)})</span>` : ''}`;
 
 function celdaTarea(c) {
   // Tarea asignada a otros: «—» (o su avance voluntario en gris) y no cuenta.
   if (c.noAsignado) return `<td class="num celda--no">—${c.empezada ? ` <span class="pequeno">(voluntaria: ${c.cumplida ? 'cumplida' : `★ ${c.estrellaHechos} de ${c.nEstrella}`} · ${c.puntos} pt)</span>` : ''}</td>`;
   if (c.cumplida) return `<td class="num celda--ok">✓ cumplida · ${notaTarea(c)}${textoRetraso(c)}</td>`;
   if (c.empezada) return `<td class="num celda--medio">★ ${c.estrellaHechos} de ${c.nEstrella} · ${c.elegirHechos} de ${c.nElegir} · ${notaTarea(c)}${textoRetraso(c)}</td>`;
-  return `<td class="num celda--no">sin empezar${textoRetraso(c)}</td>`;
+  return `<td class="num celda--no">sin empezar${marcaAlumno(c)}${textoRetraso(c)}</td>`;
 }
 
-const estadoTareaCsv = c => (c.cumplida ? 'cumplida' : c.empezada ? 'a medias' : 'sin empezar');
+const estadoTareaCsv = c => `${c.cumplida ? 'cumplida' : c.empezada ? 'a medias' : 'sin empezar'}${c.breve ? ' (versión breve)' : ''}`;
 /** Fecha de un día contado desde el 1-9-2026, o '' si no hay. */
 const fechaCsv = dia => (dia ? fechaDeDia(dia) : '');
 const plazoCsv = c => (c.plazo ? c.plazo.split('-').reverse().join('/') : '');
@@ -301,7 +303,7 @@ function htmlTareas(validos, deTareas) {
       }).join('')}</tbody>
     </table>
     <p class="pequeno">«Obligatorias»: de las tareas ya publicadas que este alumno tenía que hacer (las que tienen plazo y, de las asignadas, aquellas en las que está marcado), cuántas ha entregado. «Repaso»: cuántas tareas voluntarias ha completado. Las tareas en gris aún no se han publicado (salen en la portada desde el día que dice) y no cuentan en nada.</p>
-    <p class="pequeno">«★ x de 6 · y de 4 · N pt · D d tarde»: obligatorios terminados, de los de elegir cuántos ha terminado, los puntos de la tarea (sobre 100), los mismos que ve el alumno en su marcador: 10 por ejercicio terminado y, a medias, la parte proporcional (eso solo lo sabe la nube; de los de elegir cuentan los mejores), y los días de retraso sobre el plazo (en rojo, si todavía no la ha entregado). En una tarea con <strong>reto</strong>, los puntos son la nota con lo que suma el reto encima (puede pasar de 100: «112 pt (100 + 12 del reto)»); el reto no hace falta para cumplirla, no va en el código de la tarea y solo se sabe por la nube. Una tarea <strong>asignada</strong> es obligatoria solo para los alumnos marcados en «Asignar tareas»: para los demás sale «—» (su avance voluntario, en gris) y no cuenta. ${tareas.some(t => t.progresoPorPractica) ? 'Las tareas con progreso propio (todas menos la 1) cuentan solo lo hecho dentro de la tarea; la 1 cuenta también lo de la práctica libre.' : 'Cada tarea cuenta solo lo hecho dentro de la tarea.'} Un ejercicio cuenta si lo dice el código de la tarea <strong>o</strong> los datos de la nube. El CSV trae también los fallos, el día, el plazo, la fecha de entrega, los días de retraso y si fue a tiempo.</p>`;
+    <p class="pequeno">«★ x de 6 · y de 4 · N pt · D d tarde»: obligatorios terminados, de los de elegir cuántos ha terminado, los puntos de la tarea (sobre 100), los mismos que ve el alumno en su marcador: 10 por ejercicio terminado y, a medias, la parte proporcional (eso solo lo sabe la nube; de los de elegir cuentan los mejores), y los días de retraso sobre el plazo (en rojo, si todavía no la ha entregado). En una tarea con <strong>reto</strong>, los puntos son la nota con lo que suma el reto encima (puede pasar de 100: «112 pt (100 + 12 del reto)»); el reto no hace falta para cumplirla, no va en el código de la tarea y solo se sabe por la nube. Una tarea <strong>asignada</strong> es obligatoria solo para los alumnos marcados en «Asignar tareas»: para los demás sale «—» (su avance voluntario, en gris) y no cuenta. «(b)»: el alumno tiene la <strong>versión breve</strong> (marcada en «Asignar tareas»): cuentan solo los ejercicios de su versión, y con todos hechos tiene 100. «(plazo …)»: su plazo propio en esa tarea, y el retraso se mide contra él. ${tareas.some(t => t.progresoPorPractica) ? 'Las tareas con progreso propio (todas menos la 1) cuentan solo lo hecho dentro de la tarea; la 1 cuenta también lo de la práctica libre.' : 'Cada tarea cuenta solo lo hecho dentro de la tarea.'} Un ejercicio cuenta si lo dice el código de la tarea <strong>o</strong> los datos de la nube. El CSV trae también los fallos, el día, el plazo, la fecha de entrega, los días de retraso y si fue a tiempo.</p>`;
 }
 
 function csvTareas(validos, deTareas) {
@@ -609,63 +611,85 @@ async function cargarRegistro() {
   }
 }
 
-// --- 4. Asignar tareas (DISENO.md, B.3) --------------------------------------------
+// --- 4. Asignar tareas (DISENO.md, B.3) y la marca de cada alumno (tarea 281) ----------
 
 const marcasAsignar = new Map();   // 'indice|tarea' → bool: lo marcado a mano y aún sin guardar
+const marcasBreve = new Map();     // indice → bool: «Versión breve» cambiada a mano y aún sin guardar
+const textosPlazos = new Map();    // indice → texto de «Plazos propios» cambiado a mano y aún sin guardar
 
 const asignablesAhora = () => tareasDe().filter(t => t.asignada);
-const guardadas = indice => espacio.asignaciones.find(a => a.indice === indice)?.tareas ?? [];
+const guardadaDe = indice => espacio.asignaciones.find(a => a.indice === indice) ?? null;
+const guardadas = indice => guardadaDe(indice)?.tareas ?? [];
 const marcada = (indice, id) => (marcasAsignar.has(`${indice}|${id}`) ? marcasAsignar.get(`${indice}|${id}`) : guardadas(indice).includes(id));
+const breveDe = indice => (marcasBreve.has(indice) ? marcasBreve.get(indice) : guardadaDe(indice)?.breve === true);
+const textoPlazosDe = indice => (textosPlazos.has(indice) ? textosPlazos.get(indice) : plazosATexto(guardadaDe(indice)?.plazos));
 /** Los alumnos de la lista que se pueden marcar: con nombre y con código (hay que generarlo antes). */
 const alumnosAsignables = () => nombres().map((nombre, indice) => ({ indice, nombre })).filter(a => a.nombre && espacio.codigoDe(a.indice));
 
 function pintarAsignar() {
   const tareas = asignablesAhora();
   const alumnos = alumnosAsignables();
-  $('asignar-guardar').disabled = !espacio.asignacionesCargadas || !tareas.length || !alumnos.length;
-  if (!tareas.length) {
-    $('tabla-asignar').innerHTML = '<p class="vacio">Ninguna de tus tareas es «solo para algunos alumnos» (se marca en «Tareas»): no hay nada que asignar.</p>';
-    return;
-  }
+  $('asignar-guardar').disabled = !espacio.asignacionesCargadas || !alumnos.length;
   if (!alumnos.length) {
     $('tabla-asignar').innerHTML = '<p class="vacio">Escribe antes la lista de alumnos y genera sus códigos (arriba, en «Mis alumnos»).</p>';
     return;
   }
   $('tabla-asignar').innerHTML = `
     <table>
-      <thead><tr><th class="num">N.º</th><th>Alumno</th><th>Código</th>${tareas.map(t => `<th class="practica">T${t.id} · ${esc(t.titulo.es)}${t.hasta ? `<br><span class="pequeno">plazo ${t.hasta.split('-').reverse().join('/')}</span>` : ''}</th>`).join('')}</tr></thead>
+      <thead><tr><th class="num">N.º</th><th>Alumno</th><th>Código</th><th class="practica" title="Menos ejercicios en todas sus tareas; con los suyos hechos tiene 100">Versión breve</th><th class="practica" title="Su propio plazo en algunas tareas: «número de tarea: día/mes/año», separados por comas">Plazos propios</th>${tareas.map(t => `<th class="practica">T${t.id} · ${esc(t.titulo.es)}${t.hasta ? `<br><span class="pequeno">plazo ${t.hasta.split('-').reverse().join('/')}</span>` : ''}</th>`).join('')}</tr></thead>
       <tbody>${alumnos.map(a => `
         <tr>
           <td class="num">${a.indice + 1}</td><td>${esc(a.nombre)}</td><td><code>${codigoVisible(a.indice)}</code></td>
+          <td class="num"><input type="checkbox" data-breve="${a.indice}" aria-label="Versión breve para ${esc(a.nombre)}"${breveDe(a.indice) ? ' checked' : ''}></td>
+          <td><input type="text" data-plazos="${a.indice}" size="18" placeholder="p. ej. 5: 15/01/2027" aria-label="Plazos propios de ${esc(a.nombre)}" value="${esc(textoPlazosDe(a.indice))}"></td>
           ${tareas.map(t => `<td class="num"><input type="checkbox" data-asignar="${a.indice}|${t.id}" aria-label="Tarea ${t.id} para ${esc(a.nombre)}"${marcada(a.indice, t.id) ? ' checked' : ''}></td>`).join('')}
         </tr>`).join('')}</tbody>
-    </table>`;
+    </table>
+    ${tareas.length ? '' : '<p class="pequeno">Ninguna de tus tareas es «solo para algunos alumnos» (se marca en «Tareas»): aquí solo hay la versión breve y los plazos propios.</p>'}`;
 }
+
+/** Tarea 281: frase clara si la nube rechaza la marca porque las reglas publicadas aún no la conocen. */
+const errorDeMarca = (e, marca) => (marca && /permission|permiso|insufficient/i.test(String(e?.code ?? e?.message ?? e))
+  ? ' Si acabas de marcar la versión breve o un plazo propio, puede que falten por publicar las reglas de Firestore que los permiten (firestore.rules del repositorio): publícalas en la consola de Firebase y vuelve a guardar.'
+  : '');
 
 async function guardarAsignaciones() {
   const estado = $('asignar-estado');
   if (!espacio.asignacionesCargadas) { estado.textContent = 'Carga primero la nube (arriba, «Cargar de la nube»): hace falta saber qué hay ya guardado.'; return; }
+  // Los plazos escritos se comprueban todos antes de guardar nada.
+  const idsTareas = tareasDe().map(t => t.id);
+  const errores = [];
+  const deseadas = alumnosAsignables().map(a => {
+    const { plazos, errores: mal } = leerPlazosTexto(textoPlazosDe(a.indice), idsTareas);
+    for (const m of mal) errores.push(`n.º ${a.indice + 1} (${a.nombre}): ${m}`);
+    return { a, plazos };
+  });
+  if (errores.length) { estado.textContent = `No se ha guardado nada: revisa los plazos propios. ${errores.join('; ')}.`; return; }
   estado.textContent = 'Conectando…';
+  let conMarca = false;
   try {
     const ids = asignablesAhora().map(t => t.id);
     let guardados = 0;
-    for (const a of alumnosAsignables()) {
-      const previas = guardadas(a.indice);
-      const nuevas = asignacionesParaGuardar(previas, ids, ids.filter(id => marcada(a.indice, id)));
-      const igual = nuevas.length === previas.length && nuevas.every((id, i) => id === previas[i]);
+    for (const { a, plazos } of deseadas) {
+      const previa = guardadaDe(a.indice);
+      const tareas = asignacionesParaGuardar(previa?.tareas ?? [], ids, ids.filter(id => marcada(a.indice, id)));
+      const nueva = asignacionAGuardar({ tareas, breve: breveDe(a.indice), plazos });
       // Sin cambios no se escribe; y a un alumno sin documento y sin nada marcado tampoco se le crea uno.
-      if (igual) continue;
-      await panelDatos().guardarAsignacion(espacio.codigoDe(a.indice), nuevas);
+      if (mismaAsignacion(previa ?? {}, nueva)) continue;
+      conMarca = conMarca || Boolean(nueva.breve || nueva.plazos);
+      await panelDatos().guardarAsignacion(espacio.codigoDe(a.indice), nueva.tareas, { breve: nueva.breve === true, plazos: nueva.plazos ?? null });
       const resto = espacio.asignaciones.filter(x => x.indice !== a.indice);
-      espacio.asignaciones = [...resto, { indice: a.indice, tareas: nuevas }];
+      espacio.asignaciones = [...resto, { indice: a.indice, ...nueva }];
       guardados++;
     }
     marcasAsignar.clear();
+    marcasBreve.clear();
+    textosPlazos.clear();
     ponerEstado('asignar-estado', guardados ? `Guardadas las asignaciones de ${guardados} alumno${guardados === 1 ? '' : 's'} (${new Date().toLocaleTimeString('es')}).` : 'No había cambios que guardar.');
     pintarAsignar();
     pintarResultados();
   } catch (e) {
-    ponerEstado('asignar-estado', `No se han podido guardar: ${await mensajeDeError(e)}`);
+    ponerEstado('asignar-estado', `No se han podido guardar: ${await mensajeDeError(e)}${errorDeMarca(e, conMarca)}`);
   }
 }
 
@@ -811,6 +835,8 @@ async function montarEspacio(usuario, esAdmin) {
   $('seccion-profesores').hidden = !esAdmin;
   $('lista-espacio').value = leerLocal(claveListaEspacio(uid)) ?? '';
   marcasAsignar.clear();
+  marcasBreve.clear();
+  textosPlazos.clear();
   repintarVistas();
   pintarMisAlumnos();
   pintarTareasEspacio();
@@ -1226,8 +1252,14 @@ async function cargarRegistroEspacio(desde) {
 // --- Arranque ------------------------------------------------------------------
 
 $('tabla-asignar').addEventListener('change', ev => {
-  const clave = ev.target.dataset?.asignar;
-  if (clave) marcasAsignar.set(clave, ev.target.checked);
+  const { asignar, breve } = ev.target.dataset ?? {};
+  if (asignar) marcasAsignar.set(asignar, ev.target.checked);
+  if (breve !== undefined) marcasBreve.set(Number(breve), ev.target.checked);
+});
+// Los plazos propios se recuerdan al teclear (un repintado no los pierde).
+$('tabla-asignar').addEventListener('input', ev => {
+  const plazos = ev.target.dataset?.plazos;
+  if (plazos !== undefined) textosPlazos.set(Number(plazos), ev.target.value);
 });
 $('asignar-guardar').addEventListener('click', guardarAsignaciones);
 $('pegados').addEventListener('input', pintarResultados);

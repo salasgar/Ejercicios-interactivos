@@ -13,7 +13,7 @@
 //   alumnos(), resultados(), alCargar(fn), recargar().
 
 import { CATALOGO, ID_PLANTILLA, UNIDADES, unidadesCon } from './_comun/catalogo.js';
-import { configAJSON, configPlantilla, erroresConfig, fechaISO, MAX_ESTRELLA, MAX_ELEGIR, MAX_RETO, MAX_ID_TAREA } from './_comun/tareas.js';
+import { configAJSON, configPlantilla, erroresConfig, fechaISO, MAX_ESTRELLA, MAX_ELEGIR, MAX_RETO, MAX_ID_TAREA, breveDeTarea, topeBreve, minimoBreve } from './_comun/tareas.js';
 
 // --- Lógica pura ------------------------------------------------------------------------
 
@@ -55,7 +55,14 @@ export function estaBloqueada(tarea, hoy) {
  */
 export function conservarSiBloqueada(original, editada, hoy) {
   if (!original || !estaBloqueada(original, hoy)) return editada;
-  return { ...editada, estrella: clonar(original.estrella), elegir: clonar(original.elegir), nElegir: original.nElegir };
+  const t = { ...editada, estrella: clonar(original.estrella), elegir: clonar(original.elegir), nElegir: original.nElegir };
+  // La versión breve (tarea 281) sí se puede cambiar (no va en el código de la tarea), pero solo con ejercicios que sigan en ella.
+  if (t.breve) {
+    const estan = new Set([...t.estrella, ...t.elegir].map(([s, n]) => `${s}/${n}`));
+    t.breve = t.breve.filter(([s, n]) => estan.has(`${s}/${n}`));
+    if (!t.breve.length) delete t.breve;
+  }
+  return t;
 }
 
 /** Sustituye la tarea de ese id (o la añade al final si es nueva). Devuelve una configuración nueva. */
@@ -139,8 +146,10 @@ export function enlaceProbar(practica, n) {
 
 /**
  * La tarea que resulta de las marcas del formulario. `marcas` es una lista de
- * `{ slug, n, tipo }` con `tipo` 'estrella' | 'elegir' | 'reto' | '' (sin marcar), en el orden del catálogo.
- * Sin ningún reto marcado, la tarea no lleva el campo `reto`.
+ * `{ slug, n, tipo, breve }` con `tipo` 'estrella' | 'elegir' | 'reto' | '' (sin marcar), en el orden del catálogo.
+ * Sin ningún reto marcado, la tarea no lleva el campo `reto`. `breve` (tarea 281): el ejercicio va en la
+ * versión breve; solo cuenta en los ★ y los de elegir, y sin ninguno la tarea no lleva el campo (vale el
+ * reparto por defecto, `breveDeTarea`).
  */
 export function tareaDeFormulario(base, { tituloEs, tituloEn, unidad, desde, hasta, asignada, nElegir, marcas }) {
   const t = { id: base.id, unidad, titulo: { es: tituloEs.trim(), en: tituloEn.trim() } };
@@ -154,6 +163,8 @@ export function tareaDeFormulario(base, { tituloEs, tituloEn, unidad, desde, has
   t.nElegir = Math.max(0, Math.min(Number.isFinite(nElegir) ? nElegir : 0, t.elegir.length));
   const reto = marcas.filter(m => m.tipo === 'reto').map(m => [m.slug, m.n]);
   if (reto.length) t.reto = reto;
+  const breve = [...marcas.filter(m => m.breve && m.tipo === 'estrella'), ...marcas.filter(m => m.breve && m.tipo === 'elegir')].map(m => [m.slug, m.n]);
+  if (breve.length) t.breve = breve;
   return t;
 }
 
@@ -175,11 +186,25 @@ export function avisosDeTarea(config, tarea) {
   return avisos;
 }
 
+/**
+ * La frase de debajo de la tabla del formulario (tarea 281): qué ejercicios lleva la versión breve, los
+ * marcados o, si no hay ninguno, los del reparto por defecto. `nombreDe(slug, n)` da el nombre del ejercicio.
+ */
+export function textoBreve(tarea, nombreDe = (slug, n) => `${slug} ${n}`) {
+  const cuentan = tarea.estrella.length + tarea.nElegir;
+  if (!cuentan) return '';
+  const lista = breveDeTarea(tarea).map(([s, n]) => nombreDe(s, n)).join(' · ');
+  const tope = `como mucho ${topeBreve(tarea)}, al menos ${minimoBreve(tarea)}`;
+  return tarea.breve?.length
+    ? `Versión breve (la de los alumnos marcados en «Asignar tareas»; ${tope}): ${lista}. Con estos hechos, el alumno tiene 100.`
+    : `Versión breve (la de los alumnos marcados en «Asignar tareas»): no has marcado ninguno, así que llevará los primeros ${breveDeTarea(tarea).length} obligatorios: ${lista}. Márcalos en la última columna para elegirlos tú (${tope}).`;
+}
+
 /** Resumen de la tarea para la lista: «6 ★ + 4 de 8 · desde 26-10 · plazo 29-10» (con «· reto 1» si lo lleva). */
 export function resumenTarea(t) {
   const corta = f => f.split('-').slice(1).reverse().join('-');
   const fechas = [t.desde ? `desde ${corta(t.desde)}` : 'sin fecha de comienzo', t.hasta ? `plazo ${corta(t.hasta)}` : null].filter(Boolean).join(' · ');
-  return `${t.estrella.length} ★ + ${t.nElegir} de ${t.elegir.length}${t.reto?.length ? ` · reto ${t.reto.length}` : ''}${t.asignada ? ' · asignada' : ''} · ${fechas}`;
+  return `${t.estrella.length} ★ + ${t.nElegir} de ${t.elegir.length}${t.reto?.length ? ` · reto ${t.reto.length}` : ''}${t.breve?.length ? ` · breve ${t.breve.length}` : ''}${t.asignada ? ' · asignada' : ''} · ${fechas}`;
 }
 
 // --- Pantalla ---------------------------------------------------------------------------
@@ -291,7 +316,8 @@ export function montar(contenedor, contexto) {
       <tr><td>${esc(e.practica.nombre.es)}${e.otraUnidad ? ` <span class="pequeno">(${e.practica.unidad ? `unidad ${e.practica.unidad}` : 'otra sección'})</span>` : ''}</td><td>${e.n}. ${esc(nombreDe(e.slug, e.n))} <a class="pequeno" href="${esc(enlaceProbar(e.practica, e.n))}" target="_blank" rel="noopener">probar · <i>try it</i></a></td>
         <td><select data-ej="${e.slug}/${e.n}" ${bloqueada && (tipo === 'estrella' || tipo === 'elegir') ? 'disabled' : ''}>
           ${opciones(tipo).map(([v, r]) => `<option value="${v}" ${tipo === v ? 'selected' : ''}>${r}</option>`).join('')}
-        </select></td></tr>`;
+        </select></td>
+        <td class="num"><input type="checkbox" data-breve="${e.slug}/${e.n}" aria-label="En la versión breve"${esta(tarea.breve)(e.slug, e.n) ? ' checked' : ''}></td></tr>`;
     }).join('');
     contenedor.innerHTML = `
       <h3>${nueva ? 'Tarea nueva' : `Tarea ${tarea.id}`} · unidad ${tarea.unidad}</h3>
@@ -301,7 +327,8 @@ export function montar(contenedor, contexto) {
       <label>Visible desde <input type="date" id="f-desde" value="${tarea.desde ?? ''}"></label>
       <label>Plazo (hasta el final de ese día) <input type="date" id="f-hasta" value="${tarea.hasta ?? ''}"></label>
       <label><input type="checkbox" id="f-asignada" ${tarea.asignada ? 'checked' : ''}> Obligatoria solo para algunos alumnos (los marcas en «Asignar tareas»)</label>
-      <div class="tabla"><table><thead><tr><th>Práctica</th><th>Ejercicio</th><th>En la tarea</th></tr></thead><tbody>${filas}</tbody></table></div>
+      <div class="tabla"><table><thead><tr><th>Práctica</th><th>Ejercicio</th><th>En la tarea</th><th title="Los ejercicios que ven los alumnos marcados con «Versión breve» en «Asignar tareas»">Versión breve</th></tr></thead><tbody>${filas}</tbody></table></div>
+      <p class="pequeno" id="f-breve"></p>
       <p class="pequeno">Hasta ${MAX_ESTRELLA} obligatorios, ${MAX_ELEGIR} a elegir y ${MAX_RETO} de reto. Salen en el orden del catálogo. El <strong>reto</strong> es opcional para el alumno: no hace falta para cumplir la tarea y lo que gane en él se suma encima de los 100 (cada punto del reto vale como un punto de un ejercicio de la tarea), así que la nota puede pasar de 100. No va en el código de resultado: se ve por la nube.</p>
       <label>Cuántos de los «a elegir» hay que terminar <input type="number" id="f-nelegir" min="0" max="${MAX_ELEGIR}" value="${tarea.nElegir}" ${bloqueada ? 'disabled' : ''}></label>
       ${retosDeOtraUnidad(tarea).length ? `<label>Añadir como reto un ejercicio de otra unidad <select id="f-otro"><option value="">—</option>${retosDeOtraUnidad(tarea).map(e => `<option value="${e.slug}/${e.n}">${e.practica.unidad ? `U${e.practica.unidad}` : '·'} · ${esc(e.practica.nombre.es)} · ejercicio ${e.n}</option>`).join('')}</select></label>
@@ -309,7 +336,7 @@ export function montar(contenedor, contexto) {
       <ul class="pequeno" id="f-avisos"></ul>
       <p class="botonera"><button type="button" id="f-guardar">Guardar</button> <button type="button" class="secundario" id="f-cancelar">Cancelar</button></p>`;
     const leerFormulario = () => {
-      const marcas = ejercicios.map(e => ({ slug: e.slug, n: e.n, tipo: contenedor.querySelector(`[data-ej="${e.slug}/${e.n}"]`).value }));
+      const marcas = ejercicios.map(e => ({ slug: e.slug, n: e.n, tipo: contenedor.querySelector(`[data-ej="${e.slug}/${e.n}"]`).value, breve: contenedor.querySelector(`[data-breve="${e.slug}/${e.n}"]`).checked }));
       const t = tareaDeFormulario(tarea, {
         tituloEs: contenedor.querySelector('#f-es').value, tituloEn: contenedor.querySelector('#f-en').value, unidad: tarea.unidad,
         desde: contenedor.querySelector('#f-desde').value, hasta: contenedor.querySelector('#f-hasta').value,
@@ -318,11 +345,14 @@ export function montar(contenedor, contexto) {
       return nueva ? t : conservarSiBloqueada(original, t, hoy());
     };
     const avisar = () => {
-      const avisos = avisosDeTarea(config(), leerFormulario());
+      const leida = leerFormulario();
+      contenedor.querySelector('#f-breve').textContent = textoBreve(leida, nombreDe);
+      const avisos = avisosDeTarea(config(), leida);
       contenedor.querySelector('#f-avisos').innerHTML = avisos.map(a => `<li>⚠ ${esc(a)}</li>`).join('');
       return avisos;
     };
     contenedor.querySelectorAll('input, select').forEach(el => el.addEventListener('input', avisar));
+    contenedor.querySelectorAll('[data-breve]').forEach(el => el.addEventListener('change', avisar));
     contenedor.querySelector('#f-cancelar').addEventListener('click', () => { editando = null; pintar(); });
     contenedor.querySelector('#f-otro-anadir')?.addEventListener('click', async () => {
       const valor = contenedor.querySelector('#f-otro').value;
@@ -341,7 +371,7 @@ export function montar(contenedor, contexto) {
       await guardar(guardarTarea(config(), t), `Tarea ${t.id} guardada.`);
       pintar();
     });
-    if (!nueva) avisar();
+    if (!nueva) avisar(); else contenedor.querySelector('#f-breve').textContent = textoBreve(leerFormulario(), nombreDe);
   }
 
   function pintar() {
