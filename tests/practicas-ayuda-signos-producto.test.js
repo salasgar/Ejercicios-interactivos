@@ -77,10 +77,9 @@ test('signos-producto · ejercicio 4: la explicación lleva qué es la cuenta y 
       assert.equal(item.texto.includes('·'), item.producto, 'el punto solo si es un producto');
       assert.equal(/regla de los signos|rule of signs/.test(html), true);
       assert.equal(/no hay punto|no dot/i.test(plano(html)), !item.producto, 'dice qué es');
-      // Revisión 192: la respuesta lleva las dos partes del ejercicio, la opción que se elige y el resultado.
-      const opcion = (item.producto ? X.TX.es_producto : X.TX.es_suma)[idioma];
+      // Tarea 283: el ítem pide solo el resultado; qué es la cuenta va en el primer paso (lo comprueba «dice qué es»).
       const final = plano(html).split(idioma === 'es' ? 'La respuesta es' : 'The answer is')[1];
-      assert.ok(final.includes(opcion) && final.includes(fmt(valor)), 'la opción y el resultado en la respuesta');
+      assert.equal(final.replace(/\s/g, ''), `${fmt(valor)}.`, 'el resultado en la respuesta');
     }
   }
 });

@@ -18,7 +18,7 @@ import {
 } from './textos.js';
 import {
   F, generarMultiplica, generarParte, generarInversa, generarDivide, generarPotencia,
-  errorDeMultiplica, errorDeParte, errorDeInversa, errorDeProductoInversa, errorDeDivide, errorDePotencia,
+  errorDeMultiplica, errorDeParte, errorDeInversa, errorDeDivide, errorDePotencia,
   partesDeLaParte, cancelaciones,
 } from './logica.js';
 
@@ -97,20 +97,12 @@ function montarParte(contenedor, item, api) {
 const enunciadoInversa = (item, { tt }) => `<p class="instruccion">${tt(TX.enunciado.inversa)}</p>${operacion(htmlFraccion(F(item.f)))}`;
 
 function montarInversa(contenedor, item, api) {
-  const { tt } = api;
   contenedor.innerHTML = `${enunciadoInversa(item, api)}<div id="zona"></div>`;
-  const zona = contenedor.querySelector('#zona');
-  pedirFraccion(zona, api, r => {
-    if (!r.equals(F(item.valor))) {
-      const error = errorDeInversa(item, r);
-      return api.responder({ acierto: false, html: ctx => feedbackInversa(item, ctx, error), error, respuesta: texto(r) });
-    }
-    zona.innerHTML = `<p class="instruccion">${tt(TX.enunciado.inversa2)}</p>${operacion(enLinea(item.f, '·', item.valor, '=', '□'))}<div id="zona2"></div>`;
-    pedirFraccion(zona.querySelector('#zona2'), api, r2 => {
-      const acierto = r2.equals(F([1, 1]));
-      const error = acierto ? undefined : errorDeProductoInversa(item, r2);
-      api.responder({ acierto, html: ctx => feedbackProductoInversa(item, ctx, error), error, respuesta: texto(r2) });
-    });
+  // Una sola pregunta (tarea 283): la inversa. Que «f · inversa = 1» ya no se pregunta: lo enseña el feedback.
+  pedirFraccion(contenedor.querySelector('#zona'), api, r => {
+    const acierto = r.equals(F(item.valor));
+    const error = acierto ? undefined : errorDeInversa(item, r);
+    api.responder({ acierto, html: ctx => `${feedbackInversa(item, ctx, error)} ${feedbackProductoInversa(item, ctx)}`, error, respuesta: texto(r) });
   });
 }
 

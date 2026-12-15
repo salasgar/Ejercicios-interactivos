@@ -2,9 +2,10 @@
 // Unidad 3, Integers. Todo sin paréntesis. La lógica pura está en `logica.js` y los textos
 // (cada uno con sus números) en `textos.js`.
 //
-// Los ejercicios 2, 3 y 5 se hacen por etapas (elegir el signo o la cuenta, calcular, elegir
-// la frase): `flujo` las encadena y, al primer fallo, entrega el ítem como fallado con la
-// explicación completa; si todas salen bien, es un acierto.
+// Una sola pregunta por ítem (tarea 283, regla 10): el ej. 2 pide el resultado (el signo es el
+// camino), el 3 con palabras pide la cuenta y con números el resultado, el 4 el resultado (el
+// reparto en positivos y negativos lo cuenta el feedback) y el 5 la cuenta o la frase, al azar.
+// `flujo` sigue encadenando etapas, pero cada ítem tiene una sola.
 
 import { arrancar } from '../_comun/base.js';
 import { elecciones } from '../_comun/piezas.js';
@@ -104,16 +105,11 @@ function montarSigno(contenedor, item, api) {
   contenedor.innerHTML = enunciadoSigno(item, api);
   const explica = (idioma, error) => `${txt(idioma).signo.razon(terminos)} ${txt(idioma).salto.explica(terminos, error)}`;
   flujo(contenedor, api, [
-    eleccion({
-      pregunta: '', clase: 'si-no', buena: L.signoDe(terminos),
-      opciones: [{ valor: 'positivo', html: T.signo.positivo }, { valor: 'negativo', html: T.signo.negativo }],
-      falla: valor => ({ error: 'signo-cambiado', respuesta: valor, html: ({ idioma }) => explica(idioma, null) }),
-    }),
     numero(api, {
-      pregunta: T.signo.calcula, nombre: T.resultado, buena: r,
+      pregunta: '', nombre: T.resultado, buena: r,
       falla: valor => {
-        const error = L.errorDe(terminos, valor);
-        return { error: error ?? undefined, respuesta: fmt(valor), html: ({ idioma }) => explica(idioma, error) };
+        const error = valor === -r ? 'signo-cambiado' : L.errorDe(terminos, valor);
+        return { error: error ?? undefined, respuesta: fmt(valor), html: ({ idioma }) => explica(idioma, error === 'signo-cambiado' ? null : error) };
       },
     }),
   ], ({ idioma }) => explica(idioma, null));
@@ -130,19 +126,19 @@ function montarCadena(contenedor, item, api) {
   const T = txt(api.idioma), terminos = item.terminos, r = L.valorDe(terminos);
   const mal = derechaAIzquierda(L.textoDe(terminos));
   contenedor.innerHTML = enunciadoCadena(item, api);
-  const etapas = [];
   if (item.modo === 'palabras') {
-    etapas.push(eleccion({
+    // Con palabras, solo la cuenta: el cálculo lo enseña el feedback.
+    const explica = idioma => `${txt(idioma).cadena.verbos} ${txt(idioma).cadena.cuentaBuena(terminos)} ${txt(idioma).cadena.pasos(terminos)}.`;
+    flujo(contenedor, api, [eleccion({
       pregunta: T.cadena.escribe, buena: item.correcta,
       opciones: item.opciones.map((t, i) => ({ valor: i, html: c(t) })),
-      falla: valor => ({
-        error: 'signo-cambiado', respuesta: item.opciones[valor],
-        html: ({ idioma }) => `${txt(idioma).cadena.verbos} ${txt(idioma).cadena.cuentaBuena(terminos)} ${txt(idioma).cadena.pasos(terminos)}.`,
-      }),
-    }));
+      falla: valor => ({ error: 'signo-cambiado', respuesta: item.opciones[valor], html: ({ idioma }) => explica(idioma) }),
+    })], ({ idioma }) => explica(idioma));
+    return;
   }
+  const etapas = [];
   etapas.push(numero(api, {
-    pregunta: item.modo === 'palabras' ? `${T.cadena.calcula}${operacion(L.textoDe(terminos) + ' = □')}` : '', nombre: T.resultado, buena: r,
+    pregunta: '', nombre: T.resultado, buena: r,
     falla: valor => {
       const error = mal !== null && valor === mal ? 'derecha-a-izquierda' : null;
       return {
@@ -162,87 +158,16 @@ const ficha = v => (v > 0 ? `+${v}` : fmt(v));
 function montarAgrupa(contenedor, item, api) {
   const T = txt(api.idioma), terminos = item.terminos;
   const sp = L.valorDe(L.positivosDe(terminos)), sn = L.valorDe(L.negativosDe(terminos)), r = sp + sn;
-  contenedor.innerHTML = `${enunciadoAgrupa(item, api)}<div class="saltos-etapa" id="reparto"></div>`;
-  const zona = contenedor.querySelector('#reparto');
-  // 0: por repartir · 1: positivos · 2: negativos. Cada toque pasa al siguiente.
-  const donde = terminos.map(() => 0);
-  zona.innerHTML = `
-    <div class="saltos-zonas">
-      <div class="saltos-zona"><div class="saltos-zona__titulo">${T.agrupa.porRepartir}</div><div class="saltos-zona__fichas" data-z="0"></div></div>
-      <div class="saltos-zona saltos-zona--pos"><div class="saltos-zona__titulo">${T.agrupa.positivos}</div><div class="saltos-zona__fichas" data-z="1"></div></div>
-      <div class="saltos-zona saltos-zona--neg"><div class="saltos-zona__titulo">${T.agrupa.negativos}</div><div class="saltos-zona__fichas" data-z="2"></div></div>
-    </div>
-    <button type="button" class="comprobar" disabled>${T.agrupa.reparto}</button>`;
-  const boton = zona.querySelector('.comprobar');
-  const cajas = [...zona.querySelectorAll('.saltos-zona__fichas')];
-  let bloqueado = false;
-  const pintar = () => {
-    cajas.forEach(caja => { caja.replaceChildren(); });
-    terminos.forEach((t, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'ficha saltos-ficha';
-      b.textContent = ficha(t);
-      b.dataset.i = i;
-      b.disabled = bloqueado;
-      b.addEventListener('click', () => { donde[i] = (donde[i] + 1) % 3; pintar(); });
-      cajas[donde[i]].append(b);
-    });
-    boton.disabled = bloqueado || donde.includes(0);
-  };
-  pintar();
-  boton.addEventListener('click', () => {
-    if (api.respondido() || donde.includes(0)) return;
-    bloqueado = true;
-    boton.hidden = true;
-    pintar();
-    const bien = terminos.every((t, i) => donde[i] === (t > 0 ? 1 : 2));
-    cajas.forEach(caja => caja.querySelectorAll('.saltos-ficha').forEach(b => {
-      const i = Number(b.dataset.i);
-      b.classList.add(donde[i] === (terminos[i] > 0 ? 1 : 2) ? 'saltos-ficha--bien' : 'saltos-ficha--mal');
-    }));
-    if (!bien) {
-      api.responder({
-        acierto: false, error: 'signo-cambiado', respuesta: donde.join(''),
-        html: ({ idioma }) => `${txt(idioma).agrupa.mal(terminos)} ${txt(idioma).agrupa.explica(terminos, item.pareja)}`,
-      });
-      return;
-    }
-    sumar();
-  });
-
-  function sumar() {
-    const etapa = document.createElement('div');
-    etapa.className = 'saltos-etapa';
-    etapa.innerHTML = `${T.agrupa.sumas}
-      <div class="saltos-suma"><span>${T.agrupa.sumaPos}</span><div data-c="0"></div></div>
-      <div class="saltos-suma"><span>${T.agrupa.sumaNeg}</span><div data-c="1"></div></div>
-      <div class="saltos-suma"><span>${T.agrupa.resultado}</span><div data-c="2"></div></div>
-      <button type="button" class="comprobar">${api.t.comprobar}</button>`;
-    contenedor.append(etapa);
-    const campos = ['0', '1', '2'].map(k => campoEntero(etapa.querySelector(`[data-c="${k}"]`), { nombre: k === '0' ? T.agrupa.sumaPos : k === '1' ? T.agrupa.sumaNeg : T.agrupa.resultado }));
-    const b2 = etapa.querySelector('.comprobar');
-    const comprobar = () => {
-      if (api.respondido()) return;
-      const vs = campos.map(k => k.valor());
-      const vacio = vs.indexOf(null);
-      if (vacio >= 0) { campos[vacio].elemento.focus(); return; }
-      campos.forEach(k => k.bloquear());
-      b2.hidden = true;
-      const [vp, vn, vr] = vs;
-      if (vp === sp && vn === sn && vr === r) { api.responder({ acierto: true, html: ({ idioma }) => txt(idioma).agrupa.explica(terminos, item.pareja), espera: 2600 }); return; }
-      let error, aviso = '';
-      if (vp !== sp) aviso = 'pos';
-      else if (vn !== sn) { aviso = 'neg'; if (vn === -sn) error = 'olvida-el-signo'; }
-      else error = L.erroresDeAgrupar(sp, sn).find(e => e.valor === vr)?.error;
-      api.responder({
-        acierto: false, error, respuesta: vs.map(fmt).join('; '),
-        html: ({ idioma }) => `${aviso ? `${txt(idioma).agrupa.sumaMal(aviso, aviso === 'pos' ? sp : sn)} ` : ''}${txt(idioma).agrupa.explica(terminos, item.pareja)}`,
-      });
-    };
-    b2.addEventListener('click', comprobar);
-    etapa.querySelectorAll('input').forEach(i => i.addEventListener('keydown', ev => { if (ev.key === 'Enter') comprobar(); }));
-  }
+  contenedor.innerHTML = enunciadoAgrupa(item, api);
+  flujo(contenedor, api, [
+    numero(api, {
+      pregunta: '', nombre: T.agrupa.resultado, buena: r,
+      falla: valor => ({
+        error: L.erroresDeAgrupar(sp, sn).find(e => e.valor === valor)?.error, respuesta: fmt(valor),
+        html: ({ idioma }) => txt(idioma).agrupa.explica(terminos, item.pareja), espera: 2600,
+      }),
+    }),
+  ], ({ idioma }) => txt(idioma).agrupa.explica(terminos, item.pareja));
 }
 
 // ─── Ejercicio 5: varios movimientos ───────────────────────────────────────────
@@ -254,28 +179,25 @@ function montarProblema(contenedor, item, api) {
   const mal = derechaAIzquierda(L.textoDe(terminos));
   contenedor.innerHTML = enunciadoProblema(item, api);
   const buena = idioma => `${txt(idioma).problema.cuentaBuena(terminos)} ${txt(idioma).problema.fin(item.contexto, r)}`;
-  flujo(contenedor, api, [
-    eleccion({
+  // Una sola pregunta (tarea 283): la cuenta o la frase de respuesta, según `pide`.
+  const etapa = L.pideProblema(item) === 'cuenta'
+    ? eleccion({
       pregunta: T.problema.cuenta, buena: item.correcta,
       opciones: item.opciones.map((t, i) => ({ valor: i, html: c(t) })),
       falla: valor => ({ error: 'signo-cambiado', respuesta: item.opciones[valor], html: ({ idioma }) => `${txt(idioma).problema.verbos} ${buena(idioma)}` }),
-    }),
-    numero(api, {
-      pregunta: `${T.problema.calcula}${operacion(`${L.textoDe(terminos)} = □`)}`, nombre: T.resultado, buena: r,
+    })
+    : eleccion({
+      pregunta: T.problema.frase, buena: item.frase,
+      opciones: item.frases.map((v, i) => ({ valor: i, html: T.problema.fin(item.contexto, v) })),
       falla: valor => {
-        const error = valor === -r ? 'signo-cambiado' : mal !== null && valor === mal ? 'derecha-a-izquierda' : null;
+        const error = item.erroresFrase[valor] ?? undefined;
         return {
-          error: error ?? undefined, respuesta: fmt(valor),
+          error, respuesta: fmt(item.frases[valor]),
           html: ({ idioma }) => `${error === 'derecha-a-izquierda' ? `${txt(idioma).cadena.derecha(terminos, mal)} ` : ''}${buena(idioma)}`,
         };
       },
-    }),
-    eleccion({
-      pregunta: T.problema.frase, buena: item.frase,
-      opciones: item.frases.map((v, i) => ({ valor: i, html: T.problema.fin(item.contexto, v) })),
-      falla: valor => ({ error: item.erroresFrase[valor] ?? undefined, respuesta: fmt(item.frases[valor]), html: ({ idioma }) => buena(idioma) }),
-    }),
-  ], ({ idioma }) => buena(idioma));
+    });
+  flujo(contenedor, api, [etapa], ({ idioma }) => buena(idioma));
 }
 
 // ─── La práctica ───────────────────────────────────────────────────────────────

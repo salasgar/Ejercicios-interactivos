@@ -10,7 +10,7 @@ import { htmlFraccion, htmlRaya } from '../_comun/fracciones.js';
 import { TX, explicaTermino, explicaSonEquivalentes, explicaEquipos, explicaComun } from './textos.js';
 import {
   generarTermino, generarSonEquivalentes, generarEquipos, generarComun, errorTermino, errorEquivalentes,
-  evaluarEquipos, errorMcm, errorNumeradores, cruzados, claveDe,
+  evaluarEquipos, errorMcm, errorNumeradores, pideComun, cruzados, claveDe,
 } from './logica.js';
 
 const hf = f => htmlFraccion({ num: f.num, den: f.den });
@@ -183,65 +183,67 @@ function montarEquipos(contenedor, item, api) {
 }
 
 // ─── Ejercicio 4: común denominador ────────────────────────────────────────────────────
+// Una sola pregunta por ítem (tarea 283): o el m.c.m. (`pide: 'mcm'`) o, dado el m.c.m., los dos
+// numeradores (`pide: 'numeradores'`). El feedback cuenta los dos pasos.
 
-const enunciado4 = (item, { tt }) => `<p class="instruccion">${tt(TX.ej4.paso1)}</p>
+const enunciado4 = (item, { tt }) => `<p class="instruccion">${pideComun(item) === 'mcm' ? tt(TX.ej4.paso1) : tt(TX.ej4.paso2)(item)}</p>
   <div class="operacion">${hf(item.a)} <span class="eq-y">&nbsp;;&nbsp;</span> ${hf(item.b)}</div>`;
 
 function montarComun(contenedor, item, api) {
+  if (pideComun(item) === 'mcm') montarMcm(contenedor, item, api);
+  else montarNumeradores(contenedor, item, api);
+}
+
+function montarMcm(contenedor, item, api) {
   const { tt } = api;
   contenedor.innerHTML = `${enunciado4(item, api)}
     <div id="paso1"></div>
-    <button type="button" class="comprobar" id="comprobar1" disabled>${api.t.comprobar}</button>
-    <div id="paso2"></div>`;
+    <button type="button" class="comprobar" id="comprobar1" disabled>${api.t.comprobar}</button>`;
   const boton1 = contenedor.querySelector('#comprobar1');
-  const campo1 = campoNumero(contenedor.querySelector('#paso1'), { nombre: tt(TX.ej4.paso1), cifras: 3, idioma: api.idioma, boton: boton1, alEnviar: paso1 });
-  boton1.addEventListener('click', () => paso1(campo1.valor()));
+  const campo1 = campoNumero(contenedor.querySelector('#paso1'), { nombre: tt(TX.ej4.paso1), cifras: 3, idioma: api.idioma, boton: boton1, alEnviar: comprobar });
+  boton1.addEventListener('click', () => comprobar(campo1.valor()));
 
-  function paso1(valor) {
-    if (api.respondido() || valor === null || campo1.bloqueado) return;
+  function comprobar(valor) {
+    if (api.respondido() || valor === null) return;
     campo1.bloquear();
     boton1.hidden = true;
     const error = errorMcm(item, valor);
-    if (error !== null) {
-      return api.responder({
-        acierto: false,
-        error,
-        respuesta: String(valor),
-        html: ({ tt }) => tt(TX.ej4.por_que[error])(item) + tt(TX.ej4.solucion1)(item) + ' ' + tt(TX.ej4.solucion2)(item),
-        espera: 4200,
-      });
-    }
-    campo1.bloqueado = true;
-    paso2();
+    api.responder({
+      acierto: error === null,
+      error: error ?? undefined,
+      respuesta: String(valor),
+      html: ({ tt }) => (error === null ? tt(TX.ej4.correcto)(item) : tt(TX.ej4.por_que[error])(item) + tt(TX.ej4.solucion1)(item) + ' ' + tt(TX.ej4.solucion2)(item)),
+      espera: error === null ? 3200 : 4200,
+    });
   }
+}
 
-  function paso2() {
-    const zona = contenedor.querySelector('#paso2');
-    zona.innerHTML = `<p class="instruccion">${tt(TX.ej4.paso2)(item)}</p>
-      <div class="operacion eq-dos">
-        <span>${hf(item.a)} = ${htmlRaya('<span data-n1></span>', item.mcm)}</span>
-        <span>${hf(item.b)} = ${htmlRaya('<span data-n2></span>', item.mcm)}</span>
-      </div>
-      <button type="button" class="comprobar" id="comprobar2" disabled>${api.t.comprobar}</button>`;
-    const boton2 = zona.querySelector('#comprobar2');
-    const campos = ['data-n1', 'data-n2'].map(a => campoNumero(zona.querySelector(`[${a}]`), { nombre: tt(TX.ej4.paso2)(item), cifras: 3, idioma: api.idioma, alEnviar: comprobar2 }));
-    const actualizar = () => { boton2.disabled = campos.some(c => c.valor() === null); };
-    campos.forEach(c => c.elemento.addEventListener('input', actualizar));
-    boton2.addEventListener('click', comprobar2);
-    function comprobar2() {
-      if (api.respondido() || campos.some(c => c.valor() === null)) return;
-      const [n1, n2] = campos.map(c => c.valor());
-      campos.forEach(c => c.bloquear());
-      boton2.hidden = true;
-      const error = errorNumeradores(item, n1, n2);
-      api.responder({
-        acierto: error === null,
-        error: error ?? undefined,
-        respuesta: `${item.mcm}; ${n1}, ${n2}`,
-        html: ({ tt }) => (error === null ? tt(TX.ej4.correcto)(item) : tt(TX.ej4.por_que[error])(item, { n1, n2 }) + tt(TX.ej4.solucion2)(item)),
-        espera: 3200,
-      });
-    }
+function montarNumeradores(contenedor, item, api) {
+  const { tt } = api;
+  contenedor.innerHTML = `<p class="instruccion">${tt(TX.ej4.paso2)(item)}</p>
+    <div class="operacion eq-dos">
+      <span>${hf(item.a)} = ${htmlRaya('<span data-n1></span>', item.mcm)}</span>
+      <span>${hf(item.b)} = ${htmlRaya('<span data-n2></span>', item.mcm)}</span>
+    </div>
+    <button type="button" class="comprobar" id="comprobar2" disabled>${api.t.comprobar}</button>`;
+  const boton2 = contenedor.querySelector('#comprobar2');
+  const campos = ['data-n1', 'data-n2'].map(a => campoNumero(contenedor.querySelector(`[${a}]`), { nombre: tt(TX.ej4.paso2)(item), cifras: 3, idioma: api.idioma, alEnviar: comprobar2 }));
+  const actualizar = () => { boton2.disabled = campos.some(c => c.valor() === null); };
+  campos.forEach(c => c.elemento.addEventListener('input', actualizar));
+  boton2.addEventListener('click', comprobar2);
+  function comprobar2() {
+    if (api.respondido() || campos.some(c => c.valor() === null)) return;
+    const [n1, n2] = campos.map(c => c.valor());
+    campos.forEach(c => c.bloquear());
+    boton2.hidden = true;
+    const error = errorNumeradores(item, n1, n2);
+    api.responder({
+      acierto: error === null,
+      error: error ?? undefined,
+      respuesta: `${n1}, ${n2}`,
+      html: ({ tt }) => (error === null ? tt(TX.ej4.correcto)(item) : tt(TX.ej4.por_que[error])(item, { n1, n2 }) + tt(TX.ej4.solucion2)(item)),
+      espera: 3200,
+    });
   }
 }
 

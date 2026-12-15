@@ -168,29 +168,39 @@ export function explicarIrreducibles(item, marcadas, idioma) {
 
 const MCDS_VEZ = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 12, 14, 15, 16, 18, 20, 21, 24, 25];
 
-/** Ítem: { num, den, mcd }. Un tercio con m.c.d. 1 (ya irreducible); ~30 % negativas; términos hasta 100. */
+/**
+ * Ítem: { num, den, mcd, pide }. Un tercio con m.c.d. 1 (ya irreducible); ~30 % negativas; términos hasta 100.
+ * `pide` (tarea 283, una sola pregunta por ítem): 'mcd' o 'fraccion' (la irreducible), al azar.
+ */
 export function generarDeUnaVez(rng) {
+  const conPide = item => ({ ...item, pide: rng.azar() < 0.5 ? 'mcd' : 'fraccion' });
   if (rng.azar() < 1 / 3) {
     const [p, q] = rng.elegir(PAREJAS);
-    return { ...conSigno(rng, p, q, 0.3), mcd: 1 };
+    return conPide({ ...conSigno(rng, p, q, 0.3), mcd: 1 });
   }
   const g = rng.elegir(MCDS_VEZ);
   const [p, q] = irreducibleCon(rng, Math.floor(MAX_TERMINO / g));
-  return { ...conSigno(rng, g * p, g * q, 0.3), mcd: g };
+  return conPide({ ...conSigno(rng, g * p, g * q, 0.3), mcd: g });
 }
+
+/** Qué pregunta un ítem del ejercicio 3 (uno guardado de antes de la tarea 283 no lleva `pide`: la fracción). */
+export const pideVez = item => (item.pide === 'mcd' ? 'mcd' : 'fraccion');
 
 export const irreducibleDe = item => fraccion(item.num, item.den).simplificar();
 
 /**
  * Corrige lo que escribe el alumno: { mcd, num, den, negativo } (num y den ≥ 0 tal como los teclea;
- * el signo va aparte). Devuelve { acierto, error } con el primer error por orden de importancia.
+ * el signo va aparte). Solo se corrige lo que trae: desde la tarea 283 el ítem pide el m.c.d.
+ * ({ mcd }) o la fracción ({ num, den, negativo }), no las dos cosas. Devuelve { acierto, error }
+ * con el primer error por orden de importancia.
  */
 export function evaluarDeUnaVez(item, respuesta) {
   const { mcd: m, num, den, negativo } = respuesta;
+  const conMcd = m !== undefined, conFraccion = num !== undefined || den !== undefined;
   const buena = irreducibleDe(item);
-  const suya = den > 0 ? fraccion(negativo ? -num : num, den) : null;
-  const fraccionOk = suya !== null && suya.mismaForma(buena);
-  const mcdOk = m === item.mcd;
+  const suya = conFraccion && den > 0 ? fraccion(negativo ? -num : num, den) : null;
+  const fraccionOk = !conFraccion || (suya !== null && suya.mismaForma(buena));
+  const mcdOk = !conMcd || m === item.mcd;
   return { ...errorDeUnaVez(item, { m, buena, suya, fraccionOk, mcdOk }), mcdOk, fraccionOk };
 }
 
@@ -215,9 +225,12 @@ function errorDeUnaVez(item, { m, buena, suya, fraccionOk, mcdOk }) {
   return { acierto: false, error: esDivisorComun ? 'mcd-no-es-el-mayor' : 'mcd-mal' };
 }
 
-/** La respuesta del alumno como texto corto (para el registro de fallos): «12; −3/4». */
+/** La respuesta del alumno como texto corto (para el registro de fallos): «12», «−3/4» o, con las dos, «12; −3/4». */
 export function respuestaDeUnaVez({ mcd: m, num, den, negativo }) {
-  return `${m ?? '?'}; ${negativo ? '−' : ''}${num ?? '?'}/${den ?? '?'}`;
+  const partes = [];
+  if (m !== undefined) partes.push(`${m ?? '?'}`);
+  if (num !== undefined || den !== undefined) partes.push(`${negativo ? '−' : ''}${num ?? '?'}/${den ?? '?'}`);
+  return partes.join('; ');
 }
 
 /** Feedback del ejercicio 3: lo que falló (con sus números) y la cuenta buena. */
@@ -327,11 +340,13 @@ export function explicaDeUnaVez(item, { idioma }) {
     g === 1
       ? (es ? `Con m.c.d. 1, ${compacta(f)} ya es irreducible y se queda igual.` : `With GCD 1, ${compacta(f)} is already in lowest terms and stays the same.`)
       : (es
-        ? `Divide entre ${g}: ${enCuenta(`${n} : ${g} = ${n / g}`)} y ${enCuenta(`${d} : ${g} = ${d / g}`)}.`
-        : `Divide by ${g}: ${enCuenta(`${n} : ${g} = ${n / g}`)} and ${enCuenta(`${d} : ${g} = ${d / g}`)}.`),
+        ? `Divide entre ${g}: ${enCuenta(`${n} : ${g} = ${n / g}`)} y ${enCuenta(`${d} : ${g} = ${d / g}`)}, así que ${enCuenta(`${compacta(f)} = ${compacta(buena)}`)}.`
+        : `Divide by ${g}: ${enCuenta(`${n} : ${g} = ${n / g}`)} and ${enCuenta(`${d} : ${g} = ${d / g}`)}, so ${enCuenta(`${compacta(f)} = ${compacta(buena)}`)}.`),
   ];
   const signo = item.num < 0 ? (es ? ' El signo menos se queda delante.' : ' The minus sign stays in front.') : '';
-  const resultado = enCuenta(g === 1 ? compacta(buena) : `${compacta(f)} = ${compacta(buena)}`);
-  const fin = es ? `La respuesta es ${nombre} = ${g} y ${resultado}.` : `The answer is ${nombre} = ${g} and ${resultado}.`;
+  const resultado = enCuenta(compacta(buena));
+  const fin = pideVez(item) === 'mcd'
+    ? (es ? `La respuesta es ${nombre} = ${g}.` : `The answer is ${nombre} = ${g}.`)
+    : (es ? `La respuesta es ${resultado}.` : `The answer is ${resultado}.`);
   return `${regla}${pasosAyuda(lista)}${signo ? `${signo.trim()} ` : ''}${fin}`;
 }

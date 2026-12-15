@@ -19,7 +19,7 @@ export const TX = {
   detalles: {
     unsigno: { es: 'Dos signos seguidos se convierten en uno', en: 'Two signs in a row become one' },
     negativo: { es: 'Sumar un negativo es restar; restar un negativo es sumar', en: 'Adding a negative is subtracting; subtracting a negative is adding' },
-    quita: { es: 'Reescribe la cuenta sin paréntesis y calcúlala', en: 'Rewrite the sum without brackets and work it out' },
+    quita: { es: 'Reescribe la cuenta sin paréntesis o calcúlala', en: 'Rewrite the sum without brackets or work it out' },
     bien: { es: 'Los dos signos no van seguidos sin paréntesis', en: 'Two signs never go together without brackets' },
   },
   introduccion: {
@@ -27,31 +27,31 @@ export const TX = {
       es: `<h2>Cómo se hace</h2>
         <p>Cuando hay dos signos seguidos, se convierten en uno solo. Por ejemplo: <strong>7 − (−4) = 7 + 4 = 11</strong>.</p>
         <p>Signos <strong>iguales</strong> dan <strong>+</strong>. Signos <strong>distintos</strong> dan <strong>${MENOS}</strong>.</p>
-        <p>Primero eliges el signo que queda y después escribes el resultado.</p>`,
+        <p>Junta los dos signos en uno y escribe el resultado.</p>`,
       en: `<h2>How it works</h2>
         <p>When two signs come one after the other, they become one sign. For example: <strong>7 − (−4) = 7 + 4 = 11</strong>.</p>
         <p><strong>Same</strong> signs give <strong>+</strong>. <strong>Different</strong> signs give <strong>${MENOS}</strong>.</p>
-        <p>First you choose the sign that is left, then you write the result.</p>`,
+        <p>Turn the two signs into one and write the result.</p>`,
     },
     negativo: {
       es: `<h2>Cómo se hace</h2>
         <p><strong>Sumar</strong> un número negativo es <strong>restar</strong>: 9 + (−6) = 9 − 6 = 3.</p>
         <p><strong>Restar</strong> un número negativo es <strong>sumar</strong>: 9 − (−6) = 9 + 6 = 15.</p>
-        <p>Primero eliges en qué se convierte la cuenta y después la calculas.</p>`,
+        <p>Piensa en qué se convierte la cuenta y escribe el resultado.</p>`,
       en: `<h2>How it works</h2>
         <p><strong>Adding</strong> a negative number is <strong>subtracting</strong>: 9 + (−6) = 9 − 6 = 3.</p>
         <p><strong>Subtracting</strong> a negative number is <strong>adding</strong>: 9 − (−6) = 9 + 6 = 15.</p>
-        <p>First you choose what the sum becomes, then you work it out.</p>`,
+        <p>Think about what the sum becomes and write the result.</p>`,
     },
     quita: {
       es: `<h2>Cómo se hace</h2>
         <p>Quita los paréntesis de cada número y calcula. Por ejemplo:</p>
         <p><strong>(−5) + (+2) − (−7) = −5 + 2 + 7 = 4</strong></p>
-        <p>Con los botones eliges el signo que queda delante de cada número. Después escribes el resultado.</p>`,
+        <p>En cada pregunta te pido una de las dos cosas: el signo que queda delante de cada número (con los botones) o el resultado.</p>`,
       en: `<h2>How it works</h2>
         <p>Remove the brackets around each number and work it out. For example:</p>
         <p><strong>(−5) + (+2) − (−7) = −5 + 2 + 7 = 4</strong></p>
-        <p>Use the buttons to choose the sign in front of each number. Then write the result.</p>`,
+        <p>Each question asks for one of the two: the sign in front of each number (with the buttons) or the result.</p>`,
     },
     bien: {
       es: `<h2>Cómo se hace</h2>
@@ -65,12 +65,11 @@ export const TX = {
     },
   },
   enunciado: {
-    unsigno: { es: 'Quita el paréntesis: ¿qué signo queda?', en: 'Remove the brackets: which sign is left?' },
-    unsigno2: { es: 'Ahora escribe el resultado.', en: 'Now write the result.' },
-    negativo: { es: '¿En qué se convierte esta cuenta?', en: 'What does this sum become?' },
-    negativo2: { es: 'Ahora calcúlala.', en: 'Now work it out.' },
+    // Una sola pregunta por ítem (tarea 283): en el 1 y el 2, el resultado; en el 3, los signos o el resultado.
+    unsigno: { es: 'Quita el paréntesis y escribe el resultado.', en: 'Remove the brackets and write the result.' },
+    negativo: { es: 'Calcula.', en: 'Work it out.' },
     quita: { es: 'Elige el signo de cada número al quitar el paréntesis.', en: 'Choose the sign of each number when you remove the brackets.' },
-    quita2: { es: 'Ahora calcula la cuenta sin paréntesis.', en: 'Now work out the sum without brackets.' },
+    quita_valor: { es: 'Calcula.', en: 'Work it out.' },
     bien: { es: '¿Cuál de estas cuentas está bien escrita?', en: 'Which of these sums is written correctly?' },
   },
   resultado: { es: 'Resultado', en: 'Result' },
@@ -127,10 +126,18 @@ export function feedbackQuita(item, { tt }, signosAlumno, indice) {
   return `${tt({ es: 'Mira', en: 'Look at' })} ${cuenta(`${trozo} → ${queda_}`)} (${razon}). ${tt({ es: 'La cuenta buena', en: 'The right sum' })}: ${buena}.`;
 }
 
-/** Ejercicio 3, signos bien y resultado mal (o todo bien). */
-export function feedbackValorQuita(item, { tt }, acierto) {
+/**
+ * Ejercicio 3: los signos bien elegidos (acierto, solo la cuenta) o el resultado pedido (tarea 283): si
+ * está mal, se nombra el término mal reescrito cuando el error lo explica.
+ */
+export function feedbackValorQuita(item, { tt }, acierto, error = null) {
   const buena = cuenta(`${item.texto} = ${textoSinParentesis(item.terminos.map(t => t.signo), item.terminos)} = ${fmt(item.valor)}`);
-  return acierto ? `${buena}.` : `${tt({ es: 'Están bien los signos; la cuenta es', en: 'The signs are right; the sum is' })} ${buena}.`;
+  if (acierto) return `${buena}.`;
+  const mal = item.terminos.findIndex((t, i) => i > 0 && t.interno === '-' && error === `${t.op === '-' ? 'restar' : 'sumar'}-negativo`);
+  const aviso = mal > 0
+    ? `${tt({ es: 'Mira', en: 'Look at' })} ${cuenta(`${ver(item.terminos[mal].op)} (${ver(item.terminos[mal].interno)}${item.terminos[mal].mag}) → ${ver(item.terminos[mal].signo)} ${item.terminos[mal].mag}`)} (${mismosOdistintos(tt, item.terminos[mal].op, item.terminos[mal].interno)}). `
+    : '';
+  return `${aviso}${tt({ es: 'Sin paréntesis, la cuenta es', en: 'Without brackets, the sum is' })} ${buena}.`;
 }
 
 /** Ejercicio 4. */
@@ -160,10 +167,7 @@ export function explicaUnSigno(item, { tt }) {
   const paso2 = item.solo
     ? `${cuenta(`${item.texto} = ${item.reescrita}`)}.`
     : `${cuenta(`${item.texto} = ${item.reescrita} = ${fmt(item.valor)}`)}.`;
-  return `${pasos([paso1, paso2])}${respuesta(tt, tt({
-    es: `el signo ${ver(item.signo)} y el resultado ${cuenta(fmt(item.valor))}`,
-    en: `the sign ${ver(item.signo)} and the result ${cuenta(fmt(item.valor))}`,
-  }))}`;
+  return `${pasos([paso1, paso2])}${respuesta(tt, cuenta(fmt(item.valor)))}`;
 }
 
 /** Ejercicio 2: la reescritura y el resultado. */
@@ -174,13 +178,10 @@ export function explicaNegativo(item, { tt }) {
   return `${pasos([
     `${regla}: ${cuenta(`${item.texto} = ${item.reescrita}`)}.`,
     `${tt({ es: 'Calcula', en: 'Work it out' })}: ${cuenta(`${item.reescrita} = ${fmt(item.valor)}`)}.`,
-  ])}${respuesta(tt, tt({
-    es: `${cuenta(item.reescrita)}, que da ${cuenta(fmt(item.valor))}`,
-    en: `${cuenta(item.reescrita)}, which gives ${cuenta(fmt(item.valor))}`,
-  }))}`;
+  ])}${respuesta(tt, cuenta(fmt(item.valor)))}`;
 }
 
-/** Ejercicio 3: los signos de cada término y el resultado. */
+/** Ejercicio 3: los signos de cada término y el resultado (la respuesta, la que pida el ítem). */
 export function explicaQuita(item, { tt }) {
   const trozos = item.terminos.map((t, i) => {
     const trozo = i === 0 ? `(${ver(t.interno)}${t.mag})` : `${ver(t.op)} (${ver(t.interno)}${t.mag})`;
@@ -193,10 +194,7 @@ export function explicaQuita(item, { tt }) {
       en: `Put the sign in front together with the sign in the brackets: same signs give +, different signs give ${MENOS}. The first number keeps its own sign: ${trozos}.`,
     }),
     `${tt({ es: 'Calcula', en: 'Work it out' })}: ${cuenta(`${item.reescrita} = ${fmt(item.valor)}`)}.`,
-  ])}${respuesta(tt, tt({
-    es: `${cuenta(item.reescrita)}, que da ${cuenta(fmt(item.valor))}`,
-    en: `${cuenta(item.reescrita)}, which gives ${cuenta(fmt(item.valor))}`,
-  }))}`;
+  ])}${respuesta(tt, item.pide === 'valor' ? cuenta(fmt(item.valor)) : cuenta(item.reescrita))}`;
 }
 
 /** Ejercicio 4: la cuenta bien escrita. */

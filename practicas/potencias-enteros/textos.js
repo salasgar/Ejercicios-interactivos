@@ -16,19 +16,15 @@ export const TX = {
     detalle: { es: 'El signo de un producto de varios factores', en: 'The sign of a product of several factors' },
     introduccion: {
       es: `<h2>Cómo se hace</h2>
-        <p>Toca los factores <strong>negativos</strong> y escribe el resultado. Si hay un número <em>par</em> de negativos, el producto es positivo; si hay un número <em>impar</em>, es negativo.</p>
+        <p>Cuenta los factores <strong>negativos</strong> y escribe el resultado. Si hay un número <em>par</em> de negativos, el producto es positivo; si hay un número <em>impar</em>, es negativo.</p>
         <p>Por ejemplo: <strong>(−2) · 3 · (−1)</strong> tiene dos negativos (par), así que da <strong>6</strong>. Y si un factor es 0, el producto es 0.</p>`,
       en: `<h2>How it works</h2>
-        <p>Tap the <strong>negative</strong> factors and write the result. An <em>even</em> number (número par) of negatives gives a positive product; an <em>odd</em> number (número impar) gives a negative one.</p>
+        <p>Count the <strong>negative</strong> factors and write the result. An <em>even</em> number (número par) of negatives gives a positive product; an <em>odd</em> number (número impar) gives a negative one.</p>
         <p>For example: <strong>(−2) · 3 · (−1)</strong> has two negatives (even), so it is <strong>6</strong>. And if a factor is 0, the product is 0.</p>`,
     },
-    toca: { es: 'Toca los factores negativos.', en: 'Tap the negative factors.' },
-    escribe: { es: 'Escribe el resultado.', en: 'Write the result.' },
+    // Una sola pregunta (tarea 283): el resultado. Contar los negativos es el camino, no se pregunta aparte.
+    toca: { es: 'Cuenta los factores negativos y escribe el resultado.', en: 'Count the negative factors and write the result.' },
     resultado: { es: 'Resultado', en: 'Result' },
-    marcados: {
-      es: k => `Has marcado ${k} ${plural(k, 'negativo', 'negativos')}`,
-      en: k => `You have marked ${k} negative${k === 1 ? '' : 's'}`,
-    },
     hay: {
       es: (k, par) => `Hay ${k} ${plural(k, 'factor negativo', 'factores negativos')} (${par ? 'par' : 'impar'})`,
       en: (k, par) => `There ${k === 1 ? 'is' : 'are'} ${k} negative factor${k === 1 ? '' : 's'} (${par ? 'even' : 'odd'})`,
@@ -38,10 +34,6 @@ export const TX = {
       en: positivo => (positivo ? 'so the product is positive' : 'so the product is negative'),
     },
     cero: { es: 'Un factor es 0, así que el producto es 0', en: 'One factor is 0, so the product is 0' },
-    tu_conteo: {
-      es: (mios, buenos) => `Tú has marcado ${mios}, pero hay ${buenos}`,
-      en: (mios, buenos) => `You marked ${mios}, but there are ${buenos}`,
-    },
     tu_valor: { es: 'Tú has escrito', en: 'You wrote' },
   },
   ej2: {
@@ -50,23 +42,17 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>En <strong>(−2)<sup>3</sup></strong> la base es −2 y se multiplica por sí misma 3 veces: (−2) · (−2) · (−2).</p>
-        <p>Si el exponente es <strong>par</strong>, el resultado es <strong>positivo</strong>; si es <strong>impar</strong>, es <strong>negativo</strong>. Primero decide el signo y después calcula el valor.</p>`,
+        <p>Si el exponente es <strong>par</strong>, el resultado es <strong>positivo</strong>; si es <strong>impar</strong>, es <strong>negativo</strong>. Piensa primero el signo y después calcula el valor.</p>`,
       en: `<h2>How it works</h2>
         <p>In <strong>(−2)<sup>3</sup></strong> the base is −2 and it is multiplied by itself 3 times: (−2) · (−2) · (−2).</p>
-        <p>If the exponent is <strong>even</strong> (par), the result is <strong>positive</strong>; if it is <strong>odd</strong> (impar), it is <strong>negative</strong>. First decide the sign, then work out the value.</p>`,
+        <p>If the exponent is <strong>even</strong> (par), the result is <strong>positive</strong>; if it is <strong>odd</strong> (impar), it is <strong>negative</strong>. Think of the sign first, then work out the value.</p>`,
     },
-    signo: { es: '¿Qué signo tiene el resultado?', en: 'What is the sign of the result?' },
-    positivo: { es: 'Positivo', en: 'Positive' },
-    negativo: { es: 'Negativo', en: 'Negative' },
-    valor: { es: 'Escribe el valor.', en: 'Write the value.' },
+    // Una sola pregunta (tarea 283): el valor, que ya lleva el signo.
+    signo: { es: 'Calcula. Piensa primero el signo: lo decide el exponente.', en: 'Work it out. Think of the sign first: the exponent decides it.' },
     campo: { es: 'Valor', en: 'Value' },
     par: {
       es: (exp, positivo) => `El exponente ${exp} es ${exp % 2 === 0 ? 'par' : 'impar'}: el resultado es ${positivo ? 'positivo' : 'negativo'}`,
       en: (exp, positivo) => `The exponent ${exp} is ${exp % 2 === 0 ? 'even' : 'odd'}: the result is ${positivo ? 'positive' : 'negative'}`,
-    },
-    signo_mal: {
-      es: 'Con el exponente par el resultado es positivo; con el impar, negativo.',
-      en: 'With an even exponent the result is positive; with an odd one, negative.',
     },
     tu_valor: { es: 'Tú has escrito', en: 'You wrote' },
   },
@@ -83,8 +69,8 @@ export const TX = {
         <p>In <strong>(−3)<sup>2</sup></strong> the base is −3: (−3) · (−3) = 9. In <strong>−3<sup>2</sup></strong> the base is 3 and the minus sign stays outside: −(3 · 3) = −9.</p>
         <p>With a minus sign in front of the brackets it works the same way. In <strong>−(−3)<sup>2</sup></strong> the base is −3: −(9) = −9. In <strong>−(−3<sup>2</sup>)</strong> the base is 3: −(−9) = 9.</p>`,
     },
-    pregunta: { es: '¿Cuál es la base?', en: 'What is the base?' },
-    valor: { es: 'Ahora calcula el valor.', en: 'Now work out the value.' },
+    // Una sola pregunta (tarea 283): el valor. La base es el camino; al responder se resalta.
+    pregunta: { es: 'Calcula. Fíjate primero en cuál es la base.', en: 'Work it out. First look at what the base is.' },
     campo: { es: 'Valor', en: 'Value' },
     base_es: {
       es: base => `La base es ${base}`,
@@ -171,18 +157,18 @@ const respuesta = (tt, html) => `<p>${tt({ es: 'La respuesta es', en: 'The answe
 
 /** Ejercicio 1: el signo por la paridad de los negativos y el valor. */
 export function explicaProducto(item, { tt }) {
-  // El ejercicio pide dos cosas: tocar los negativos y escribir el resultado. La explicación dice
-  // cuáles se tocan (también cuando hay un 0, que decide el resultado pero no quita los negativos).
+  // La explicación dice cuáles son los negativos (también cuando hay un 0, que decide el resultado
+  // pero no quita los negativos) y cuántos hay.
   const p = producto(item);
   const cuentaBuena = cuenta(`${expresionProducto(item)} = ${fmt(p)}`);
   const negativos = posicionesNegativas(item).map(i => cuenta(fmtPar(item.factores[i])));
   const k = negativos.length;
   const lista = k < 2 ? negativos.join('') : `${negativos.slice(0, -1).join(', ')} ${tt({ es: 'y', en: 'and' })} ${negativos[k - 1]}`;
   const toca = k === 0
-    ? tt({ es: 'No hay factores negativos: no se toca ninguno', en: 'There are no negative factors: do not tap any' })
+    ? tt({ es: 'No hay factores negativos', en: 'There are no negative factors' })
     : k === 1
-      ? tt({ es: `Se toca el único negativo, ${lista}`, en: `Tap the only negative, ${lista}` })
-      : tt({ es: `Se tocan los negativos: ${lista}`, en: `Tap the negatives: ${lista}` });
+      ? tt({ es: `Solo hay un negativo, ${lista}`, en: `There is only one negative, ${lista}` })
+      : tt({ es: `Los negativos son ${lista}`, en: `The negatives are ${lista}` });
   if (item.factores.includes(0)) return `${pasos([`${toca}.`, `${tt(TX.ej1.cero)}.`])}${respuesta(tt, cuentaBuena)}`;
   const par = k % 2 === 0;
   // En inglés, even y odd se aclaran (reglas de la unidad 3).
@@ -211,11 +197,7 @@ export function explicaPotencia(item, { tt }) {
       ? tt({ es: `El exponente ${item.exp} es par: el resultado es positivo.`, en: `The exponent ${item.exp} is even (par): the result is positive.` })
       : tt({ es: `El exponente ${item.exp} es impar: el resultado es negativo.`, en: `The exponent ${item.exp} is odd (impar): the result is negative.` }),
     `${tt({ es: 'Se multiplica la base por sí misma', en: 'Multiply the base by itself' })}: ${cuenta(`${potencia} = ${factores} = ${fmt(v)}`)}.`,
-  ])}${respuesta(tt, tt({
-    // Las dos partes del ejercicio: el botón del signo y el valor.
-    es: `«${TX.ej2[v > 0 ? 'positivo' : 'negativo'].es}» y el valor ${cuenta(fmt(v))}`,
-    en: `“${TX.ej2[v > 0 ? 'positivo' : 'negativo'].en}” and the value ${cuenta(fmt(v))}`,
-  }))}`;
+  ])}${respuesta(tt, cuenta(fmt(v)))}`;
 }
 
 /** Ejercicio 3: cuál es la base y el valor. */
@@ -246,10 +228,7 @@ export function explicaBase(item, { tt }) {
       es: `Primero la potencia y después el menos de fuera, que cambia el signo: ${laPotencia}, así que ${todo}.`,
       en: `First the power, then the minus sign outside, which changes the sign: ${laPotencia}, so ${todo}.`,
     });
-  return `${pasos([`${tt(paso1)}.`, paso2])}${respuesta(tt, tt({
-    es: `la base ${cuenta(fmt(b))} y el valor ${cuenta(fmt(v))}`,
-    en: `the base ${cuenta(fmt(b))} and the value ${cuenta(fmt(v))}`,
-  }))}`;
+  return `${pasos([`${tt(paso1)}.`, paso2])}${respuesta(tt, cuenta(fmt(v)))}`;
 }
 
 /** Ejercicio 4: los dos enteros del cuadrado, la raíz o «no existe». */

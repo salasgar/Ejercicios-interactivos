@@ -29,7 +29,7 @@ test('dos-signos · ejercicio 1: la explicación lleva el signo y el resultado',
       assert.equal(signo, item.signo);
       assert.equal(valor, item.valor);
       assert.ok(plano(html).includes(`${fmt(valor)}`), 'el resultado');
-      assert.ok(html.includes(`${L.ver(signo)} `) || html.includes(`${L.ver(signo)}<`) || html.includes(`${L.ver(signo)}${item.b}`), 'el signo');
+      assert.ok(html.includes(`${L.ver(signo)} `) || html.includes(`${L.ver(signo)}<`) || html.includes(`${L.ver(signo)}.`) || html.includes(`${L.ver(signo)}${item.b}`), 'el signo');
       assert.ok(html.includes(item.texto), 'la cuenta del ítem');
       const iguales = item.op === item.interno;
       assert.equal(/same|iguales/.test(plano(html)) && !/different|distintos/.test(plano(html)), iguales, 'iguales o distintos');

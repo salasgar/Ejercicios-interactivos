@@ -43,11 +43,11 @@ export const expresionProducto = item => item.factores.map(fmtPar).join(' · ');
 /** Los factores en valor absoluto: 2 · 3 · 1 · 5. */
 export const absolutosProducto = item => item.factores.map(Math.abs).join(' · ');
 
-/** Id del error de quien ha fallado el ejercicio 1: `tocados` (posiciones) y `valor` (lo que escribió). */
-export function errorProducto(item, tocados, valor) {
-  const buenos = posicionesNegativas(item);
-  const igual = tocados.length === buenos.length && buenos.every(i => tocados.includes(i));
-  if (!igual) return 'cuenta-mal-los-negativos';
+/**
+ * Id del error de quien ha fallado el ejercicio 1 (`valor`, lo que escribió). Desde la tarea 283 el
+ * ítem pide solo el resultado (antes, además, tocar los negativos: 'cuenta-mal-los-negativos').
+ */
+export function errorProducto(item, valor) {
   const p = producto(item);
   if (valor === -p && p !== 0) return 'signo-cambiado';
   return 'producto-mal-calculado';

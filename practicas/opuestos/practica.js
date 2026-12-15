@@ -8,7 +8,7 @@ import { fmt, campoEntero } from '../_comun/enteros.js';
 import { crearRecta } from '../_comun/recta-enteros.js';
 import {
   RECTA, rectaPara, generarOpuesto, opuestoDe, errorOpuesto, generarDistancia, errorDistancia,
-  generarOpuestoYAbsoluto, errorHueco, generarDistancias, aMarcar, mayorDe, errorMarcar, marcarBien,
+  generarOpuestoYAbsoluto, pideDoble, errorHueco, generarDistancias, aMarcar, mayorDe, errorMarcar, marcarBien,
 } from './logica.js';
 import { TX, NO_SE_HACERLO, explicaOpuesto, explicaDistancia, explicaDoble, explicaDistancias } from './textos.js';
 
@@ -112,29 +112,28 @@ function montarDistancia(contenedor, item, api) {
 
 // ─── Ejercicio 3: opuesto y valor absoluto ─────────────────────────────────────────
 
-const enunciadoDoble = (item, { tt }) =>
-  `<p class="instruccion">${tt(TX.ej3.opuestoDe)(item.n)} □</p><p class="instruccion">${tt(TX.ej3.absolutoDe)(item.n)} □</p>`;
+// Una sola pregunta por ítem (tarea 283): el opuesto o el valor absoluto (`pide`); al responder se
+// enseñan los dos, para compararlos.
+const textoDoble = (item, tt) => (pideDoble(item) === 'opuesto' ? tt(TX.ej3.opuestoDe)(item.n) : tt(TX.ej3.absolutoDe)(item.n));
+
+const enunciadoDoble = (item, { tt }) => `<p class="instruccion">${textoDoble(item, tt)} □</p>`;
 
 function montarDoble(contenedor, item, api) {
   const { tt } = api;
+  const hueco = pideDoble(item);
   contenedor.innerHTML = `
-    <div class="hueco-fila"><span>${tt(TX.ej3.opuestoDe)(item.n)}</span><div id="campo-opuesto"></div></div>
-    <div class="hueco-fila"><span>${tt(TX.ej3.absolutoDe)(item.n)}</span><div id="campo-absoluto"></div></div>
+    <div class="hueco-fila"><span>${textoDoble(item, tt)}</span><div id="campo"></div></div>
     <button type="button" class="comprobar" id="comprobar" disabled>${api.t.comprobar}</button>`;
   const boton = contenedor.querySelector('#comprobar');
-  const actualizar = () => { boton.disabled = api.respondido() || opuesto.valor() === null || absoluto.valor() === null; };
-  const opuesto = campoEntero(contenedor.querySelector('#campo-opuesto'), { nombre: tt(TX.ej3.hueco), alEnviar: () => comprobar() });
-  const absoluto = campoEntero(contenedor.querySelector('#campo-absoluto'), { nombre: tt(TX.ej3.hueco), alEnviar: () => comprobar() });
-  contenedor.addEventListener('input', actualizar);
-  contenedor.addEventListener('click', actualizar);
+  const campo = campoEntero(contenedor.querySelector('#campo'), { nombre: tt(TX.ej3.hueco), boton, alEnviar: () => comprobar() });
   boton.addEventListener('click', comprobar);
   function comprobar() {
-    const o = opuesto.valor(), a = absoluto.valor();
-    if (api.respondido() || o === null || a === null) return;
-    opuesto.bloquear(); absoluto.bloquear();
+    const v = campo.valor();
+    if (api.respondido() || v === null) return;
+    campo.bloquear();
     boton.hidden = true;
-    const eo = errorHueco(item, 'opuesto', o), ea = errorHueco(item, 'absoluto', a);
-    const acierto = !eo && !ea;
+    const error = errorHueco(item, hueco, v);
+    const acierto = !error;
     if (!acierto) {
       const zona = document.createElement('div');
       contenedor.append(zona);
@@ -145,16 +144,16 @@ function montarDoble(contenedor, item, api) {
     }
     api.responder({
       acierto,
-      error: eo ?? ea ?? undefined,
-      respuesta: `${fmt(o)}; ${fmt(a)}`,
+      error: error ?? undefined,
+      respuesta: fmt(v),
       html: ({ tt }) => {
         const bien = tt(TX.ej3.bien)(item.n);
         if (acierto) return bien;
         const frases = [];
-        if (eo === 'opuesto-del-opuesto') frases.push(tt(TX.ej3.delOpuesto)(item.n));
-        else if (eo === 'sin-cambiar-el-signo') frases.push(tt(TX.ej3.sinCambiar)(item.n));
-        if (ea === 'valor-absoluto-negativo') frases.push(tt(TX.ej3.negativo));
-        else if (ea === 'absoluto-como-opuesto') frases.push(tt(TX.ej3.comoOpuesto)(item.n));
+        if (error === 'opuesto-del-opuesto') frases.push(tt(TX.ej3.delOpuesto)(item.n));
+        else if (error === 'sin-cambiar-el-signo') frases.push(tt(TX.ej3.sinCambiar)(item.n));
+        else if (error === 'valor-absoluto-negativo') frases.push(tt(TX.ej3.negativo));
+        else if (error === 'absoluto-como-opuesto') frases.push(tt(TX.ej3.comoOpuesto)(item.n));
         return `${frases.join('. ')}${frases.length ? '. ' : ''}${tt(TX.ej3.explica)(item.n)}. ${bien}`;
       },
       espera: 3000,

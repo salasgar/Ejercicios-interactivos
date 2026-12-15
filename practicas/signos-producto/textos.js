@@ -16,7 +16,7 @@ export const TX = {
     bien: { es: '¿Cuál está bien escrito?', en: 'Which one is written correctly?' },
   },
   detalles: {
-    multiplica: { es: 'Elige el signo del producto y calcula', en: 'Choose the sign of the product and work it out' },
+    multiplica: { es: 'El signo del producto y el resultado', en: 'The sign of the product and the result' },
     divide: { es: 'Divide con la regla de los signos', en: 'Divide using the rule of signs' },
     falta: { es: 'Halla el número que falta en el producto', en: 'Find the missing number in the product' },
     mezcla: { es: 'No apliques la regla del producto a una suma', en: 'Do not use the product rule on a sum' },
@@ -28,12 +28,12 @@ export const TX = {
         <p>Mira este patrón: cada vez que el primer factor baja una unidad, el resultado sube 2.</p>
         <p><strong>3 · (−2) = −6</strong><br><strong>2 · (−2) = −4</strong><br><strong>1 · (−2) = −2</strong><br><strong>0 · (−2) = 0</strong><br><strong>(−1) · (−2) = 2</strong></p>
         <p>Por eso: signos <strong>iguales</strong> dan <strong>+</strong>; signos <strong>distintos</strong> dan <strong>${MENOS}</strong>.</p>
-        <p>Primero eliges el signo del resultado y después escribes el valor.</p>`,
+        <p>Piensa primero el signo del resultado y después escribe el valor.</p>`,
       en: `<h2>How it works</h2>
         <p>Look at this pattern: each time the first factor goes down by one, the result goes up by 2.</p>
         <p><strong>3 · (−2) = −6</strong><br><strong>2 · (−2) = −4</strong><br><strong>1 · (−2) = −2</strong><br><strong>0 · (−2) = 0</strong><br><strong>(−1) · (−2) = 2</strong></p>
         <p>So: <strong>same</strong> signs give <strong>+</strong>; <strong>different</strong> signs give <strong>${MENOS}</strong>.</p>
-        <p>First you choose the sign of the result, then you write the value.</p>`,
+        <p>Think of the sign of the result first, then write the value.</p>`,
     },
     divide: {
       es: `<h2>Cómo se hace</h2>
@@ -55,11 +55,11 @@ export const TX = {
       es: `<h2>Cómo se hace</h2>
         <p>La regla de los signos es solo para el <strong>producto</strong>. En una suma o una resta no vale:</p>
         <p>(−3) · (−5) = 15, pero −3 − 5 = −8.<br>(−3) · 5 = −15, pero −3 + 5 = 2.</p>
-        <p>Primero decide qué es la cuenta y después calcula.</p>`,
+        <p>Fíjate primero en qué es la cuenta y después calcula.</p>`,
       en: `<h2>How it works</h2>
         <p>The rule of signs is only for the <strong>product</strong>. It does not work in an addition or a subtraction:</p>
         <p>(−3) · (−5) = 15, but −3 − 5 = −8.<br>(−3) · 5 = −15, but −3 + 5 = 2.</p>
-        <p>First decide what the calculation is, then work it out.</p>`,
+        <p>First look at what the calculation is, then work it out.</p>`,
     },
     bien: {
       es: `<h2>Cómo se hace</h2>
@@ -73,12 +73,11 @@ export const TX = {
     },
   },
   enunciado: {
-    multiplica: { es: '¿Qué signo tiene el producto?', en: 'What is the sign of the product?' },
-    multiplica2: { es: 'Ahora escribe el producto.', en: 'Now write the product.' },
+    // Una sola pregunta por ítem (tarea 283): el resultado; el signo, o si es suma o producto, es el camino.
+    multiplica: { es: 'Calcula. Piensa primero el signo.', en: 'Work it out. Think of the sign first.' },
     divide: { es: 'Divide. Si no se puede, pulsa el botón.', en: 'Divide. If it is not possible, press the button.' },
     falta: { es: 'Escribe el número que falta (□).', en: 'Write the missing number (□).' },
-    mezcla: { es: '¿Qué es esta cuenta?', en: 'What is this calculation?' },
-    mezcla2: { es: 'Ahora calcula.', en: 'Now work it out.' },
+    mezcla: { es: 'Calcula. Fíjate antes: ¿es una suma o un producto?', en: 'Work it out. Look first: is it a sum or a product?' },
     bien: { es: '¿Cuál de estos productos está bien escrito?', en: 'Which of these products is written correctly?' },
   },
   resultado: { es: 'Resultado', en: 'Result' },
@@ -201,12 +200,9 @@ export function explicaFalta(item, { tt }) {
 
 /** Ejercicio 4: qué es la cuenta y su valor. */
 export function explicaMezcla(item, { tt }) {
-  // La respuesta tiene dos partes, como el ejercicio: la opción que se elige y el resultado.
+  // Desde la tarea 283 el ítem pide solo el resultado; qué es la cuenta es el primer paso de la explicación.
   const buena = cuenta(`${item.texto} = ${fmt(item.valor)}`);
-  const final = opcion => respuesta(tt, tt({
-    es: `«${opcion.es}» y el resultado ${cuenta(fmt(item.valor))}`,
-    en: `“${opcion.en}” and the result ${cuenta(fmt(item.valor))}`,
-  }));
+  const final = () => respuesta(tt, cuenta(fmt(item.valor)));
   if (item.producto) {
     return `${pasos([
       tt({ es: 'Hay un punto ·: es un producto, y se usa la regla de los signos.', en: 'There is a dot ·: it is a product, so use the rule of signs.' }),

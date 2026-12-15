@@ -224,9 +224,7 @@ test('ningún texto del alumno, en los dos idiomas, lleva ×, guion como signo, 
     }
     for (const item of generar(L.generarTerminos, 6).slice(0, 600)) {
       revisar(T.agrupa.orden(item.terminos), `${idioma} agrupa orden`);
-      revisar(T.agrupa.mal(item.terminos), `${idioma} agrupa mal`);
       revisar(T.agrupa.explica(item.terminos, item.pareja), `${idioma} agrupa explica`);
-      revisar(T.agrupa.sumaMal('pos', 13) + T.agrupa.sumaMal('neg', -19), `${idioma} agrupa suma`);
     }
     for (const item of generar(L.generarProblema, 7).slice(0, 600)) {
       revisar(T.problema.enunciado(item), `${idioma} problema`);

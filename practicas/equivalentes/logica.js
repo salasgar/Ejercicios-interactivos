@@ -207,9 +207,11 @@ export function evaluarEquipos(item, asignacion) {
 // ─── Ejercicio 4: común denominador ─────────────────────────────────────────────────
 
 /**
- * { ejercicio: 4, a, b, mcm, ea, eb }
+ * { ejercicio: 4, a, b, mcm, ea, eb, pide }
  * Denominadores de 2 a 12, distintos, con m.c.m. ≤ 60; en la mitad de los ítems ninguno es múltiplo
  * del otro. `ea` y `eb` son las equivalentes con denominador el m.c.m.
+ * `pide` (tarea 283, una sola pregunta por ítem): 'mcm' (el denominador común) o 'numeradores' (las
+ * dos fracciones con el m.c.m., que se da), al azar.
  */
 export function generarComun(rng) {
   for (;;) {
@@ -223,9 +225,13 @@ export function generarComun(rng) {
     if (!irreducible(n1, d1) || !irreducible(n2, d2)) continue;
     const a = par(n1, d1), b = par(n2, d2);
     if (esParejaReservada(a, b)) continue;
-    return { ejercicio: 4, a, b, mcm: m, ea: par(n1 * (m / d1), m), eb: par(n2 * (m / d2), m) };
+    const pide = rng.azar() < 0.5 ? 'mcm' : 'numeradores';
+    return { ejercicio: 4, a, b, mcm: m, ea: par(n1 * (m / d1), m), eb: par(n2 * (m / d2), m), pide };
   }
 }
+
+/** Qué pregunta un ítem del ejercicio 4 (un ítem guardado de antes de la tarea 283 no lleva `pide`: el m.c.m.). */
+export const pideComun = item => (item.pide === 'numeradores' ? 'numeradores' : 'mcm');
 
 /** Error típico del denominador común escrito (null si es el m.c.m.). */
 export function errorMcm(item, valor) {

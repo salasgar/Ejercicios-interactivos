@@ -23,7 +23,12 @@ import { agregar, notasDeTarea, asignacionesAMapa, claveDocumento, listaDeSiempr
 import { T } from '../practicas/_comun/textos.js';
 
 // La semana 2 de la U2 de la plantilla: 6 ★ y 4 de 7 a elegir (10 que cuentan) → versión breve de 5.
-const SEMANA2 = tareaPorId(2);
+// Desde la tarea 283 la versión breve aparta los ejercicios de varios pasos (`VARIOS_PASOS`): para probar
+// el reparto de la 281 tal cual, los de la plantilla que lo son se cambian aquí por otros de un paso.
+const DE_UN_PASO = { 'arbol/1': ['semaforo', 1], 'arbol/2': ['semaforo', 2], 'divisiones/1': ['semaforo', 4], 'factorizaciones/2': ['recta', 1] };
+const deUnPaso = lista => lista.map(([s, n]) => DE_UN_PASO[`${s}/${n}`] ?? [s, n]);
+const PLANTILLA2 = tareaPorId(2);
+const SEMANA2 = { ...PLANTILLA2, estrella: deUnPaso(PLANTILLA2.estrella), elegir: deUnPaso(PLANTILLA2.elegir) };
 const T90 = { ...SEMANA2, id: 90, hasta: '2026-10-29' };
 const hecho = (dia = diaDeFecha('2026-10-28')) => ({ terminado: true, dia, aciertos: 10, fallos: 0, puntos: 10, objetivo: 10 });
 const aMedias = puntos => ({ terminado: false, dia: 0, aciertos: puntos, fallos: 1, puntos, objetivo: 10 });
@@ -142,8 +147,8 @@ test('erroresTareas: el campo «breve» se valida (de la tarea, sin repetir, ent
   assert.match(con([['criba', 2]]).join(' '), /al menos 2/);
   assert.match(con('criba').join(' '), /tiene que ser una lista/);
   // La configuración de un profesor lo conserva al leerla y al guardarla.
-  const config = { unidades: [], tareas: [{ ...T90, breve: [['criba', 2], ['arbol', 1]] }] };
-  assert.deepEqual(configDeJSON(configAJSON(config)).tareas[0].breve, [['criba', 2], ['arbol', 1]]);
+  const config = { unidades: [], tareas: [{ ...T90, breve: [['criba', 2], ['semaforo', 1]] }] };
+  assert.deepEqual(configDeJSON(configAJSON(config)).tareas[0].breve, [['criba', 2], ['semaforo', 1]]);
 });
 
 test('nube: leerAsignacionRest trae la marca (breve, plazos) solo si está; un documento antiguo, lo de siempre', () => {

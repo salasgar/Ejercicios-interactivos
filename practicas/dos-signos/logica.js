@@ -116,7 +116,9 @@ export function generarQuita(rng) {
       && lista.some(t => t.signo === '-')
       && lista.some(t => t.interno === '+')
       && lista.some(t => t.interno === '-');
-    if (buena) return { tipo: 'quita', terminos: lista, valor, texto: textoConParentesis(lista), reescrita: textoSinParentesis(lista.map(t => t.signo), lista) };
+    // `pide` (tarea 283, una sola pregunta por ítem): 'signos' (quitar los paréntesis) o 'valor' (calcular), al azar.
+    const pide = rng.azar() < 0.5 ? 'signos' : 'valor';
+    if (buena) return { tipo: 'quita', terminos: lista, valor, texto: textoConParentesis(lista), reescrita: textoSinParentesis(lista.map(t => t.signo), lista), pide };
   }
 }
 
@@ -145,6 +147,25 @@ export function errorDeTermino(t) {
   if (t.op === '-' && t.interno === '-') return 'restar-negativo';
   if (t.op === '+' && t.interno === '-') return 'sumar-negativo';
   return 'signo-cambiado';
+}
+
+/** Qué pregunta un ítem del ejercicio 3 (uno guardado de antes de la tarea 283 no lleva `pide`: los signos). */
+export const pideQuita = item => (item.pide === 'valor' ? 'valor' : 'signos');
+
+/**
+ * El error de un resultado equivocado en el ejercicio 3 cuando se pide solo el valor: el de un
+ * término mal reescrito si con él sale ese valor (el primero que lo explique), el signo cambiado o
+ * 'otro-error'.
+ */
+export function errorDeValorQuita(item, respuesta) {
+  const buenos = item.terminos.map(t => t.signo);
+  for (let i = 0; i < item.terminos.length; i++) {
+    const t = item.terminos[i];
+    if (i === 0 || t.interno !== '-') continue;
+    const otros = buenos.map((s, k) => (k === i ? (s === '+' ? '-' : '+') : s));
+    if (valorConSignos(item, otros) === respuesta) return errorDeTermino(t);
+  }
+  return respuesta === -item.valor ? 'signo-cambiado' : ERROR_OTRO;
 }
 
 /** El valor que da la reescritura del alumno. */

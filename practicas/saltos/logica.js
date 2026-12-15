@@ -212,7 +212,11 @@ export const CONTEXTOS = {
   temperatura: { min: -20, max: 35, inicio: [-10, 15], mueve: [1, 12], paso: 1 },
 };
 
-/** Ítem: { contexto, terminos, opciones, correcta, frases, frase }. Tres o cuatro movimientos tras el inicio. */
+/**
+ * Ítem: { contexto, terminos, opciones, correcta, frases, frase, pide }. Tres o cuatro movimientos tras el inicio.
+ * `pide` (tarea 283, una sola pregunta por ítem): 'cuenta' (elegir la cuenta) o 'frase' (elegir la frase de
+ * respuesta), al azar.
+ */
 export function generarProblema(rng) {
   // El contexto se elige una vez: si se eligiera en cada reintento, los que rechazan más (el buzo) saldrían menos.
   const contexto = rng.elegir(Object.keys(CONTEXTOS));
@@ -244,9 +248,13 @@ export function generarProblema(rng) {
       frases: frases.map(f => f.valor),
       frase: frases.findIndex(f => f.buena),
       erroresFrase: frases.map(f => f.error ?? null),
+      pide: rng.azar() < 0.5 ? 'cuenta' : 'frase',
     };
   }
 }
+
+/** Qué pregunta un ítem del ejercicio 5 (uno guardado de antes de la tarea 283 no lleva `pide`: la cuenta). */
+export const pideProblema = item => (item.pide === 'frase' ? 'frase' : 'cuenta');
 
 /** Sanidad de un ítem de ejercicio 5: el valor, calculado con el evaluador de la base. */
 export const valorEvaluado = terminos => evaluar(textoDe(terminos));

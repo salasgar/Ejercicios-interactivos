@@ -2,9 +2,9 @@
 // Unidad 3, Integers. La lógica pura está en `logica.js` y los textos (cada uno con sus números)
 // en `textos.js`.
 //
-// Los ejercicios 2-5 se hacen por etapas (escribir un número, elegir la cuenta, prever el signo):
-// `flujo` las encadena y, al primer fallo, entrega el ítem como fallado con la explicación
-// completa; si todas salen bien, es un acierto. Mismo mecanismo que `saltos` (tarea 83), copiado
+// Los ejercicios 2-5 se hacen con `flujo` (escribir un número o elegir la cuenta): al fallo, entrega
+// el ítem como fallado con la explicación completa. Desde la tarea 283 cada ítem tiene una sola etapa
+// (regla 10: una sola pregunta por ítem); el 5 pide la cuenta o el resultado, al azar. Mismo mecanismo que `saltos` (tarea 83), copiado
 // porque cada práctica es de su tarea.
 
 import { arrancar } from '../_comun/base.js';
@@ -154,24 +154,19 @@ function montarCuenta(contenedor, item, api) {
   const T = txt(api.idioma).cuenta;
   contenedor.innerHTML = enunciadoCuenta(item, api);
   const explica = idioma => txt(idioma).cuenta.explica(item);
-  flujo(contenedor, api, [
-    eleccion({
+  // Una sola pregunta (tarea 283): la cuenta o el resultado, según `pide`.
+  const etapa = L.pideCuenta(item) === 'cuenta'
+    ? eleccion({
       pregunta: `<p class="instruccion">${T.qCuenta}</p>`, clase: 'elecciones nombres',
       opciones: item.opciones.map((o, n) => ({ valor: n, html: `<span class="cuenta">${o.texto}</span>` })),
       buena: item.solucion,
       falla: valor => fallo(explica, item.opciones[valor].error, item.opciones[valor].texto),
-    }),
-    eleccion({
-      pregunta: `<p class="instruccion">${T.qSigno}</p>`, clase: 'si-no',
-      opciones: [{ valor: 'positivo', html: T.positivo }, { valor: 'negativo', html: T.negativo }],
-      buena: item.signo,
-      falla: valor => fallo(explica, 'signo-cambiado', valor),
-    }),
-    numero(api, {
+    })
+    : numero(api, {
       pregunta: `<p class="instruccion">${T.qResultado}</p>`, nombre: T.qResultado, buena: item.r,
-      falla: valor => fallo(explica, valor === -item.r ? 'signo-cambiado' : null, fmt(valor)),
-    }),
-  ], ({ idioma }) => explica(idioma));
+      falla: valor => fallo(explica, L.errorResultadoCuenta(item, valor), fmt(valor)),
+    });
+  flujo(contenedor, api, [etapa], ({ idioma }) => explica(idioma));
 }
 
 arrancar({

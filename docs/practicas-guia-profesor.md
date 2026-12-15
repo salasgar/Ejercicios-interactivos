@@ -125,7 +125,10 @@ había entrado, en media hora como mucho).
 («Tareas» → «Editar»), entre 2 y la mitad de los que cuentan. Si no marcas ninguno, los primeros
 obligatorios hasta la mitad (con 6 ★ y 4 a elegir, los 5 primeros ★). Se puede cambiar aunque la
 tarea ya haya empezado. Conviene elegir uno por cada destreza de la semana, el más básico, y evitar
-los de leer o escribir mucho.
+los de leer o escribir mucho. Nunca lleva un ejercicio que pida varias respuestas por pregunta (árbol de
+factores, jerarquía paso a paso, «Caza el error» en columnas…: la lista `VARIOS_PASOS` de
+`practicas/_comun/tareas.js`, tarea 283): sin marcar nada, se los salta si hay otros, y el editor no deja
+marcarlos.
 
 **En los resultados**: su nota lleva «(b)» (versión breve) o «(plazo …)» (plazo propio). El
 informe de cada noche y las notas que se pasan a Classroom usan también su versión. El código de

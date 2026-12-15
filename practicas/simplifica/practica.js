@@ -8,7 +8,7 @@ import { aTexto, fraccion, htmlCuenta, htmlFraccion } from '../_comun/fracciones
 import {
   BOTONES, generarPasos, fraccionDe, evaluarPaso, avisoNoDivide, evaluarIrreducible, avisoTodavia, explicarPasos,
   generarIrreducibles, irreduciblesDe, errorIrreducibles, explicarIrreducibles,
-  generarDeUnaVez, evaluarDeUnaVez, respuestaDeUnaVez, explicarDeUnaVez,
+  generarDeUnaVez, pideVez, evaluarDeUnaVez, respuestaDeUnaVez, explicarDeUnaVez,
   explicaPasos, explicaIrreducibles, explicaDeUnaVez,
 } from './logica.js';
 import { TX } from './textos.js';
@@ -133,39 +133,43 @@ function montarIrred(contenedor, item, api) {
 }
 
 // ─── Ejercicio 3: de una vez ───────────────────────────────────────────────────
-// El alumno escribe el m.c.d. y la fracción irreducible (el signo menos, con un botón; el
-// numerador y el denominador, en dos campos). Solo es acierto si las dos cosas están bien.
+// Una sola pregunta por ítem (tarea 283): o el m.c.d. (`pide: 'mcd'`) o la fracción irreducible (el
+// signo menos, con un botón; el numerador y el denominador, en dos campos). El feedback cuenta las dos.
+
+const instruccionVez = (item, tt) => tt(pideVez(item) === 'mcd' ? TX.vez.instruccion_mcd : TX.vez.instruccion_fraccion);
 
 const enunciadoVez = (item, { tt }) => `
-    <p class="instruccion">${tt(TX.vez.instruccion)}</p>
+    <p class="instruccion">${instruccionVez(item, tt)}</p>
     <div class="operacion">${htmlFraccion(fraccionDe(item))}</div>`;
 
 function montarVez(contenedor, item, api) {
   const { tt } = api;
+  const conMcd = pideVez(item) === 'mcd';
   contenedor.innerHTML = `
-    <p class="instruccion">${tt(TX.vez.instruccion)}</p>
+    <p class="instruccion">${instruccionVez(item, tt)}</p>
     <div class="operacion">${htmlFraccion(fraccionDe(item))}</div>
-    <div class="respuesta-vez">
-      <div class="respuesta-vez__mcd"><span>${tt(TX.vez.etiqueta_mcd)} =</span><span id="mcd"></span></div>
-      <div class="respuesta-vez__fraccion">
+    <div class="respuesta-vez">${conMcd
+    ? `<div class="respuesta-vez__mcd"><span>${tt(TX.vez.etiqueta_mcd)} =</span><span id="mcd"></span></div>`
+    : `<div class="respuesta-vez__fraccion">
         <button type="button" class="signo-menos" id="signo" aria-pressed="false" aria-label="${tt(TX.vez.nombre_signo)}">−</button>
         <span class="frac"><span id="num"></span><span id="den"></span></span>
-      </div>
+      </div>`}
     </div>
     <button type="button" class="comprobar" id="comprobar">${api.t.comprobar}</button>`;
   const boton = contenedor.querySelector('#comprobar');
   const signo = contenedor.querySelector('#signo');
-  const campoMcd = campoNumero(contenedor.querySelector('#mcd'), { nombre: tt(TX.vez.nombre_mcd), cifras: 3, idioma: api.idioma });
-  const campoNum = campoNumero(contenedor.querySelector('#num'), { nombre: tt(TX.vez.nombre_num), cifras: 3, idioma: api.idioma });
-  const campoDen = campoNumero(contenedor.querySelector('#den'), { nombre: tt(TX.vez.nombre_den), cifras: 3, idioma: api.idioma });
-  const campos = [campoMcd, campoNum, campoDen];
+  const campo = (id, nombre) => campoNumero(contenedor.querySelector(id), { nombre: tt(nombre), cifras: 3, idioma: api.idioma });
+  const campoMcd = conMcd ? campo('#mcd', TX.vez.nombre_mcd) : null;
+  const campoNum = conMcd ? null : campo('#num', TX.vez.nombre_num);
+  const campoDen = conMcd ? null : campo('#den', TX.vez.nombre_den);
+  const campos = [campoMcd, campoNum, campoDen].filter(Boolean);
   let negativo = false;
 
-  const respuesta = () => ({ mcd: campoMcd.valor(), num: campoNum.valor(), den: campoDen.valor(), negativo });
-  const completa = () => campos.every(c => c.valor() !== null) && campoDen.valor() > 0;
+  const respuesta = () => (conMcd ? { mcd: campoMcd.valor() } : { num: campoNum.valor(), den: campoDen.valor(), negativo });
+  const completa = () => campos.every(c => c.valor() !== null) && (conMcd || campoDen.valor() > 0);
   const actualizar = () => { boton.disabled = !completa(); };
   campos.forEach(c => c.elemento.addEventListener('input', actualizar));
-  signo.addEventListener('click', () => {
+  signo?.addEventListener('click', () => {
     if (api.respondido()) return;
     negativo = !negativo;
     signo.setAttribute('aria-pressed', String(negativo));
@@ -178,10 +182,10 @@ function montarVez(contenedor, item, api) {
     const mia = respuesta();
     const r = evaluarDeUnaVez(item, mia);
     campos.forEach(c => c.bloquear());
-    signo.disabled = true;
+    if (signo) signo.disabled = true;
     boton.hidden = true;
-    campoMcd.elemento.classList.add(r.mcdOk ? 'respuesta--bien' : 'respuesta--mal');
-    [campoNum, campoDen].forEach(c => c.elemento.classList.add(r.fraccionOk ? 'respuesta--bien' : 'respuesta--mal'));
+    if (conMcd) campoMcd.elemento.classList.add(r.mcdOk ? 'respuesta--bien' : 'respuesta--mal');
+    else [campoNum, campoDen].forEach(c => c.elemento.classList.add(r.fraccionOk ? 'respuesta--bien' : 'respuesta--mal'));
     api.responder({
       acierto: r.acierto,
       html: ({ idioma }) => explicarDeUnaVez(item, r.error, mia, idioma),

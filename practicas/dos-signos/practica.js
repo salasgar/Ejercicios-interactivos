@@ -2,18 +2,19 @@
 // llamada a `arrancar`. La lógica está en `logica.js`, pura y probada en
 // `tests/practicas-dos-signos.test.js`; los textos, en `textos.js`.
 //
-// Los ejercicios 1-3 tienen dos pasos (elegir el signo; calcular) y UNA sola llamada a
-// `api.responder`: si falla el primer paso, el ítem termina ahí con su explicación.
+// Una sola pregunta por ítem (tarea 283, regla 10): el 1 y el 2 piden el resultado (el signo que
+// queda es el camino y lo cuenta el feedback); el 3, los signos al quitar los paréntesis o el
+// resultado, al azar (`pide`).
 // «Comprobar» se oculta al responder (T58) y las opciones se corrigen con los cuatro estados.
 
 import { arrancar } from '../_comun/base.js';
 import { elecciones } from '../_comun/piezas.js';
 import { fmt, campoEntero } from '../_comun/enteros.js';
-import { TX, feedbackSigno, feedbackUnSigno, feedbackNegativo, feedbackValorNegativo, feedbackQuita, feedbackValorQuita, feedbackBien, explicaUnSigno, explicaNegativo, explicaQuita, explicaBien } from './textos.js';
+import { TX, feedbackUnSigno, feedbackNegativo, feedbackValorNegativo, feedbackQuita, feedbackValorQuita, feedbackBien, explicaUnSigno, explicaNegativo, explicaQuita, explicaBien } from './textos.js';
 import {
   generarUnSigno, generarNegativo, generarQuita, generarBienEscrita,
-  SIGNOS_OPCION, ver, errorDeSigno, errorDeValor, errorDeNegativo, errorDeValorNegativo,
-  esReescrituraCorrecta, primerFallo, errorDeTermino, textoSinParentesis, ERROR_OTRO,
+  ver, errorDeValor, errorDeValorNegativo, pideQuita, errorDeValorQuita,
+  esReescrituraCorrecta, primerFallo, errorDeTermino, textoSinParentesis,
 } from './logica.js';
 
 const cuenta = html => `<span class="cuenta">${html}</span>`;
@@ -36,74 +37,55 @@ function pedirResultado(zona, api, alComprobar) {
 
 // ─── Ejercicio 1: un solo signo ────────────────────────────────────────────────
 
-const enunciadoUnSigno = (item, { tt }) => `<p class="instruccion">${tt(TX.enunciado.unsigno)}</p><div class="operacion">${item.texto}</div>`;
+const enunciadoUnSigno = (item, { tt }) => `<p class="instruccion">${tt(TX.enunciado.unsigno)}</p><div class="operacion">${item.texto} = □</div>`;
 
 function montarUnSigno(contenedor, item, api) {
-  const { tt } = api;
   contenedor.innerHTML = `${enunciadoUnSigno(item, api)}<div id="zona"></div>`;
-  const zona = contenedor.querySelector('#zona');
-  const botones = elecciones(zona, {
-    clase: 'si-no',
-    opciones: SIGNOS_OPCION.map(s => ({ valor: s, html: cuenta(ver(s)) })),
-    alElegir(s) {
-      if (api.respondido()) return;
-      botones.marcar([item.signo], s);
-      if (s !== item.signo) {
-        return api.responder({ acierto: false, html: ctx => feedbackSigno(item, ctx), error: errorDeSigno(item), respuesta: ver(s) });
-      }
-      // El hueco del resultado no enseña la respuesta: en `−(−9)` el signo es el resultado.
-      const queda = item.solo ? `${item.texto} = □` : `${item.texto} = ${item.a} ${ver(item.signo)} ${item.b} = □`;
-      zona.insertAdjacentHTML('beforeend', `<p class="instruccion">${tt(TX.enunciado.unsigno2)}</p><div class="operacion">${queda}</div>`);
-      pedirResultado(zona, api, valor => {
-        const acierto = valor === item.valor;
-        api.responder({
-          acierto,
-          html: ctx => feedbackUnSigno(item, ctx, acierto),
-          error: acierto ? undefined : errorDeValor(item, valor),
-          respuesta: fmt(valor),
-        });
-      });
-    },
+  pedirResultado(contenedor.querySelector('#zona'), api, valor => {
+    const acierto = valor === item.valor;
+    api.responder({
+      acierto,
+      html: ctx => feedbackUnSigno(item, ctx, acierto),
+      error: acierto ? undefined : errorDeValor(item, valor),
+      respuesta: fmt(valor),
+    });
   });
 }
 
 // ─── Ejercicio 2: sumar o restar un negativo ───────────────────────────────────
 
-const enunciadoNegativo = (item, { tt }) => `<p class="instruccion">${tt(TX.enunciado.negativo)}</p><div class="operacion">${item.texto}</div>`;
+const enunciadoNegativo = (item, { tt }) => `<p class="instruccion">${tt(TX.enunciado.negativo)}</p><div class="operacion">${item.texto} = □</div>`;
 
 function montarNegativo(contenedor, item, api) {
-  const { tt } = api;
   contenedor.innerHTML = `${enunciadoNegativo(item, api)}<div id="zona"></div>`;
-  const zona = contenedor.querySelector('#zona');
-  const reescrita = s => `${fmt(item.a)} ${ver(s)} ${item.b}`;
-  const botones = elecciones(zona, {
-    clase: 'si-no',
-    opciones: SIGNOS_OPCION.map(s => ({ valor: s, html: cuenta(reescrita(s)) })),
-    alElegir(s) {
-      if (api.respondido()) return;
-      botones.marcar([item.signo], s);
-      if (s !== item.signo) {
-        return api.responder({ acierto: false, html: ctx => feedbackNegativo(item, ctx), error: errorDeNegativo(item), respuesta: reescrita(s) });
-      }
-      zona.insertAdjacentHTML('beforeend', `<p class="instruccion">${tt(TX.enunciado.negativo2)}</p><div class="operacion">${item.reescrita} = □</div>`);
-      pedirResultado(zona, api, valor => {
-        const acierto = valor === item.valor;
-        api.responder({
-          acierto,
-          html: ctx => feedbackValorNegativo(item, ctx, acierto),
-          error: acierto ? undefined : errorDeValorNegativo(item, valor),
-          respuesta: fmt(valor),
-        });
-      });
-    },
+  pedirResultado(contenedor.querySelector('#zona'), api, valor => {
+    const acierto = valor === item.valor;
+    api.responder({
+      acierto,
+      // Al fallar, la regla con los números del ítem (sumar un negativo es restar…).
+      html: ctx => (acierto ? feedbackValorNegativo(item, ctx, true) : feedbackNegativo(item, ctx)),
+      error: acierto ? undefined : errorDeValorNegativo(item, valor),
+      respuesta: fmt(valor),
+    });
   });
 }
 
-// ─── Ejercicio 3: quita los paréntesis y calcula ───────────────────────────────
+// ─── Ejercicio 3: quita los paréntesis o calcula ───────────────────────────────
 
-const enunciadoQuita = (item, { tt }) => `<p class="instruccion">${tt(TX.enunciado.quita)}</p><div class="operacion operacion--larga">${item.texto}</div>`;
+const enunciadoQuita = (item, { tt }) => (pideQuita(item) === 'valor'
+  ? `<p class="instruccion">${tt(TX.enunciado.quita_valor)}</p><div class="operacion operacion--larga">${item.texto} = □</div>`
+  : `<p class="instruccion">${tt(TX.enunciado.quita)}</p><div class="operacion operacion--larga">${item.texto}</div>`);
 
 function montarQuita(contenedor, item, api) {
+  if (pideQuita(item) === 'valor') {
+    contenedor.innerHTML = `${enunciadoQuita(item, api)}<div id="zona"></div>`;
+    pedirResultado(contenedor.querySelector('#zona'), api, valor => {
+      const acierto = valor === item.valor;
+      const error = acierto ? undefined : errorDeValorQuita(item, valor);
+      api.responder({ acierto, html: ctx => feedbackValorQuita(item, ctx, acierto, error), error, respuesta: fmt(valor), espera: 2000 });
+    });
+    return;
+  }
   const { tt } = api;
   contenedor.innerHTML = `
     ${enunciadoQuita(item, api)}
@@ -113,7 +95,7 @@ function montarQuita(contenedor, item, api) {
         <span class="quita-mag">${t.mag}</span>
       </div>`).join('')}</div>
     <div class="operacion operacion--larga" id="vista"></div>
-    <div id="zona"><button type="button" class="comprobar" id="comprobar-signos">${tt(TX.comprobar_signos)}</button></div>`;
+    <div id="zona"><button type="button" class="comprobar" id="comprobar-signos">${api.t.comprobar}</button></div>`;
   const signos = item.terminos.map(() => '+');
   const botones = [...contenedor.querySelectorAll('.quita-signo')];
   const vista = contenedor.querySelector('#vista');
@@ -124,7 +106,6 @@ function montarQuita(contenedor, item, api) {
   botones.forEach((b, i) => b.addEventListener('click', () => { if (!api.respondido()) { signos[i] = signos[i] === '+' ? '-' : '+'; pintar(); } }));
   pintar();
 
-  const zona = contenedor.querySelector('#zona');
   contenedor.querySelector('#comprobar-signos').addEventListener('click', ev => {
     if (api.respondido()) return;
     const mios = [...signos];
@@ -143,17 +124,7 @@ function montarQuita(contenedor, item, api) {
         espera: 2500,
       });
     }
-    zona.insertAdjacentHTML('beforeend', `<p class="instruccion">${tt(TX.enunciado.quita2)}</p>`);
-    pedirResultado(zona, api, valor => {
-      const acierto = valor === item.valor;
-      api.responder({
-        acierto,
-        html: ctx => feedbackValorQuita(item, ctx, acierto),
-        error: acierto ? undefined : (valor === -item.valor ? 'signo-cambiado' : ERROR_OTRO),
-        respuesta: fmt(valor),
-        espera: 2000,
-      });
-    });
+    api.responder({ acierto: true, html: ctx => feedbackValorQuita(item, ctx, true), espera: 2000 });
   });
 }
 

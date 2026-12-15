@@ -68,7 +68,13 @@ test('simplifica · ejercicio 3: la explicación lleva el m.c.d. y la irreducibl
         assert.ok(html.includes(`${n} : ${item.mcd} = ${n / item.mcd}`) && html.includes(`${d} : ${item.mcd} = ${d / item.mcd}`));
         assert.ok(html.includes(htmlFact(mcdFact(factorizar(n), factorizar(d)))), 'los primos comunes');
       }
-      assert.ok(plano(html).trim().endsWith('.') && html.includes(`${idioma === 'es' ? 'La respuesta es' : 'The answer is'} ${nombre} = ${item.mcd} y`.replace(' y', idioma === 'es' ? ' y' : ' and')), 'la respuesta al final');
+      // Tarea 283: la respuesta es lo que pide el ítem, el m.c.d. o la irreducible.
+      const resp = idioma === 'es' ? 'La respuesta es' : 'The answer is';
+      if (L.pideVez(item) === 'mcd') assert.ok(plano(html).trim().endsWith(`${resp} ${nombre} = ${item.mcd}.`), 'la respuesta al final');
+      else {
+        const sinEspacios = plano(html).replace(/\s/g, '');
+        assert.ok(sinEspacios.includes(resp.replace(/\s/g, '')) && sinEspacios.endsWith(`${plano(compacta(L.irreducibleDe(item)))}.`.replace(/\s/g, '')), 'la respuesta al final');
+      }
       if (item.mcd === 1) assert.ok(!html.includes(`${compacta(fraccion(item.num, item.den))} = ${compacta(fraccion(item.num, item.den))}`), 'sin «7/20 = 7/20»');
       assert.equal(L.evaluarDeUnaVez(item, { mcd: item.mcd, num: Math.abs(L.irreducibleDe(item).num), den: L.irreducibleDe(item).den, negativo: L.irreducibleDe(item).num < 0 }).acierto, true);
     }

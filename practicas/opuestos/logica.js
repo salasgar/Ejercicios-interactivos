@@ -49,10 +49,17 @@ export function errorDistancia(item, respuesta) {
 
 // ─── Ejercicio 3: opuesto y valor absoluto ─────────────────────────────────────────
 
-/** Ítem: { n } de 1 a 20 en valor absoluto, mitad positivos y mitad negativos. */
+/**
+ * Ítem: { n, pide } con n de 1 a 20 en valor absoluto, mitad positivos y mitad negativos. `pide`
+ * (tarea 283, una sola pregunta por ítem): 'opuesto' o 'absoluto', al azar. Al responder se enseñan
+ * los dos, que es lo que se quiere comparar.
+ */
 export function generarOpuestoYAbsoluto(rng) {
-  return { n: rng.entero(1, 20) * (rng.azar() < 0.5 ? -1 : 1) };
+  return { n: rng.entero(1, 20) * (rng.azar() < 0.5 ? -1 : 1), pide: rng.azar() < 0.5 ? 'opuesto' : 'absoluto' };
 }
+
+/** Qué pregunta un ítem del ejercicio 3 (uno guardado de antes de la tarea 283 no lleva `pide`: el opuesto). */
+export const pideDoble = item => (item.pide === 'absoluto' ? 'absoluto' : 'opuesto');
 
 /** Errores de cada hueco ('opuesto' o 'absoluto'), o null si está bien. */
 export function errorHueco(item, hueco, respuesta) {

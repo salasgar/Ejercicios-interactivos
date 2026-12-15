@@ -335,14 +335,58 @@ export const minimoBreve = tarea => Math.min(2, ejerciciosQueCuentan(tarea), tar
 
 const clavePar = ([slug, n]) => `${slug}/${n}`;
 
+// --- Ejercicios de varios pasos (tarea 283, regla 10 de PU2) ---------------------------
+//
+// Juan Luis, 11-12-2026: «una sola pregunta por respuesta»; para el alumno de la versión
+// breve, nunca dos preguntas en un mismo ítem. Esta lista lleva los ejercicios en los que
+// un ítem pide más de una respuesta: los que se quedan así porque la destreza ES el
+// procedimiento (jerarquía paso a paso, árbol de factores…) y los que todavía no se han
+// arreglado (otras unidades, «Caza el error» a la espera de que Juan Luis los revise).
+// La versión breve no los coge (`breveDeTarea` los aparta del reparto por defecto y
+// `erroresTareas` rechaza un `breve` declarado que lleve uno). Quien quite la segunda
+// pregunta de uno, lo quita de aquí. El porqué de cada uno, en
+// reparto-practicas-u2/salidas/283-una-pregunta-por-respuesta/REPASO.md.
+export const VARIOS_PASOS = [
+  // Se quedan: la destreza es el procedimiento en pasos.
+  ['jerarquia-enteros', 2], ['jerarquia-enteros', 3], ['jerarquia-enteros', 4], // jerarquía paso a paso
+  ['parentesis-enteros', 4], // de dentro afuera, paréntesis a paréntesis
+  ['coloca-enteros', 1], ['coloca-enteros', 2], ['coloca-enteros', 3], // buscar todas las colocaciones
+  ['simplifica', 1], // simplificar paso a paso hasta la irreducible
+  ['suma-resta', 2], // distinto denominador: m.c.m., equivalentes y resultado
+  ['combinadas-fracciones', 2], // combinadas línea a línea
+  ['coloca-fracciones', 1], ['coloca-fracciones', 2],
+  ['coloca-decimales', 1], ['coloca-decimales', 2],
+  // «Caza el error» con dos preguntas (dónde y qué error): Juan Luis tiene que revisarlos (10-12).
+  ['errores3', 1], ['errores4', 1], ['suma-resta', 5], ['combinadas-fracciones', 3],
+  ['errores5', 1], ['errores7', 1], ['errores8', 1],
+  // Por arreglar en otras unidades (fichas propuestas en la ENTREGA de la 283).
+  ['multiplica-divide-decimales', 7], // precio por unidad y después cuál es más barato
+  ['transposicion', 3], ['transposicion', 5], // el paso y después la solución
+  ['exponente', 3], ['raiz', 1], ['mental', 1], ['mental', 2], ['distributiva', 1], ['distributiva', 3],
+  ['propiedades', 3], // unidad 1
+  ['arbol', 2], ['criba', 3], ['baldosas', 3], ['venn', 2], ['venn', 4], ['factorizaciones', 2],
+  ['fichas-de-pablo', 5], ['fichas-de-pablo', 7], // unidad 2
+  ['ortografia-tildes', 1], // la sílaba tónica y después aguda, llana o esdrújula
+  // Se quedan (unidades 1 y 2): la destreza es el procedimiento en pasos.
+  ['jerarquia', 1], ['jerarquia', 2], ['jerarquia', 3], ['propiedades', 1], ['parentesis', 1], ['parentesis', 2], ['parentesis', 3],
+  ['arbol', 1], ['divisiones', 1],
+  // «Caza el error» de las unidades 1 y 2, a la espera de la revisión de Juan Luis.
+  ['errores1', 2], ['errores', 2],
+];
+
+const CLAVES_VARIOS_PASOS = new Set(VARIOS_PASOS.map(clavePar));
+/** ¿Pide más de una respuesta por ítem el ejercicio n de esa práctica? (lista `VARIOS_PASOS`). */
+export const esDeVariosPasos = (slug, n) => CLAVES_VARIOS_PASOS.has(clavePar([slug, n]));
+
 /**
  * Los ejercicios de la versión breve de una tarea: los de su campo `breve` si lo
  * lleva y, si no, el reparto por defecto: los primeros `topeBreve` de los ★ (y,
- * si no hay bastantes ★, los primeros de elegir). `evitar(slug, n)` (opcional,
- * para la tarea 283) aparta del reparto por defecto los ejercicios que no
- * convienen; solo se cogen si no hay otros con los que llegar al número.
+ * si no hay bastantes ★, los primeros de elegir). `evitar(slug, n)` aparta del
+ * reparto por defecto los ejercicios que no convienen (por defecto, los de
+ * `VARIOS_PASOS`, tarea 283); solo se cogen si no hay otros con los que llegar
+ * al número.
  */
-export function breveDeTarea(tarea, { evitar = null } = {}) {
+export function breveDeTarea(tarea, { evitar = esDeVariosPasos } = {}) {
   if (Array.isArray(tarea.breve) && tarea.breve.length) return tarea.breve.map(([slug, n]) => [slug, n]);
   const candidatos = [...tarea.estrella, ...tarea.elegir];
   const k = Math.min(topeBreve(tarea), candidatos.length);
@@ -397,6 +441,7 @@ function erroresBreve(t, nombre) {
     const clave = clavePar(par);
     if (!deLaTarea.has(clave)) errores.push(`${nombre}: ${clave} está en «breve» y no es ni ★ ni de elegir`);
     if (vistos.has(clave)) errores.push(`${nombre}: ${clave} está repetido en «breve»`);
+    if (esDeVariosPasos(...par)) errores.push(`${nombre}: ${clave} pide varias respuestas por pregunta y no puede ir en «breve»`);
     vistos.add(clave);
   }
   if (t.breve.length > topeBreve(t)) errores.push(`${nombre}: la versión breve lleva como mucho ${topeBreve(t)} ejercicios (la mitad de los que cuentan)`);

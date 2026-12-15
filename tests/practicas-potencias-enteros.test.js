@@ -53,12 +53,11 @@ test('ej. 1: hay ceros y −1 en torno a uno de cada cinco ítems; salen pares e
   assert.ok(impares >= 0.3 && impares <= 0.7, `impares = ${impares}`);
 });
 
-test('ej. 1: errorProducto distingue contar mal, signo cambiado y cuenta mal hecha', () => {
+test('ej. 1: errorProducto distingue el signo cambiado de la cuenta mal hecha (una sola respuesta, tarea 283)', () => {
   const item = { factores: [-2, 3, -1, -5] };
   assert.equal(producto(item), -30);
-  assert.equal(errorProducto(item, [0, 2], -30), 'cuenta-mal-los-negativos');
-  assert.equal(errorProducto(item, [0, 2, 3], 30), 'signo-cambiado');
-  assert.equal(errorProducto(item, [0, 2, 3], -25), 'producto-mal-calculado');
+  assert.equal(errorProducto(item, 30), 'signo-cambiado');
+  assert.equal(errorProducto(item, -25), 'producto-mal-calculado');
 });
 
 // --- Ejercicio 2 -----------------------------------------------------------------------
@@ -218,8 +217,7 @@ test('ej. 4: aciertos y errores de √', () => {
 
 test('todos los identificadores de error tienen el formato que acepta el registro de fallos', () => {
   const ids = [
-    'cuenta-mal-los-negativos', 'signo-cambiado', 'producto-mal-calculado', 'otro-error-potencia',
-    'base-equivocada', 'otro-error-base', 'solo-un-signo', 'raiz-no-existe', 'raiz-negativa', 'raiz-mal-calculada',
+    'signo-cambiado', 'producto-mal-calculado', 'otro-error-potencia', 'otro-error-base', 'solo-un-signo', 'raiz-no-existe', 'raiz-negativa', 'raiz-mal-calculada',
     'raiz-de-negativo-negativa', 'raiz-de-negativo-positiva',
     ...generarN(generarRaiz).flatMap(i => (i.falsas ?? []).map(f => f.error)),
   ];

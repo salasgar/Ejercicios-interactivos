@@ -91,7 +91,6 @@ export const TX = {
   enunciado: {
     multiplica: { es: 'Multiplica y escribe la fracción irreducible.', en: 'Multiply and write the fraction in its simplest form.' },
     inversa: { es: 'Escribe la inversa.', en: 'Write the reciprocal.' },
-    inversa2: { es: 'Ahora comprueba: ¿cuánto da la fracción por su inversa?', en: 'Now check it: what is the fraction times its reciprocal?' },
     divide: { es: 'Divide y escribe la fracción irreducible.', en: 'Divide and write the fraction in its simplest form.' },
     potencia: { es: 'Calcula y escribe la fracción irreducible.', en: 'Work it out and write the fraction in its simplest form.' },
   },
@@ -221,16 +220,13 @@ export function feedbackInversa(item, { tt }, error) {
   return `${aviso ? `${tt(aviso)} ` : ''}${frase}`;
 }
 
-/** Ejercicio 3, segundo paso (el producto con su inversa). */
-export function feedbackProductoInversa(item, { tt }, error) {
+/** Ejercicio 3: la comprobación, el producto con su inversa (desde la tarea 283 no se pregunta: se enseña). */
+export function feedbackProductoInversa(item, { tt }) {
   const f = F(item.f), inv = F(item.valor);
   const bruto = f.multiplicar(inv);
   const buena = cuenta(f, '·', inv, '=', bruto.mismaForma(fraccion(1, 1)) ? 1 : bruto, ...(bruto.mismaForma(fraccion(1, 1)) ? [] : ['=', 1]));
   const resto = tt({ es: 'Una fracción por su inversa siempre da 1.', en: 'A fraction times its reciprocal is always 1.' });
-  const aviso = error === 'suma-en-vez-de-multiplicar'
-    ? `${tt({ es: 'Aquí se multiplica, no se suma. ', en: 'Here you multiply, not add. ' })}`
-    : '';
-  return `${aviso}${buena}. ${resto}`;
+  return `${buena}. ${resto}`;
 }
 
 /** Ejercicio 4. */

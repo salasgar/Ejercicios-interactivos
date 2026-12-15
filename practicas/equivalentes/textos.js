@@ -170,28 +170,28 @@ export const TX = {
 
   ej4: {
     nombre: { es: 'Común denominador', en: 'Common denominator' },
-    detalle: { es: 'Busca el m.c.m. y escribe las dos fracciones equivalentes', en: 'Find the LCM and write the two equivalent fractions' },
+    detalle: { es: 'Busca el m.c.m. o escribe las dos fracciones equivalentes', en: 'Find the LCM or write the two equivalent fractions' },
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Para que dos fracciones tengan el mismo denominador, buscamos el <strong>m.c.m.</strong> (el menor múltiplo común) de los dos denominadores.
         Después ampliamos cada fracción hasta ese denominador.</p>
         <p>Ejemplo: ${h(3, 4)} y ${h(1, 10)}. El m.c.m. de 4 y 10 es 20. ${c('4 · 5 = 20')} y ${c('10 · 2 = 20')}, así que
         ${h(3, 4)} = ${h(15, 20)} y ${h(1, 10)} = ${h(2, 20)}.</p>
-        <p>Hay dos pasos: primero el denominador común, después los numeradores.</p>`,
+        <p>Son dos pasos: el denominador común y los numeradores. En cada pregunta te pido uno de los dos.</p>`,
       en: `<h2>How it works</h2>
         <p>To give two fractions the same denominator, find the <strong>LCM</strong> (lowest common multiple) of the two denominators.
         Then enlarge each fraction to that denominator.</p>
         <p>Example: ${h(3, 4)} and ${h(1, 10)}. The LCM of 4 and 10 is 20. ${c('4 · 5 = 20')} and ${c('10 · 2 = 20')}, so
         ${h(3, 4)} = ${h(15, 20)} and ${h(1, 10)} = ${h(2, 20)}.</p>
-        <p>There are two steps: first the common denominator, then the numerators.</p>`,
+        <p>There are two steps: the common denominator and the numerators. Each question asks for one of them.</p>`,
     },
     paso1: {
-      es: 'Paso 1: escribe el <strong>menor</strong> denominador común (el m.c.m. de los denominadores).',
-      en: 'Step 1: write the <strong>smallest</strong> common denominator (the LCM of the denominators).',
+      es: 'Escribe el <strong>menor</strong> denominador común (el m.c.m. de los denominadores).',
+      en: 'Write the <strong>smallest</strong> common denominator (the LCM of the denominators).',
     },
     paso2: {
-      es: item => `Paso 2: pon las dos fracciones con denominador ${item.mcm}. Escribe los numeradores.`,
-      en: item => `Step 2: write both fractions with denominator ${item.mcm}. Write the numerators.`,
+      es: item => `El m.c.m. de ${item.a.den} y ${item.b.den} es ${item.mcm}. Pon las dos fracciones con denominador ${item.mcm}: escribe los numeradores.`,
+      en: item => `The LCM of ${item.a.den} and ${item.b.den} is ${item.mcm}. Write both fractions with denominator ${item.mcm}: write the numerators.`,
     },
     correcto: {
       es: item => `Correcto: el m.c.m. de ${item.a.den} y ${item.b.den} es ${item.mcm}, y ${c(`${item.a.den} · ${item.mcm / item.a.den} = ${item.mcm}`)}, ${c(`${item.b.den} · ${item.mcm / item.b.den} = ${item.mcm}`)}: ${hf(item.a)} = ${hf(item.ea)} y ${hf(item.b)} = ${hf(item.eb)}.`,
@@ -320,8 +320,8 @@ export function explicaComun(item, { idioma }) {
       : `${hf(x)}: ${c(`${item.mcm} : ${x.den} = ${k}`)}, so top and bottom times ${k}: ${hf(x)} = ${hf(e)}.`;
   };
   const lista = [paso1, amplia(item.a, item.ea), amplia(item.b, item.eb)];
-  const resp = es
-    ? `La respuesta es ${c(item.mcm)}, con ${hf(item.ea)} y ${hf(item.eb)}.`
-    : `The answer is ${c(item.mcm)}, with ${hf(item.ea)} and ${hf(item.eb)}.`;
+  const resp = item.pide === 'numeradores'
+    ? (es ? `La respuesta es ${hf(item.ea)} y ${hf(item.eb)}.` : `The answer is ${hf(item.ea)} and ${hf(item.eb)}.`)
+    : (es ? `La respuesta es ${c(item.mcm)}.` : `The answer is ${c(item.mcm)}.`);
   return `${pasos(lista)}${resp}`;
 }

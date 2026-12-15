@@ -10,7 +10,7 @@
 // Cada contexto lleva su cota creíble; el test comprueba los 3000 ítems de cada ejercicio. Los distractores
 // salen de errores típicos con nombre (los de `_comun/enteros.js` y los propios de abajo).
 
-import { fmt, fmtPar, ERRORES_TIPICOS } from '../_comun/enteros.js';
+import { fmt, fmtPar, ERRORES_TIPICOS, evaluar } from '../_comun/enteros.js';
 
 /**
  * Cota de cada contexto: `min`–`max` (valores que puede tomar), `maxVar` (cuánto puede cambiar de una vez),
@@ -226,11 +226,31 @@ function cociente(rng) {
   }
 }
 
-/** Un tercio de los ítems es un problema de producto o cociente (U3-3C-21). */
+/**
+ * Un tercio de los ítems es un problema de producto o cociente (U3-3C-21). `pide` (tarea 283, una sola
+ * pregunta por ítem): 'cuenta' (elegir la cuenta) o 'resultado' (calcularlo), al azar.
+ */
 export function generarCuenta(rng) {
   const q = rng.azar();
   const base = q < 2 / 3 ? cadena(rng) : q < 0.9 ? producto(rng) : cociente(rng);
-  return { ...base, signo: base.r > 0 ? 'positivo' : 'negativo' };
+  return { ...base, signo: base.r > 0 ? 'positivo' : 'negativo', pide: rng.azar() < 0.5 ? 'cuenta' : 'resultado' };
+}
+
+/** Qué pregunta un ítem del ejercicio 5 (uno guardado de antes de la tarea 283 no lleva `pide`: la cuenta). */
+export const pideCuenta = item => (item.pide === 'resultado' ? 'resultado' : 'cuenta');
+
+/**
+ * El error de un resultado equivocado en el ejercicio 5: el de la cuenta equivocada que da ese valor
+ * (la de la opción con error), el signo cambiado o null.
+ */
+export function errorResultadoCuenta(item, valor) {
+  for (const o of item.opciones) {
+    if (o.error === null) continue;
+    let v = null;
+    try { v = evaluar(o.texto); } catch { v = null; }
+    if (v === valor) return o.error;
+  }
+  return valor === -item.r ? 'signo-cambiado' : null;
 }
 
 /** Clave para que la base no repita el ítem anterior. */

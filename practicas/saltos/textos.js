@@ -99,17 +99,17 @@ const ES = {
       <p>Toca en la recta la marca donde llegas y pulsa «Comprobar». Si no sabes dónde llegas, cuenta los saltos: con <strong>+</strong> subes y con <strong>−</strong> bajas.</p>`,
     `<h2>Cómo se hace</h2>
       <p>Antes de calcular, piensa: ¿el resultado será positivo o negativo? Por ejemplo, en <strong>−17 + 12</strong> el número que más pesa es el −17 (17 es mayor que 12) y es negativo: el resultado será <strong>negativo</strong>.</p>
-      <p>Primero eliges el signo y después calculas: <strong>−17 + 12 = −5</strong>.</p>`,
+      <p>Piensa primero el signo y después calcula: <strong>−17 + 12 = −5</strong>.</p>`,
     `<h2>Cómo se hace</h2>
       <p>En una cuenta con varios números se va de <strong>izquierda a derecha</strong>: <strong>2 − 4 + 3</strong> es primero 2 − 4 = −2, y después −2 + 3 = <strong>1</strong>.</p>
-      <p>A veces la cuenta viene con palabras («estoy en el −3, subo 8 y bajo 2»): primero la escribes (<strong>−3 + 8 − 2</strong>) y después la calculas.</p>`,
+      <p>A veces la cuenta viene con palabras («estoy en el −3, subo 8 y bajo 2»): entonces eliges cómo se escribe, <strong>−3 + 8 − 2</strong>.</p>`,
     `<h2>Cómo se hace</h2>
       <p>En <strong>−6 + 5 − 4 + 8 − 9</strong>, cada número lleva el signo que tiene delante. Reparte los números: los positivos (5 y 8) por un lado y los negativos (−6, −4 y −9) por otro.</p>
       <p>Positivos: 5 + 8 = 13. Negativos: −6 − 4 − 9 = −19. Y ahora <strong>13 − 19 = −6</strong>.</p>
       <p>Si aparece un número y su opuesto (como 7 y −7), suman 0: se pueden tachar.</p>`,
     `<h2>Cómo se hace</h2>
       <p>Un buceador está en el nivel −12 m (el 0 es la superficie), sube 5 m y baja 8 m. La cuenta es <strong>−12 + 5 − 8</strong>: lo que sube es +, lo que baja es −. Sale <strong>−15</strong>: está a 15 m por debajo de la superficie.</p>
-      <p>En cada problema eliges la cuenta, la calculas y eliges la frase de respuesta.</p>`,
+      <p>En cada problema te pido una de dos cosas: la cuenta o la frase de respuesta (para elegirla, haz la cuenta).</p>`,
   ],
   // ─── Ejercicio 1 ───
   salto: {
@@ -118,8 +118,7 @@ const ES = {
   },
   // ─── Ejercicio 2 ───
   signo: {
-    orden: '<p class="instruccion">Antes de calcular: ¿saldrá positivo o negativo?</p>',
-    calcula: '<p class="instruccion">Ahora calcula el resultado.</p>',
+    orden: '<p class="instruccion">Calcula. Antes, piensa si saldrá positivo o negativo.</p>',
     positivo: 'Positivo', negativo: 'Negativo',
     razon(terminos) {
       const [x, y] = terminos;
@@ -134,7 +133,6 @@ const ES = {
     ordenNumeros: '<p class="instruccion">Calcula de izquierda a derecha.</p>',
     ordenPalabras: item => `<p class="instruccion instruccion--enunciado">Estás en el <strong>${fmt(item.terminos[0])}</strong> de la recta numérica. ${mayuscula(lista(item.terminos.slice(1).map(t => `${t > 0 ? 'subes' : 'bajas'} ${abs(t)}`), 'y'))}.</p>`,
     escribe: '<p class="instruccion">Elige la cuenta que corresponde.</p>',
-    calcula: '<p class="instruccion">Ahora calcula.</p>',
     pasos: terminos => pasosIzquierdaADerecha(terminos).map(p => c(`${p.cuenta} = ${fmt(p.valor)}`)).join('; '),
     derecha: (terminos, mal) => `Con ${c(textoDe(terminos))} has ido de derecha a izquierda y así sale ${fmt(mal)}. Hay que ir de izquierda a derecha.`,
     verbos: verbos.es,
@@ -142,23 +140,18 @@ const ES = {
   },
   // ─── Ejercicio 4 ───
   agrupa: {
-    orden: terminos => `<p class="instruccion">Cada número lleva el signo que tiene delante. Toca un número para repartirlo: una vez, a los positivos; otra vez, a los negativos.</p><div class="operacion">${textoDe(terminos)}</div>`,
-    porRepartir: 'Por repartir', positivos: 'Positivos', negativos: 'Negativos',
-    reparto: 'Comprobar el reparto', sumas: '<p class="instruccion">Suma cada grupo y después junta los dos resultados.</p>',
-    sumaPos: 'Los positivos suman', sumaNeg: 'Los negativos suman', resultado: 'Resultado',
-    mal: terminos => `Los positivos son ${c(positivosDe(terminos).map(fmt).join(', '))} y los negativos son ${c(negativosDe(terminos).map(fmt).join(', '))}: cada número va con el signo que tiene delante.`,
+    orden: terminos => `<p class="instruccion">Calcula. Cada número lleva el signo que tiene delante: suma los positivos, suma los negativos y junta los dos resultados.</p><div class="operacion">${textoDe(terminos)} = □</div>`,
+    resultado: 'Resultado',
     explica: (terminos, pareja) => {
       const p = positivosDe(terminos), n = negativosDe(terminos), sp = valorDe(p), sn = valorDe(n);
       return `Positivos: ${c(`${textoDe(p)} = ${fmt(sp)}`)}. Negativos: ${c(`${textoDe(n)} = ${fmt(sn)}`)}. Juntos: ${c(`${textoDe([sp, sn])} = ${fmt(sp + sn)}`)}.${pareja ? ` Además, ${pareja} y −${pareja} son opuestos: suman 0 y se pueden tachar.` : ''}`;
     },
-    sumaMal: (tipo, bueno) => (tipo === 'pos' ? `Los positivos se suman: la suma buena es ${fmt(bueno)}.` : `Los negativos se suman y la suma sigue siendo negativa: la suma buena es ${fmt(bueno)}.`),
   },
   // ─── Ejercicio 5 ───
   problema: {
     enunciado: item => `<p class="instruccion instruccion--enunciado">${enunciadoProblema('es', item)}</p>`,
     cuenta: '<p class="instruccion">Elige la cuenta que corresponde.</p>',
-    calcula: '<p class="instruccion">Calcula el resultado.</p>',
-    frase: '<p class="instruccion">Elige la frase de respuesta.</p>',
+    frase: '<p class="instruccion">Elige la frase de respuesta (haz la cuenta para saberlo).</p>',
     fin: (contexto, v) => CONTEXTO.es[contexto].fin(v),
     verbos: verbos.es,
     cuentaBuena: terminos => `La cuenta es ${c(`${textoDe(terminos)} = ${fmt(valorDe(terminos))}`)}.`,
@@ -177,25 +170,24 @@ const EN = {
       <p>Tap the mark where you land on the number line and press “Check”. If you are not sure, count the jumps: <strong>+</strong> goes up and <strong>−</strong> goes down.</p>`,
     `<h2>How it works</h2>
       <p>Before you work it out, think: will the answer be positive or negative? For example, in <strong>−17 + 12</strong> the number that weighs more is −17 (17 is greater than 12) and it is negative: the answer will be <strong>negative</strong>.</p>
-      <p>First you choose the sign and then you calculate: <strong>−17 + 12 = −5</strong>.</p>`,
+      <p>Think of the sign first and then work it out: <strong>−17 + 12 = −5</strong>.</p>`,
     `<h2>How it works</h2>
       <p>In a sum with several numbers you work <strong>from left to right</strong>: <strong>2 − 4 + 3</strong> is first 2 − 4 = −2, and then −2 + 3 = <strong>1</strong>.</p>
-      <p>Sometimes the sum comes in words (“I am at −3, I go up 8 and I go down 2”): first you write it (<strong>−3 + 8 − 2</strong>) and then you work it out.</p>`,
+      <p>Sometimes the sum comes in words (“I am at −3, I go up 8 and I go down 2”): then you choose how it is written, <strong>−3 + 8 − 2</strong>.</p>`,
     `<h2>How it works</h2>
       <p>In <strong>−6 + 5 − 4 + 8 − 9</strong>, each number keeps the sign in front of it. Sort the numbers: the positive ones (5 and 8) on one side and the negative ones (−6, −4 and −9) on the other.</p>
       <p>Positives: 5 + 8 = 13. Negatives: −6 − 4 − 9 = −19. And now <strong>13 − 19 = −6</strong>.</p>
       <p>If a number and its opposite appear (like 7 and −7), they make 0: you can cross them out.</p>`,
     `<h2>How it works</h2>
       <p>A diver is at level −12 m (0 is the surface), goes up 5 m and goes down 8 m. The sum is <strong>−12 + 5 − 8</strong>: going up is +, going down is −. The answer is <strong>−15</strong>: the diver is 15 m below the surface.</p>
-      <p>In each problem you choose the sum, work it out and choose the answer sentence.</p>`,
+      <p>Each problem asks for one of two things: the sum or the answer sentence (to choose it, work out the sum).</p>`,
   ],
   salto: {
     orden: ([x, y]) => `<p class="instruccion">You start at <strong>${fmt(x)}</strong> and go ${y < 0 ? 'down' : 'up'} <strong>${abs(y)}</strong>. Tap where you land on the number line.</p>`,
     explica: (terminos, error) => `${error ? `${AVISO_ERROR.en[error]} ` : ''}${camino('en', terminos)}`,
   },
   signo: {
-    orden: '<p class="instruccion">Before you work it out: will it be positive or negative?</p>',
-    calcula: '<p class="instruccion">Now work out the answer.</p>',
+    orden: '<p class="instruccion">Work it out. First think: will it be positive or negative?</p>',
     positivo: 'Positive', negativo: 'Negative',
     razon(terminos) {
       const [x, y] = terminos;
@@ -209,29 +201,23 @@ const EN = {
     ordenNumeros: '<p class="instruccion">Work it out from left to right.</p>',
     ordenPalabras: item => `<p class="instruccion instruccion--enunciado">You are at <strong>${fmt(item.terminos[0])}</strong> on the number line. ${mayuscula(lista(item.terminos.slice(1).map(t => `you go ${t > 0 ? 'up' : 'down'} ${abs(t)}`), 'and'))}.</p>`,
     escribe: '<p class="instruccion">Choose the sum that matches.</p>',
-    calcula: '<p class="instruccion">Now work it out.</p>',
     pasos: terminos => pasosIzquierdaADerecha(terminos).map(p => c(`${p.cuenta} = ${fmt(p.valor)}`)).join('; '),
     derecha: (terminos, mal) => `With ${c(textoDe(terminos))} you went from right to left and got ${fmt(mal)}. You have to go from left to right.`,
     verbos: verbos.en,
     cuentaBuena: terminos => `The sum is ${c(textoDe(terminos))}.`,
   },
   agrupa: {
-    orden: terminos => `<p class="instruccion">Each number keeps the sign in front of it. Tap a number to sort it: once for the positives, twice for the negatives.</p><div class="operacion">${textoDe(terminos)}</div>`,
-    porRepartir: 'To sort', positivos: 'Positives', negativos: 'Negatives',
-    reparto: 'Check the sorting', sumas: '<p class="instruccion">Add each group and then put the two answers together.</p>',
-    sumaPos: 'The positives add up to', sumaNeg: 'The negatives add up to', resultado: 'Answer',
-    mal: terminos => `The positives are ${c(positivosDe(terminos).map(fmt).join(', '))} and the negatives are ${c(negativosDe(terminos).map(fmt).join(', '))}: each number keeps the sign in front of it.`,
+    orden: terminos => `<p class="instruccion">Work it out. Each number keeps the sign in front of it: add the positives, add the negatives and put the two answers together.</p><div class="operacion">${textoDe(terminos)} = □</div>`,
+    resultado: 'Answer',
     explica: (terminos, pareja) => {
       const p = positivosDe(terminos), n = negativosDe(terminos), sp = valorDe(p), sn = valorDe(n);
       return `Positives: ${c(`${textoDe(p)} = ${fmt(sp)}`)}. Negatives: ${c(`${textoDe(n)} = ${fmt(sn)}`)}. Together: ${c(`${textoDe([sp, sn])} = ${fmt(sp + sn)}`)}.${pareja ? ` Also, ${pareja} and −${pareja} are opposites: they make 0 and you can cross them out.` : ''}`;
     },
-    sumaMal: (tipo, bueno) => (tipo === 'pos' ? `The positives are added: the right sum is ${fmt(bueno)}.` : `The negatives are added and the sum is still negative: the right sum is ${fmt(bueno)}.`),
   },
   problema: {
     enunciado: item => `<p class="instruccion instruccion--enunciado">${enunciadoProblema('en', item)}</p>`,
     cuenta: '<p class="instruccion">Choose the sum that matches.</p>',
-    calcula: '<p class="instruccion">Work out the answer.</p>',
-    frase: '<p class="instruccion">Choose the answer sentence.</p>',
+    frase: '<p class="instruccion">Choose the answer sentence (work out the sum to know it).</p>',
     fin: (contexto, v) => CONTEXTO.en[contexto].fin(v),
     verbos: verbos.en,
     cuentaBuena: terminos => `The sum is ${c(`${textoDe(terminos)} = ${fmt(valorDe(terminos))}`)}.`,
@@ -299,8 +285,9 @@ export function explicaCadena(item, { idioma }) {
   const v = valorDe(item.terminos);
   const pasos = encadenados(item.terminos);
   if (item.modo === 'palabras') {
+    // Con palabras el ítem pide solo la cuenta (tarea 283); el cálculo se enseña igual.
     const total = c(`${textoDe(item.terminos)} = ${fmt(v)}`);
-    return `${REGLA[idioma].cadena}${lis([`${VERBOS[idioma].mover} ${CUENTA_ES[idioma](item.terminos)}`, pasos.join('; ')])}${RESP[idioma]} ${total}.`;
+    return `${REGLA[idioma].cadena}${lis([`${VERBOS[idioma].mover} ${CUENTA_ES[idioma](item.terminos)}`, `${pasos.join('; ')}: ${total}`])}${RESP[idioma]} ${c(textoDe(item.terminos))}.`;
   }
   return `${REGLA[idioma].cadena}${lis(pasos)}${RESP[idioma]} ${c(fmt(v))}.`;
 }
@@ -331,5 +318,7 @@ export function explicaProblema(item, { idioma }) {
   const deuda = item.contexto === 'saldo' && v < 0
     ? frase.replace(/\.$/, idioma === 'es' ? `, o sea, debes ${abs(v)} €.` : `, that is, you owe ${abs(v)} €.`)
     : frase;
+  // Una sola pregunta por ítem (tarea 283): la respuesta es la cuenta o la frase, según lo que pida.
+  if (item.pide !== 'frase') return `${regla}${lis([...lineas, deuda[0].toUpperCase() + deuda.slice(1)])}${RESP[idioma]} ${c(textoDe(item.terminos))}.`;
   return `${regla}${lis(lineas)}${RESP[idioma]}: ${deuda}`;
 }

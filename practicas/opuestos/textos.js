@@ -72,13 +72,13 @@ export const TX = {
   },
   ej3: {
     nombre: { es: 'Opuesto y valor absoluto', en: 'Opposite and absolute value' },
-    detalle: { es: 'Los dos a la vez, para un mismo número', en: 'Both at once, for the same number' },
+    detalle: { es: 'Uno u otro, para no confundirlos', en: 'One or the other, so you do not mix them up' },
     introduccion: {
       es: `<h2>Cómo se hace</h2>
-        <p>Para un mismo número, rellena los dos huecos: su <strong>opuesto</strong> y su <strong>valor absoluto</strong>.</p>
+        <p>Cada vez te pido una de las dos cosas: el <strong>opuesto</strong> o el <strong>valor absoluto</strong> de un número. Fíjate bien en cuál.</p>
         <p>Por ejemplo, de <strong>6</strong>: el opuesto es −6 y el valor absoluto es 6. De <strong>−6</strong>: el opuesto es 6 y el valor absoluto es 6.</p>`,
       en: `<h2>How it works</h2>
-        <p>For one number, fill in both blanks: its <strong>opposite</strong> and its <strong>absolute value</strong>.</p>
+        <p>Each time you are asked for one of the two: the <strong>opposite</strong> or the <strong>absolute value</strong> of a number. Look carefully at which one.</p>
         <p>For example, for <strong>6</strong>: the opposite is −6 and the absolute value is 6. For <strong>−6</strong>: the opposite is 6 and the absolute value is 6.</p>`,
     },
     opuestoDe: { es: n => `El opuesto de ${fmt(n)} es`, en: n => `The opposite of ${fmt(n)} is` },
@@ -185,10 +185,9 @@ export function explicaDoble(item, { tt }) {
     es: 'El opuesto es el número con el signo cambiado; el valor absoluto es la distancia al 0 y nunca es negativo.',
     en: 'The opposite is the number with its sign changed; the absolute value is the distance from 0 and is never negative.',
   });
-  const resp = tt({
-    es: `La respuesta es: el opuesto de ${fmt(n)} es ${fmt(-n)} y su valor absoluto es ${Math.abs(n)}.`,
-    en: `The answer is: the opposite of ${fmt(n)} is ${fmt(-n)} and its absolute value is ${Math.abs(n)}.`,
-  });
+  const resp = item.pide === 'absoluto'
+    ? tt({ es: `La respuesta es ${Math.abs(n)}: el valor absoluto de ${fmt(n)}.`, en: `The answer is ${Math.abs(n)}: the absolute value of ${fmt(n)}.` })
+    : tt({ es: `La respuesta es ${fmt(-n)}: el opuesto de ${fmt(n)}.`, en: `The answer is ${fmt(-n)}: the opposite of ${fmt(n)}.` });
   // Sin repetir la regla con otras palabras (antes: «El valor absoluto es la distancia (16); el opuesto, el punto del otro lado»).
   const d = Math.abs(n);
   const cuerpo = tt({

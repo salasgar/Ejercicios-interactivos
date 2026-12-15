@@ -43,8 +43,13 @@ números del ítem y la tarea de la semana. Lo propio de la unidad 3:
    Juan Luis del 8-10); en `parentesis-enteros` toca el paréntesis o el corchete de más adentro;
    en `errores3`, la línea del cálculo donde está el error.
 5. **Cada ejercicio empieza con «Cómo se hace»**, un ejemplo resuelto en los dos idiomas.
-6. Algunos ítems tienen **dos pasos** (elegir el signo y después escribir el valor; tocar la
-   operación y después su valor): si falla el primero, el ítem termina ahí con su explicación.
+6. **Una sola pregunta por ítem** (regla 10 de PU2, Juan Luis, 11-12-2026; tarea 283, 15-12): elegir
+   el signo, el tipo de cuenta o la base es el camino, no otra pregunta; el ítem pide el resultado y
+   la explicación cuenta el procedimiento entero. Donde las dos cosas son destreza, cada ítem pide
+   una de las dos, al azar (`pide`). Solo conservan varios pasos los que son el procedimiento
+   (`jerarquia-enteros` 2-4, `parentesis-enteros` 4, `coloca-enteros`) y el «Caza el error» de
+   `errores3` 1, a la espera de que Juan Luis lo revise: están en `VARIOS_PASOS`
+   (`practicas/_comun/tareas.js`) y la versión breve de las tareas no los coge.
 
 ## 2. Cómo lee el profesor los resultados
 
@@ -112,17 +117,17 @@ de su tarea (`reparto-practicas-u2/salidas/NN-<slug>/`).
 | Semana | `slug` | id | Tarea | Ejercicios | Cotas (sin contexto, de tamaño) |
 |---|---|---|---|---|---|
 | 1 | `termometro` | 33 | 80 | Coloca el entero (recta) · ¿Qué temperatura marca? (escalas de 1, 2 y 5) · Mayor o menor · Ordena · ¿Positivo, negativo o ninguno? | −40…40 °C en el termómetro; −15…15 al ordenar |
-| 1 | `opuestos` | 34 | 81 | El opuesto · Distancia al cero · Opuesto y valor absoluto · ¿Quiénes están a esa distancia? | −20…20 |
+| 1 | `opuestos` | 34 | 81 | El opuesto · Distancia al cero · Opuesto y valor absoluto (desde el 15-12, uno de los dos por ítem) · ¿Quiénes están a esa distancia? | −20…20 |
 | 1 | `situaciones` | 35 | 82 | ¿Qué entero es? · ¿Qué situación es? · Un paso (termómetro o recta, con la frase de respuesta) | contextos de temperatura, plantas, saldo, buceo, altitud y años, cada uno con su cota |
-| 1-2 | `saltos` | 36 | 83 | Salta en la recta · ¿Qué signo tendrá? · De izquierda a derecha · Varios términos (fichas, agrupar) · Varios movimientos (problema) | buceo −40…−1 m, ascensor −3…12, saldo −50…300 €, temperatura −20…35 °C |
-| 2 | `dos-signos` | 37 | 84 | Un solo signo · Sumar o restar un negativo · Quita los paréntesis y calcula · ¿Cuál está bien escrita? | resultado −30…30 |
-| 2 | `signos-producto` | 38 | 85 | Multiplica (intro con el patrón de U3-2C-17) · Divide (con 0 : d y d : 0) · El factor que falta · ¿Suma o producto? · ¿Cuál está bien escrito? | factores 2-12, cocientes 1-12 |
-| 3 | `potencias-enteros` | 39 | 86 | Cuenta los negativos · Potencia de base negativa · ¿Cuál es la base? ((−a)ⁿ, −aⁿ, −(−a)ⁿ) · Cuadrados y raíces (con «No existe») | \|producto\| ≤ 500, \|potencia\| ≤ 1000, cuadrados 1-144 |
+| 1-2 | `saltos` | 36 | 83 | Salta en la recta · ¿Qué signo tendrá? (desde el 15-12, el resultado) · De izquierda a derecha (con palabras, la cuenta; con números, el resultado) · Varios términos (el resultado; el reparto en positivos y negativos va en el feedback) · Varios movimientos (problema: la cuenta o la frase de respuesta) | buceo −40…−1 m, ascensor −3…12, saldo −50…300 €, temperatura −20…35 °C |
+| 2 | `dos-signos` | 37 | 84 | Un solo signo · Sumar o restar un negativo (los dos, desde el 15-12, solo el resultado) · Quita los paréntesis o calcula (uno de los dos por ítem) · ¿Cuál está bien escrita? | resultado −30…30 |
+| 2 | `signos-producto` | 38 | 85 | Multiplica (intro con el patrón de U3-2C-17; desde el 15-12, solo el resultado) · Divide (con 0 : d y d : 0) · El factor que falta · ¿Suma o producto? (solo el resultado) · ¿Cuál está bien escrito? | factores 2-12, cocientes 1-12 |
+| 3 | `potencias-enteros` | 39 | 86 | Cuenta los negativos · Potencia de base negativa · ¿Cuál es la base? ((−a)ⁿ, −aⁿ, −(−a)ⁿ, −(−aⁿ)) (los tres, desde el 15-12, solo el resultado: ni tocar los negativos, ni el signo, ni la base) · Cuadrados y raíces (con «No existe») | \|producto\| ≤ 500, \|potencia\| ≤ 1000, cuadrados 1-144 |
 | 3-4 | `jerarquia-enteros` | 40 | 87 | ¿Qué va primero? · Producto o potencia dentro de una suma · Cadenas de · y : (y el par `30 : (−5) · 2` / `30 : (−5 · 2)`) · Combinadas (sesión 13) | final ±100, pasos ±200 y nunca 0 |
 | 3-4 | `parentesis-enteros` | 41 | 88 | Quita el paréntesis · Calcula (operando dentro o quitando) · ¿Al paréntesis o al número? · De dentro afuera (corchetes) · Coloca los paréntesis (ej. 3-5, sesión 13) | todo valor ±200 |
 | 3-4 | `coloca-enteros` | 80 | 200 | Tres números (todos los resultados) · Con una potencia (base negativa al agrupar) · Con división (agrupaciones que no se pueden) | todo valor ±200 |
 | 4 | `errores3` | 42 | 89 | ¿Dónde está el error? (desde el 22-11, en columnas: el mismo cálculo hecho por 2-4 alumnos, 1-2 bien y 1-2 mal; se marca la línea mala de cada columna mala y se nombra su error) · ¿Qué error es? (distractores de otro grupo de errores) · ¿Error o no? (parejas válidas) | términos 1-9, todo ≤ 300 |
-| 4 | `variacion` | 43 | 90 | ¿Cuánto ha cambiado? (termómetro o recta) · La diferencia · El dato que falta · Antes y después de Cristo (cruza el año 0: se quita 1, regla de la hoja 4) · Del enunciado a la cuenta | temperatura de mediodía a mediodía −15…40 °C (cambio ≤ 15), plantas −5…20, saldo −50…300 €, buceo −40…−1 m; años 2700 a. C.-2026, ninguna moneda anterior al 600 a. C. |
+| 4 | `variacion` | 43 | 90 | ¿Cuánto ha cambiado? (termómetro o recta) · La diferencia · El dato que falta · Antes y después de Cristo (cruza el año 0: se quita 1, regla de la hoja 4) · Del enunciado a la cuenta (desde el 15-12, la cuenta o el resultado; ya no el signo) | temperatura de mediodía a mediodía −15…40 °C (cambio ≤ 15), plantas −5…20, saldo −50…300 €, buceo −40…−1 m; años 2700 a. C.-2026, ninguna moneda anterior al 600 a. C. |
 | toda | `leelo3` | 44 | 91 | Los enteros · Sumas, restas y productos · Potencias · Palabras y símbolos (cada ejercicio, de una semana) | temperaturas −30…45 °C; parejas de ciudades de un mismo día de invierno |
 
 **Publicadas** (a 2026-11-17): todas. `dos-signos` se publicó el 27-10 (tarea 115), tras su

@@ -49,7 +49,10 @@ test('opuestos · ejercicio 3: la explicación lleva el opuesto y el valor absol
       const html = plano(X.explicaDoble(item, ctx(idioma)));
       assert.equal(L.errorHueco(item, 'opuesto', -item.n), null);
       assert.equal(L.errorHueco(item, 'absoluto', Math.abs(item.n)), null);
-      assert.ok(html.includes(`${fmt(item.n)} es ${fmt(-item.n)} y su valor absoluto es ${Math.abs(item.n)}.`) || html.includes(`${fmt(item.n)} is ${fmt(-item.n)} and its absolute value is ${Math.abs(item.n)}.`));
+      // Tarea 283: la respuesta es la de lo que se pide (el opuesto o el valor absoluto); la explicación compara los dos.
+      if (item.pide === 'absoluto') assert.ok(html.includes(`La respuesta es ${Math.abs(item.n)}: el valor absoluto de ${fmt(item.n)}.`) || html.includes(`The answer is ${Math.abs(item.n)}: the absolute value of ${fmt(item.n)}.`), html);
+      else assert.ok(html.includes(`La respuesta es ${fmt(-item.n)}: el opuesto de ${fmt(item.n)}.`) || html.includes(`The answer is ${fmt(-item.n)}: the opposite of ${fmt(item.n)}.`), html);
+      assert.ok(html.includes(`su opuesto, ${fmt(-item.n)}`) || html.includes(`its opposite, ${fmt(-item.n)}`), 'el opuesto, también cuando se pide el valor absoluto');
       // Revisión 192: la regla no se repite con otras palabras, y la tarjeta no pasa de cinco frases.
       assert.doesNotMatch(html, /el punto del otro lado|the point on the other side/);
       assert.ok(html.split(/\. /).length <= 5, html);

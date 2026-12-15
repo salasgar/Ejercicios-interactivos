@@ -43,8 +43,8 @@ export const INTRODUCCION = [
     en: '<p>BC years are counted backwards: 500 BC (a. C.) is <strong>older</strong> than 200 BC. Between two years of the same era, subtract the bigger number minus the smaller one.</p><p><strong>Example:</strong> from 500 BC to 200 BC, 500 − 200 = 300 years went by.</p><p><strong>Careful:</strong> there was no year 0. If one date is BC (a. C.) and the other is AD (d. C.), subtract as if the BC years were negative and <strong>take 1 away</strong>: from 50 BC to 30 AD, 30 − (−50) − 1 = 79 years went by.</p>',
   },
   {
-    es: '<p>Cada problema se hace en tres pasos: elegir la <strong>cuenta</strong> que lo resuelve, <strong>prever el signo</strong> del resultado y <strong>calcular</strong>.</p><p><strong>Ejemplo:</strong> «Tenía 10 €, gasté 4 € e ingresé 2 €»: 10 − 4 + 2. Sale positivo, y es 8.</p><p>Los verbos <strong>subir, ingresar</strong> suman; <strong>bajar, gastar</strong> restan.</p>',
-    en: '<p>Each problem has three steps: choose the <strong>calculation</strong> that solves it, <strong>predict the sign</strong> of the result and <strong>work it out</strong>.</p><p><strong>Example:</strong> “I had €10, I spent €4 and I paid in €2”: 10 − 4 + 2. It is positive, and it is 8.</p><p>The verbs <strong>go up, pay in</strong> add; <strong>go down, spend</strong> subtract.</p>',
+    es: '<p>En cada problema te pido una de dos cosas: la <strong>cuenta</strong> que lo resuelve o el <strong>resultado</strong>. Para calcularlo, piensa antes si saldrá positivo o negativo.</p><p><strong>Ejemplo:</strong> «Tenía 10 €, gasté 4 € e ingresé 2 €»: 10 − 4 + 2. Sale positivo, y es 8.</p><p>Los verbos <strong>subir, ingresar</strong> suman; <strong>bajar, gastar</strong> restan.</p>',
+    en: '<p>Each problem asks for one of two things: the <strong>calculation</strong> that solves it or the <strong>result</strong>. To work it out, think first whether it will be positive or negative.</p><p><strong>Example:</strong> “I had €10, I spent €4 and I paid in €2”: 10 − 4 + 2. It is positive, and it is 8.</p><p>The verbs <strong>go up, pay in</strong> add; <strong>go down, spend</strong> subtract.</p>',
   },
 ];
 
@@ -139,10 +139,8 @@ export function txt(idioma) {
     // Ejercicio 5
     cuenta: {
       qCuenta: L(i18, '¿Qué cuenta resuelve el problema?', 'Which calculation solves the problem?'),
-      qSigno: L(i18, 'Antes de calcular: ¿el resultado será positivo o negativo?', 'Before you work it out: will the result be positive or negative?'),
-      qResultado: L(i18, 'Calcula el resultado:', 'Work out the result:'),
-      positivo: L(i18, 'Positivo', 'Positive'),
-      negativo: L(i18, 'Negativo', 'Negative'),
+      // Una sola pregunta por ítem (tarea 283): la cuenta o el resultado; el signo es el camino.
+      qResultado: L(i18, 'Calcula el resultado (piensa antes el signo):', 'Work out the result (think of the sign first):'),
       enunciado: item => {
         const { tipo, ctx } = item;
         if (tipo === 'cadena') {

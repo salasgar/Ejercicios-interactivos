@@ -24,11 +24,11 @@ test('potencias-enteros · ejercicio 1: la explicación lleva el producto', () =
       assert.ok(plano(html).includes(`= ${fmt(L.producto(item))}`), 'el resultado');
       assert.ok(html.includes(L.expresionProducto(item)), 'la cuenta');
       assert.ok(limpio(html));
-      // Revisión 192: dice qué factores se tocan (la mitad del ejercicio), también cuando hay un 0.
+      // Revisión 192: dice cuáles son los negativos, también cuando hay un 0 (desde la tarea 283 no se tocan: es el camino).
       const negativos = L.posicionesNegativas(item).map(i => item.factores[i]);
       const paso1 = plano(html.split('</li>')[0]);
-      if (negativos.length === 0) assert.ok(/no se toca ninguno|do not tap any/.test(paso1), 'ninguno que tocar');
-      else for (const f of negativos) assert.ok(paso1.includes(`(${fmt(f)})`), 'cada negativo que se toca');
+      if (negativos.length === 0) assert.ok(/No hay factores negativos|There are no negative factors/.test(paso1), 'ninguno negativo');
+      else for (const f of negativos) assert.ok(paso1.includes(`(${fmt(f)})`), 'cada negativo');
       if (idioma === 'en' && !item.factores.includes(0) && negativos.length > 0) {
         assert.ok(/odd \(impar\)|even \(par\)/.test(paso1), 'even y odd aclarados');
       }
@@ -44,11 +44,11 @@ test('potencias-enteros · ejercicio 2: la explicación lleva el valor y el sign
       assert.ok(plano(html).includes(`= ${fmt(L.valorPotencia(item))}`), 'el valor');
       assert.equal(/\b(par|even)\b/.test(plano(html)), item.exp % 2 === 0);
       assert.ok(limpio(html));
-      // Revisión 192: even y odd aclarados; la respuesta lleva el botón del signo y el valor.
+      // Revisión 192: even y odd aclarados. Tarea 283: la respuesta es el valor (el signo ya no se pregunta aparte).
       if (idioma === 'en') assert.ok(/odd \(impar\)|even \(par\)/.test(plano(html)));
       const final = plano(html).split(idioma === 'es' ? 'La respuesta es' : 'The answer is')[1];
       const v = L.valorPotencia(item);
-      assert.ok(final.includes(X.TX.ej2[v > 0 ? 'positivo' : 'negativo'][idioma]) && final.includes(fmt(v)), 'signo y valor');
+      assert.equal(final.replace(/\s/g, ''), `${fmt(v)}.`, 'el valor');
     }
   }
 });

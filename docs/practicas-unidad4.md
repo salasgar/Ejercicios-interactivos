@@ -51,9 +51,15 @@ números del ítem y la tarea de la semana. Lo propio de la unidad 4:
    operación que va primero (vale cualquiera de las que pueden ir primero sin cambiar el valor:
    regla de Juan Luis del 8-10); en `suma-resta`, `combinadas-fracciones` y `errores4`, la línea
    del cálculo donde está el error.
-6. **Cada ejercicio empieza con «Cómo se hace»**, un ejemplo resuelto en los dos idiomas, y
-   algunos ítems tienen varios pasos (el m.c.m., los numeradores y el resultado; la inversa y
-   el producto que da 1).
+6. **Cada ejercicio empieza con «Cómo se hace»**, un ejemplo resuelto en los dos idiomas.
+7. **Una sola pregunta por ítem** (regla 10 de PU2, Juan Luis, 11-12-2026; tarea 283, 15-12): desde
+   el 15-12 `equivalentes` 4 pide el m.c.m. o los numeradores, `simplifica` 3 el m.c.d. o la
+   irreducible (uno de los dos por ítem, al azar) y `multiplica-divide` 3 solo la inversa. Solo
+   conservan varios pasos los que son el procedimiento (`simplifica` 1, `suma-resta` 2 con el
+   m.c.m., las equivalentes y el resultado en una pantalla, `combinadas-fracciones` 2,
+   `coloca-fracciones` 1 y 2) y los «Caza el error» con dos preguntas (`suma-resta` 5,
+   `combinadas-fracciones` 3, `errores4` 1), a la espera de que Juan Luis los revise: están en
+   `VARIOS_PASOS` (`practicas/_comun/tareas.js`) y la versión breve de las tareas no los coge.
 
 ## 2. Cómo lee el profesor los resultados
 
@@ -66,7 +72,7 @@ falla más». **Cada fallo lleva el id de un error típico** en el campo `error`
   uno con su nombre `{ es, en }`, un ejemplo y su función (`suma-arriba-y-abajo`,
   `fraccion-de-al-reves`, `invierte-la-primera`, `eleva-solo-el-numerador`…);
 - los propios de una práctica, en su `logica.js` (`sin-simplificar` en varias,
-  `divide-en-vez-de-multiplicar` y `producto-no-es-uno` en `multiplica-divide`, los de
+  `divide-en-vez-de-multiplicar` en `multiplica-divide` (`producto-no-es-uno` ya no se da desde la tarea 283), los de
   `ERRORES_PROPIOS` de `fraccion-de`…). Como en la unidad 3, el panel no traduce todavía estos
   ids a su nombre.
 
@@ -132,12 +138,12 @@ de su tarea (`reparto-practicas-u2/salidas/NN-<slug>/`).
 | Semana | `slug` | id | Tarea | Ejercicios | Cotas |
 |---|---|---|---|---|---|
 | 1 | `que-fraccion` | 47 | 99 | Lee la figura (barra, pizza, cuadrícula) · Sombrea la fracción · De la frase a la fracción · Léela | clase 12-36, tarta 3-15 trozos, equipo 11-25, caja 6-24 |
-| 1 | `equivalentes` | 48 | 100 | El término que falta (hueco □) · ¿Son equivalentes? · Equipos (tarjetas en cajas) · Común denominador (m.c.m. y numeradores) | denominadores ≤ 60, factor 2-6 |
-| 1 | `simplifica` | 49 | 101 | Paso a paso (dividir entre 2, 3, 5 o 7) · ¿Irreducible? · De una vez (entre el m.c.d.) | términos 1-100, m.c.d. 2-25 |
+| 1 | `equivalentes` | 48 | 100 | El término que falta (hueco □) · ¿Son equivalentes? · Equipos (tarjetas en cajas) · Común denominador (desde el 15-12, el m.c.m. o, dado el m.c.m., los numeradores: uno de los dos por ítem) | denominadores ≤ 60, factor 2-6 |
+| 1 | `simplifica` | 49 | 101 | Paso a paso (dividir entre 2, 3, 5 o 7) · ¿Irreducible? · De una vez (entre el m.c.d.; desde el 15-12, el m.c.d. o la irreducible, uno de los dos por ítem) | términos 1-100, m.c.d. 2-25 |
 | 1 | `compara` | 50 | 102 | Mayor o menor · Frente a 1 y a un medio · Ordena · En la recta (de 0 a 1, de 0 a 2 y de −1 a 1) | denominadores 2-12; en la recta, 13 marcas como mucho |
 | 2 | `fraccion-de` | 51 | 103, 254 | Calcula (3/5 de 40) · Con contexto · ¿Qué fracción es? · El problema (lo que queda, el total) · Fracción del resto (c/d de lo que queda, hacia delante y hacia atrás; tarea 254, para la semana 3) | depósito de coche 20-90 L, garrafa 5-50 L, botella hasta 3 L, clase 12-36, instituto 200-3000, pizza 3-15 trozos, ahorro hasta 2000 €, bici hasta 50 km, coche hasta 1000 km; del resto, 20-200 € en múltiplos de 10, cada gasto y lo que queda ≥ 5 € (libros ≤ 80 €, regalo ≤ 60 €, cine ≤ 30 €, decoración ≤ 60 €) |
 | 2 | `suma-resta` | 52 | 104 | Mismo denominador · Distinto denominador, paso a paso · Con naturales · ¿Qué queda? · Caza el error | denominadores 2-12, m.c.m. ≤ 60 |
-| 3 | `multiplica-divide` | 53 | 105 | Multiplica (con «Simplifica antes») · La fracción de una fracción (cuadrícula) · La inversa · Divide (por la inversa o en cruz) · Potencias | términos 1-12; tableta y huerto ≤ 24 trozos, bandeja ≤ 20; potencias de base positiva hasta 9² y 5³ |
+| 3 | `multiplica-divide` | 53 | 105 | Multiplica (con «Simplifica antes») · La fracción de una fracción (cuadrícula) · La inversa (desde el 15-12 no se pregunta «fracción · inversa = 1»: lo enseña el feedback) · Divide (por la inversa o en cruz) · Potencias | términos 1-12; tableta y huerto ≤ 24 trozos, bandeja ≤ 20; potencias de base positiva hasta 9² y 5³ |
 | 3 | `combinadas-fracciones` | 54 | 106 | ¿Cuál primero? · Un paso cada vez · Caza el error (orden o cálculo) | 2-3 operaciones, denominadores 2-12, pasos ≤ 72, final con denominador ≤ 36 |
 | 3 | `coloca-fracciones` | 81 | 201 | Tres números (todos los resultados) · Con división (cuatro números) · Una sola diana | todo valor irreducible con denominador ≤ 36 y numerador −60…60; solo el primero negativo; sin agrupaciones imposibles a la vista |
 | 3 | `errores4` | 55 | 107 | ¿Bien o mal? (y el nombre del error) · La línea mala · Arréglalo | denominadores 2-8, todo número ≤ 600 |

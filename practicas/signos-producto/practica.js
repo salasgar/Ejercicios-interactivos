@@ -2,8 +2,8 @@
 // llamada a `arrancar`. La lógica está en `logica.js`, pura y probada en
 // `tests/practicas-signos-producto.test.js`; los textos, en `textos.js`.
 //
-// Los ejercicios 1 y 4 tienen dos pasos (elegir; calcular) y UNA sola llamada a `api.responder`:
-// si falla el primer paso, el ítem termina ahí. «Comprobar» se oculta al responder (T58).
+// Una sola pregunta por ítem (tarea 283, regla 10): el 1 y el 4 piden solo el resultado (el signo, o
+// si es suma o producto, es el camino y lo cuenta el feedback). «Comprobar» se oculta al responder (T58).
 
 import { arrancar } from '../_comun/base.js';
 import { elecciones } from '../_comun/piezas.js';
@@ -14,8 +14,8 @@ import {
 } from './textos.js';
 import {
   generarMultiplica, generarDivide, generarFalta, generarSumaOProducto, generarBienEscrito,
-  SIGNOS_OPCION, ver, errorDeSignoProducto, errorDeValorProducto, errorDeDivide, errorDeFalta,
-  errorDeClase, errorDeValorSumaProducto, ERROR_OTRO,
+  errorDeValorProducto, errorDeDivide, errorDeFalta,
+  errorDeValorSumaProducto, ERROR_OTRO,
 } from './logica.js';
 
 const cuenta = html => `<span class="cuenta">${html}</span>`;
@@ -43,30 +43,16 @@ function pedirResultado(zona, api, alComprobar, extra = null) {
 
 // ─── Ejercicio 1: multiplica ───────────────────────────────────────────────────
 
-const enunciadoMultiplica = (item, { tt }) => `<p class="instruccion">${tt(TX.enunciado.multiplica)}</p><div class="operacion">${item.texto}</div>`;
+const enunciadoMultiplica = (item, { tt }) => `<p class="instruccion">${tt(TX.enunciado.multiplica)}</p><div class="operacion">${item.texto} = □</div>`;
 
 function montarMultiplica(contenedor, item, api) {
-  const { tt } = api;
   contenedor.innerHTML = `${enunciadoMultiplica(item, api)}<div id="zona"></div>`;
-  const zona = contenedor.querySelector('#zona');
-  const botones = elecciones(zona, {
-    clase: 'si-no',
-    opciones: SIGNOS_OPCION.map(s => ({ valor: s, html: cuenta(ver(s)) })),
-    alElegir(s) {
-      if (api.respondido()) return;
-      botones.marcar([item.signo], s);
-      if (s !== item.signo) {
-        return api.responder({ acierto: false, html: ctx => feedbackMultiplica(item, ctx, false), error: errorDeSignoProducto(item), respuesta: ver(s) });
-      }
-      zona.insertAdjacentHTML('beforeend', `<p class="instruccion">${tt(TX.enunciado.multiplica2)}</p><div class="operacion">${item.texto} = □</div>`);
-      pedirResultado(zona, api, valor => {
-        const acierto = valor === item.valor;
-        api.responder({
-          acierto, html: ctx => feedbackMultiplica(item, ctx, acierto),
-          error: acierto ? undefined : errorDeValorProducto(item, valor), respuesta: fmt(valor),
-        });
-      });
-    },
+  pedirResultado(contenedor.querySelector('#zona'), api, valor => {
+    const acierto = valor === item.valor;
+    api.responder({
+      acierto, html: ctx => feedbackMultiplica(item, ctx, acierto),
+      error: acierto ? undefined : errorDeValorProducto(item, valor), respuesta: fmt(valor),
+    });
   });
 }
 
@@ -99,31 +85,17 @@ function montarFalta(contenedor, item, api) {
 
 // ─── Ejercicio 4: ¿suma o producto? ────────────────────────────────────────────
 
-const enunciadoMezcla = (item, { tt }) => `<p class="instruccion">${tt(TX.enunciado.mezcla)}</p><div class="operacion">${item.texto}</div>`;
+const enunciadoMezcla = (item, { tt }) => `<p class="instruccion">${tt(TX.enunciado.mezcla)}</p><div class="operacion">${item.texto} = □</div>`;
 
 function montarMezcla(contenedor, item, api) {
-  const { tt } = api;
   contenedor.innerHTML = `${enunciadoMezcla(item, api)}<div id="zona"></div>`;
-  const zona = contenedor.querySelector('#zona');
-  const buena = item.producto ? 'producto' : 'suma';
-  const botones = elecciones(zona, {
-    clase: 'si-no',
-    opciones: [{ valor: 'producto', html: tt(TX.es_producto) }, { valor: 'suma', html: tt(TX.es_suma) }],
-    alElegir(v) {
-      if (api.respondido()) return;
-      botones.marcar([buena], v);
-      if (v !== buena) {
-        return api.responder({ acierto: false, html: ctx => feedbackClase(item, ctx), error: errorDeClase(item), respuesta: v === 'producto' ? tt(TX.es_producto) : tt(TX.es_suma) });
-      }
-      zona.insertAdjacentHTML('beforeend', `<p class="instruccion">${tt(TX.enunciado.mezcla2)}</p>`);
-      pedirResultado(zona, api, valor => {
-        const acierto = valor === item.valor;
-        api.responder({
-          acierto, html: ctx => feedbackValorSumaProducto(item, ctx, acierto),
-          error: acierto ? undefined : errorDeValorSumaProducto(item, valor) ?? ERROR_OTRO, respuesta: fmt(valor),
-        });
-      });
-    },
+  pedirResultado(contenedor.querySelector('#zona'), api, valor => {
+    const acierto = valor === item.valor;
+    api.responder({
+      // Al fallar, qué es la cuenta y qué regla vale (lo que antes era la primera pregunta).
+      acierto, html: ctx => (acierto ? feedbackValorSumaProducto(item, ctx, true) : feedbackClase(item, ctx)),
+      error: acierto ? undefined : errorDeValorSumaProducto(item, valor) ?? ERROR_OTRO, respuesta: fmt(valor),
+    });
   });
 }
 

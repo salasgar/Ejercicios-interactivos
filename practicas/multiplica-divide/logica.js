@@ -20,7 +20,6 @@ export const ERROR_OTRO = 'otro-error';
 /** Errores propios de esta práctica (no están en `ERRORES_TIPICOS`; se proponen en la terminada). */
 export const ERROR_SIN_SIMPLIFICAR = 'sin-simplificar';
 export const ERROR_DIVIDE_EN_VEZ_DE_MULTIPLICAR = 'divide-en-vez-de-multiplicar';
-export const ERROR_PRODUCTO_NO_ES_UNO = 'producto-no-es-uno';
 
 export const F = ([n, d]) => fraccion(n, d);
 export const par = f => [f.num, f.den];
@@ -224,7 +223,7 @@ export function errorDeParte(item, r) {
 
 /**
  * Una fracción o un natural (uno de cada cuatro), un cuarto de ellos negativos: se escribe su
- * inversa y después se comprueba que `f · inversa = 1`.
+ * inversa. Que `f · inversa = 1` lo enseña el feedback: desde la tarea 283 no se pregunta.
  */
 export function generarInversa(rng) {
   const esNatural = rng.azar() < 0.25;
@@ -238,12 +237,6 @@ export function errorDeInversa(item, r) {
   const candidatos = [['inversa-como-opuesta', f], ['signo-perdido', buena]];
   if (item.f[1] === 1) candidatos.unshift(['inversa-del-natural', item.f[0]]);
   return distractores(candidatos, buena).find(d => d.valor.equals(r))?.error ?? ERROR_OTRO;
-}
-
-/** El segundo paso: `f · inversa`. Solo vale 1; cualquier otra cosa se explica con la suma o es otro error. */
-export function errorDeProductoInversa(item, r) {
-  const f = F(item.f), inv = F(item.valor);
-  return distractores([['suma-en-vez-de-multiplicar', f, inv]], 1).find(d => d.valor.equals(r))?.error ?? ERROR_PRODUCTO_NO_ES_UNO;
 }
 
 // ─── Ejercicio 4: divide ───────────────────────────────────────────────────────

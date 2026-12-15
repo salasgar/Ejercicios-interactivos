@@ -41,7 +41,9 @@ test('saltos · ejercicio 3: la explicación lleva todos los pasos y el resultad
     const html = plano(X.explicaCadena(item, ctx(idioma)));
     const v = L.valorDe(item.terminos);
     for (const p of L.pasosIzquierdaADerecha(item.terminos)) assert.ok(html.includes(`${p.cuenta} = ${fmt(p.valor)}`));
-    const fin = item.modo === 'palabras' ? `${L.textoDe(item.terminos)} = ${fmt(v)}.` : `${fmt(v)}.`;
+    // Tarea 283: con palabras el ítem pide la cuenta, y esa es la respuesta (el cálculo va en los pasos).
+    if (item.modo === 'palabras') assert.ok(html.includes(`${L.textoDe(item.terminos)} = ${fmt(v)}`), html);
+    const fin = item.modo === 'palabras' ? `${L.textoDe(item.terminos)}.` : `${fmt(v)}.`;
     assert.ok(html.endsWith(fin), html);
     // Revisión 192: en la recta solo se sube y se baja; nada de ingresar, gastar ni «más/menos».
     if (item.modo === 'palabras') assert.doesNotMatch(html, /ingres|gast|paying|spending|«más»|“more”/);
@@ -70,7 +72,12 @@ test('saltos · ejercicio 5: la explicación lleva la cuenta y la frase de respu
     const esperada = item.contexto === 'saldo' && v < 0
       ? frase.replace(/\.$/, idioma === 'es' ? `, o sea, debes ${-v} €.` : `, that is, you owe ${-v} €.`)
       : frase;
-    assert.ok(html.endsWith(`: ${esperada}`), html);
+    // Tarea 283: el ítem pide la cuenta o la frase; la respuesta es la que pide, y la frase sale siempre.
+    if (item.pide === 'frase') assert.ok(html.endsWith(`: ${esperada}`), html);
+    else {
+      assert.ok(html.endsWith(`${L.textoDe(item.terminos)}.`), html);
+      assert.ok(html.includes(esperada[0].toUpperCase() + esperada.slice(1)), html);
+    }
     assert.doesNotMatch(html, /: [A-ZÁÉÍÓÚ]/, 'sin mayúscula tras los dos puntos');
     // Los verbos, los del contexto, y la regla no se repite en el primer paso.
     if (item.contexto === 'saldo') assert.doesNotMatch(html, /Subir|Going up/);

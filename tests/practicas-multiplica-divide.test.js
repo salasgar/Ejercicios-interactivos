@@ -11,9 +11,9 @@ import { mcd } from '../practicas/_comun/aritmetica.js';
 import { leerCampoFraccion } from '../practicas/multiplica-divide/campo.js';
 import {
   F, par, generarMultiplica, generarParte, generarInversa, generarDivide, generarPotencia,
-  errorDeMultiplica, errorDeParte, errorDeInversa, errorDeProductoInversa, errorDeDivide, errorDePotencia,
+  errorDeMultiplica, errorDeParte, errorDeInversa, errorDeDivide, errorDePotencia,
   distractoresPotencia, tachado, cancelaciones, pasosDivide, partesDeLaParte, contextoDe, CONTEXTOS_PARTE,
-  dividirEnVezDeMultiplicar, ERROR_OTRO, ERROR_SIN_SIMPLIFICAR, ERROR_DIVIDE_EN_VEZ_DE_MULTIPLICAR, ERROR_PRODUCTO_NO_ES_UNO,
+  dividirEnVezDeMultiplicar, ERROR_OTRO, ERROR_SIN_SIMPLIFICAR, ERROR_DIVIDE_EN_VEZ_DE_MULTIPLICAR,
   huellaMultiplica, huellaDivide, huellaPotencia, HUELLAS_EXAMEN_MULTIPLICA, HUELLAS_EXAMEN_DIVIDE, HUELLAS_EXAMEN_POTENCIA,
   PAREJAS_HOJA_MULTIPLICA, PAREJAS_HOJA_DIVIDE, PAREJAS_HOJA_PARTE,
 } from '../practicas/multiplica-divide/logica.js';
@@ -26,7 +26,7 @@ const N = 3000;
 const generarN = (fn, semilla = 1) => { const rng = crearRng(semilla); return Array.from({ length: N }, () => fn(rng)); };
 const ctx = idioma => ({ tt: o => o[idioma], t: {}, idioma });
 const IDIOMAS = ['es', 'en'];
-const conocidos = new Set([...Object.keys(ERRORES_TIPICOS), ERROR_OTRO, ERROR_SIN_SIMPLIFICAR, ERROR_DIVIDE_EN_VEZ_DE_MULTIPLICAR, ERROR_PRODUCTO_NO_ES_UNO]);
+const conocidos = new Set([...Object.keys(ERRORES_TIPICOS), ERROR_OTRO, ERROR_SIN_SIMPLIFICAR, ERROR_DIVIDE_EN_VEZ_DE_MULTIPLICAR]);
 const irreducible = ([n, d]) => mcd(Math.abs(n), d) === 1;
 const sinEtiquetas = html => html.replace(/<[^>]*>/g, ' ');
 const igualPar = (p, q) => p[0] === q[0] && p[1] === q[1];
@@ -269,7 +269,6 @@ test('ejercicio 3: la inversa y el producto = 1; naturales y negativas', () => {
     const opuesta = f.opuesta();
     if (!opuesta.equals(inv)) assert.equal(errorDeInversa(item, opuesta), 'inversa-como-opuesta');
     if (item.f[1] === 1) assert.ok(['inversa-del-natural', 'inversa-como-opuesta'].includes(errorDeInversa(item, f)));
-    assert.equal(errorDeProductoInversa(item, fraccion(0)), ERROR_PRODUCTO_NO_ES_UNO);
   }
   assert.ok(naturales / N > 0.15 && naturales / N < 0.4);
   assert.ok(negativos / N >= 0.2, `negativas ${negativos / N}`);
@@ -391,7 +390,7 @@ test('todos los feedback salen en los dos idiomas con los números del ítem y r
     ['multiplica', generarMultiplica, feedbackMultiplica, ['multiplica-en-cruz', 'multiplica-sumando-denominadores', 'suma-en-vez-de-multiplicar', 'natural-por-ambos', 'producto-denominador-comun', 'signo-perdido', ERROR_SIN_SIMPLIFICAR, ERROR_OTRO]],
     ['parte', generarParte, feedbackParte, [ERROR_DIVIDE_EN_VEZ_DE_MULTIPLICAR, 'suma-en-vez-de-multiplicar', 'multiplica-en-cruz', 'multiplica-sumando-denominadores', ERROR_SIN_SIMPLIFICAR, ERROR_OTRO]],
     ['inversa', generarInversa, feedbackInversa, ['inversa-como-opuesta', 'inversa-del-natural', 'signo-perdido', ERROR_OTRO]],
-    ['producto-inversa', generarInversa, feedbackProductoInversa, ['suma-en-vez-de-multiplicar', ERROR_PRODUCTO_NO_ES_UNO]],
+    ['producto-inversa', generarInversa, feedbackProductoInversa, []],
     ['divide', generarDivide, feedbackDivide, ['invierte-la-primera', 'no-invierte', 'invierte-las-dos', 'signo-perdido', ERROR_SIN_SIMPLIFICAR, ERROR_OTRO]],
     ['potencia', generarPotencia, feedbackPotencia, ['eleva-solo-el-numerador', 'base-por-exponente', ERROR_SIN_SIMPLIFICAR, ERROR_OTRO]],
   ];

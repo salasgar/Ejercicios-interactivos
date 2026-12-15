@@ -84,18 +84,23 @@ export const TX = {
   },
   vez: {
     nombre: { es: 'De una vez', en: 'In one go' },
-    detalle: { es: 'Halla el m.c.d. y la fracción irreducible', en: 'Find the GCD and the fraction in lowest terms' },
+    detalle: { es: 'Halla el m.c.d. o la fracción irreducible', en: 'Find the GCD or the fraction in lowest terms' },
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Se puede simplificar de una sola vez dividiendo arriba y abajo entre el <strong>m.c.d.</strong> (el mayor divisor común). Por ejemplo, el m.c.d. de 36 y 48 es 12: ${EJEMPLO_MCD}</p>
-        <p>Escribe el m.c.d. y la fracción irreducible. Si la fracción ya es irreducible, el m.c.d. es 1 y la fracción se queda igual. Con el botón «−» pones el signo menos delante.</p>`,
+        <p>En cada pregunta te pido una de las dos cosas: el m.c.d. o la fracción irreducible. Si la fracción ya es irreducible, el m.c.d. es 1 y la fracción se queda igual. Con el botón «−» pones el signo menos delante.</p>`,
       en: `<h2>How it works</h2>
         <p>You can simplify in one go by dividing the top and the bottom by the <strong>GCD</strong> (the greatest common divisor). For example, the GCD of 36 and 48 is 12: ${EJEMPLO_MCD}</p>
-        <p>Write the GCD and the fraction in lowest terms. If the fraction is already in lowest terms, the GCD is 1 and the fraction stays the same. The “−” button puts the minus sign in front.</p>`,
+        <p>Each question asks for one of the two: the GCD or the fraction in lowest terms. If the fraction is already in lowest terms, the GCD is 1 and the fraction stays the same. The “−” button puts the minus sign in front.</p>`,
     },
-    instruccion: {
-      es: 'Escribe el <strong>m.c.d.</strong> de los dos términos y la fracción <strong>irreducible</strong>',
-      en: 'Write the <strong>GCD</strong> of the two terms and the fraction in <strong>lowest terms</strong>',
+    // Una sola pregunta por ítem (tarea 283): el m.c.d. o la irreducible.
+    instruccion_mcd: {
+      es: 'Escribe el <strong>m.c.d.</strong> de los dos términos (el número entre el que se divide para simplificar de una vez)',
+      en: 'Write the <strong>GCD</strong> of the two terms (the number you divide by to simplify in one go)',
+    },
+    instruccion_fraccion: {
+      es: 'Escribe la fracción <strong>irreducible</strong>',
+      en: 'Write the fraction in <strong>lowest terms</strong>',
     },
     etiqueta_mcd: { es: 'm.c.d.', en: 'GCD' },
     nombre_mcd: { es: 'Máximo común divisor', en: 'Greatest common divisor' },

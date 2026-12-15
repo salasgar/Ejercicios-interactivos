@@ -59,21 +59,35 @@ function campoConComprobar(contenedor, nombre, alEnviar) {
   return { campo, boton };
 }
 
+// Ejercicios 1-3: una sola pregunta por ítem (tarea 283), el valor. Antes pedían además tocar los
+// negativos, elegir el signo o elegir la base: eso es el camino y lo cuenta el feedback.
+
+/** Monta la expresión, el campo del valor y «Comprobar»; `alResponder(valor)` se llama una vez. */
+function montarValor(contenedor, html, nombre, api, alResponder) {
+  contenedor.innerHTML = `${html}
+    <div class="campo"></div>
+    <button type="button" class="comprobar" disabled>${api.t.comprobar}</button>`;
+  const { campo, boton } = campoConComprobar(contenedor, nombre, valor => {
+    if (api.respondido() || valor === null) return;
+    campo.bloquear();
+    boton.hidden = true;
+    alResponder(valor);
+  });
+}
+
 // ─── Ejercicio 1: cuenta los negativos ────────────────────────────────────────────
 
 const enunciadoProducto = (item, { tt }) => `
   <p class="instruccion">${tt(TX.ej1.toca)}</p>
   <div class="operacion">${expresionProducto(item)}</div>`;
 
-function explicarProducto(item, tocados, valor, { tt }) {
+function explicarProducto(item, valor, { tt }) {
   const x = TX.ej1;
   const p = producto(item);
-  const buenos = posicionesNegativas(item);
-  const k = buenos.length;
+  const k = posicionesNegativas(item).length;
   const par = k % 2 === 0;
   const partes = [];
   if (valor !== p) partes.push(`${tt(x.tu_valor)} ${cuenta(fmt(valor))}.`);
-  if (!mismos(tocados, buenos)) partes.push(`${tt(x.tu_conteo)(tocados.length, k)}.`);
   if (item.factores.includes(0)) partes.push(`${tt(x.cero)}.`);
   else partes.push(`${tt(x.hay)(k, par)}, ${tt(x.asi_que)(par)}: ${cuenta(`${absolutosProducto(item)} = ${Math.abs(p)}`)}.`);
   partes.push(cuenta(`${expresionProducto(item)} = ${fmt(p)}`) + '.');
@@ -81,43 +95,15 @@ function explicarProducto(item, tocados, valor, { tt }) {
 }
 
 function montarProducto(contenedor, item, api) {
-  const { tt } = api;
-  contenedor.innerHTML = `
-    <p class="instruccion">${tt(TX.ej1.toca)}</p>
-    <div class="botones-numeros producto" id="factores" role="group"></div>
-    <p class="estado" id="marcados" aria-live="polite"></p>
-    <p class="instruccion">${tt(TX.ej1.escribe)}</p>
-    <div class="campo"></div>
-    <button type="button" class="comprobar" disabled>${api.t.comprobar}</button>`;
-  const caja = contenedor.querySelector('#factores');
-  const marcados = contenedor.querySelector('#marcados');
-  // Los puntos «·» entre los factores no son botones: se intercalan a mano.
-  const grupo = interruptores(document.createElement('div'), item.factores.map(fmtPar), {
-    varios: true,
-    alCambiar: tocados => { marcados.textContent = tt(TX.ej1.marcados)(tocados.length); },
-  });
-  grupo.botones.forEach((b, i) => {
-    if (i > 0) { const punto = document.createElement('span'); punto.className = 'punto'; punto.textContent = '·'; caja.append(punto); }
-    caja.append(b);
-  });
-  marcados.textContent = tt(TX.ej1.marcados)(0);
-
-  const { campo, boton } = campoConComprobar(contenedor, tt(TX.ej1.resultado), comprobar);
-  function comprobar(valor) {
-    if (api.respondido() || valor === null) return;
-    const tocados = grupo.elegidos();
-    const buenos = posicionesNegativas(item);
-    campo.bloquear();
-    boton.hidden = true;
-    grupo.corregir(i => buenos.includes(i));
-    const acierto = valor === producto(item) && mismos(tocados, buenos);
+  montarValor(contenedor, enunciadoProducto(item, api), api.tt(TX.ej1.resultado), api, valor => {
+    const acierto = valor === producto(item);
     api.responder({
       acierto,
-      html: textos2 => explicarProducto(item, tocados, valor, textos2),
+      html: textos2 => explicarProducto(item, valor, textos2),
       espera: 2200,
-      ...(acierto ? {} : { error: errorProducto(item, tocados, valor), respuesta: `${tocados.length} / ${fmt(valor)}` }),
+      ...(acierto ? {} : { error: errorProducto(item, valor), respuesta: fmt(valor) }),
     });
-  }
+  });
 }
 
 // ─── Ejercicio 2: potencia de base negativa ───────────────────────────────────────
@@ -126,7 +112,7 @@ const enunciadoPotencia = (item, { tt }) => `
   <p class="instruccion">${tt(TX.ej2.signo)}</p>
   <div class="operacion">${htmlEntero(textoPotencia(item.base, item.exp))}</div>`;
 
-function explicarPotencia(item, signoElegido, valor, { tt }) {
+function explicarPotencia(item, valor, { tt }) {
   const x = TX.ej2;
   const v = valorPotencia(item);
   const positivo = item.exp % 2 === 0;
@@ -139,35 +125,15 @@ function explicarPotencia(item, signoElegido, valor, { tt }) {
 }
 
 function montarPotencia(contenedor, item, api) {
-  const { tt } = api;
-  contenedor.innerHTML = `
-    ${enunciadoPotencia(item, api)}
-    <div class="botones-numeros" id="signo" role="group"></div>
-    <div id="paso2" hidden>
-      <p class="instruccion">${tt(TX.ej2.valor)}</p>
-      <div class="campo"></div>
-      <button type="button" class="comprobar" disabled>${api.t.comprobar}</button>
-    </div>`;
-  const positivo = item.exp % 2 === 0;
-  const signo = interruptores(contenedor.querySelector('#signo'),
-    [`${tt(TX.ej2.positivo)} (+)`, `${tt(TX.ej2.negativo)} (−)`], {
-      alCambiar: () => { contenedor.querySelector('#paso2').hidden = false; },
-    });
-  const { campo, boton } = campoConComprobar(contenedor, tt(TX.ej2.campo), comprobar);
-  function comprobar(valor) {
-    if (api.respondido() || valor === null || !signo.elegidos().length) return;
-    const elegido = signo.elegidos()[0] === 0;       // true = positivo
-    campo.bloquear();
-    boton.hidden = true;
-    signo.corregir(i => (i === 0) === positivo);
-    const acierto = valor === valorPotencia(item) && elegido === positivo;
+  montarValor(contenedor, enunciadoPotencia(item, api), api.tt(TX.ej2.campo), api, valor => {
+    const acierto = valor === valorPotencia(item);
     api.responder({
       acierto,
-      html: textos2 => explicarPotencia(item, elegido, valor, textos2),
+      html: textos2 => explicarPotencia(item, valor, textos2),
       espera: 2200,
-      ...(acierto ? {} : { error: errorPotencia(item, valor), respuesta: `${elegido ? '+' : '−'} / ${fmt(valor)}` }),
+      ...(acierto ? {} : { error: errorPotencia(item, valor), respuesta: fmt(valor) }),
     });
-  }
+  });
 }
 
 // ─── Ejercicio 3: ¿cuál es la base? ───────────────────────────────────────────────
@@ -176,7 +142,7 @@ const enunciadoBase = (item, { tt }) => `
   <p class="instruccion">${tt(TX.ej3.pregunta)}</p>
   <div class="operacion">${htmlEntero(textoBase(item))}</div>`;
 
-function explicarBase(item, baseElegida, valor, { tt }) {
+function explicarBase(item, valor, { tt }) {
   const x = TX.ej3;
   const v = valorBase(item);
   const b = baseDeItem(item);
@@ -195,40 +161,17 @@ function explicarBase(item, baseElegida, valor, { tt }) {
 }
 
 function montarBase(contenedor, item, api) {
-  const { tt } = api;
-  contenedor.innerHTML = `
-    ${enunciadoBase(item, api)}
-    <div class="botones-numeros" id="base" role="group"></div>
-    <div id="paso2" hidden>
-      <p class="instruccion">${tt(TX.ej3.valor)}</p>
-      <div class="campo"></div>
-      <button type="button" class="comprobar" disabled>${api.t.comprobar}</button>
-    </div>`;
-  const buena = baseDeItem(item);
-  const opciones = [-item.a, item.a];
-  const base = interruptores(contenedor.querySelector('#base'), opciones.map(fmt), {
-    alCambiar: () => { contenedor.querySelector('#paso2').hidden = false; },
-  });
-  const { campo, boton } = campoConComprobar(contenedor, tt(TX.ej3.campo), comprobar);
-  function comprobar(valor) {
-    if (api.respondido() || valor === null || !base.elegidos().length) return;
-    const elegida = opciones[base.elegidos()[0]];
-    campo.bloquear();
-    boton.hidden = true;
-    base.corregir(i => opciones[i] === buena);
-    // La base se resalta en la expresión, ahora que ya no da la respuesta.
+  montarValor(contenedor, enunciadoBase(item, api), api.tt(TX.ej3.campo), api, valor => {
+    // La base se resalta en la expresión al responder.
     contenedor.querySelector('.operacion').innerHTML = htmlEntero(textoBase(item), { envolver: { [rutaBase(item)]: 'base-resaltada' } });
-    const acierto = valor === valorBase(item) && elegida === buena;
+    const acierto = valor === valorBase(item);
     api.responder({
       acierto,
-      html: textos2 => explicarBase(item, elegida, valor, textos2),
+      html: textos2 => explicarBase(item, valor, textos2),
       espera: 2400,
-      ...(acierto ? {} : {
-        error: elegida !== buena ? 'base-equivocada' : errorBase(item, valor),
-        respuesta: `${fmt(elegida)} / ${fmt(valor)}`,
-      }),
+      ...(acierto ? {} : { error: errorBase(item, valor), respuesta: fmt(valor) }),
     });
-  }
+  });
 }
 
 // ─── Ejercicio 4: cuadrados y raíces ──────────────────────────────────────────────
