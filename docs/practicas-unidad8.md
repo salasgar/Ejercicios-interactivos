@@ -23,11 +23,15 @@ Son trece mini-aplicaciones para 1.º ESO bilingüe sobre la unidad 8, **Geometr
   distractores, cada uno con `null` cuando no sirve), la huella FNV-1a del caso normalizado por valor y por figura, y
   **el banco de contextos con la cota del acta**. La API está en su cabecera y en la ENTREGA de la tarea 257.
 
-**Publicadas** (a 2026-12-14): ninguna. La tarea 271 revisó el paquete 1 (`clasifica-angulo`, `angulo-que-falta` y `leelo8`)
+**Publicadas** (a 2026-12-16): ninguna. La tarea 271 revisó el paquete 1 (`clasifica-angulo`, `angulo-que-falta` y `leelo8`)
 y reabrió las tres (`reparto-practicas-u2/hechos/reabiertas/258--…`, `259--…` y `270--…`; cerradas el 10-12, falta volver a
 revisarlas y publicarlas). La tarea 272 revisó el paquete 2 (`unidades-superficie` y `perimetro-o-area`) y reabrió las dos
 (`…/260--s-20261214T120024-95ef1add-revision.md` y `261--…`): sacaban casos del papel y les faltaba una lista de reserva que
-ya está calculada en `hechos/notas/`. Las publica la siguiente publicación de la cadena (273-276) en cuanto cierren.
+ya está calculada en `hechos/notas/`; cerraron el 14-12, falta volver a revisarlas. La tarea 273 revisó el paquete 3
+(`hipotenusa-o-cateto`, `pitagoras-figura` y `errores8`) y reabrió las tres (`…/262--s-20261215T232705-a4e03ac0-revision.md`,
+`263--…` y `269--…`): `errores8` no filtra por fecha en la app y su figura de Pitágoras contradice el enunciado; en las tres, la
+reserva de Pitágoras espera a que Juan Luis decida qué es «el mismo caso» (`hechos/notas/s-20261215T232705-a4e03ac0-cotejo-pitagoras-u8.md`).
+Las publica la siguiente publicación de la cadena (274-276) en cuanto cierren.
 
 ## 1. Qué ve el alumno
 
@@ -108,6 +112,17 @@ Lo aprendido en la revisión del paquete 2 (tarea 272, 2026-12-14):
 - **Regla 10 (una sola pregunta por respuesta, 11-12-2026)**: «calcula el perímetro y el área» en un mismo ítem son dos
   preguntas; cada ítem pide una de las dos.
 
+Lo aprendido en la revisión del paquete 3 (tarea 273, 2026-12-16):
+
+- **La base llama `generar(rng, sesion)`**: un generador con un segundo parámetro `fecha = hoy()` recibe el objeto `sesion`, y
+  `paqueteHoy` lo compara como texto («[object Object]» va detrás de «2027-…»): paquete 6 siempre. Los tests que llaman al
+  generador con la fecha no lo ven; hay que probarlo como lo llama la base (`declaracionDe`) y en el navegador con el reloj fijado.
+  `leelo8` lo hace bien (`sesion.fecha ?? hoy()`).
+- **En un contexto, cada lado de la figura va por su papel, no por su tamaño**: el poste en vertical aunque sea el cateto menor, la
+  rampa con su altura en vertical. `LADOS_FIGURA` de `hipotenusa-o-cateto` es el modelo.
+- **En Pitágoras, el papel ya usa casi todas las ternas del acta** (52 de 54 entre hojas, exámenes y finales): la reserva de la regla
+  11 tal cual deja las prácticas sin ejercicios. Lo decide Juan Luis (nota del cotejo, arriba).
+
 Tests: `tests/practicas-geometria.test.js` (la base de la unidad) y dos por práctica (lógica y «No lo sé»).
 
 ## 4. El contrato de una práctica
@@ -150,14 +165,14 @@ Una fila por práctica, en el orden de los paquetes de la portada. Los ejercicio
 | 104 | `angulo-que-falta` | 4: dos rectas que se cortan, en el triángulo, en línea recta, entre paralelas | 1 | reabierta por la 271 (falta su `estilos.css`; dos frases de feedback) |
 | 105 | `unidades-superficie` | 4: ¿por cuánto se multiplica?, cambia de unidad (m², dm², cm²), la hectárea, ¿cuál es mayor? | 2 | reabierta por la 272 (casos del examen 2 y del final A, «10,000» en inglés, un feedback del ej. 4) |
 | 106 | `perimetro-o-area` | 3: ¿qué te piden?, elige la respuesta, calcula las dos | 2 | reabierta por la 272 (casos del papel, regla 10 en el ej. 3, «(m)» con figuras en cm) |
-| 107 | `hipotenusa-o-cateto` | 3 | 3 | lista (262); la revisa la 273 |
-| 108 | `pitagoras-figura` | 4 | 3 | lista (263); la revisa la 273 |
+| 107 | `hipotenusa-o-cateto` | 3: señala la hipotenusa, ¿se suma o se resta?, elige el planteamiento | 3 | reabierta por la 273 (reserva de Pitágoras, pendiente de decisión; una mayúscula tras los dos puntos) |
+| 108 | `pitagoras-figura` | 4: la hipotenusa, un cateto, la diagonal del rectángulo, mezclados | 3 | reabierta por la 273 (reserva de Pitágoras, pendiente de decisión; «10,000» en inglés; «tablero» fuera de la cota del acta) |
 | 109 | `nombra-poligono` | 3 | 4 | lista (264); la revisa la 274 |
 | 110 | `nombre-mas-preciso` | 4 | 4 | lista (265); la revisa la 274 |
 | 111 | `elementos-circunferencia` | 3 | 5 | lista (266); la revisa la 275 |
 | 112 | `que-movimiento` | 3 | 5 | lista (267); la revisa la 275 |
 | 113 | `cuenta-ejes` | 3 | 6 | lista (268); la revisa la 276 |
-| 114 | `errores8` | 3 | toda la unidad (se publica con el 3) | lista (269); la revisa la 273 |
+| 114 | `errores8` | 3: ¿dónde está el error? (en columnas), ¿qué error es?, corrígelo | toda la unidad (se publica con el 3) | reabierta por la 273 (no filtra por fecha en la app; figura de Pitágoras contra el enunciado; reserva) |
 | 115 | `leelo8` | 4: la palabra, léelo, la consigna, completa | toda la unidad | reabierta por la 271 (inclusiones en «La palabra», casos del papel en «Completa») |
 
 ## 7. Qué práctica cubre qué destreza de la unidad 8
