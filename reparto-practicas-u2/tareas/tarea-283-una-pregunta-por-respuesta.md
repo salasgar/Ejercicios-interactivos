@@ -93,6 +93,12 @@ valor», `TX…valor`) cuando el alumno ya ha elegido el signo, y el punto no ll
 - Las prácticas nuevas (U8, tareas 259-270 y siguientes) nacen ya con la regla 10: si ves una repregunta en una recién cerrada,
   va al `REPASO.md` como propuesta de reapertura, no la toques.
 
+- **(s-20261215T224649-e6f15d9d, al cerrar)** Los tests de la 281 (`practicas-breve.test.js`) usaban la semana 2 de la plantilla,
+  que lleva `arbol` 1 y 2 y `divisiones` 1: con `VARIOS_PASOS` su versión breve cambia. Se probó el reparto de la 281 con una copia
+  de esa tarea sin ejercicios de varios pasos. Quien toque `VARIOS_PASOS` lo tiene que tener presente. Y los tests
+  `practicas-ayuda-<slug>` comprueban la respuesta de la explicación del «No lo sé»: si cambia lo que se pregunta, cambian ellos.
+- **Duración real**: unos 50 min (relevo, sin código heredado), con el repaso de las otras unidades hecho por dos subagentes.
+
 ## Al terminar
 
 1. Los tests de tus ficheros en verde y `npm test` sin fallos.
