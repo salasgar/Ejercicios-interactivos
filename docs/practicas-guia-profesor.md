@@ -160,10 +160,11 @@ breve, la nota es la de la nube.
   aplicación del móvil, el del menú, ni lo que haga **después de terminar** el ejercicio
   (repetirlo para practicar). Los reinicios por quedarse sin vidas sí cuentan. Lo hecho **antes
   del 9-12-2026 no se midió**: esos ejercicios salen «sin tiempo», no con 0, y uno que se
-  empezó antes y se termina después tampoco se mide. De momento solo lo saca el informe de
-  Juan Luis (`herramientas/informe-actividad.mjs --tiempos`: mediana por ejercicio y por tarea,
-  los ejercicios que tardan más del doble o menos de la mitad que el resto, y los alumnos que
-  tardan más del doble); en el panel todavía no se ve.
+  empezó antes y se termina después tampoco se mide. Se ve en la pestaña **«Hoy»** del
+  panel (columnas «Tiempo» y «Con tiempo» de la tabla de ejercicios y un bloque «Tiempo» debajo: mediana de la
+  tarea, ejercicios que tardan más del doble o menos de la mitad que el resto, y alumnos que tardan más del
+  doble, con su nombre si tu lista está descifrada) y en el informe de Juan Luis
+  (`herramientas/informe-actividad.mjs --tiempos`).
 - En **tu navegador**: tu lista sin cifrar y lo ya leído de la nube, para no volver a pedirlo.
 - **Nadie más ve tus alumnos ni sus resultados**: ni los demás profesores ni Juan Luis desde su
   panel. Juan Luis es el dueño del proyecto de Firebase y desde su consola podría ver códigos y

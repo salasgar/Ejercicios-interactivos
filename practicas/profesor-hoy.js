@@ -10,6 +10,7 @@
 
 import {
   agregar, claveDocumento, sinAlumnosDePrueba, tareaVigente, fechaMadrid, textoEntrega, documentosAMapa, asignacionesAMapa,
+  tiemposDeTarea, minutos, TIEMPOS_DESDE,
 } from '../herramientas/informe-actividad.mjs';
 import { PUNTOS_TAREA } from './_comun/tareas.js';
 
@@ -41,7 +42,9 @@ export function calcularHoy({ tareas, alumnos, documentos, tareaId = null, horas
     return Number.isFinite(n) && n > 0 ? n : 0;
   };
   for (const e of resumen.ejercicios) e.ayudas = lista.reduce((s, a) => s + ayudasDe(e, a.codigo), 0);
-  return { tarea, motivo, resumen, horas, ahora };
+  const tiempos = tiemposDeTarea({ docs, tarea, lista, asignaciones });
+  for (const a of tiempos.lentos) a.nombre = nombres.get(a.numero) ?? null;
+  return { tarea, motivo, resumen, tiempos, horas, ahora };
 }
 
 /** Cómo se llama a un alumno en pantalla: su nombre, o su número si la lista no está descifrada. */
@@ -68,7 +71,7 @@ function lista(titulo, items, vacio) {
 function pintar(contenedor, hoy) {
   if (hoy.motivoVacio === 'tareas') { contenedor.append(el('p', 'Aún no tienes tareas: créalas en «Tareas». Aquí verás cómo va la tarea vigente.', 'pequeno')); return; }
   if (hoy.motivoVacio === 'alumnos') { contenedor.append(el('p', 'Aún no hay alumnos con código: genéralos en «Mis alumnos».', 'pequeno')); return; }
-  const { tarea, motivo, resumen: r, horas } = hoy;
+  const { tarea, motivo, resumen: r, tiempos, horas } = hoy;
   const titulo = tarea.titulo?.es ?? `Tarea ${tarea.id}`;
   contenedor.append(el('p', `${titulo}. Ventana: últimas ${horas} h.${motivo ? ` Tarea elegida automáticamente: ${motivo}.` : ''}`, 'pequeno'));
   if (tarea.asignada) contenedor.append(el('p', `Tarea asignada: cuentan solo los ${r.total} alumnos asignados (${r.noAsignados} no asignados, fuera de todas las cifras).`, 'pequeno'));
@@ -101,18 +104,51 @@ function pintar(contenedor, hoy) {
 
   const tabla = el('table');
   const cab = el('tr');
-  for (const c of ['Ejercicio', 'Prueban', 'Terminan', 'Fallos', 'Reinician']) cab.append(el('th', c));
+  for (const c of ['Ejercicio', 'Prueban', 'Terminan', 'Fallos', 'Reinician', 'Tiempo', 'Con tiempo']) cab.append(el('th', c));
   tabla.append(cab);
-  for (const e of r.ejercicios) {
+  for (const [k, e] of r.ejercicios.entries()) {
+    const t = tiempos.ejercicios[k];
+    const marca = t?.fuera === 'mas' ? ' ⬆' : t?.fuera === 'menos' ? ' ⬇' : '';
     const fila = el('tr');
     const fallos = (e.aciertos + e.fallos > 0 ? `${Math.round((100 * e.fallos) / (e.aciertos + e.fallos))} % (${e.fallos})` : '—') + (e.ayudas > 0 ? ` · ?${e.ayudas}` : '');
-    for (const c of [`${e.slug} ej. ${e.n}${e.estrella ? ' ★' : e.reto ? ' (reto)' : ''}`, e.intentan, e.terminan, fallos, e.reinician]) fila.append(el('td', String(c)));
+    for (const c of [`${e.slug} ej. ${e.n}${e.estrella ? ' ★' : e.reto ? ' (reto)' : ''}`, e.intentan, e.terminan, fallos, e.reinician, `${minutos(t?.mediana)}${marca}`, t?.medidos ?? 0]) fila.append(el('td', String(c)));
     tabla.append(fila);
   }
   contenedor.append(el('h3', 'Ejercicios de la tarea'));
   const caja = el('div', undefined, 'tabla');
   caja.append(tabla);
   contenedor.append(caja);
+  contenedor.append(listaTiempo(tiempos));
+}
+
+/** El bloque «Tiempo» de «Hoy»: mediana de la tarea, ejercicios fuera de rango y alumnos lentos. */
+function listaTiempo(t) {
+  const caja = el('div');
+  caja.append(el('h3', 'Tiempo'));
+  if (!t.ejercicios.some(e => e.medidos > 0)) {
+    caja.append(el('p', `Aún no hay ningún ejercicio de esta tarea con tiempo medido (solo se mide lo hecho desde el ${TIEMPOS_DESDE}).`, 'pequeno'));
+    return caja;
+  }
+  const nombre = e => `${e.slug} ej. ${e.n}${e.estrella ? ' ★' : e.reto ? ' (reto)' : ''}`;
+  const items = [t.tarea.mediana === null
+    ? 'Tarea entera: nadie la ha completado todavía con todo medido.'
+    : `Tarea entera: mediana ${minutos(t.tarea.mediana)} (${t.tarea.completas} alumnos con la tarea completa y medida).`];
+  if (t.referencia !== null) {
+    const fuera = t.ejercicios.filter(e => e.fuera).map(e => `${e.fuera === 'mas' ? '⬆' : '⬇'} ${nombre(e)} (${minutos(e.mediana)})`);
+    items.push(fuera.length
+      ? `Fuera de rango (más del doble o menos de la mitad que el resto): ${fuera.join('; ')}.`
+      : 'Ningún ejercicio tarda más del doble ni menos de la mitad que el resto.');
+  } else {
+    items.push('Aún no hay ejercicios con datos suficientes para compararlos.');
+  }
+  if (t.lentos.length) {
+    items.push(`Alumnos con más del doble de la mediana de la tarea: ${t.lentos.map(a => `${etiqueta(a)} (${minutos(a.seg)})`).join(', ')}.`);
+  }
+  const ul = el('ul');
+  for (const t of items) ul.append(el('li', t));
+  caja.append(ul);
+  caja.append(el('p', `Se mide el trabajo activo hasta terminar cada ejercicio, desde el ${TIEMPOS_DESDE}, con tope por respuesta y sin pestaña oculta ni repeticiones.`, 'pequeno'));
+  return caja;
 }
 
 /** Monta «Hoy» en `contenedor`: elige la tarea y la ventana, y se repinta con cada lectura de la nube. */
