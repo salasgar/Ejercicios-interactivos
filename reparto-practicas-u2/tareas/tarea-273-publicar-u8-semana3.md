@@ -111,6 +111,10 @@ Las 3 prácticas con `disponible: true` (o reabiertas, con su fichero), `npm tes
 - (U7, tarea 227, 26-11) Tres sesiones para cerrarla. **Cada barrido que termine, a su reabierta en el mismo paso**, y un latido que diga qué falta por recoger. El `base.js` de la copia de /tmp necesita la línea `globalThis.__item = actual.item` para el script de clics.
 - (U7, tarea 227) La notación se lee también en las introducciones y en el paso a paso: el barrido de textos no buscaba «÷» y se escapó; con la captura a 375 px salió a la primera. **Aquí la captura a 375 px es obligatoria en cada ejercicio: es la única forma de ver la figura.**
 - (U6, del 14 al 16-11; historia) Se escribe, se comitea con rutas explícitas y se empuja **desde este árbol** (`CLAUDE.md` de la raíz); si `git status -sb` dice «ahead N, behind M», se realinea como dice allí antes de empezar.
+- (U8, esta tarea, 16-12) **El filtro por fecha se prueba como lo llama la base**: `def.generar(rng, sesion)`. `errores8` declaraba `generarDonde(rng, fecha = hoy())` y recibía el objeto `sesion` como fecha: paquete 6 siempre, y sus tests (que pasan la fecha) en verde. Barrer con `declaracionDe` y mirar en el navegador con el reloj fijado en el 26-4.
+- (U8, esta tarea) **En Pitágoras, el papel usa casi todas las 54 ternas del acta** (hoja 3, examen 3 con todas sus variantes, final A): la reserva de la regla 11 deja las prácticas sin ejercicios. Antes de calcular reservas, contar cuántas ternas quedan libres. Se dejó como decisión de Juan Luis (`hechos/notas/s-20261215T232705-a4e03ac0-cotejo-pitagoras-u8.md`).
+- (U8, esta tarea) En las figuras con contexto, **cada lado va por su papel** (el poste en vertical aunque sea el menor): solo se ve en la captura, con el enunciado al lado.
+- (U8, esta tarea) Los `.tex` de los exámenes semanales no se dejan trocear y dan coincidencias falsas: el cotejo va contra las filas de `casos-examen-semanaN.tsv` (todas las variantes) y, en los finales, por apartado.
 
 ## Prohibido (propio de esta tarea)
 
