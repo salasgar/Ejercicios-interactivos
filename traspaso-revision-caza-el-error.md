@@ -1,6 +1,6 @@
 # Traspaso — Revisión de «Caza el error»
 
-Actualizado: 2026-12-16 · Sesiones previas: 2
+Actualizado: 2026-12-16 · Sesiones previas: 2 (la 2.ª siguió hasta el 10 de 25)
 
 ## Objetivo
 Juan Luis revisa uno a uno, en la web publicada, los 25 ejercicios de las ocho prácticas «Caza el error» de la app
@@ -9,7 +9,7 @@ aplica lo que pida, lo sube y le pasa el siguiente. Estaba pendiente desde el 10
 gusten»).
 
 ## Estado actual
-Vistos 7 de 25:
+Vistos 10 de 25:
 
 | Ejercicio | Qué dijo | Hecho |
 |---|---|---|
@@ -20,17 +20,21 @@ Vistos 7 de 25:
 | U2 ej. 1 «¿Hay un error?» | Le salió dos veces la factorización de 242 | La base ya no repite ningún ítem de los 12 anteriores (antes solo el inmediato), para todas las prácticas; en `errores` la clave son solo los números. Sin visto bueno aún |
 | U2 ej. 2 (columnas) | Muy tedioso, demasiado que leer: fuera de las tareas **del curso que viene** | Este curso no se toca. Apuntado en `REGISTRO-DE-MEJORAS.md` (reforma de julio, punto 8) y junto a la tarea 4 de `practicas/_comun/tareas.js` |
 | U2 ej. 3 «Nombra el error» | «No me gusta. Elimínalo» | Retirado: `ocultos: [3]` en el catálogo (commit `ccd10a5e`). Ni menú ni editor de tareas; sigue en el código para la tarea 4. Punto 8 de la reforma |
+| U3 ej. 1 (columnas) | Quitar la pregunta posterior de qué error es | Quitada, como en la U1, y fuera de `VARIOS_PASOS` (commit `2cf92878`). Sin visto bueno aún |
+| U3 ej. 2 «¿Qué error es?» | «Elimínalo» | Oculto (`ocultos: [2]`): lo lleva como ★ la tarea 19 del panel (U3 S4). Punto 8 de la reforma |
+| U3 ej. 3 «¿Error o no?» | En el feedback, solo lo que está mal de la línea mala, con las letras en rojo | `trozosMalos` en `errores3/textos.js`: compara pieza a pieza con la corregida; si la línea entera está mal, entera. En el cálculo y en la explicación, también en el «No lo sé» (commit `1748ea8d`). Sin visto bueno aún |
 
-Todo está comiteado y subido (último commit de la app: `ccd10a5e`). La publicación de `7ca6702b` salió bien; la del
-traspaso falló (error de GitHub, «No artifacts named "github-pages"»); la de `ccd10a5e` hay que comprobarla con
-`gh run list --limit 2 --workflow pages.yml` y, si falla igual, `gh run rerun <id>`.
+Todo está comiteado y subido (último commit de la app: `1748ea8d`; las publicaciones anteriores salieron bien). Si
+una publicación falla con «No artifacts named "github-pages"», es de GitHub: `gh run rerun <id>`.
 
 ## Siguiente paso
-1. Comprobar que la publicación de `ccd10a5e` acabó en `success`.
-2. Seguir con **8 de 25: U3, ejercicio 1** (`errores3`):
-   https://salasgar.github.io/Ejercicios-interactivos/practicas/errores3/?probar=1&ejercicio=1
-   Después: `errores3` ej. 2 y 3, y `errores4` … `errores8`, 3 ejercicios cada una, numerados del 9 al 25.
-   Pendientes de su visto bueno tras el cambio: U1 ej. 3, U1 ej. 4, U2 ej. 1.
+1. Comprobar con `gh run list --limit 2 --workflow pages.yml` que la publicación de `1748ea8d` acabó en `success`.
+2. Preguntarle si quiere el rojo del error (U3 ej. 3) también en los «¿Hay un error?» de las demás unidades (U1 ej. 1,
+   U2 ej. 1 y los de U4-U8) y en las explicaciones de las columnas.
+3. Seguir con **11 de 25: U4, ejercicio 1** (`errores4`):
+   https://salasgar.github.io/Ejercicios-interactivos/practicas/errores4/?probar=1&ejercicio=1
+   Después: `errores4` ej. 2 y 3, y `errores5` … `errores8`, 3 ejercicios cada una, numerados del 12 al 25.
+   Pendientes de su visto bueno tras el cambio: U1 ej. 3 y 4, U2 ej. 1, U3 ej. 1 y 3.
 
 Banda de modelo para retomar: ALTO (Opus 5.5, esfuerzo Alto). Cada petición suya hay que interpretarla y decidir cómo
 hacerla, y a veces toca la base común de todas las prácticas.
