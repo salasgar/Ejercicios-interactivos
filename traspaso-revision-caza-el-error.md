@@ -9,7 +9,7 @@ aplica lo que pida, lo sube y le pasa el siguiente. Estaba pendiente desde el 10
 gusten»).
 
 ## Estado actual
-Vistos 10 de 25:
+Vistos 13 de 25:
 
 | Ejercicio | Qué dijo | Hecho |
 |---|---|---|
@@ -22,19 +22,20 @@ Vistos 10 de 25:
 | U2 ej. 3 «Nombra el error» | «No me gusta. Elimínalo» | Retirado: `ocultos: [3]` en el catálogo (commit `ccd10a5e`). Ni menú ni editor de tareas; sigue en el código para la tarea 4. Punto 8 de la reforma |
 | U3 ej. 1 (columnas) | Quitar la pregunta posterior de qué error es | Quitada, como en la U1, y fuera de `VARIOS_PASOS` (commit `2cf92878`). Sin visto bueno aún |
 | U3 ej. 2 «¿Qué error es?» | «Elimínalo» | Oculto (`ocultos: [2]`): lo lleva como ★ la tarea 19 del panel (U3 S4). Punto 8 de la reforma |
+| U1 ej. 1, U2 ej. 1, U4 ej. 1 | «Sí» a llevarles el rojo del U3 ej. 3 | `trozosMalos` y `htmlTrozos` comunes en `_comun/procedimiento.js` (pieza a pieza; entera si están mal todos los números); la U2, frases, con `malo` por plantilla (commit `578cc60c`) |
+| U4 ej. 1, 2 y 3 | «Elimínalo» los tres: mejor un tipo test con los errores típicos de distractores, preguntando directamente las operaciones | Ocultos (`ocultos: [1, 2, 3]`) y **ej. 4 nuevo, «Elige el resultado»** (`generarElige` en `errores4/logica.js`; commit `b03eda86`). Tarea 22 del panel cambiada por Chrome (elegir 1-3 → 4; 3 de 4). Sin visto bueno aún |
 | U3 ej. 3 «¿Error o no?» | En el feedback, solo lo que está mal de la línea mala, con las letras en rojo | `trozosMalos` en `errores3/textos.js`: compara pieza a pieza con la corregida; si la línea entera está mal, entera. En el cálculo y en la explicación, también en el «No lo sé» (commit `1748ea8d`). Sin visto bueno aún |
 
 Todo está comiteado y subido (último commit de la app: `1748ea8d`; las publicaciones anteriores salieron bien). Si
 una publicación falla con «No artifacts named "github-pages"», es de GitHub: `gh run rerun <id>`.
 
 ## Siguiente paso
-1. Comprobar con `gh run list --limit 2 --workflow pages.yml` que la publicación de `1748ea8d` acabó en `success`.
-2. Preguntarle si quiere el rojo del error (U3 ej. 3) también en los «¿Hay un error?» de las demás unidades (U1 ej. 1,
-   U2 ej. 1 y los de U4-U8) y en las explicaciones de las columnas.
-3. Seguir con **11 de 25: U4, ejercicio 1** (`errores4`):
-   https://salasgar.github.io/Ejercicios-interactivos/practicas/errores4/?probar=1&ejercicio=1
-   Después: `errores4` ej. 2 y 3, y `errores5` … `errores8`, 3 ejercicios cada una, numerados del 12 al 25.
-   Pendientes de su visto bueno tras el cambio: U1 ej. 3 y 4, U2 ej. 1, U3 ej. 1 y 3.
+1. Comprobar con `gh run list --limit 2 --workflow pages.yml` que la última publicación acabó en `success`.
+2. Preguntarle si quiere también en U5-U8 un tipo test como el de la U4 en lugar de sus ejercicios actuales.
+3. Seguir con **14 de 25: U5, ejercicio 1** (`errores5`, columnas):
+   https://salasgar.github.io/Ejercicios-interactivos/practicas/errores5/?probar=1&ejercicio=1
+   Después: `errores5` ej. 2 y 3, y `errores6` … `errores8`, numerados del 15 al 25.
+   Pendientes de su visto bueno tras el cambio: U1 ej. 3 y 4, U2 ej. 1, U3 ej. 1 y 3, U4 ej. 4 (nuevo).
 
 Banda de modelo para retomar: ALTO (Opus 5.5, esfuerzo Alto). Cada petición suya hay que interpretarla y decidir cómo
 hacerla, y a veces toca la base común de todas las prácticas.
@@ -49,6 +50,8 @@ hacerla, y a veces toca la base común de todas las prácticas.
 | En `errores` (U2), `claveItem` = solo los números | El 242 bien factorizado y el 242 «sin terminar» son plantillas distintas, pero él los ve como el mismo ejercicio |
 | El U1 ej. 2 sale de `VARIOS_PASOS` en `tareas.js`; el U2 ej. 2 sigue en la lista | La lista recoge los ejercicios con dos preguntas por ítem; la regla es que quien quite la segunda pregunta lo saque |
 | Las tareas de este curso no se tocan aunque un ejercicio salga para el curso que viene | Lo pidió así («para el próximo curso»); la tarea 4 de la U2 ya pasó |
+| El menú y la cabecera numeran solo los ejercicios visibles (`numeroVisible` en base.js) | Con `ocultos`, el ej. 4 de la U4 salía como «Ejercicio 4» siendo el único. Desde una tarea manda el número de la tarea; un oculto abierto por enlace conserva el suyo |
+| Una tarea que aún no ha empezado se cambia en el panel (por Chrome) cuando lleva un ejercicio retirado | La 22 (U4 S3, desde el 11-1). Las ya mandadas (4 y 19) no se tocan |
 | «Elimínalo» a mitad de curso = ocultarlo (`ocultos` en `catalogo.js`), no borrarlo | Borrarlo o bajar `nEjercicios` invalida la configuración de tareas guardada en el panel (`erroresConfig`) si una tarea ya mandada lo lleva, y el progreso se guarda por posición. Oculto: no se ofrece, la práctica cuenta completa sin él, y el enlace de la tarea sigue abriéndolo |
 
 ## Descartado — no volver a proponer
