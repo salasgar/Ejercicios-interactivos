@@ -107,6 +107,7 @@ arrancar({
     },
     {
       nombre: TX.nombre.nombre,
+      idioma: 'es', // JL, 16-12: en inglés les cuesta demasiado nombrar el error
       detalle: TX.detalle.nombre,
       generar: generarNombre,
       clave: claveItem,

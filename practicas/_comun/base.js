@@ -336,6 +336,9 @@ export function arrancar(practica) {
   // Una práctica de un solo idioma (la de ortografía española) lo declara en
   // `idioma`: manda sobre el sorteo y sobre el idioma fijado del alumno.
   const idiomaPropio = practica.idioma ?? null;
+  // Un ejercicio suelto también puede declarar `idioma` (JL, 16-12: «Nombra el error» de la U1, siempre en
+  // castellano): manda igual que el de la práctica, pero solo en ese ejercicio.
+  const idiomaDelEjercicio = n => idiomaPropio ?? defs[n]?.idioma ?? null;
 
   const estado = {
     idiomaFijo: null,  // 'es' | 'en' | null (modo alterno); nunca lo elige el alumno
@@ -505,7 +508,7 @@ export function arrancar(practica) {
     if (titulo) titulo.textContent = tt(ficha.nombre, idi);
     const idiomas = document.querySelector('#idiomas');
     if (idiomas) {
-      idiomas.innerHTML = (idiomaItem && !estado.idiomaFijo && !idiomaPropio)
+      idiomas.innerHTML = (idiomaItem && !estado.idiomaFijo && !idiomaDelEjercicio(actual?.n))
         ? `<span class="etiqueta-idioma" aria-hidden="true">${idiomaItem.toUpperCase()}</span>` : '';
     }
   }
@@ -766,7 +769,7 @@ export function arrancar(practica) {
     // El idioma del ítem se fija antes de generarlo (y no al mostrarlo): un
     // recargado de la pantalla (por ejemplo tras la traducción) no lo cambia,
     // y `generar` lo recibe en `sesion.idioma` por si tiene ítems de un solo idioma.
-    actual.idioma = idiomaPropio ?? estado.idiomaFijo ?? idiomasDe[actual.n].siguiente();
+    actual.idioma = idiomaDelEjercicio(actual.n) ?? estado.idiomaFijo ?? idiomasDe[actual.n].siguiente();
     const sesion = { aciertos: actual.sesion.aciertos, fallos: actual.sesion.fallos, puntos: actual.sesion.puntos, vidas: actual.sesion.vidas, anterior, idioma: actual.idioma };
     let item = def.generar(rng, sesion);
     for (let i = 0; i < 5 && anterior !== null && clave(item) === clave(anterior); i++) item = def.generar(rng, sesion);
@@ -994,7 +997,7 @@ export function arrancar(practica) {
    * práctica da el feedback como función: sin él, la traducción no aporta.
    */
   function botonTraduccion() {
-    if (idiomaPropio || estado.idiomaFijo || !actual.feedback) return '';
+    if (idiomaDelEjercicio(actual.n) || estado.idiomaFijo || !actual.feedback) return '';
     const otro = actual.idioma === 'es' ? 'en' : 'es';
     return `<button type="button" class="discreto traducir" id="traducir">${TRADUCCION[otro]}</button><div class="traduccion" id="caja-traduccion" lang="${otro}" hidden></div>`;
   }

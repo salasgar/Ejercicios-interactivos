@@ -26,6 +26,8 @@
 //               «Ejercicio 2»… seguidos de su `nombre`. Cada uno:
 //
 //     nombre, detalle     { es, en }, una línea cada uno (salen en el menú).
+//     idioma              opcional, 'es' | 'en': este ejercicio va siempre en ese idioma, como el
+//                         `idioma` de la práctica pero solo aquí (manda también sobre ?idioma=).
 //     objetivo            puntos a los que hay que llegar (por defecto 10). Cada
 //                         acierto da 1; 5 aciertos seguidos dan 1 extra.
 //     penalizacion        puntos que quita un fallo (por defecto 1; nunca por debajo de 0).
