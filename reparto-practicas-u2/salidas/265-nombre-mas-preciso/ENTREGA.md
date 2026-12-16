@@ -57,3 +57,6 @@ prueba). Los ej. 2 y 3 no tienen figura ni números y no reservan nada. **Lo cot
 node --test tests/practicas-nombre-mas-preciso.test.js tests/practicas-ayuda-nombre-mas-preciso.test.js
 npm run servir   # http://localhost:8080/practicas/nombre-mas-preciso/  («Probar sin código»)
 ```
+
+## Revisión del 16-12 (s-20261216T001645-23616bc0, commit 6ad8bfdf)
+Seis arreglos de la reabierta de la 274: feedback del romboide, reserva.js con CASOS_HOJA y 9 HUELLAS_EXAMEN, test de reserva con copias, ejemplo de la intro rombo 9 y 5 (con test), ancho de «Paralelogramo» a 375 px, concordancia «Le faltan» y lista «A, B y C».
