@@ -5,3 +5,4 @@
 .descripcion, .frase { font-size: 1.1rem; text-align: center; margin: 0 0 .8rem; }
 .elecciones--4 { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 .eleccion--falta { border-style: dashed; border-color: #15803d; opacity: 1 !important; }
+@media (max-width: 420px) { .elecciones--4 .eleccion { font-size: 1rem; padding-left: .3rem; padding-right: .3rem; } }

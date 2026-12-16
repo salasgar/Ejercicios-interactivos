@@ -164,13 +164,21 @@ test('nombre-mas-preciso · el texto alternativo no da la clase', () => {
   }
 });
 
-test('nombre-mas-preciso · casos reservados: hoja y examen no salen nunca (con listas de prueba)', () => {
-  assert.equal(CASOS_HOJA.length, 0);
-  assert.equal(HUELLAS_EXAMEN.size, 0);
+test('nombre-mas-preciso · casos reservados: la hoja y el examen no salen nunca', () => {
+  assert.ok(CASOS_HOJA.length > 0 && HUELLAS_EXAMEN.size > 0);
+  assert.equal(L.esReservado('rombo', { D: 8, d: 4 }), true);
+  assert.equal(L.esReservado('rombo', { D: 12, d: 6 }), true);
+  assert.equal(L.esReservado('rombo', { D: 10, d: 4 }), false);
   assert.equal(L.esReservado('cuadrado', { lado: 5 }), false);
-  CASOS_HOJA.push({ tipo: 'cuadrado', lado: 5 });
-  HUELLAS_EXAMEN.add(huellaCaso('cuadrilatero', { vertices: verticesDe('rombo', { D: 10, d: 6 }) }));
+  for (const it of [...items(ej1, 15), ...items(ej4, 16)]) assert.equal(L.esReservado(it.clase, it.m), false, L.claveFigura(it));
+});
+
+test('nombre-mas-preciso · casos reservados: el mecanismo aparta lo que se le da (copias de las listas)', () => {
+  const hoja = CASOS_HOJA.splice(0), examen = [...HUELLAS_EXAMEN]; HUELLAS_EXAMEN.clear();
   try {
+    assert.equal(L.esReservado('cuadrado', { lado: 5 }), false);
+    CASOS_HOJA.push({ tipo: 'cuadrado', lado: 5 });
+    HUELLAS_EXAMEN.add(huellaCaso('cuadrilatero', { vertices: verticesDe('rombo', { D: 10, d: 6 }) }));
     assert.equal(L.esReservado('cuadrado', { lado: 5 }), true);
     assert.equal(L.esReservado('rombo', { D: 10, d: 6 }), true);
     assert.equal(L.esReservado('rombo', { D: 10, d: 4 }), false);
@@ -178,7 +186,20 @@ test('nombre-mas-preciso · casos reservados: hoja y examen no salen nunca (con 
       assert.ok(!(it.clase === 'cuadrado' && it.m.lado === 5));
       assert.ok(!(it.clase === 'rombo' && it.m.D === 10 && it.m.d === 6));
     }
-  } finally { CASOS_HOJA.length = 0; HUELLAS_EXAMEN.clear(); }
+  } finally { CASOS_HOJA.length = 0; CASOS_HOJA.push(...hoja); HUELLAS_EXAMEN.clear(); examen.forEach(h => HUELLAS_EXAMEN.add(h)); }
+});
+
+test('nombre-mas-preciso · el ejemplo de la introducción no es un caso del papel', () => {
+  assert.equal(L.esReservado(X.EJEMPLO.clase, X.EJEMPLO.m), false);
+});
+
+test('nombre-mas-preciso · textos: el feedback del romboide no niega lados iguales y la concordancia es plural', () => {
+  for (const idioma of ['es', 'en']) {
+    const t = X.motivoNombre('rombo', 'romboide', idioma);
+    assert.doesNotMatch(t, /no tiene lados iguales|has no equal sides/);
+  }
+  assert.match(X.motivoNombre('rombo', 'romboide', 'es'), /los cuatro lados iguales ni ningún ángulo recto/);
+  for (const f of L.BANCO) assert.doesNotMatch(X.explicaVF({ id: f.id }, 'es'), /Le falta /, f.id);
 });
 
 test('nombre-mas-preciso · textos: sin restos, sin × ni ∠, sin trapecio ni cometa', () => {

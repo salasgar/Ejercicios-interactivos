@@ -19,7 +19,11 @@ export const PROP = Object.freeze({
   rectos4: { es: 'cuatro ángulos rectos', en: 'four right angles' },
   paralelos: { es: 'los lados opuestos paralelos', en: 'opposite sides parallel' },
 });
-const propsTexto = (lista_, idioma) => lista_.map(p => PROP[p][idioma]).join(idioma === 'es' ? ' y ' : ' and ');
+const propsTexto = (lista_, idioma) => {
+  const t = lista_.map(p => PROP[p][idioma]);
+  const y = idioma === 'es' ? ' y ' : ' and ';
+  return t.length < 3 ? t.join(y) : `${t.slice(0, -1).join(', ')}${y}${t[t.length - 1]}`;
+};
 /** Lo que tiene la figura DE MÁS que `elegido` no pide (o lo que le falta). */
 const PROPS_FIGURA = Object.freeze({ cuadrado: PROPS.cuadrado, rectangulo: PROPS.rectangulo, rombo: PROPS.rombo, romboide: ['paralelos'], paralelogramo: PROPS.paralelogramo });
 
@@ -83,8 +87,8 @@ export function motivoNombre(clase, elegido, idioma) {
   const tiene = PROPS_FIGURA[clase];
   if (elegido === 'romboide') {
     const extra = tiene.filter(p => p !== 'paralelos');
-    return es ? `un romboide no tiene lados iguales ni ángulos rectos, y esta figura tiene ${propsTexto(extra, 'es')}.`
-      : `a rhomboid has no equal sides and no right angles, and this shape has ${propsTexto(extra, 'en')}.`;
+    return es ? `un romboide no tiene los cuatro lados iguales ni ningún ángulo recto, y esta figura tiene ${propsTexto(extra, 'es')}.`
+      : `a rhomboid does not have four equal sides or any right angle, and this shape has ${propsTexto(extra, 'en')}.`;
   }
   const pide = PROPS[elegido];
   const falta = pide.filter(p => !tiene.includes(p));
@@ -168,7 +172,7 @@ export function explicaVF(it, idioma) {
     const falta = pide.filter(p => !PROPS[f.a].includes(p));
     pasos.push(es ? `Un ${N(f.a).es} tiene ${propsTexto(PROPS[f.a], 'es')}.` : `A ${N(f.a).en} has ${propsTexto(PROPS[f.a], 'en')}.`);
     if (f.tipo === 'todo') pasos.push(es ? `${mayus(art(f.b, 'es'))} pide ${propsTexto(pide, 'es')}.` : `${mayus(art(f.b, 'en'))} needs ${propsTexto(pide, 'en')}.`);
-    if (falta.length) pasos.push(es ? `Le falta ${propsTexto(falta, 'es')}. ${CONTRAEJEMPLO[falta[0]].es}` : `It lacks ${propsTexto(falta, 'en')}. ${CONTRAEJEMPLO[falta[0]].en}`);
+    if (falta.length) pasos.push(es ? `Le faltan ${propsTexto(falta, 'es')}. ${CONTRAEJEMPLO[falta[0]].es}` : `It lacks ${propsTexto(falta, 'en')}. ${CONTRAEJEMPLO[falta[0]].en}`);
     else pasos.push(es ? 'No le falta nada: lo cumple.' : 'Nothing is missing: it fits.');
   } else if (f.tipo === 'algunos' || f.tipo === 'ninguno') {
     pasos.push(es ? 'Un cuadrado es a la vez rectángulo, rombo y paralelogramo (tiene todas las propiedades).' : 'A square is a rectangle, a rhombus and a parallelogram at the same time (it has all the properties).');
@@ -214,7 +218,7 @@ export function feedbackSeleccion(it, marcados, idioma) {
 
 // ─── Introducciones ────────────────────────────────────────────────────────────
 
-const EJEMPLO = { clase: 'rombo', m: { D: 8, d: 4 }, giro: 0, reflejo: false };
+export const EJEMPLO = { clase: 'rombo', m: { D: 9, d: 5 }, giro: 0, reflejo: false };
 const MARCAS = {
   es: `<p>Las <strong>rayitas</strong> iguales marcan lados que miden lo mismo; el <strong>cuadradito</strong> marca un ángulo recto; las <strong>flechas</strong> marcan lados paralelos.</p>
        <p>Se clasifica por las marcas, no por cómo está colocada la figura.</p>`,
