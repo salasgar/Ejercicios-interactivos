@@ -40,6 +40,37 @@ export const LO_CORRECTO = { es: 'Lo correcto es:', en: 'The right way is:' };
 export const reglaEnNegrita = html => `<strong class="regla-rota">${html}</strong>`;
 
 /**
+ * Lo que está mal de una línea mala, en trozos [[texto, mal]] (JL, 16-12-2026: en el feedback de «Caza el error»
+ * sale en rojo solo eso). Se compara pieza a pieza (las piezas van separadas por espacios) con la línea bien hecha:
+ * `buenas` es una o varias candidatas, y vale la que tenga las mismas piezas y menos diferencias («11 + 7» frente a
+ * «−11 + 7»: solo el «11»). Si ninguna tiene las mismas piezas, o si están mal todos los números, está mal la
+ * línea entera. Sin «= » delante.
+ */
+const OPERADOR = /^[+−\-·:÷=]$/;
+export function trozosMalos(mala, buenas) {
+  const a = mala.split(' ');
+  let mejor = null;
+  for (const b of [].concat(buenas).map(t => t.split(' '))) {
+    if (b.length !== a.length) continue;
+    const marcas = a.map((p, i) => p !== b[i]);
+    const n = marcas.filter(Boolean).length;
+    if (n && (!mejor || n < mejor.n)) mejor = { marcas, n };
+  }
+  let marcas = mejor?.marcas ?? a.map(() => true);
+  // Si está mal todo lo que no es un signo de operación («13 − 6» frente a «5 − 2»), el paso entero está mal.
+  if (a.every((p, i) => marcas[i] || OPERADOR.test(p))) marcas = a.map(() => true);
+  const trozos = [];
+  a.forEach((p, i) => {
+    const ultimo = trozos.at(-1);
+    if (ultimo && ultimo[1] === marcas[i]) ultimo[0] += ` ${p}`; else trozos.push([p, marcas[i]]);
+  });
+  return trozos;
+}
+
+/** Los trozos de `trozosMalos` en HTML, con lo que está mal en `<span class="trozo-mal">` (en rojo). */
+export const htmlTrozos = (trozos, pintar) => trozos.map(([t, mal]) => (mal ? `<span class="trozo-mal">${pintar(t)}</span>` : pintar(t))).join(' ');
+
+/**
  * El cálculo como lista, sin números: `lineasHtml[0]` es el enunciado (va marcado, para que se vea que no es
  * un paso del alumno) y el resto, los pasos.
  */

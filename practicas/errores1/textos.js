@@ -671,7 +671,7 @@ export const PASOS_POR_ID = Object.fromEntries(PASOS.map(p => [p.id, p]));
 // ─── Explicaciones («No lo sé» y feedback) ─────────────────────────────────────
 
 import { esc } from '../_comun/textos.js';
-import { errorEnLinea, entreLineas, LO_CORRECTO, reglaEnNegrita } from '../_comun/procedimiento.js';
+import { errorEnLinea, entreLineas, LO_CORRECTO, reglaEnNegrita, trozosMalos, htmlTrozos } from '../_comun/procedimiento.js';
 import { FAMILIA_POR_ID } from './familias.js';
 
 export const LETRAS = ['A', 'B', 'C', 'D'];
@@ -679,8 +679,18 @@ export const LETRAS = ['A', 'B', 'C', 'D'];
 /** Texto de una línea a HTML seguro, con los exponentes `2^3` como <sup>. */
 export const html = texto => esc(texto).replace(/\^(\d+)/g, '<sup>$1</sup>');
 
+/**
+ * La línea mala del ítem en HTML, con lo que está mal en rojo (JL, 16-12-2026): se compara con las líneas de la
+ * cuenta bien hecha (`corregida`); si ninguna casa pieza a pieza, la línea entera.
+ */
+export function lineaMalaHtml(item, tt) {
+  const [, igual = '', mala] = /^(= )?([\s\S]*)$/.exec(tt(item.lineas[item.error.linea]));
+  const plantilla = PLANTILLA_POR_ID[item.plantilla];
+  const buenas = plantilla.corregida ? tt(plantilla.corregida(item.params)).split(' = ') : [];
+  return `${igual}${htmlTrozos(trozosMalos(mala, buenas), html)}`;
+}
 /** La línea mala del ítem, en un <span>, sin número. */
-const lineaMala = (item, tt) => `<span class="linea-mala">${html(tt(item.lineas[item.error.linea]))}</span>`;
+const lineaMala = (item, tt) => `<span class="linea-mala">${lineaMalaHtml(item, tt)}</span>`;
 /** «Lo correcto es: …» con la cuenta bien hecha de la plantilla. */
 const loCorrecto = (item, tt) => `${tt(LO_CORRECTO)} ${html(minuscula(tt(PLANTILLA_POR_ID[item.plantilla].corregida(item.params))))}`;
 const regla = (item, tt) => reglaEnNegrita(html(tt(REGLAS[item.error.nombre])));

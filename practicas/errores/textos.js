@@ -10,6 +10,8 @@
 //   { id, error, excluidos?, enunciado?(params) → { es, en }, numeros(rng) → params, lineas(params) → [{ es, en }],
 //     corregida(params) | porque(params) → { es, en } }
 // `error` es null (el procedimiento está bien) o { linea (desde 0, en `lineas`), nombre }.
+// `malo(params)` (opcional, 16-12-2026): el trozo de la línea mala que sale en rojo en el feedback; sin él, o si la
+// frase entera es lo que está mal («Todo número impar es primo»), la línea entera.
 // `enunciado` (22-11): lo que se pide, que el ítem pone delante como primera línea y que NO se puede pulsar.
 // Las plantillas sin él ya empiezan por el enunciado («Calcula 2^3 · 5.», «Sale a las…»).
 // Los exponentes se escriben `2^3`; la interfaz los pinta con <sup>.
@@ -168,6 +170,7 @@ export const PLANTILLAS = [
   // ── Con error ──
   {
     id: 'e-cruzado',
+    malo: () => L('con el mayor exponente', 'with the biggest exponent'),
     enunciado: ({ a, b }) => L(`Calcula el m.c.d. de ${a} y ${b}.`, `Find the GCD of ${a} and ${b}.`),
     error: { linea: 1, nombre: 'cruzado' },
     numeros: rng => { const [a, b] = rng.elegir(PARES_COMUNES); return { a, b }; },
@@ -182,6 +185,7 @@ export const PLANTILLAS = [
   },
   {
     id: 'e-mcm-comunes',
+    malo: () => L('solo los primos comunes', 'only the common primes'),
     enunciado: ({ a, b }) => L(`Calcula el m.c.m. de ${a} y ${b}.`, `Find the LCM of ${a} and ${b}.`),
     error: { linea: 1, nombre: 'mcmComunes' },
     numeros: rng => { const [a, b] = rng.elegir(PARES_NO_COMUNES); return { a, b }; },
@@ -196,6 +200,7 @@ export const PLANTILLAS = [
   },
   {
     id: 'e-potencia',
+    malo: ({ b, e }) => L(`${b} · ${e} = ${b * e}`, `${b} · ${e} = ${b * e}`),
     error: { linea: 1, nombre: 'potencia' },
     numeros: rng => ({ b: rng.elegir([2, 3, 5]), e: rng.elegir([3, 4]), k: rng.elegir([3, 5, 7]) }),
     lineas: ({ b, e, k }) => [
@@ -209,6 +214,7 @@ export const PLANTILLAS = [
   },
   {
     id: 'e-ultima-cifra-3',
+    malo: () => L('la última cifra', 'the last digit'),
     enunciado: ({ n }) => L(`¿Es ${n} divisible entre 3?`, `Is ${n} divisible by 3?`),
     error: { linea: 0, nombre: 'ultimaCifra3' },
     numeros: rng => ({ n: rng.elegir(NO_MULT3_ACABA_3_6_9) }),
@@ -223,6 +229,7 @@ export const PLANTILLAS = [
   },
   {
     id: 'e-tres-nueve',
+    malo: () => L('divisible entre 9', 'divisible by 9'),
     enunciado: ({ n }) => L(`¿Es ${n} divisible entre 9?`, `Is ${n} divisible by 9?`),
     error: { linea: 2, nombre: 'tres9' },
     numeros: rng => ({ n: rng.elegir(MULT3_NO9) }),
@@ -253,6 +260,7 @@ export const PLANTILLAS = [
   },
   {
     id: 'e-multiplo-divisor-a',
+    malo: () => L('es múltiplo de', 'is a multiple of'),
     enunciado: ({ a, b }) => L(`¿Qué relación hay entre ${a} y ${b}?`, `How are ${a} and ${b} related?`),
     error: { linea: 1, nombre: 'multiploDivisor' },
     numeros: rng => { const b = rng.entero(2, 13), k = rng.entero(2, 9); return { a: b * k, b, k }; },
@@ -264,6 +272,7 @@ export const PLANTILLAS = [
   },
   {
     id: 'e-multiplo-divisor-b',
+    malo: () => L('es divisor de', 'is a divisor of'),
     enunciado: ({ a, b }) => L(`¿Qué relación hay entre ${a} y ${b}?`, `How are ${a} and ${b} related?`),
     error: { linea: 1, nombre: 'multiploDivisor' },
     numeros: rng => { const b = rng.entero(2, 13), k = rng.entero(2, 9); return { a: b * k, b, k }; },
@@ -275,6 +284,7 @@ export const PLANTILLAS = [
   },
   {
     id: 'e-mcd-cero',
+    malo: () => L('0', '0'),
     enunciado: ({ a, b }) => L(`Calcula el m.c.d. de ${a} y ${b}.`, `Find the GCD of ${a} and ${b}.`),
     error: { linea: 2, nombre: 'mcdCero' },
     numeros: rng => { const [a, b] = rng.elegir(PARES_SIN_COMUN); return { a, b }; },
@@ -315,6 +325,7 @@ export const PLANTILLAS = [
   },
   {
     id: 'e-minutos',
+    malo: ({ m, d }) => L(`1 hora y ${m + d - 100} minutos`, `1 hour and ${m + d - 100} minutes`),
     error: { linea: 2, nombre: 'minutos' },
     numeros: numerosMinutos,
     lineas: ({ h, m, d }) => [
@@ -344,6 +355,7 @@ export const PLANTILLAS = [
   },
   {
     id: 'e-trozos',
+    malo: ({ a, b }) => L(`${mcd(a, b)} trozos`, `${mcd(a, b)} pieces`),
     error: { linea: 3, nombre: 'trozos' },
     numeros: rng => { const [a, b] = rng.elegir(PARES_CUERDAS); return { a, b }; },
     lineas: ({ a, b }) => [
@@ -912,7 +924,16 @@ const minuscula = txt => (/^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(txt) ? txt[0]
 const comillasIn = txt => txt.replace(/"([^"]+)"/g, '“$1”');
 
 /** La línea mala del ítem, en un <span>, sin número. */
-const lineaMala = (item, tt) => `<span class="linea-mala">${html(tt(item.lineas[item.error.linea]))}</span>`;
+/** La línea mala del ítem en HTML, con lo que está mal en rojo (JL, 16-12-2026): el trozo `malo` de la plantilla o la línea entera. */
+export function lineaMalaHtml(item, tt) {
+  const texto = tt(item.lineas[item.error.linea]);
+  const malo = PLANTILLA_POR_ID[item.plantilla].malo?.(item.params);
+  const trozo = malo ? tt(malo) : null;
+  const i = trozo ? texto.lastIndexOf(trozo) : -1;
+  if (i < 0) return `<span class="trozo-mal">${html(texto)}</span>`;
+  return `${html(texto.slice(0, i))}<span class="trozo-mal">${html(trozo)}</span>${html(texto.slice(i + trozo.length))}`;
+}
+const lineaMala = (item, tt) => `<span class="linea-mala">${lineaMalaHtml(item, tt)}</span>`;
 /** «Lo correcto es: …» con la cuenta bien hecha de la plantilla. */
 const loCorrecto = (item, tt) => `${tt(LO_CORRECTO)} ${html(minuscula(tt(PLANTILLA_POR_ID[item.plantilla].corregida(item.params))))}`;
 const regla = (item, tt) => reglaEnNegrita(esc(tt(REGLAS[item.error.nombre])));

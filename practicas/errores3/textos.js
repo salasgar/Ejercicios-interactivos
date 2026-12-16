@@ -73,7 +73,8 @@ export const REGLAS = {
 
 import { esc } from '../_comun/textos.js';
 import { html as htmlEntero, ERRORES_TIPICOS } from '../_comun/enteros.js';
-import { errorEnLinea, lineaN, LO_CORRECTO, reglaEnNegrita } from '../_comun/procedimiento.js';
+import { errorEnLinea, lineaN, LO_CORRECTO, reglaEnNegrita, trozosMalos, htmlTrozos } from '../_comun/procedimiento.js';
+export { trozosMalos };
 import { PLANTILLA_POR_ID, VALIDA_POR_ID, LETRAS, CUENTA, explicaColumna } from './logica.js';
 
 /** Texto con números a HTML seguro, con los exponentes `2^3` como <sup>. */
@@ -82,23 +83,8 @@ export const nombreError = (id, tt) => texto(tt(ERRORES_TIPICOS[id].nombre));
 /** El nombre del error como frase («Ha sumado los números aunque tienen signos distintos.»). */
 const frase = (id, tt) => `${nombreError(id, tt)}.`;
 const regla = (id, tt) => reglaEnNegrita(texto(tt(REGLAS[id])));
-/**
- * Los trozos de la línea mala `mala` frente a la corregida `buena`: [[texto, mal]]. Pieza a pieza (separadas por
- * espacios) si tienen las mismas piezas («11 + 7» / «−11 + 7»: solo el «11»); si no, la línea entera está mal.
- */
-export function trozosMalos(mala, buena) {
-  const a = mala.split(' '), b = buena.split(' ');
-  const marcas = a.length === b.length ? a.map((p, i) => p !== b[i]) : a.map(() => true);
-  const trozos = [];
-  a.forEach((p, i) => {
-    const ultimo = trozos.at(-1);
-    if (ultimo && ultimo[1] === marcas[i]) ultimo[0] += ` ${p}`; else trozos.push([p, marcas[i]]);
-  });
-  return trozos;
-}
 /** La línea mala del ítem con solo lo que está mal en rojo (JL, 16-12-2026), con «= » delante si no es la primera. */
-export const lineaMarcada = item => `${item.falsa ? '= ' : ''}${trozosMalos(item.lineas[item.falsa], PLANTILLA_POR_ID[item.plantilla].corregida(item.params))
-  .map(([t, mal]) => (mal ? `<span class="trozo-mal">${texto(t)}</span>` : texto(t))).join(' ')}`;
+export const lineaMarcada = item => `${item.falsa ? '= ' : ''}${htmlTrozos(trozosMalos(item.lineas[item.falsa], PLANTILLA_POR_ID[item.plantilla].corregida(item.params)), texto)}`;
 /** Una línea del cálculo: la primera tal cual y las demás con «= » delante. */
 export const linea = (expr, i) => `${i ? '= ' : ''}${htmlEntero(expr)}`;
 /** Una línea en columna, como en clase: «= 5 − 3 + 7 =» (la última, sin el «=» del final). */

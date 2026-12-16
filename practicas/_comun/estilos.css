@@ -201,6 +201,8 @@ input.campo-numero--malo { border-color: #d97706; background: var(--aviso-claro)
 .ejercicio .feedback strong { display: inline; margin: 0; }
 .feedback--bien { background: var(--correcto-claro); color: #14532d; }
 .feedback--mal { background: var(--error-claro); color: #7f1d1d; }
+/* «Caza el error»: lo que está mal de la línea mala, en rojo (JL, 16-12-2026; `trozosMalos` en procedimiento.js). */
+.trozo-mal { color: var(--error); }
 /* «No lo sé» (base.js): el botón con su cuenta de ayudas, y la explicación, que no es ni acierto ni fallo. */
 .feedback--ayuda { background: var(--aviso-claro); color: #713f12; }
 .zona-ayuda { margin-top: 1.1rem; text-align: center; }

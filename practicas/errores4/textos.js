@@ -80,7 +80,8 @@ const nombre = (item, es) => ERRORES_TIPICOS[item.error].nombre[es ? 'es' : 'en'
 export function explicaBienMal(item, { idioma, tt }) {
   const es = idioma === 'es';
   // Lo que dice el ítem cuando es falso: en una igualdad, su resultado; en una comparación, el signo.
-  const dice = esComparacion(item) ? cuenta(`${ex(item.izq)} ${REL[item.rel]} ${ex(item.der)}`) : cuenta(ex(item.der));
+  // Lo que está mal, en rojo (JL, 16-12-2026).
+  const dice = esComparacion(item) ? cuenta(`${ex(item.izq)} <span class="trozo-mal">${REL[item.rel]}</span> ${ex(item.der)}`) : cuenta(`<span class="trozo-mal">${ex(item.der)}</span>`);
   const fin = item.verdadera
     ? (es ? `Es justo lo que dice. La respuesta es «${TX.verdadera.es}».` : `That is exactly what it says. The answer is “${TX.verdadera.en}”.`)
     : (es ? `No es lo que dice (${dice}). La respuesta es «${TX.falsa.es}», y el error, «${nombre(item, es)}».`

@@ -5,7 +5,7 @@ import { arrancar } from '../_comun/base.js';
 import { elecciones } from '../_comun/piezas.js';
 import { lista, columnasPulsables, columnasFijas } from '../_comun/procedimiento.js';
 import { esc } from '../_comun/textos.js';
-import { TX, NOMBRES, html, explicacion, explicacionPasos, explicaHay, explicaLinea, explicaNombre, explicaPasos, explicacionColumnas, enunciadoColumnas, columnasDe, LETRAS } from './textos.js';
+import { TX, NOMBRES, html, lineaMalaHtml, explicacion, explicacionPasos, explicaHay, explicaLinea, explicaNombre, explicaPasos, explicacionColumnas, enunciadoColumnas, columnasDe, LETRAS } from './textos.js';
 import { generarHay, generarColumnas, generarNombre, generarPasos, claveItem, clavePasos } from './logica.js';
 
 /** El procedimiento sin números de línea (se confundían con los de la cuenta); la primera línea es el enunciado. */
@@ -16,6 +16,13 @@ const enunciadoLinea = (item, textos) => `<p class="instruccion">${textos.tt(TX.
 const enunciadoNombre = (item, textos) => `<p class="instruccion">${textos.tt(TX.instruccion.nombre)}</p>${procedimiento(item, textos)}`;
 const enunciadoPasos = (item, textos) => `<p class="instruccion">${textos.tt(TX.instruccion.pasos)}</p>${procedimiento(item, textos)}`;
 
+/** En el feedback, lo que está mal de la línea mala del procedimiento, en rojo (JL, 16-12-2026). */
+function marcarLineaMala(contenedor, item, tt) {
+  if (!item.error) return;
+  const li = contenedor.querySelectorAll('.procedimiento__linea')[item.error.linea];
+  if (li) li.innerHTML = lineaMalaHtml(item, tt);
+}
+
 function montarHay(contenedor, item, api) {
   const { tt } = api;
   contenedor.innerHTML = enunciadoHay(item, api);
@@ -25,6 +32,7 @@ function montarHay(contenedor, item, api) {
     alElegir(valor) {
       if (api.respondido()) return;
       botones.marcar([item.solucion], valor);
+      marcarLineaMala(contenedor, item, tt);
       api.responder({ acierto: valor === item.solucion, html: textos => explicacion(item, textos), espera: 3200 });
     },
   });

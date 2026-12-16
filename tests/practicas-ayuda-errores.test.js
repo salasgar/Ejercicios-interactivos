@@ -9,6 +9,8 @@ import { generarHay, generarColumnas, generarNombre } from '../practicas/errores
 import { explicaItem, explicaHay, explicaNombre, explicacionColumnas, explicaColumnas, NOMBRES, REGLAS, PLANTILLAS, PLANTILLA_POR_ID, TX, LETRAS, rutaDe, html, CUENTA, CUENTAS, porqueCuenta } from '../practicas/errores/textos.js';
 import { LO_CORRECTO } from '../practicas/_comun/procedimiento.js';
 import { errorEnLinea } from '../practicas/_comun/procedimiento.js';
+/** Sin las marcas en rojo de lo que está mal (JL, 16-12-2026): la línea mala queda como siempre. */
+const sinRojo = h => h.replace(/<span class="trozo-mal">(.*?)<\/span>/g, '$1');
 
 const IDIOMAS = ['es', 'en'];
 const textosDe = idioma => ({ idioma, t: T[idioma], tt: obj => obj[idioma], esc });
@@ -27,7 +29,7 @@ function comun(item, idioma, h) {
     assert.ok(h.includes(errorEnLinea(item.error.linea, idioma)), `lleva la línea: ${plano(h)}`);
     assert.doesNotMatch(h, /linea-mala">\d+\. /, 'sin el número delante de la línea');
     assert.doesNotMatch(h, /Se llama|It is called|línea \d|line \d/, plano(h));
-    assert.ok(h.includes(html(item.lineas[item.error.linea][idioma])), 'cita la línea que está mal');
+    assert.ok(sinRojo(h).includes(html(item.lineas[item.error.linea][idioma])), 'cita la línea que está mal');
     assert.ok(plano(h).includes(plano(html(plantilla.corregida(item.params)[idioma])).slice(1)), 'lleva la cuenta bien hecha');
     assert.ok(h.includes(`<strong class="regla-rota">${esc(REGLAS[item.error.nombre][idioma])}</strong>`), 'la regla rota, en negrita');
     assert.ok(h.includes(esc(NOMBRES[item.error.nombre][idioma])), 'lleva el nombre del error');
@@ -79,7 +81,7 @@ function tarjeta(nombre, item, idioma, h) {
   assert.match(h, REGLA_DE[nombre][idioma], `la regla va delante: ${p}`);
   assert.doesNotMatch(h, /respuesta es:|answer is:/, 'sin dos puntos entre el verbo y la respuesta');
   // (la línea citada del alumno, tal cual, puede empezar por mayúscula)
-  assert.doesNotMatch(plano(h.replace(/<span class="linea-mala">.*?<\/span>/, 'x.')), /: [A-ZÁÉÍÓÚ][a-záéíóú]/, `minúscula tras dos puntos: ${p}`);
+  assert.doesNotMatch(plano(sinRojo(h).replace(/<span class="linea-mala">.*?<\/span>/, 'x.')), /: [A-ZÁÉÍÓÚ][a-záéíóú]/, `minúscula tras dos puntos: ${p}`);
   const plantilla = PLANTILLA_POR_ID[item.plantilla];
   const fin = idioma === 'es' ? 'La respuesta es' : 'The answer is';
   assert.equal(cuenta(h, fin), 1, 'una sola respuesta');
@@ -98,7 +100,7 @@ function tarjeta(nombre, item, idioma, h) {
     return;
   }
   // Con error: la línea mala citada y la cuenta bien hecha (sus números: el resultado bueno de la plantilla).
-  assert.ok(h.includes(html(item.lineas[item.error.linea][idioma])), 'cita la línea que está mal');
+  assert.ok(sinRojo(h).includes(html(item.lineas[item.error.linea][idioma])), 'cita la línea que está mal');
   const corr = plano(html(plantilla.corregida(item.params)[idioma]));
   const numeros = corr.match(/\d+/g) ?? [];
   for (const x of numeros) assert.ok(p.includes(x), `lleva el ${x} de la cuenta bien hecha: ${p}`);

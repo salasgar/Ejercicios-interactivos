@@ -20,9 +20,12 @@ const nombreError = (id, tt) => tt(ERRORES_TIPICOS[id].nombre);
 const frase = (id, tt) => `${nombreError(id, tt)}.`;
 /** La regla de la operación, en negrita. */
 const reglaRota = (item, tt) => reglaEnNegrita(tt(regla(item.plantilla)));
-/** La igualdad (o la comparación) en línea: `izq rel der`. */
-const cuenta = (izq, rel, der) => `<span class="cuenta-frac">${ex(izq)} ${REL[rel]} ${ex(der)}</span>`;
+/** La igualdad (o la comparación) en línea: `izq rel der`; `malo` ('rel' o 'der') va en rojo (JL, 16-12-2026). */
+const rojo = (html, si) => (si ? `<span class="trozo-mal">${html}</span>` : html);
+const cuenta = (izq, rel, der, malo = null) => `<span class="cuenta-frac">${ex(izq)} ${rojo(REL[rel], malo === 'rel')} ${rojo(ex(der), malo === 'der')}</span>`;
 const esComparacion = item => Boolean(COMPARACION_POR_ID[item.plantilla]);
+/** Lo que está mal de una igualdad falsa: el resultado; en una comparación falsa, el signo. */
+const malo = item => (item.verdadera ? null : esComparacion(item) ? 'rel' : 'der');
 
 /** Por qué está mal, con los números del ítem (la explicación de la plantilla o la de la comparación). */
 const porque = item => (esComparacion(item) ? porqueComparacion(item.plantilla, item.params) : PLANTILLA_POR_ID[item.plantilla].porque(item.params));
@@ -33,7 +36,7 @@ function explicacionBienMal(item, { tt }) {
   const bien = esComparacion(item)
     ? `${tt(TX.verdadera_cmp)} ${cuenta(item.izq, relacionBuena(item.params), item.der)}`
     : `${tt(LO_CORRECTO)} ${cuenta(item.izq, '=', aTexto(PLANTILLA_POR_ID[item.plantilla].bien(item.params)))}`;
-  return `${tt(TX.es_falsa)} ${cuenta(item.izq, item.rel, item.der)}<br>${frase(item.error, tt)}${reglaRota(item, tt)}${tt(porque(item))}<br>${bien}`;
+  return `${tt(TX.es_falsa)} ${cuenta(item.izq, item.rel, item.der, malo(item))}<br>${frase(item.error, tt)}${reglaRota(item, tt)}${tt(porque(item))}<br>${bien}`;
 }
 
 const enunciadoBienMal = (item, { tt }) =>
@@ -42,6 +45,11 @@ const enunciadoBienMal = (item, { tt }) =>
 function montarBienMal(contenedor, item, api) {
   const { tt } = api;
   contenedor.innerHTML = enunciadoBienMal(item, api);
+  /** Al responder, lo que está mal de la igualdad de arriba, en rojo (JL, 16-12-2026). */
+  const marcarMalo = () => {
+    const igualdad = contenedor.querySelector('.igualdad');
+    if (igualdad && malo(item)) igualdad.innerHTML = cuenta(item.izq, item.rel, item.der, malo(item));
+  };
   const primera = elecciones(contenedor, {
     clase: 'si-no',
     opciones: [{ valor: 'verdadera', html: tt(TX.verdadera) }, { valor: 'falsa', html: tt(TX.falsa) }],
@@ -51,6 +59,7 @@ function montarBienMal(contenedor, item, api) {
         // Verdadera y lo es (acierto), verdadera y no lo es, o falsa cuando era verdadera.
         const acierto = item.verdadera && valor === 'verdadera';
         primera.marcar([item.verdadera ? 'verdadera' : 'falsa'], valor);
+        marcarMalo();
         api.responder({
           acierto, html: textos => explicacionBienMal(item, textos), espera: 3600,
           ...(acierto ? {} : { error: item.verdadera ? 've-un-error-donde-no-lo-hay' : item.error, respuesta: tt(TX[valor]) }),
@@ -66,6 +75,7 @@ function montarBienMal(contenedor, item, api) {
         alElegir(id) {
           if (api.respondido()) return;
           nombres.marcar([item.solucion], id);
+          marcarMalo();
           api.responder({
             acierto: id === item.solucion, html: textos => explicacionBienMal(item, textos), espera: 3600,
             error: item.error, respuesta: id,
