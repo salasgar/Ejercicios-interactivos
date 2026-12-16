@@ -33,7 +33,9 @@ function comprobar(html, idioma, esperado, que) {
 function comprobarCuerpo(item, html, idioma, que) {
   assert.doesNotMatch(html, /Se llama|It is called/, `${que}: ${plano(html)}`);
   if (item.falsa === null) return;
-  assert.ok(html.includes(X.linea(item.lineas[item.falsa], item.falsa)), `${que}: falta la línea mala — ${plano(html)}`);
+  // La línea mala, con lo que está mal en rojo (JL, 16-12-2026): sin las marcas, es la línea tal cual.
+  assert.ok(html.includes(X.lineaMarcada(item)), `${que}: falta la línea mala — ${plano(html)}`);
+  assert.equal(X.lineaMarcada(item).replace(/<span class="trozo-mal">|<\/span>/g, ''), X.linea(item.lineas[item.falsa], item.falsa));
   const corregida = L.PLANTILLA_POR_ID[item.plantilla].corregida(item.params);
   assert.equal(evaluar(corregida), evaluar(item.lineas[item.falsa - 1]), `${que}: la línea corregida no vale lo de antes`);
   assert.ok(html.includes(`${T_CORRECTA[idioma]} <span class="linea-mala">= ${htmlEntero(corregida)}</span>`), `${que}: falta cómo queda bien — ${plano(html)}`);

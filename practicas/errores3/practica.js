@@ -10,7 +10,7 @@ import { elecciones } from '../_comun/piezas.js';
 import { lista, columnasPulsables, columnasFijas } from '../_comun/procedimiento.js';
 import {
   TX, linea, nombreError, explicacion, explicacionColumnas, explicaDonde, explicaCual, explicaSiNo,
-  enunciadoColumnas, columnasDe,
+  enunciadoColumnas, columnasDe, lineaMarcada,
 } from './textos.js';
 import { generarDonde, generarCual, generarSiNo, claveItem, VALIDA_POR_ID, LETRAS } from './logica.js';
 
@@ -66,6 +66,13 @@ function montarCual(contenedor, item, api) {
   });
 }
 
+/** En el feedback, lo que está mal de la línea mala del cálculo, en rojo (JL, 16-12-2026). */
+function marcarLineaMala(contenedor, item) {
+  if (item.falsa === null) return;
+  const li = contenedor.querySelectorAll('.procedimiento__linea')[item.falsa];
+  if (li) li.innerHTML = lineaMarcada(item);
+}
+
 function montarSiNo(contenedor, item, api) {
   const { tt } = api;
   contenedor.innerHTML = enunciado('sino')(item, api);
@@ -75,6 +82,7 @@ function montarSiNo(contenedor, item, api) {
     alElegir(valor) {
       if (api.respondido()) return;
       botones.marcar([item.solucion], valor);
+      marcarLineaMala(contenedor, item);
       api.responder({ acierto: valor === item.solucion, html: textos => explicacion(item, textos), espera: 3600, ...falloDe(item, valor) });
     },
   });

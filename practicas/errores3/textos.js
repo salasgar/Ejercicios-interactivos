@@ -82,6 +82,23 @@ export const nombreError = (id, tt) => texto(tt(ERRORES_TIPICOS[id].nombre));
 /** El nombre del error como frase («Ha sumado los números aunque tienen signos distintos.»). */
 const frase = (id, tt) => `${nombreError(id, tt)}.`;
 const regla = (id, tt) => reglaEnNegrita(texto(tt(REGLAS[id])));
+/**
+ * Los trozos de la línea mala `mala` frente a la corregida `buena`: [[texto, mal]]. Pieza a pieza (separadas por
+ * espacios) si tienen las mismas piezas («11 + 7» / «−11 + 7»: solo el «11»); si no, la línea entera está mal.
+ */
+export function trozosMalos(mala, buena) {
+  const a = mala.split(' '), b = buena.split(' ');
+  const marcas = a.length === b.length ? a.map((p, i) => p !== b[i]) : a.map(() => true);
+  const trozos = [];
+  a.forEach((p, i) => {
+    const ultimo = trozos.at(-1);
+    if (ultimo && ultimo[1] === marcas[i]) ultimo[0] += ` ${p}`; else trozos.push([p, marcas[i]]);
+  });
+  return trozos;
+}
+/** La línea mala del ítem con solo lo que está mal en rojo (JL, 16-12-2026), con «= » delante si no es la primera. */
+export const lineaMarcada = item => `${item.falsa ? '= ' : ''}${trozosMalos(item.lineas[item.falsa], PLANTILLA_POR_ID[item.plantilla].corregida(item.params))
+  .map(([t, mal]) => (mal ? `<span class="trozo-mal">${texto(t)}</span>` : texto(t))).join(' ')}`;
 /** Una línea del cálculo: la primera tal cual y las demás con «= » delante. */
 export const linea = (expr, i) => `${i ? '= ' : ''}${htmlEntero(expr)}`;
 /** Una línea en columna, como en clase: «= 5 − 3 + 7 =» (la última, sin el «=» del final). */
@@ -95,7 +112,7 @@ export const columnasDe = item => item.columnas.map((c, j) => ({
 export function explicacion(item, { tt, idioma }) {
   if (item.falsa === null) return texto(tt(VALIDA_POR_ID[item.plantilla].porque(item.params)));
   const plantilla = PLANTILLA_POR_ID[item.plantilla];
-  return `${errorEnLinea(item.falsa, idioma)} <span class="linea-mala">${linea(item.lineas[item.falsa], item.falsa)}</span>`
+  return `${errorEnLinea(item.falsa, idioma)} <span class="linea-mala">${lineaMarcada(item)}</span>`
     + `<br>${frase(item.error, tt)}${regla(item.error, tt)}${texto(tt(plantilla.porque(item.params)))}`
     + `<br>${tt(LO_CORRECTO)} <span class="linea-mala">= ${htmlEntero(plantilla.corregida(item.params))}</span>`;
 }
@@ -130,7 +147,7 @@ const fin = (tt, respuesta) => `<br>${tt(FIN)} <strong>${respuesta}</strong>.`;
 function cuerpo(item, tt) {
   if (item.falsa === null) return texto(tt(VALIDA_POR_ID[item.plantilla].porque(item.params)));
   const plantilla = PLANTILLA_POR_ID[item.plantilla];
-  return `${tt(TX.la_linea_es)} <span class="linea-mala">${linea(item.lineas[item.falsa], item.falsa)}</span>`
+  return `${tt(TX.la_linea_es)} <span class="linea-mala">${lineaMarcada(item)}</span>`
     + `${regla(item.error, tt)}${texto(tt(plantilla.porque(item.params)))}`
     + `<br>${tt(LO_CORRECTO)} <span class="linea-mala">= ${htmlEntero(plantilla.corregida(item.params))}</span>`;
 }

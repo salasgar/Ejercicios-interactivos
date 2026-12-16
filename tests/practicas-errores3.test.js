@@ -8,7 +8,7 @@ import { crearRng } from '../practicas/_comun/rng.js';
 import { ERRORES_TIPICOS, evaluar } from '../practicas/_comun/enteros.js';
 import { CATALOGO } from '../practicas/_comun/catalogo.js';
 import * as L from '../practicas/errores3/logica.js';
-import { TX, REGLAS } from '../practicas/errores3/textos.js';
+import { TX, REGLAS, trozosMalos, lineaMarcada } from '../practicas/errores3/textos.js';
 
 const N = 3000;
 const generar = (fn, semilla = 17) => { const rng = crearRng(semilla); return Array.from({ length: N }, () => fn(rng)); };
@@ -280,4 +280,21 @@ test('claveItem distingue los ítems y el catálogo declara 3 ejercicios', () =>
 
 test('cada error del banco tiene su regla en los dos idiomas (JL, 22-11)', () => {
   for (const p of L.PLANTILLAS) assert.ok(REGLAS[p.error]?.es && REGLAS[p.error]?.en, p.error);
+});
+
+test('ejercicio 3: en el feedback sale en rojo solo lo que está mal de la línea mala (JL, 16-12-2026)', () => {
+  assert.deepEqual(trozosMalos('11 + 7', '−11 + 7'), [['11', true], ['+ 7', false]]);
+  assert.deepEqual(trozosMalos('9 + 2 − 2', '9 − 2 − 2'), [['9', false], ['+', true], ['2 − 2', false]]);
+  assert.deepEqual(trozosMalos('7 · 4', '4 + 12'), [['7 · 4', true]]);
+  assert.deepEqual(trozosMalos('−4 − 13', '−9'), [['−4 − 13', true]]);
+  const vistas = new Set();
+  for (const item of generar(L.generarSiNo, 23)) {
+    if (item.falsa === null) continue;
+    vistas.add(item.plantilla);
+    const trozos = trozosMalos(item.lineas[item.falsa], L.PLANTILLA_POR_ID[item.plantilla].corregida(item.params));
+    assert.equal(trozos.map(t => t[0]).join(' '), item.lineas[item.falsa], 'los trozos rehacen la línea');
+    assert.ok(trozos.some(t => t[1]), `${item.plantilla}: algo en rojo`);
+    assert.match(lineaMarcada(item), /<span class="trozo-mal">/);
+  }
+  assert.equal(vistas.size, L.PLANTILLAS.length, 'todas las plantillas con error');
 });
