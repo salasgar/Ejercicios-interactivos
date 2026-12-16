@@ -43,3 +43,10 @@ Por trozo, los números con un decimal como mucho, en décimas; las líneas `\dr
 `.tex` de los semanales no (sus variantes ya están en el TSV). Huellas con `huellaCaso('pitagoras', …)` de `geometria.js`: lo que se
 sabe con `incognita` (dos catetos → `{ a, b, incognita: 'c' }`; cateto e hipotenusa → `{ a, c, incognita: 'b' }`); el triángulo entero,
 sin `incognita`. Los recuentos de arriba salen de generar con `declaracionDe` (como la base) y contar las huellas.
+
+## Decisión de Juan Luis (16-12-2026): opción A
+En Pitágoras, el caso es **el triángulo con lo que se sabe y su contexto**: la escalera 3-4-5 no es el mismo caso que el triángulo
+de catetos 3 y 4 sin contexto, ni que el cable 3-4-5. Se apartan así los casos del examen 3 (todas sus variantes) y del final A, y de
+la hoja 3 sus ítems tal cual. `esReservado` de `hipotenusa-o-cateto`, `pitagoras-figura` y los tipos de Pitágoras de `errores8` pasa
+a esa huella (lo que se sabe + contexto). Quien lo aplique vuelve a cotejar con el extractor más fino en los finales (un caso por
+apartado) y comprueba que la variedad del 10 % se cumple. Lo dijo él en la sesión de correo del 16-12, a la pregunta de su lista.
