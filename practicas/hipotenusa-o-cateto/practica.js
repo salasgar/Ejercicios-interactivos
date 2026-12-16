@@ -1,4 +1,4 @@
-// «¿Hipotenusa o cateto?» (PU2, tarea 262). Tres ejercicios de la unidad 8 (U8-3C-01, U8-3A-03):
+// «¿Hipotenusa o cateto?» (PU2, tarea 262). Tres ejercicios de la unidad 8 (U8-3C-01 el 1, U8-3A-03 el 2 y el 3):
 //   1. Señala la hipotenusa     un triángulo con letras: cuál es la hipotenusa, o «no tiene»
 //   2. ¿Se suma o se resta?     un triángulo rectángulo con una x: se suman o se restan los cuadrados
 //   3. Elige el planteamiento   una situación con su triángulo: la ecuación de Pitágoras que la resuelve

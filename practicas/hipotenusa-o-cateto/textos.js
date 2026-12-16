@@ -17,7 +17,7 @@ const cuadrado = f => f.multiplicar(f);
 
 export const TX = {
   senala: {
-    nombre: { es: 'Señala la hipotenusa', en: 'Find the hypotenuse' },
+    nombre: { es: 'Señala la hipotenusa', en: 'Spot the hypotenuse' },
     detalle: { es: 'Mira el ángulo recto y señala el lado de enfrente (o di que no hay)', en: 'Look at the right angle and pick the side opposite it (or say there is none)' },
     instruccion: { es: '¿Cuál es la hipotenusa?', en: 'Which side is the hypotenuse?' },
     ninguno: { es: 'No tiene: no es un triángulo rectángulo', en: 'None: it is not a right-angled triangle' },
@@ -149,7 +149,7 @@ export function explicaPlantea(it, idioma) {
     `${es ? 'Planteamiento' : 'Set-up'}: ${cuenta(c.plantea)}`,
     `${cuenta(c.cuadrados)}`,
     `${cuenta(c.valor)}, ${es ? 'luego' : 'so'} ${cuenta(c.raiz)}`,
-  ])}${respuesta(`${frase} ${medidaTexto(c.x, u, idioma)}`, idioma)}`;
+  ])}${respuesta(`${frase.charAt(0).toLowerCase()}${frase.slice(1)} ${medidaTexto(c.x, u, idioma)}`, idioma)}`;
 }
 
 export function feedbackPlantea(it, error, idioma) {

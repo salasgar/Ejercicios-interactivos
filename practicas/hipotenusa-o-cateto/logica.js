@@ -1,7 +1,7 @@
 // «¿Hipotenusa o cateto?» (PU2, tarea 262), unidad 8: la lógica de los tres ejercicios.
-//   1. Señala la hipotenusa   un triángulo con sus lados rotulados con letras: cuál es la hipotenusa (o «no tiene»)  (U8-3A-03)
-//   2. ¿Se suma o se resta?   un triángulo rectángulo con una incógnita: ¿se suman o se restan los cuadrados?       (U8-3C-01)
-//   3. Elige el planteamiento una situación con su triángulo: cuál es la ecuación de Pitágoras que la resuelve      (U8-3C-01)
+//   1. Señala la hipotenusa   un triángulo con sus lados rotulados con letras: cuál es la hipotenusa (o «no tiene»)  (U8-3C-01)
+//   2. ¿Se suma o se resta?   un triángulo rectángulo con una incógnita: ¿se suman o se restan los cuadrados?       (U8-3A-03)
+//   3. Elige el planteamiento una situación con su triángulo: cuál es la ecuación de Pitágoras que la resuelve      (U8-3A-03)
 // Solo ternas del acta; nunca se calcula una raíz que no sea exacta. Los datos, en décimas enteras (JSON plano);
 // las comprobaciones, con Fraccion. Las figuras salen de `geometria.js`.
 
