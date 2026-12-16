@@ -76,8 +76,8 @@ test('errores1 · ejercicio 3: la explicación da el nombre del error', () => {
 test('errores1 · ejercicio 4: la explicación dice si falta un paso', () => {
   for (const idioma of IDIOMAS) for (const item of generar(L.generarPasos, 4)) {
     const t = plano(X.explicaPasos(item, ctx(idioma)));
-    assert.equal(item.solucion, item.salta ? 'si' : 'no');
-    alFinal(t, idioma, Q[idioma]((item.salta ? X.TX.si : X.TX.no)[idioma]));
+    assert.equal(item.solucion, item.salta ? 'no' : 'si');   // «sí» = está paso a paso (JL, 16-12)
+    alFinal(t, idioma, Q[idioma]((item.salta ? X.TX.no : X.TX.si)[idioma]));
     if (item.salta) {
       // La línea que falta, con sus números, y el número de la línea tras la que va
       const p = L.PASOS_POR_ID[item.plantilla];
