@@ -362,10 +362,18 @@ function paramsPit(rng, buscaHipotenusa) {
   if (!preguntas.length) return null;
   const k = rng.elegir(preguntas), d = generarDatos(ctx, rng);
   const [c1, c2] = catetosDe(ctx).map(x => num(d[x])), c = num(d[ctx.roles.c]);
-  const p = { ctx: ctx.id, k, c, u: ctx.unidad, ...(d.nombres ? { nombres: d.nombres } : {}) };
+  const p = { ctx: ctx.id, k, c, u: ctx.unidad, cv: Object.fromEntries(catetosDe(ctx).map(x => [x, num(d[x])])), ...(d.nombres ? { nombres: d.nombres } : {}) };
   if (buscaHipotenusa) return { ...p, a: Math.min(c1, c2), b: Math.max(c1, c2) };
   const buscado = catetosDe(ctx).indexOf(k) === 0 ? c1 : c2, otro = catetosDe(ctx).indexOf(k) === 0 ? c2 : c1;
   return { ...p, s: buscado, o: otro, datos: Object.fromEntries(catetosDe(ctx).map(x => [x, num(d[x])])) };
+}
+// Lado horizontal y vertical de la figura por contexto (como LADOS_FIGURA de hipotenusa-o-cateto): el dibujo dice lo que el enunciado.
+const LADOS_FIGURA = { escalera: { h: 'pie', v: 'altura' }, 'cable-poste': { h: 'distancia', v: 'poste' }, cometa: { h: 'distancia', v: 'altura' }, rampa: { h: 'horizontal', v: 'altura' }, arbol: { h: 'sombra', v: 'arbol' } };
+function figuraPit(p, idioma, busca) {
+  const L = LADOS_FIGURA[p.ctx];
+  if (!L) return trianguloRectangulo(busca ? { a: p.s, b: p.o, c: p.c, incognita: 'a', unidad: p.u, idioma } : { a: p.a, b: p.b, c: p.c, incognita: 'c', unidad: p.u, idioma });
+  const a = p.cv[L.h], b = p.cv[L.v];
+  return trianguloRectangulo({ a, b, c: p.c, incognita: busca ? (p.k === L.h ? 'a' : 'b') : 'c', unidad: p.u, idioma });
 }
 const datosPit = p => {
   const ctx = contexto(p.ctx), cat = catetosDe(ctx), d = { [ctx.roles.c]: cantidad(exacto(String(p.c)), p.u), ...(p.nombres ? { nombres: p.nombres } : {}) };
@@ -378,7 +386,7 @@ tipo({
   params(rng) { for (;;) { const p = paramsPit(rng, true); if (p) return p; } },
   caso: p => ['pitagoras', { a: p.a, b: p.b, c: p.c, incognita: 'c' }],
   enunciado: (p, i) => enunciadoCtx(contexto(p.ctx), datosPit(p), i, p.k),
-  figura: (p, idioma) => trianguloRectangulo({ a: p.a, b: p.b, c: p.c, incognita: 'c', unidad: p.u, idioma }),
+  figura: (p, idioma) => figuraPit(p, idioma, false),
   bien: p => V(p.c, p.u),
   rutas: [
     buena('cuadrados-y-raiz', {
@@ -416,7 +424,7 @@ tipo({
   params(rng) { for (;;) { const p = paramsPit(rng, false); if (p) return p; } },
   caso: p => ['pitagoras', { a: p.s, b: p.o, c: p.c, incognita: 'a' }],
   enunciado: (p, i) => enunciadoCtx(contexto(p.ctx), datosPit(p), i, p.k),
-  figura: (p, idioma) => trianguloRectangulo({ a: p.s, b: p.o, c: p.c, incognita: 'a', unidad: p.u, idioma }),
+  figura: (p, idioma) => figuraPit(p, idioma, true),
   bien: p => V(p.s, p.u),
   rutas: [
     buena('cuadrados-y-raiz', {
@@ -556,7 +564,8 @@ function elegirDistractores(rng, error, fecha, cuantos) {
 }
 
 /** Ejercicio 1: el mismo problema en 2-4 columnas, 1-2 bien y 1-2 mal. */
-export function generarDonde(rng, fecha = hoy()) {
+export function generarDonde(rng, sesion) {
+  const fecha = typeof sesion === 'string' ? sesion : sesion?.fecha ?? hoy();
   const tipos = sorteo(tiposCon(fecha));
   for (let intento = 0; intento < 500; intento++) {
     const tp = rng.elegir(tipos), p = conParams(tp, rng), { bien, mal } = columnasPosibles(tp, p, fecha);
@@ -592,13 +601,15 @@ export function opcionesDeNombre(rng, error, fecha = hoy()) {
 }
 
 /** Ejercicio 2: ¿qué error es? */
-export function generarQue(rng, fecha = hoy()) {
+export function generarQue(rng, sesion) {
+  const fecha = typeof sesion === 'string' ? sesion : sesion?.fecha ?? hoy();
   const { tp, p, r } = generarUna(rng, fecha, () => true);
   return baseItem('que', tp, p, r, { opciones: opcionesDeNombre(rng, r.error, fecha), solucion: r.error });
 }
 
 /** Ejercicio 3: corrígelo (se teclea el resultado bueno). */
-export function generarCorrige(rng, fecha = hoy()) {
+export function generarCorrige(rng, sesion) {
+  const fecha = typeof sesion === 'string' ? sesion : sesion?.fecha ?? hoy();
   const { tp, p, r } = generarUna(rng, fecha, x => x.corrige !== false);
   return baseItem('corrige', tp, p, r, {});
 }

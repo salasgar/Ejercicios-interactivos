@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { crearRng } from '../practicas/_comun/rng.js';
 import { ERRORES_TIPICOS as E, TERNAS, exacto } from '../practicas/_comun/geometria.js';
 import { mismoValor, cantidad } from '../practicas/_comun/proporcion.js';
+import { trianguloRectangulo } from '../practicas/_comun/geometria.js';
 import * as L from '../practicas/errores8/logica.js';
 
 const N = 3000;
@@ -176,4 +177,31 @@ test('errores8 · la reserva se consulta', () => {
   assert.deepEqual(L.CASOS_HOJA, []);
   assert.equal(L.HUELLAS_EXAMEN.size, 0);
   assert.equal(L.esReservado('rectangulo', { base: 12, altura: 8 }), false);
+});
+
+test('errores8 · la base llama a generar(rng, sesion): con un objeto, el filtro usa el reloj y solo salen los tipos del paquete 1', () => {
+  const RealDate = Date;
+  globalThis.Date = class extends RealDate { constructor(...a) { return a.length ? new RealDate(...a) : new RealDate('2027-04-27T10:00:00'); } };
+  try {
+    const sesion = { aciertos: 0, fallos: 0, puntos: 0, vidas: 3, anterior: null, idioma: 'es' };
+    const paq1 = new Set(Object.values(L.TIPOS).filter(t => t.rutas.some(r => r.error && r.paq <= 1)).map(t => t.id));
+    const rng = crearRng(7);
+    for (const fn of [L.generarDonde, L.generarQue, L.generarCorrige]) for (let i = 0; i < 500; i++) {
+      const item = fn(rng, sesion);
+      for (const c of item.columnas ?? [item]) assert.ok(paq1.has(item.t ?? c.t ?? item.t), `tipo fuera del paquete 1: ${item.t}`);
+    }
+  } finally { globalThis.Date = RealDate; }
+});
+
+test('errores8 · la figura de Pitágoras con contexto pone cada lado donde lo dice el enunciado', () => {
+  const LADOS = { escalera: ['pie', 'altura'], 'cable-poste': ['distancia', 'poste'], cometa: ['distancia', 'altura'], rampa: ['horizontal', 'altura'], arbol: ['sombra', 'arbol'] };
+  const rng = crearRng(11), vistos = new Set();
+  for (let i = 0; i < 1500; i++) for (const tp of ['hipotenusa', 'cateto']) {
+    const T = L.TIPOS[tp], p = T.params(rng), lados = LADOS[p.ctx];
+    if (!lados) continue;
+    vistos.add(`${tp}-${p.ctx}`);
+    const [h, v] = lados, esperada = tp === 'hipotenusa' ? { a: p.cv[h], b: p.cv[v], c: p.c, incognita: 'c' } : { a: p.cv[h], b: p.cv[v], c: p.c, incognita: p.k === h ? 'a' : 'b' };
+    assert.equal(T.figura(p, 'es').svg, trianguloRectangulo({ ...esperada, unidad: p.u, idioma: 'es' }).svg);
+  }
+  assert.ok(vistos.size >= 8, `contextos vistos: ${vistos.size}`);
 });
