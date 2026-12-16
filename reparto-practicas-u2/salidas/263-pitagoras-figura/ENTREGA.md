@@ -29,3 +29,6 @@ Clave más repetida: ej. 1 ≈ 7 %, ej. 2 ≈ 4 %, ej. 3 ≈ 8 %, ej. 4 ≈ 3 % 
 ## No comprobado
 - **Clics en navegador**: ni a 375 px ni en ventana ancha ni con el botón «No lo sé» pulsado; solo se ha mirado una captura de las figuras (triángulos girados y reflejados, rectángulos con la x en la diagonal y en un lado) en Chrome headless, que salen bien. Comprobar con `npm run servir` → http://localhost:8080/practicas/pitagoras-figura/ → `?ejercicio=1..4`, en los dos idiomas.
 - Las 15 explicaciones por ejercicio se han leído a mano en los dos idiomas (decimales con coma en español y con punto en inglés).
+
+## Reserva por contexto (16-12-2026, s-20261216T130649-e4fc0966)
+Opción A de Juan Luis: el caso de Pitágoras es lo que se sabe más su contexto (`triangulo`, `figura`, `patio`, `campo`). `reserva.js` ya no está vacío: 6 huellas de la hoja 3 y 14 del examen 3 y el final A (commit b2cdfc5f). Variedad con la reserva: ≤ 7,7 % por clave en los cuatro ejercicios. Sigue sin publicar (273).
