@@ -112,6 +112,8 @@ export const TAREAS = [
     hasta: '2026-11-12',
     // JL, 16-12-2026: el curso que viene, sin ['errores', 2] (columnas: «muy tedioso, hay que leer demasiado»).
     // Este curso se queda como se mandó. Apuntado en la reforma de julio (REGISTRO-DE-MEJORAS.md, punto 8).
+    // JL, 16-12-2026: ['errores', 3] («Nombra el error») retirado de la app (`ocultos` en el catálogo); aquí se
+    // queda porque la tarea ya se mandó. El curso que viene, fuera de la lista.
     estrella: [['clasificador', 2], ['reloj', 2], ['baldosas', 1], ['baldosas', 2], ['errores', 1], ['errores', 2]],
     elegir: [['clasificador', 3], ['reloj', 3], ['baldosas', 3], ['errores', 3], ['leelo', 1], ['criba', 3], ['expresion', 1], ['errores1', 1]],
     nElegir: 4,

@@ -121,6 +121,8 @@ arrancar({
       enunciado: enunciadoColumnas,
       explicacion: explicaColumnas,
     },
+    // Oculto desde el 16-12-2026 (JL: «no me gusta, elimínalo»): `ocultos: [3]` en el catálogo. No sale en el
+    // menú ni en el editor de tareas; sigue aquí porque la tarea 4 lo lleva entre los de elegir.
     {
       nombre: TX.nombre.nombre,
       detalle: TX.detalle.nombre,

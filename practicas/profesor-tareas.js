@@ -12,7 +12,7 @@
 //   cambiarConfig(config) avisa al panel de una configuración nueva ya guardada,
 //   alumnos(), resultados(), alCargar(fn), recargar().
 
-import { CATALOGO, ID_PLANTILLA, UNIDADES, unidadesCon } from './_comun/catalogo.js';
+import { CATALOGO, ID_PLANTILLA, UNIDADES, unidadesCon, ejerciciosVisibles } from './_comun/catalogo.js';
 import { configAJSON, configPlantilla, erroresConfig, fechaISO, MAX_ESTRELLA, MAX_ELEGIR, MAX_RETO, MAX_ID_TAREA, breveDeTarea, topeBreve, minimoBreve } from './_comun/tareas.js';
 
 // --- Lógica pura ------------------------------------------------------------------------
@@ -107,10 +107,10 @@ export function practicasDeUnidad(unidad) {
   return [...disponibles.filter(p => p.unidad === unidad), ...disponibles.filter(p => p.transversal && p.unidad !== unidad)];
 }
 
-/** Los ejercicios de `practicasDeUnidad`: [{ slug, n, practica }] (sin la plantilla ni las no disponibles). */
+/** Los ejercicios de `practicasDeUnidad`: [{ slug, n, practica }] (sin la plantilla ni las no disponibles, ni los `ocultos`). */
 export function ejerciciosDeUnidad(unidad) {
   return practicasDeUnidad(unidad)
-    .flatMap(p => Array.from({ length: p.nEjercicios }, (_, i) => ({ slug: p.slug, n: i + 1, practica: p })));
+    .flatMap(p => ejerciciosVisibles(p).map(n => ({ slug: p.slug, n, practica: p })));
 }
 
 /**
@@ -123,7 +123,13 @@ export function ejerciciosDelFormulario(tarea) {
   const esta = new Set(propios.map(e => `${e.slug}/${e.n}`));
   const otros = [...tarea.estrella, ...tarea.elegir, ...(tarea.reto ?? [])]
     .filter(([slug, n]) => !esta.has(`${slug}/${n}`) && CATALOGO.some(p => p.slug === slug))
-    .map(([slug, n]) => ({ slug, n, practica: CATALOGO.find(p => p.slug === slug), otraUnidad: true }));
+    .map(([slug, n]) => {
+      const practica = CATALOGO.find(p => p.slug === slug);
+      // Un ejercicio `oculto` de su propia unidad que la tarea ya llevaba (la 4 lleva el 3 de «errores»): sale, marcado.
+      return practica.ocultos?.includes(n) && practica.unidad === tarea.unidad
+        ? { slug, n, practica, oculto: true }
+        : { slug, n, practica, otraUnidad: true };
+    });
   return [...propios, ...otros];
 }
 
@@ -135,7 +141,7 @@ export function ejerciciosDelFormulario(tarea) {
 export function retosDeOtraUnidad(tarea) {
   const ya = new Set(ejerciciosDelFormulario(tarea).map(e => `${e.slug}/${e.n}`));
   return CATALOGO.filter(p => p.disponible && p.id !== ID_PLANTILLA)
-    .flatMap(p => Array.from({ length: p.nEjercicios }, (_, i) => ({ slug: p.slug, n: i + 1, practica: p })))
+    .flatMap(p => ejerciciosVisibles(p).map(n => ({ slug: p.slug, n, practica: p })))
     .filter(e => !ya.has(`${e.slug}/${e.n}`));
 }
 
@@ -313,7 +319,7 @@ export function montar(contenedor, contexto) {
     const filas = ejercicios.map(e => {
       const tipo = tipoDe(e.slug, e.n);
       return `
-      <tr><td>${esc(e.practica.nombre.es)}${e.otraUnidad ? ` <span class="pequeno">(${e.practica.unidad ? `unidad ${e.practica.unidad}` : 'otra sección'})</span>` : ''}</td><td>${e.n}. ${esc(nombreDe(e.slug, e.n))} <a class="pequeno" href="${esc(enlaceProbar(e.practica, e.n))}" target="_blank" rel="noopener">probar · <i>try it</i></a></td>
+      <tr><td>${esc(e.practica.nombre.es)}${e.otraUnidad ? ` <span class="pequeno">(${e.practica.unidad ? `unidad ${e.practica.unidad}` : 'otra sección'})</span>` : ''}${e.oculto ? ' <span class="pequeno">(retirado: ya no se ofrece)</span>' : ''}</td><td>${e.n}. ${esc(nombreDe(e.slug, e.n))} <a class="pequeno" href="${esc(enlaceProbar(e.practica, e.n))}" target="_blank" rel="noopener">probar · <i>try it</i></a></td>
         <td><select data-ej="${e.slug}/${e.n}" ${bloqueada && (tipo === 'estrella' || tipo === 'elegir') ? 'disabled' : ''}>
           ${opciones(tipo).map(([v, r]) => `<option value="${v}" ${tipo === v ? 'selected' : ''}>${r}</option>`).join('')}
         </select></td>

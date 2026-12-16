@@ -109,7 +109,8 @@ test('ejerciciosDeUnidad: las prácticas disponibles de esa unidad y, detrás, l
     const lista = ejerciciosDeUnidad(u.n);
     const propias = CATALOGO.filter(p => p.unidad === u.n && p.disponible);
     const ajenas = transversales.filter(p => p.unidad !== u.n);
-    assert.equal(lista.length, [...propias, ...ajenas].reduce((s, p) => s + p.nEjercicios, 0));
+    // Sin los `ocultos` del catálogo (retirados, solo para las tareas que ya los llevan).
+    assert.equal(lista.length, [...propias, ...ajenas].reduce((s, p) => s + p.nEjercicios - (p.ocultos?.length ?? 0), 0));
     assert.ok(lista.every(e => (e.practica.unidad === u.n || e.practica.transversal) && e.slug !== 'plantilla'));
     // Cada ejercicio una sola vez, y las transversales de otra unidad al final.
     assert.equal(new Set(lista.map(e => `${e.slug}/${e.n}`)).size, lista.length);

@@ -12,7 +12,7 @@
 // En cada unidad, las tareas que ya han llegado a su día (`desde` en
 // `_comun/tareas.js`) con su plazo y lo que lleva el alumno en cada una.
 
-import { CATALOGO, ID_PLANTILLA, UNIDADES } from './_comun/catalogo.js';
+import { CATALOGO, ID_PLANTILLA, UNIDADES, ejerciciosVisibles } from './_comun/catalogo.js';
 import { leerCodigoSecreto } from './_comun/codigos.js';
 import { leer, escribir, borrar, cerrarSesion, progresoGuardado } from './_comun/base.js';
 import { T, esc } from './_comun/textos.js';
@@ -390,8 +390,9 @@ function ponerContexto(c) {
 /** Ejercicios terminados de una práctica, según lo guardado en este navegador. */
 function hechos(practica) {
   if (!codigo) return 0;
-  // (`progresoGuardado` mira también la clave antigua de `divisores/`.)
-  return progresoGuardado(practica.slug, codigo).filter(e => e?.terminado).length;
+  // (`progresoGuardado` mira también la clave antigua de `divisores/`.) Los `ocultos` no cuentan.
+  const ej = progresoGuardado(practica.slug, codigo);
+  return ejerciciosVisibles(practica).filter(n => ej[n - 1]?.terminado).length;
 }
 
 // Ids de las tareas asignadas a este alumno (copia del navegador; la nube la pone al día en `arrancar`).
@@ -460,8 +461,9 @@ function pintar() {
 
   const fila = p => {
     const n = hechos(p);
-    const completa = n === p.nEjercicios;
-    const etiqueta = n ? `<span class="etiqueta ${completa ? 'etiqueta--ok' : ''}">${completa ? '✓ ' : ''}${t.portada_hechos(n, p.nEjercicios)}</span>` : '';
+    const total = ejerciciosVisibles(p).length;
+    const completa = n === total;
+    const etiqueta = n ? `<span class="etiqueta ${completa ? 'etiqueta--ok' : ''}">${completa ? '✓ ' : ''}${t.portada_hechos(n, total)}</span>` : '';
     return `
       <li class="lista__item">
         <div><h3>${esc(p.nombre[idioma])}</h3><div class="detalle">${DESCRIPCION[p.slug]?.[idioma] ?? ''}</div>${etiqueta}</div>

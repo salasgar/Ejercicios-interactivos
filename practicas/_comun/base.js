@@ -26,7 +26,7 @@
 // la tarea 71 ya no hay modo antiguo). Las claves del navegador no cambian: el
 // código ya distingue al alumno.
 
-import { practicaPorSlug, adaptarProgreso } from './catalogo.js';
+import { practicaPorSlug, adaptarProgreso, ejerciciosVisibles } from './catalogo.js';
 import { leerCodigoSecreto, formatoDeCodigo } from './codigos.js';
 import {
   ejercicioNuevo, anotar, sumar, ayudar, ayudasDelGrupo, queHaPasado, migrarProgreso, diaDe, medible, sumarSeg, crearCronometro,
@@ -342,6 +342,8 @@ export function arrancar(practica) {
   // Un ejercicio suelto también puede declarar `idioma` (JL, 16-12: «Nombra el error» de la U1, siempre en
   // castellano): manda igual que el de la práctica, pero solo en ese ejercicio.
   const idiomaDelEjercicio = n => idiomaPropio ?? defs[n]?.idioma ?? null;
+  // Los que salen en el menú (desde 0): sin los `ocultos` del catálogo, que solo se abren por enlace (`?ejercicio=n`).
+  const visibles = ejerciciosVisibles(ficha).map(n => n - 1);
 
   const estado = {
     idiomaFijo: null,  // 'es' | 'en' | null (modo alterno); nunca lo elige el alumno
@@ -647,8 +649,8 @@ export function arrancar(practica) {
 
   /** Cuando están todos los ejercicios terminados, la frase de que el profesor ya lo ve (en la nube). */
   function cajaResultado() {
-    if (estado.indice === null || semana !== null || !estado.ej.every(e => e.terminado)) return '';
-    return `<div class="resultado-discreto"><p class="pequeno resultado-discreto__fin">${t().resultado_completo(defs.length)}</p></div>`;
+    if (estado.indice === null || semana !== null || !visibles.every(n => estado.ej[n].terminado)) return '';
+    return `<div class="resultado-discreto"><p class="pequeno resultado-discreto__fin">${t().resultado_completo(visibles.length)}</p></div>`;
   }
 
   /** La frase del menú que explica el contador, según lo que declaren los ejercicios. */
@@ -671,7 +673,8 @@ export function arrancar(practica) {
     pintarCabecera();
     const regla = htmlRegla();
     const varia = regla === t().menu_regla_varia(RACHA, EXTRA);
-    const filas = defs.map((def, n) => {
+    const filas = visibles.map(n => {
+      const def = defs[n];
       const e = estado.ej[n];
       const empezado = e.aciertos + e.fallos > 0;
       const etiqueta = e.terminado

@@ -26,6 +26,15 @@
 // `antes` ejercicios, las listas nuevas se confundirían con las viejas; antes
 // de eso hay que cambiar este mecanismo (o ese ejercicio va a otra práctica).
 // Fábrica: el 1, «Construye el divisor», se quitó el 2026-10-18 (tarea 76).
+//
+// `ocultos` (opcional): ejercicios que siguen en el código pero ya no se
+// ofrecen: no salen en el menú de la práctica ni en el editor de tareas, y la
+// portada y el menú cuentan la práctica como completa sin ellos. Se abren
+// solo por enlace (`?ejercicio=n`), o sea desde una tarea ya mandada que los
+// lleve. Es la forma de retirar un ejercicio a mitad de curso: con `quitados`
+// (o bajando `nEjercicios`) las tareas guardadas que lo llevan dejarían de
+// validar (`erroresTareas`) y su progreso cambiaría de significado.
+// Caza el error (U2): el 3, «Nombra el error», oculto el 2026-12-16 (JL: «no me gusta»; lo lleva la tarea 4).
 
 export const CATALOGO = [
   { id: 0, slug: 'divisores', ruta: '../divisores/', unidad: 2, nombre: { es: 'Divisor, múltiplo, divisible', en: 'Divisor, multiple, divisible' }, nEjercicios: 6, disponible: true },
@@ -41,7 +50,7 @@ export const CATALOGO = [
   { id: 10, slug: 'clasificador', ruta: 'clasificador/', unidad: 2, nombre: { es: '¿m.c.d. o m.c.m.?', en: 'GCD or LCM?' }, nEjercicios: 3, disponible: true },
   { id: 11, slug: 'reloj', ruta: 'reloj/', unidad: 2, nombre: { es: 'Reloj de coincidencias', en: 'Coincidence clock' }, nEjercicios: 3, disponible: true },
   { id: 12, slug: 'baldosas', ruta: 'baldosas/', unidad: 2, nombre: { es: 'Baldosas y cuerdas', en: 'Tiles and ropes' }, nEjercicios: 3, disponible: true },
-  { id: 13, slug: 'errores', ruta: 'errores/', unidad: 2, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 3, disponible: true },
+  { id: 13, slug: 'errores', ruta: 'errores/', unidad: 2, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 3, ocultos: [3], disponible: true },
   { id: 14, slug: 'leelo', ruta: 'leelo/', unidad: 2, nombre: { es: 'Léelo en inglés', en: 'Say it in English' }, nEjercicios: 3, disponible: true },
   { id: 15, slug: 'factorizaciones', ruta: 'factorizaciones/', unidad: 2, nombre: { es: 'Operar con factorizaciones', en: 'Working with factorisations' }, nEjercicios: 3, disponible: true },
   { id: 16, slug: 'parentesis', ruta: 'parentesis/', unidad: 1, nombre: { es: 'Coloca los paréntesis', en: 'Place the brackets' }, nEjercicios: 4, disponible: true },
@@ -232,6 +241,16 @@ export function unidadesCon(fechas = []) {
 
 export function practicaPorSlug(slug) {
   return CATALOGO.find(p => p.slug === slug) ?? null;
+}
+
+/** ¿Está oculto el ejercicio n (empezando en 1) de la práctica `slug`? (campo `ocultos`) */
+export function ejercicioOculto(slug, n) {
+  return practicaPorSlug(slug)?.ocultos?.includes(n) ?? false;
+}
+
+/** Los números (empezando en 1) de los ejercicios que se ofrecen de la práctica `p`: todos menos los `ocultos`. */
+export function ejerciciosVisibles(p) {
+  return Array.from({ length: p.nEjercicios }, (_, i) => i + 1).filter(n => !p.ocultos?.includes(n));
 }
 
 export function practicaPorId(id) {
