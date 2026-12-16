@@ -31,7 +31,11 @@ ya está calculada en `hechos/notas/`; cerraron el 14-12, falta volver a revisar
 (`hipotenusa-o-cateto`, `pitagoras-figura` y `errores8`) y reabrió las tres (`…/262--s-20261215T232705-a4e03ac0-revision.md`,
 `263--…` y `269--…`): `errores8` no filtra por fecha en la app y su figura de Pitágoras contradice el enunciado; en las tres, la
 reserva de Pitágoras espera a que Juan Luis decida qué es «el mismo caso» (`hechos/notas/s-20261215T232705-a4e03ac0-cotejo-pitagoras-u8.md`).
-Las publica la siguiente publicación de la cadena (274-276) en cuanto cierren.
+La tarea 274 revisó el paquete 4 (`nombra-poligono` y `nombre-mas-preciso`) y reabrió las dos
+(`…/264--s-20261215T235652-92b712f4-revision.md` y `265--…`): «a octagon» y un feedback sin artículo en la primera; en la segunda,
+un feedback falso del romboide, formas del papel en las figuras (la lista de reserva ya está calculada en
+`hechos/notas/s-20261215T235652-92b712f4-cotejo-u8-paquete4.md`), el ejemplo de la introducción y «Paralelogramo» partido a 375 px.
+Las publica la siguiente publicación de la cadena (275-276) en cuanto cierren.
 
 ## 1. Qué ve el alumno
 
@@ -123,6 +127,22 @@ Lo aprendido en la revisión del paquete 3 (tarea 273, 2026-12-16):
 - **En Pitágoras, el papel ya usa casi todas las ternas del acta** (52 de 54 entre hojas, exámenes y finales): la reserva de la regla
   11 tal cual deja las prácticas sin ejercicios. Lo decide Juan Luis (nota del cotejo, arriba).
 
+Lo aprendido en la revisión del paquete 4 (tarea 274, 2026-12-16):
+
+- **Cuando la respuesta es un nombre y la figura no lleva medidas, el caso es la forma**: dos figuras semejantes, giradas o
+  reflejadas, son la misma para el alumno, y se comparan por semejanza (razón de lados y ángulo). **Lo que no tiene ningún dato
+  libre no es un caso, es el contenido**: el polígono regular de n lados, el cuadrado, «¿cuántos lados tiene un heptágono?» y las
+  definiciones. Apartarlos vaciaría la práctica; el propio papel los repite entre la hoja y el examen. Método y recuentos en la nota
+  del cotejo del paquete 4. Con Pitágoras no vale: allí los números se ven.
+- **Un caso «por clase» es demasiado grueso**: apartar la pareja (n, tipo) de cada polígono del papel dejaba el ej. 1 de
+  `nombra-poligono` sin pentágonos ni hexágonos y el triángulo regular en el 12,5 % de los ítems.
+- **Los ejemplos fijos de las introducciones también se cotejan**: el rombo del ejemplo de `nombre-mas-preciso` era la forma del de
+  la hoja 4.
+- **«a» o «an» delante del nombre en inglés** («an octagon»): cualquier frase que ponga un artículo delante de un nombre calculado
+  tiene que elegirlo (como `nombreArt`), y un test lo vigila en todo el feedback.
+- **Una palabra larga en una rejilla de 2 × 2 a 375 px** («Paralelogramo», «Parallelogram») se parte a mitad de palabra por el
+  `overflow-wrap: anywhere` de la base: la captura a 375 px de cada ejercicio es la que lo ve.
+
 Tests: `tests/practicas-geometria.test.js` (la base de la unidad) y dos por práctica (lógica y «No lo sé»).
 
 ## 4. El contrato de una práctica
@@ -159,7 +179,7 @@ unidad 8:
 Una fila por práctica, en el orden de los paquetes de la portada. Los ejercicios y las cotas de cada una están en su ENTREGA
 (`reparto-practicas-u2/salidas/NN-<slug>/`) y los escribe aquí la tarea que la publique (271-276).
 
-| id | Práctica | Ejercicios | Paquete | Estado (10-12-2026) |
+| id | Práctica | Ejercicios | Paquete | Estado (16-12-2026) |
 |---|---|---|---|---|
 | 103 | `clasifica-angulo` | 3: por su medida, en la figura, ¿cuál es…? | 1 | reabierta por la 271 (rótulos del ej. 3, inglés, un caso de la hoja) |
 | 104 | `angulo-que-falta` | 4: dos rectas que se cortan, en el triángulo, en línea recta, entre paralelas | 1 | reabierta por la 271 (falta su `estilos.css`; dos frases de feedback) |
@@ -167,8 +187,8 @@ Una fila por práctica, en el orden de los paquetes de la portada. Los ejercicio
 | 106 | `perimetro-o-area` | 3: ¿qué te piden?, elige la respuesta, calcula las dos | 2 | reabierta por la 272 (casos del papel, regla 10 en el ej. 3, «(m)» con figuras en cm) |
 | 107 | `hipotenusa-o-cateto` | 3: señala la hipotenusa, ¿se suma o se resta?, elige el planteamiento | 3 | reabierta por la 273 (reserva de Pitágoras, pendiente de decisión; una mayúscula tras los dos puntos) |
 | 108 | `pitagoras-figura` | 4: la hipotenusa, un cateto, la diagonal del rectángulo, mezclados | 3 | reabierta por la 273 (reserva de Pitágoras, pendiente de decisión; «10,000» en inglés; «tablero» fuera de la cota del acta) |
-| 109 | `nombra-poligono` | 3 | 4 | lista (264); la revisa la 274 |
-| 110 | `nombre-mas-preciso` | 4 | 4 | lista (265); la revisa la 274 |
+| 109 | `nombra-poligono` | 3: ¿cómo se llama?, ¿cuántos lados tiene?, elige el polígono (de 3 a 10 lados; regulares, irregulares y cóncavos) | 4 | reabierta por la 274 («a octagon» en inglés; feedback del ej. 1 sin artículo); sin reserva (cotejo: 0 por la forma) |
+| 110 | `nombre-mas-preciso` | 4: por sus marcas, por sus propiedades, ¿verdadero o falso?, ¿qué nombres le valen? | 4 | reabierta por la 274 (feedback falso del romboide; formas del papel, con la reserva calculada; ejemplo de la introducción; «Paralelogramo» partido a 375 px) |
 | 111 | `elementos-circunferencia` | 3 | 5 | lista (266); la revisa la 275 |
 | 112 | `que-movimiento` | 3 | 5 | lista (267); la revisa la 275 |
 | 113 | `cuenta-ejes` | 3 | 6 | lista (268); la revisa la 276 |
