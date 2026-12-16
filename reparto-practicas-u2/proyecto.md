@@ -247,6 +247,8 @@ fuente es esta:
    destreza **es** el procedimiento (jerarquía paso a paso, árbol de factores, combinadas
    línea a línea), y entonces la ficha lo dice y el ejercicio va a la lista de varios
    pasos, que la versión breve de las tareas nunca lleva (tareas 281 y 283).
+   Juan Luis aprobó el 16-12 la lista de lo que **se queda** con varios pasos (REPASO.md de la 283;
+   nota en `hechos/notas/`): no se le vuelve a preguntar.
 
 ## Reglas de contenido de la unidad 3 (tareas 79-96)
 
