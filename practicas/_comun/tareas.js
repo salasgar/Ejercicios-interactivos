@@ -361,7 +361,7 @@ export const VARIOS_PASOS = [
   ['coloca-fracciones', 1], ['coloca-fracciones', 2],
   ['coloca-decimales', 1], ['coloca-decimales', 2],
   // «Caza el error» con dos preguntas (dónde y qué error): Juan Luis tiene que revisarlos (10-12).
-  ['errores3', 1], ['errores4', 1], ['suma-resta', 5], ['combinadas-fracciones', 3],
+  ['errores4', 1], ['suma-resta', 5], ['combinadas-fracciones', 3],
   ['errores5', 1], ['errores7', 1], ['errores8', 1],
   // Por arreglar en otras unidades (fichas propuestas en la ENTREGA de la 283).
   ['multiplica-divide-decimales', 7], // precio por unidad y después cuál es más barato
@@ -374,7 +374,7 @@ export const VARIOS_PASOS = [
   // Se quedan (unidades 1 y 2): la destreza es el procedimiento en pasos.
   ['jerarquia', 1], ['jerarquia', 2], ['jerarquia', 3], ['propiedades', 1], ['parentesis', 1], ['parentesis', 2], ['parentesis', 3],
   ['arbol', 1], ['divisiones', 1],
-  // «Caza el error» de la unidad 2, con su segunda pregunta (el de la U1 la perdió el 16-12, en la revisión de Juan Luis).
+  // «Caza el error» de la unidad 2, con su segunda pregunta (los de la U1 y la U3 la perdieron el 16-12, en la revisión de Juan Luis).
   ['errores', 2],
 ];
 

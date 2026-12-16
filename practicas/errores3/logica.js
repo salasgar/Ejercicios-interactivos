@@ -629,8 +629,8 @@ export const LETRAS = ['A', 'B', 'C', 'D'];
 
 /**
  * Ejercicio 1: el mismo cálculo en 2-4 columnas, 1-2 bien y 1-2 mal (como mucho una, con un fallo de cuenta). La
- * respuesta (`solucion`) es, por columna, el índice de la línea mala o null; después, una pregunta por cada columna
- * mala con nombre, con el nombre bueno y dos de otro grupo (como en el ejercicio 2).
+ * respuesta (`solucion`) es, por columna, el índice de la línea mala o null. Basta con marcar la línea mala de cada
+ * columna mala: no se pregunta después qué error es (JL, 16-12-2026, como en la U1; nombrarlo es el ejercicio 2).
  */
 export function generarDonde(rng) {
   for (let intento = 0; intento < 500; intento++) {
@@ -650,14 +650,8 @@ export function generarDonde(rng) {
       if (cuenta) elegidas.push(cuenta);
     }
     const columnas = rng.barajar(elegidas);
-    // Pregunta tipo test solo para los errores con nombre: el fallo de cuenta no se puede nombrar (JL, 23-11).
-    const preguntas = columnas.map((c, col) => ({ c, col })).filter(({ c }) => c.error && c.error !== CUENTA).map(({ c, col }) => {
-      const grupo = GRUPO_DE[c.error];
-      const otros = rng.barajar(PLANTILLAS.map(p => p.error).filter(id => GRUPO_DE[id] !== grupo)).slice(0, 2);
-      return { col, opciones: rng.barajar([c.error, ...otros]), solucion: c.error };
-    });
     return {
-      tipo: 'donde', plantilla: familia.id, params, enunciado: familia.enunciado(params), columnas, preguntas,
+      tipo: 'donde', plantilla: familia.id, params, enunciado: familia.enunciado(params), columnas,
       solucion: columnas.map(c => c.falsa),
     };
   }

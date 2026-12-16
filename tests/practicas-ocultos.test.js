@@ -14,6 +14,9 @@ test('ocultos: el 3 de «errores» está oculto y los demás no', () => {
   assert.equal(ejercicioOculto('errores1', 3), false);
   assert.deepEqual(ejerciciosVisibles(practicaPorSlug('errores')), [1, 2]);
   assert.deepEqual(ejerciciosVisibles(practicaPorSlug('venn')), [1, 2, 3, 4]);
+  // U3: el 2, «¿Qué error es?» (JL, 16-12-2026); la tarea 19 del panel lo lleva como ★.
+  assert.deepEqual(ejerciciosVisibles(practicaPorSlug('errores3')), [1, 3]);
+  assert.ok(!ejerciciosDeUnidad(3).some(e => e.slug === 'errores3' && e.n === 2));
 });
 
 test('ocultos: cada uno es un ejercicio que existe y queda al menos uno visible', () => {

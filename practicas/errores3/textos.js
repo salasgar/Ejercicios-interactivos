@@ -9,7 +9,7 @@ export const TX = {
     sino: { es: '¿Error o no?', en: 'Mistake or not?' },
   },
   detalle: {
-    donde: { es: 'El mismo cálculo hecho de varias formas: toca el error de cada columna mala y di qué error es', en: 'The same calculation done in several ways: tap the mistake in each wrong column and say what it is' },
+    donde: { es: 'El mismo cálculo hecho de varias formas: toca el error de cada columna mala', en: 'The same calculation done in several ways: tap the mistake in each wrong column' },
     cual: { es: 'Un cálculo con un error: elige cómo se llama', en: 'A calculation with a mistake: choose its name' },
     sino: { es: 'Un cálculo que puede estar bien o mal: ¿hay un error?', en: 'A calculation that may be right or wrong: is there a mistake?' },
   },
@@ -20,8 +20,8 @@ export const TX = {
   },
   introduccion: {
     donde: {
-      es: '<p>Verás el mismo cálculo hecho por varios alumnos, cada uno en una columna. Unas columnas están bien y otras tienen <strong>un error</strong>; no se dice cuántas. Cada línea tiene que valer lo mismo que la anterior.</p><p><strong>Ejemplo:</strong> 5 − (3 − 7)<br>A: = 5 − 3 + 7 = 2 + 7 = 9<br>B: = 5 − 3 − 7 = 2 − 7 = −5<br>C: = 5 − (−4) = 5 + 4 = 9</p><p>A y C están bien: hay más de una forma de hacerlo. B está mal en «= 5 − 3 − 7»: el menos de delante del paréntesis cambia el signo de todo lo de dentro.</p><p>Toca la línea mala de cada columna que esté mal, deja sin tocar las que estén bien y pulsa «Comprobar». Después dirás qué error es.</p>',
-      en: '<p>You will see the same calculation done by several students, one in each column. Some columns are right and some have <strong>a mistake</strong>; you are not told how many. Each line has to be worth the same as the line before.</p><p><strong>Example:</strong> 5 − (3 − 7)<br>A: = 5 − 3 + 7 = 2 + 7 = 9<br>B: = 5 − 3 − 7 = 2 − 7 = −5<br>C: = 5 − (−4) = 5 + 4 = 9</p><p>A and C are right: there is more than one way to do it. B is wrong in “= 5 − 3 − 7”: the minus in front of the brackets changes the sign of everything inside.</p><p>Tap the wrong line in each column that has a mistake, leave the right ones alone and press “Check”. Then you will say what the mistake is.</p>',
+      es: '<p>Verás el mismo cálculo hecho por varios alumnos, cada uno en una columna. Unas columnas están bien y otras tienen <strong>un error</strong>; no se dice cuántas. Cada línea tiene que valer lo mismo que la anterior.</p><p><strong>Ejemplo:</strong> 5 − (3 − 7)<br>A: = 5 − 3 + 7 = 2 + 7 = 9<br>B: = 5 − 3 − 7 = 2 − 7 = −5<br>C: = 5 − (−4) = 5 + 4 = 9</p><p>A y C están bien: hay más de una forma de hacerlo. B está mal en «= 5 − 3 − 7»: el menos de delante del paréntesis cambia el signo de todo lo de dentro.</p><p>Toca la línea mala de cada columna que esté mal, deja sin tocar las que estén bien y pulsa «Comprobar».</p>',
+      en: '<p>You will see the same calculation done by several students, one in each column. Some columns are right and some have <strong>a mistake</strong>; you are not told how many. Each line has to be worth the same as the line before.</p><p><strong>Example:</strong> 5 − (3 − 7)<br>A: = 5 − 3 + 7 = 2 + 7 = 9<br>B: = 5 − 3 − 7 = 2 − 7 = −5<br>C: = 5 − (−4) = 5 + 4 = 9</p><p>A and C are right: there is more than one way to do it. B is wrong in “= 5 − 3 − 7”: the minus in front of the brackets changes the sign of everything inside.</p><p>Tap the wrong line in each column that has a mistake, leave the right ones alone and press “Check”.</p>',
     },
     cual: {
       es: '<p>Ahora sabes dónde está el error; hay que ponerle <strong>nombre</strong>.</p><p><strong>Ejemplo:</strong> 5 − 2 = 3 y 7 − 9 = 2. En 7 − 9 el alumno ha restado bien (9 − 7 = 2), pero ha olvidado el signo menos del resultado: es −2.</p><p>Elige entre tres nombres: solo uno describe lo que ha hecho el alumno.</p>',
@@ -40,7 +40,6 @@ export const TX = {
   col_bien: { es: 'bien', en: 'right' },
   col_mal: { es: 'error', en: 'mistake' },
   columna: { es: 'Columna', en: 'Column' },
-  pregunta_col: { es: l => `¿Qué error hay en la columna ${l}?`, en: l => `What is the mistake in column ${l}?` },
   fallo_cuenta: { es: 'Se ha equivocado al hacer la cuenta.', en: 'Made a mistake in the calculation.' },
 };
 

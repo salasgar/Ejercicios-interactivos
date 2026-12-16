@@ -35,6 +35,7 @@
 // (o bajando `nEjercicios`) las tareas guardadas que lo llevan dejarían de
 // validar (`erroresTareas`) y su progreso cambiaría de significado.
 // Caza el error (U2): el 3, «Nombra el error», oculto el 2026-12-16 (JL: «no me gusta»; lo lleva la tarea 4).
+// Caza el error (U3): el 2, «¿Qué error es?», oculto el 2026-12-16 (JL: «elimínalo»; lo lleva la tarea 19 como ★).
 
 export const CATALOGO = [
   { id: 0, slug: 'divisores', ruta: '../divisores/', unidad: 2, nombre: { es: 'Divisor, múltiplo, divisible', en: 'Divisor, multiple, divisible' }, nEjercicios: 6, disponible: true },
@@ -86,7 +87,7 @@ export const CATALOGO = [
   { id: 41, slug: 'parentesis-enteros', ruta: 'parentesis-enteros/', unidad: 3, nombre: { es: 'Paréntesis y corchetes', en: 'Brackets' }, nEjercicios: 5, disponible: true },
   // Coloca los paréntesis con enteros (PU2: fila y esqueleto de la 199, sobre `_comun/parentesis-motor.js`; la escribe la 200 y la publica la 203).
   { id: 80, slug: 'coloca-enteros', ruta: 'coloca-enteros/', unidad: 3, nombre: { es: 'Coloca los paréntesis. Con enteros', en: 'Place the brackets: with integers' }, nEjercicios: 3, disponible: true },
-  { id: 42, slug: 'errores3', ruta: 'errores3/', unidad: 3, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 3, disponible: true },
+  { id: 42, slug: 'errores3', ruta: 'errores3/', unidad: 3, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 3, ocultos: [2], disponible: true },
   { id: 43, slug: 'variacion', ruta: 'variacion/', unidad: 3, nombre: { es: 'Subidas, bajadas y diferencias', en: 'Rises, falls and differences' }, nEjercicios: 5, disponible: true },
   { id: 44, slug: 'leelo3', ruta: 'leelo3/', unidad: 3, nombre: { es: 'Léelo en inglés', en: 'Say it in English' }, nEjercicios: 4, disponible: true },
   // Ortografía española (2026-10-23): no es de Matemáticas. Un ejercicio ★ en cada tarea

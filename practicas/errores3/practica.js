@@ -2,8 +2,8 @@
 // logica.js, los textos en textos.js y los nombres de los errores en `ERRORES_TIPICOS` (enteros.js).
 //
 // Ejercicio 1 en columnas (JL, 22-11): el mismo cálculo hecho por varios alumnos. Se marca la línea mala de cada
-// columna con error y se pulsa «Comprobar»; si está bien, se pregunta qué error hay en cada columna mala. Una sola
-// llamada a `api.responder`: el primer fallo termina el ítem con la explicación de todas las columnas.
+// columna con error y se pulsa «Comprobar»: basta con eso, sin preguntar después qué error es (JL, 16-12-2026). Una
+// sola llamada a `api.responder`: el primer fallo termina el ítem con la explicación de todas las columnas.
 
 import { arrancar } from '../_comun/base.js';
 import { elecciones } from '../_comun/piezas.js';
@@ -47,28 +47,9 @@ function montarDonde(contenedor, item, api) {
         api.responder({ acierto: false, html, espera: 'boton', error: col.error ?? 've-un-error-donde-no-lo-hay', respuesta: marcasEnTexto(marcas) });
         return;
       }
-      preguntar(0);
+      api.responder({ acierto: true, html, espera: 'boton' });
     },
   });
-
-  /** La pregunta k: qué error hay en la columna mala k-ésima. Al acabar todas, acierto. */
-  function preguntar(k) {
-    if (api.respondido()) return;
-    if (k === item.preguntas.length) { api.responder({ acierto: true, html, espera: 'boton' }); return; }
-    const q = item.preguntas[k];
-    contenedor.insertAdjacentHTML('beforeend', `<p class="instruccion instruccion--siguiente">${tt(TX.pregunta_col)(LETRAS[q.col])}</p>`);
-    const nombres = elecciones(contenedor, {
-      clase: 'elecciones nombres',
-      opciones: q.opciones.map(id => ({ valor: id, html: nombreError(id, tt) })),
-      alElegir(id) {
-        if (api.respondido()) return;
-        nombres.marcar([q.solucion], id);
-        if (id !== q.solucion) { api.responder({ acierto: false, html, espera: 'boton', error: q.solucion, respuesta: id }); return; }
-        preguntar(k + 1);
-      },
-    });
-    nombres.elemento.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
-  }
 }
 
 function montarCual(contenedor, item, api) {
@@ -103,6 +84,7 @@ arrancar({
   slug: 'errores3',
   ejercicios: [
     { nombre: TX.nombre.donde, detalle: TX.detalle.donde, introduccion: TX.introduccion.donde, generar: generarDonde, clave: claveItem, montar: montarDonde, enunciado: enunciadoDonde, explicacion: explicaDonde },
+    // Oculto desde el 16-12-2026 (JL: «elimínalo»): `ocultos: [2]` en el catálogo. Sigue aquí porque la tarea 19 lo lleva como ★.
     { nombre: TX.nombre.cual, detalle: TX.detalle.cual, introduccion: TX.introduccion.cual, generar: generarCual, clave: claveItem, montar: montarCual, enunciado: enunciado('cual'), explicacion: explicaCual },
     { nombre: TX.nombre.sino, detalle: TX.detalle.sino, introduccion: TX.introduccion.sino, generar: generarSiNo, clave: claveItem, montar: montarSiNo, enunciado: enunciado('sino'), explicacion: explicaSiNo },
   ],

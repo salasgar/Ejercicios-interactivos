@@ -145,20 +145,10 @@ test('ejercicio 1: el ejemplo de Juan Luis, 5 − (3 − 7), sale con sus cuatro
   assert.deepEqual(mal.map(c => [c.error, c.lineas.slice(1)]), [['menos-solo-al-primero', ['5 − 3 − 7', '2 − 7', '−5']], ['restar-negativo', ['5 − (−4)', '5 − 4', '1']]]);
 });
 
-test('ejercicio 1: una pregunta por columna mala, con el nombre bueno y dos de otro grupo (regla de oro)', () => {
+test('ejercicio 1: sin pregunta del nombre del error (JL, 16-12-2026); siempre hay al menos un error con nombre', () => {
   for (const item of generar(L.generarDonde, 30)) {
-    // Solo las columnas con un error con nombre llevan pregunta; la del fallo de cuenta, no (JL, 23-11).
-    const malas = item.columnas.map((c, j) => (c.error && c.error !== L.CUENTA ? j : -1)).filter(j => j >= 0);
-    assert.deepEqual(item.preguntas.map(q => q.col), malas);
-    assert.ok(malas.length >= 1, 'siempre hay al menos un error con nombre');
-    for (const q of item.preguntas) {
-      const c = item.columnas[q.col];
-      assert.equal(q.solucion, c.error);
-      assert.equal(q.opciones.length, 3);
-      assert.equal(new Set(q.opciones).size, 3);
-      assert.ok(q.opciones.includes(c.error));
-      for (const o of q.opciones) if (o !== c.error) assert.notEqual(L.GRUPO_DE[o], L.GRUPO_DE[c.error], `${o} y ${c.error}, mismo grupo`);
-    }
+    assert.ok(!('preguntas' in item));
+    assert.ok(item.columnas.some(c => c.error && c.error !== L.CUENTA), 'siempre hay al menos un error con nombre');
   }
 });
 
@@ -239,7 +229,7 @@ test('todos los textos, en los dos idiomas: sin ×, sin guion como menos, sin (+
   const textos = [];
   const recoger = t => { for (const idioma of ['es', 'en']) textos.push(typeof t[idioma] === 'function' ? t[idioma](3) : t[idioma]); };
   for (const grupo of ['nombre', 'detalle', 'instruccion', 'introduccion']) for (const t of Object.values(TX[grupo])) recoger(t);
-  for (const clave of ['bien', 'error', 'esta_bien', 'la_linea_es', 'comprobar', 'col_bien', 'col_mal', 'columna', 'pregunta_col', 'fallo_cuenta']) recoger(TX[clave]);
+  for (const clave of ['bien', 'error', 'esta_bien', 'la_linea_es', 'comprobar', 'col_bien', 'col_mal', 'columna', 'fallo_cuenta']) recoger(TX[clave]);
   for (const r of Object.values(REGLAS)) recoger(r);
   for (const item of generar(L.generarDonde, 44).slice(0, 500)) for (const c of item.columnas) {
     const { porque, corregida } = L.explicaColumna(c);
