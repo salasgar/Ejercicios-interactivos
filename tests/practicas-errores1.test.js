@@ -414,31 +414,7 @@ test('ejercicio 2: siempre hay una columna buena y una mala; no hay columnas rep
     assert.equal(new Set(item.columnas.map(c => c.lineas.map(l => l.es).join('|'))).size, item.columnas.length, 'columnas repetidas');
     assert.equal(new Set(item.columnas.map(c => c.ruta)).size, item.columnas.length, 'rutas repetidas');
     assert.equal(new Set(malas.map(c => c.error)).size, malas.length, 'errores repetidos');
-    assert.equal(item.preguntas.length, malas.length);
-  }
-});
-
-test('ejercicio 2: preguntas: nombre bueno + 2 que no pueden describir la columna ni se confunden con ella', () => {
-  const rng = crearRng(203);
-  for (let i = 0; i < 3000; i++) {
-    const item = generarColumnas(rng);
-    const nombresMalos = item.columnas.filter(c => c.error && c.error !== CUENTA).map(c => c.error);
-    assert.deepEqual(item.preguntas.map(q => q.col), item.columnas.flatMap((c, j) => (c.error && c.error !== CUENTA ? [j] : [])), 'preguntas solo con nombre');
-    for (const q of item.preguntas) {
-      const c = item.columnas[q.col];
-      assert.ok(c.error && c.error !== CUENTA, 'se pregunta por una columna mala con nombre');
-      assert.equal(q.solucion, c.error);
-      assert.equal(q.opciones.length, 3);
-      assert.equal(new Set(q.opciones).size, 3);
-      assert.ok(q.opciones.includes(q.solucion));
-      const ruta = FAMILIAS.find(f => f.id === item.plantilla).mal.find(r => r.id === c.ruta);
-      const fuera = new Set([...nombresMalos, ...(ruta.excluidos ?? [])]);
-      for (const n of nombresMalos) for (const [a, b] of CONFUNDIBLES) { if (a === n) fuera.add(b); if (b === n) fuera.add(a); }
-      for (const o of q.opciones) {
-        assert.ok(o in NOMBRES, o);
-        if (o !== q.solucion) assert.ok(!fuera.has(o), `${item.plantilla}/${c.ruta}: ${o}`);
-      }
-    }
+    assert.ok(!('preguntas' in item), 'sin pregunta del nombre del error (JL, 16-12)');
   }
 });
 

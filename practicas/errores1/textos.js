@@ -74,7 +74,7 @@ export const TX = {
   },
   detalle: {
     hay: { es: 'Un procedimiento de un alumno: ¿está bien o no?', en: 'A student\'s work: is it right or not?' },
-    linea: { es: 'El mismo cálculo hecho por varios alumnos: toca el error de cada columna mala y di qué error es', en: 'The same calculation done by several students: tap the mistake in each wrong column and say what it is' },
+    linea: { es: 'El mismo cálculo hecho por varios alumnos: toca el error de cada columna mala', en: 'The same calculation done by several students: tap the mistake in each wrong column' },
     nombre: { es: 'Este procedimiento tiene un error: ¿cuál es?', en: 'This work has a mistake: which one is it?' },
     pasos: { es: 'Las cuentas están bien: ¿se ha saltado algún paso?', en: 'The sums are right: is any step missing?' },
   },
@@ -105,7 +105,6 @@ export const TX = {
   col_mal: { es: 'error', en: 'mistake' },
   columna: { es: 'Columna', en: 'Column' },
   la_linea_es: { es: 'La línea del error es', en: 'The line with the mistake is' },
-  pregunta_col: { es: l => `¿Qué error hay en la columna ${l}?`, en: l => `What is the mistake in column ${l}?` },
   fallo_cuenta: { es: 'Se ha equivocado al hacer la cuenta.', en: 'Made a mistake in the calculation.' },
   bien: { es: 'Está bien', en: 'It is right' },
   error: { es: 'Hay un error', en: 'There is a mistake' },

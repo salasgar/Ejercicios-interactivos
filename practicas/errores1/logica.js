@@ -3,7 +3,7 @@
 //
 // Ítem: { tipo: 'hay' | 'nombre', plantilla, params, lineas, error, opciones, solucion }
 // Ejercicio 2: { tipo: 'columnas', plantilla (familia), params, enunciado, columnas: [{ruta, lineas, error, falsa,
-//   porque}], preguntas: [{col, solucion, opciones}], solucion: [línea mala o null por columna] }
+//   porque}], solucion: [línea mala o null por columna] }  (sin pregunta del nombre del error: JL, 16-12)
 // Ejercicio 4: { tipo: 'pasos', plantilla, params, lineas, salta, opciones: ['si', 'no'], solucion }
 //   lineas   [{ es, en }, …] el procedimiento (2 a 4 líneas)
 //   error    null o { linea (desde 0), nombre (clave de NOMBRES) }
@@ -68,18 +68,6 @@ export function columnasPosibles(familia, params) {
   return { bien: unicas(buenas), mal: unicas(malas) };
 }
 
-/** Nombres que NO pueden ser distractores de una columna mala: los de todos los errores del ítem y sus confundibles. */
-function distractoresDe(rng, columna, malas) {
-  const fuera = new Set([...malas.map(c => c.error), ...columna.excluidos, ...malas.flatMap(c => c.excluidos)]);
-  for (const nombre of malas.map(c => c.error)) {
-    for (const [a, b] of CONFUNDIBLES) {
-      if (a === nombre) fuera.add(b);
-      if (b === nombre) fuera.add(a);
-    }
-  }
-  return rng.barajar(CLAVES_NOMBRES.filter(c => !fuera.has(c))).slice(0, 2);
-}
-
 const CERCANOS = [1, -1, 2, -2, 10, -10];
 
 /**
@@ -117,8 +105,8 @@ function columnaDeCuenta(rng, origen, prohibidos) {
 
 /**
  * Ejercicio 2 en columnas: el mismo cálculo hecho por 2-4 alumnos, 1-2 bien (de formas distintas) y 1-2 mal (con
- * errores distintos; con una sola mala con nombre, a veces otra con un fallo de cuenta). Una pregunta por columna
- * mala con nombre: el nombre bueno y dos que no pueden describirla.
+ * errores distintos; con una sola mala con nombre, a veces otra con un fallo de cuenta). Basta con marcar la línea
+ * mala de cada columna mala: no se pregunta después qué error es (JL, 16-12; eso es el ejercicio 3).
  */
 export function generarColumnas(rng) {
   for (let intento = 0; intento < 500; intento++) {
@@ -144,15 +132,10 @@ export function generarColumnas(rng) {
       ...c,
       porque: c.error ? null : detalle(r.porque, params),
     }));
-    const malasColumnas = columnas.filter(c => c.error && c.error !== CUENTA);
-    const preguntas = columnas.map((c, col) => ({ c, col })).filter(({ c }) => c.error && c.error !== CUENTA).map(({ c, col }) => {
-      const opciones = rng.barajar([c.error, ...distractoresDe(rng, c, malasColumnas)]);
-      return { col, solucion: c.error, opciones };
-    });
     const enunciado = columnas[0].lineas[0].es;
     const sinEnunciado = columnas.map(({ excluidos, ...c }) => c);
     return {
-      tipo: 'columnas', plantilla: familia.id, params, enunciado: aLinea(enunciado), columnas: sinEnunciado, preguntas,
+      tipo: 'columnas', plantilla: familia.id, params, enunciado: aLinea(enunciado), columnas: sinEnunciado,
       solucion: columnas.map(c => c.falsa),
     };
   }

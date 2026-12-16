@@ -50,27 +50,9 @@ function montarLinea(contenedor, item, api) {
         api.responder({ acierto: false, html: cuerpo, espera: 'boton', error: item.columnas[fallo].error ?? 've-un-error-donde-no-lo-hay', respuesta: marcasEnTexto(marcas) });
         return;
       }
-      preguntar(0);
+      api.responder({ acierto: true, html: cuerpo, espera: 'boton' });
     },
   });
-
-  function preguntar(k) {
-    if (api.respondido()) return;
-    if (k === item.preguntas.length) { api.responder({ acierto: true, html: cuerpo, espera: 'boton' }); return; }
-    const q = item.preguntas[k];
-    contenedor.insertAdjacentHTML('beforeend', `<p class="instruccion instruccion--siguiente">${tt(TX.pregunta_col)(LETRAS[q.col])}</p>`);
-    const nombres = elecciones(contenedor, {
-      clase: 'elecciones nombres',
-      opciones: q.opciones.map(clave => ({ valor: clave, html: esc(tt(NOMBRES[clave])) })),
-      alElegir(clave) {
-        if (api.respondido()) return;
-        nombres.marcar([q.solucion], clave);
-        if (clave !== q.solucion) { api.responder({ acierto: false, html: cuerpo, espera: 'boton', error: q.solucion, respuesta: clave }); return; }
-        preguntar(k + 1);
-      },
-    });
-    nombres.elemento.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
-  }
 }
 
 function montarNombre(contenedor, item, api) {
