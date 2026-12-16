@@ -1,6 +1,6 @@
 # Traspaso — Revisión de «Caza el error»
 
-Actualizado: 2026-12-16 · Sesiones previas: 1
+Actualizado: 2026-12-16 · Sesiones previas: 2
 
 ## Objetivo
 Juan Luis revisa uno a uno, en la web publicada, los 25 ejercicios de las ocho prácticas «Caza el error» de la app
@@ -9,7 +9,7 @@ aplica lo que pida, lo sube y le pasa el siguiente. Estaba pendiente desde el 10
 gusten»).
 
 ## Estado actual
-Vistos 6 de 25:
+Vistos 7 de 25:
 
 | Ejercicio | Qué dijo | Hecho |
 |---|---|---|
@@ -19,19 +19,18 @@ Vistos 6 de 25:
 | U1 ej. 4 «¿Paso a paso?» | Preguntar «¿está hecho paso a paso?»: «sí» = bien resuelto, «no» = se salta un paso | Invertido (antes «¿Se ha saltado algún paso?»). Falta que lo vuelva a probar |
 | U2 ej. 1 «¿Hay un error?» | Le salió dos veces la factorización de 242 | La base ya no repite ningún ítem de los 12 anteriores (antes solo el inmediato), para todas las prácticas; en `errores` la clave son solo los números. Sin visto bueno aún |
 | U2 ej. 2 (columnas) | Muy tedioso, demasiado que leer: fuera de las tareas **del curso que viene** | Este curso no se toca. Apuntado en `REGISTRO-DE-MEJORAS.md` (reforma de julio, punto 8) y junto a la tarea 4 de `practicas/_comun/tareas.js` |
+| U2 ej. 3 «Nombra el error» | «No me gusta. Elimínalo» | Retirado: `ocultos: [3]` en el catálogo (commit `ccd10a5e`). Ni menú ni editor de tareas; sigue en el código para la tarea 4. Punto 8 de la reforma |
 
-Todo está comiteado y subido (último commit de la app: `7ca6702b`). **La publicación en GitHub Pages falló dos veces
-el 16-12** por un error de GitHub («No artifacts named "github-pages"»), no del código. Se arregla con
-`gh run rerun <id>`. Hay que comprobar que la del commit `7ca6702b` acabó en `success`.
+Todo está comiteado y subido (último commit de la app: `ccd10a5e`). La publicación de `7ca6702b` salió bien; la del
+traspaso falló (error de GitHub, «No artifacts named "github-pages"»); la de `ccd10a5e` hay que comprobarla con
+`gh run list --limit 2 --workflow pages.yml` y, si falla igual, `gh run rerun <id>`.
 
 ## Siguiente paso
-1. Comprobar con `gh run list --limit 2 --workflow pages.yml` que la última publicación salió bien; si falló con el
-   error de los artifacts, `gh run rerun` y esperar.
-2. Decirle a Juan Luis que el U1 ej. 4 y el U2 ej. 1 ya están en la web para que los vuelva a probar, y pasarle el
-   siguiente:
-   **7 de 25: U2, ejercicio 3, «Nombra el error»**
-   https://salasgar.github.io/Ejercicios-interactivos/practicas/errores/?probar=1&ejercicio=3
-   Después: `errores3` … `errores8`, 3 ejercicios cada una (`?probar=1&ejercicio=1|2|3`), numerados del 8 al 25.
+1. Comprobar que la publicación de `ccd10a5e` acabó en `success`.
+2. Seguir con **8 de 25: U3, ejercicio 1** (`errores3`):
+   https://salasgar.github.io/Ejercicios-interactivos/practicas/errores3/?probar=1&ejercicio=1
+   Después: `errores3` ej. 2 y 3, y `errores4` … `errores8`, 3 ejercicios cada una, numerados del 9 al 25.
+   Pendientes de su visto bueno tras el cambio: U1 ej. 3, U1 ej. 4, U2 ej. 1.
 
 Banda de modelo para retomar: ALTO (Opus 5.5, esfuerzo Alto). Cada petición suya hay que interpretarla y decidir cómo
 hacerla, y a veces toca la base común de todas las prácticas.
@@ -46,6 +45,7 @@ hacerla, y a veces toca la base común de todas las prácticas.
 | En `errores` (U2), `claveItem` = solo los números | El 242 bien factorizado y el 242 «sin terminar» son plantillas distintas, pero él los ve como el mismo ejercicio |
 | El U1 ej. 2 sale de `VARIOS_PASOS` en `tareas.js`; el U2 ej. 2 sigue en la lista | La lista recoge los ejercicios con dos preguntas por ítem; la regla es que quien quite la segunda pregunta lo saque |
 | Las tareas de este curso no se tocan aunque un ejercicio salga para el curso que viene | Lo pidió así («para el próximo curso»); la tarea 4 de la U2 ya pasó |
+| «Elimínalo» a mitad de curso = ocultarlo (`ocultos` en `catalogo.js`), no borrarlo | Borrarlo o bajar `nEjercicios` invalida la configuración de tareas guardada en el panel (`erroresConfig`) si una tarea ya mandada lo lleva, y el progreso se guarda por posición. Oculto: no se ofrece, la práctica cuenta completa sin él, y el enlace de la tarea sigue abriéndolo |
 
 ## Descartado — no volver a proponer
 | Se descartó | Motivo |
