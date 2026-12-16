@@ -49,7 +49,7 @@ test('nombra-poligono · ej. 2: la explicación acaba con el número que se espe
     const html = ej2.explicacion(it, textosDe(idioma));
     sana(html, `ej2 ${idioma}`);
     assert.equal(plano(html).match(fin(idioma))[1], String(it.n));
-    assert.ok(plano(html).includes(L.nombreDe(it.n, idioma)));
+    assert.ok(plano(html).toLowerCase().includes(L.nombreDe(it.n, idioma)));
     for (const m of [it.n + 1, it.n - 1, it.n + 2]) sana(X.feedbackCuantos(it, m, idioma), `fb2 ${idioma} ${m}`);
     sana(X.feedbackCuantos(it, 0, idioma), `fb2 ${idioma} 0`);
     sana(X.feedbackCuantos(it, 25, idioma), `fb2 ${idioma} 25`);
@@ -64,5 +64,24 @@ test('nombra-poligono · ej. 3: la explicación da la letra buena y el número d
     assert.equal(p.match(fin(idioma))[1], X.LETRAS[it.buena]);
     it.figuras.forEach((f, i) => assert.ok(p.includes(`${X.LETRAS[i]}: ${f.n}`), p));
     for (let i = 0; i < 4; i++) if (i !== it.buena) sana(X.feedbackElige(it, i, idioma), `fb3 ${idioma}`);
+  }
+});
+
+test('nombra-poligono · el feedback lleva el artículo bien: «an octagon», nunca «a octagon», y sin mayúscula tras los dos puntos', () => {
+  const todos = [];
+  for (const idioma of IDIOMAS) {
+    for (const it of items(ej1, 31)) for (const m of it.opciones) if (m !== it.n) todos.push([idioma, 1, X.feedbackCual(it, m, idioma)]);
+    for (const it of items(ej2, 32)) for (const m of [it.n + 1, it.n - 1, it.n + 2, 0, 25, 3, 8]) if (m !== it.n) todos.push([idioma, 2, X.feedbackCuantos(it, m, idioma)]);
+    for (const it of items(ej3, 33)) todos.push([idioma, 3, ej3.explicacion(it, textosDe(idioma))]);
+  }
+  for (const [idioma, ej, html] of todos) {
+    const p = plano(html);
+    if (idioma === 'en') {
+      assert.doesNotMatch(p, /\ba [aeiou]/i, `ej${ej}: «a» delante de vocal — ${p}`);
+      assert.doesNotMatch(p, /\ban [^aeiou\s]/i, `ej${ej}: «an» delante de consonante — ${p}`);
+      assert.doesNotMatch(p, /: [A-Z][a-z]+ (has|does)\b/, `ej${ej}: mayúscula tras los dos puntos — ${p}`);
+    } else {
+      assert.doesNotMatch(p, /: [a-záéíóúñ]+ tiene\b/, `ej${ej}: falta el artículo — ${p}`);
+    }
   }
 });

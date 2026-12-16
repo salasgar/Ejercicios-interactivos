@@ -23,6 +23,7 @@ const formacion = (n, idioma) => {
   if (n === 4) return es ? `${pre} + «látero» (lado)` : `${pre} + “lateral” (side)`;
   return es ? `${pre} + «gono» (ángulo)` : `${pre} + “gon” (angle)`;
 };
+const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
 const ladosTexto = (n, idioma) => (idioma === 'es' ? `${n} lados` : `${n} sides`);
 const nombreArt = (n, idioma) => {
   const nombre = nombreDe(n, idioma);
@@ -71,7 +72,7 @@ export function explicaCual(it, idioma) {
 export function feedbackCual(it, elegido, idioma) {
   const es = idioma === 'es';
   const mal = nombreDe(elegido, idioma);
-  const motivo = es ? `${mal} tiene ${ladosTexto(elegido, idioma)}, y este tiene ${it.n}.` : `A ${mal} has ${ladosTexto(elegido, idioma)}, and this one has ${it.n}.`;
+  const motivo = es ? `${nombreArt(elegido, 'es')} tiene ${ladosTexto(elegido, idioma)}, y este tiene ${it.n}.` : `${nombreArt(elegido, 'en')} has ${ladosTexto(elegido, idioma)}, and this one has ${it.n}.`;
   return `${es ? `Has elegido ${mal}: ` : `You picked ${mal}: `}${motivo} ${explicaCual(it, idioma)}`;
 }
 
@@ -93,8 +94,8 @@ export function explicaCuantos(it, idioma) {
   const es = idioma === 'es';
   const nombre = nombreDe(it.n, idioma);
   const pasos = [
-    es ? `${nombre}: ${formacion(it.n, 'es')}, así que tiene ${cuenta(`${it.n} lados`)}.`
-      : `${nombre}: ${formacion(it.n, 'en')}, so it has ${cuenta(`${it.n} sides`)}.`,
+    es ? `${mayus(nombre)}: ${formacion(it.n, 'es')}, así que tiene ${cuenta(`${it.n} lados`)}.`
+      : `${mayus(nombre)}: ${formacion(it.n, 'en')}, so it has ${cuenta(`${it.n} sides`)}.`,
   ];
   if (it.pregunta !== 'lados') {
     pasos.push(es ? `Un polígono tiene tantos ${PIDE[it.pregunta].es.replace(' (esquinas)', '')} como lados: también ${cuenta(it.n)}.`
@@ -107,8 +108,8 @@ export function feedbackCuantos(it, escrito, idioma) {
   const nombre = nombreDe(it.n, idioma);
   const quien = escrito >= 3 && escrito <= 10 ? nombreDe(escrito, idioma) : null;
   const motivo = quien
-    ? (es ? `${escrito} es el número de un ${quien}, no de un ${nombre}.` : `${escrito} is the number for a ${quien}, not for a ${nombre}.`)
-    : (es ? `un ${nombre} no tiene ${escrito}.` : `a ${nombre} does not have ${escrito}.`);
+    ? (es ? `${escrito} es el número de un ${quien}, no de un ${nombre}.` : `${escrito} is the number for ${nombreArt(escrito, 'en')}, not for ${nombreArt(it.n, 'en')}.`)
+    : (es ? `un ${nombre} no tiene ${escrito}.` : `${nombreArt(it.n, 'en')} does not have ${escrito}.`);
   return `${es ? `Has escrito ${escrito}: ` : `You wrote ${escrito}: `}${motivo} ${explicaCuantos(it, idioma)}`;
 }
 
@@ -122,7 +123,7 @@ export function explicaElige(it, idioma) {
   const es = idioma === 'es';
   const nombre = nombreDe(it.n, idioma);
   const pasos = [
-    es ? `${nombre}: ${formacion(it.n, 'es')}, así que tiene ${cuenta(`${it.n} lados`)}.` : `${nombre}: ${formacion(it.n, 'en')}, so it has ${cuenta(`${it.n} sides`)}.`,
+    es ? `${mayus(nombre)}: ${formacion(it.n, 'es')}, así que tiene ${cuenta(`${it.n} lados`)}.` : `${mayus(nombre)}: ${formacion(it.n, 'en')}, so it has ${cuenta(`${it.n} sides`)}.`,
     es ? `Cuenta los lados de cada figura: ${it.figuras.map((f, i) => `${LETRAS[i]}: ${cuenta(f.n)}`).join(', ')}.`
       : `Count the sides of each shape: ${it.figuras.map((f, i) => `${LETRAS[i]}: ${cuenta(f.n)}`).join(', ')}.`,
   ];
