@@ -1,0 +1,86 @@
+# Traspaso — Revisión de «Caza el error»
+
+Actualizado: 2026-12-16 · Sesiones previas: 1
+
+## Objetivo
+Juan Luis revisa uno a uno, en la web publicada, los 25 ejercicios de las ocho prácticas «Caza el error» de la app
+(U1 `errores1`, U2 `errores`, U3-U8 `errores3`…`errores8`). Él los prueba; la sesión le da el enlace de cada uno,
+aplica lo que pida, lo sube y le pasa el siguiente. Estaba pendiente desde el 10-12-2026 («algunos puede que no me
+gusten»).
+
+## Estado actual
+Vistos 6 de 25:
+
+| Ejercicio | Qué dijo | Hecho |
+|---|---|---|
+| U1 ej. 1 «¿Hay un error?» | Le gusta. El exponente salía suelto («9 · 7 2») | Arreglado en las ocho prácticas (CSS `display: block`). **Visto bueno** |
+| U1 ej. 2 (columnas) | Basta con marcar qué está mal; sin preguntar después qué error es | Quitada la pregunta. **Visto bueno** tras probarlo |
+| U1 ej. 3 «Nombra el error» | Quitarlo de las tareas o que salga siempre en castellano | Siempre en castellano (`idioma: 'es'` en el ejercicio; la base lo admite desde el 16-12). Sin visto bueno aún |
+| U1 ej. 4 «¿Paso a paso?» | Preguntar «¿está hecho paso a paso?»: «sí» = bien resuelto, «no» = se salta un paso | Invertido (antes «¿Se ha saltado algún paso?»). Falta que lo vuelva a probar |
+| U2 ej. 1 «¿Hay un error?» | Le salió dos veces la factorización de 242 | La base ya no repite ningún ítem de los 12 anteriores (antes solo el inmediato), para todas las prácticas; en `errores` la clave son solo los números. Sin visto bueno aún |
+| U2 ej. 2 (columnas) | Muy tedioso, demasiado que leer: fuera de las tareas **del curso que viene** | Este curso no se toca. Apuntado en `REGISTRO-DE-MEJORAS.md` (reforma de julio, punto 8) y junto a la tarea 4 de `practicas/_comun/tareas.js` |
+
+Todo está comiteado y subido (último commit de la app: `7ca6702b`). **La publicación en GitHub Pages falló dos veces
+el 16-12** por un error de GitHub («No artifacts named "github-pages"»), no del código. Se arregla con
+`gh run rerun <id>`. Hay que comprobar que la del commit `7ca6702b` acabó en `success`.
+
+## Siguiente paso
+1. Comprobar con `gh run list --limit 2 --workflow pages.yml` que la última publicación salió bien; si falló con el
+   error de los artifacts, `gh run rerun` y esperar.
+2. Decirle a Juan Luis que el U1 ej. 4 y el U2 ej. 1 ya están en la web para que los vuelva a probar, y pasarle el
+   siguiente:
+   **7 de 25: U2, ejercicio 3, «Nombra el error»**
+   https://salasgar.github.io/Ejercicios-interactivos/practicas/errores/?probar=1&ejercicio=3
+   Después: `errores3` … `errores8`, 3 ejercicios cada una (`?probar=1&ejercicio=1|2|3`), numerados del 8 al 25.
+
+Banda de modelo para retomar: ALTO (Opus 5.5, esfuerzo Alto). Cada petición suya hay que interpretarla y decidir cómo
+hacerla, y a veces toca la base común de todas las prácticas.
+
+## Decisiones tomadas
+| Decisión | Por qué |
+|---|---|
+| Los fallos de pantalla se arreglan en el momento, sin esperar a acabar la revisión | No cambian el ejercicio, y él quiere verlo bien al probarlo |
+| U1 ej. 3 en castellano en vez de quitarlo de las tareas | El ejercicio vale; lo difícil era el inglés. Lo dio por bueno al ofrecer las dos opciones |
+| `idioma` por ejercicio en la base (`practicas/_comun/base.js`, `idiomaDelEjercicio`) | Antes solo se podía fijar el idioma de una práctica entera. Manda también sobre `?idioma=` del profesor |
+| Sin repetir en los 12 ítems anteriores (`RECIENTES = 12` en base.js) | Simulado: con 8 aún repetía el 15 % de las sesiones de 15 ítems, con 12 el 2-3 %. Si una práctica tiene pocos ítems, al menos no repite el inmediato, como antes |
+| En `errores` (U2), `claveItem` = solo los números | El 242 bien factorizado y el 242 «sin terminar» son plantillas distintas, pero él los ve como el mismo ejercicio |
+| El U1 ej. 2 sale de `VARIOS_PASOS` en `tareas.js`; el U2 ej. 2 sigue en la lista | La lista recoge los ejercicios con dos preguntas por ítem; la regla es que quien quite la segunda pregunta lo saque |
+| Las tareas de este curso no se tocan aunque un ejercicio salga para el curso que viene | Lo pidió así («para el próximo curso»); la tarea 4 de la U2 ya pasó |
+
+## Descartado — no volver a proponer
+| Se descartó | Motivo |
+|---|---|
+| Quitar el U1 ej. 3 de las tareas | Se eligió dejarlo siempre en castellano |
+| Quitar el U2 ej. 2 de la tarea 4 de este curso en `tareas.js` | Es para el curso que viene; este curso se queda como se mandó |
+| Preguntar después de las columnas qué error es (U1 ej. 2) | Él: basta con saber qué está bien y qué está mal |
+
+## Archivos
+- Ejercicios: `practicas/errores1/`, `practicas/errores/`, `practicas/errores3/` … `practicas/errores8/` (cada uno con
+  `logica.js`, `textos.js`, `practica.js`, `estilos.css`). Tests en `tests/practicas-errores*.test.js` y
+  `tests/practicas-ayuda-errores*.test.js` (la ayuda de «No lo sé» tiene sus propios tests: el 16-12 uno se quedó en
+  rojo por no mirarlos).
+- `practicas/_comun/base.js`: idioma por ejercicio y ventana anti-repetición.
+- `practicas/_comun/tareas.js`: plantilla de tareas del curso y lista `VARIOS_PASOS`.
+- Registro ejercicio a ejercicio: memoria `pendiente-revisar-caza-el-error.md` (carpeta de memoria del proyecto en
+  `~/.claude/projects/…Ejercicios-interactivos/memory/`). Hay que añadirle cada decisión nueva.
+- Reforma de julio: `apuntes-1eso-bilingue/comun/REGISTRO-DE-MEJORAS.md`, apartado «Reforma de fin de curso», punto 8.
+
+## Preferencias para este proyecto
+- Un enlace cada vez, «N de 25: Unidad, ejercicio N, «nombre»» y la URL con `?probar=1&ejercicio=N`, que no pide código
+  ni guarda nada. Si pide el siguiente mientras se arregla algo, se le da en ese momento.
+- Subir solo con `npm test` en **fail 0**, comprobándolo de verdad: el 16-12 un `&&` tras un `grep` subió un commit con
+  un test en rojo.
+- Probar en local con `python3 -m http.server <puerto>` y Claude in Chrome. Si Chrome guarda en caché la versión
+  anterior, cambiar de puerto. Cerrar las pestañas propias y matar el servidor al acabar.
+- Git, según el `CLAUDE.md` del repo: commit con rutas explícitas y push desde esta carpeta. Otras sesiones comparten
+  el árbol.
+
+## Contexto que no está en los archivos
+- Las columnas de las otras «Caza el error» (U3 ej. 1, U4 ej. 2, U5, U7, U8…) también preguntan después qué error es.
+  Al llegar a cada una, preguntarle si se quita igual que en la U1.
+- Cada «¿Qué error es?» de otras unidades puede tener el mismo problema que el U1 ej. 3 (difícil en inglés).
+  Preguntarle si va en castellano.
+- Línea F de la mejora de fin de semana (encargo del 16-12): las sesiones del lanzador revisan los fines de semana todos
+  los ejercicios de la app, por este orden: U4, U3, U2, U1, U5-U8. Las «Caza el error» solo las anotan; no las tocan
+  mientras dure esta revisión. Ver `apuntes-1eso-bilingue/comun/REVISION-APP.md`. El tope sigue en el 85 % de la
+  semanal: él pidió primero el 80 % y luego dijo que se dejara en el 85 %.
