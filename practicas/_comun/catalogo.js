@@ -36,6 +36,8 @@
 // validar (`erroresTareas`) y su progreso cambiaría de significado.
 // Caza el error (U2): el 3, «Nombra el error», oculto el 2026-12-16 (JL: «no me gusta»; lo lleva la tarea 4).
 // Caza el error (U3): el 2, «¿Qué error es?», oculto el 2026-12-16 (JL: «elimínalo»; lo lleva la tarea 19 como ★).
+// Caza el error (U4): el 1, el 2 y el 3, ocultos el 2026-12-16 (JL: mejor un tipo test con los errores típicos como
+// distractores, que es el 4, nuevo). La tarea 22 (aún sin empezar) los cambia por el 4.
 
 export const CATALOGO = [
   { id: 0, slug: 'divisores', ruta: '../divisores/', unidad: 2, nombre: { es: 'Divisor, múltiplo, divisible', en: 'Divisor, multiple, divisible' }, nEjercicios: 6, disponible: true },
@@ -129,7 +131,7 @@ export const CATALOGO = [
   { id: 54, slug: 'combinadas-fracciones', ruta: 'combinadas-fracciones/', unidad: 4, nombre: { es: '¿Qué se hace primero? Con fracciones', en: 'What comes first? With fractions' }, nEjercicios: 3, disponible: true },
   // Coloca los paréntesis con fracciones (PU2: fila y esqueleto de la 199; la escribe la 201 y la publica la 204).
   { id: 81, slug: 'coloca-fracciones', ruta: 'coloca-fracciones/', unidad: 4, nombre: { es: 'Coloca los paréntesis. Con fracciones', en: 'Place the brackets: with fractions' }, nEjercicios: 3, disponible: true },
-  { id: 55, slug: 'errores4', ruta: 'errores4/', unidad: 4, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 3, disponible: true },
+  { id: 55, slug: 'errores4', ruta: 'errores4/', unidad: 4, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 4, ocultos: [1, 2, 3], disponible: true },
   { id: 56, slug: 'leelo4', ruta: 'leelo4/', unidad: 4, nombre: { es: 'Léelo en inglés', en: 'Say it in English' }, nEjercicios: 4, disponible: true },
   // Unidad 5, Decimals (PU2, tareas 123-129; filas puestas por la 122 el 2026-11-05, con un esqueleto en
   // cada carpeta). Cada una pone su `disponible: true` cuando la publique su tarea de la semana (130-131).

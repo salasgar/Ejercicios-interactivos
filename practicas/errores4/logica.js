@@ -895,3 +895,67 @@ export function corregirArregla(item, respuesta) {
 
 /** Clave para que la base no repita el ítem anterior. */
 export const claveItem = item => `${item.plantilla}|${item.params.join(',')}|${item.verdadera ?? ''}`;
+
+// ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ─────────────────────────────────────────────────────────
+// Los ejercicios 1-3 (cazar el error en un cálculo hecho, señalar la línea, arreglarlo) se retiraron: «es mejor
+// preguntar directamente las operaciones, con un tipo test cuyos distractores coincidan con los errores que queremos
+// corregir». La operación de una familia y 3 o 4 resultados: el bueno, irreducible, y los que dan los errores típicos
+// de esa operación (`ERRORES_TIPICOS`) con esos mismos números, también simplificados, para que la forma no delate
+// cuál es el bueno. Ninguno vale lo mismo que el bueno (regla de oro), salvo «simplifica a medias», que se enseña sin
+// simplificar y solo sale en «Simplifica hasta la fracción irreducible», donde es inequívocamente falso.
+
+/** [error, resultado que da] de cada error típico de la familia, con los números del ítem (null si no sirve). */
+const DISTRACTORES = {
+  suma: ([p, q, r, s]) => { const a = f(p, q), b = f(r, s); return ['suma-arriba-y-abajo', 'suma-multiplicando-denominadores', 'en-cruz-al-sumar', 'suma-solo-cambia-denominador'].map(id => [id, err(id, a, b)]); },
+  resta: ([p, q, r, s]) => {
+    const a = f(p, q), b = f(r, s);
+    return [['signo-perdido', err('signo-perdido', a.restar(b))], ['resta-arriba-y-abajo', err('resta-arriba-y-abajo', a, b)], ['suma-solo-cambia-denominador', err('suma-solo-cambia-denominador', a, b, '-')]];
+  },
+  simplificar: ([n, d, k]) => { const x = f(n, d); return [['simplifica-solo-numerador', err('simplifica-solo-numerador', x, k)], ['simplifica-solo-denominador', err('simplifica-solo-denominador', x, k)], ['simplifica-a-medias', err('simplifica-a-medias', x)]]; },
+  // Sin «multiplica por el denominador»: es el error de las fracciones de numerador 1; aquí daría miles (5/8 de 80 = 3200).
+  cantidad: ([p, d, n]) => { const x = f(p, d); return ['se-queda-en-la-unitaria', 'fraccion-de-al-reves'].map(id => [id, err(id, x, n)]); },
+  division: ([p, q, r, s]) => { const a = f(p, q), b = f(r, s); return ['invierte-la-primera', 'no-invierte', 'invierte-las-dos'].map(id => [id, err(id, a, b)]); },
+  potencia: ([p, q, n]) => { const x = f(p, q); return ['eleva-solo-el-numerador', 'base-por-exponente'].map(id => [id, err(id, x, n)]); },
+};
+/** Los que se enseñan tal cual: simplificados serían el bueno (a medias) o la base de la potencia. */
+const CRUDOS = new Set(['simplifica-a-medias', 'base-por-exponente']);
+const PESOS_ELIGE = { suma: 3, resta: 2, simplificar: 2, cantidad: 2, division: 3, potencia: 1 };
+const SORTEO_ELIGE = FAMILIAS.filter(fa => PESOS_ELIGE[fa.id]).flatMap(fa => Array(PESOS_ELIGE[fa.id]).fill(fa));
+/** Un error típico de cada familia: su regla rota es la de la operación (`regla` de textos.js). */
+export const ERROR_DE_FAMILIA = { suma: 'suma-arriba-y-abajo', resta: 'signo-perdido', simplificar: 'simplifica-solo-numerador', cantidad: 'fraccion-de-al-reves', division: 'no-invierte', potencia: 'eleva-solo-el-numerador' };
+
+/** Los distractores posibles de una familia con unos números: [{ texto, error }], sin repetir y sin el valor bueno. */
+export function distractoresElige(familia, params) {
+  const bien = valorDe(familia.enunciado(params));
+  const vistas = new Set([aTexto(bien.simplificar())]);
+  const pool = [];
+  for (const [error, r] of DISTRACTORES[familia.id](params)) {
+    if (r === null || r === undefined) continue;
+    const x = typeof r === 'number' ? f(r, 1) : r;
+    const crudo = CRUDOS.has(error);
+    // A medias vale lo mismo que el bueno, pero sin terminar de simplificar; todos los demás, otro valor.
+    if (error === 'simplifica-a-medias' ? !x.equals(bien) || x.esIrreducible() : x.equals(bien)) continue;
+    const texto = aTexto(crudo ? x : x.simplificar());
+    if (vistas.has(texto)) continue;
+    vistas.add(texto);
+    pool.push({ texto, error });
+  }
+  return pool;
+}
+
+/** Ejercicio 4: { tipo: 'elige', familia, plantilla (= familia), params, enunciado, solucion (texto), opciones: [{ texto, error }] }. */
+export function generarElige(rng) {
+  for (let intento = 0; intento < 500; intento++) {
+    const familia = rng.elegir(SORTEO_ELIGE);
+    const params = familia.numeros(rng);
+    if (!params) continue;
+    const enunciado = familia.enunciado(params);
+    if (prohibidoVista(enunciado)) continue;
+    const pool = distractoresElige(familia, params);
+    if (pool.length < 2) continue;
+    const solucion = aTexto(valorDe(enunciado).simplificar());
+    const opciones = rng.barajar([{ texto: solucion, error: null }, ...rng.barajar(pool).slice(0, 3)]);
+    return { tipo: 'elige', familia: familia.id, plantilla: familia.id, params, enunciado, solucion, opciones };
+  }
+  throw new Error('generarElige: no sale ningún ítem');
+}

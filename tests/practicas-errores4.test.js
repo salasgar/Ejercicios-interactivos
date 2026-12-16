@@ -9,7 +9,7 @@ import { crearRng } from '../practicas/_comun/rng.js';
 import { CATALOGO } from '../practicas/_comun/catalogo.js';
 import { ERRORES_TIPICOS, analizar, evaluar, comparar, fraccion } from '../practicas/_comun/fracciones.js';
 import * as L from '../practicas/errores4/logica.js';
-import { TX, explicaLinea } from '../practicas/errores4/textos.js';
+import { TX, explicaLinea, explicacionElige, explicaElige } from '../practicas/errores4/textos.js';
 
 const N = 3000;
 const generar = (fn, semilla = 17) => { const rng = crearRng(semilla); return Array.from({ length: N }, () => fn(rng)); };
@@ -356,11 +356,12 @@ test('las explicaciones citan los números del ítem, en los dos idiomas', () =>
   }
 });
 
-test('claveItem distingue los ítems y el catálogo declara 3 ejercicios', () => {
+test('claveItem distingue los ítems y el catálogo declara 4 ejercicios (1-3 ocultos desde el 16-12-2026)', () => {
   const [a, b] = generar(L.generarColumnas, 9);
   assert.equal(L.claveItem(a), L.claveItem(a));
   assert.notEqual(L.claveItem(a), L.claveItem({ ...b, params: [...b.params, 1] }));
-  assert.equal(CATALOGO.find(f => f.slug === 'errores4').nEjercicios, 3);
+  assert.equal(CATALOGO.find(f => f.slug === 'errores4').nEjercicios, 4);
+  assert.deepEqual(CATALOGO.find(f => f.slug === 'errores4').ocultos, [1, 2, 3]);
 });
 
 test('las listas de la hoja y de examen no están vacías y detectan de verdad, sin orden de sumandos', () => {
@@ -492,5 +493,61 @@ test('ejercicio 2: el error de la potencia está en la línea 2 y se ve (el nume
   for (const item of malasPlanas(8).filter(i => i.plantilla === 'eleva-solo-el-numerador')) {
     assert.equal(item.falsa, 1);
     assert.match(item.lineas[1], /^\d+( · \d+)+\/\d+$/);
+  }
+});
+
+// ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ──────────────────────────────────────────────────────────
+
+test('ej. 4: el bueno es el valor de la operación, irreducible, y sale una vez; 3 o 4 opciones distintas', () => {
+  const familias = new Set();
+  for (const item of generar(L.generarElige, 41)) {
+    familias.add(item.familia);
+    const bien = val(item.enunciado);
+    assert.ok(val(item.solucion).equals(bien), item.enunciado);
+    assert.ok(val(item.solucion).esIrreducible(), item.solucion);
+    assert.ok(item.opciones.length === 3 || item.opciones.length === 4, item.enunciado);
+    assert.equal(new Set(item.opciones.map(o => o.texto)).size, item.opciones.length, 'opciones repetidas');
+    assert.equal(item.opciones.filter(o => o.texto === item.solucion).length, 1);
+    assert.equal(item.opciones.find(o => o.texto === item.solucion).error, null);
+  }
+  assert.deepEqual([...familias].sort(), ['cantidad', 'division', 'potencia', 'resta', 'simplificar', 'suma']);
+});
+
+test('ej. 4 (regla de oro): ningún distractor vale lo mismo que el bueno, salvo «a medias», sin simplificar y solo al simplificar', () => {
+  for (const item of generar(L.generarElige, 43)) {
+    const bien = val(item.enunciado);
+    for (const o of item.opciones.filter(x => x.error)) {
+      const v = val(o.texto);
+      if (o.error === 'simplifica-a-medias') {
+        assert.equal(item.familia, 'simplificar');
+        const [n, d] = o.texto.split('/').map(Number);   // evaluar simplifica: se mira el texto
+        assert.ok(v.equals(bien) && d && mcd(n, d) > 1, `${item.enunciado}: ${o.texto}`);
+      } else assert.ok(!v.equals(bien), `${item.enunciado}: ${o.texto} (${o.error}) vale lo mismo que el bueno`);
+    }
+  }
+});
+
+test('ej. 4: cada distractor es lo que da su error típico con esos números', () => {
+  for (const item of generar(L.generarElige, 47).slice(0, 800)) {
+    for (const o of item.opciones.filter(x => x.error)) {
+      assert.ok(ERRORES_TIPICOS[o.error], o.error);
+      const fam = L.FAMILIA_POR_ID[item.familia];
+      const r = L.distractoresElige(fam, item.params).find(d => d.error === o.error);
+      assert.equal(r?.texto, o.texto, `${item.enunciado}: ${o.error}`);
+    }
+  }
+});
+
+test('ej. 4: el feedback y el «No lo sé» dicen la operación con su resultado, en los dos idiomas', () => {
+  for (const item of generar(L.generarElige, 53).slice(0, 600)) {
+    for (const idioma of ['es', 'en']) {
+      const ctx = { idioma, tt: o => o[idioma] };
+      const malo = item.opciones.find(o => o.error);
+      for (const h of [explicacionElige(item, item.solucion, ctx), explicacionElige(item, malo.texto, ctx), explicaElige(item, ctx)]) {
+        assert.doesNotMatch(h, /undefined|NaN|null|\[object/, h);
+      }
+      assert.ok(explicacionElige(item, malo.texto, ctx).includes(ERRORES_TIPICOS[malo.error].nombre[idioma]), 'nombra el error del distractor elegido');
+      assert.ok(!explicacionElige(item, item.solucion, ctx).includes(TX.sale_del_error[idioma]), 'al acertar no habla de errores');
+    }
   }
 });

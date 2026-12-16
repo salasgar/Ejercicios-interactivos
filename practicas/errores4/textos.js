@@ -4,7 +4,7 @@
 
 import { ERRORES_TIPICOS, fraccion, aTexto } from '../_comun/fracciones.js';
 import { mcd, mcm } from '../_comun/aritmetica.js';
-import { ex, PLANTILLA_POR_ID, COMPARACION_POR_ID, GRUPO_DE, relacionBuena, LETRAS, CUENTA, explicaColumna } from './logica.js';
+import { ex, PLANTILLA_POR_ID, COMPARACION_POR_ID, GRUPO_DE, relacionBuena, LETRAS, CUENTA, explicaColumna, FAMILIA_POR_ID, ERROR_DE_FAMILIA } from './logica.js';
 import { LO_CORRECTO, reglaEnNegrita } from '../_comun/procedimiento.js';
 
 // ─── «No lo sé»: la explicación de cada ejercicio ───────────────────────────────────
@@ -135,18 +135,47 @@ export function explicaArregla(item, { idioma, tt }) {
   return `${tt(regla(item.plantilla))} ${bienHecha(item, es)} ${error} ${fin}`;
 }
 
+// ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ───────────────────────────────────────────────────────
+
+/** Cómo se hace bien, con los números del ítem (el porqué de la primera ruta buena de la familia, sin «Está bien:»). */
+function comoSeHace(item, tt) {
+  const t = tt(FAMILIA_POR_ID[item.familia].bien[0].porque(item.params)).replace(/^(Está bien|It is right): /, '');
+  return t[0].toUpperCase() + t.slice(1);
+}
+const reglaElige = (item, tt) => tt(regla(ERROR_DE_FAMILIA[item.familia]));
+const igualdadElige = item => cuenta(`${ex(item.enunciado)} = ${ex(item.solucion)}`);
+
+/** El feedback del ejercicio 4: la operación con su resultado, cómo se hace y, si eligió un distractor, de qué error sale. */
+export function explicacionElige(item, elegido, { tt }) {
+  const op = item.opciones.find(o => o.texto === elegido);
+  const error = op?.error
+    ? `<br>${tt(TX.sale_del_error)} «${tt(ERRORES_TIPICOS[op.error].nombre)}».${reglaEnNegrita(reglaElige(item, tt))}`
+    : '';
+  return `${igualdadElige(item)}${error}<br>${comoSeHace(item, tt)}`;
+}
+
+/** «No lo sé» del ejercicio 4: la regla, cómo se hace con estos números y la respuesta. */
+export function explicaElige(item, { idioma, tt }) {
+  const fin = idioma === 'es' ? `La respuesta es ${cuenta(ex(item.solucion))}.` : `The answer is ${cuenta(ex(item.solucion))}.`;
+  return `${reglaElige(item, tt)} ${comoSeHace(item, tt)} ${fin}`;
+}
+
 export const TX = {
   nombre: {
+    elige: { es: 'Elige el resultado', en: 'Choose the result' },
     bienmal: { es: '¿Bien o mal?', en: 'Right or wrong?' },
     linea: { es: 'La línea mala', en: 'The wrong line' },
     arregla: { es: 'Arréglalo', en: 'Fix it' },
   },
   detalle: {
+    elige: { es: 'Una operación con fracciones: elige su resultado, simplificado', en: 'An operation with fractions: choose its result, in lowest terms' },
     bienmal: { es: 'Una igualdad o una comparación: ¿es verdadera o falsa? Si es falsa, di qué error es', en: 'An equality or a comparison: is it true or false? If it is false, name the mistake' },
     linea: { es: 'El mismo cálculo hecho por varios alumnos: toca el error de cada columna mala y di qué error es', en: 'The same calculation done by several students: tap the mistake in each wrong column and say what it is' },
     arregla: { es: 'Una igualdad falsa: escribe el resultado bien, irreducible', en: 'A false equality: write the right result in lowest terms' },
   },
   instruccion: {
+    elige: { es: 'Calcula y elige el resultado (simplificado):', en: 'Work it out and choose the result (in lowest terms):' },
+    elige_simplificar: { es: 'Simplifica hasta la fracción irreducible y elige el resultado:', en: 'Simplify to lowest terms and choose the result:' },
     bienmal: { es: '¿Es verdadera o falsa esta igualdad?', en: 'Is this equality true or false?' },
     bienmal_cmp: { es: '¿Es verdadera o falsa esta comparación?', en: 'Is this comparison true or false?' },
     nombre: { es: 'Es falsa. ¿Qué error ha cometido el compañero?', en: 'It is false. What mistake did the student make?' },
@@ -155,6 +184,10 @@ export const TX = {
     arregla_nat: { es: 'Esta igualdad es falsa. Escribe el resultado bien.', en: 'This equality is false. Write the right result.' },
   },
   introduccion: {
+    elige: {
+      es: `<p>Verás una operación con fracciones y varios resultados. Solo uno está bien; los otros son los que salen al cometer los errores típicos.</p><p><strong>Ejemplo:</strong> ${ex('1/2 + 1/3')} = ?<br>${ex('5/6')}, ${ex('2/5')}, ${ex('1/3')}, ${ex('3/2')}</p><p>Es ${ex('5/6')}: ${ex('3/6 + 2/6')} = ${ex('5/6')}. ${ex('2/5')} sale al sumar los numeradores y también los denominadores.</p><p>El resultado bueno siempre está simplificado.</p>`,
+      en: `<p>You will see an operation with fractions and some results. Only one is right; the others are what you get with the common mistakes.</p><p><strong>Example:</strong> ${ex('1/2 + 1/3')} = ?<br>${ex('5/6')}, ${ex('2/5')}, ${ex('1/3')}, ${ex('3/2')}</p><p>It is ${ex('5/6')}: ${ex('3/6 + 2/6')} = ${ex('5/6')}. ${ex('2/5')} comes from adding the numerators and also the denominators.</p><p>The right result is always in lowest terms.</p>`,
+    },
     bienmal: {
       es: `<p>Verás una igualdad con fracciones. A veces está bien y a veces tiene un error.</p><p><strong>Ejemplo:</strong> ${ex('1/2 + 1/3')} = ${ex('2/5')}. Es <strong>falsa</strong>: se han sumado los numeradores y también los denominadores. Bien hecho: ${ex('3/6 + 2/6')} = ${ex('5/6')}.</p><p>Si es falsa, elige después el nombre del error. Ojo: si el resultado es correcto, la igualdad es verdadera.</p>`,
       en: `<p>You will see an equality with fractions. Sometimes it is right and sometimes it has a mistake.</p><p><strong>Example:</strong> ${ex('1/2 + 1/3')} = ${ex('2/5')}. It is <strong>false</strong>: the numerators were added and the denominators too. The right way: ${ex('3/6 + 2/6')} = ${ex('5/6')}.</p><p>If it is false, then choose the name of the mistake. Careful: if the result is right, the equality is true.</p>`,
@@ -168,6 +201,7 @@ export const TX = {
       en: `<p>You can already spot mistakes; now you have to <strong>fix</strong> them. You will see a false equality and you will write the right result.</p><p><strong>Example:</strong> ${ex('5/6 : 10/9')} = ${ex('25/27')} is false (the second fraction was not turned upside down). The right way: ${ex('5/6 · 9/10')} = ${ex('45/60')} = ${ex('3/4')}. Write 3 on top and 4 on the bottom.</p><p>The result has to be a fraction in lowest terms. If it is negative, press «+/−».</p>`,
     },
   },
+  sale_del_error: { es: 'Ese resultado sale de este error:', en: 'That result comes from this mistake:' },
   verdadera: { es: 'Verdadera', en: 'True' },
   falsa: { es: 'Falsa', en: 'False' },
   es_verdadera: { es: 'Es verdadera:', en: 'It is true:' },

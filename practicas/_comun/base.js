@@ -391,7 +391,9 @@ export function arrancar(practica) {
   /** Clave del navegador y documento de la nube del alumno, en este ámbito y en el espacio de su profesor. */
   const ubicacion = () => ubicacionProgreso(ficha.slug, estado.codigo, tareaDelProgreso, estado.espacio?.profesor ?? null);
   /** El número que se enseña del ejercicio n (desde 0): el de la tarea si se vino de ella. */
-  const numeroVisible = n => (numTarea !== null && n === indicePedido ? numTarea : n + 1);
+  // Sin tarea, el puesto entre los que salen en el menú (con `ocultos`, «Ejercicio 4» sería el único: JL, 16-12-2026);
+  // un oculto abierto por enlace conserva el suyo.
+  const numeroVisible = n => (numTarea !== null && n === indicePedido ? numTarea : visibles.includes(n) ? visibles.indexOf(n) + 1 : n + 1);
 
   /** Al salir de un ejercicio: a la tarea de la semana si se vino de ella; si no, al menú. */
   function salirDelEjercicio() {
@@ -684,7 +686,7 @@ export function arrancar(practica) {
       const boton = e.terminado ? t().repetir : empezado ? t().seguir : t().empezar;
       return `
         <li class="lista__item">
-          <div><h3>${t().ejercicio(n + 1)} · ${tt(def.nombre)}</h3><div class="detalle">${tt(def.detalle)}</div>${etiqueta}</div>
+          <div><h3>${t().ejercicio(numeroVisible(n))} · ${tt(def.nombre)}</h3><div class="detalle">${tt(def.detalle)}</div>${etiqueta}</div>
           <button type="button" data-ejercicio="${n}" class="${e.terminado ? 'secundario' : ''}">${boton}</button>
         </li>`;
     }).join('');

@@ -62,7 +62,7 @@ test('catálogo: los ids y los slugs fijados por el reparto, sin repetir', () =>
     [99, 'ortografia-verbos', 7], [100, 'ortografia-textos', 4], [101, 'gramatica-concordancia', 4], [102, 'gramatica-usos', 4],
     // Unidad 4 (tarea 98).
     [47, 'que-fraccion', 4], [48, 'equivalentes', 4], [49, 'simplifica', 3], [50, 'compara', 4], [51, 'fraccion-de', 5],
-    [52, 'suma-resta', 5], [53, 'multiplica-divide', 5], [54, 'combinadas-fracciones', 3], [81, 'coloca-fracciones', 3], [55, 'errores4', 3], [56, 'leelo4', 4],
+    [52, 'suma-resta', 5], [53, 'multiplica-divide', 5], [54, 'combinadas-fracciones', 3], [81, 'coloca-fracciones', 3], [55, 'errores4', 4], [56, 'leelo4', 4],
     // Unidad 5 (tarea 122).
     [57, 'lee-decimales', 4], [58, 'compara-decimales', 4], [59, 'suma-resta-decimales', 4], [60, 'multiplica-divide-decimales', 7],
     [82, 'coloca-decimales', 3], [61, 'fraccion-decimal', 4], [62, 'errores5', 3], [63, 'leelo5', 4],
@@ -85,7 +85,7 @@ test('catálogo: los ids y los slugs fijados por el reparto, sin repetir', () =>
   assert.equal(u3.reduce((s, p) => s + p.nEjercicios, 0), 51, 'número de ejercicios fijado por el reparto (51 en total)');
   const u4 = CATALOGO.filter(p => p.id >= 47 && p.id <= 56);
   assert.ok(u4.every(p => p.unidad === 4 && !p.transversal), 'las diez de la unidad 4');
-  assert.equal(u4.reduce((s, p) => s + p.nEjercicios, 0), 40, 'número de ejercicios fijado por el reparto (40 en total; el 5 de fraccion-de, tarea 254)');
+  assert.equal(u4.reduce((s, p) => s + p.nEjercicios, 0), 41, 'número de ejercicios fijado por el reparto (41 en total; el 5 de fraccion-de, tarea 254; el 4 de errores4, JL 16-12-2026)');
   const u5 = CATALOGO.filter(p => p.id >= 57 && p.id <= 63);
   assert.ok(u5.every(p => p.unidad === 5 && !p.transversal), 'las siete de la unidad 5');
   assert.equal(u5.reduce((s, p) => s + p.nEjercicios, 0), 30, 'número de ejercicios fijado por el reparto (30 en total, con el 7 de multiplica-divide-decimales, tarea 255)');

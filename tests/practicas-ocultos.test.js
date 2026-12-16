@@ -17,6 +17,8 @@ test('ocultos: el 3 de «errores» está oculto y los demás no', () => {
   // U3: el 2, «¿Qué error es?» (JL, 16-12-2026); la tarea 19 del panel lo lleva como ★.
   assert.deepEqual(ejerciciosVisibles(practicaPorSlug('errores3')), [1, 3]);
   assert.ok(!ejerciciosDeUnidad(3).some(e => e.slug === 'errores3' && e.n === 2));
+  // U4: el 1, el 2 y el 3 (JL, 16-12-2026); queda el 4, el tipo test nuevo.
+  assert.deepEqual(ejerciciosVisibles(practicaPorSlug('errores4')), [4]);
 });
 
 test('ocultos: cada uno es un ejercicio que existe y queda al menos uno visible', () => {

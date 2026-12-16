@@ -4,13 +4,13 @@
 import { arrancar } from '../_comun/base.js';
 import { elecciones, campoNumero } from '../_comun/piezas.js';
 import { ERRORES_TIPICOS, fraccion, aTexto } from '../_comun/fracciones.js';
-import { TX, explicaBienMal, explicaLinea, explicaArregla, regla, explicacionColumnas, enunciadoColumnas, columnasDe } from './textos.js';
+import { TX, explicaBienMal, explicaLinea, explicaArregla, regla, explicacionColumnas, enunciadoColumnas, columnasDe, explicacionElige, explicaElige } from './textos.js';
 import { columnasPulsables, columnasFijas, LO_CORRECTO, reglaEnNegrita } from '../_comun/procedimiento.js';
 
 const NO_SE_HACERLO = { es: 'No sé hacerlo', en: 'I don’t know how' };
 import { campoFraccion } from './campo.js';
 import {
-  ex, generarBienMal, generarColumnas, LETRAS, generarArregla, corregirArregla, claveItem,
+  ex, generarBienMal, generarColumnas, LETRAS, generarArregla, corregirArregla, claveItem, generarElige,
   PLANTILLA_POR_ID, COMPARACION_POR_ID, porqueComparacion, relacionBuena,
 } from './logica.js';
 
@@ -182,11 +182,38 @@ function montarArregla(contenedor, item, api) {
   boton.addEventListener('click', comprobar);
 }
 
+// ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ─────────────────────────────────────────────────────────
+
+const enunciadoElige = (item, { tt }) =>
+  `<p class="instruccion">${tt(item.familia === 'simplificar' ? TX.instruccion.elige_simplificar : TX.instruccion.elige)}</p><p class="igualdad"><span class="cuenta-frac">${ex(item.enunciado)} = ?</span></p>`;
+
+function montarElige(contenedor, item, api) {
+  contenedor.innerHTML = enunciadoElige(item, api);
+  const botones = elecciones(contenedor, {
+    clase: 'elecciones resultados',
+    opciones: item.opciones.map(o => ({ valor: o.texto, html: `<span class="cuenta-frac">${ex(o.texto)}</span>` })),
+    alElegir(valor) {
+      if (api.respondido()) return;
+      botones.marcar([item.solucion], valor);
+      const acierto = valor === item.solucion;
+      const error = item.opciones.find(o => o.texto === valor)?.error;
+      api.responder({
+        acierto, html: textos => explicacionElige(item, valor, textos), espera: 3600,
+        ...(acierto ? {} : { error, respuesta: valor }),
+      });
+    },
+  });
+}
+
+// Los ejercicios 1-3 están ocultos desde el 16-12-2026 (`ocultos` en el catálogo; JL: «es mejor preguntar directamente
+// las operaciones» con un tipo test cuyos distractores sean los errores típicos). Siguen aquí por las tareas que los
+// lleven; el 4 los sustituye.
 arrancar({
   slug: 'errores4',
   ejercicios: [
     { nombre: TX.nombre.bienmal, detalle: TX.detalle.bienmal, introduccion: TX.introduccion.bienmal, generar: generarBienMal, clave: claveItem, montar: montarBienMal, enunciado: enunciadoBienMal, explicacion: explicaBienMal },
     { nombre: TX.nombre.linea, detalle: TX.detalle.linea, introduccion: TX.introduccion.linea, generar: generarColumnas, clave: claveItem, montar: montarLinea, enunciado: enunciadoLinea, explicacion: explicaLinea },
     { nombre: TX.nombre.arregla, detalle: TX.detalle.arregla, introduccion: TX.introduccion.arregla, generar: generarArregla, clave: claveItem, montar: montarArregla, enunciado: enunciadoArregla, explicacion: explicaArregla, noLoSe: NO_SE_HACERLO },
+    { nombre: TX.nombre.elige, detalle: TX.detalle.elige, introduccion: TX.introduccion.elige, generar: generarElige, clave: claveItem, montar: montarElige, enunciado: enunciadoElige, explicacion: explicaElige },
   ],
 });
