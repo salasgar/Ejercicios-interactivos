@@ -9,8 +9,9 @@ import { crearRng } from '../practicas/_comun/rng.js';
 import { TERNAS, esTerna } from '../practicas/_comun/geometria.js';
 import {
   generarHipotenusa, generarCateto, generarDiagonal, generarMezcla, claveItem, errorValor, erroresDe, leerMedida,
-  esReservado, sinReservados, conocidos, resultadoDe, esValido, cabe, ternasDeContexto, CONTEXTOS_DIAGONAL, cuadrados,
+  esReservado, sinReservados, huellaDe, contextoDe, conocidos, resultadoDe, esValido, cabe, ternasDeContexto, CONTEXTOS_DIAGONAL, cuadrados,
 } from '../practicas/pitagoras-figura/logica.js';
+import { CASOS_HOJA, HUELLAS_EXAMEN } from '../practicas/pitagoras-figura/reserva.js';
 import { enunciado, feedback, htmlFigura, explicacion } from '../practicas/pitagoras-figura/textos.js';
 
 const N = 3000;
@@ -55,6 +56,20 @@ test('ningún caso reservado sale y ninguna clave pasa del 10 %', () => {
     assert.ok(max / N <= 0.1, `${tipo}: la clave más repetida es el ${(100 * max / N).toFixed(1)} %`);
     assert.ok(cuenta.size >= 20, `${tipo}: ${cuenta.size} claves`);
   }
+});
+
+test('la reserva es por lo que se sabe más su contexto (opción A): la hoja y el examen reservan, el mismo triángulo en otro contexto no', () => {
+  assert.equal(CASOS_HOJA.size, 6);
+  assert.ok(HUELLAS_EXAMEN.size >= 12);
+  const hip = { tipo: 'hipotenusa', a: 2.8, b: 9.6, c: 10, pide: 'c', unidad: 'cm' };
+  const rect = { tipo: 'diagonal', ctx: 'figura', a: 2.8, b: 9.6, c: 10, pide: 'c', unidad: 'cm' };
+  const otroLado = { ...hip, a: 9.6, b: 2.8 };
+  const cat = { tipo: 'cateto', a: 3.5, b: 12, c: 12.5, pide: 'b', unidad: 'cm' };
+  const catRect = { tipo: 'lado', ctx: 'figura', a: 3.5, b: 12, c: 12.5, pide: 'b', unidad: 'cm' };
+  assert.ok(esReservado(hip) && esReservado(otroLado) && esReservado(cat));
+  assert.ok(!esReservado(rect) && !esReservado(catRect));
+  assert.equal(contextoDe(hip), 'triangulo');
+  assert.notEqual(huellaDe(hip), huellaDe(rect));
 });
 
 test('los ejercicios 1 a 3 sacan solo su tipo; «Mezclados» saca todos y decimales en torno a un tercio', () => {

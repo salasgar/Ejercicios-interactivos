@@ -10,7 +10,7 @@
 //   lado        { tipo, ctx: 'figura', a: base, b: altura, c: diagonal, pide: 'a'|'b', unidad } (solo en «Mezclados»)
 //   Los ejercicios 1-3 llevan `mezcla: false`; el 4 saca cualquiera de los tres con `mezcla: true`.
 
-import { TERNAS, ERRORES_TIPICOS, exacto, huellaCaso, esTerna } from '../_comun/geometria.js';
+import { TERNAS, ERRORES_TIPICOS, exacto, normalizarCaso, huella, esTerna } from '../_comun/geometria.js';
 import { HUELLAS_EXAMEN, CASOS_HOJA } from './reserva.js';
 
 const num = f => f.num / f.den;
@@ -126,10 +126,12 @@ export function errorValor(it, valor) {
 
 // ─── Casos reservados (hoja y examen del paquete) ──────────────────────────────
 
-/** El caso del ítem como lo guardan la hoja y el examen: por valor, sin la figura ni el giro. */
+/** El contexto del caso: el triángulo suelto, el rectángulo de la figura, o el patio o el campo. */
+export const contextoDe = it => (it.tipo === 'hipotenusa' || it.tipo === 'cateto' ? 'triangulo' : it.ctx);
+/** El caso del ítem como lo guardan la hoja y el examen: lo que se sabe más su contexto, sin la figura ni el giro (opción A, Juan Luis, 16-12). */
 export function huellaDe(it) {
   const conoc = it.pide === 'c' ? { a: it.a, b: it.b, incognita: 'c' } : { a: it.pide === 'a' ? it.b : it.a, c: it.c, incognita: 'b' };
-  return huellaCaso('pitagoras', conoc);
+  return huella(`${normalizarCaso('pitagoras', conoc)}|ctx=${contextoDe(it)}`);
 }
 export const esReservado = it => HUELLAS_EXAMEN.has(huellaDe(it)) || CASOS_HOJA.has(huellaDe(it));
 export const sinReservados = generar => rng => {
