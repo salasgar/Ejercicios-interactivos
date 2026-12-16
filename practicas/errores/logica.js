@@ -255,6 +255,7 @@ export function generarNombre(rng) {
 }
 
 /** Clave para que la base no repita el ítem anterior. */
-export const claveItem = item => `${item.plantilla}|${JSON.stringify(item.params)}`;
+// Solo los números (JL, 16-12): el 242 bien factorizado y el 242 «sin terminar» se veían como el mismo ejercicio.
+export const claveItem = item => JSON.stringify(item.params);
 
 export { PLANTILLA_POR_ID, LETRAS, CUENTA };

@@ -43,6 +43,9 @@ import { crearRng } from './rng.js';
 import { TAREAS, tareaPorId } from './tareas.js';
 import { T, TRADUCCION, esc } from './textos.js';
 
+/** Cuántos ítems anteriores no se repiten en un ejercicio (si la práctica tiene bastantes). */
+const RECIENTES = 12;
+
 const CAMPOS_TEXTO = ['nombre', 'detalle'];
 const esBilingue = obj => typeof obj?.es === 'string' && typeof obj?.en === 'string';
 
@@ -714,7 +717,7 @@ export function arrancar(practica) {
     const repeticion = estado.ej[n].terminado;
     // El tiempo se mide desde que se abre (la introducción cuenta) y solo si el ejercicio se mide (`medible`).
     const medir = !repeticion && medible(estado.ej[n]);
-    actual = { n, practica: repeticion, medir, sesion: repeticion ? ejercicioNuevo(params[n].objetivo, params[n].vidas) : estado.ej[n], item: null, idioma: null, respondido: false };
+    actual = { n, practica: repeticion, medir, sesion: repeticion ? ejercicioNuevo(params[n].objetivo, params[n].vidas) : estado.ej[n], item: null, idioma: null, respondido: false, recientes: [] };
     if (medir) reloj.arrancar(paginaOculta()); else reloj.parar();
     if (defs[n].introduccion) pintarIntroduccion(); else siguiente();
   }
@@ -771,8 +774,13 @@ export function arrancar(practica) {
     // y `generar` lo recibe en `sesion.idioma` por si tiene ítems de un solo idioma.
     actual.idioma = idiomaDelEjercicio(actual.n) ?? estado.idiomaFijo ?? idiomasDe[actual.n].siguiente();
     const sesion = { aciertos: actual.sesion.aciertos, fallos: actual.sesion.fallos, puntos: actual.sesion.puntos, vidas: actual.sesion.vidas, anterior, idioma: actual.idioma };
+    // Sin repetir ninguno de los RECIENTES últimos ítems (JL, 16-12: le salió dos veces la factorización de 242;
+    // antes solo se evitaba el inmediato y una sesión de cada cuatro repetía alguno). Si la práctica tiene tan pocos
+    // que no se puede, al menos no se repite el inmediato, como antes.
     let item = def.generar(rng, sesion);
+    for (let i = 0; i < 20 && actual.recientes.includes(clave(item)); i++) item = def.generar(rng, sesion);
     for (let i = 0; i < 5 && anterior !== null && clave(item) === clave(anterior); i++) item = def.generar(rng, sesion);
+    actual.recientes = [...actual.recientes, clave(item)].slice(-RECIENTES);
     actual.item = item;
     actual.respondido = false;
     actual.feedback = null;

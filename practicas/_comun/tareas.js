@@ -110,6 +110,8 @@ export const TAREAS = [
     titulo: { es: 'U2 · Semana 4 · Problemas y errores típicos', en: 'U2 · Week 4 · Word problems and common mistakes' },
     desde: '2026-11-09',
     hasta: '2026-11-12',
+    // JL, 16-12-2026: el curso que viene, sin ['errores', 2] (columnas: «muy tedioso, hay que leer demasiado»).
+    // Este curso se queda como se mandó. Apuntado en la reforma de julio (REGISTRO-DE-MEJORAS.md, punto 8).
     estrella: [['clasificador', 2], ['reloj', 2], ['baldosas', 1], ['baldosas', 2], ['errores', 1], ['errores', 2]],
     elegir: [['clasificador', 3], ['reloj', 3], ['baldosas', 3], ['errores', 3], ['leelo', 1], ['criba', 3], ['expresion', 1], ['errores1', 1]],
     nElegir: 4,
@@ -370,8 +372,8 @@ export const VARIOS_PASOS = [
   // Se quedan (unidades 1 y 2): la destreza es el procedimiento en pasos.
   ['jerarquia', 1], ['jerarquia', 2], ['jerarquia', 3], ['propiedades', 1], ['parentesis', 1], ['parentesis', 2], ['parentesis', 3],
   ['arbol', 1], ['divisiones', 1],
-  // «Caza el error» de las unidades 1 y 2, a la espera de la revisión de Juan Luis.
-  ['errores1', 2], ['errores', 2],
+  // «Caza el error» de la unidad 2, con su segunda pregunta (el de la U1 la perdió el 16-12, en la revisión de Juan Luis).
+  ['errores', 2],
 ];
 
 const CLAVES_VARIOS_PASOS = new Set(VARIOS_PASOS.map(clavePar));
