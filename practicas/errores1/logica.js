@@ -154,12 +154,12 @@ export function generarNombre(rng) {
 const SALTA = PASOS.filter(p => p.salta);
 const NO_SALTA = PASOS.filter(p => !p.salta);
 
-/** Ejercicio 4: todas las igualdades son verdaderas; ¿se ha saltado algún paso? Mitad y mitad. */
+/** Ejercicio 4: todas las igualdades son verdaderas; ¿está hecho paso a paso? («sí» = no se salta ninguno). Mitad y mitad. */
 export function generarPasos(rng) {
   const salta = rng.azar() < 0.5;
   const plantilla = rng.elegir(salta ? SALTA : NO_SALTA);
   const params = plantilla.numeros(rng);
-  return { tipo: 'pasos', plantilla: plantilla.id, params, lineas: plantilla.lineas(params), salta, opciones: ['si', 'no'], solucion: salta ? 'si' : 'no' };
+  return { tipo: 'pasos', plantilla: plantilla.id, params, lineas: plantilla.lineas(params), salta, opciones: ['si', 'no'], solucion: salta ? 'no' : 'si' }; // «sí» = paso a paso (JL, 16-12)
 }
 
 /** Clave para que la base no repita el ítem anterior. */

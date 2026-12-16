@@ -579,12 +579,12 @@ test('ejercicio 4: todas las igualdades son verdaderas y «Sí» ⇔ algún paso
     assert.deepEqual(item.lineas.map(l => nums(l.es)), item.lineas.map(l => nums(l.en)));
     const calculado = saltaAlgunPaso(item.lineas);
     assert.equal(calculado, item.salta, `${item.plantilla}: ${item.lineas.map(l => l.es).join(' | ')}`);
-    assert.equal(item.solucion, calculado ? 'si' : 'no');
+    assert.equal(item.solucion, calculado ? 'no' : 'si', '«sí» = está paso a paso (JL, 16-12)');
     assert.deepEqual(item.opciones, ['si', 'no']);
     if (calculado) si++;
   }
   const p = si / N4;
-  assert.ok(p > 0.45 && p < 0.55, `«Sí» en ${p}`);
+  assert.ok(p > 0.45 && p < 0.55, `se salta un paso en ${p}`);
 });
 
 test('ejercicio 4: la línea que «falta» es un paso válido y, puesta en su sitio, la cadena queda paso a paso', () => {

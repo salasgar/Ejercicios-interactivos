@@ -76,26 +76,27 @@ export const TX = {
     hay: { es: 'Un procedimiento de un alumno: ¿está bien o no?', en: 'A student\'s work: is it right or not?' },
     linea: { es: 'El mismo cálculo hecho por varios alumnos: toca el error de cada columna mala', en: 'The same calculation done by several students: tap the mistake in each wrong column' },
     nombre: { es: 'Este procedimiento tiene un error: ¿cuál es?', en: 'This work has a mistake: which one is it?' },
-    pasos: { es: 'Las cuentas están bien: ¿se ha saltado algún paso?', en: 'The sums are right: is any step missing?' },
+    pasos: { es: 'Las cuentas están bien: ¿está hecho paso a paso?', en: 'The sums are right: is it done step by step?' },
   },
   instruccion: {
     hay: { es: 'Mira el procedimiento. ¿Está bien o hay un error?', en: 'Look at the work. Is it right or is there a mistake?' },
     linea: { es: 'Varios alumnos han hecho el mismo cálculo, cada uno en una columna. Algunas columnas tienen un error. Toca la línea del error en cada columna que esté mal y pulsa «Comprobar».', en: 'Some students did the same calculation, one in each column. Some columns have a mistake. Tap the wrong line in each column that has a mistake and press “Check”.' },
     nombre: { es: 'Hay un error. ¿Qué error ha cometido?', en: 'There is a mistake. What mistake was made?' },
-    pasos: { es: 'Mira el procedimiento. ¿Se ha saltado algún paso?', en: 'Look at the work. Is any step missing?' },
+    pasos: { es: 'Mira el procedimiento. ¿Está hecho paso a paso?', en: 'Look at the work. Is it done step by step?' },
   },
   introduccion_pasos: {
     es: '<p>Aquí <strong>no hay cuentas mal hechas</strong>: todas las igualdades son verdaderas. Lo que tienes que ver es si el alumno ha ido <strong>paso a paso</strong> o se ha saltado algún paso.</p><p>En un paso caben varias operaciones si son <strong>independientes</strong> (ninguna necesita el resultado de otra). Se salta un paso cuando, en la misma línea, se hace una operación con el resultado de otra operación que todavía no está escrito.</p>',
     en: '<p>Here <strong>no sum is wrong</strong>: every equality is true. You only have to see if the student worked <strong>step by step</strong> or skipped a step.</p><p>A step can have several operations if they are <strong>independent</strong> (none of them needs the result of another one). A step is skipped when, in one line, an operation uses the result of another operation that is not written yet.</p>',
   },
-  si: { es: 'Sí, falta un paso', en: 'Yes, a step is missing' },
-  no: { es: 'No, está paso a paso', en: 'No, it is step by step' },
+  // JL, 16-12: «sí» es lo bien hecho (paso a paso) y «no», lo que se salta un paso (antes era al revés).
+  si: { es: 'Sí, está paso a paso', en: 'Yes, it is step by step' },
+  no: { es: 'No, falta un paso', en: 'No, a step is missing' },
   // `k` es el número de la línea (desde 1): falta un paso entre la línea k y la siguiente.
   falta_paso: {
-    es: k => `Sí se ha saltado un paso, ${entreLineas(k - 1, k, 'es')}. Faltaría:`,
-    en: k => `Yes, a step is missing, ${entreLineas(k - 1, k, 'en')}. This line is missing:`,
+    es: k => `No está paso a paso: se ha saltado un paso, ${entreLineas(k - 1, k, 'es')}. Faltaría:`,
+    en: k => `It is not step by step: a step is missing, ${entreLineas(k - 1, k, 'en')}. This line is missing:`,
   },
-  paso_a_paso: { es: 'No se ha saltado ninguno.', en: 'No step is missing.' },
+  paso_a_paso: { es: 'Sí, está paso a paso.', en: 'Yes, it is step by step.' },
   introduccion: {
     es: '<p>Cada ejercicio te enseña el trabajo de un alumno, línea a línea. La primera línea es lo que se pide. Hay trabajos con <strong>un solo error</strong> y trabajos <strong>sin error</strong>.</p><p>Ojo: hay cosas que parecen un error y no lo son (por ejemplo, un paréntesis que sobra, o hacer dos productos independientes en el mismo paso).</p>',
     en: '<p>Each exercise shows a student\'s work, line by line. The first line is the question. Some work has <strong>exactly one mistake</strong> and some has <strong>no mistake</strong>.</p><p>Careful: some things look like a mistake and are not (for example, brackets that are not needed, or doing two independent multiplications in the same step).</p>',
