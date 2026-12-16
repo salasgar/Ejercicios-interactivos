@@ -36,8 +36,9 @@ Pensada para hacerse desde el móvil.
 
 Cubren la distribución de unidades didácticas del departamento de Matemáticas
 (campo `curso` de cada tipo: 1 = 1º ESO, 2 = 2º ESO; es solo informativo, no
-filtra nada en el formulario de tareas). Se van ampliando por evaluaciones; lo
-que falta está en `traspaso-ejercicios-interactivos.md`.
+filtra nada en el formulario de tareas). Lo que falta de 2º ESO está en
+[docs/pendiente-2eso.md](docs/pendiente-2eso.md), y las decisiones que hay que
+respetar al escribir un tipo nuevo, en [docs/decisiones-motor.md](docs/decisiones-motor.md).
 
 | id | Tipo | Unidad didáctica |
 |---|---|---|
