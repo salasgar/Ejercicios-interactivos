@@ -29,7 +29,6 @@ export const FIGURA_DECIMALES = Object.freeze(todas.filter(t => !t.every(Number.
 export const CONTEXTOS_DIAGONAL = Object.freeze({
   patio: { unidad: 'm', lados: [5, 40], razonMin: 0.25 },
   campo: { unidad: 'm', lados: [15, 100], razonMin: 0.4 },
-  tablero: { unidad: 'cm', lados: [20, 100], razonMin: 0.4 },
   figura: { unidad: 'cm', lados: [2, 30], razonMin: 1 / 6 },
 });
 export const cabe = (ctx, a, b) => {
@@ -38,7 +37,7 @@ export const cabe = (ctx, a, b) => {
 };
 export const ternasDeContexto = ctx => TERNAS_ENTERAS
   .filter(([a, b, c]) => cabe(ctx, a, b) && c <= CONTEXTOS_DIAGONAL[ctx].lados[1] * 2);
-const PESOS_CTX = ['patio', 'campo', 'tablero', 'figura', 'figura'];
+const PESOS_CTX = ['patio', 'campo', 'figura', 'figura'];
 
 const giroAzar = rng => (rng.azar() < 0.5 ? 0 : rng.elegir([90, 180, 270]));
 

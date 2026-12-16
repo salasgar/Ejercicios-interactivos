@@ -77,7 +77,7 @@ test('cada contexto del ejercicio 3 tiene tres ternas o más y todo ítem cabe e
     assert.equal(it.unidad, CONTEXTOS_DIAGONAL[it.ctx].unidad);
     assert.ok(it.c <= CONTEXTOS_DIAGONAL[it.ctx].lados[1] * 2);
   }
-  assert.equal(ctxs.size, 4);
+  assert.equal(ctxs.size, 3);
 });
 
 test('la buena no lleva error; cada valor de error lleva su nombre; el resto es «otro-valor»', () => {
@@ -106,7 +106,7 @@ test('los errores con nombre de la hipotenusa y el cateto salen de las cuentas d
   assert.equal(f['restar-los-lados'], 8);
   assert.equal(f['olvidar-la-raiz'], 144);
   assert.equal(errorValor(c, leerMedida('194')), 'sumar-buscando-cateto');
-  const d = { tipo: 'diagonal', ctx: 'tablero', a: 80, b: 60, c: 100, pide: 'c', unidad: 'cm' };
+  const d = { tipo: 'diagonal', ctx: 'campo', a: 80, b: 60, c: 100, pide: 'c', unidad: 'm' };
   const g = Object.fromEntries(erroresDe(d).map(x => [x.error, x.valor.num / x.valor.den]));
   assert.equal(g['sumar-los-lados'], 140);
   assert.equal(g['calcular-el-area'], 4800);

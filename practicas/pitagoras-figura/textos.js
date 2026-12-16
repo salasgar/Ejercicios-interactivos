@@ -39,7 +39,7 @@ export const TX = {
     detalle: { es: 'Los dos catetos y la raíz', en: 'The two legs and the square root' },
     introduccion: {
       es: intro('Cómo se hace',
-        `<p>En un triángulo rectángulo, la <strong>hipotenusa</strong> es el lado que está enfrente del ángulo recto (el cuadradito). Los otros dos son los <strong>catetos</strong>. Siempre pasa que ${cuenta('catetos² + catetos² = hipotenusa²')}.</p>
+        `<p>En un triángulo rectángulo, la <strong>hipotenusa</strong> es el lado que está enfrente del ángulo recto (el cuadradito). Los otros dos son los <strong>catetos</strong>. Siempre pasa que ${cuenta('cateto² + cateto² = hipotenusa²')}.</p>
         <p>Catetos de 6 cm y 8 cm: ${cuenta('x² = 6² + 8² = 36 + 64 = 100')}. ¿Qué número al cuadrado da 100? El 10, porque ${cuenta('10 · 10 = 100')}. La hipotenusa mide ${cuenta('10 cm')}.</p>`, tri({ a: 8, b: 6, c: 10, incognita: 'c' }, 'es')),
       en: intro('How it works',
         `<p>In a right-angled triangle, the <strong>hypotenuse</strong> is the side opposite the right angle (the little square). The other two sides are the <strong>legs</strong>. It is always true that ${cuenta('leg² + leg² = hypotenuse²')}.</p>
@@ -64,10 +64,10 @@ export const TX = {
     introduccion: {
       es: intro('Cómo se hace',
         `<p>La <strong>diagonal</strong> de un rectángulo (la línea a trazos) corta el rectángulo en dos triángulos rectángulos. Los lados del rectángulo son los <strong>catetos</strong> y la diagonal es la <strong>hipotenusa</strong>.</p>
-        <p>Un rectángulo de 80 cm por 60 cm: ${cuenta('x² = 80² + 60² = 6 400 + 3 600 = 10 000')}. ¿Qué número al cuadrado da 10 000? El 100, porque ${cuenta('100 · 100 = 10 000')}. La diagonal mide ${cuenta('100 cm')}.</p>`, rec('es')),
+        <p>Un rectángulo de 80 cm por 60 cm: ${cuenta('x² = 80² + 60² = 6400 + 3600 = 10 000.')} ¿Qué número al cuadrado da 10 000? El 100, porque ${cuenta('100 · 100 = 10 000')}. La diagonal mide ${cuenta('100 cm')}.</p>`, rec('es')),
       en: intro('How it works',
         `<p>The <strong>diagonal</strong> of a rectangle (the dashed line) cuts the rectangle into two right-angled triangles. The sides of the rectangle are the <strong>legs</strong> and the diagonal is the <strong>hypotenuse</strong>.</p>
-        <p>A rectangle of 80 cm by 60 cm: ${cuenta('x² = 80² + 60² = 6,400 + 3,600 = 10,000')}. Which number squared gives 10,000? It is 100, because ${cuenta('100 · 100 = 10,000')}. The diagonal is ${cuenta('100 cm')} long.</p>`, rec('en')),
+        <p>A rectangle of 80 cm by 60 cm: ${cuenta('x² = 80² + 60² = 6400 + 3600 = 10 000.')} Which number squared gives 10 000? It is 100, because ${cuenta('100 · 100 = 10 000')}. The diagonal is ${cuenta('100 cm')} long.</p>`, rec('en')),
     },
   },
   mezcla: {
@@ -90,7 +90,6 @@ export const TX = {
 const CONTEXTO = {
   patio: { es: 'Un patio rectangular mide {a} por {b}.', en: 'A rectangular yard measures {a} by {b}.' },
   campo: { es: 'Un campo rectangular mide {a} por {b}.', en: 'A rectangular field measures {a} by {b}.' },
-  tablero: { es: 'Un tablero rectangular mide {a} por {b}.', en: 'A rectangular board measures {a} by {b}.' },
   figura: { es: 'Un rectángulo mide {a} por {b}.', en: 'A rectangle measures {a} by {b}.' },
 };
 const ORDEN = {
@@ -101,7 +100,7 @@ export function textoEnunciado(it, idioma) {
   if (it.tipo === 'diagonal') {
     return `${CONTEXTO[it.ctx][idioma].replace('{a}', U(it.a, it.unidad, idioma)).replace('{b}', U(it.b, it.unidad, idioma))} ${dos('¿Cuánto mide su diagonal <strong>x</strong>?', 'How long is its diagonal <strong>x</strong>?', idioma)}`;
   }
-  if (it.tipo === 'lado') return dos('Un rectángulo tiene la diagonal y un lado que ves. Calcula el otro lado <strong>x</strong>.', 'A rectangle has the diagonal and one side shown. Find the other side <strong>x</strong>.', idioma);
+  if (it.tipo === 'lado') return dos('Del rectángulo conoces la diagonal y un lado. Calcula el otro lado <strong>x</strong>.', 'You know the diagonal and one side of the rectangle. Find the other side <strong>x</strong>.', idioma);
   if (it.mezcla) return dos('Calcula el lado <strong>x</strong> (la hipotenusa o un cateto).', 'Find side <strong>x</strong> (the hypotenuse or a leg).', idioma);
   return ORDEN[it.tipo][idioma];
 }
