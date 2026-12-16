@@ -11,7 +11,7 @@
   display: grid; gap: .45rem;
 }
 .procedimiento__linea {
-  display: flex; gap: .6rem; align-items: baseline;
+  display: block; /* sin flex: partía la línea en trozos y dejaba el exponente suelto (JL, 16-12) */
   background: var(--primario-claro); color: var(--primario-oscuro);
   border-radius: 10px; padding: .55rem .8rem; font-size: 1.15rem; line-height: 1.45;
   overflow-wrap: anywhere; font-variant-numeric: tabular-nums;
