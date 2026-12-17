@@ -27,20 +27,22 @@ Vistos 13 de los 25 originales; el 16-12 dijo «sí» a pasar también U5-U8 a t
 | U3 ej. 3 «¿Error o no?» | En el feedback, solo lo que está mal de la línea mala, con las letras en rojo | `trozosMalos` en `errores3/textos.js`: compara pieza a pieza con la corregida; si la línea entera está mal, entera. En el cálculo y en la explicación, también en el «No lo sé» (commit `1748ea8d`). Sin visto bueno aún |
 | U5-U8, todos («sí», 16-12) | Un tipo test como el de la U4 en lugar de sus ejercicios | Ej. 1-3 ocultos y ej. 4 nuevo en cada una (17-12, commits hasta `37e2c282`). U5 «Elige el resultado» (decimales); U6 «Elige la solución» (ecuaciones; cada error aplicado en la línea en que se cometería: `solucionElige`); U7 con las familias del ej. 1; U8 por tipos y paquetes, con la figura. Sin visto bueno aún. Tareas 24, 28 y 33 del panel cambiadas por Chrome el 17-12 (24: el 4 a elegir; 28 y 33: el 4 como ★) |
 
-Todo está comiteado y subido (último commit de la app: `37e2c282`; las publicaciones anteriores salieron bien). Si
+Todo está comiteado y subido (último commit de la app: `37e2c282`; la publicación del 17-12 salió bien). Si
 una publicación falla con «No artifacts named "github-pages"», es de GitHub: `gh run rerun <id>`.
 
 ## Siguiente paso
-1. Comprobar con `gh run list --limit 3 --workflow pages.yml` que las publicaciones del 17-12 acabaron en `success`.
-2. Hecho el 17-12: tareas 24, 28 y 33 del panel cambiadas y comprobadas tras recargar.
-3. Pasarle a probar los ejercicios 4 nuevos, uno a uno:
-   - https://salasgar.github.io/Ejercicios-interactivos/practicas/errores5/?probar=1&ejercicio=4
-   - https://salasgar.github.io/Ejercicios-interactivos/practicas/errores6/?probar=1&ejercicio=4
-   - https://salasgar.github.io/Ejercicios-interactivos/practicas/errores7/?probar=1&ejercicio=4
-   - https://salasgar.github.io/Ejercicios-interactivos/practicas/errores8/?probar=1&ejercicio=4 (hoy, solo paquete 1:
-     ángulos del triángulo y circunferencia; con `generarElige(rng, '2027-06-01')` salen los ocho tipos)
-   Pendientes de su visto bueno: U1 ej. 3 y 4, U2 ej. 1, U3 ej. 1 y 3, U4 ej. 4, y los cuatro nuevos.
-   Con eso la revisión acaba: ya no quedan ejercicios viejos de U5-U8 que revisar.
+Pasarle a probar los cuatro ejercicios 4 nuevos (la web publicada ya los tiene: publicación del 17-12 en `success`),
+uno a uno, y aplicar lo que pida:
+- https://salasgar.github.io/Ejercicios-interactivos/practicas/errores5/?probar=1&ejercicio=4
+- https://salasgar.github.io/Ejercicios-interactivos/practicas/errores6/?probar=1&ejercicio=4
+- https://salasgar.github.io/Ejercicios-interactivos/practicas/errores7/?probar=1&ejercicio=4
+- https://salasgar.github.io/Ejercicios-interactivos/practicas/errores8/?probar=1&ejercicio=4 (hasta abril, solo
+  paquete 1: ángulos del triángulo y circunferencia; con `generarElige(rng, '2027-06-01')` salen los ocho tipos)
+
+Pendientes también de su visto bueno: U1 ej. 3 y 4, U2 ej. 1, U3 ej. 1 y 3, U4 ej. 4. Con eso la revisión acaba: ya
+no quedan ejercicios viejos de U5-U8 que revisar. Si un cambio afecta a una tarea del panel que aún no ha empezado
+(22, 24, 28, 33…), se cambia por Claude in Chrome (botón «Editar» de la tarea, `select` de cada fila, «Guardar», y
+recargar para comprobarlo).
 
 Probar en local sin la extensión: Chrome headless por el protocolo de depuración (script `cdp.mjs`, que se borró con el
 scratchpad: Node 26 trae `WebSocket`; abrir con `--remote-debugging-port`, esperar a que haya `.eleccion` hasta 20 s,
