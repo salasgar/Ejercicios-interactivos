@@ -1,6 +1,6 @@
 # Traspaso — Revisión de «Caza el error»
 
-Actualizado: 2026-12-16 · Sesiones previas: 2 (la 2.ª siguió hasta el 10 de 25)
+Actualizado: 2026-12-17 · Sesiones previas: 3 (la 3.ª pasó U5-U8 a tipo test)
 
 ## Objetivo
 Juan Luis revisa uno a uno, en la web publicada, los 25 ejercicios de las ocho prácticas «Caza el error» de la app
@@ -9,7 +9,7 @@ aplica lo que pida, lo sube y le pasa el siguiente. Estaba pendiente desde el 10
 gusten»).
 
 ## Estado actual
-Vistos 13 de 25:
+Vistos 13 de los 25 originales; el 16-12 dijo «sí» a pasar también U5-U8 a tipo test (hecho el 17-12):
 
 | Ejercicio | Qué dijo | Hecho |
 |---|---|---|
@@ -25,17 +25,31 @@ Vistos 13 de 25:
 | U1 ej. 1, U2 ej. 1, U4 ej. 1 | «Sí» a llevarles el rojo del U3 ej. 3 | `trozosMalos` y `htmlTrozos` comunes en `_comun/procedimiento.js` (pieza a pieza; entera si están mal todos los números); la U2, frases, con `malo` por plantilla (commit `578cc60c`) |
 | U4 ej. 1, 2 y 3 | «Elimínalo» los tres: mejor un tipo test con los errores típicos de distractores, preguntando directamente las operaciones | Ocultos (`ocultos: [1, 2, 3]`) y **ej. 4 nuevo, «Elige el resultado»** (`generarElige` en `errores4/logica.js`; commit `b03eda86`). Tarea 22 del panel cambiada por Chrome (elegir 1-3 → 4; 3 de 4). Sin visto bueno aún |
 | U3 ej. 3 «¿Error o no?» | En el feedback, solo lo que está mal de la línea mala, con las letras en rojo | `trozosMalos` en `errores3/textos.js`: compara pieza a pieza con la corregida; si la línea entera está mal, entera. En el cálculo y en la explicación, también en el «No lo sé» (commit `1748ea8d`). Sin visto bueno aún |
+| U5-U8, todos («sí», 16-12) | Un tipo test como el de la U4 en lugar de sus ejercicios | Ej. 1-3 ocultos y ej. 4 nuevo en cada una (17-12, commits hasta `37e2c282`). U5 «Elige el resultado» (decimales); U6 «Elige la solución» (ecuaciones; cada error aplicado en la línea en que se cometería: `solucionElige`); U7 con las familias del ej. 1; U8 por tipos y paquetes, con la figura. Sin visto bueno aún. **Falta el panel: tareas 24, 28 y 33** |
 
-Todo está comiteado y subido (último commit de la app: `1748ea8d`; las publicaciones anteriores salieron bien). Si
+Todo está comiteado y subido (último commit de la app: `37e2c282`; las publicaciones anteriores salieron bien). Si
 una publicación falla con «No artifacts named "github-pages"», es de GitHub: `gh run rerun <id>`.
 
 ## Siguiente paso
-1. Comprobar con `gh run list --limit 2 --workflow pages.yml` que la última publicación acabó en `success`.
-2. Preguntarle si quiere también en U5-U8 un tipo test como el de la U4 en lugar de sus ejercicios actuales.
-3. Seguir con **14 de 25: U5, ejercicio 1** (`errores5`, columnas):
-   https://salasgar.github.io/Ejercicios-interactivos/practicas/errores5/?probar=1&ejercicio=1
-   Después: `errores5` ej. 2 y 3, y `errores6` … `errores8`, numerados del 15 al 25.
-   Pendientes de su visto bueno tras el cambio: U1 ej. 3 y 4, U2 ej. 1, U3 ej. 1 y 3, U4 ej. 4 (nuevo).
+1. Comprobar con `gh run list --limit 3 --workflow pages.yml` que las publicaciones del 17-12 acabaron en `success`.
+2. **Panel del profesor, por Chrome** (el 17-12 la extensión no estaba conectada): en las tareas 24 (U5 S2, desde
+   25-1: elegir errores5 1 y 2), 28 (U6 S4, desde 22-2: ★ errores6 1, elegir 2 y 3) y 33 (U7, desde 19-4: ★ errores7 1,
+   elegir 2 y 3), cambiar los ejercicios 1-3 por el 4 (en la 28 y la 33, el 4 como ★ en lugar del ★ 1; revisar que
+   nElegir siga siendo válido). Comprobarlo en Firestore con la cuenta lectora (los scripts del scratchpad se borraron
+   al reiniciar el Mac: rehacerlos con la receta de la memoria `lector-informe-llavero`).
+3. Pasarle a probar los ejercicios 4 nuevos, uno a uno:
+   - https://salasgar.github.io/Ejercicios-interactivos/practicas/errores5/?probar=1&ejercicio=4
+   - https://salasgar.github.io/Ejercicios-interactivos/practicas/errores6/?probar=1&ejercicio=4
+   - https://salasgar.github.io/Ejercicios-interactivos/practicas/errores7/?probar=1&ejercicio=4
+   - https://salasgar.github.io/Ejercicios-interactivos/practicas/errores8/?probar=1&ejercicio=4 (hoy, solo paquete 1:
+     ángulos del triángulo y circunferencia; con `generarElige(rng, '2027-06-01')` salen los ocho tipos)
+   Pendientes de su visto bueno: U1 ej. 3 y 4, U2 ej. 1, U3 ej. 1 y 3, U4 ej. 4, y los cuatro nuevos.
+   Con eso la revisión acaba: ya no quedan ejercicios viejos de U5-U8 que revisar.
+
+Probar en local sin la extensión: Chrome headless por el protocolo de depuración (script `cdp.mjs`, que se borró con el
+scratchpad: Node 26 trae `WebSocket`; abrir con `--remote-debugging-port`, esperar a que haya `.eleccion` hasta 20 s,
+hacer clic por `Runtime.evaluate` y capturar con `Page.captureScreenshot`). `--dump-dom` no sirve: no espera a la red.
+`python3 -m http.server` corta conexiones de vez en cuando: si sale ERR_CONNECTION_RESET, reiniciarlo en otro puerto.
 
 Banda de modelo para retomar: ALTO (Opus 5.5, esfuerzo Alto). Cada petición suya hay que interpretarla y decidir cómo
 hacerla, y a veces toca la base común de todas las prácticas.
