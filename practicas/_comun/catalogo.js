@@ -188,7 +188,7 @@ export const CATALOGO = [
   { id: 111, slug: 'elementos-circunferencia', ruta: 'elementos-circunferencia/', unidad: 8, nombre: { es: 'Elementos de la circunferencia', en: 'Parts of a circle' }, nEjercicios: 3, disponible: false },
   { id: 112, slug: 'que-movimiento', ruta: 'que-movimiento/', unidad: 8, nombre: { es: '¿Qué movimiento es?', en: 'Which transformation?' }, nEjercicios: 3, disponible: false },
   { id: 113, slug: 'cuenta-ejes', ruta: 'cuenta-ejes/', unidad: 8, nombre: { es: 'Cuenta los ejes', en: 'Count the lines of symmetry' }, nEjercicios: 3, disponible: false },
-  { id: 114, slug: 'errores8', ruta: 'errores8/', unidad: 8, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 3, disponible: false },
+  { id: 114, slug: 'errores8', ruta: 'errores8/', unidad: 8, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 4, ocultos: [1, 2, 3], disponible: false },
   { id: 115, slug: 'leelo8', ruta: 'leelo8/', unidad: 8, nombre: { es: 'Léelo en inglés', en: 'Say it in English' }, nEjercicios: 4, disponible: false },
   // La plantilla es el ejemplo del contrato: funciona, pero no sale en la portada.
   { id: 31, slug: 'plantilla', ruta: 'plantilla/', unidad: null, nombre: { es: 'Práctica de plantilla', en: 'Template practice' }, nEjercicios: 2, disponible: true },

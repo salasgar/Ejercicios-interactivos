@@ -23,6 +23,7 @@ test('ocultos: el 3 de «errores» está oculto y los demás no', () => {
   assert.deepEqual(ejerciciosVisibles(practicaPorSlug('errores5')), [4]);
   assert.deepEqual(ejerciciosVisibles(practicaPorSlug('errores6')), [4]);
   assert.deepEqual(ejerciciosVisibles(practicaPorSlug('errores7')), [4]);
+  assert.deepEqual(ejerciciosVisibles(practicaPorSlug('errores8')), [4]);
 });
 
 test('ocultos: cada uno es un ejercicio que existe y queda al menos uno visible', () => {

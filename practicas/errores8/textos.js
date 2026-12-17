@@ -25,6 +25,8 @@ export const REGLAS = {
   'olvidar-la-raiz': R('Al acabar, x² = un número: x es su raíz cuadrada.', 'At the end, x² = a number: x is its square root.'),
   'doble-por-cuadrado': R('Elevar al cuadrado es multiplicar el número por sí mismo: 6² = 6 · 6, no 2 · 6.', 'Squaring is multiplying the number by itself: 6² = 6 · 6, not 2 · 6.'),
   'restar-los-lados': R('Para hallar un cateto: x² = c² − b²; se restan los cuadrados, no los lados.', 'To find a leg: x² = c² − b²; you take away the squares, not the sides.'),
+  'pi-por-radio': R('La longitud de la circunferencia es π por el diámetro (o 2 · π · r): con el radio solo, sale la mitad.', 'The length of a circle is π times the diameter (or 2 · π · r): with the radius alone, you get half.'),
+  'subir-por-bajar': R('Para pasar a una unidad menor se multiplica: 1 m² = 100 dm², así que el número se hace más grande.', 'To change to a smaller unit, multiply: 1 m² = 100 dm², so the number gets bigger.'),
   'multiplicar-en-vez-de-dividir': R('El radio es la mitad del diámetro: se divide entre 2.', 'The radius is half of the diameter: you divide by 2.'),
 };
 
@@ -33,16 +35,19 @@ export const TX = {
     donde: { es: '¿Dónde está el error?', en: 'Where is the mistake?' },
     que: { es: '¿Qué error es?', en: 'What went wrong?' },
     corrige: { es: 'Corrígelo', en: 'Fix it' },
+    elige: { es: 'Elige el resultado', en: 'Choose the answer' },
   },
   detalle: {
     donde: { es: 'El mismo problema resuelto de varias formas: toca el error de cada columna mala y di qué error es', en: 'The same problem solved in several ways: tap the mistake in each wrong column and say what it is' },
     que: { es: 'Una resolución con un error: elige cómo se llama', en: 'A solution with a mistake: choose its name' },
     corrige: { es: 'Una resolución con un error: escribe el resultado bien', en: 'A solution with a mistake: write the right answer' },
+    elige: { es: 'Un problema de geometría: resuélvelo y elige su resultado', en: 'A geometry problem: solve it and choose its answer' },
   },
   instruccion: {
     donde: { es: 'Varios compañeros han resuelto el mismo problema, cada uno en una columna. Algunas columnas tienen un error. Toca la línea del error en cada columna que esté mal y pulsa «Comprobar».', en: 'Some students solved the same problem, one in each column. Some columns have a mistake. Tap the wrong line in each column that has a mistake and press “Check”.' },
     que: { es: 'Hay un error. ¿Qué ha hecho mal el compañero?', en: 'There is a mistake. What did the student do wrong?' },
     corrige: { es: 'Hay un error. Escribe el resultado bien.', en: 'There is a mistake. Write the right answer.' },
+    elige: { es: 'Resuelve el problema y elige el resultado:', en: 'Solve the problem and choose the answer:' },
   },
   introduccion: {
     donde: {
@@ -57,6 +62,10 @@ export const TX = {
       es: `<p>Ya sabes cazar errores; ahora toca <strong>arreglarlos</strong>. Verás una resolución con un error y escribirás el resultado bien.</p><p><strong>Ejemplo:</strong> un triángulo tiene dos ángulos de 50° y 70°. ¿Cuánto mide el tercero?<br>180° − 50° = 130°<br>El tercer ángulo mide 130°.</p><p>Falta restar el otro ángulo: 130° − 70° = 60°. Escribe 60.</p><p>Escribe solo el número; si hay unidad, ya está puesta.</p>`,
       en: `<p>You can already spot mistakes; now you have to <strong>fix</strong> them. You will see a solution with a mistake and you will write the right answer.</p><p><strong>Example:</strong> a triangle has two angles of 50° and 70°. How big is the third one?<br>180° − 50° = 130°<br>The third angle is 130°.</p><p>The other angle is still to be taken away: 130° − 70° = 60°. Write 60.</p><p>Write only the number; if there is a unit, it is already there.</p>`,
     },
+    elige: {
+      es: `<p>Verás un problema de geometría y tres o cuatro resultados. Solo uno está bien; los otros salen de <strong>errores típicos</strong>.</p><p><strong>Ejemplo:</strong> Dos ángulos de un triángulo miden 50° y 70°. ¿Cuánto mide el tercero?<br>a) 120° &nbsp; b) 60° &nbsp; c) 240°</p><p>Bien hecho: 50° + 70° = 120°, y 180° − 120° = <strong>60°</strong>. El 120° sale de sumar y no restar de 180°, y el 240°, de restar de 360° en vez de 180°.</p><p>Resuelve el problema en tu cuaderno antes de elegir.</p>`,
+      en: `<p>You will see a geometry problem and three or four answers. Only one is right; the others come from <strong>common mistakes</strong>.</p><p><strong>Example:</strong> Two angles of a triangle are 50° and 70°. How big is the third one?<br>a) 120° &nbsp; b) 60° &nbsp; c) 240°</p><p>Done right: 50° + 70° = 120°, and 180° − 120° = <strong>60°</strong>. The 120° comes from adding but not taking away from 180°, and the 240° from taking away from 360° instead of 180°.</p><p>Solve the problem in your notebook before you choose.</p>`,
+    },
   },
   comprobar: { es: 'Comprobar', en: 'Check' },
   col_bien: { es: 'bien', en: 'right' },
@@ -69,6 +78,8 @@ export const TX = {
   repite: { es: 'Es el mismo resultado equivocado.', en: 'That is the same wrong result.' },
   nombre_resultado: { es: 'Resultado', en: 'Answer' },
   en_blanco: { es: 'Escribe un número', en: 'Write a number' },
+  sale_del_error: { es: 'Ese resultado sale de este error:', en: 'That answer comes from this mistake:' },
+  bien_hecho: { es: 'Bien hecho:', en: 'Done right:' },
 };
 
 export const nombreError = (id, tt) => tt(ERRORES_TIPICOS[id].nombre);
@@ -141,4 +152,29 @@ export function explicaCorrige(item, ctx) {
   });
   const fin = `${tt({ es: 'La respuesta es', en: 'The answer is' })} ${cuenta(textoResultado(resultadoBueno(item), idioma, esAngulo(item)))}.`;
   return `${regla}<br>${explicacion(item, ctx)}<br>${fin}`;
+}
+
+// ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ───────────────────────────────────────────────────────
+
+/** El error del ejercicio 4 que no está en `ERRORES_TIPICOS`. */
+const NOMBRES_ELIGE = {
+  'pi-por-radio': { es: 'Ha multiplicado π por el radio: la longitud es π por el diámetro', en: 'Multiplied π by the radius: the length is π times the diameter' },
+};
+const nombreElige = (id, tt) => tt(NOMBRES_ELIGE[id] ?? ERRORES_TIPICOS[id].nombre);
+const textoOpcion = (o, idioma) => (idioma === 'en' ? o.en : o.texto);
+const solucionElige = (item, idioma) => textoOpcion(item.opciones.find(o => o.error === null), idioma);
+const comoElige = (item, idioma) => item.como.map(l => linea(l, idioma)).join(' → ');
+
+export const opcionElige = (o, idioma) => cuenta(textoOpcion(o, idioma));
+
+/** El feedback del ejercicio 4: el resultado, de qué error sale lo elegido (con su regla) y cómo se hace. */
+export function explicacionElige(item, elegido, { tt, idioma }) {
+  const op = item.opciones.find(o => o.texto === elegido);
+  const error = op?.error ? `<br>${tt(TX.sale_del_error)} «${nombreElige(op.error, tt)}».${reglaEnNegrita(tt(REGLAS[op.error]))}` : '<br>';
+  return `${cuenta(solucionElige(item, idioma))}${error}${tt(TX.bien_hecho)} ${comoElige(item, idioma)}`;
+}
+
+/** «No lo sé» del ejercicio 4: cómo se hace con estos números y la respuesta. */
+export function explicaElige(item, { tt, idioma }) {
+  return `${tt(TX.bien_hecho)} ${comoElige(item, idioma)}<br>${tt({ es: 'La respuesta es', en: 'The answer is' })} ${cuenta(solucionElige(item, idioma))}.`;
 }

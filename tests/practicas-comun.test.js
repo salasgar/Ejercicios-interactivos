@@ -77,7 +77,7 @@ test('catálogo: los ids y los slugs fijados por el reparto, sin repetir', () =>
     // Unidad 8 (tarea 257).
     [103, 'clasifica-angulo', 3], [104, 'angulo-que-falta', 4], [105, 'unidades-superficie', 4], [106, 'perimetro-o-area', 3],
     [107, 'hipotenusa-o-cateto', 3], [108, 'pitagoras-figura', 4], [109, 'nombra-poligono', 3], [110, 'nombre-mas-preciso', 4],
-    [111, 'elementos-circunferencia', 3], [112, 'que-movimiento', 3], [113, 'cuenta-ejes', 3], [114, 'errores8', 3], [115, 'leelo8', 4],
+    [111, 'elementos-circunferencia', 3], [112, 'que-movimiento', 3], [113, 'cuenta-ejes', 3], [114, 'errores8', 4], [115, 'leelo8', 4],
     [31, 'plantilla', 2],
   ]);
   const u3 = CATALOGO.filter(p => p.id >= 33 && p.id <= 44);
@@ -97,7 +97,7 @@ test('catálogo: los ids y los slugs fijados por el reparto, sin repetir', () =>
   assert.equal(u7.reduce((s, p) => s + p.nEjercicios, 0), 62, 'número de ejercicios fijado por el reparto (62 en total; 57 sin `unidades`; el 4 de errores7, JL 16-12-2026)');
   const u8 = CATALOGO.filter(p => p.id >= 103 && p.id <= 115);
   assert.ok(u8.every(p => p.unidad === 8 && !p.transversal), 'las trece de la unidad 8');
-  assert.equal(u8.reduce((s, p) => s + p.nEjercicios, 0), 44, 'número de ejercicios fijado por el reparto (44 en total)');
+  assert.equal(u8.reduce((s, p) => s + p.nEjercicios, 0), 45, 'número de ejercicios fijado por el reparto (45 en total, con el 4 de errores8, JL 16-12-2026)');
   assert.equal(new Set(CATALOGO.map(p => p.id)).size, CATALOGO.length, 'ids distintos');
   assert.equal(new Set(CATALOGO.map(p => p.slug)).size, CATALOGO.length, 'slugs distintos');
   for (const p of CATALOGO) {

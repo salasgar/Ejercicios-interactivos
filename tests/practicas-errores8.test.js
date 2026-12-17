@@ -7,6 +7,7 @@ import { ERRORES_TIPICOS as E, TERNAS, exacto } from '../practicas/_comun/geomet
 import { mismoValor, cantidad } from '../practicas/_comun/proporcion.js';
 import { trianguloRectangulo } from '../practicas/_comun/geometria.js';
 import * as L from '../practicas/errores8/logica.js';
+import { explicacionElige, explicaElige, TX as TX8 } from '../practicas/errores8/textos.js';
 
 const N = 3000;
 const cuad = u => `${u}²`;
@@ -204,4 +205,57 @@ test('errores8 · la figura de Pitágoras con contexto pone cada lado donde lo d
     assert.equal(T.figura(p, 'es').svg, trianguloRectangulo({ ...esperada, unidad: p.u, idioma: 'es' }).svg);
   }
   assert.ok(vistos.size >= 8, `contextos vistos: ${vistos.size}`);
+});
+
+// ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ──────────────────────────────────────────────────────────
+
+/** El número y la unidad de un texto como «1 234,5 cm²» o «60°». */
+const leer = t => ({ v: Number(t.replace(/[^\d,]/g, '').replace(',', '.')), u: (t.match(/[a-z]+²?$/) ?? [null])[0] });
+const PAQ_EXTRA = { 'pi-por-radio': 1, 'subir-por-bajar': 2 };
+
+test('errores8 · ej. 4: el bueno, a mano; los distractores, de sus rutas (o a mano los añadidos), ya dados y distintos', () => {
+  const tipos = new Set();
+  for (const fecha of FECHAS) {
+    const paq = L.paqueteHoy(fecha);
+    for (const item of gen(L.generarElige, 41, fecha, 800)) {
+      tipos.add(item.t);
+      const p = item.p, tp = L.TIPOS[item.t];
+      assert.ok(!['opuesto', 'radio'].includes(item.t));
+      assert.ok(!L.esReservado(...tp.caso(p)));
+      const bien = leer(item.solucion);
+      const aMano = { 'triangulo-angulo': () => 180 - p.A - p.B, circunferencia: () => 3.14 * p.d, superficie: () => p.v * 100,
+        'area-triangulo': () => p.b * p.h / 2, 'area-rectangulo': () => p.b * p.h, 'perimetro-rectangulo': () => 2 * (p.b + p.h),
+        hipotenusa: () => Math.hypot(p.a, p.b), cateto: () => Math.sqrt(p.c * p.c - p.o * p.o) }[item.t];
+      assert.ok(Math.abs(bien.v - aMano()) < 1e-6, `${item.enunciado.es}: ${item.solucion}`);
+      assert.ok(item.opciones.length === 3 || item.opciones.length === 4);
+      assert.equal(item.opciones.filter(o => o.error === null).length, 1);
+      const vals = item.opciones.map(o => leer(o.texto));
+      assert.ok(vals.every((a, i) => vals.every((b, j) => i === j || a.v !== b.v || a.u !== b.u)), `repetidas: ${item.opciones.map(o => o.texto)}`);
+      for (const o of item.opciones.filter(x => x.error)) {
+        assert.ok((L.PAQUETE_DE[o.error] ?? PAQ_EXTRA[o.error]) <= paq || (o.error === 'unidad-cambiada' && paq >= 2), `${fecha}: ${o.error}`);
+        const x = leer(o.texto), ruta = tp.rutas.find(r => r.error === o.error);
+        const esperado = o.error === 'pi-por-radio' ? { v: 1.57 * p.d, u: p.u }
+          : o.error === 'subir-por-bajar' ? { v: p.v / 100, u: SALTOS[p.s][1] }
+          : item.t === 'area-triangulo' && o.error === 'unidad-cambiada' ? { v: p.b * p.h / 2, u: p.u }
+          : ruta.valor(p);
+        assert.ok(Math.abs(x.v - esperado.v) < 1e-6 && (x.u ?? null) === (esperado.u ?? null), `${item.enunciado.es}: ${o.texto} (${o.error})`);
+      }
+    }
+  }
+  assert.equal(tipos.size, 8);
+});
+
+test('errores8 · ej. 4: el feedback y el «No lo sé» dicen el resultado y cómo se hace, en los dos idiomas', () => {
+  for (const item of gen(L.generarElige, 53, '2027-06-01', 400)) {
+    for (const idioma of ['es', 'en']) {
+      const ctx = { idioma, tt: o => o[idioma] };
+      const malo = item.opciones.find(o => o.error), sol = item.opciones.find(o => !o.error)[idioma === 'en' ? 'en' : 'texto'];
+      for (const h of [explicacionElige(item, item.solucion, ctx), explicacionElige(item, malo.texto, ctx), explicaElige(item, ctx)]) {
+        assert.doesNotMatch(h, /undefined|NaN|null|\[object/, h);
+        assert.ok(h.includes(sol), `${h} no dice ${sol}`);
+      }
+      assert.ok(explicacionElige(item, malo.texto, ctx).includes(TX8.sale_del_error[idioma]));
+      assert.ok(!explicacionElige(item, item.solucion, ctx).includes(TX8.sale_del_error[idioma]));
+    }
+  }
 });

@@ -650,3 +650,51 @@ export const claveItem = item => (item.columnas
 const ESCAPE = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
 const esc = s => String(s).replace(/[&<>]/g, c => ESCAPE[c]);
 export const htmlLinea = (l, idioma) => esc(l[idioma]);
+
+// ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ─────────────────────────────────────────────────────────
+// Como en la U4-U7: los ejercicios 1-3 se retiran y en su lugar sale el problema de un tipo, con su figura, y 3 o 4
+// resultados: el bueno y los de sus rutas malas ya dadas (paquete de la fecha), con esos números. Para que todos los
+// tipos tengan dos distractores se añaden: π por el radio en la circunferencia (nombre y regla en textos.js), la
+// unidad cambiada en el área del triángulo y dividir entre 100 en vez de multiplicar en la superficie. El ángulo
+// opuesto y el radio, con un solo error, no salen. Ningún distractor vale lo mismo (número y unidad) que otro.
+// Ítem: { tipo: 'elige', t, p, ruta: 'elige', enunciado: {es, en}, solucion (texto 'es'), opciones: [{ texto (es), en,
+//         error }], como: [{es, en}] (las líneas de la primera ruta buena) }.
+
+/** V() redondea a las centésimas: un valor con más decimales no es lo que da el error (0,035 no es 0,04). */
+const sinRedondeo = (x, u) => (decimalesOk(x) ? V(x, u) : null);
+const MAS_ELIGE = {
+  circunferencia: [{ error: 'pi-por-radio', paq: 1, valor: p => sinRedondeo(1.57 * p.d, p.u) }],
+  'area-triangulo': [{ error: 'unidad-cambiada', paq: 2, valor: p => V(p.b * p.h / 2, p.u) }],
+  superficie: [{ error: 'subir-por-bajar', paq: 2, valor: p => sinRedondeo(p.v / 100, SALTOS[p.s][1]) }],
+};
+const textoV = (v, i, grados) => textoResultado(aCantidad(v), i, grados);
+
+/** Los distractores de un tipo con unos números, hasta el paquete de `fecha`: { texto, en, error }, sin dos iguales. */
+export function distractoresElige(tp, p, fecha = hoy()) {
+  const paq = paqueteHoy(fecha), bien = tp.bien(p), vistos = [bien], grados = tp.clase === 'angulos', fuera = [];
+  for (const r of [...tp.rutas.filter(x => x.error), ...(MAS_ELIGE[tp.id] ?? [])]) {
+    if (r.paq > paq || (r.vale && !r.vale(p)) || fuera.some(o => o.error === r.error)) continue;
+    const v = r.valor(p);
+    if (!v || !decimalesOk(v.v) || v.v <= 0 || Math.abs(v.v) > 100000 || vistos.some(w => mismo(v, w))) continue;
+    vistos.push(v);
+    fuera.push({ texto: textoV(v, 'es', grados), en: textoV(v, 'en', grados), error: r.error });
+  }
+  return fuera;
+}
+
+export function generarElige(rng, sesion) {
+  const fecha = typeof sesion === 'string' ? sesion : sesion?.fecha ?? hoy();
+  const tipos = sorteo(Object.values(TIPOS).filter(t => t.rutas.some(r => r.error && r.paq <= paqueteHoy(fecha))));
+  for (let intento = 0; intento < 500; intento++) {
+    const tp = rng.elegir(tipos), p = conParams(tp, rng), malos = distractoresElige(tp, p, fecha);
+    if (malos.length < 2) continue;
+    const bien = tp.bien(p), grados = tp.clase === 'angulos';
+    const buena1 = tp.rutas.find(r => !r.error && (!r.vale || r.vale(p)));
+    const opciones = rng.barajar([{ texto: textoV(bien, 'es', grados), en: textoV(bien, 'en', grados), error: null }, ...rng.barajar(malos).slice(0, 3)]);
+    return {
+      tipo: 'elige', t: tp.id, p, ruta: 'elige', enunciado: L(i => tp.enunciado(p, i)), solucion: textoV(bien, 'es', grados),
+      opciones, como: buena1.lineas(p).map(L),
+    };
+  }
+  throw new Error('generarElige: no sale ningún ítem');
+}
