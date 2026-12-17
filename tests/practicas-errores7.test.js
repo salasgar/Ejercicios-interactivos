@@ -34,7 +34,7 @@ const MANO = {
 
 test('el catálogo declara tres ejercicios y cada plantilla tiene su error con nombre', () => {
   const fila = CATALOGO.find(f => f.slug === 'errores7');
-  assert.equal(fila.nEjercicios, 3);
+  assert.equal(fila.nEjercicios, 4);   // el 4, «Elige el resultado» (JL, 16-12-2026); el 1-3, ocultos
   assert.equal(L.PLANTILLAS.length, 7);
   for (const pl of L.PLANTILLAS) {
     const e = ERRORES_TIPICOS[pl.id];
@@ -537,4 +537,60 @@ test('razonar-sumando: la línea mala es falsa de verdad (no «9 − 3 = 6») y 
     assert.doesNotMatch(bien.join(' '), /veces más/, bien.join(' | '));
   }
   assert.doesNotMatch(ERRORES_TIPICOS['razonar-sumando'].nombre.es, /doble/);
+});
+
+// ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ──────────────────────────────────────────────────────────
+
+/** El número de un texto como «1 234,50 €» o «0,8 km». */
+const numero = t => Number(t.replace(/[^\d,]/g, '').replace(',', '.'));
+const cerca = (x, y) => Math.abs(x - y) < 1e-9 * Math.max(1, Math.abs(y));
+/** El resultado bueno y el de cada error, a mano (sin proporcion.js). */
+function aMano(item) {
+  const p = item.params;
+  switch (item.familia) {
+    case 'directa': {
+      const b = p.a * p.u, c = p.a * p.k;
+      return { bien: b * p.k, 'razonar-sumando': b + c - p.a, 'inversa-en-directa': p.a * b / c, 'contestar-otra-cosa': p.u };
+    }
+    case 'porcentaje': return { bien: p.p * p.c / 100, 'porcentaje-entre-mil': p.p * p.c / 1000, 'dividir-entre-el-porcentaje': p.c / p.p, 'porcentaje-entre-diez': p.p * p.c / 10, 'porcentaje-sin-dividir': p.p * p.c };
+    case 'descuento': return { bien: p.c * (100 - p.p) / 100, 'restar-el-porcentaje-como-numero': p.c - p.p, 'descuento-por-precio-final': p.c * p.p / 100, 'aumento-por-descuento': p.c * (100 + p.p) / 100 };
+    default: return { bien: p.d * p.n / 100000, 'escala-sin-cambio-de-unidad': p.d * p.n, 'cm-a-km-entre-mil': p.d * p.n / 1000 };
+  }
+}
+
+test('ej. 4: el bueno y cada distractor son lo que dan la cuenta y su error, a mano; valores distintos; salen las cuatro familias', () => {
+  const familias = new Set();
+  for (const item of generar(L.generarElige, 41)) {
+    familias.add(item.familia);
+    const m = aMano(item);
+    assert.ok(cerca(numero(item.solucion), m.bien), `${item.enunciado.es}: ${item.solucion}`);
+    assert.ok(item.opciones.length === 3 || item.opciones.length === 4);
+    assert.equal(item.opciones.filter(o => o.error === null).length, 1);
+    assert.equal(item.opciones.find(o => o.error === null).texto, item.solucion);
+    const vals = item.opciones.map(o => numero(o.texto));
+    assert.ok(vals.every((v, i) => vals.every((w, j) => i === j || !cerca(v, w))), `valores repetidos: ${item.opciones.map(o => o.texto)}`);
+    for (const o of item.opciones.filter(x => x.error)) {
+      assert.ok(m[o.error] !== undefined, `${item.familia}: ${o.error}`);
+      assert.ok(cerca(numero(o.texto), m[o.error]), `${item.enunciado.es}: ${o.texto} (${o.error}), a mano ${m[o.error]}`);
+      assert.ok(cerca(numero(o.en.replace(/,/g, '').replace('.', ',')), numero(o.texto)), `${o.texto} / ${o.en}`);
+      if (item.familia === 'porcentaje') assert.ok(numero(o.texto) <= item.params.c, `${item.enunciado.es}: ${o.texto} pasa del total`);
+      if (item.enunciado.es.includes('alumnos')) assert.ok(Number.isInteger(numero(o.texto)), `${o.texto} alumnos`);
+    }
+  }
+  assert.deepEqual([...familias].sort(), ['descuento', 'directa', 'escala', 'porcentaje']);
+});
+
+test('ej. 4: el feedback y el «No lo sé» dicen el resultado y cómo se hace, en los dos idiomas', () => {
+  for (const item of generar(L.generarElige, 53).slice(0, 600)) {
+    for (const idioma of ['es', 'en']) {
+      const ctx = { idioma, tt: o => o[idioma] };
+      const malo = item.opciones.find(o => o.error), sol = item.opciones.find(o => !o.error)[idioma === 'en' ? 'en' : 'texto'];
+      for (const h of [X.explicacionElige(item, item.solucion, ctx), X.explicacionElige(item, malo.texto, ctx), X.explicaElige(item, ctx)]) {
+        assert.doesNotMatch(h, /undefined|NaN|null|\[object/, h);
+        assert.ok(h.includes(sol), `${h} no dice ${sol}`);
+      }
+      assert.ok(X.explicacionElige(item, malo.texto, ctx).includes(X.TX.sale_del_error[idioma]), 'dice de qué error sale');
+      assert.ok(!X.explicacionElige(item, item.solucion, ctx).includes(X.TX.sale_del_error[idioma]), 'al acertar no habla de errores');
+    }
+  }
 });

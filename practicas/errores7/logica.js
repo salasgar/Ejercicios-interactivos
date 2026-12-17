@@ -811,3 +811,57 @@ export const claveItem = item => (item.columnas
 const ESCAPE = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
 const esc = s => String(s).replace(/[&<>]/g, c => ESCAPE[c]);
 export const htmlLinea = (l, idioma) => esc(l[idioma]);
+
+// ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ─────────────────────────────────────────────────────────
+// Como en la U4-U6: los ejercicios 1-3 se retiran y en su lugar sale el problema de una familia con 3 o 4 resultados,
+// el bueno y los que dan las rutas malas de su familia con esos números (las del ejercicio 1, con las mismas cotas).
+// En la escala se añade el error de pasar de cm a km entre 1000 (su nombre y su regla, en textos.js). Ningún
+// distractor vale lo mismo que el bueno ni que otro; con alumnos, solo números enteros, y en el porcentaje, ninguno
+// mayor que el total.
+// Ítem: { tipo: 'elige', familia, plantilla (la base), params, enunciado: {es, en}, solucion (texto 'es'),
+//         opciones: [{ texto (es), en, error }], como: {es, en} (cómo se hace, con sus números) }.
+
+const ESCALA_ENTRE_MIL = {
+  id: 'cm-a-km-entre-mil', error: 'cm-a-km-entre-mil',
+  valor: p => C(fraccion(Math.round(p.d * 2) * p.n, 2 * 1000), 'km'),
+};
+const MAL_ELIGE = { escala: [ESCALA_ENTRE_MIL] };
+/** El porcentaje se queda sin dos distractores muchas veces (con menos del 20 %, o con alumnos): se sortea más. */
+const SORTEO_ELIGE = FAMILIAS.flatMap(fa => Array(fa.id === 'porcentaje' ? 8 : fa.peso).fill(fa));
+
+/** Cómo se hace, con los números del ítem. */
+function comoElige(familia, p) {
+  if (familia.id === 'escala') {
+    const lineas = PL('escala-sin-cambio-de-unidad').cadena(p, false).lineas;
+    return L(i => `${lineas[1](i)}. ${PL('escala-sin-cambio-de-unidad').hint(p, i)}`);
+  }
+  const id = { directa: 'razonar-sumando', porcentaje: 'dividir-entre-el-porcentaje', descuento: 'restar-el-porcentaje-como-numero' }[familia.id];
+  return L(i => PL(id).hint(p, i));
+}
+
+export function generarElige(rng) {
+  for (let intento = 0; intento < 500; intento++) {
+    const familia = rng.elegir(SORTEO_ELIGE), p = familia.params(rng);
+    if (esReservado(...PL(familia.base).caso(p)) || !familia.cota(p)) continue;
+    const base = PL(familia.base), bien = base.bien(p);
+    const enteros = familia.id === 'porcentaje' && !CONTEXTOS_PORCENTAJE[p.ctx].unidad;
+    const valores = [bien], pool = [];
+    for (const r of [...familia.mal, ...(MAL_ELIGE[familia.id] ?? [])]) {
+      if (r.vale && !r.vale(p)) continue;
+      let v;
+      try { v = r.valor(p); } catch { continue; }
+      if (!v || !v.esExacta() || decimales(v) > (enteros ? 0 : 2) || valores.some(w => mismoValor(v, w))) continue;
+      // El porcentaje de un total no pasa del total: 6800 alumnos de 340 se descarta sin pensar.
+      if (familia.id === 'porcentaje' && valorNum(v) > p.c) continue;
+      valores.push(v);
+      pool.push({ texto: A(v, 'es'), en: A(v, 'en'), error: r.error });
+    }
+    if (pool.length < 2) continue;
+    const opciones = rng.barajar([{ texto: A(bien, 'es'), en: A(bien, 'en'), error: null }, ...rng.barajar(pool).slice(0, 3)]);
+    return {
+      tipo: 'elige', familia: familia.id, plantilla: familia.base, params: p, enunciado: L(base.cadena(p, false).lineas[0]),
+      solucion: A(bien, 'es'), opciones, como: comoElige(familia, p),
+    };
+  }
+  throw new Error('generarElige: no sale ningún ítem');
+}

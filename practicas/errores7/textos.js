@@ -20,6 +20,7 @@ export const REGLAS = {
   'inversa-en-directa': { es: 'En una proporción directa, si una cantidad se multiplica por un número, la otra también se multiplica por él: no se divide.', en: 'In direct proportion, if one amount is multiplied by a number, the other is multiplied by it too: you do not divide.' },
   'contestar-otra-cosa': { es: 'Antes de contestar, vuelve a leer la pregunta: el precio de uno es un paso, no la respuesta.', en: 'Before you answer, read the question again: the price of one is a step, not the answer.' },
   'porcentaje-sin-dividir': { es: 'El tanto por ciento es entre 100: el 20 % de 150 es 20 · 150 : 100.', en: 'Per cent means divided by 100: 20% of 150 is 20 · 150 : 100.' },
+  'cm-a-km-entre-mil': { es: '1 km = 100 000 cm: para pasar de cm a km se divide entre 100 000.', en: '1 km = 100 000 cm: to change cm into km, divide by 100 000.' },
   'aumento-por-descuento': { es: 'Un descuento se resta: se paga el 100 % menos el descuento.', en: 'A discount is taken away: you pay 100% minus the discount.' },
 };
 
@@ -28,16 +29,19 @@ export const TX = {
     donde: { es: '¿Dónde está el error?', en: 'Where is the mistake?' },
     que: { es: '¿Qué error es?', en: 'What went wrong?' },
     corrige: { es: 'Corrígelo', en: 'Fix it' },
+    elige: { es: 'Elige el resultado', en: 'Choose the answer' },
   },
   detalle: {
     donde: { es: 'El mismo problema resuelto de varias formas: toca el error de cada columna mala y di qué error es', en: 'The same problem solved in several ways: tap the mistake in each wrong column and say what it is' },
     que: { es: 'Una resolución con un error: elige cómo se llama', en: 'A solution with a mistake: choose its name' },
     corrige: { es: 'Una resolución con un error: escribe el resultado bien', en: 'A solution with a mistake: write the right answer' },
+    elige: { es: 'Un problema: resuélvelo y elige su resultado', en: 'A problem: solve it and choose its answer' },
   },
   instruccion: {
     donde: { es: 'Varios compañeros han resuelto el mismo problema, cada uno en una columna. Algunas columnas tienen un error. Toca la línea del error en cada columna que esté mal y pulsa «Comprobar».', en: 'Some students solved the same problem, one in each column. Some columns have a mistake. Tap the wrong line in each column that has a mistake and press “Check”.' },
     que: { es: 'Hay un error. ¿Qué ha hecho mal el compañero?', en: 'There is a mistake. What did the student do wrong?' },
     corrige: { es: 'Hay un error. Escribe el resultado bien.', en: 'There is a mistake. Write the right answer.' },
+    elige: { es: 'Resuelve el problema y elige el resultado:', en: 'Solve the problem and choose the answer:' },
   },
   introduccion: {
     donde: {
@@ -52,6 +56,10 @@ export const TX = {
       es: `<p>Ya sabes cazar errores; ahora toca <strong>arreglarlos</strong>. Verás una resolución con un error y escribirás el resultado bien.</p><p><strong>Ejemplo:</strong><br>Un jersey cuesta 50,00 € y tiene un 20 % de descuento. ¿Cuánto se paga?<br>20 % de 50,00 € = 20,00 €<br>50,00 € − 20,00 € = 30,00 €</p><p>El 20 % de 50,00 € son 10,00 €, no 20,00 €. Bien hecho: 50,00 € − 10,00 € = 40,00 €. Escribe 40.</p><p>Escribe solo el número; la unidad ya está puesta.</p>`,
       en: `<p>You can already spot mistakes; now you have to <strong>fix</strong> them. You will see a solution with a mistake and you will write the right answer.</p><p><strong>Example:</strong><br>A jumper costs €50.00 and has a 20% discount. How much do you pay?<br>20% of €50.00 = €20.00<br>€50.00 − €20.00 = €30.00</p><p>20% of €50.00 is €10.00, not €20.00. The right way: €50.00 − €10.00 = €40.00. Write 40.</p><p>Write only the number; the unit is already there.</p>`,
     },
+    elige: {
+      es: `<p>Verás un problema y tres o cuatro resultados. Solo uno está bien; los otros salen de <strong>errores típicos</strong>.</p><p><strong>Ejemplo:</strong> Una mochila cuesta 40,00 € y tiene un 25 % de descuento. ¿Cuánto se paga?<br>a) 15,00 € &nbsp; b) 30,00 € &nbsp; c) 10,00 €</p><p>Bien hecho: el 25 % de 40,00 € es 10,00 €, y se pagan 40,00 € − 10,00 € = <strong>30,00 €</strong>. El 15,00 € sale de restar el 25 como si fueran euros, y el 10,00 €, de contestar el descuento en vez de lo que se paga.</p><p>Resuelve el problema en tu cuaderno antes de elegir.</p>`,
+      en: `<p>You will see a problem and three or four answers. Only one is right; the others come from <strong>common mistakes</strong>.</p><p><strong>Example:</strong> A backpack costs €40.00 and has a 25% discount. How much do you pay?<br>a) €15.00 &nbsp; b) €30.00 &nbsp; c) €10.00</p><p>Done right: 25% of €40.00 is €10.00, and you pay €40.00 − €10.00 = <strong>€30.00</strong>. The €15.00 comes from taking away 25 as if it were euros, and the €10.00 from giving the discount instead of what you pay.</p><p>Solve the problem in your notebook before you choose.</p>`,
+    },
   },
   comprobar: { es: 'Comprobar', en: 'Check' },
   col_bien: { es: 'bien', en: 'right' },
@@ -65,6 +73,7 @@ export const TX = {
   repite: { es: 'Es el mismo resultado equivocado.', en: 'That is the same wrong result.' },
   nombre_resultado: { es: 'Resultado', en: 'Answer' },
   en_blanco: { es: 'Escribe un número', en: 'Write a number' },
+  sale_del_error: { es: 'Ese resultado sale de este error:', en: 'That answer comes from this mistake:' },
 };
 
 export const nombreError = (id, tt) => tt(ERRORES_TIPICOS[id].nombre);
@@ -142,4 +151,30 @@ export function explicaCorrige(item, ctx) {
     : '';
   const fin = `${tt({ es: 'La respuesta es', en: 'The answer is' })} ${cuenta(aTexto(resultadoBueno(item), idioma))}.`;
   return `${regla}<br>${explicacion(item, ctx)}${sigue}<br>${fin}`;
+}
+
+// ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ───────────────────────────────────────────────────────
+
+/** El error del ejercicio 4 que no está en `ERRORES_TIPICOS`. */
+const NOMBRES_ELIGE = {
+  'cm-a-km-entre-mil': { es: 'Ha pasado de cm a km dividiendo entre 1000', en: 'Changed cm into km dividing by 1000' },
+};
+const nombreElige = (id, tt) => tt(NOMBRES_ELIGE[id] ?? ERRORES_TIPICOS[id].nombre);
+const textoOpcion = (o, idioma) => (idioma === 'en' ? o.en : o.texto);
+const solucionElige = (item, idioma) => textoOpcion(item.opciones.find(o => o.error === null), idioma);
+
+export const enunciadoElige = (item, { tt, idioma }) =>
+  `<p class="instruccion">${tt(TX.instruccion.elige)}</p><p>${item.enunciado[idioma]}</p>`;
+export const opcionElige = (o, idioma) => cuenta(textoOpcion(o, idioma));
+
+/** El feedback del ejercicio 4: el resultado, de qué error sale lo elegido (con su regla) y cómo se hace. */
+export function explicacionElige(item, elegido, { tt, idioma }) {
+  const op = item.opciones.find(o => o.texto === elegido);
+  const error = op?.error ? `<br>${tt(TX.sale_del_error)} «${nombreElige(op.error, tt)}».${reglaEnNegrita(tt(REGLAS[op.error]))}` : '<br>';
+  return `${cuenta(solucionElige(item, idioma))}${error}${item.como[idioma]}`;
+}
+
+/** «No lo sé» del ejercicio 4: cómo se hace con estos números y la respuesta. */
+export function explicaElige(item, { tt, idioma }) {
+  return `${item.como[idioma]}<br>${tt({ es: 'La respuesta es', en: 'The answer is' })} ${cuenta(solucionElige(item, idioma))}.`;
 }

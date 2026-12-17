@@ -173,7 +173,7 @@ export const CATALOGO = [
   { id: 94, slug: 'escalas', ruta: 'escalas/', unidad: 7, nombre: { es: 'Escalas', en: 'Scales' }, nEjercicios: 4, disponible: true },
   { id: 95, slug: 'unidades', ruta: 'unidades/', unidad: 7, nombre: { es: 'Cambia de unidad', en: 'Converting units' }, nEjercicios: 5, disponible: true },
   { id: 96, slug: 'problemas-proporcion', ruta: 'problemas-proporcion/', unidad: 7, nombre: { es: 'Problemas de toda la unidad', en: 'Mixed problems' }, nEjercicios: 5, disponible: true },
-  { id: 97, slug: 'errores7', ruta: 'errores7/', unidad: 7, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 3, disponible: true },
+  { id: 97, slug: 'errores7', ruta: 'errores7/', unidad: 7, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 4, ocultos: [1, 2, 3], disponible: true },
   { id: 98, slug: 'leelo7', ruta: 'leelo7/', unidad: 7, nombre: { es: 'Léelo en inglés', en: 'Say it in English' }, nEjercicios: 4, disponible: true },
   // Unidad 8, Geometry (PU2, tareas 258-270; filas puestas por la 257 el 2026-12-08, con un esqueleto en cada
   // carpeta). Cada una pone su `disponible: true` cuando la publique su tarea de publicación (271-276).
