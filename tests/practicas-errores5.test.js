@@ -7,8 +7,9 @@ import assert from 'node:assert/strict';
 import { crearRng } from '../practicas/_comun/rng.js';
 import { CATALOGO } from '../practicas/_comun/catalogo.js';
 import { ERRORES_TIPICOS, deTexto, aTexto, mismoValor, MENOS } from '../practicas/_comun/decimales.js';
+import { fraccion } from '../practicas/_comun/fracciones.js';
 import * as L from '../practicas/errores5/logica.js';
-import { TX } from '../practicas/errores5/textos.js';
+import { TX, explicacionElige, explicaElige } from '../practicas/errores5/textos.js';
 
 const N = 3000;
 const generar = (fn, semilla = 17) => { const rng = crearRng(semilla); return Array.from({ length: N }, () => fn(rng)); };
@@ -87,7 +88,7 @@ test('hay una plantilla por cada error que enseña la práctica, con nombre y c�
   }
   assert.equal(new Set(L.PLANTILLAS.map(p => p.id)).size, 11);
   const ficha = CATALOGO.find(c => c.slug === 'errores5');
-  assert.equal(ficha.nEjercicios, 3);
+  assert.equal(ficha.nEjercicios, 4);   // el 4, «Elige el resultado» (JL, 16-12-2026); el 1-3, ocultos
 });
 
 test('cada plantilla: el valor bueno y el malo coinciden con el cálculo a mano y son distintos', () => {
@@ -500,5 +501,95 @@ test('alinea-a-la-derecha: una sola línea mala (antes «3,81 + 7,9 = 381 + 79 =
     assert.equal(lineas.length, 2, 'el enunciado y el resultado equivocado');
     const resultado = L.textoLinea(lineas[1], 'es').replace(/^= /, '');
     assert.ok(mismoValor(D(resultado), p.malFinal(params)), resultado);
+  }
+});
+
+// ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ──────────────────────────────────────────────────────────
+
+/** El valor exacto de la operación, como fracción [n, d] de BigInt (a mano, sin decimales.js). */
+function valorPregunta(q) {
+  if (q.fraccion) return q.fraccion.map(B);
+  const a = D(q.a), b = q.op === 'por10' ? null : D(q.b);
+  if (q.op === '+') return [B(a.m) * p10(b.k) + B(b.m) * p10(a.k), p10(a.k + b.k)];
+  if (q.op === '·') return [B(a.m) * B(b.m), p10(a.k + b.k)];
+  if (q.op === 'por10') return [B(a.m) * B(q.b), p10(a.k)];
+  return [B(a.m) * p10(b.k), B(b.m) * p10(a.k)];
+}
+/** ¿Es `s` el redondeo de `x` a `c` cifras (la mitad, hacia arriba)? */
+function esRedondeo(x, s, c) {
+  if (s.k !== c) return false;
+  const h = p10(x.k - c), dif = 2n * (B(x.m) - B(s.m) * h);
+  return -h <= dif && dif < h;
+}
+
+test('ej. 4: el bueno es el valor de la operación y sale una vez; 3 o 4 opciones de valores distintos; salen las seis familias', () => {
+  const familias = new Set();
+  for (const item of generar(L.generarElige, 41)) {
+    familias.add(item.familia);
+    const q = item.pregunta, sol = D(item.solucion);
+    if (q.redondeo) assert.ok(esRedondeo(D(q.redondeo), sol, q.cifras), `${q.redondeo} → ${item.solucion}`);
+    else assert.ok(igual(sol, valorPregunta(q)), `${JSON.stringify(q)} → ${item.solucion}`);
+    assert.ok(item.opciones.length === 3 || item.opciones.length === 4);
+    const vals = item.opciones.map(o => D(o.texto));
+    assert.ok(vals.every((v, i) => vals.every((w, j) => i === j || !mismoValor(v, w))), `opciones del mismo valor: ${item.opciones.map(o => o.texto)}`);
+    assert.equal(item.opciones.filter(o => o.texto === item.solucion).length, 1);
+    assert.equal(item.opciones.find(o => o.texto === item.solucion).error, null);
+  }
+  assert.deepEqual([...familias].sort(), ['division', 'fraccion', 'por10', 'producto', 'redondeo', 'suma']);
+});
+
+test('ej. 4: ceros finales solo en el error de añadir un cero y en el redondeo (las cifras que se piden)', () => {
+  for (const item of generar(L.generarElige, 43)) {
+    for (const o of item.opciones) {
+      const x = D(o.texto), conCero = x.k > 0 && x.m % 10 === 0;
+      if (item.familia === 'redondeo') assert.equal(x.k, o.error === 'redondea-otro-orden' ? item.pregunta.cifras + 1 : item.pregunta.cifras, o.texto);
+      else if (o.error !== 'por-diez-anadiendo-cero') assert.ok(!conCero, `${o.texto} (${o.error})`);
+    }
+  }
+});
+
+test('ej. 4: cada distractor es lo que da su error con esos números', () => {
+  const E = ERRORES_TIPICOS;
+  const partes = (a, b) => {   // 2,5 + 1,25 → 2 + 1 = 3 y 5 + 25 = 30: 3,30
+    const [ea, da] = a.split(','), [eb, db] = b.split(',');
+    return D(`${Number(ea) + Number(eb)},${Number(da) + Number(db)}`);
+  };
+  for (const item of generar(L.generarElige, 47).slice(0, 1500)) {
+    const q = item.pregunta;
+    for (const o of item.opciones.filter(x => x.error)) {
+      const cand = {
+        'alinea-a-la-derecha': () => [E[o.error].fn(q.a, q.b)],
+        'partes-por-separado': () => [partes(q.a, q.b)],
+        'coma-mal-puesta': () => [E[o.error].fn(q.a, q.b), E[o.error].fn(q.a, q.b, -1)],
+        'por-diez-anadiendo-cero': () => [E[o.error].fn(q.a, q.b.length - 1)],
+        'coma-solo-en-divisor': () => [E[o.error].fn(q.a, q.b)],
+        'olvida-coma-cociente': () => [E[o.error].fn(q.a, q.b)],
+        'fraccion-al-reves': () => [E[o.error].fn(fraccion(...q.fraccion))],
+        'numerador-como-decimas': () => [E[o.error].fn(fraccion(...q.fraccion))],
+      }[o.error];
+      const x = D(o.texto);
+      if (o.error === 'coma-al-reves') {   // a : 10^n, a mano
+        const a = D(q.a), n = q.b.length - 1;
+        assert.ok(igual(x, [B(a.m), p10(a.k + n)]), `${q.a} · ${q.b}: ${o.texto}`);
+      } else if (o.error.startsWith('redondea-')) {
+        assert.ok(mismoValor(x, E[o.error].fn(q.redondeo, q.cifras)), `${q.redondeo}: ${o.texto} (${o.error})`);
+      } else assert.ok(cand().some(c => c && mismoValor(x, c)), `${JSON.stringify(q)}: ${o.texto} (${o.error})`);
+    }
+  }
+});
+
+test('ej. 4: el feedback y el «No lo sé» dicen la operación con su resultado, en los dos idiomas', () => {
+  for (const item of generar(L.generarElige, 53).slice(0, 600)) {
+    for (const idioma of ['es', 'en']) {
+      const ctx = { idioma, tt: o => o[idioma] };
+      const malo = item.opciones.find(o => o.error);
+      const sol = aTexto(D(item.solucion), idioma);
+      for (const h of [explicacionElige(item, item.solucion, ctx), explicacionElige(item, malo.texto, ctx), explicaElige(item, ctx)]) {
+        assert.doesNotMatch(h, /undefined|NaN|null|\[object/, h);
+        assert.ok(h.includes(sol), `${h} no dice ${sol}`);
+      }
+      assert.ok(explicacionElige(item, malo.texto, ctx).includes(TX.sale_del_error[idioma]), 'dice de qué error sale el distractor');
+      assert.ok(!explicacionElige(item, item.solucion, ctx).includes(TX.sale_del_error[idioma]), 'al acertar no habla de errores');
+    }
   }
 });

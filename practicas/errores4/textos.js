@@ -151,7 +151,7 @@ export function explicacionElige(item, elegido, { tt }) {
   const error = op?.error
     ? `<br>${tt(TX.sale_del_error)} «${tt(ERRORES_TIPICOS[op.error].nombre)}».${reglaEnNegrita(reglaElige(item, tt))}`
     : '';
-  return `${igualdadElige(item)}${error}<br>${comoSeHace(item, tt)}`;
+  return `${igualdadElige(item)}${error || '<br>'}${comoSeHace(item, tt)}`;   // la regla ya es un bloque
 }
 
 /** «No lo sé» del ejercicio 4: la regla, cómo se hace con estos números y la respuesta. */

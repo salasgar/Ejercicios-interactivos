@@ -943,3 +943,133 @@ export function corregirCorrige(item, escrito) {
 
 /** Clave para que la base no repita el ítem anterior. */
 export const claveItem = item => `${item.plantilla}|${item.params.join(',')}|${item.falsa === undefined ? 'x' : item.falsa}`;
+
+// ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ─────────────────────────────────────────────────────────
+// Como en la U4: los ejercicios 1-3 se retiran y en su lugar sale la operación con 3 o 4 resultados, el bueno y los
+// que dan los errores típicos con esos mismos números. Dos errores no están en `ERRORES_TIPICOS` (su nombre y su
+// regla, en textos.js): sumar la parte entera y la decimal por separado (2,5 + 1,25 = 3,30) y mover la coma al revés
+// al multiplicar por 10, 100 o 1000. Ningún distractor vale lo mismo que el bueno (regla de oro).
+// Ítem: { tipo: 'elige', familia, plantilla (= familia), params (textos 'es'), pregunta, solucion (texto 'es'),
+//         opciones: [{ texto, error }] }. `pregunta`: { op: '+' | '·' | ':' | 'por10', a, b } o { redondeo: x, cifras }
+//         o { fraccion: [p, q] }.
+
+const E_ = (id, ...args) => { try { return E[id].fn(...args); } catch { return null; } };
+/** Sumar la parte entera y la decimal por separado: 2,5 + 1,25 = 3,30 (null si no se puede leer así). */
+function partesPorSeparado(a, b) {
+  const [ea, da = ''] = tx(a).split(','), [eb, db = ''] = tx(b).split(',');
+  if (!da || !db || da.startsWith('0') || db.startsWith('0')) return null;
+  const s = String(Number(da) + Number(db));
+  if (s.length !== Math.max(da.length, db.length)) return null;
+  return D(`${Number(ea) + Number(eb)},${s}`);
+}
+
+const FAMILIAS_ELIGE = {
+  suma(rng) {
+    const [a, b] = rng.barajar([dec(rng, 1, 1, 9), dec(rng, 2, 0, 9)]);
+    return { caso: claveCaso('suma+', [tx(a), tx(b)], true), pregunta: { op: '+', a: tx(a), b: tx(b) }, bien: sumar(a, b),
+      malos: [['alinea-a-la-derecha', E_('alinea-a-la-derecha', a, b)], ['partes-por-separado', partesPorSeparado(a, b)]] };
+  },
+  producto(rng) {
+    const a = dec(rng, 1, 1, 9), b = rng.azar() < 0.5 ? dec(rng, 1, 0, 5) : dec(rng, 2, 0, 1);
+    return { caso: claveCaso('producto', [tx(a), tx(b)], true), pregunta: { op: '·', a: tx(a), b: tx(b) }, bien: multiplicar(a, b),
+      malos: [['coma-mal-puesta', E_('coma-mal-puesta', a, b)], ['coma-mal-puesta', E_('coma-mal-puesta', a, b, -1)]] };
+  },
+  por10(rng) {
+    const a = dec(rng, rng.elegir([1, 2]), 0, 30), n = rng.elegir([1, 2, 3]);
+    return { caso: claveCaso('por10', [tx(a), n]), pregunta: { op: 'por10', a: tx(a), b: String(10 ** n) }, bien: porPotenciaDe10(a, n),
+      malos: [['por-diez-anadiendo-cero', E_('por-diez-anadiendo-cero', a, n)], ['coma-al-reves', porPotenciaDe10(a, -n)]] };
+  },
+  division(rng) {
+    const q = dec(rng, 1, 1, 9), b = dec(rng, 1, 1, 5), a = multiplicar(q, b).normalizar();
+    return { caso: claveCaso('division', [tx(a), tx(b)]), pregunta: { op: ':', a: tx(a), b: tx(b) }, bien: q,
+      malos: [['coma-solo-en-divisor', E_('coma-solo-en-divisor', a, b)], ['olvida-coma-cociente', E_('olvida-coma-cociente', a, b)]] };
+  },
+  redondeo(rng) {
+    const cifras = rng.elegir([0, 1, 1, 2]), x = dec(rng, cifras + 2, 0, 20);
+    return { crudo: true, caso: claveCaso('redondeo', [tx(x)]), pregunta: { redondeo: tx(x), cifras }, bien: redondear(x, cifras),
+      malos: ['redondea-truncando', 'redondea-en-cadena', 'redondea-otro-orden'].map(id => [id, E_(id, x, cifras)]) };
+  },
+  fraccion(rng) {
+    const q = rng.elegir([2, 4, 5, 8, 20, 25]), p = rng.entero(1, q - 1);
+    if (fraccion(p, q).simplificar().den !== q) return null;
+    return { caso: claveCaso('fraccion', [String(p), String(q)]), pregunta: { fraccion: [p, q] }, bien: deFraccion(fraccion(p, q)),
+      malos: ['fraccion-al-reves', 'numerador-como-decimas'].map(id => [id, E_(id, fraccion(p, q))]) };
+  },
+};
+const PESOS_ELIGE = { suma: 3, producto: 2, por10: 2, division: 2, redondeo: 2, fraccion: 2 };
+const SORTEO_ELIGE = Object.entries(PESOS_ELIGE).flatMap(([id, n]) => Array(n).fill(id));
+
+export function generarElige(rng) {
+  for (let intento = 0; intento < 500; intento++) {
+    const familia = rng.elegir(SORTEO_ELIGE);
+    const r = FAMILIAS_ELIGE[familia](rng);
+    if (!r || prohibida(r.caso)) continue;
+    // Al redondear se escriben las cifras que se piden (17,0 a la décima); en lo demás, sin ceros finales.
+    const solucion = tx(r.crudo ? r.bien : r.bien.normalizar());
+    const vistas = new Set([solucion]);
+    const pool = [];
+    for (const [error, x] of r.malos) {
+      if (!x || mismoValor(x, r.bien)) continue;
+      // Sin ceros finales, salvo el de añadir un cero al multiplicar: «2,50» es justo ese error.
+      const texto = tx(r.crudo || error === 'por-diez-anadiendo-cero' ? x : D(tx(x)).normalizar());
+      if (vistas.has(texto) || vistas.has(tx(D(texto).normalizar()))) continue;
+      vistas.add(texto);
+      pool.push({ texto, error });
+    }
+    if (pool.length < 2) continue;
+    const opciones = rng.barajar([{ texto: solucion, error: null }, ...rng.barajar(pool).slice(0, 3)]);
+    return { tipo: 'elige', familia, plantilla: familia, params: [r.caso], pregunta: r.pregunta, solucion, opciones };
+  }
+  throw new Error('generarElige: no sale ningún ítem');
+}
+
+/** El error con el que se explica cada familia en el «No lo sé» (su regla va en negrita). */
+export const ERROR_DE_FAMILIA_ELIGE = {
+  suma: 'alinea-a-la-derecha', producto: 'coma-mal-puesta', por10: 'por-diez-anadiendo-cero',
+  division: 'coma-solo-en-divisor', redondeo: 'redondea-truncando', fraccion: 'fraccion-al-reves',
+};
+const lugares = (n, i) => (i === 'en' ? `${n} place${n === 1 ? '' : 's'}` : `${n} lugar${n === 1 ? '' : 'es'}`);
+
+/** La operación del ejercicio 4 en HTML, sin el resultado («2,5 + 1,25»; en el redondeo, solo el número). */
+export function preguntaElige(item, idioma) {
+  const q = item.pregunta, T = s => aTexto(D(s), idioma);
+  if (q.fraccion) return htmlFraccion(fraccion(...q.fraccion));
+  if (q.redondeo) return T(q.redondeo);
+  return `${T(q.a)} ${q.op === 'por10' ? '·' : q.op} ${q.op === 'por10' ? q.b : T(q.b)}`;
+}
+/** Para el redondeo, «a la décima» / «to one decimal place». */
+export const ordenElige = (item, idioma) => ORDEN[item.pregunta.cifras].t[idioma];
+
+/** Cómo se hace bien, con los números del ítem (texto, en ese idioma). */
+export function comoSeHaceElige(item, i) {
+  const q = item.pregunta, T = x => aTexto(D(String(x)), i), sol = T(item.solucion), en = i === 'en';
+  if (q.fraccion) {
+    const [p, d] = q.fraccion;
+    return en ? `${p}/${d} means ${p} : ${d} = ${sol}.` : `${p}/${d} es ${p} : ${d} = ${sol}.`;
+  }
+  if (q.redondeo) {
+    const x = D(q.redondeo), dig = digitoSiguiente(x, q.cifras), orden = ordenElige(item, i), sube = dig >= 5;
+    return en
+      ? `To round ${orden}, look at the next digit, ${dig}: ${sube ? 'it is 5 or more, so round up' : 'it is less than 5, so leave it'}: ${sol}.`
+      : `Para redondear ${orden}, se mira la cifra siguiente, ${dig}: ${sube ? 'como es 5 o más, se sube' : 'como es menor que 5, se deja'}: ${sol}.`;
+  }
+  const a = D(q.a), b = D(q.b);
+  if (q.op === '+') {
+    const k = Math.max(a.k, b.k), A = aTexto(a, i, k), B = aTexto(b, i, k);
+    return en ? `Point under point, with the same decimal places: ${A} + ${B} = ${sol}.` : `Coma debajo de coma, con las mismas cifras decimales: ${A} + ${B} = ${sol}.`;
+  }
+  if (q.op === '·') {
+    const p = multiplicar(a, b), r = T(tx(p)) === sol ? sol : `${T(tx(p))} = ${sol}`;   // 2,970 = 2,97
+    return en
+      ? `Without the points, ${a.m} · ${b.m} = ${p.m}. The factors have ${a.k} + ${b.k} = ${p.k} decimal places, so the product has ${p.k}: ${r}.`
+      : `Sin las comas, ${a.m} · ${b.m} = ${p.m}. Los factores tienen ${a.k} + ${b.k} = ${p.k} cifras decimales, así que el producto lleva ${p.k}: ${r}.`;
+  }
+  if (q.op === 'por10') {
+    const n = q.b.length - 1;
+    return en ? `Multiplying by ${q.b} moves the point ${lugares(n, i)} to the right: ${T(q.a)} · ${q.b} = ${sol}.`
+      : `Multiplicar por ${q.b} es mover la coma ${lugares(n, i)} a la derecha: ${T(q.a)} · ${q.b} = ${sol}.`;
+  }
+  const k = b.k, A = T(tx(porPotenciaDe10(a, k).normalizar())), B = T(tx(porPotenciaDe10(b, k).normalizar()));
+  return en ? `Move the point ${lugares(k, i)} in both numbers: ${T(q.a)} : ${T(q.b)} = ${A} : ${B} = ${sol}.`
+    : `Se mueve la coma ${lugares(k, i)} en los dos números: ${T(q.a)} : ${T(q.b)} = ${A} : ${B} = ${sol}.`;
+}

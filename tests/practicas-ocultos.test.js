@@ -19,6 +19,8 @@ test('ocultos: el 3 de «errores» está oculto y los demás no', () => {
   assert.ok(!ejerciciosDeUnidad(3).some(e => e.slug === 'errores3' && e.n === 2));
   // U4: el 1, el 2 y el 3 (JL, 16-12-2026); queda el 4, el tipo test nuevo.
   assert.deepEqual(ejerciciosVisibles(practicaPorSlug('errores4')), [4]);
+  // U5: lo mismo (JL, 16-12-2026).
+  assert.deepEqual(ejerciciosVisibles(practicaPorSlug('errores5')), [4]);
 });
 
 test('ocultos: cada uno es un ejercicio que existe y queda al menos uno visible', () => {

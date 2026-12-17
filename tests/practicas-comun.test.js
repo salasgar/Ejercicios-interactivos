@@ -65,7 +65,7 @@ test('catálogo: los ids y los slugs fijados por el reparto, sin repetir', () =>
     [52, 'suma-resta', 5], [53, 'multiplica-divide', 5], [54, 'combinadas-fracciones', 3], [81, 'coloca-fracciones', 3], [55, 'errores4', 4], [56, 'leelo4', 4],
     // Unidad 5 (tarea 122).
     [57, 'lee-decimales', 4], [58, 'compara-decimales', 4], [59, 'suma-resta-decimales', 4], [60, 'multiplica-divide-decimales', 7],
-    [82, 'coloca-decimales', 3], [61, 'fraccion-decimal', 4], [62, 'errores5', 3], [63, 'leelo5', 4],
+    [82, 'coloca-decimales', 3], [61, 'fraccion-decimal', 4], [62, 'errores5', 4], [63, 'leelo5', 4],
     // Unidad 6 (tarea 144).
     [69, 'traduce', 4], [70, 'valor-numerico', 3], [71, 'terminos-semejantes', 4], [72, 'es-solucion', 4], [73, 'transposicion', 5],
     [74, 'resuelve', 4], [75, 'parentesis-algebra', 4], [76, 'denominadores', 4], [77, 'problemas-ecuaciones', 5], [78, 'errores6', 3],
@@ -88,7 +88,7 @@ test('catálogo: los ids y los slugs fijados por el reparto, sin repetir', () =>
   assert.equal(u4.reduce((s, p) => s + p.nEjercicios, 0), 41, 'número de ejercicios fijado por el reparto (41 en total; el 5 de fraccion-de, tarea 254; el 4 de errores4, JL 16-12-2026)');
   const u5 = CATALOGO.filter(p => p.id >= 57 && p.id <= 63);
   assert.ok(u5.every(p => p.unidad === 5 && !p.transversal), 'las siete de la unidad 5');
-  assert.equal(u5.reduce((s, p) => s + p.nEjercicios, 0), 30, 'número de ejercicios fijado por el reparto (30 en total, con el 7 de multiplica-divide-decimales, tarea 255)');
+  assert.equal(u5.reduce((s, p) => s + p.nEjercicios, 0), 31, 'número de ejercicios fijado por el reparto (31 en total, con el 7 de multiplica-divide-decimales, tarea 255, y el 4 de errores5, JL 16-12-2026)');
   const u6 = CATALOGO.filter(p => p.id >= 69 && p.id <= 79);
   assert.ok(u6.every(p => p.unidad === 6 && !p.transversal), 'las once de la unidad 6');
   assert.equal(u6.reduce((s, p) => s + p.nEjercicios, 0), 44, 'número de ejercicios fijado por el reparto (44 en total)');

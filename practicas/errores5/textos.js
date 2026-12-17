@@ -2,8 +2,9 @@
 // `ERRORES_TIPICOS` (decimales.js) y las explicaciones con números, de las plantillas de logica.js.
 // Reglas: producto con «·», división «:», sin letras, inglés sencillo, coma en español y punto en inglés.
 
-import { ERRORES_TIPICOS, aTexto } from '../_comun/decimales.js';
+import { ERRORES_TIPICOS, aTexto, deTexto } from '../_comun/decimales.js';
 import { fraccion, htmlFraccion } from '../_comun/fracciones.js';
+import { preguntaElige, ordenElige, comoSeHaceElige, ERROR_DE_FAMILIA_ELIGE } from './logica.js';
 import { PLANTILLA_POR_ID, htmlLinea, resultadoBueno, comoSeHace, LETRAS, CUENTA, explicaColumna, columnaConCeros } from './logica.js';
 import { errorEnLinea, lineaN, LO_CORRECTO, reglaEnNegrita } from '../_comun/procedimiento.js';
 
@@ -21,6 +22,8 @@ export const REGLAS = {
   'periodico-por-redondeo': { es: 'Si la división no termina, el decimal es periódico: un número redondeado no es el valor exacto.', en: 'If the division never ends, the decimal repeats: a rounded number is not the exact value.' },
   'redondea-otro-orden': { es: 'Se redondea al orden que pide el enunciado, ni uno más ni uno menos.', en: 'Round to the place the question asks for, not one more or one less.' },
   'numerador-como-decimas': { es: 'Una fracción se calcula dividiendo el numerador entre el denominador; sus cifras no se escriben detrás de la coma.', en: 'A fraction is worked out by dividing the numerator by the denominator; its digits are not written after the point.' },
+  'partes-por-separado': { es: 'Un decimal es un solo número: se suma poniendo coma debajo de coma, no la parte entera por un lado y la decimal por otro.', en: 'A decimal is one number: add it with the points one under the other, not the whole part and the decimal part separately.' },
+  'coma-al-reves': { es: 'Multiplicar por 10, 100 o 1000 hace el número más grande: la coma se mueve a la derecha.', en: 'Multiplying by 10, 100 or 1000 makes the number bigger: the point moves to the right.' },
   'compara-por-cifras': { es: 'Para comparar decimales, se miran las cifras una a una desde las décimas: gana la primera que es mayor.', en: 'To compare decimals, look at the digits one by one from the tenths: the first bigger digit wins.' },
 };
 
@@ -29,16 +32,21 @@ export const TX = {
     donde: { es: '¿Dónde está el error?', en: 'Where is the mistake?' },
     que: { es: '¿Qué error es?', en: 'What went wrong?' },
     corrige: { es: 'Corrígelo', en: 'Fix it' },
+    elige: { es: 'Elige el resultado', en: 'Choose the result' },
   },
   detalle: {
     donde: { es: 'El mismo cálculo hecho por varios alumnos: toca el error de cada columna mala y di qué error es', en: 'The same calculation done by several students: tap the mistake in each wrong column and say what it is' },
     que: { es: 'Un cálculo con un error: elige cómo se llama', en: 'A calculation with a mistake: choose its name' },
     corrige: { es: 'Un cálculo con un error: escribe el resultado bien', en: 'A calculation with a mistake: write the right result' },
+    elige: { es: 'Una operación con decimales: elige su resultado', en: 'An operation with decimals: choose its result' },
   },
   instruccion: {
     donde: { es: 'Varios alumnos han hecho el mismo cálculo, cada uno en una columna. Algunas columnas tienen un error. Toca la línea del error en cada columna que esté mal y pulsa «Comprobar».', en: 'Some students did the same calculation, one in each column. Some columns have a mistake. Tap the wrong line in each column that has a mistake and press “Check”.' },
     que: { es: 'Hay un error. ¿Qué ha hecho mal el compañero?', en: 'There is a mistake. What did the student do wrong?' },
     corrige: { es: 'Hay un error. Escribe el resultado bien de la última línea.', en: 'There is a mistake. Write the right result of the last line.' },
+    elige: { es: 'Calcula y elige el resultado:', en: 'Work it out and choose the result:' },
+    elige_redondeo: { es: o => `Redondea ${o} y elige el resultado:`, en: o => `Round ${o} and choose the result:` },
+    elige_fraccion: { es: 'Escribe la fracción como decimal y elige el resultado:', en: 'Write the fraction as a decimal and choose the result:' },
   },
   introduccion: {
     donde: {
@@ -52,6 +60,10 @@ export const TX = {
     corrige: {
       es: `<p>Ya sabes cazar errores; ahora toca <strong>arreglarlos</strong>. Verás un cálculo con un error y escribirás el resultado bien.</p><p><strong>Ejemplo:</strong><br>3/4<br>= 4 : 3<br>= 1,33</p><p>Se ha dividido el denominador entre el numerador. Bien hecho: 3 : 4 = 0,75. Escribe 0,75.</p><p>Puedes escribir la coma o el punto. Si la línea pide un redondeo («a la décima»), escribe justo esas cifras decimales.</p>`,
       en: `<p>You can already spot mistakes; now you have to <strong>fix</strong> them. You will see a calculation with a mistake and you will write the right result.</p><p><strong>Example:</strong><br>3/4<br>= 4 : 3<br>= 1.33</p><p>The denominator was divided by the numerator. The right way: 3 : 4 = 0.75. Write 0.75.</p><p>You can type a comma or a point. If the line asks for rounding (“to one decimal place”), write exactly that many decimal places.</p>`,
+    },
+    elige: {
+      es: `<p>Verás una operación con decimales y tres resultados. Solo uno está bien; los otros salen de <strong>errores típicos</strong>.</p><p><strong>Ejemplo:</strong> 2,5 + 1,25 = ?<br>a) 3,75 &nbsp; b) 1,5 &nbsp; c) 3,3</p><p>Bien hecho, coma debajo de coma: 2,50 + 1,25 = <strong>3,75</strong>. El 1,5 sale de no poner coma debajo de coma (25 + 125 = 150), y el 3,3, de sumar por separado la parte entera (2 + 1 = 3) y la decimal (5 + 25 = 30).</p><p>Haz la cuenta en tu cuaderno antes de elegir.</p>`,
+      en: `<p>You will see an operation with decimals and three results. Only one is right; the others come from <strong>common mistakes</strong>.</p><p><strong>Example:</strong> 2.5 + 1.25 = ?<br>a) 3.75 &nbsp; b) 1.5 &nbsp; c) 3.3</p><p>Done right, point under point: 2.50 + 1.25 = <strong>3.75</strong>. The 1.5 comes from not putting the points one under the other (25 + 125 = 150), and the 3.3 from adding the whole parts (2 + 1 = 3) and the decimal parts (5 + 25 = 30) separately.</p><p>Do the calculation in your notebook before you choose.</p>`,
     },
   },
   comprobar: { es: 'Comprobar', en: 'Check' },
@@ -69,6 +81,7 @@ export const TX = {
   cifras: { es: 'El valor está bien, pero la línea pide otro número de cifras decimales.', en: 'The value is right, but the line asks for a different number of decimal places.' },
   nombre_resultado: { es: 'Resultado', en: 'Result' },
   en_blanco: { es: 'Escribe un número', en: 'Write a number' },
+  sale_del_error: { es: 'Ese resultado sale de este error:', en: 'That result comes from this mistake:' },
 };
 
 // ─── La explicación del ítem (feedback de siempre y «No lo sé») ────────────────────────────────
@@ -173,4 +186,36 @@ export function explicaCorrige(item, ctx) {
   const regla = dos('Busca la línea mala, haz bien ese paso y sigue con las líneas que faltan hasta el resultado.',
     'Find the wrong line, do that step right and carry on with the remaining lines to the result.', idioma);
   return `${regla}<br>${lineaMalaYBuena(item, ctx)}${fin(idioma, aTexto(resultadoBueno(item), idioma, item.cifras))}`;
+}
+
+// ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ───────────────────────────────────────────────────────
+
+/** Los dos errores del ejercicio 4 que no están en `ERRORES_TIPICOS`. */
+const NOMBRES_ELIGE = {
+  'partes-por-separado': { es: 'Ha sumado por separado la parte entera y la parte decimal', en: 'Added the whole parts and the decimal parts separately' },
+  'coma-al-reves': { es: 'Ha movido la coma hacia la izquierda en vez de hacia la derecha', en: 'Moved the point to the left instead of to the right' },
+};
+const nombreElige = (id, tt) => tt(NOMBRES_ELIGE[id] ?? ERRORES_TIPICOS[id].nombre);
+const valorElige = (texto, idioma) => aTexto(deTexto(texto), idioma);
+/** La operación con su resultado: «2,5 + 1,25 = 3,75»; en el redondeo, «13,285 ≈ 13,3». */
+const igualdadElige = (item, idioma) => cuenta(`${preguntaElige(item, idioma)} ${item.pregunta.redondeo ? '≈' : '='} ${valorElige(item.solucion, idioma)}`);
+
+export const enunciadoElige = (item, { tt, idioma }) => {
+  const q = item.pregunta;
+  const instr = q.redondeo ? tt(TX.instruccion.elige_redondeo)(ordenElige(item, idioma)) : tt(q.fraccion ? TX.instruccion.elige_fraccion : TX.instruccion.elige);
+  return `<p class="instruccion">${instr}</p><p class="igualdad">${cuenta(`${preguntaElige(item, idioma)}${q.redondeo ? '' : ' = ?'}`)}</p>`;
+};
+export const opcionElige = (o, idioma) => cuenta(valorElige(o.texto, idioma));
+
+/** El feedback del ejercicio 4: la operación con su resultado, de qué error sale lo elegido (con su regla) y cómo se hace. */
+export function explicacionElige(item, elegido, { tt, idioma }) {
+  const op = item.opciones.find(o => o.texto === elegido);
+  const error = op?.error ? `<br>${tt(TX.sale_del_error)} «${nombreElige(op.error, tt)}».${reglaDe(op.error, tt)}` : '';
+  return `${igualdadElige(item, idioma)}${error || '<br>'}${comoSeHaceElige(item, idioma)}`;   // la regla ya es un bloque
+}
+
+/** «No lo sé» del ejercicio 4: la regla, cómo se hace con estos números y la respuesta. */
+export function explicaElige(item, { idioma, tt }) {
+  const fin = idioma === 'es' ? 'La respuesta es' : 'The answer is';
+  return `${tt(REGLAS[ERROR_DE_FAMILIA_ELIGE[item.familia]])} ${comoSeHaceElige(item, idioma)} ${fin} ${cuenta(valorElige(item.solucion, idioma))}.`;
 }

@@ -142,7 +142,7 @@ export const CATALOGO = [
   // Coloca los paréntesis con decimales (PU2: fila y esqueleto de la 199; la escribe la 202 y la publica la 204).
   { id: 82, slug: 'coloca-decimales', ruta: 'coloca-decimales/', unidad: 5, nombre: { es: 'Coloca los paréntesis. Con decimales', en: 'Place the brackets: with decimals' }, nEjercicios: 3, disponible: true },
   { id: 61, slug: 'fraccion-decimal', ruta: 'fraccion-decimal/', unidad: 5, nombre: { es: 'De fracción a decimal y vuelta', en: 'Fractions and decimals' }, nEjercicios: 4, disponible: true },
-  { id: 62, slug: 'errores5', ruta: 'errores5/', unidad: 5, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 3, disponible: true },
+  { id: 62, slug: 'errores5', ruta: 'errores5/', unidad: 5, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 4, ocultos: [1, 2, 3], disponible: true },
   { id: 63, slug: 'leelo5', ruta: 'leelo5/', unidad: 5, nombre: { es: 'Léelo en inglés', en: 'Say it in English' }, nEjercicios: 4, disponible: true },
   // Unidad 6, Algebra (PU2, tareas 145-155; filas puestas por la 144 el 2026-11-08, con un esqueleto en
   // cada carpeta). Cada una pone su `disponible: true` cuando la publique su tarea de la semana (156-159).
