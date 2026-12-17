@@ -1,6 +1,6 @@
 # Traspaso — Revisión de «Caza el error»
 
-Actualizado: 2026-12-17 · Sesiones previas: 3 (la 3.ª pasó U5-U8 a tipo test)
+Actualizado: 2026-12-17 · Sesiones previas: 4 (la 4.ª: vistos buenos de los tipo test, árboles dibujados, rojo en las columnas)
 
 ## Objetivo
 Juan Luis revisa uno a uno, en la web publicada, los 25 ejercicios de las ocho prácticas «Caza el error» de la app
@@ -30,17 +30,24 @@ Vistos 13 de los 25 originales; el 16-12 dijo «sí» a pasar también U5-U8 a t
 Todo está comiteado y subido (último commit de la app: `37e2c282`; la publicación del 17-12 salió bien). Si
 una publicación falla con «No artifacts named "github-pages"», es de GitHub: `gh run rerun <id>`.
 
-## Siguiente paso
-Pasarle a probar los cuatro ejercicios 4 nuevos (la web publicada ya los tiene: publicación del 17-12 en `success`),
-uno a uno, y aplicar lo que pida:
-- https://salasgar.github.io/Ejercicios-interactivos/practicas/errores5/?probar=1&ejercicio=4
-- https://salasgar.github.io/Ejercicios-interactivos/practicas/errores6/?probar=1&ejercicio=4
-- https://salasgar.github.io/Ejercicios-interactivos/practicas/errores7/?probar=1&ejercicio=4
-- https://salasgar.github.io/Ejercicios-interactivos/practicas/errores8/?probar=1&ejercicio=4 (hasta abril, solo
-  paquete 1: ángulos del triángulo y circunferencia; con `generarElige(rng, '2027-06-01')` salen los ocho tipos)
+### Sesión 4 (17-12)
+**Visto bueno** a U1 ej. 2 y 4, U3 ej. 3 y los cinco tipo test (U4-U8 ej. 4). Lo que pidió, hecho y subido
+(commits `518459e2` y `10e5d984`):
+- U1 ej. 3 («Nombra el error», en castellano): «no me gusta, quítalo». Oculto (`ocultos: [3]`); la tarea 14 lo lleva,
+  ya mandada; apuntado en la reforma (punto 8).
+- U2 ej. 1: le gusta, pero «dibujar los árboles de verdad». Dibujados en SVG los de b-dos-arboles, b-factores-11-13 y
+  e-sin-terminar (`arbolDe`, `arbolSvg`, `lineaHtml` en `errores/textos.js`); en las columnas del ej. 2, texto.
+- U3 ej. 1: «con "No lo sé", los errores en rojo; mira si vale para otros». Hecho en las tres prácticas con columnas
+  visibles (U3 ej. 1, U1 ej. 2, U2 ej. 2), en el feedback y en el «No lo sé». Los tipo test no citan línea mala.
 
-Pendientes también de su visto bueno: U1 ej. 3 y 4, U2 ej. 1, U3 ej. 1 y 3, U4 ej. 4. Con eso la revisión acaba: ya
-no quedan ejercicios viejos de U5-U8 que revisar. Si un cambio afecta a una tarea del panel que aún no ha empezado
+## Siguiente paso
+Pasarle a probar lo cambiado (comprobar antes que la publicación de `10e5d984` está en `success`):
+- U2 ej. 1, los árboles: https://salasgar.github.io/Ejercicios-interactivos/practicas/errores/?probar=1&ejercicio=1
+  (salen al azar: dos árboles de 36/48/60/72/90, 242 → 2 · 121 → 11 · 11, o «60 = 6 · 10. Ya no puedo seguir»).
+- U3 ej. 1 con «No lo sé»: https://salasgar.github.io/Ejercicios-interactivos/practicas/errores3/?probar=1&ejercicio=1
+- U1 ej. 2 y U2 ej. 2, el mismo rojo (`errores1/?probar=1&ejercicio=2`, `errores/?probar=1&ejercicio=2`).
+
+Sin visto bueno todavía: U2 ej. 1 (además de los árboles, lo de no repetir) y U3 ej. 1. Con eso la revisión acaba. Si un cambio afecta a una tarea del panel que aún no ha empezado
 (22, 24, 28, 33…), se cambia por Claude in Chrome (botón «Editar» de la tarea, `select` de cada fila, «Guardar», y
 recargar para comprobarlo).
 
@@ -69,7 +76,7 @@ hacerla, y a veces toca la base común de todas las prácticas.
 ## Descartado — no volver a proponer
 | Se descartó | Motivo |
 |---|---|
-| Quitar el U1 ej. 3 de las tareas | Se eligió dejarlo siempre en castellano |
+| Dejar el U1 ej. 3 en castellano | El 17-12, ya en castellano: «no me gusta, quítalo». Oculto |
 | Quitar el U2 ej. 2 de la tarea 4 de este curso en `tareas.js` | Es para el curso que viene; este curso se queda como se mandó |
 | Preguntar después de las columnas qué error es (U1 ej. 2) | Él: basta con saber qué está bien y qué está mal |
 
