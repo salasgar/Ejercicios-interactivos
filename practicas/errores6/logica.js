@@ -607,3 +607,57 @@ export function htmlLinea(l, idioma, html = true) {
   if (l.raw) return html ? esc(l.raw).replace(/x/g, '<i>x</i>') : l.raw;
   return html ? aEcuacion(l.ec).aHtml() : aEcuacion(l.ec).aTexto();
 }
+
+// ─── Ejercicio 4: elige la solución (JL, 16-12-2026) ────────────────────────────────────────────────────────────
+// Como en la U4 y la U5: los ejercicios 1-3 se retiran y en su lugar sale la ecuación con 3 o 4 soluciones, la buena
+// y las que dan los errores típicos con esos mismos números (`solucionConError`): primero el de la plantilla, después
+// los de su clase y luego los demás. Ninguna vale lo mismo que la buena ni que otra (regla de oro).
+// Ítem: { tipo: 'elige', plantilla, params, lineas (la resolución bien hecha; la primera, el enunciado), solucion
+//         (texto: '5', '−25/3'), opciones: [{ texto, error }] }.
+
+const PESOS_ELIGE_6 = { 'transponer-sin-signo': 3, 'pasar-factor-restando': 2, 'multiplicar-en-vez-de-dividir': 1, 'invertir-coeficiente': 2,
+  'signo-al-dividir': 2, 'signo-de-la-solucion': 2, 'mcm-solo-denominadores': 2, 'olvidar-numerador': 2, 'suma-no-semejantes': 2,
+  'distribuir-solo-primero': 2, 'signo-solo-primero': 2 };
+const SORTEO_ELIGE_6 = Object.entries(PESOS_ELIGE_6).flatMap(([id, n]) => Array(n).fill(id));
+const deClave = k => { const [n, d] = k.slice(2).split('/').map(Number); return fraccion(n, d); };
+
+/**
+ * La solución a la que llega quien comete `id` en la línea en que lo cometería: trasponer, en la ecuación justo antes
+ * de trasponer (ya sin paréntesis ni denominadores); los errores al despejar, en Ax = C; sumar no semejantes, solo si el
+ * segundo miembro es un número y no hay denominadores; los de paréntesis y denominadores, sobre el enunciado.
+ */
+export function solucionElige(pl, id, p) {
+  const q0 = pl.caso(p), pasos = q0.pasos();
+  const antes = tipo => { const i = pasos.findIndex(x => x.tipo === tipo); return i < 0 ? null : i === 0 ? q0 : pasos[i - 1].ecuacion; };
+  try {
+    if (id === 'transponer-sin-signo' || CLASE_DE[id] === 'ecuacion') {
+      const e = id === 'transponer-sin-signo' ? antes('transponer') : (antes('despejar') ?? pasos.at(-1)?.ecuacion ?? q0);   // sin despejar: x = C
+      const w = e && E[id].fn(e);
+      return w ? clave(solucionDe(w)) : null;
+    }
+    if (id === 'suma-no-semejantes' && (q0.terminosDer.some(t => t.letra !== null) || CLASE_DE[pl.id] === 'denominadores')) return null;
+    return solucionConError(pl, id, p);
+  } catch { return null; }
+}
+
+export function generarElige(rng) {
+  for (let intento = 0; intento < 200; intento++) {
+    const pl = PLANTILLA_POR_ID[rng.elegir(SORTEO_ELIGE_6)], p = { ...conParams(pl, rng), v: 0 };
+    const bien = solucionDe(pl.caso(p));
+    if (!(bien instanceof Fraccion)) continue;
+    const vistas = new Set([clave(bien)]), pool = [];
+    const otros = Object.keys(CLASE_DE).filter(id => id !== pl.id);
+    const orden = [pl.id, ...rng.barajar(otros.filter(id => CLASE_DE[id] === CLASE_DE[pl.id])), ...rng.barajar(otros.filter(id => CLASE_DE[id] !== CLASE_DE[pl.id]))];
+    for (const id of orden) {
+      const k = solucionElige(pl, id, p);
+      if (!k || !k.startsWith('n:') || vistas.has(k)) continue;
+      vistas.add(k);
+      pool.push({ texto: fracATexto(deClave(k)), error: id });
+    }
+    if (pool.length < 2 || pool[0].error !== pl.id) continue;
+    const n = rng.azar() < 0.5 ? 2 : 3;
+    const opciones = rng.barajar([{ texto: fracATexto(bien), error: null }, ...pool.slice(0, n)]);
+    return { tipo: 'elige', plantilla: pl.id, params: p, lineas: pl.cadena(p, false).lineas.map(guardar), solucion: fracATexto(bien), opciones };
+  }
+  throw new Error('generarElige: no sale ningún ítem');
+}

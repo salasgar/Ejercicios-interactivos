@@ -5,9 +5,9 @@ import { arrancar } from '../_comun/base.js';
 import { elecciones } from '../_comun/piezas.js';
 import { lista, lineasPulsables } from '../_comun/procedimiento.js';
 import { aTexto as fracATexto } from '../_comun/fracciones.js';
-import { TX, cuenta, nombreError, explicacion, explicaDonde, explicaQue, explicaCorrige } from './textos.js';
+import { TX, cuenta, nombreError, explicacion, explicaDonde, explicaQue, explicaCorrige, enunciadoElige, opcionElige, explicacionElige, explicaElige } from './textos.js';
 import {
-  generarDonde, generarQue, generarCorrige, claveItem, htmlLinea, resultadoBueno, corregirCorrige, leerResultado,
+  generarDonde, generarQue, generarCorrige, generarElige, claveItem, htmlLinea, resultadoBueno, corregirCorrige, leerResultado,
 } from './logica.js';
 
 const linea = (l, idioma) => cuenta(htmlLinea(l, idioma));
@@ -110,11 +110,34 @@ function montarCorrige(contenedor, item, api) {
   actualizar();
 }
 
+// ─── Ejercicio 4: elige la solución (JL, 16-12-2026) ──────────────────────────────────────────────────────────
+
+function montarElige(contenedor, item, api) {
+  contenedor.innerHTML = enunciadoElige(item, api);
+  const botones = elecciones(contenedor, {
+    opciones: item.opciones.map(o => ({ valor: o.texto, html: opcionElige(o) })),
+    alElegir(valor) {
+      if (api.respondido()) return;
+      botones.marcar([item.solucion], valor);
+      const acierto = valor === item.solucion;
+      const error = item.opciones.find(o => o.texto === valor)?.error;
+      api.responder({
+        acierto, html: textos => explicacionElige(item, valor, textos), espera: 3600,
+        ...(acierto ? {} : { error, respuesta: valor }),
+      });
+    },
+  });
+}
+
+// Los ejercicios 1-3 están ocultos desde el 16-12-2026 (`ocultos` en el catálogo; JL: como en la U4, mejor preguntar
+// directamente las ecuaciones con un tipo test cuyos distractores sean los errores típicos). Siguen aquí por las
+// tareas que los lleven; el 4 los sustituye.
 arrancar({
   slug: 'errores6',
   ejercicios: [
     { nombre: TX.nombre.donde, detalle: TX.detalle.donde, introduccion: TX.introduccion.donde, generar: generarDonde, clave: claveItem, montar: montarDonde, enunciado: enunciadoDonde, explicacion: explicaDonde },
     { nombre: TX.nombre.que, detalle: TX.detalle.que, introduccion: TX.introduccion.que, generar: generarQue, clave: claveItem, montar: montarQue, enunciado: enunciadoQue, explicacion: explicaQue },
     { nombre: TX.nombre.corrige, detalle: TX.detalle.corrige, introduccion: TX.introduccion.corrige, generar: generarCorrige, clave: claveItem, montar: montarCorrige, enunciado: enunciadoCorrige, explicacion: explicaCorrige, noLoSe: { es: 'No sé hacerlo', en: 'I don’t know how' } },
+    { nombre: TX.nombre.elige, detalle: TX.detalle.elige, introduccion: TX.introduccion.elige, generar: generarElige, clave: claveItem, montar: montarElige, enunciado: enunciadoElige, explicacion: explicaElige },
   ],
 });

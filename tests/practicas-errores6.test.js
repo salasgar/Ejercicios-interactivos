@@ -9,7 +9,7 @@ import { CATALOGO } from '../practicas/_comun/catalogo.js';
 import { ERRORES_TIPICOS, aEcuacion, huellaCanonica } from '../practicas/_comun/algebra.js';
 import { Fraccion, leerFraccion } from '../practicas/_comun/fracciones.js';
 import * as L from '../practicas/errores6/logica.js';
-import { TX } from '../practicas/errores6/textos.js';
+import { TX, explicacionElige, explicaElige } from '../practicas/errores6/textos.js';
 
 const N = 3000;
 const generar = (fn, semilla) => { const rng = crearRng(semilla); return Array.from({ length: N }, () => fn(rng)); };
@@ -53,7 +53,7 @@ const MANO = {
 
 test('el catálogo declara tres ejercicios y cada plantilla tiene su error con nombre', () => {
   const fila = CATALOGO.find(f => f.slug === 'errores6');
-  assert.equal(fila.nEjercicios, 3);
+  assert.equal(fila.nEjercicios, 4);   // el 4, «Elige la solución» (JL, 16-12-2026); el 1-3, ocultos
   assert.equal(fila.disponible, true, 'la publicó la tarea de la semana 4 (159, tercera pasada)');
   assert.equal(L.PLANTILLAS.length, 12);
   for (const pl of L.PLANTILLAS) {
@@ -291,5 +291,60 @@ test('la clave del ítem distingue y hay variedad', () => {
   for (const [fn, sem] of [[L.generarDonde, 101], [L.generarQue, 102], [L.generarCorrige, 103]]) {
     const claves = new Set(generar(fn, sem).map(L.claveItem));
     assert.ok(claves.size > N * 0.5, `poca variedad: ${claves.size}`);
+  }
+});
+
+// ─── Ejercicio 4: elige la solución (JL, 16-12-2026) ───────────────────────────────────────────────────────────
+
+const fr = t => leerFraccion(t.replace('−', '-'));
+
+test('ej. 4: la buena es la solución del enunciado y sale una vez; 3 o 4 opciones de valores distintos; enunciados no reservados', () => {
+  const plantillas = new Set();
+  for (const item of generar(L.generarElige, 41)) {
+    plantillas.add(item.plantilla);
+    const q = L.ecuacionesDe(item)[0];
+    assert.ok(!L.reservado(q), q.aTexto());
+    assert.ok(fr(item.solucion).equals(q.resolver()), `${q.aTexto()}: ${item.solucion}`);
+    assert.equal(item.lineas.at(-1).ec, `x = ${item.solucion}`);
+    assert.ok(item.opciones.length === 3 || item.opciones.length === 4);
+    const vals = item.opciones.map(o => fr(o.texto));
+    assert.ok(vals.every((v, i) => vals.every((w, j) => i === j || !v.equals(w))), `valores repetidos: ${item.opciones.map(o => o.texto)}`);
+    assert.equal(item.opciones.filter(o => o.error === null).length, 1);
+    assert.equal(item.opciones.find(o => o.error === null).texto, item.solucion);
+    assert.ok(item.opciones.some(o => o.error === item.plantilla), 'sale el error de la plantilla');
+  }
+  assert.equal(plantillas.size, 11);
+});
+
+test('ej. 4: los distractores de despejar y del signo, a mano sobre Ax = C', () => {
+  for (const item of generar(L.generarElige, 43)) {
+    const axc = item.lineas.filter(l => l.ec).map(l => aEcuacion(l.ec)).find((q, i, a) => i === a.length - 2) ?? null;
+    const { A, C } = axc.forma(), sol = fr(item.solucion);
+    for (const o of item.opciones.filter(x => x.error)) {
+      const v = fr(o.texto);
+      const esperado = {
+        'pasar-factor-restando': () => C.restar(A),
+        'multiplicar-en-vez-de-dividir': () => C.multiplicar(A),
+        'invertir-coeficiente': () => A.dividir(C),
+        'signo-al-dividir': () => C.dividir(A.opuesta()),
+        'signo-de-la-solucion': () => sol.opuesta(),
+      }[o.error];
+      if (esperado) assert.ok(v.equals(esperado()), `${item.lineas[0].ec ?? item.lineas[0].raw}: ${o.texto} (${o.error})`);
+    }
+  }
+});
+
+test('ej. 4: el feedback y el «No lo sé» dicen la solución y la resolución, en los dos idiomas', () => {
+  for (const item of generar(L.generarElige, 53).slice(0, 600)) {
+    for (const idioma of ['es', 'en']) {
+      const ctx = { idioma, tt: o => o[idioma] };
+      const malo = item.opciones.find(o => o.error);
+      for (const h of [explicacionElige(item, item.solucion, ctx), explicacionElige(item, malo.texto, ctx), explicaElige(item, ctx)]) {
+        assert.doesNotMatch(h, /undefined|NaN|null|\[object/, h);
+        assert.ok(h.includes('→'), 'lleva la resolución');
+      }
+      assert.ok(explicacionElige(item, malo.texto, ctx).includes(ERRORES_TIPICOS[malo.error].nombre[idioma]), 'nombra el error del distractor');
+      assert.ok(!explicacionElige(item, item.solucion, ctx).includes(TX.sale_del_error[idioma]), 'al acertar no habla de errores');
+    }
   }
 });

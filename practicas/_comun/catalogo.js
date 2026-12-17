@@ -155,7 +155,7 @@ export const CATALOGO = [
   { id: 75, slug: 'parentesis-algebra', ruta: 'parentesis-algebra/', unidad: 6, nombre: { es: 'Paréntesis', en: 'Brackets' }, nEjercicios: 4, disponible: true },
   { id: 76, slug: 'denominadores', ruta: 'denominadores/', unidad: 6, nombre: { es: 'Quita denominadores', en: 'Clear the fractions' }, nEjercicios: 4, disponible: true },
   { id: 77, slug: 'problemas-ecuaciones', ruta: 'problemas-ecuaciones/', unidad: 6, nombre: { es: 'Problemas con ecuaciones', en: 'Word problems' }, nEjercicios: 5, disponible: true },
-  { id: 78, slug: 'errores6', ruta: 'errores6/', unidad: 6, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 3, disponible: true },
+  { id: 78, slug: 'errores6', ruta: 'errores6/', unidad: 6, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 4, ocultos: [1, 2, 3], disponible: true },
   { id: 79, slug: 'leelo6', ruta: 'leelo6/', unidad: 6, nombre: { es: 'Léelo en inglés', en: 'Say it in English' }, nEjercicios: 4, disponible: true },
   // Unidad 7, Proportionality and percentages (PU2, tareas 212-226; filas puestas por la 211 el 2026-11-19, con un
   // esqueleto en cada carpeta). Cada una pone su `disponible: true` cuando la publique su tarea de publicación (227-231).

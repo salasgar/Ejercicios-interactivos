@@ -5,6 +5,7 @@
 import { ERRORES_TIPICOS } from '../_comun/algebra.js';
 import { aTexto as fracATexto, htmlFraccion } from '../_comun/fracciones.js';
 import { htmlLinea, lineaBuena, lineasBuenas, porque, resultadoBueno } from './logica.js';
+import { aEcuacion } from '../_comun/algebra.js';
 import { errorEnLinea, LO_CORRECTO, reglaEnNegrita } from '../_comun/procedimiento.js';
 
 /** La regla que rompe cada error, en negrita en el feedback y en el «No lo sé» (JL, 22-11). */
@@ -28,16 +29,19 @@ export const TX = {
     donde: { es: '¿Dónde está el error?', en: 'Where is the mistake?' },
     que: { es: '¿Qué error es?', en: 'What went wrong?' },
     corrige: { es: 'Corrígelo', en: 'Fix it' },
+    elige: { es: 'Elige la solución', en: 'Choose the solution' },
   },
   detalle: {
     donde: { es: 'Una ecuación resuelta paso a paso: toca la línea mala, o «Todo está bien»', en: 'An equation solved step by step: tap the wrong line, or “All correct”' },
     que: { es: 'Una resolución con un error: elige cómo se llama', en: 'A solution with a mistake: choose its name' },
     corrige: { es: 'Una resolución con un error: escribe el valor de x bien', en: 'A solution with a mistake: write the right value of x' },
+    elige: { es: 'Una ecuación: resuélvela y elige su solución', en: 'An equation: solve it and choose its solution' },
   },
   instruccion: {
     donde: { es: 'Toca la línea donde está el error. Si todo está bien, toca «Todo está bien».', en: 'Tap the line where the mistake is. If everything is right, tap “All correct”.' },
     que: { es: 'Hay un error. ¿Qué ha hecho mal el compañero?', en: 'There is a mistake. What did the student do wrong?' },
     corrige: { es: 'Hay un error. Escribe el valor de x bien.', en: 'There is a mistake. Write the right value of x.' },
+    elige: { es: 'Resuelve la ecuación y elige la solución:', en: 'Solve the equation and choose the solution:' },
   },
   introduccion: {
     donde: {
@@ -52,6 +56,10 @@ export const TX = {
       es: `<p>Ya sabes cazar errores; ahora toca <strong>arreglarlos</strong>. Verás una resolución con un error y escribirás el valor de x bien.</p><p><strong>Ejemplo:</strong><br>x + 9 = 4<br>x = 4 − 9<br>x = 5</p><p>Se ha perdido el signo: 4 − 9 = −5. Bien hecho: x = −5. Escribe −5.</p><p>Puedes escribir un número entero (−5) o una fracción (3/4).</p>`,
       en: `<p>You can already spot mistakes; now you have to <strong>fix</strong> them. You will see a solution with a mistake and you will write the right value of x.</p><p><strong>Example:</strong><br>x + 9 = 4<br>x = 4 − 9<br>x = 5</p><p>The sign was lost: 4 − 9 = −5. The right way: x = −5. Write −5.</p><p>You can write a whole number (−5) or a fraction (3/4).</p>`,
     },
+    elige: {
+      es: `<p>Verás una ecuación y tres o cuatro soluciones. Solo una está bien; las otras salen de <strong>errores típicos</strong>.</p><p><strong>Ejemplo:</strong> 2x + 3 = 11<br>a) x = 4 &nbsp; b) x = 7 &nbsp; c) x = 6</p><p>Bien hecho: 2x = 11 − 3, 2x = 8, <strong>x = 4</strong>. El 7 sale de pasar el 3 sin cambiarle el signo (2x = 11 + 3 = 14), y el 6, de pasar el 2 restando (x = 8 − 2) en vez de dividiendo.</p><p>Resuelve la ecuación en tu cuaderno antes de elegir.</p>`,
+      en: `<p>You will see an equation and three or four solutions. Only one is right; the others come from <strong>common mistakes</strong>.</p><p><strong>Example:</strong> 2x + 3 = 11<br>a) x = 4 &nbsp; b) x = 7 &nbsp; c) x = 6</p><p>Done right: 2x = 11 − 3, 2x = 8, <strong>x = 4</strong>. The 7 comes from moving the 3 without changing its sign (2x = 11 + 3 = 14), and the 6 from moving the 2 subtracting (x = 8 − 2) instead of dividing.</p><p>Solve the equation in your notebook before you choose.</p>`,
+    },
   },
   todo_bien: { es: 'Todo está bien', en: 'All correct' },
   todo_bien_es: { es: 'Está todo bien: cada línea es igual que la anterior.', en: 'Everything is right: each line is equal to the one before.' },
@@ -60,6 +68,8 @@ export const TX = {
   repite: { es: 'Es el mismo resultado equivocado.', en: 'That is the same wrong result.' },
   nombre_resultado: { es: 'Valor de x', en: 'Value of x' },
   en_blanco: { es: 'Escribe un número o una fracción', en: 'Write a number or a fraction' },
+  sale_del_error: { es: 'Esa solución sale de este error:', en: 'That solution comes from this mistake:' },
+  resuelta: { es: 'Bien resuelta:', en: 'Solved right:' },
 };
 
 // ─── «No lo sé»: la explicación de cada ejercicio ───────────────────────────────────────
@@ -122,4 +132,29 @@ export function explicaCorrige(item, ctx) {
     : '';
   const fin = `${tt({ es: 'La respuesta es', en: 'The answer is' })} ${cuenta(`<i>x</i> = ${htmlFraccion(resultadoBueno(item))}`)}.`;
   return `${regla}<br>${sinDosSignos(explicacion(item, ctx))}${sigue}<br>${fin}`;
+}
+
+// ─── Ejercicio 4: elige la solución (JL, 16-12-2026) ───────────────────────────────────────────────────────
+
+const solucionHtml = texto => aEcuacion(`x = ${texto}`).aHtml();
+export const enunciadoElige = (item, { tt, idioma }) =>
+  `<p class="instruccion">${tt(TX.instruccion.elige)}</p><p class="igualdad">${linea(item.lineas[0], idioma)}</p>`;
+export const opcionElige = o => cuenta(solucionHtml(o.texto));
+/** La resolución bien hecha, en una línea: «2x + 3 = 11 → 2x = 8 → x = 4». */
+const resolucion = (item, idioma) => item.lineas.filter(l => !l.t).map(l => linea(l, idioma)).join(' → ');
+
+/** El feedback del ejercicio 4: la solución, de qué error sale lo elegido (con su regla) y la resolución bien hecha. */
+export function explicacionElige(item, elegido, { tt, idioma }) {
+  const op = item.opciones.find(o => o.texto === elegido);
+  const error = op?.error ? `<br>${tt(TX.sale_del_error)} «${nombreError(op.error, tt)}».${reglaEnNegrita(tt(REGLAS[op.error]))}` : '<br>';
+  return `${cuenta(solucionHtml(item.solucion))}${error}${tt(TX.resuelta)} ${resolucion(item, idioma)}`;
+}
+
+/** «No lo sé» del ejercicio 4: cómo se despeja, la resolución con estos números y la respuesta. */
+export function explicaElige(item, { tt, idioma }) {
+  const regla = tt({
+    es: 'Deja la x sola paso a paso: lo que suma pasa restando, lo que resta pasa sumando y lo que multiplica pasa dividiendo.',
+    en: 'Get x alone step by step: what is added moves across subtracted, what is subtracted moves across added and what multiplies moves across dividing.',
+  });
+  return `${regla}<br>${resolucion(item, idioma)}<br>${tt({ es: 'La respuesta es', en: 'The answer is' })} ${cuenta(solucionHtml(item.solucion))}.`;
 }
