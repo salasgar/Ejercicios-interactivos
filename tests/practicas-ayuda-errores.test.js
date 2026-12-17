@@ -174,7 +174,9 @@ function columnaAColumna(item, idioma, h) {
       return;
     }
     assert.ok(t.includes(TX.la_linea_es[idioma]), 'dice que esa es la línea del error');
-    assert.ok(t.includes(`<span class="linea-mala">${html(c.lineas[c.falsa][idioma])}</span>`), 'cita la línea mala');
+    // La línea mala, con lo que está mal en rojo (JL, 17-12-2026): sin las marcas, la línea tal cual.
+    assert.ok(sinRojo(t).includes(`<span class="linea-mala">${html(c.lineas[c.falsa][idioma])}</span>`), 'cita la línea mala');
+    assert.ok(t.includes('<span class="linea-mala"><span class="trozo-mal">') || /<span class="linea-mala">[^]*?trozo-mal/.test(t), `algo en rojo: ${t}`);
     if (c.error === CUENTA) {
       // El fallo de cuenta (JL, 23-11): sin nombre ni regla rota; la cuenta bien hecha y la última línea correcta.
       assert.ok(t.includes(TX.fallo_cuenta[idioma]), 'dice que es un fallo de cuenta');

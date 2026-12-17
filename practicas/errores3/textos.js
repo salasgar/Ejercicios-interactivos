@@ -111,7 +111,9 @@ export function explicacionColumnas(item, { tt }) {
     if (!c.error) return `<p class="columna-explica">${cabeza} ${texto(tt(porque))}</p>`;
     // El fallo de cuenta no tiene nombre en el catálogo ni regla rota: solo la cuenta bien hecha (JL, 23-11).
     const que = c.error === CUENTA ? `${tt(TX.fallo_cuenta)}<br>` : `${frase(c.error, tt)}${regla(c.error, tt)}`;
-    return `<p class="columna-explica">${cabeza} ${tt(TX.la_linea_es)} <span class="linea-mala">= ${htmlEntero(c.lineas[c.falsa])}</span>`
+    // Lo que está mal de la línea mala, en rojo, como en el ej. 3 (JL, 17-12-2026: también en el «No lo sé»).
+    const mala = htmlTrozos(trozosMalos(c.lineas[c.falsa], corregida), texto);
+    return `<p class="columna-explica">${cabeza} ${tt(TX.la_linea_es)} <span class="linea-mala">= ${mala}</span>`
       + `<br>${que}${texto(tt(porque))}`
       + `<br>${tt(LO_CORRECTO)} <span class="linea-mala">= ${htmlEntero(corregida)}</span></p>`;
   }).join('');

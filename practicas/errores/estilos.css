@@ -18,3 +18,8 @@
 .nombres { grid-template-columns: 1fr; }
 .nombres .eleccion { text-align: left; }
 .instruccion--siguiente { margin-top: 1.1rem; }
+/* Árboles de factores dibujados (JL, 17-12-2026): el rótulo («Árbol 1:») a la izquierda y el árbol al lado. */
+.linea-arbol { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .3rem .8rem; }
+.arbol { max-width: 100%; height: auto; display: block; overflow: visible; }
+.arbol__ramas line { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.arbol__numeros text { fill: currentColor; font-size: 18px; text-anchor: middle; font-variant-numeric: tabular-nums; }

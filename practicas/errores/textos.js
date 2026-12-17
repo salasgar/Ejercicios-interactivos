@@ -22,7 +22,7 @@
 // Queda como propuesta en la terminada.
 
 import { esc } from '../_comun/textos.js';
-import { errorEnLinea, LO_CORRECTO, reglaEnNegrita } from '../_comun/procedimiento.js';
+import { errorEnLinea, LO_CORRECTO, reglaEnNegrita, trozosMalos, htmlTrozos } from '../_comun/procedimiento.js';
 import { factorizar, valorDe, textoFact, mcd, mcm, divisores, parejasDivisores, esPrimo, PRIMOS, sumaCifras, cifras } from '../_comun/aritmetica.js';
 
 // ─── Nombres de los errores (lista cerrada) ────────────────────────────────────
@@ -139,6 +139,60 @@ const expandir = n => factorizar(n).flatMap(([p, e]) => Array(e).fill(p));
 const hm = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
 const suma = ns => ns.join(' + ');
 
+// ─── Árboles de factores dibujados (JL, 17-12-2026: «se podrían dibujar los árboles realmente») ───
+//
+// Un árbol es un número suelto (una hoja) o { n, hijos: [árbol, árbol] }. La plantilla da la primera pareja; después
+// cada compuesto se parte por su menor primo (8 → 2 · 4 → 2 · 2), salvo en el árbol a medias de e-sin-terminar, que
+// se queda en la primera pareja. La línea conserva su texto ({ es, en }) para el registro y la traducción; `arbol`
+// solo dice cómo se pinta. Sin redondear los primos: en el árbol a medias delataría la respuesta.
+
+/** El árbol de n empezando por la pareja c · d; con `seguir` falso, solo esa pareja. */
+export function arbolDe(n, [c, d], seguir = true) {
+  const rama = x => {
+    if (!seguir || esPrimo(x)) return x;
+    const p = factorizar(x)[0][0];
+    return arbolDe(x, [p, x / p]);
+  };
+  return { n, hijos: [rama(c), rama(d)] };
+}
+/** Una línea que se dibuja como árbol: su texto, el árbol y, si lo lleva, un rótulo delante («Árbol 1:»). */
+const lineaArbol = (texto, arbol, rotulo) => ({ ...texto, arbol, ...(rotulo ? { rotulo } : {}) });
+
+const ANCHO = 46, ALTO = 50, LETRA = 18;
+/** El árbol en SVG: las hojas, una por columna; cada número, centrado sobre sus hijos; las ramas, rectas. */
+export function arbolSvg(arbol, etiqueta = '') {
+  let columna = 0, hondo = 0;
+  const nodos = [], ramas = [];
+  const colocar = (t, nivel) => {
+    hondo = Math.max(hondo, nivel);
+    if (typeof t === 'number') { const hoja = { v: t, x: columna++, y: nivel }; nodos.push(hoja); return hoja; }
+    const hijos = t.hijos.map(h => colocar(h, nivel + 1));
+    const nodo = { v: t.n, x: (hijos[0].x + hijos.at(-1).x) / 2, y: nivel };
+    for (const h of hijos) ramas.push([nodo, h]);
+    nodos.push(nodo);
+    return nodo;
+  };
+  colocar(arbol, 0);
+  const cx = x => (x + 0.5) * ANCHO, cy = y => y * ALTO + LETRA;   // cy: la línea base del número
+  const ancho = columna * ANCHO, alto = (hondo + 1) * ALTO - (ALTO - LETRA) + 6;
+  const lineas = ramas.map(([a, b]) => {
+    // De debajo del padre a encima del hijo, un poco recortada por los dos lados.
+    const x1 = cx(a.x), y1 = cy(a.y) + 7, x2 = cx(b.x), y2 = cy(b.y) - LETRA - 1;
+    const f = 0.12, dx = x2 - x1, dy = y2 - y1;
+    return `<line x1="${x1 + f * dx}" y1="${y1 + f * dy}" x2="${x2 - f * dx}" y2="${y2 - f * dy}"/>`;
+  }).join('');
+  const numeros = nodos.map(n => `<text x="${cx(n.x)}" y="${cy(n.y)}">${n.v}</text>`).join('');
+  return `<svg class="arbol" viewBox="0 0 ${ancho} ${alto}" width="${ancho}" height="${alto}" role="img" aria-label="${esc(etiqueta)}">`
+    + `<g class="arbol__ramas">${lineas}</g><g class="arbol__numeros">${numeros}</g></svg>`;
+}
+
+/** Una línea del procedimiento en HTML: el texto, o el árbol dibujado (con su rótulo delante, si lo lleva). */
+export function lineaHtml(linea, tt) {
+  if (!linea.arbol) return html(tt(linea));
+  const rotulo = linea.rotulo ? `<span class="arbol__rotulo">${esc(tt(linea.rotulo))}:</span>` : '';
+  return `<div class="linea-arbol">${rotulo}${arbolSvg(linea.arbol, tt(linea))}</div>`;
+}
+
 // Pares de números con todos los primos comunes y exponentes distintos, para que
 // «mayor exponente» y «menor exponente» den resultados distintos.
 const PARES_COMUNES = [[24, 36], [12, 18], [72, 48], [20, 50], [45, 75], [28, 98], [44, 242], [52, 338]];
@@ -248,7 +302,7 @@ export const PLANTILLAS = [
     error: { linea: 1, nombre: 'sinTerminar' },
     numeros: rng => { const [n, a, b] = rng.elegir([[60, 6, 10], [36, 4, 9], [72, 8, 9], [90, 9, 10], [100, 4, 25], [242, 2, 121], [286, 2, 143], [338, 2, 169], [363, 3, 121]]); return { n, a, b }; },
     lineas: ({ n, a, b }) => [
-      L(`${n} = ${a} · ${b}`, `${n} = ${a} · ${b}`),
+      lineaArbol(L(`${n} = ${a} · ${b}`, `${n} = ${a} · ${b}`), arbolDe(n, [a, b], false)),
       L(`Ya no puedo seguir: esa es la factorización en factores primos.`, `I cannot go on: that is the factorisation into prime factors.`),
     ],
     corregida: ({ n, a, b }) => {
@@ -397,8 +451,10 @@ export const PLANTILLAS = [
     error: null,
     numeros: rng => { const [n, a, b, c, d] = rng.elegir([[36, 4, 9, 6, 6], [60, 6, 10, 4, 15], [72, 8, 9, 6, 12], [90, 9, 10, 6, 15], [48, 6, 8, 4, 12]]); return { n, a, b, c, d }; },
     lineas: ({ n, a, b, c, d }) => [
-      L(`Árbol 1: ${n} = ${a} · ${b} = ${[...expandir(a), ...expandir(b)].join(' · ')}`, `Tree 1: ${n} = ${a} · ${b} = ${[...expandir(a), ...expandir(b)].join(' · ')}`),
-      L(`Árbol 2: ${n} = ${c} · ${d} = ${[...expandir(c), ...expandir(d)].join(' · ')}`, `Tree 2: ${n} = ${c} · ${d} = ${[...expandir(c), ...expandir(d)].join(' · ')}`),
+      lineaArbol(L(`Árbol 1: ${n} = ${a} · ${b} = ${[...expandir(a), ...expandir(b)].join(' · ')}`, `Tree 1: ${n} = ${a} · ${b} = ${[...expandir(a), ...expandir(b)].join(' · ')}`),
+        arbolDe(n, [a, b]), L('Árbol 1', 'Tree 1')),
+      lineaArbol(L(`Árbol 2: ${n} = ${c} · ${d} = ${[...expandir(c), ...expandir(d)].join(' · ')}`, `Tree 2: ${n} = ${c} · ${d} = ${[...expandir(c), ...expandir(d)].join(' · ')}`),
+        arbolDe(n, [c, d]), L('Árbol 2', 'Tree 2')),
       L(`Los dos dan ${n} = ${F(n)}.`, `Both give ${n} = ${F(n)}.`),
     ],
     porque: ({ n }) => L(
@@ -471,9 +527,10 @@ export const PLANTILLAS = [
     numeros: rng => ({ n: rng.elegir([242, 286, 338, 363]) }),
     lineas: ({ n }) => {
       const f = factorizar(n), p = f[0][0], m = n / p;
+      // Un solo árbol (JL, 17-12): n → p y m, y m → sus dos primos. El texto, los dos pasos.
+      const texto = `${n} = ${p} · ${m}; ${m} = ${expandir(m).join(' · ')}`;
       return [
-        L(`${n} = ${p} · ${m}`, `${n} = ${p} · ${m}`),
-        L(`${m} = ${expandir(m).join(' · ')}`, `${m} = ${expandir(m).join(' · ')}`),
+        lineaArbol(L(texto, texto), arbolDe(n, [p, m])),
         L(`${n} = ${F(n)}`, `${n} = ${F(n)}`),
       ];
     },
@@ -695,6 +752,7 @@ export const RUTAS = [
   {
     id: 'c-mcm-cruzado',
     error: { linea: 1, nombre: 'cruzado' },
+    malo: () => L('los primos comunes, con el menor exponente', 'the common primes, with the smallest exponent'),
     lineas: ({ a, b }) => [
       descompone(a, b),
       L(`Para el m.c.m. cojo los primos comunes, con el menor exponente: ${textoFact(mcdF(a, b))}`, `For the LCM I take the common primes, with the smallest exponent: ${textoFact(mcdF(a, b))}`),
@@ -761,6 +819,7 @@ export const RUTAS = [
   {
     id: 'c-3y9-tres-nueve',
     error: { linea: 2, nombre: 'tres9' },
+    malo: () => L('también es divisible entre 9', 'is divisible by 9 too'),
     lineas: ({ n }) => [
       sumaDeCifras(n),
       L(`${sumaCifras(n)} es divisible entre 3: ${n} es divisible entre 3.`, `${sumaCifras(n)} is divisible by 3: ${n} is divisible by 3.`),
@@ -773,6 +832,7 @@ export const RUTAS = [
   {
     id: 'c-3y9-ultima-cifra',
     error: { linea: 0, nombre: 'ultimaCifra3' },
+    malo: () => L('miro la última cifra', 'I look at the last digit'),
     // Solo si la última cifra da la respuesta equivocada (21, 24, 57…): con 33 o 30 acertaría por casualidad.
     vale: ({ n }) => (n % 10) % 3 !== 0,
     lineas: ({ n }) => [
@@ -926,12 +986,24 @@ const comillasIn = txt => txt.replace(/"([^"]+)"/g, '“$1”');
 /** La línea mala del ítem, en un <span>, sin número. */
 /** La línea mala del ítem en HTML, con lo que está mal en rojo (JL, 16-12-2026): el trozo `malo` de la plantilla o la línea entera. */
 export function lineaMalaHtml(item, tt) {
-  const texto = tt(item.lineas[item.error.linea]);
   const malo = PLANTILLA_POR_ID[item.plantilla].malo?.(item.params);
-  const trozo = malo ? tt(malo) : null;
+  return conTrozoMal(tt(item.lineas[item.error.linea]), malo ? tt(malo) : null);
+}
+/** El texto con `trozo` en rojo (su última aparición); sin trozo, o si no aparece, el texto entero en rojo. */
+function conTrozoMal(texto, trozo) {
   const i = trozo ? texto.lastIndexOf(trozo) : -1;
   if (i < 0) return `<span class="trozo-mal">${html(texto)}</span>`;
   return `${html(texto.slice(0, i))}<span class="trozo-mal">${html(trozo)}</span>${html(texto.slice(i + trozo.length))}`;
+}
+/**
+ * La línea mala de una columna del ej. 2, con lo que está mal en rojo (JL, 17-12-2026): el `malo` de la plantilla
+ * del banco; en el fallo de cuenta, lo que cambia frente a la última línea bien hecha; si no, la línea entera.
+ */
+function malaDeColumna(item, c, tt) {
+  const texto = tt(c.lineas[c.falsa]);
+  if (c.error === CUENTA) return htmlTrozos(trozosMalos(texto, tt(CUENTAS[c.ruta].ultima(item.params, c.cuenta.bien))), html);
+  const malo = rutaDe(c.ruta).malo?.(item.params);
+  return conTrozoMal(texto, malo ? tt(malo) : null);
 }
 const lineaMala = (item, tt) => `<span class="linea-mala">${lineaMalaHtml(item, tt)}</span>`;
 /** «Lo correcto es: …» con la cuenta bien hecha de la plantilla. */
@@ -1005,7 +1077,7 @@ export function explicacionColumnas(item, { tt }) {
       const txt = /^(Está bien|It is right)/.test(porque) ? html(porque) : `${tt(TX.esta_bien)} ${html(porque)}`;
       return `<p class="columna-explica">${cabeza} ${txt}</p>`;
     }
-    const mala = `<p class="columna-explica">${cabeza} ${tt(TX.la_linea_es)} <span class="linea-mala">${html(tt(c.lineas[c.falsa]))}</span>`;
+    const mala = `<p class="columna-explica">${cabeza} ${tt(TX.la_linea_es)} <span class="linea-mala">${malaDeColumna(item, c, tt)}</span>`;
     // El fallo de cuenta no tiene nombre en el catálogo ni regla rota: solo la cuenta bien hecha (JL, 23-11).
     if (c.error === CUENTA) {
       const correcta = tt(CUENTAS[c.ruta].ultima(item.params, c.cuenta.bien)).replace(/([^.])$/, '$1.');

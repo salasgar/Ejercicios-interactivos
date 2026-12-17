@@ -42,6 +42,9 @@ function comprobarCuerpo(item, html, idioma, que) {
 }
 const T_CORRECTA = { es: 'Lo correcto es:', en: 'The right way is:' };
 
+/** El HTML sin las marcas de rojo (JL, 17-12-2026): lo de dentro de cada <span class="trozo-mal"> queda tal cual. */
+const sinRojo = h => h.replace(/<span class="trozo-mal">(.*?)<\/span>/g, '$1');
+
 test('ej. 1 (columnas): cada columna dice si está bien o su línea mala, el error, la regla en negrita y lo correcto; al final, qué columnas', () => {
   for (const item of items(L.generarDonde, 1)) {
     for (const idioma of IDIOMAS) {
@@ -54,7 +57,8 @@ test('ej. 1 (columnas): cada columna dice si está bien o su línea mala, el err
       item.columnas.forEach((c, j) => {
         assert.ok(html.includes(`${idioma === 'es' ? 'Columna' : 'Column'} ${L.LETRAS[j]}.`), plano(html));
         if (!c.error) return;
-        assert.ok(html.includes(`= ${htmlEntero(c.lineas[c.falsa])}</span>`), `falta la línea mala de ${L.LETRAS[j]}`);
+        // Con lo que está mal en rojo (JL, 17-12-2026): sin las marcas, la línea tal cual.
+        assert.ok(sinRojo(html).includes(`= ${htmlEntero(c.lineas[c.falsa])}</span>`), `falta la línea mala de ${L.LETRAS[j]}`);
         // El fallo de cuenta no tiene regla rota: dice que es un fallo de cuenta (JL, 23-11).
         if (c.error === L.CUENTA) assert.ok(html.includes(X.TX.fallo_cuenta[idioma]), 'el fallo de cuenta');
         else assert.ok(html.includes(X.REGLAS[c.error][idioma].replace(/\^(\d+)/g, '<sup>$1</sup>')), 'la regla');

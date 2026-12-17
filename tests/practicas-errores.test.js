@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { crearRng } from '../practicas/_comun/rng.js';
 import { generarHay, generarColumnas, generarNombre, nombresExcluidos, FAMILIAS, FAMILIA_POR_ID, columnasPosibles, columnaDe, CUENTA } from '../practicas/errores/logica.js';
-import { PLANTILLAS, PLANTILLA_POR_ID, NOMBRES, CLAVES_NOMBRES, CONFUNDIBLES, RUTAS, rutaDe, CUENTAS, TX } from '../practicas/errores/textos.js';
+import { PLANTILLAS, PLANTILLA_POR_ID, NOMBRES, CLAVES_NOMBRES, CONFUNDIBLES, RUTAS, rutaDe, CUENTAS, TX, arbolSvg, lineaHtml } from '../practicas/errores/textos.js';
 import { CATALOGO } from '../practicas/_comun/catalogo.js';
 
 // ─── Definiciones independientes ─────────────────────────────────────────────
@@ -92,9 +92,11 @@ const VERIFICADORES = {
   'b-divisible-por': ({ n }, [l0, l1]) => [sumaBF(n) === nums(l0).at(-1), sumaBF(n) % 3 === 0 && n % 3 === 0],
   'b-criterio-3-no-9': ({ n }, [l0, l1, l2]) => [sumaBF(n) === nums(l0).at(-1),
     sumaBF(n) % 3 === 0 && sumaBF(n) % 9 !== 0, n % 3 === 0 && n % 9 !== 0],
-  'b-factores-11-13': ({ n }, [l0, l1, l2]) => {
-    const [t, p, m] = nums(l0), [mm, ...hojas] = nums(l1);
-    return [t === n && p * m === n, mm === m && hojas.reduce((x, y) => x * y, 1) === m && hojas.every(primoBF), valor(tras(l2, ' = ')) === n];
+  // Desde el 17-12 es un solo árbol: «242 = 2 · 121; 121 = 11 · 11» (el dibujo lo comprueba su propio test).
+  'b-factores-11-13': ({ n }, [l0, l1]) => {
+    const [t, p, m, mm, ...hojas] = nums(l0);
+    return [t === n && p * m === n && mm === m && hojas.reduce((x, y) => x * y, 1) === m && hojas.every(primoBF),
+      valor(tras(l1, ' = ')) === n];
   },
   'b-mcm-ok': ({ a, b }, [l0, l1, l2]) => {
     const [, x, fx, y, fy] = l0.match(/^(\d+) = (.+) y (\d+) = (.+)$/);
@@ -684,4 +686,59 @@ test('la interfaz ya no numera las líneas', () => {
     const t = readFileSync(new URL(`../practicas/errores/${f}`, import.meta.url), 'utf8');
     assert.doesNotMatch(t, /procedimiento__n|líneas numeradas|numbered lines/, f);
   }
+});
+
+// ─── Árboles dibujados (JL, 17-12-2026) ─────────────────────────────────────────
+
+/** Cada número del árbol es el producto de sus dos hijos; devuelve las hojas. */
+function hojasDe(t) {
+  if (typeof t === 'number') return [t];
+  const [a, b] = t.hijos, va = typeof a === 'number' ? a : a.n, vb = typeof b === 'number' ? b : b.n;
+  assert.equal(va * vb, t.n, JSON.stringify(t));
+  return [...hojasDe(a), ...hojasDe(b)];
+}
+
+test('árboles dibujados: cuadran con el texto de su línea; los terminados acaban en primos y el de e-sin-terminar no', () => {
+  const rng = crearRng(17);
+  const vistos = new Set();
+  for (let i = 0; i < 400; i++) {
+    for (const id of ['b-dos-arboles', 'b-factores-11-13', 'e-sin-terminar']) {
+      const p = PLANTILLA_POR_ID[id], params = p.numeros(rng);
+      const conArbol = p.lineas(params).filter(l => l.arbol);
+      assert.equal(conArbol.length, id === 'b-dos-arboles' ? 2 : 1, id);
+      for (const l of conArbol) {
+        vistos.add(id);
+        assert.equal(l.arbol.n, params.n);
+        const hojas = hojasDe(l.arbol);
+        assert.equal(hojas.reduce((x, y) => x * y, 1), params.n);
+        // El primer par del dibujo es el del texto («72 = 8 · 9 …»).
+        const [, x, y] = nums(l.es.replace(/^Árbol \d: /, ''));
+        const [h1, h2] = l.arbol.hijos.map(h => (typeof h === 'number' ? h : h.n));
+        assert.deepEqual([h1, h2], [x, y], l.es);
+        if (id === 'e-sin-terminar') assert.deepEqual(hojas, [params.a, params.b]);
+        else assert.ok(hojas.every(primoBF), `${id}: ${hojas}`);
+        // El SVG lleva todos los números y una rama por hijo.
+        const svg = arbolSvg(l.arbol, l.es);
+        assert.equal((svg.match(/<line /g) ?? []).length * 1, (svg.match(/<text /g) ?? []).length - 1);
+        assert.ok(lineaHtml(l, o => o.es).includes('<svg'));
+      }
+    }
+  }
+  assert.equal(vistos.size, 3);
+});
+
+test('el trozo `malo` (lo que sale en rojo) está en la línea mala, en los dos idiomas: ej. 1 y columnas del ej. 2', () => {
+  const rng = crearRng(23);
+  let vistos = 0;
+  for (let i = 0; i < 1500; i++) {
+    const it = generarHay(rng);
+    const malo = it.error && PLANTILLA_POR_ID[it.plantilla].malo?.(it.params);
+    if (malo) { vistos++; for (const idi of ['es', 'en']) assert.ok(it.lineas[it.error.linea][idi].includes(malo[idi]), `${it.plantilla} ${idi}`); }
+    const col = generarColumnas(rng);
+    for (const c of col.columnas) {
+      const m = c.error && c.error !== CUENTA && rutaDe(c.ruta).malo?.(col.params);
+      if (m) { vistos++; for (const idi of ['es', 'en']) assert.ok(c.lineas[c.falsa][idi].includes(m[idi]), `${c.ruta} ${idi}: ${c.lineas[c.falsa][idi]}`); }
+    }
+  }
+  assert.ok(vistos > 500);
 });

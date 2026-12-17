@@ -9,11 +9,12 @@ import { arrancar } from '../_comun/base.js';
 import { elecciones } from '../_comun/piezas.js';
 import { lista, columnasPulsables, columnasFijas } from '../_comun/procedimiento.js';
 import { esc } from '../_comun/textos.js';
-import { TX, NOMBRES, html, lineaMalaHtml, explicaItem, explicaHay, explicaNombre, explicacionColumnas, explicaColumnas } from './textos.js';
+import { TX, NOMBRES, html, lineaHtml, lineaMalaHtml, explicaItem, explicaHay, explicaNombre, explicacionColumnas, explicaColumnas } from './textos.js';
 import { generarHay, generarColumnas, generarNombre, claveItem, LETRAS } from './logica.js';
 
-/** El procedimiento sin números de línea (se confundían con los de la cuenta); la primera línea es el enunciado. */
-const procedimiento = (item, api) => lista(item.lineas.map(l => html(api.tt(l))));
+/** El procedimiento sin números de línea (se confundían con los de la cuenta); la primera línea es el enunciado.
+ *  Los árboles de factores, dibujados (JL, 17-12); en las columnas del ej. 2, que es estrecho, siguen en texto. */
+const procedimiento = (item, api) => lista(item.lineas.map(l => lineaHtml(l, api.tt)));
 
 const explicacion = explicaItem;   // el feedback al responder; el «No lo sé» lleva su tarjeta (explicaHay…)
 

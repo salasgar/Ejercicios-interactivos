@@ -784,6 +784,18 @@ const cuentaBuena = (item, tt) => {
   return html(lineas.join(' = '));
 };
 
+/**
+ * La línea mala de una columna con lo que está mal en rojo (JL, 17-12-2026, como en los ej. 1 y 4): se compara pieza
+ * a pieza con las líneas de las rutas buenas de la familia y, en el fallo de cuenta, con el resultado bueno. Si
+ * ninguna casa, la línea entera.
+ */
+function malaDeColumna(item, c, tt) {
+  const buenas = FAMILIA_POR_ID[item.plantilla].bien.flatMap(r => r.lineas(item.params))
+    .map(l => tt({ es: l, en: l.replace(/:/g, '÷') }));
+  if (c.cuenta) buenas.push(String(c.cuenta.bien));
+  return `= ${htmlTrozos(trozosMalos(tt(c.lineas[c.falsa]), buenas), html)}`;
+}
+
 /** Columna a columna: si está bien (y por qué) o dónde está el error, cuál es, la regla rota y lo correcto. */
 export function explicacionColumnas(item, { tt }) {
   return item.columnas.map((c, j) => {
@@ -792,11 +804,11 @@ export function explicacionColumnas(item, { tt }) {
     if (c.error === CUENTA) {
       const antes = tt(c.lineas[c.falsa - 1]), { bien, mal } = c.cuenta;
       const porque = tt({ es: `${antes} = ${bien}, no ${mal}.`, en: `${antes} = ${bien}, not ${mal}.` });
-      return `<p class="columna-explica">${cabeza} ${tt(TX.la_linea_es)} <span class="linea-mala">= ${html(tt(c.lineas[c.falsa]))}</span>`
+      return `<p class="columna-explica">${cabeza} ${tt(TX.la_linea_es)} <span class="linea-mala">${malaDeColumna(item, c, tt)}</span>`
         + `<br>${esc(tt(TX.fallo_cuenta))}<br>${html(porque)}`
         + `<br>${tt(LO_CORRECTO)} <span class="linea-mala">= ${bien}</span></p>`;
     }
-    return `<p class="columna-explica">${cabeza} ${tt(TX.la_linea_es)} <span class="linea-mala">= ${html(tt(c.lineas[c.falsa]))}</span>`
+    return `<p class="columna-explica">${cabeza} ${tt(TX.la_linea_es)} <span class="linea-mala">${malaDeColumna(item, c, tt)}</span>`
       + `<br>${esc(tt(NOMBRES[c.error]))}${reglaEnNegrita(html(tt(REGLAS[c.error])))}`
       + `${tt(LO_CORRECTO)} ${cuentaBuena(item, tt)}</p>`;
   }).join('');
