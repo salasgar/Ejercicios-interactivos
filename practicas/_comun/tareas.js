@@ -149,6 +149,8 @@ export const TAREAS = [
     id: 14,
     unidad: 1,
     titulo: { es: 'U1 · Semana 4 · Jerarquía de las operaciones y problemas', en: 'U1 · Week 4 · Order of operations and word problems' },
+    // JL, 17-12-2026: ['errores1', 3] («Nombra el error», ya en castellano) retirado de la app: «no me gusta, quítalo»
+    // (`ocultos` en el catálogo). Aquí se queda porque la tarea ya se mandó. El curso que viene, fuera de la lista.
     estrella: [['jerarquia', 3], ['expresion', 1], ['expresion', 2], ['expresion', 3], ['raiz', 3], ['errores1', 1]],
     elegir: [['parentesis', 4], ['errores1', 2], ['errores1', 3], ['errores1', 4], ['jerarquia', 4], ['exponente', 3], ['division', 3], ['redondeo', 3]],
     nElegir: 4,

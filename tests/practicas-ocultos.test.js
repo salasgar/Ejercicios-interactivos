@@ -8,10 +8,12 @@ import { CATALOGO, practicaPorSlug, ejercicioOculto, ejerciciosVisibles } from '
 import { TAREAS, tareaPorId, erroresTareas } from '../practicas/_comun/tareas.js';
 import { ejerciciosDeUnidad, ejerciciosDelFormulario, retosDeOtraUnidad } from '../practicas/profesor-tareas.js';
 
-test('ocultos: el 3 de «errores» está oculto y los demás no', () => {
+test('ocultos: el 3 de «errores» y el de «errores1» están ocultos, y los demás no', () => {
   assert.equal(ejercicioOculto('errores', 3), true);
   assert.equal(ejercicioOculto('errores', 1), false);
-  assert.equal(ejercicioOculto('errores1', 3), false);
+  // U1: el 3, «Nombra el error» (JL, 17-12-2026: «no me gusta, quítalo»); la tarea 14 lo lleva entre los de elegir.
+  assert.equal(ejercicioOculto('errores1', 3), true);
+  assert.deepEqual(ejerciciosVisibles(practicaPorSlug('errores1')), [1, 2, 4]);
   assert.deepEqual(ejerciciosVisibles(practicaPorSlug('errores')), [1, 2]);
   assert.deepEqual(ejerciciosVisibles(practicaPorSlug('venn')), [1, 2, 3, 4]);
   // U3: el 2, «¿Qué error es?» (JL, 16-12-2026); la tarea 19 del panel lo lleva como ★.

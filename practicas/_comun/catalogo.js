@@ -69,7 +69,7 @@ export const CATALOGO = [
   { id: 26, slug: 'dictado', ruta: 'dictado/', unidad: 1, nombre: { es: 'Dictado de números', en: 'Number dictation' }, nEjercicios: 3, disponible: true },
   { id: 27, slug: 'mental', ruta: 'mental/', unidad: 1, nombre: { es: 'Cálculo mental con estrategia', en: 'Mental maths strategies' }, nEjercicios: 2, disponible: true },
   { id: 28, slug: 'especiales', ruta: 'especiales/', unidad: 1, nombre: { es: 'Potencias especiales: ¿verdadero o falso?', en: 'Special powers: true or false?' }, nEjercicios: 2, disponible: true },
-  { id: 29, slug: 'errores1', ruta: 'errores1/', unidad: 1, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 4, disponible: true },
+  { id: 29, slug: 'errores1', ruta: 'errores1/', unidad: 1, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 4, ocultos: [3], disponible: true },
   { id: 30, slug: 'propiedades', ruta: 'propiedades/', unidad: 1, nombre: { es: 'Propiedades de las potencias (ampliación)', en: 'Laws of indices (extension)' }, nEjercicios: 3, disponible: true },
   { id: 32, slug: 'por-primos', ruta: 'por-primos/', unidad: 2, nombre: { es: 'Multiplica y divide por primos', en: 'Multiply and divide by primes' }, nEjercicios: 5, disponible: true },
   // El slug se queda (es la clave del progreso guardado y de las tareas); la carpeta y la URL, sin Pablo desde el 27-10.

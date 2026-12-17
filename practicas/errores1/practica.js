@@ -113,6 +113,8 @@ arrancar({
       enunciado: enunciadoLinea,
       explicacion: explicaLinea,
     },
+    // Oculto desde el 17-12-2026 (JL: «no me gusta, quítalo»): `ocultos: [3]` en el catálogo. Sigue aquí porque la
+    // tarea 14 lo lleva entre los de elegir.
     {
       nombre: TX.nombre.nombre,
       idioma: 'es', // JL, 16-12: en inglés les cuesta demasiado nombrar el error
