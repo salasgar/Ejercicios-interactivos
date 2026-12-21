@@ -92,9 +92,7 @@ export function construir(rng, tipo, op = {}) {
         r = movimiento({ tipo, vertices: original, dx, dy, mostrarAyuda: false, ancho: ANCHO, alto: ALTO });
         Object.assign(it, { dx, dy, clave: `traslacion|${id}|${orient}|${dx},${dy}` });
       } else {
-        const centro = rng.azar() < 0.5
-          ? original[rng.entero(0, original.length - 1)]
-          : [ox + rng.entero(-1, w + 1), oy + rng.entero(-1, h + 1)];
+        const centro = original[rng.entero(0, original.length - 1)];
         if (centro[0] < 0 || centro[0] > ANCHO || centro[1] < 0 || centro[1] > ALTO) return null;
         r = movimiento({ tipo, vertices: original, centro, angulo, sentido, mostrarAyuda: false, ancho: ANCHO, alto: ALTO });
         Object.assign(it, { centro, angulo, sentido, clave: `giro|${id}|${orient}|${claveGiro(angulo, sentido)}|${centro[0] - ox},${centro[1] - oy}` });

@@ -9,6 +9,7 @@
 .fila-campo { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: 0 0 .7rem; }
 .fila-campo input.campo-numero { margin: 0; }
 .fila-eje__unidad { min-width: 4.2rem; }
+.fila-eje__rotulo { min-width: 8rem; font-weight: 600; }
 .eleccion--dir { min-height: 44px; padding: .35rem .8rem; }
 .figuras-4 { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 0 0 .8rem; }
 .figura-opcion { position: relative; min-height: 44px; padding: .4rem; display: flex; flex-direction: column; align-items: center; gap: .2rem; }

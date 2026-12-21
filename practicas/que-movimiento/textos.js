@@ -5,6 +5,8 @@
 import { cuadricula, movimiento } from '../_comun/geometria.js';
 import { buenaGiro, caja } from './logica.js';
 
+const normalizarFigura = v => { const mx = Math.min(...v.map(p => p[0])), my = Math.min(...v.map(p => p[1])); return v.map(([x, y]) => [x - mx, y - my]); };
+
 const lista = items => `<ol class="pasos-ayuda">${items.map(l => `<li>${l}</li>`).join('')}</ol>`;
 const respuesta = (texto, idioma) => `${idioma === 'es' ? 'La respuesta es' : 'The answer is'}: ${texto}.`;
 const cuenta = c => `<span class="cuenta">${c}</span>`;
@@ -43,6 +45,8 @@ export const TX = {
     nombre: { es: 'Descríbelo', en: 'Describe it' },
     detalle: { es: 'Di cuántos cuadros se ha movido F, o cuánto ha girado', en: 'Say how many squares F has moved, or how far it has turned' },
     noLoSe: { es: 'No sé hacerlo', en: 'I don’t know how' },
+    rotuloX: { es: 'En horizontal:', en: 'Across:' },
+    rotuloY: { es: 'En vertical:', en: 'Up or down:' },
     campoX: { es: 'Cuadros en horizontal', en: 'Squares across' },
     campoY: { es: 'Cuadros en vertical', en: 'Squares up or down' },
     cuadros: { es: 'cuadros', en: 'squares' },
@@ -175,8 +179,8 @@ export function enunciadoElige(it, idioma) {
 
 export function explicaElige(it, idioma) {
   const es = idioma === 'es';
-  const [w, h] = caja(it.original);
-  const medida = es ? `F ocupa ${cuenta(`${w} de ancho · ${h} de alto`)}` : `F is ${cuenta(`${w} wide · ${h} high`)}`;
+  const [w, h] = caja(normalizarFigura(it.original));
+  const medida = es ? `F ocupa ${cuenta(`${w} cuadros de ancho y ${h} de alto`)}` : `F is ${cuenta(`${w} squares wide and ${h} high`)}`;
   const letra = LETRAS[it.buena];
   const quien = rol => it.candidatos.map((c, i) => (c.rol === rol ? LETRAS[i] : null)).find(Boolean);
   let regla;
@@ -186,18 +190,18 @@ export function explicaElige(it, idioma) {
   } else if (it.pedido === 'giro') {
     regla = it.kGiro === 2
       ? (es ? `En un giro la figura es la misma, pero girada. ${medida}; con media vuelta ocupa lo mismo y queda del revés.` : `In a rotation the shape is the same, but turned. ${medida}; after a half turn it takes up the same space and is upside down.`)
-      : (es ? `En un giro la figura es la misma, pero girada. ${medida}; con un cuarto de vuelta ocupa ${cuenta(`${h} de ancho · ${w} de alto`)}.` : `In a rotation the shape is the same, but turned. ${medida}; after a quarter turn it is ${cuenta(`${h} wide · ${w} high`)}.`);
+      : (es ? `En un giro la figura es la misma, pero girada. ${medida}; con un cuarto de vuelta ocupa ${cuenta(`${h} cuadros de ancho y ${w} de alto`)}.` : `In a rotation the shape is the same, but turned. ${medida}; after a quarter turn it is ${cuenta(`${h} squares wide and ${w} high`)}.`);
   } else {
     regla = es ? `En una simetría la figura se da la vuelta, como en un espejo: izquierda y derecha (o arriba y abajo) se cambian. ${medida} y la imagen también.`
       : `In a reflection the shape is flipped, like in a mirror: left and right (or up and down) change places. ${medida} and the image is too.`;
   }
   const otras = es
-    ? `${LETRAS[it.buena]} es ${nombreMov(it.pedido, 'es')}. ${['traslacion', 'giro', 'simetria'].filter(r => r !== it.pedido).map(r => `${quien(r)} es ${MOV[r].art.es}`).join(', ')}, y ${quien('otra')} no es igual que F (le falta o le sobra un cuadro).`
-    : `${LETRAS[it.buena]} is the ${nombreMov(it.pedido, 'en')}. ${['traslacion', 'giro', 'simetria'].filter(r => r !== it.pedido).map(r => `${quien(r)} is ${MOV[r].art.en}`).join(', ')}, and ${quien('otra')} is not the same as F (it has one square too many or too few).`;
+    ? `${LETRAS[it.buena]} es ${it.pedido === 'giro' ? 'el' : 'la'} ${nombreMov(it.pedido, 'es')}. ${['traslacion', 'giro', 'simetria'].filter(r => r !== it.pedido).map(r => `${quien(r)} es ${MOV[r].art.es}`).join(', ')}, y ${quien('otra')} no es igual que F (tiene un lado más largo o más corto).`
+    : `${LETRAS[it.buena]} is the ${nombreMov(it.pedido, 'en')}. ${['traslacion', 'giro', 'simetria'].filter(r => r !== it.pedido).map(r => `${quien(r)} is ${MOV[r].art.en}`).join(', ')}, and ${quien('otra')} is not the same as F (it has one side longer or shorter).`;
   return `${lista([regla, otras])}${respuesta(letra, idioma)}`;
 }
 
-const NO_IGUAL = { es: 'no es igual que F: tiene un cuadro de más o de menos', en: 'it is not the same as F: it has one square too many or too few' };
+const NO_IGUAL = { es: 'no es igual que F: tiene un lado más largo o más corto', en: 'it is not the same as F: one side is longer or shorter' };
 const POR_ROL = {
   traslacion: { es: 'mira hacia el mismo lado que F: es una traslación', en: 'it faces the same way as F: it is a translation' },
   giro: { es: 'está girada, no dada la vuelta: es un giro', en: 'it is turned, not flipped: it is a rotation' },
@@ -238,7 +242,7 @@ export function explicaDescribe(it, idioma) {
   }
   const buena = buenaGiro(it);
   const pasos = [
-    es ? 'Compara un lado de F con el mismo lado de F′, empezando en O.' : 'Compare a side of F with the same side of F′, starting at O.',
+    es ? 'Compara un lado de F que salga de O con el mismo lado de F′, que también sale de O.' : 'Compare a side of F that starts at O with the same side of F′, which also starts at O.',
     it.angulo === 180
       ? (es ? `Los dos lados quedan en la misma línea pero apuntando al contrario: es media vuelta, ${cuenta('180°')}, y da igual el sentido.` : `The two sides lie on the same line but point opposite ways: it is a half turn, ${cuenta('180°')}, and the direction does not matter.`)
       : (es ? `Los dos lados forman una esquina: es un cuarto de vuelta, ${cuenta(GIRO[`90-${it.sentido}`].es)}: va ${it.sentido === 'horario' ? 'como las agujas del reloj' : 'al revés que las agujas del reloj'}.`
@@ -305,14 +309,14 @@ export const INTRO = {
       <ul><li><strong>Traslación</strong>: F se desplaza y mira hacia el mismo lado.</li>
       <li><strong>Giro</strong>: F es la misma, pero girada.</li>
       <li><strong>Simetría</strong>: F está dada la vuelta, como en un espejo.</li></ul>
-      <p>Una de las cuatro no es igual que F: le falta o le sobra un cuadro. Esa no vale nunca.</p>
+      <p>Una de las cuatro no es igual que F: tiene un lado más largo o más corto. Esa no vale nunca.</p>
       ${EJ.simetria('es')}<p>Ejemplo: F′ es la imagen de F por una simetría: está dada la vuelta.</p>`,
     en: `<h2>How it works</h2>
       <p>Look at F and think what the transformation would do:</p>
       <ul><li><strong>Translation</strong>: F slides and faces the same way.</li>
       <li><strong>Rotation</strong>: F is the same, but turned.</li>
       <li><strong>Reflection</strong>: F is flipped, like in a mirror.</li></ul>
-      <p>One of the four is not the same as F: it has one square too many or too few. That one is never right.</p>
+      <p>One of the four is not the same as F: one side is longer or shorter. That one is never right.</p>
       ${EJ.simetria('en')}<p>Example: F′ is the image of F after a reflection: it is flipped.</p>`,
   },
   describe: {

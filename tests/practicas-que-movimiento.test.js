@@ -206,11 +206,18 @@ test('ningún caso reservado sale y ninguna clave pasa del 10 %', () => {
   }
 });
 
+test('el centro de todo giro es un vértice de F', () => {
+  for (const it of [...QUE, ...DESC].filter(i => i.tipo === 'giro')) {
+    assert.ok(it.original.some(([x, y]) => x === it.centro[0] && y === it.centro[1]));
+  }
+});
+
 test('un caso reservado (hoja o examen) no sale nunca', () => {
   assert.ok(Array.isArray(CASOS_HOJA) && HUELLAS_EXAMEN instanceof Set);
   const rng = crearRng(77);
   const probe = generarQue(rng);
   const huella = huellaDe(probe);
+  const antes = HUELLAS_EXAMEN.size;
   HUELLAS_EXAMEN.add(huella);
   try {
     assert.ok(esReservado(probe));
@@ -218,7 +225,7 @@ test('un caso reservado (hoja o examen) no sale nunca', () => {
     const r2 = crearRng(78);
     for (let i = 0; i < 300; i++) assert.notEqual(g(r2).clave, probe.clave);
   } finally { HUELLAS_EXAMEN.delete(huella); }
-  assert.equal(HUELLAS_EXAMEN.size, 0);
+  assert.equal(HUELLAS_EXAMEN.size, antes);
 });
 
 test('los textos: sin coordenadas, ×, ∠, trapezoid, 270°, NaN ni undefined, y todo giro de 90° dice su sentido', () => {

@@ -57,10 +57,14 @@ function montarElige(contenedor, item, api) {
 
 // ─── Ejercicio 3 ───────────────────────────────────────────────────────────────
 
-function filaEje(contenedor, api, nombre, sentidos, alCambiar) {
+function filaEje(contenedor, api, nombre, rotulo, sentidos, alCambiar) {
   const fila = document.createElement('div');
   fila.className = 'fila-campo fila-eje';
   contenedor.append(fila);
+  const rot = document.createElement('span');
+  rot.className = 'fila-eje__rotulo';
+  rot.textContent = api.tt(rotulo);
+  fila.append(rot);
   const campo = campoNumero(fila, { nombre: api.tt(nombre), cifras: 2, idioma: api.idioma });
   const unidad = document.createElement('span');
   unidad.className = 'fila-eje__unidad';
@@ -96,8 +100,8 @@ function montarTraslacion(contenedor, item, api) {
   boton.disabled = true;
   boton.textContent = api.t.comprobar;
   const actualizar = () => { boton.disabled = !(horizontal.listo() && vertical.listo()); };
-  const horizontal = filaEje(contenedor, api, TX.describe.campoX, ['derecha', 'izquierda'], actualizar);
-  const vertical = filaEje(contenedor, api, TX.describe.campoY, ['arriba', 'abajo'], actualizar);
+  const horizontal = filaEje(contenedor, api, TX.describe.campoX, TX.describe.rotuloX, ['derecha', 'izquierda'], actualizar);
+  const vertical = filaEje(contenedor, api, TX.describe.campoY, TX.describe.rotuloY, ['arriba', 'abajo'], actualizar);
   contenedor.append(boton);
   boton.addEventListener('click', () => {
     if (api.respondido() || boton.disabled) return;
