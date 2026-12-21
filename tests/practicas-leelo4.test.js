@@ -446,3 +446,21 @@ test('Todos los textos propios están en los dos idiomas y los ejercicios coinci
   }
   assert.ok(aFraccion(fraccion(1, 2)).equals(fraccion(2, 4)));
 });
+
+// Revisión de la app (línea F, 21-12-2026): «spends 2/4 of the money», «gives 6/10 of them». La fracción de un
+// enunciado sale irreducible, como en el resto de la unidad.
+test('¿Qué pide?: la fracción de la cantidad (dinero, pegatinas) es irreducible', () => {
+  const rng = crearRng(2114);
+  let vistos = 0;
+  for (let i = 0; i < 4000; i++) {
+    const it = generarQuePide(rng);
+    if (it.plantilla !== 'queda' && it.plantilla !== 'de') continue;
+    const m = it.notacion.match(/<span class="frac[^"]*"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/);
+    assert.ok(m, it.notacion);
+    const [a, b] = [Number(m[1]), Number(m[2])];
+    const g = (x, y) => (y ? g(y, x % y) : x);
+    assert.equal(g(a, b), 1, `${a}/${b}: ${it.notacion}`);
+    vistos++;
+  }
+  assert.ok(vistos > 200, `salen ${vistos}`);
+});

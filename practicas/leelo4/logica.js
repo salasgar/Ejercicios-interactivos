@@ -440,10 +440,13 @@ export const COTAS = {
   clase: { min: 12, max: 36 },          // alumnos de una clase
 };
 
-/** a/b con b de DEN_COMUNES, a de 1 a b-1, y una cantidad múltiplo de b dentro de la cota. */
+/**
+ * a/b irreducible con b de DEN_COMUNES y a de 1 a b-1, y una cantidad múltiplo de b dentro de la cota. Irreducible
+ * como en el resto de la unidad: nadie «gasta 2/4 del dinero» (revisión de la app, línea F, 21-12-2026).
+ */
 function fraccionDeCantidad(rng, { min, max }) {
   const b = rng.elegir(DEN_COMUNES.filter(x => x <= max / 2));
-  const a = rng.entero(1, b - 1);
+  const a = rng.elegir(Array.from({ length: b - 1 }, (_, i) => i + 1).filter(x => fraccion(x, b).esIrreducible()));
   const m = b * rng.entero(Math.ceil(min / b), Math.floor(max / b));
   return { f: fraccion(a, b), m };
 }
