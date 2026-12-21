@@ -22,8 +22,9 @@ export const TX = {
     },
     pregunta: { es: n => `Toca el número <strong>${fmt(n)}</strong> en la recta.`, en: n => `Tap the number <strong>${fmt(n)}</strong> on the number line.` },
     bien: {
-      es: (n, paso) => `${fmt(n)} está a ${Math.abs(n)} unidades a la ${lado(n, true)} del 0${paso > 1 ? ` (${marcas(Math.abs(n) / paso, true)}, de ${paso} en ${paso})` : ''}`,
-      en: (n, paso) => `${fmt(n)} is ${Math.abs(n)} units to the ${lado(n, false)} of 0${paso > 1 ? ` (${marcas(Math.abs(n) / paso, false)}, going up in ${paso}s)` : ''}`,
+      // «1 unidad», no «1 unidades» (revisión de la app, línea F, 21-12-2026).
+      es: (n, paso) => `${fmt(n)} está a ${Math.abs(n)} ${Math.abs(n) === 1 ? 'unidad' : 'unidades'} a la ${lado(n, true)} del 0${paso > 1 ? ` (${marcas(Math.abs(n) / paso, true)}, de ${paso} en ${paso})` : ''}`,
+      en: (n, paso) => `${fmt(n)} is ${Math.abs(n)} ${Math.abs(n) === 1 ? 'unit' : 'units'} to the ${lado(n, false)} of 0${paso > 1 ? ` (${marcas(Math.abs(n) / paso, false)}, going up in ${paso}s)` : ''}`,
     },
     simetrico: {
       es: (n, toque) => `Has tocado el ${fmt(toque)}, que es el simétrico: está al otro lado del 0. El ${fmt(n)} está a la ${lado(n, true)}`,

@@ -213,3 +213,12 @@ test('el «+5» solo se escribe en el ejercicio 5 (y en su introducción)', () =
     for (const i of ['es', 'en']) assert.ok(!/(^|\s)\+\d/.test(TX[x].introduccion[i].replace(/<[^>]+>/g, '')), `${x} ${i}`);
   }
 });
+
+// Revisión de la app (línea F, 21-12-2026): «1 is 1 units to the right of 0».
+test('ej. 1: «a 1 unidad» / «1 unit» en singular', () => {
+  for (const n of [1, -1]) {
+    assert.match(TX.ej1.bien.es(n, 1), /a 1 unidad a la/);
+    assert.match(TX.ej1.bien.en(n, 1), /is 1 unit to the/);
+  }
+  assert.match(TX.ej1.bien.es(-6, 2), /a 6 unidades a la/);
+});
