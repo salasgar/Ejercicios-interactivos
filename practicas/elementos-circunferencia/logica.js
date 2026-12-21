@@ -34,7 +34,6 @@ export function errorPor(verdad, creyo) {
 const grados = Math.PI / 180;
 const mod = a => ((a % 360) + 360) % 360;
 const cubo = (a, n) => Math.floor(mod(a) / (360 / n));
-const AMPLITUDES = Object.freeze([60, 70, 80, 90, 100, 110, 120]);
 const DISTANCIAS = Object.freeze([0.5, 0.6, 0.7]);
 
 // ─── Ejercicio 1: ¿Qué es lo resaltado? ────────────────────────────────────────
@@ -42,17 +41,10 @@ const DISTANCIAS = Object.freeze([0.5, 0.6, 0.7]);
 /** Las opciones: los cinco nombres en orden fijo, menos «cuerda» cuando lo resaltado es un diámetro. */
 export const opcionesQue = elemento => ELEMENTOS.filter(e => !(elemento === 'diametro' && e === 'cuerda'));
 
-/** Los ángulos con los que `circulo` dibuja el elemento de un ítem del ejercicio 1. */
-export function angulosQue(it) {
-  switch (it.elemento) {
-    case 'radio': return { radio: it.angulo };
-    case 'diametro': return { diametro: it.angulo };
-    case 'cuerda': return { cuerda: it.angulo };
-    case 'arco': return { arco: [it.angulo, it.angulo + it.amplitud] };
-    default: return {};
-  }
-}
-export const elementosQue = it => (it.elemento === 'centro' ? ['centro'] : ['centro', it.elemento]);
+/** Los ángulos con los que `circulo` dibuja el elemento resaltado y los finos de un ítem del ejercicio 1. */
+export const angulosQue = it => it.angulos;
+/** Primero los finos y al final el resaltado, para que quede encima. */
+export const elementosQue = it => ['centro', ...it.extras, ...(it.elemento === 'centro' ? [] : [it.elemento])];
 
 function cuboQue(it) {
   if (it.elemento === 'centro') return 'c';
@@ -63,14 +55,19 @@ function cuboQue(it) {
   return base;
 }
 export const casoQue = it => `${it.elemento}:${cuboQue(it)}`;
-export const claveQue = casoQue;
+export const claveQue = it => `${casoQue(it)}|${[...it.extras].sort().join(',')}`;
 
 export function generarQue(rng) {
   for (let i = 0; i < 500; i++) {
-    const elemento = rng.azar() < 0.06 ? 'centro' : rng.elegir(['radio', 'diametro', 'cuerda', 'arco']);
-    const it = { elemento, angulo: rng.entero(0, 359) };
-    if (elemento === 'arco') it.amplitud = rng.elegir(AMPLITUDES);
-    if (elemento === 'cuerda') it.distancia = rng.elegir(DISTANCIAS);
+    const elemento = rng.azar() < 0.06 ? 'centro' : rng.elegir(['radio', 'radio', 'diametro', 'diametro', 'cuerda', 'cuerda', 'cuerda', 'arco', 'arco', 'arco']);
+    const finos = rng.barajar(['radio', 'diametro', 'cuerda'].filter(e => e !== elemento));
+    const extras = finos.slice(0, rng.elegir([0, 1, 1, 2])).sort();
+    const distancia = rng.elegir(DISTANCIAS);
+    const angulos = repartirAngulos(rng, [...extras, ...(elemento === 'centro' ? [] : [elemento])], distancia);
+    const it = { elemento, extras, distancia, angulos };
+    if (elemento === 'arco') { it.angulo = angulos.arco[0]; it.amplitud = angulos.arco[1] - angulos.arco[0]; }
+    else if (elemento !== 'centro') it.angulo = angulos[elemento];
+    else it.angulo = 0;
     if (esReservado(1, casoQue(it))) continue;
     return { ...it, opciones: opcionesQue(elemento) };
   }
@@ -94,13 +91,13 @@ export const BANCO = Object.freeze([
   { id: 'borde-reloj', parte: 'borde', es: 'el borde de un reloj de pared', en: 'the edge of a wall clock' },
   { id: 'pulsera', parte: 'borde', es: 'una pulsera de hilo', en: 'a string bracelet' },
   { id: 'borde-tapadera', parte: 'borde', es: 'el borde de una tapadera redonda', en: 'the edge of a round lid' },
-  { id: 'valla-plaza', parte: 'borde', es: 'la valla que rodea una plaza redonda', en: 'the fence around a round square' },
+  { id: 'valla-rotonda', parte: 'borde', es: 'la valla que rodea una rotonda', en: 'the fence around a roundabout' },
   { id: 'borde-pizza', parte: 'borde', es: 'el borde de una pizza', en: 'the edge of a pizza' },
   { id: 'superficie-pizza', parte: 'superficie', es: 'la superficie de una pizza', en: 'the top of a pizza' },
   { id: 'tapa-tapadera', parte: 'superficie', es: 'lo que tapa una tapadera redonda', en: 'what a round lid covers' },
   { id: 'moneda-entera', parte: 'superficie', es: 'una moneda entera', en: 'a whole coin' },
   { id: 'posavasos', parte: 'superficie', es: 'un posavasos', en: 'a coaster' },
-  { id: 'suelo-plaza', parte: 'superficie', es: 'el suelo de una plaza redonda', en: 'the floor of a round square' },
+  { id: 'cesped-rotonda', parte: 'superficie', es: 'el césped de dentro de una rotonda', en: 'the grass inside a roundabout' },
   { id: 'dentro-aro', parte: 'superficie', es: 'el espacio de dentro de un aro', en: 'the space inside a hoop' },
   { id: 'pista-patinaje', parte: 'superficie', es: 'la pista de patinaje redonda', en: 'a round skating rink' },
   { id: 'esfera-reloj', parte: 'superficie', es: 'la esfera de un reloj de pared', en: 'the face of a wall clock' },
@@ -148,12 +145,11 @@ export function letrasDe(elementos) {
   let k = 1;
   return elementos.map(e => LETRAS.slice(k, (k += LETRAS_DE[e])));
 }
-/** El nombre del elemento en la figura: «OA», «BC», «DE»; el arco, con su palabra delante. */
-export function etiquetaDe(e, letras, idioma) {
-  const par = e === 'radio' || e === 'senuelo-interior' ? `O${letras[0]}` : letras.join('');
-  return e === 'arco' ? `${idioma === 'en' ? 'arc' : 'arco'} ${par}` : par;
+/** El nombre del elemento en la figura: solo sus letras («OA», «BC», «DE»); el arco se distingue por dibujarse grueso. */
+export function etiquetaDe(e, letras) {
+  return e === 'radio' || e === 'senuelo-interior' ? `O${letras[0]}` : letras.join('');
 }
-export const etiquetas = (it, idioma) => letrasDe(it.elementos).map((l, i) => etiquetaDe(it.elementos[i], l, idioma));
+export const etiquetas = it => letrasDe(it.elementos).map((l, i) => etiquetaDe(it.elementos[i], l));
 
 const dif = (a, b) => { const d = mod(a - b); return Math.min(d, 360 - d); };
 

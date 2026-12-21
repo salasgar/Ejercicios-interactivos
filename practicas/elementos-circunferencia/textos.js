@@ -58,22 +58,26 @@ export function figuraQue(it, idioma) {
 }
 export const enunciadoQue = (it, idioma) => `${figuraHtml(figuraQue(it, idioma))}<p class="instruccion instruccion--enunciado">${TX.que.instruccion[idioma]}</p>`;
 
+const ARTICULO = { centro: 'El', radio: 'El', diametro: 'El', cuerda: 'La', arco: 'El' };
+/** «El radio es un segmento…» / «The radius is a segment…»: la definición como frase entera, con mayúscula. */
+const frase = (e, idioma) => (idioma === 'es'
+  ? `${ARTICULO[e]} ${nombreDe(e, 'es')} es ${DEFINICION[e].es}${e === 'cuerda' ? ', sin pasar por el centro' : ''}.`
+  : `The ${nombreDe(e, 'en')} is ${DEFINICION[e].en}${e === 'cuerda' ? ', not through the centre' : ''}.`);
+
 export function explicaQue(it, idioma) {
   const es = idioma === 'es';
   const e = it.elemento;
   const pasos = [
     es ? `Fíjate en lo resaltado: ${e === 'arco' ? 'es un trozo de la circunferencia' : e === 'centro' ? 'es el punto del medio' : 'es un segmento'}.`
       : `Look at the highlighted part: ${e === 'arco' ? 'it is a piece of the circumference' : e === 'centro' ? 'it is the point in the middle' : 'it is a segment'}.`,
-    es ? `${nombreDe(e, 'es')}: ${DEFINICION[e].es}${e === 'cuerda' ? ', sin pasar por el centro' : ''}.`
-      : `${nombreDe(e, 'en')}: ${DEFINICION[e].en}${e === 'cuerda' ? ', not through the centre' : ''}.`,
+    frase(e, idioma),
   ];
   return `${figuraHtml(figuraQue(it, idioma))}${lista(pasos)}${respuesta(nombreDe(e, idioma), idioma)}`;
 }
 export function feedbackQue(it, elegido, idioma) {
   const es = idioma === 'es';
   const mal = nombreDe(elegido, idioma);
-  const motivo = es ? `${mal}: ${DEFINICION[elegido].es}${elegido === 'cuerda' ? ', sin pasar por el centro' : ''}. Lo resaltado no es eso.`
-    : `${mal}: ${DEFINICION[elegido].en}${elegido === 'cuerda' ? ', not through the centre' : ''}. The highlighted part is not that.`;
+  const motivo = `${frase(elegido, idioma)} ${es ? 'Lo resaltado no es eso.' : 'The highlighted part is not that.'}`;
   return `${es ? `Has elegido ${mal}. ` : `You picked ${mal}. `}${motivo} ${explicaQue(it, idioma)}`;
 }
 
@@ -117,8 +121,8 @@ export function figuraElige(it, idioma) {
   return circulo({ elementos: ['centro', ...it.elementos], letras: true, angulos: it.angulos, distanciaCuerda: it.distancia, idioma, alt: ALT3 }).svg;
 }
 export const enunciadoElige = (it, idioma) => `${figuraHtml(figuraElige(it, idioma))}<p class="instruccion instruccion--enunciado">${idioma === 'es'
-  ? `¿Cuál es ${it.pregunta === 'cuerda' ? 'una cuerda' : `un ${nombreDe(it.pregunta, 'es')}`}?`
-  : `Which one is ${art(it.pregunta, 'en')}?`}</p>`;
+  ? `¿Cuál de ellos es ${it.pregunta === 'cuerda' ? 'una cuerda' : `un ${nombreDe(it.pregunta, 'es')}`}?`
+  : `Which of them is ${art(it.pregunta, 'en')}?`}</p>`;
 
 export function explicaElige(it, idioma) {
   const es = idioma === 'es';

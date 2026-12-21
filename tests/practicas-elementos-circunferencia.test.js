@@ -106,7 +106,8 @@ test('elementos-circunferencia · variedad: ningún ítem en más del 10 % por c
 
 test('elementos-circunferencia · casos reservados: hoja y examen no salen nunca (con listas de prueba)', () => {
   assert.equal(CASOS_HOJA.length, 0);
-  assert.equal(HUELLAS_EXAMEN.size, 0);
+  assert.ok(HUELLAS_EXAMEN.size > 0);
+  assert.ok(items(ej1, 16).every(it => !L.esReservado(1, L.casoQue(it))));
   const its = items(ej2, 13);
   const caso = L.casoCual(its.find(i => i.tipo === 'frase'));
   CASOS_HOJA.push([2, caso]);
@@ -120,6 +121,23 @@ test('elementos-circunferencia · casos reservados: hoja y examen no salen nunca
     assert.ok(L.esReservado(1, 'radio:0'));
     assert.ok(items(ej1, 15).every(it => L.casoQue(it) !== 'radio:0'));
   } finally { HUELLAS_EXAMEN.delete(h); }
+});
+
+test('elementos-circunferencia · ej. 3: ninguna etiqueta lleva el nombre de lo que se pregunta', () => {
+  for (const it of items(ej3, 17)) for (const idioma of ['es', 'en']) {
+    for (const t of L.etiquetas(it, idioma)) assert.match(t, /^[A-Z]{2}$/, t);
+  }
+});
+
+test('elementos-circunferencia · ej. 1: los elementos finos no son el resaltado y la figura cambia', () => {
+  const its = items(ej1, 18);
+  for (const it of its) {
+    assert.ok(!it.extras.includes(it.elemento));
+    assert.ok(L.elementosQue(it).includes(it.elemento));
+    if (it.elemento !== 'centro') assert.equal(L.elementosQue(it).at(-1), it.elemento);
+  }
+  assert.ok(its.filter(i => i.extras.length > 0).length > N * 0.5);
+  assert.ok(its.filter(i => i.elemento === 'radio').length < N * 0.3);
 });
 
 test('elementos-circunferencia · errores con nombre', () => {
