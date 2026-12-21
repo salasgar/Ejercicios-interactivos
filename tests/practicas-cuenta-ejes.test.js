@@ -145,3 +145,23 @@ test('cuenta-ejes · textos sin signos prohibidos', () => {
     assert.doesNotMatch(html, /×|∠|trapezoid|NaN|undefined/);
   }
 });
+
+test('ejercicio 3: las figuras van con su artículo en el feedback y en la explicación (revisión de la app, 21-12)', () => {
+  // Antes: «Has marcado círculo, pero…», «Te has dejado triángulo isósceles», «scalene trapezium has no lines…».
+  const rng = crearRng(21);
+  const plano = h => h.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  let vistos = 0;
+  for (let i = 0; i < 1500; i++) {
+    const it = L.generarTres(rng);
+    if (it.tipo !== 'figuras') continue;
+    vistos++;
+    for (const idioma of ['es', 'en']) {
+      const art = idioma === 'es' ? 'el' : 'the';
+      const t = plano(X.feedbackTres(it, [0, 1, 2, 3], idioma) + ' ' + X.feedbackTres(it, [], idioma));
+      assert.doesNotMatch(t, /(Has marcado|Te has dejado|You marked|You missed) (?!el |the )/, `${idioma}: ${t.slice(0, 200)}`);
+      assert.doesNotMatch(plano(X.explicaTres(it, idioma)), /; (?!el |the )/, idioma);
+      assert.match(plano(X.explicaTres(it, idioma)), idioma === 'es' ? /coinciden\. El / : /match\. The /);
+    }
+  }
+  assert.ok(vistos > 300, `solo ${vistos} ítems de figuras`);
+});

@@ -173,7 +173,9 @@ export const tarjetaTres = (it, i, idioma) => dibujar(it.figuras[i], idioma, { g
 export const instruccionTres = (it, idioma) => TX.tres[it.tipo === 'letras' ? `${it.pregunta}_letras` : it.pregunta][idioma];
 export const enunciadoTres = (it, idioma) => `<p class="instruccion instruccion--enunciado">${instruccionTres(it, idioma)}</p>`;
 
-const refTres = (f, idioma) => (f.tipo === 'letra' ? f.le : nombreFig(f, idioma));
+// Las figuras, con su artículo («Has marcado el círculo», «the circle»); todos sus nombres son masculinos.
+const refTres = (f, idioma) => (f.tipo === 'letra' ? f.le : `${idioma === 'es' ? 'el' : 'the'} ${nombreFig(f, idioma)}`);
+const mayuscula = t => t.charAt(0).toUpperCase() + t.slice(1);
 /** Qué ejes tiene cada figura, en la frase que lleva la explicación (según la pregunta). */
 export function cortaEjes(f, pregunta, idioma) {
   const es = idioma === 'es';
@@ -194,7 +196,7 @@ export function explicaTres(it, idioma) {
   const cuadros = it.figuras.map((f, i) => `<div class="tarjeta tarjeta--explica">${dibujar(f, idioma, { giro: it.giros[i], ejes: buenas[i] })}</div>`).join('');
   const pasos = [
     es ? 'Imagina que doblas cada figura por una recta y miras si las dos partes coinciden.' : 'Imagine you fold each shape along a line and see if the two parts match.',
-    `${it.figuras.map(f => `${refTres(f, idioma)} ${cortaEjes(f, it.pregunta, idioma)}`).join('; ')}.`,
+    mayuscula(`${it.figuras.map(f => `${refTres(f, idioma)} ${cortaEjes(f, it.pregunta, idioma)}`).join('; ')}.`),
   ];
   const buenasNombres = it.figuras.filter((f, i) => buenas[i]).map(f => refTres(f, idioma));
   return `<div class="tarjetas tarjetas--explica">${cuadros}</div>${lista(pasos)}${respuesta(buenasNombres.join(es ? ', ' : ', '), idioma)}`;

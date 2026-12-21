@@ -61,7 +61,7 @@ test('cuenta-ejes · ej. 3: la explicación da las figuras buenas y dibuja las c
     const html = ej3.explicacion(it, textosDe(idioma));
     sana(html, `ej3 ${idioma}`);
     const buenas = L.buenasTres(it);
-    const nombres = it.figuras.filter((_, i) => buenas[i]).map(f => (f.tipo === 'letra' ? f.le : L.nombreFig(f, idioma)));
+    const nombres = it.figuras.filter((_, i) => buenas[i]).map(f => (f.tipo === 'letra' ? f.le : `${idioma === 'es' ? 'el' : 'the'} ${L.nombreFig(f, idioma)}`));
     assert.equal(plano(html).match(fin(idioma))[1], nombres.join(', '));
     assert.equal((html.match(/<svg/g) ?? []).length, 4);
     sana(X.feedbackTres(it, [0, 1, 2, 3].filter(i => !buenas[i] || i === 0), idioma), `fb3 ${idioma}`);
