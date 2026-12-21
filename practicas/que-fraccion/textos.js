@@ -123,12 +123,12 @@ export const TX = {
         en: (item, hechas) => `You shaded ${hechas}, the numerator. But the figure has ${item.partes} parts, not ${item.den}. `,
       },
       'sombrea-el-resto': {
-        es: (item, hechas) => `Has sombreado ${hechas}, que son las que sobran (${item.partes} − ${item.objetivo}). `,
+        es: (item, hechas) => `Has sombreado ${hechas}, que ${hechas === 1 ? 'es la que sobra' : 'son las que sobran'} (${item.partes} − ${item.objetivo}). `,
         en: (item, hechas) => `You shaded ${hechas}, the ones left over (${item.partes} − ${item.objetivo}). `,
       },
       'otra-cantidad': {
-        es: (item, hechas) => `Has sombreado ${hechas} partes y tocaban ${item.objetivo}. `,
-        en: (item, hechas) => `You shaded ${hechas} parts and you needed ${item.objetivo}. `,
+        es: (item, hechas) => `Has sombreado ${hechas} ${hechas === 1 ? 'parte' : 'partes'} y tocaban ${item.objetivo}. `,
+        en: (item, hechas) => `You shaded ${hechas} ${hechas === 1 ? 'part' : 'parts'} and you needed ${item.objetivo}. `,
       },
     },
   },
@@ -213,8 +213,9 @@ export const TX = {
     },
     por_que: {
       'lee-con-cardinales': {
-        es: (item, texto) => `«${texto}» lee también el ${item.den} como un número normal; el denominador se dice como ordinal. `,
-        en: (item, texto) => `“${texto}” says ${item.den} like an ordinary number; the denominator is said as an ordinal. `,
+        // En español el denominador no es un ordinal (medios, tercios, onceavos): explicaLee lo dice igual.
+        es: (item, texto) => `«${texto}» lee también el ${item.den} como un número normal; el denominador se dice ${item.idioma === 'en' ? 'como ordinal' : 'así: medios, tercios, cuartos…'}. `,
+        en: (item, texto) => `“${texto}” says ${item.den} like an ordinary number; the denominator is said ${item.idioma === 'en' ? 'as an ordinal' : 'like this: medios, tercios, cuartos…'}. `,
       },
       'terminos-al-reves': {
         es: (item, texto) => `Eso es otra fracción: ${h(item.den, item.num)}. En ${h(item.num, item.den)} el ${item.num} va arriba y el ${item.den} abajo. `,

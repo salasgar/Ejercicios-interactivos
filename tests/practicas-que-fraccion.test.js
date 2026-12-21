@@ -244,3 +244,26 @@ test('htmlFraccion de las opciones del ej. 3 sigue siendo una raya (no una barra
   assert.ok(html.includes('class="frac'));
   assert.ok(!html.includes('/'.concat('28')));
 });
+
+// Revisión de la app (línea F de la mejora, 21-12-2026): «1 partes», «1, que son las que sobran» y el
+// «se dice como ordinal» de una lectura en español (medios, tercios, onceavos no son ordinales).
+test('feedback: singular con una parte y, en español, el denominador no se llama ordinal', () => {
+  for (const it of lote(generarSombrea, 4721)) {
+    for (let h = 1; h <= it.partes; h++) {
+      const error = errorSombrea(it, h);
+      if (!error) continue;
+      for (const idioma of ['es', 'en']) {
+        const t = TX.ej2.por_que[error][idioma](it, h);
+        assert.ok(!/\b1 (partes|parts)\b|\b1, que son\b/.test(t), t);
+      }
+    }
+  }
+  for (const idioma of ['es', 'en']) {
+    for (const it of lote(generarLee, 4722, { idioma })) {
+      for (const ui of ['es', 'en']) {
+        const t = TX.ej4.por_que['lee-con-cardinales'][ui](it, 'x');
+        assert.equal(/ordinal/.test(t), it.idioma === 'en', t);
+      }
+    }
+  }
+});
