@@ -17,7 +17,7 @@ import {
 } from '../practicas/_comun/fracciones.js';
 import {
   geometriaFigura, parteEn, figurasPara, indicesSombreados, marcasRecta, conNumeroRecta, geometriaRecta,
-  marcaMasCercanaRecta, anchoEtiqueta, ANCHO,
+  marcaMasCercanaRecta, anchoEtiqueta, ANCHO, zonaToqueRecta,
 } from '../practicas/_comun/dibujo-fracciones.js';
 
 const N = 3000;
@@ -516,4 +516,20 @@ test('recta: marcas en los múltiplos de 1/d (también negativas), la más cerca
   assert.ok(geometriaRecta({ min: -1, max: 1, den: 4 }).coord('-3/4') < geometriaRecta({ min: -1, max: 1, den: 4 }).coord(0));
   assert.ok(marcaMasCercanaRecta(-50, { min: 0, max: 1, den: 4 }).mismaForma(f(0, 4)), 'fuera, la del extremo');
   assert.throws(() => marcasRecta({ min: 1, max: 1, den: 4 }));
+});
+
+// Revisión de la app (línea F, 21-12-2026): de 0 a 1 en medios, la zona de toque del 0 se salía de la tarjeta.
+test('recta: las zonas de toque no se salen del dibujo y siguen centradas en su marca por dentro', () => {
+  for (const [min, max] of [[0, 1], [0, 2], [-1, 1]]) {
+    for (let den = 2; den <= 12; den++) {
+      const geo = geometriaRecta({ min, max, den });
+      for (const m of marcasRecta({ min, max, den })) {
+        const x = geo.coord(m);
+        const z = zonaToqueRecta(x, geo.separacion);
+        assert.ok(z.x >= 0 && z.x + z.ancho <= ANCHO, `de ${min} a ${max} en ${den}: ${m}`);
+        assert.ok(z.x <= x && x <= z.x + z.ancho);
+        assert.ok(z.ancho >= Math.min(geo.separacion, 2 * x, 2 * (ANCHO - x)) - 1e-9);
+      }
+    }
+  }
 });

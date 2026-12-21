@@ -192,6 +192,16 @@ export function geometriaRecta(opciones) {
   };
 }
 
+/**
+ * La zona de toque de la marca en x: un hueco de ancho centrado en ella, recortado al dibujo. Sin
+ * recortar, con pocas marcas (de 0 a 1 en medios) la de los extremos se salía de la tarjeta hasta el
+ * borde de la pantalla, y se veía al marcarla (revisión de la app, línea F, 21-12-2026).
+ */
+export function zonaToqueRecta(x, separacion) {
+  const desde = Math.max(0, x - separacion / 2), hasta = Math.min(ANCHO, x + separacion / 2);
+  return { x: desde, ancho: hasta - desde };
+}
+
 /** La marca más cercana a una x del dibujo (k/den). */
 export function marcaMasCercanaRecta(x, opciones) {
   return geometriaRecta(opciones).fraccionEn(x);
@@ -322,8 +332,8 @@ export function crearRectaFracciones(contenedor, opciones) {
     el('line', { class: `fd-marca${entera ? ' fd-marca--entera' : ''}`, x1: x, x2: x, y1: Y_RECTA - (entera ? 10 : 6), y2: Y_RECTA + (entera ? 10 : 6) }, capaFondo);
     if (conNumeroRecta(f, opciones)) pintarEtiqueta(capaFondo, f, x, Y_RECTA + 14 + geo.filaDe(f) * (geo.altoEtiqueta + 3), geo.fuente);
     if (alTocar) {
-      const s = geo.separacion;
-      const toque = el('rect', { class: 'fd-toque', x: x - s / 2, y: Y_RECTA - 26, width: s, height: 52, rx: 4 }, capaToques);
+      const zona = zonaToqueRecta(x, geo.separacion);
+      const toque = el('rect', { class: 'fd-toque', x: zona.x, y: Y_RECTA - 26, width: zona.ancho, height: 52, rx: 4 }, capaToques);
       tocable(toque, f.esEntera() ? textoEntero(f) : `${f.num < 0 ? MENOS : ''}${Math.abs(f.num)}/${f.den}`, () => alTocar(f), () => bloqueada);
       toques.set(claveDe(f), toque);
     }
