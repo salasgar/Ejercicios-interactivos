@@ -44,8 +44,10 @@ test('fraccion-de · ejercicios 1 y 2: dividir, multiplicar y «La respuesta es 
       assert.ok(r.esEntera(), 'la cantidad es múltiplo del denominador');
       assert.equal(r.aEntero(), item.resultado);
       const unidad = item.ctx ? ` ${L.CONTEXTOS[item.ctx].unidad[idioma]}` : '';
+      // Con resultado 1, la unidad en singular: «1 trozo» (revisión de la app, línea F, 21-12-2026).
+      const unidadFin = item.resultado === 1 ? unidad.slice(0, -1) : unidad;
       const fin = idioma === 'es' ? 'La respuesta es' : 'The answer is';
-      assert.ok(html.includes(`${fin} ${cuenta(`${item.resultado}${unidad}`)}.`), `la respuesta: ${plano(html)}`);
+      assert.ok(html.includes(`${fin} ${cuenta(`${item.resultado}${unidadFin}`)}.`), `la respuesta: ${plano(html)}`);
       assert.ok(html.includes(`${item.total} : ${item.d} = ${item.total / item.d}`), 'primero se divide');
       if (item.n > 1) assert.ok(html.includes(`${item.total / item.d} · ${item.n} = ${item.resultado}`), 'después se multiplica');
       // Con contexto, lo que se pide lleva su unidad: «5/6 de 84 litros».
