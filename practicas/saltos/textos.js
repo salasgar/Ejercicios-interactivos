@@ -144,7 +144,9 @@ const ES = {
     resultado: 'Resultado',
     explica: (terminos, pareja) => {
       const p = positivosDe(terminos), n = negativosDe(terminos), sp = valorDe(p), sn = valorDe(n);
-      return `Positivos: ${c(`${textoDe(p)} = ${fmt(sp)}`)}. Negativos: ${c(`${textoDe(n)} = ${fmt(sn)}`)}. Juntos: ${c(`${textoDe([sp, sn])} = ${fmt(sp + sn)}`)}.${pareja ? ` Además, ${pareja} y −${pareja} son opuestos: suman 0 y se pueden tachar.` : ''}`;
+      // Con un solo término, solo el número («Positivos: 9», no «9 = 9»), como en la ayuda (revisión de la app, 21-12-2026).
+      const suma = (ts, v) => c(ts.length > 1 ? `${textoDe(ts)} = ${fmt(v)}` : fmt(v));
+      return `Positivos: ${suma(p, sp)}. Negativos: ${suma(n, sn)}. Juntos: ${c(`${textoDe([sp, sn])} = ${fmt(sp + sn)}`)}.${pareja ? ` Además, ${pareja} y −${pareja} son opuestos: suman 0 y se pueden tachar.` : ''}`;
     },
   },
   // ─── Ejercicio 5 ───
@@ -211,7 +213,9 @@ const EN = {
     resultado: 'Answer',
     explica: (terminos, pareja) => {
       const p = positivosDe(terminos), n = negativosDe(terminos), sp = valorDe(p), sn = valorDe(n);
-      return `Positives: ${c(`${textoDe(p)} = ${fmt(sp)}`)}. Negatives: ${c(`${textoDe(n)} = ${fmt(sn)}`)}. Together: ${c(`${textoDe([sp, sn])} = ${fmt(sp + sn)}`)}.${pareja ? ` Also, ${pareja} and −${pareja} are opposites: they make 0 and you can cross them out.` : ''}`;
+      // Con un solo término, solo el número («Positivos: 9», no «9 = 9»), como en la ayuda (revisión de la app, 21-12-2026).
+      const suma = (ts, v) => c(ts.length > 1 ? `${textoDe(ts)} = ${fmt(v)}` : fmt(v));
+      return `Positives: ${suma(p, sp)}. Negatives: ${suma(n, sn)}. Together: ${c(`${textoDe([sp, sn])} = ${fmt(sp + sn)}`)}.${pareja ? ` Also, ${pareja} and −${pareja} are opposites: they make 0 and you can cross them out.` : ''}`;
     },
   },
   problema: {

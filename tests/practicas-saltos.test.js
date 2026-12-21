@@ -239,3 +239,15 @@ test('las frases del problema no repiten los casos de Juan Luis de las hojas (el
   // porque tiene tres términos y los ítems llevan cuatro o cinco.
   assert.ok(generar(L.generarProblema).every(i => i.terminos.length >= 4));
 });
+
+// Revisión de la app (línea F, 21-12-2026): con un solo positivo, el feedback decía «Positivos: 9 = 9».
+test('ej. 4: con un solo positivo o negativo, el feedback no escribe «9 = 9»', () => {
+  for (const idioma of ['es', 'en']) {
+    const T = txt(idioma).agrupa;
+    const t = T.explica([-8, 9, -4, -3], null).replace(/<[^>]+>/g, '');
+    assert.doesNotMatch(t, /\b9 = 9\b/, t);
+    assert.match(t, /−8 − 4 − 3 = −15/, t);
+    const u = T.explica([-3, -8, -9, 3], 3).replace(/<[^>]+>/g, '');
+    assert.doesNotMatch(u, /\b3 = 3\b/, u);
+  }
+});
