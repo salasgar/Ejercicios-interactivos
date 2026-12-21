@@ -174,10 +174,29 @@ test('errores8 · la figura se dibuja y su texto alternativo no da la solución'
   }
 });
 
-test('errores8 · la reserva se consulta', () => {
-  assert.deepEqual(L.CASOS_HOJA, []);
-  assert.equal(L.HUELLAS_EXAMEN.size, 0);
+test('errores8 · la reserva de Pitágoras es por lo que se sabe y su contexto (opción A)', () => {
+  assert.equal(L.CASOS_HOJA.size, 2);
+  assert.ok(L.HUELLAS_EXAMEN.size >= 15);
   assert.equal(L.esReservado('rectangulo', { base: 12, altura: 8 }), false);
+  const rng = crearRng(5), vistos = { hoja: false, examen: false };
+  for (let i = 0; i < 40000; i++) for (const t of ['hipotenusa', 'cateto']) {
+    const caso = L.TIPOS[t].caso(L.TIPOS[t].params(rng)), hu = L.huellaPit(caso[1]);
+    assert.equal(L.esReservado(...caso), L.CASOS_HOJA.has(hu) || L.HUELLAS_EXAMEN.has(hu));
+    if (L.CASOS_HOJA.has(hu)) vistos.hoja = true;
+    if (L.HUELLAS_EXAMEN.has(hu)) vistos.examen = true;
+  }
+  assert.ok(vistos.hoja && vistos.examen, 'la reserva alcanza casos que la práctica sacaría');
+  const caso = { a: 3, b: 4, c: 5, incognita: 'c' };
+  assert.notEqual(L.huellaPit({ ...caso, ctx: 'escalera' }), L.huellaPit({ ...caso, ctx: 'cable-poste' }));
+});
+
+test('errores8 · con la reserva puesta ningún tipo de Pitágoras repite un caso más del 10 %', () => {
+  const rng = crearRng(99);
+  for (const t of ['hipotenusa', 'cateto']) {
+    const cuenta = new Map(), N_ = 20000;
+    for (let i = 0; i < N_; i++) { const p = L.conParams(L.TIPOS[t], rng), k = L.huellaPit(L.TIPOS[t].caso(p)[1]); cuenta.set(k, (cuenta.get(k) ?? 0) + 1); }
+    assert.ok(Math.max(...cuenta.values()) / N_ <= 0.1, `${t}: caso más repetido ${Math.max(...cuenta.values()) / N_}`);
+  }
 });
 
 test('errores8 · la base llama a generar(rng, sesion): con un objeto, el filtro usa el reloj y solo salen los tipos del paquete 1', () => {

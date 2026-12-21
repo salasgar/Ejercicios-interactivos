@@ -16,7 +16,7 @@
 
 import { cantidad, mismoValor, aTexto, numeroATexto, leerCantidad } from '../_comun/proporcion.js';
 import {
-  exacto, contexto, generarDatos, enunciado as enunciadoCtx, ERRORES_TIPICOS as E, huellaCaso,
+  exacto, contexto, generarDatos, enunciado as enunciadoCtx, ERRORES_TIPICOS as E, normalizarCaso, huella,
   trianguloAngulos, angulosQueSeCortan, rectangulo, trianguloBaseAltura, trianguloRectangulo, circulo,
 } from '../_comun/geometria.js';
 import { CASOS_HOJA, HUELLAS_EXAMEN } from './reserva.js';
@@ -55,8 +55,9 @@ export const aCantidad = x => cantidad(exacto(String(R2(x.v))), x.u);
 
 // ─── Casos que no se pueden repetir ────────────────────────────────────────────
 
-export const esReservado = (tipo, datos) => CASOS_HOJA.some(c => JSON.stringify(c) === JSON.stringify([tipo, datos]))
-  || HUELLAS_EXAMEN.has(huellaCaso(tipo, datos));
+/** Opción A de Juan Luis (16-12-2026): en Pitágoras el caso es lo que se sabe más su contexto (`datos.ctx`); la hoja 3 y el examen 3 solo van por huella. */
+export const huellaPit = ({ ctx, ...datos }) => huella(`${normalizarCaso('pitagoras', datos)}|ctx=${ctx}`);
+export const esReservado = (tipo, datos) => tipo === 'pitagoras' && (CASOS_HOJA.has(huellaPit(datos)) || HUELLAS_EXAMEN.has(huellaPit(datos)));
 
 // ─── Tipos y rutas ─────────────────────────────────────────────────────────────
 
@@ -384,7 +385,7 @@ const datosPit = p => {
 tipo({
   id: 'hipotenusa', peso: 3, clase: 'pitagoras',
   params(rng) { for (;;) { const p = paramsPit(rng, true); if (p) return p; } },
-  caso: p => ['pitagoras', { a: p.a, b: p.b, c: p.c, incognita: 'c' }],
+  caso: p => ['pitagoras', { a: p.a, b: p.b, c: p.c, incognita: 'c', ctx: p.ctx }],
   enunciado: (p, i) => enunciadoCtx(contexto(p.ctx), datosPit(p), i, p.k),
   figura: (p, idioma) => figuraPit(p, idioma, false),
   bien: p => V(p.c, p.u),
@@ -422,7 +423,7 @@ tipo({
 tipo({
   id: 'cateto', peso: 2, clase: 'pitagoras',
   params(rng) { for (;;) { const p = paramsPit(rng, false); if (p) return p; } },
-  caso: p => ['pitagoras', { a: p.s, b: p.o, c: p.c, incognita: 'a' }],
+  caso: p => ['pitagoras', { a: p.s, b: p.o, c: p.c, incognita: 'a', ctx: p.ctx }],
   enunciado: (p, i) => enunciadoCtx(contexto(p.ctx), datosPit(p), i, p.k),
   figura: (p, idioma) => figuraPit(p, idioma, true),
   bien: p => V(p.s, p.u),
@@ -519,7 +520,7 @@ const rutaOk = (tp, r, p, bien) => {
 };
 
 /** Números de un tipo que no son un caso reservado, con la figura que se puede dibujar y el resultado exacto. */
-function conParams(tp, rng) {
+export function conParams(tp, rng) {
   for (let k = 0; k < 800; k++) {
     const p = tp.params(rng);
     if (esReservado(...tp.caso(p))) continue;
