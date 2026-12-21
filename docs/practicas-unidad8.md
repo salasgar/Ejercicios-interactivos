@@ -23,7 +23,7 @@ Son trece mini-aplicaciones para 1.º ESO bilingüe sobre la unidad 8, **Geometr
   distractores, cada uno con `null` cuando no sirve), la huella FNV-1a del caso normalizado por valor y por figura, y
   **el banco de contextos con la cota del acta**. La API está en su cabecera y en la ENTREGA de la tarea 257.
 
-**Publicadas** (a 2026-12-16): ninguna. La tarea 271 revisó el paquete 1 (`clasifica-angulo`, `angulo-que-falta` y `leelo8`)
+**Publicadas** (a 2026-12-21): ninguna. La tarea 271 revisó el paquete 1 (`clasifica-angulo`, `angulo-que-falta` y `leelo8`)
 y reabrió las tres (`reparto-practicas-u2/hechos/reabiertas/258--…`, `259--…` y `270--…`; cerradas el 10-12, falta volver a
 revisarlas y publicarlas). La tarea 272 revisó el paquete 2 (`unidades-superficie` y `perimetro-o-area`) y reabrió las dos
 (`…/260--s-20261214T120024-95ef1add-revision.md` y `261--…`): sacaban casos del papel y les faltaba una lista de reserva que
@@ -35,7 +35,13 @@ La tarea 274 revisó el paquete 4 (`nombra-poligono` y `nombre-mas-preciso`) y r
 (`…/264--s-20261215T235652-92b712f4-revision.md` y `265--…`): «a octagon» y un feedback sin artículo en la primera; en la segunda,
 un feedback falso del romboide, formas del papel en las figuras (la lista de reserva ya está calculada en
 `hechos/notas/s-20261215T235652-92b712f4-cotejo-u8-paquete4.md`), el ejemplo de la introducción y «Paralelogramo» partido a 375 px.
-Las publica la siguiente publicación de la cadena (275-276) en cuanto cierren.
+La tarea 275 revisó el paquete 5 (`elementos-circunferencia` y `que-movimiento`) y reabrió las dos
+(`…/266--s-20261221T075248-a86a86ed-revision.md` y `267--…`): en la primera, el arco del ej. 3 se elige leyendo los botones, casos
+del examen 5 en el ej. 1, el radio y el diámetro por encima del 10 % y dos palabras partidas a 375 px; en la segunda, giros que no son
+alrededor de un vértice de F, medidas falsas y «·» de separador en la explicación del ej. 2 y «le falta o le sobra un cuadro» falso;
+las dos listas de reserva ya están calculadas en `hechos/notas/s-20261221T075248-a86a86ed-cotejo-u8-paquete5.md`.
+Las reabiertas del paquete 1 al 4 ya han cerrado (10, 14, 16 y 21-12), pero ninguna ficha de publicación las vuelve a revisar: falta
+la tarea corta de publicación de lo re-cerrado que proponen la 273, la 274 y la 275.
 
 ## 1. Qué ve el alumno
 
@@ -143,6 +149,20 @@ Lo aprendido en la revisión del paquete 4 (tarea 274, 2026-12-16):
 - **Una palabra larga en una rejilla de 2 × 2 a 375 px** («Paralelogramo», «Parallelogram») se parte a mitad de palabra por el
   `overflow-wrap: anywhere` de la base: la captura a 375 px de cada ejercicio es la que lo ve.
 
+Lo aprendido en la revisión del paquete 5 (tarea 275, 2026-12-21):
+
+- **En los movimientos, el caso es la pareja F y F′** normalizada a la vez (los ocho giros y simetrías de la cuadrícula y la
+  traslación): la misma figura con el mismo movimiento. Cuentan también las parejas de un friso cuando el papel pregunta qué
+  movimiento lleva un motivo a otro. Las claves de una práctica se pueden **recorrer todas** (no solo una muestra) si se repite su
+  fórmula y se comprueba contra miles de ítems reales. Método en la nota del cotejo del paquete 5.
+- **En la circunferencia, el radio, el diámetro y el centro no tienen dato libre** (son el contenido); la cuerda (su distancia al
+  centro) y el arco (su amplitud) sí.
+- **Una etiqueta no puede decir la respuesta**: «arco DE» entre «OA», «BC» y «FG» contesta «¿cuál es un arco?».
+- **`caja()` de una figura ya colocada** da su esquina, no su tamaño: las medidas de una explicación se sacan de la figura normalizada.
+- **El giro, alrededor de un vértice de la figura** (acta, punto i): con el centro dentro de F, F y F′ se montan y los rótulos se pisan.
+- **Las frases que dicen cómo es un distractor se comprueban con el barrido**: «le falta o le sobra un cuadro» era cierto en uno de
+  cada tres ítems.
+
 Tests: `tests/practicas-geometria.test.js` (la base de la unidad) y dos por práctica (lógica y «No lo sé»).
 
 ## 4. El contrato de una práctica
@@ -189,8 +209,8 @@ Una fila por práctica, en el orden de los paquetes de la portada. Los ejercicio
 | 108 | `pitagoras-figura` | 4: la hipotenusa, un cateto, la diagonal del rectángulo, mezclados | 3 | reabierta por la 273 (reserva de Pitágoras, pendiente de decisión; «10,000» en inglés; «tablero» fuera de la cota del acta) |
 | 109 | `nombra-poligono` | 3: ¿cómo se llama?, ¿cuántos lados tiene?, elige el polígono (de 3 a 10 lados; regulares, irregulares y cóncavos) | 4 | reabierta por la 274 («a octagon» en inglés; feedback del ej. 1 sin artículo); sin reserva (cotejo: 0 por la forma) |
 | 110 | `nombre-mas-preciso` | 4: por sus marcas, por sus propiedades, ¿verdadero o falso?, ¿qué nombres le valen? | 4 | reabierta por la 274 (feedback falso del romboide; formas del papel, con la reserva calculada; ejemplo de la introducción; «Paralelogramo» partido a 375 px) |
-| 111 | `elementos-circunferencia` | 3 | 5 | lista (266); la revisa la 275 |
-| 112 | `que-movimiento` | 3 | 5 | lista (267); la revisa la 275 |
+| 111 | `elementos-circunferencia` | 3: ¿qué es lo resaltado?, ¿circunferencia o círculo?, elige en la figura | 5 | reabierta por la 275 (el arco del ej. 3 se elige por el botón; casos del examen 5, con la reserva calculada; radio y diámetro por encima del 10 %; dos palabras partidas a 375 px; «round square») |
+| 112 | `que-movimiento` | 3: ¿qué movimiento es?, elige la imagen, descríbelo | 5 | reabierta por la 275 (giros fuera de un vértice; medidas falsas y «·» en el ej. 2; «un cuadro» falso; casos del final B, con la reserva calculada; campos del 3a sin rótulo) |
 | 113 | `cuenta-ejes` | 3 | 6 | lista (268); la revisa la 276 |
 | 114 | `errores8` | 3: ¿dónde está el error? (en columnas), ¿qué error es?, corrígelo | toda la unidad (se publica con el 3) | reabierta por la 273 (no filtra por fecha en la app; figura de Pitágoras contra el enunciado; reserva) |
 | 115 | `leelo8` | 4: la palabra, léelo, la consigna, completa | toda la unidad | reabierta por la 271 (inclusiones en «La palabra», casos del papel en «Completa») |
