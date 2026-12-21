@@ -108,6 +108,13 @@ Las 2 prácticas con `disponible: true` (o reabiertas, con su fichero), `npm tes
 - (U7, tarea 227, 26-11) Tres sesiones para cerrarla. **Cada barrido que termine, a su reabierta en el mismo paso**, y un latido que diga qué falta por recoger. El `base.js` de la copia de /tmp necesita la línea `globalThis.__item = actual.item` para el script de clics.
 - (U7, tarea 227) La notación se lee también en las introducciones y en el paso a paso: el barrido de textos no buscaba «÷» y se escapó; con la captura a 375 px salió a la primera. **Aquí la captura a 375 px es obligatoria en cada ejercicio: es la única forma de ver la figura.**
 - (U6, del 14 al 16-11; historia) Se escribe, se comitea con rutas explícitas y se empuja **desde este árbol** (`CLAUDE.md` de la raíz); si `git status -sb` dice «ahead N, behind M», se realinea como dice allí antes de empezar.
+- (U8, tarea 275, 21-12) **Dos scripts de clics a la vez con el mismo `--remote-debugging-port`** comparten un solo Chrome y mezclan
+  las páginas: una pasada cada vez, o un puerto por script. Un `Promise.race` con temporizador por cada orden de CDP no debe anotar el
+  aviso si la orden ya respondió (salen cientos de «TIEMPO» falsos). `captureBeyondViewport` colgó una pasada a 1200 px: mejor agrandar
+  la ventana a la altura de la página y capturar.
+- (U8, tarea 275) **Las claves de una práctica se pueden recorrer enteras** repitiendo la fórmula de su generador (comprobada contra
+  los ítems reales): así se sabe que un caso del papel es imposible, no solo que no salió en 20 000. Y las etiquetas de los botones
+  también se leen: «arco DE» entre «OA» y «BC» da la respuesta.
 
 ## Prohibido (propio de esta tarea)
 
