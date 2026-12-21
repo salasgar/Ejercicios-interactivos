@@ -336,7 +336,9 @@ export const ESCENARIOS = {
   parte: {
     clase: { min: 12, max: 36, paso: 1, unidad: { es: 'alumnos', en: 'students' } },
     libro: { min: 100, max: 600, paso: 1, unidad: { es: 'páginas', en: 'pages' } },
-    ahorro: { min: 100, max: 2000, paso: 10, unidad: { es: 'euros', en: 'euros' } },
+    // El dato es lo que ha gastado Marcos: con el mismo tope que las compras de `queda` y `dos` (sin él, la
+    // mitad de los ítems gastaban más de 250 €, hasta 1000 €; revisión de la app, línea F, 21-12-2026).
+    ahorro: { min: 100, max: 2000, paso: 10, gastoMax: 250, unidad: { es: 'euros', en: 'euros' } },
   },
   restante: {
     deposito: { min: 20, max: 90, paso: 1, unidad: { es: 'litros', en: 'litres' } },
@@ -438,7 +440,7 @@ function problemaTotal(rng, variante) {
   const n = numeradorIrreducible(rng, d);
   const f = fraccion(n, d);
   const dato = variante === 'parte' ? n * k : (d - n) * k;
-  if (dato < 2) return null;
+  if (dato < 2 || (cfg.gastoMax && dato > cfg.gastoMax)) return null;
   // Se pregunta por el total: toda opción de cantidad está dentro de la cota del escenario y
   // es mayor que el dato (el total es siempre mayor que cualquiera de sus partes).
   const valida = o => o.v >= cfg.min && o.v <= cfg.max && o.v > dato && Number.isInteger(o.v);

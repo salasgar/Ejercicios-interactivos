@@ -17,7 +17,7 @@ import {
 } from '../practicas/fraccion-de/logica.js';
 import {
   TX, FRASES, GRUPOS_TX, PROBLEMAS, enunciadoContexto, enunciadoParte, enunciadoProblema,
-  solucionProblema, explicaOpcion,
+  solucionProblema, explicaOpcion, explicaCalculo,
 } from '../practicas/fraccion-de/textos.js';
 
 const N = 3000;
@@ -712,4 +712,36 @@ test('la práctica declara cinco ejercicios (el 5, al final) y el catálogo lo s
   assert.equal(TX.resto.nombre.en, 'A fraction of what is left');
   for (const campo of ['nombre', 'detalle', 'introduccion']) assert.ok(typeof TX.resto[campo].es === 'string' && typeof TX.resto[campo].en === 'string');
   assert.equal(typeof explicaResto, 'function');
+});
+
+// Revisión de la app (línea F, 21-12-2026): con resultado 1, la ayuda del ej. 2 decía «1 trozos», «1 litros».
+test('ej. 2: la ayuda pone la unidad en singular cuando el resultado es 1', () => {
+  const rng = crearRng(2112);
+  let unos = 0;
+  for (let i = 0; i < 20000; i++) {
+    const item = generarContexto(rng);
+    for (const idioma of ['es', 'en']) {
+      const t = explicaCalculo(item, idioma).replace(/<[^>]+>/g, '');
+      const u = CONTEXTOS[item.ctx].unidad[idioma];
+      if (item.resultado === 1) {
+        unos++;
+        assert.ok(!t.includes(`1 ${u}`) && t.includes(`1 ${u.slice(0, -1)}`), t);
+      }
+    }
+  }
+  assert.ok(unos > 0, 'salen ítems con resultado 1');
+});
+
+// Revisión de la app (línea F, 21-12-2026): en `parte`, lo que ha gastado Marcos llegaba a 1000 €.
+test('ej. 4, parte de los ahorros: lo gastado (el dato) no pasa del tope de las compras', () => {
+  const rng = crearRng(2113);
+  assert.ok(ESCENARIOS.parte.ahorro.gastoMax <= 250);
+  let vistos = 0;
+  for (let i = 0; i < 20000; i++) {
+    const it = generarProblema(rng);
+    if (it.variante !== 'parte' || it.esc !== 'ahorro') continue;
+    vistos++;
+    assert.ok(it.dato <= ESCENARIOS.parte.ahorro.gastoMax, JSON.stringify(it));
+  }
+  assert.ok(vistos > 100, `salen ${vistos}`);
 });

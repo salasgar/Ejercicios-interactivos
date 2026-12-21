@@ -29,7 +29,8 @@ export const FRASES = {
     en: { texto: (T, F) => `A car tank (depósito) holds ${T} litres. It is ${F} full.`, pregunta: () => 'How many litres are in the tank?' },
   },
   garrafa: {
-    es: { texto: (T, F) => `Una garrafa tiene ${T} litros de agua y se han usado ${F} de esa agua.`, pregunta: () => '¿Cuántos litros se han usado?' },
+    // «Hemos usado», no «se han usado»: con 1/4 se leía «se han usado un cuarto» (revisión de la app, 21-12-2026).
+    es: { texto: (T, F) => `Una garrafa tiene ${T} litros de agua y hemos usado ${F} de esa agua.`, pregunta: () => '¿Cuántos litros hemos usado?' },
     en: { texto: (T, F) => `A large water container (garrafa) has ${T} litres of water and ${F} of the water has been used.`, pregunta: () => 'How many litres have been used?' },
   },
   botella: {
@@ -206,7 +207,9 @@ export function solucionProblema(item, idioma) {
   const parte = item.variante === 'parte' ? F1 : fr(x.d - x.n, x.d);
   const previo = item.variante === 'parte'
     ? ''
-    : (es ? `Si he hecho ${F1}, falta ${parte}. ` : `If I have done ${F1}, ${parte} is missing. `);
+    // Sin persona ni verbo: «Si he hecho» no casaba con la clase que entrega un trabajo, y «falta tres octavos»
+    // no concuerda (revisión de la app, línea F, 21-12-2026).
+    : (es ? `Hecho: ${F1}; falta: ${parte}. ` : `Done: ${F1}; missing: ${parte}. `);
   const divide = x.m === 1 ? '' : (es ? `${x.dato} : ${x.m} = ${x.k}, que es ${unidad}. ` : `${x.dato} : ${x.m} = ${x.k}, which is ${unidad}. `);
   return es
     ? `${previo}${parte} son ${x.dato}. ${divide}El total: ${x.k} · ${x.d} = ${cuenta(x.T)}.`
@@ -234,7 +237,9 @@ export function explicaCalculo(item, idioma) {
       ? `Multiplica por el numerador: ${cuenta(`${una} · ${item.n} = ${item.resultado}`)}. Son las ${item.n} partes que te piden.`
       : `Multiply by the numerator: ${cuenta(`${una} · ${item.n} = ${item.resultado}`)}. Those are the ${item.n} parts you need.`);
   }
-  const fin = es ? `La respuesta es ${cuenta(`${item.resultado}${unidad}`)}.` : `The answer is ${cuenta(`${item.resultado}${unidad}`)}.`;
+  // «1 trozo», no «1 trozos» (revisión de la app, línea F, 21-12-2026: 1/3 de una pizza de 3 trozos).
+  const conUnidad = `${item.resultado}${singular(unidad, item.resultado)}`;
+  const fin = es ? `La respuesta es ${cuenta(conUnidad)}.` : `The answer is ${cuenta(conUnidad)}.`;
   const consejo = item.n > 1
     ? (es ? ' Consejo: divide siempre primero; así los números son más pequeños.' : ' Tip: always divide first; the numbers are smaller that way.')
     : (es ? ' Con un 1 arriba, basta con dividir.' : ' With a 1 on top, you only have to divide.');
