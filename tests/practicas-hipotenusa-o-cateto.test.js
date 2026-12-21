@@ -132,22 +132,22 @@ test('hipotenusa-o-cateto · variedad: ningún ítem pasa del 10 %', () => {
   }
 });
 
-test('hipotenusa-o-cateto · casos reservados: ni la hoja ni el examen salen', () => {
-  const quedan = CASOS_HOJA.length;
-  CASOS_HOJA.push([30, 40, 50], [50, 120, 130]);
-  try {
-    assert.ok(L.esReservado([30, 40, 50]) && L.esReservado([40, 30, 50]) && L.esReservado([50, 120, 130]));
-    assert.ok(!L.esReservado([60, 80, 100]));
-    for (const def of [ej2, ej3]) for (const it of items(def, 10, 800)) {
-      const t = it.t ? [it.t.a, it.t.b, it.t.c] : null;
-      if (t) assert.ok(!L.esReservado(t));
+test('hipotenusa-o-cateto · casos reservados por lo que se sabe y su contexto (opción A): ni la hoja ni el examen salen', () => {
+  assert.equal(CASOS_HOJA.size, 7);
+  assert.ok(HUELLAS_EXAMEN.size >= 20);
+  const tri = L.huellaDe([28, 96, 100], 'triangulo', 2);
+  assert.ok(CASOS_HOJA.has(tri) && L.esReservado([96, 28, 100], 'triangulo', 2));
+  assert.ok(!L.esReservado([28, 96, 100], 'rampa', 2) && !L.esReservado([28, 96, 100], 'triangulo', 0));
+  assert.notEqual(L.huellaDe([14, 48, 50], 'cometa', 1), L.huellaDe([14, 48, 50], 'cable-poste', 1));
+  assert.ok(L.esReservado([140, 480, 500], 'cometa', 1) && !L.esReservado([140, 480, 500], 'escalera', 1));
+  for (const def of [ej1, ej2, ej3]) for (const it of items(def, 10, 800)) {
+    const t = it.t?.a !== undefined ? [it.t.a, it.t.b, it.t.c] : it.t;
+    if (def === ej1 && it.tipo === 'rect') assert.ok(!L.esReservado(it.t, 'triangulo', null));
+    if (def === ej2) assert.ok(!L.esReservado(t, 'triangulo', it.pregunta === 'c' ? 2 : 0));
+    if (def === ej3) {
+      const ctx = L.ctxPlantea(it), hip = ctx.roles.c, cat = ctx.roles.catetos ?? [ctx.roles.menor, ctx.roles.mayor];
+      assert.ok(!L.esReservado([it.d[cat[0]], it.d[cat[1]], it.d[hip]], ctx.id, it.pregunta === hip ? 2 : cat.indexOf(it.pregunta)));
     }
-    for (const it of items(ej1, 11, 800)) if (it.tipo === 'rect') assert.ok(!L.esReservado(it.t));
-    HUELLAS_EXAMEN.add(L.huellaDe([60, 80, 100]));
-    assert.ok(L.esReservado([80, 60, 100]));
-  } finally {
-    CASOS_HOJA.length = quedan;
-    HUELLAS_EXAMEN.clear();
   }
 });
 

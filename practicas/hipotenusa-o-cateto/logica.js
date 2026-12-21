@@ -7,7 +7,7 @@
 
 import {
   TERNAS, contexto, dentroDeCota, generarDatos, trianguloLados, trianguloRectangulo, planteamientoPitagoras,
-  ERRORES_TIPICOS, huellaCaso,
+  ERRORES_TIPICOS, normalizarCaso, huella,
 } from '../_comun/geometria.js';
 import { fraccion } from '../_comun/fracciones.js';
 import { cantidad } from '../_comun/proporcion.js';
@@ -17,17 +17,25 @@ const dec = f => { const t = (f.num * 10) / f.den; if (!Number.isInteger(t)) thr
 export const deDec = t => fraccion(t, 10).simplificar();
 const cuad = t => t * t;
 
-// ─── Casos reservados (la hoja y el examen del paquete 3) ──────────────────────
+// ─── Casos reservados (la hoja 3, el examen 3 y el final A) ────────────────────
 
-/** `t` = [cateto, cateto, hipotenusa] en décimas, en cualquier orden de catetos. */
-export const huellaDe = t => huellaCaso('pitagoras', { a: deDec(t[0]), b: deDec(t[1]), c: deDec(t[2]) });
-export const esReservado = t => {
-  const [a, b, c] = [Math.min(t[0], t[1]), Math.max(t[0], t[1]), t[2]];
-  return CASOS_HOJA.some(([x, y, z]) => x === a && y === b && z === c) || HUELLAS_EXAMEN.has(huellaDe(t));
+/**
+ * Opción A de Juan Luis (16-12-2026): el caso es lo que se sabe más su contexto. `t` = [cateto, cateto, hipotenusa] en
+ * décimas; `incognita` = índice (0, 1 o 2) del lado que se pide, o null si se conocen los tres (ejercicio 1);
+ * `ctx` = 'triangulo' (el triángulo suelto) o el id del contexto del ejercicio 3.
+ */
+export const huellaDe = (t, ctx = 'triangulo', incognita = null) => {
+  const d = { a: deDec(t[0]), b: deDec(t[1]), c: deDec(t[2]) };
+  if (incognita !== null) d.incognita = ['a', 'b', 'c'][incognita];
+  return huella(`${normalizarCaso('pitagoras', d)}|ctx=${ctx}`);
+};
+export const esReservado = (t, ctx = 'triangulo', incognita = null) => {
+  const h = huellaDe(t, ctx, incognita);
+  return CASOS_HOJA.has(h) || HUELLAS_EXAMEN.has(h);
 };
 
 const TERNAS_DEC = Object.freeze(TERNAS.map(([a, b, c]) => [dec(a), dec(b), dec(c)]));
-const ternaLibre = rng => { for (let i = 0; i < 200; i++) { const t = rng.elegir(TERNAS_DEC); if (!esReservado(t)) return t; } throw new Error('hipotenusa-o-cateto: sin ternas libres'); };
+const ternaLibre = rng => { for (let i = 0; i < 200; i++) { const t = rng.elegir(TERNAS_DEC); if (!esReservado(t, 'triangulo', null)) return t; } throw new Error('hipotenusa-o-cateto: sin ternas libres'); };
 
 // ─── Ejercicio 1: señala la hipotenusa ─────────────────────────────────────────
 
@@ -136,8 +144,9 @@ export function generarSuma(rng) {
   for (let i = 0; i < 300; i++) {
     const d = generarDatos(ctx, rng);
     const t = { a: dec(d.a.valor), b: dec(d.b.valor), c: dec(d.c.valor) };
-    if (esReservado([t.a, t.b, t.c])) continue;
-    const it = { pregunta: rng.azar() < 0.5 ? 'c' : 'a', t, giro: rng.elegir([0, 0, 0, 90, 180, 270, 30, 330]), reflejo: rng.azar() < 0.5 };
+    const pregunta = rng.azar() < 0.5 ? 'c' : 'a';
+    if (esReservado([t.a, t.b, t.c], 'triangulo', pregunta === 'c' ? 2 : 0)) continue;
+    const it = { pregunta, t, giro: rng.elegir([0, 0, 0, 90, 180, 270, 30, 330]), reflejo: rng.azar() < 0.5 };
     try { figuraSuma(it, 'es'); return it; } catch { /* catetos muy desiguales: otro */ }
   }
   throw new Error('hipotenusa-o-cateto: sin datos para el ejercicio 2');
@@ -185,8 +194,8 @@ export function generarPlantea(rng) {
     const dd = {};
     for (const k of Object.keys(d)) if (k !== 'nombres') dd[k] = dec(d[k].valor);
     const hip = hipDe(ctx), cat = catetosDe(ctx);
-    if (esReservado([dd[cat[0]], dd[cat[1]], dd[hip]])) continue;
     const pregunta = rng.azar() < 0.5 ? hip : rng.elegir(cat.filter(k => ctx.es[k]));
+    if (esReservado([dd[cat[0]], dd[cat[1]], dd[hip]], ctx.id, pregunta === hip ? 2 : cat.indexOf(pregunta))) continue;
     const it = { ctx: ctx.id, pregunta, d: dd, orden: rng.barajar([0, 1, 2, 3]), reflejo: rng.azar() < 0.5 };
     if (d.nombres) it.nombres = d.nombres;
     try { figuraPlantea(it, 'es'); return it; } catch { /* catetos muy desiguales: otro */ }
