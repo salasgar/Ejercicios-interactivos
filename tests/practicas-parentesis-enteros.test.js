@@ -293,3 +293,11 @@ test('los errores con nombre: o están en ERRORES_TIPICOS o tienen texto propio'
   assert.equal(errorDe([{ id: 'x', valor: 3 }], 3), 'x');
   assert.equal(errorDe([{ id: 'x', valor: 3 }], 4), 'otro');
 });
+
+// Revisión de la app (línea F, 21-12-2026): con la base igual al exponente, la nota decía «En la B, el 2 es solo de 2».
+test('ej. 3: la nota de la pareja no dice «el 2 es solo de 2» cuando la base y el exponente coinciden', () => {
+  const es = TX.potencia.nota_par_pot.es({ a: 5, b: 2, n: 2, o: '+' });
+  assert.match(es, /el exponente es solo del 2/);
+  assert.doesNotMatch(es, /el 2 es solo de 2/);
+  assert.match(TX.potencia.nota_par_pot.en({ a: 5, b: 2, n: 2, o: '+' }), /the exponent belongs only to 2/);
+});

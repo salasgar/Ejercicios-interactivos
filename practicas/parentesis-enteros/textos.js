@@ -137,8 +137,8 @@ export const TX = {
     resultado: { es: 'Resultado', en: 'Answer' },
     // meta de la pareja: { c, a, b, n, o, s }
     nota_par_pot: {
-      es: ({ a, b, n, o }) => `En la A, el exponente ${n} es de todo el paréntesis: primero ${a} ${o} ${b}, y después se eleva. En la B, el ${n} es solo de ${b}: primero ${b}<sup>${n}</sup> y después se opera dentro.`,
-      en: ({ a, b, n, o }) => `In A, the exponent ${n} belongs to the whole brackets: first ${a} ${o} ${b}, then raise it. In B, the ${n} belongs only to ${b}: first ${b}<sup>${n}</sup>, then work inside.`,
+      es: ({ a, b, n, o }) => `En la A, el exponente ${n} es de todo el paréntesis: primero ${a} ${o} ${b}, y después se eleva. En la B, el exponente es solo del ${b}: primero ${b}<sup>${n}</sup> y después se opera dentro.`,
+      en: ({ a, b, n, o }) => `In A, the exponent ${n} belongs to the whole brackets: first ${a} ${o} ${b}, then raise it. In B, the exponent belongs only to ${b}: first ${b}<sup>${n}</sup>, then work inside.`,
     },
     nota_prod_neg: {
       es: ({ a, b, n }) => `En la A, el exponente ${n} afecta a todo el paréntesis, con su signo: (−${a} · ${b})<sup>${n}</sup>. En la B, solo afecta a ${b}: −${a} · ${b}<sup>${n}</sup> es −${a} por ${b}<sup>${n}</sup>.`,
