@@ -322,3 +322,20 @@ test('palabra → figuras: la solución dice «the correct one», no «the right
     assert.doesNotMatch(it.solucion.en, /the right one/);
   }
 });
+
+test('completa: la explicación habla de la figura de la frase (revisión de la app, 21-12)', () => {
+  // Antes, «A square has ___ right angles» se explicaba con «A rectangle has four right angles», y «A polygon
+  // with five sides is a ___» con «A polygon with six sides is a hexagon».
+  const rng = crearRng(7);
+  let vistos = 0;
+  for (let i = 0; i < 4000; i++) {
+    const it = generarCompleta(rng, { fecha: '2027-05-31', idioma: i % 2 ? 'en' : 'es' });
+    if (!['completa_rectangulo', 'completa_hexagono'].includes(it.plantilla)) continue;
+    vistos++;
+    const completa = plano(it.notacion).replace('______', correcta(it).texto).trim();
+    const nota = it.solucion.en.replace(`“${completa}” `, '');
+    const figura = it.plantilla === 'completa_hexagono' ? correcta(it).texto : completa.match(/A (rectangle|square)/)[1];
+    assert.match(nota.toLowerCase(), new RegExp(figura), `${completa} → ${nota}`);
+  }
+  assert.ok(vistos > 50, `solo ${vistos} ítems`);
+});

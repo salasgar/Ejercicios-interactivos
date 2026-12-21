@@ -676,7 +676,7 @@ export const COMPLETAS = [
     rng => ({ datos: [rng.entero(1, 2)], frase: rng.elegir([`The ${HUECO} of a shape is the total length of all its sides.`, `The ${HUECO} is what you get by adding up all the sides of a shape.`]), correcta: 'perimeter', falsas: ['vertex', 'angle', 'degree'] })),
   P('circunferencia', 1, 3, par('La longitud de la línea redonda del círculo es la circunferencia.', 'The length of the round line of a circle is the circumference.'),
     rng => ({ datos: [rng.entero(1, 2)], frase: `The ${HUECO} of a circle is the length of its round line.`, correcta: 'circumference', falsas: ['vertex', 'protractor', 'degree'] })),
-  P('rectangulo', 1, 3, par('Un rectángulo tiene cuatro ángulos rectos.', 'A rectangle has four right angles.'),
+  P('rectangulo', 1, 3, par('Los rectángulos y los cuadrados tienen cuatro ángulos rectos.', 'Rectangles and squares have four right angles.'),
     rng => ({ datos: [rng.entero(1, 2)], frase: rng.elegir([`A rectangle has ${HUECO} right angles.`, `A square has ${HUECO} right angles.`]), correcta: 'four', falsas: ['two', 'three', 'five'] })),
   P('perimetro-cuenta', 1, 3, par('El perímetro de un rectángulo es el doble de la suma de su largo y su ancho.', 'The perimeter of a rectangle is twice the sum of its length and its width.'),
     rng => { const a = rng.entero(3, 14), b = rng.entero(3, 14); if (a === b) throw new ItemPobre('igual'); const c = 2 * (a + b); const falsas = [a + b, 2 * a + b, a + 2 * b].filter(x => x !== c); return { datos: [a, b], frase: `A rectangle ${a} cm long and ${b} cm wide has a perimeter of ${HUECO} cm.`, correcta: String(c), falsas: falsas.map(String) }; }),
@@ -705,7 +705,7 @@ export const COMPLETAS = [
   P('raiz', 3, 8, par('La raíz cuadrada de un cuadrado perfecto es el número que, elevado al cuadrado, lo da.', 'The square root of a perfect square is the number that, squared, gives it.'),
     rng => { const n = rng.elegir([2, 3, 4, 5, 6, 7, 8, 9, 10, 12]); return { datos: [n], frase: `The square root of ${n * n} is ${HUECO}.`, correcta: String(n), falsas: [String(n * 2), String(n + 1), String(n * n / 2 === Math.floor(n * n / 2) ? n * n / 2 : n + 2)].filter(x => x !== String(n)) }; }),
   // Paquete 4
-  P('hexagono', 4, 12, par('Un polígono de seis lados es un hexágono.', 'A polygon with six sides is a hexagon.'),
+  P('hexagono', 4, 12, par('Un polígono de cinco lados es un pentágono; uno de seis, un hexágono.', 'A polygon with five sides is a pentagon; one with six sides is a hexagon.'),
     rng => { const [n, nombre, otros] = rng.elegir([[5, 'pentagon', ['hexagon', 'triangle', 'quadrilateral']], [6, 'hexagon', ['pentagon', 'triangle', 'quadrilateral']]]); return { datos: [n], frase: `A polygon with ${n === 5 ? 'five' : 'six'} sides is ${n === 5 ? 'a' : 'a'} ${HUECO}.`, correcta: nombre, falsas: otros }; }),
   P('isosceles', 4, 13, par('El triángulo isósceles tiene exactamente dos lados iguales.', 'An isosceles triangle has exactly two equal sides.'),
     rng => { const [a, b] = rng.elegir([[5, 8], [6, 9], [7, 4], [8, 10]]); return { datos: [a, b], frase: `A triangle with sides ${a} cm, ${a} cm and ${b} cm is ${HUECO} triangle.`, correcta: 'an isosceles', falsas: ['an equilateral', 'a scalene', 'a right-angled'] }; }),
