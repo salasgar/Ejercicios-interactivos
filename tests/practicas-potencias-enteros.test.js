@@ -278,3 +278,21 @@ test('los textos de la práctica existen en español e inglés y las clases del 
   }
   assert.equal(analizar(textoBase({ tipo: 'a', a: 3, exp: 2 })) !== null, true);
 });
+
+// Revisión de la app (línea F, 21-12-2026): sin negativos, el feedback decía «Hay 0 factores negativos (par), así
+// que el producto es positivo: 3 · 5 · 5 = 75. 3 · 5 · 5 = 75.» (la cuenta dos veces).
+test('ej. 1: el feedback sin negativos no repite la cuenta; con negativos, la de los valores absolutos y la del ítem', async () => {
+  const { feedbackProducto } = await import('../practicas/potencias-enteros/textos.js');
+  const plano = h => h.replace(/<[^>]+>/g, '');
+  for (const idioma of ['es', 'en']) {
+    const ctx = { tt: o => o[idioma] };
+    const sin = plano(feedbackProducto({ factores: [3, 5, 5] }, 2, ctx));
+    assert.equal(sin.split('3 · 5 · 5 = 75').length - 1, 1, sin);
+    assert.doesNotMatch(sin, /\b0 (factores|negative)/, sin);
+    const con = plano(feedbackProducto({ factores: [2, -2, 4] }, 2, ctx));
+    assert.match(con, /2 · 2 · 4 = 16/, con);
+    assert.match(con, /2 · \(−2\) · 4 = −16/, con);
+    const cero = plano(feedbackProducto({ factores: [-1, 0, -5] }, 2, ctx));
+    assert.match(cero, /\(−1\) · 0 · \(−5\) = 0/, cero);
+  }
+});

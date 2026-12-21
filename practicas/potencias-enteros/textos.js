@@ -33,6 +33,7 @@ export const TX = {
       es: positivo => (positivo ? 'así que el producto es positivo' : 'así que el producto es negativo'),
       en: positivo => (positivo ? 'so the product is positive' : 'so the product is negative'),
     },
+    ninguno: { es: 'No hay factores negativos, así que el producto es positivo', en: 'There are no negative factors, so the product is positive' },
     cero: { es: 'Un factor es 0, así que el producto es 0', en: 'One factor is 0, so the product is 0' },
     tu_valor: { es: 'Tú has escrito', en: 'You wrote' },
   },
@@ -83,7 +84,7 @@ export const TX = {
     },
     fuera: {
       es: 'El menos de delante no es de la base: se hace primero la potencia y después se le pone el menos',
-      en: 'The minus sign in front is not part of the base: work out the power first, then put the minus sign',
+      en: 'The minus sign in front is not part of the base: work out the power first, then put the minus sign in front',
     },
     dentro: {
       es: 'Se hace la potencia de la base entre paréntesis y después se cambia el signo del resultado',
@@ -91,7 +92,7 @@ export const TX = {
     },
     doble: {
       es: 'Dentro del paréntesis, el menos no es de la base: se hace la potencia, se le pone el menos y después el menos de fuera cambia el signo',
-      en: 'Inside the brackets, the minus sign is not part of the base: work out the power, put the minus sign, and then the minus sign outside changes the sign',
+      en: 'Inside the brackets, the minus sign is not part of the base: work out the power, put the minus sign in front of it, and then the minus sign outside changes the sign',
     },
   },
   ej4: {
@@ -154,6 +155,24 @@ export const TX = {
 const cuenta = html => `<span class="cuenta">${html}</span>`;
 const pasos = lista => `<ol class="pasos-ayuda">${lista.map(p => `<li>${p}</li>`).join('')}</ol>`;
 const respuesta = (tt, html) => `<p>${tt({ es: 'La respuesta es', en: 'The answer is' })} ${html}.</p>`;
+
+/**
+ * Ejercicio 1, el feedback tras responder (`valor`, lo que escribió). Sin negativos, la cuenta sale una
+ * sola vez (revisión de la app, 21-12-2026: decía «Hay 0 factores negativos (par)… 3 · 5 · 5 = 75. 3 · 5 · 5 = 75.»).
+ */
+export function feedbackProducto(item, valor, { tt }) {
+  const x = TX.ej1;
+  const p = producto(item);
+  const k = posicionesNegativas(item).length;
+  const par = k % 2 === 0;
+  const partes = [];
+  if (valor !== p) partes.push(`${tt(x.tu_valor)} ${cuenta(fmt(valor))}.`);
+  const cuentaBuena = cuenta(`${expresionProducto(item)} = ${fmt(p)}`);
+  if (item.factores.includes(0)) partes.push(`${tt(x.cero)}.`, `${cuentaBuena}.`);
+  else if (k === 0) partes.push(`${tt(x.ninguno)}: ${cuentaBuena}.`);
+  else partes.push(`${tt(x.hay)(k, par)}, ${tt(x.asi_que)(par)}: ${cuenta(`${absolutosProducto(item)} = ${Math.abs(p)}`)}.`, `${cuentaBuena}.`);
+  return partes.join(' ');
+}
 
 /** Ejercicio 1: el signo por la paridad de los negativos y el valor. */
 export function explicaProducto(item, { tt }) {

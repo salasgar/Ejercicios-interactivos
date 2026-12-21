@@ -6,12 +6,12 @@ import { arrancar } from '../_comun/base.js';
 import { claseCorreccion } from '../_comun/piezas.js';
 import { fmt, fmtPar, html as htmlEntero, campoEntero } from '../_comun/enteros.js';
 import {
-  generarProducto, producto, posicionesNegativas, expresionProducto, absolutosProducto, errorProducto,
+  generarProducto, producto, expresionProducto, errorProducto,
   generarPotencia, valorPotencia, textoPotencia, errorPotencia,
   generarBase, textoBase, valorBase, rutaBase, baseDeItem, errorBase,
   generarRaiz, buenasCuadrados, cuadrado, errorCuadrados, errorRaiz, esAciertoRaiz,
 } from './logica.js';
-import { TX, explicaProducto, explicaPotencia, explicaBase, explicaRaiz } from './textos.js';
+import { TX, feedbackProducto, explicaProducto, explicaPotencia, explicaBase, explicaRaiz } from './textos.js';
 
 const cuenta = texto => `<span class="cuenta">${texto}</span>`;
 const mismos = (a, b) => a.length === b.length && a.every(x => b.includes(x));
@@ -81,25 +81,12 @@ const enunciadoProducto = (item, { tt }) => `
   <p class="instruccion">${tt(TX.ej1.toca)}</p>
   <div class="operacion">${expresionProducto(item)}</div>`;
 
-function explicarProducto(item, valor, { tt }) {
-  const x = TX.ej1;
-  const p = producto(item);
-  const k = posicionesNegativas(item).length;
-  const par = k % 2 === 0;
-  const partes = [];
-  if (valor !== p) partes.push(`${tt(x.tu_valor)} ${cuenta(fmt(valor))}.`);
-  if (item.factores.includes(0)) partes.push(`${tt(x.cero)}.`);
-  else partes.push(`${tt(x.hay)(k, par)}, ${tt(x.asi_que)(par)}: ${cuenta(`${absolutosProducto(item)} = ${Math.abs(p)}`)}.`);
-  partes.push(cuenta(`${expresionProducto(item)} = ${fmt(p)}`) + '.');
-  return partes.join(' ');
-}
-
 function montarProducto(contenedor, item, api) {
   montarValor(contenedor, enunciadoProducto(item, api), api.tt(TX.ej1.resultado), api, valor => {
     const acierto = valor === producto(item);
     api.responder({
       acierto,
-      html: textos2 => explicarProducto(item, valor, textos2),
+      html: textos2 => feedbackProducto(item, valor, textos2),
       espera: 2200,
       ...(acierto ? {} : { error: errorProducto(item, valor), respuesta: fmt(valor) }),
     });
