@@ -519,14 +519,17 @@ test('ni «×», ni «1x», ni dos letras, ni otra incógnita que x en las ecuac
 
 // ─── Revisión 191 (hallazgo 1): el signo que nombra el feedback es el del número que nombra ────
 
+// Revisión de la 284: la cuenta bien hecha la pone la solución que va detrás del porqué (antes salía dos veces seguidas).
 test('el feedback de signo enseña la cuenta bien hecha, con el signo de la solución, en las cuatro formas y los dos idiomas', () => {
-  const FRASE = /(?:es|is) (x = [^.]*?)\. /;
+  const FRASE = /: (x = [^.]*?)\. /;
   const signoDeTexto = t => (/^[−-]/.test(t.trim()) ? -1 : 1);
   let vistos = 0, vistosProducto = 0, negativosProducto = 0;
   const formas = new Set();
   const revisa = (it, error, valor, donde) => {
     for (const idioma of ['es', 'en']) {
-      const t = sinHtml(TX.ej2.por_que[idioma](it, error, valor));
+      const porQue = sinHtml(TX.ej2.por_que[idioma](it, error, valor));
+      assert.ok(!/x = /.test(porQue), `${donde} ${idioma}: el porqué repite la cuenta de la solución en ${porQue}`);
+      const t = porQue + sinHtml(TX.ej2.solucion[idioma](it));
       const m = FRASE.exec(t);
       assert.ok(m, `${donde} ${idioma}: sin la cuenta bien hecha en ${t}`);
       const resultado = m[1].split(' = ').pop();
@@ -624,5 +627,22 @@ test('el feedback no encadena dos puntos ni deja mayúscula tras ellos, y «el n
       assert.ok(!/^[^.]*: [A-ZÁÉÍÓÚ]/.test(t), `mayúscula tras «:»: ${t}`);
       assert.ok(!/de la derecha|on the right/.test(t), `lado fijo en el feedback: ${t}`);
     }
+  }
+});
+
+test('«multiplicar solo un término»: «deja quietos los demás números» (no «quietos el resto»)', () => {
+  for (const item of lote(generarDosOperaciones, 2841)) {
+    for (const o of item.opciones) {
+      if (o.correcta) continue;
+      const t = sinHtml(TX.ej3.porQuePaso.es(item, o));
+      assert.ok(!/quietos el resto/.test(t), t);
+    }
+  }
+});
+
+test('ej. 1, «¿qué número falta?»: la llegada nunca es la misma igualdad que la partida (b = d)', () => {
+  for (const item of lote(generarConNumeros, 2842, 4000)) {
+    if (item.tipo !== 'hueco') continue;
+    assert.notEqual(item.llegada.replace(HUECO, item.respuesta), item.partida, item.partida);
   }
 });

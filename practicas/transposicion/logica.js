@@ -148,9 +148,11 @@ export function generarHueco(rng) {
     let it;
     if (forma === 'bidi1') { // a − b = c + d → a − d = c + □
       const b = rng.entero(2, 9), c = rng.entero(2, 12), d = rng.entero(2, 9), a = b + c + d;
+      if (b === d) continue; // con b = d la llegada es la misma igualdad: no se pasa nada (revisión de la 284)
       it = { partida: `${a} ${MENOS} ${b} = ${c} + ${d}`, llegada: `${a} ${MENOS} ${d} = ${c} + ${HUECO}`, respuesta: b };
     } else if (forma === 'bidi2') { // a + b = c − d → a + d = c − □
       const a = rng.entero(2, 12), b = rng.entero(2, 9), d = rng.entero(2, 9), c = a + b + d;
+      if (b === d) continue;
       it = { partida: `${a} + ${b} = ${c} ${MENOS} ${d}`, llegada: `${a} + ${d} = ${c} ${MENOS} ${HUECO}`, respuesta: b };
     } else if (forma === 'jer1') { // a · b + c = d → a · b = d − □
       const a = rng.entero(2, 9), b = rng.entero(2, 9), c = rng.entero(2, 12), d = a * b + c;

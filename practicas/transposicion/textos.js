@@ -91,12 +91,10 @@ const hizo = {
     const k = Math.abs(it.k);
     return i === 'es' ? `has olvidado pasar el ${k} al otro lado, así que la x aún no está sola.` : `you forgot to move the ${k} across, so x is not alone yet.`;
   }),
-  'signo-de-la-solucion': bi((i, it) => {
-    return i === 'es' ? `has perdido el signo. La cuenta bien hecha es ${c(ital(linea(it)))}.` : `you lost the sign. The correct calculation is ${c(ital(linea(it)))}.`;
-  }),
-  'signo-cambiado': bi((i, it) => {
-    return i === 'es' ? `has cambiado el signo. La cuenta bien hecha es ${c(ital(linea(it)))}.` : `you changed the sign. The correct calculation is ${c(ital(linea(it)))}.`;
-  }),
+  // Sin la cuenta bien hecha: quien usa este texto pone detrás la solución, que ya la lleva (revisión de la 284: salía dos
+  // veces seguidas, «La cuenta bien hecha es x = 4 : 2 = 2. x = 4 : 2 = 2.»).
+  'signo-de-la-solucion': bi(i => (i === 'es' ? 'has perdido el signo.' : 'you lost the sign.')),
+  'signo-cambiado': bi(i => (i === 'es' ? 'has cambiado el signo.' : 'you changed the sign.')),
   'pasar-factor-restando': bi((i, it) => (i === 'es'
     ? `un número que multiplica a la x no pasa restando, sino dividiendo.`
     : `a number that multiplies x does not move across as a subtraction, but as a division.`)),
@@ -151,7 +149,7 @@ const POR_QUE_PASO = {
     ? `Eso solo divide ${item.a}x entre ${item.a} y deja quietos los demás números. Lo primero es pasar el ${Math.abs(item.b)}.`
     : `That only divides ${item.a}x by ${item.a} and leaves the other numbers as they were. First move the ${Math.abs(item.b)}.`)),
   'multiplicar-solo-un-termino': bi((i, item) => (i === 'es'
-    ? `Eso solo multiplica x/${item.n} por ${item.n} y deja quietos el resto. Lo primero es pasar el ${Math.abs(item.b)}.`
+    ? `Eso solo multiplica x/${item.n} por ${item.n} y deja quietos los demás números. Lo primero es pasar el ${Math.abs(item.b)}.`
     : `That only multiplies x/${item.n} by ${item.n} and leaves the other numbers as they were. First move the ${Math.abs(item.b)}.`)),
   'resta-al-reves': bi((i, item) => (i === 'es'
     ? `Se pasa el ${Math.abs(item.b)} al otro lado con la operación contraria, y el ${item.c} se queda delante: ${item.b > 0 ? `${item.c} − ${item.b}` : `${item.c} + ${-item.b}`}.`
