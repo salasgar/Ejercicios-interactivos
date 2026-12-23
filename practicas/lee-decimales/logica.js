@@ -164,6 +164,17 @@ const lecturaBuena = (d, idioma, rng) => {
 };
 
 /**
+ * La lectura de un distractor en la misma forma que la buena: si la buena es «… unidades y …
+ * centésimas» (o «… milésimas»), las falsas también, para que la buena no se distinga por ser la
+ * única sin «coma». Un natural (lee-sin-coma) se lee igual en las dos formas.
+ */
+const lecturaComo = (d, idioma, buena, bueno) => {
+  const conComa = enPalabras(d, idioma);
+  if (idioma === 'en' || buena === enPalabras(bueno, idioma)) return conComa;
+  return lecturasValidas(d, 'es').find(l => l !== conComa && !l.startsWith('cero unidades')) ?? conComa;
+};
+
+/**
  * Ítem del ejercicio 1: { sentido: 'lectura' | 'cifras', idioma, d, lectura, opciones }.
  *   'lectura'  se ve el decimal; las opciones son lecturas ({ texto }) y una es la buena.
  *   'cifras'   se ve la lectura (`lectura`); las opciones son decimales ({ valor }).
@@ -180,7 +191,7 @@ export function generarLeelo(rng, sesion = {}) {
     const buena = lecturaBuena(d, idioma, rng);
     const todas = [{ valor: P(d), correcta: true, error: null }, ...falsas.map(f => ({ valor: P(f.valor), correcta: false, error: f.error }))];
     const opciones = rng.barajar(todas).map(o => (sentido === 'lectura'
-      ? { ...o, texto: o.correcta ? buena : enPalabras(D(o.valor), idioma) }
+      ? { ...o, texto: o.correcta ? buena : lecturaComo(D(o.valor), idioma, buena, d) }
       : o));
     return { sentido, idioma, d: P(d), lectura: buena, opciones };
   }

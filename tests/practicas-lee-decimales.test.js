@@ -124,6 +124,20 @@ test('ej. 1: en lectura, la buena es una lectura válida y ninguna falsa lo es; 
   }
 });
 
+test('ej. 1: en español, las cuatro lecturas van en la misma forma (la buena no es la única sin «coma»)', () => {
+  let conOrdenes = 0;
+  for (const item of items(generarLeelo, 105).filter(i => i.sentido === 'lectura' && i.idioma === 'es')) {
+    const buena = item.opciones.find(o => o.correcta).texto;
+    if (buena.includes(' coma ')) continue;
+    conOrdenes++;
+    for (const o of item.opciones.filter(x => !x.correcta && x.valor.k > 0)) {
+      assert.doesNotMatch(o.texto, / coma /, `«${o.texto}» frente a «${buena}»`);
+      assert.match(o.texto, /(décimas?|centésimas?|milésimas?)$/, `«${o.texto}» frente a «${buena}»`);
+    }
+  }
+  assert.ok(conOrdenes > 50, `pocos ítems con la lectura por órdenes: ${conOrdenes}`);
+});
+
 test('ej. 1: en cifras, la lectura vista es una de las válidas y las opciones se escriben con la coma o el punto del idioma', () => {
   for (const item of items(generarLeelo, 103).filter(i => i.sentido === 'cifras')) {
     const d = D(item.d);
@@ -332,4 +346,9 @@ test('el ejemplo de las introducciones no es un caso reservado', () => {
     // 7,4 y 0,7 son de la hoja a propósito de la comprobación: los de la introducción son 3,75 y 4,507.
     if (t === '3.75' || t === '4.507') assert.ok(!esReservado(deTexto(t)), `${t} está en la hoja`);
   }
+});
+
+test('ej. 2: el feedback concuerda con la cifra («es 1 milésima», «son 7 milésimas»)', () => {
+  assert.match(TX.cifra.vale.es('0,631', 1, 'las milésimas', '1 milésima', '0,001'), /: es 1 milésima, es decir, 0,001\.$/);
+  assert.match(TX.cifra.vale.es('0,637', 7, 'las milésimas', '7 milésimas', '0,007'), /: son 7 milésimas, es decir, 0,007\.$/);
 });

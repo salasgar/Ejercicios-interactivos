@@ -9,7 +9,7 @@ import { aTexto, enPalabras } from '../_comun/decimales.js';
 import { crearRectaDecimales } from '../_comun/recta-decimales.js';
 import { htmlFraccion } from '../_comun/fracciones.js';
 import { TX } from './textos.js';
-import { explicaLeelo, explicaCifra, explicaFraccion, explicaRecta } from './ayuda.js';
+import { explicaLeelo, explicaCifra, explicaFraccion, explicaRecta, comillas } from './ayuda.js';
 import {
   generarLeelo, generarCifra, generarFraccionDecimal, generarRecta, claveItem,
   D, Fr, cifrasDe, ordenDe, leerCampo, corregirToque, corregirLeido, pasoDeRecta,
@@ -75,7 +75,7 @@ function montarLeelo(contenedor, item, api) {
   montarEleccion(contenedor, enunciadoLeelo(item, api), opciones, api, ({ tt, idioma }, elegida) => {
     const n = num(item.d, idioma);
     const buena = enPalabras(D(item.d), idioma);
-    const motivo = elegida.correcta ? '' : `${tt(TX.leelo.motivo[elegida.error])(n, lectura ? `«${elegida.texto}»` : num(elegida.valor, idioma))} `;
+    const motivo = elegida.correcta ? '' : `${tt(TX.leelo.motivo[elegida.error])(n, lectura ? comillas(elegida.texto, idioma) : num(elegida.valor, idioma))} `;
     return motivo + (lectura ? tt(TX.leelo.se_lee)(n, buena) : tt(TX.leelo.lectura_dice)(n, buena));
   }, { clase: lectura ? 'elecciones elecciones--1' : 'elecciones elecciones--4' });
 }

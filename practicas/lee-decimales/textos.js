@@ -99,7 +99,7 @@ export const TX = {
   cifra: {
     // `lugar` («las décimas») y `cantidad` («7 décimas», «1 décima») llegan ya compuestos por el idioma.
     vale: {
-      es: (n, cifra, lugar, cantidad, valor) => `En ${n}, el ${cifra} está en ${lugar}: son ${cantidad}, es decir, ${valor}.`,
+      es: (n, cifra, lugar, cantidad, valor) => `En ${n}, el ${cifra} está en ${lugar}: ${cifra === 1 ? 'es' : 'son'} ${cantidad}, es decir, ${valor}.`,
       en: (n, cifra, lugar, cantidad, valor) => `In ${n}, the ${cifra} is in ${lugar}: it is ${cantidad}, that is, ${valor}.`,
     },
     suma: { es: (n, s) => `${n} = ${s}: cada cifra vale según su lugar.`, en: (n, s) => `${n} = ${s}: each digit is worth what its place says.` },
