@@ -11,7 +11,7 @@ import {
 } from '../practicas/escalas/logica.js';
 import {
   enunciadoARealidad, enunciadoAlPlano, enunciadoQueEscala, enunciadoEncaja, explicaARealidad, explicaAlPlano, explicaQueEscala,
-  explicaEncaja, NOMBRE_ERROR, quePaso, TX,
+  explicaEncaja, NOMBRE_ERROR, quePaso, TX, instruccionAlPlano,
 } from '../practicas/escalas/textos.js';
 
 const N = 3000;
@@ -200,4 +200,29 @@ test('miles con espacio fino, escala sin partirse y «del mapa» / «de la maque
   const it = { ...generarQueEscala(crearRng(5)), fam: 'maqueta' };
   assert.match(sinHtml(quePaso('razon-invertida', it, 'es')), /de la maqueta/);
   assert.match(sinHtml(quePaso('razon-invertida', { ...it, fam: 'mapa' }, 'en')), /on the map/);
+});
+
+test('el mapa, el plano o la maqueta, según el ítem (revisión del 23-12-2026)', () => {
+  // Con un mapa, el ej. 2 pedía «Escribe la medida en el plano» y las explicaciones decían «Del plano a la realidad».
+  const rng = crearRng(2312);
+  const plano = h => String(h).replace(/<[^>]+>/g, ' ');
+  const vistos = new Set();
+  for (let k = 0; k < 600; k++) {
+    const it = generarBase(rng);
+    vistos.add(it.fam);
+    const textos = [instruccionAlPlano(it, 'es'), explicaARealidad(it, { idioma: 'es' }), explicaAlPlano(it, { idioma: 'es' })].map(plano).join(' ');
+    const textosEn = [instruccionAlPlano(it, 'en'), explicaARealidad(it, { idioma: 'en' }), explicaAlPlano(it, { idioma: 'en' })].map(plano).join(' ');
+    if (it.fam !== 'plano') {
+      assert.doesNotMatch(textos, /\b(el|al|del) plano\b/, `${it.fam}: ${textos}`);
+      assert.doesNotMatch(textosEn, /\bthe plan\b/, `${it.fam}: ${textosEn}`);
+    }
+  }
+  assert.ok(vistos.has('mapa') && vistos.has('plano'));
+  for (const it of Array.from({ length: 300 }, () => generarQueEscala(rng))) {
+    if (it.fam === 'mapa') assert.doesNotMatch(plano(explicaQueEscala(it, { idioma: 'es' })), /del plano/);
+  }
+  // Y el ej. 4 ya no repite «Con esa escala el dibujo…» en el nombre del error y en la frase de debajo.
+  for (const it of Array.from({ length: 200 }, () => generarEncaja(rng))) for (const id of ['dibujo-diminuto', 'dibujo-enorme']) {
+    assert.doesNotMatch(quePaso(id, { ...it, elegida: it.ops.find(o => !o.correcta) }, 'es'), /Con esa escala/);
+  }
 });

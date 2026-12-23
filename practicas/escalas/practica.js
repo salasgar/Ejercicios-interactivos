@@ -8,7 +8,7 @@ import {
   generarEncaja, claveEncaja, leerMedida,
 } from './logica.js';
 import {
-  TX, NO_SE_HACERLO, NOMBRE_ERROR, quePaso, enunciadoARealidad, enunciadoAlPlano, enunciadoQueEscala, enunciadoEncaja,
+  TX, NO_SE_HACERLO, NOMBRE_ERROR, quePaso, enunciadoARealidad, enunciadoAlPlano, instruccionAlPlano, enunciadoQueEscala, enunciadoEncaja,
   explicaARealidad, explicaAlPlano, explicaQueEscala, explicaEncaja,
 } from './textos.js';
 
@@ -59,7 +59,7 @@ function montar1(contenedor, item, api) {
     corregir: texto => errorARealidad(item, texto, api.idioma),
   });
 }
-const enunciado2 = (item, { idioma, tt }) => `${instr(enunciadoAlPlano(item, idioma))}${instr(tt(TX.ej2.instruccion))}`;
+const enunciado2 = (item, { idioma }) => `${instr(enunciadoAlPlano(item, idioma))}${instr(instruccionAlPlano(item, idioma))}`;
 function montar2(contenedor, item, api) {
   montarCampo(contenedor, item, api, {
     enun: enunciado2(item, api), etiqueta: 'cm', unidad: 'cm', solucion: TX.ej2.solucion,

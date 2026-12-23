@@ -19,6 +19,12 @@ const MEDIO = { plano: { es: 'un plano', en: 'a plan' }, mapa: { es: 'un mapa', 
 const MEDIO_DEF = { plano: { es: 'el plano', en: 'the plan' }, mapa: { es: 'el mapa', en: 'the map' }, maqueta: { es: 'la maqueta', en: 'the scale model' } };
 const MEDIO_DE = { plano: { es: 'del plano', en: 'on the plan' }, mapa: { es: 'del mapa', en: 'on the map' }, maqueta: { es: 'de la maqueta', en: 'on the scale model' } };
 const medioDe = (it, i) => MEDIO_DE[(it && it.fam) || 'plano'][i];
+/** «el mapa», «the scale model»: el medio del ítem con artículo (revisión del 23-12-2026: las explicaciones decían «el plano» también con mapas y maquetas). */
+const medioDef = (it, i) => MEDIO_DEF[(it && it.fam) || 'plano'][i];
+const deMedio = it => ({ plano: 'Del plano', mapa: 'Del mapa', maqueta: 'De la maqueta' })[(it && it.fam) || 'plano'];
+const aMedio = it => ({ plano: 'al plano', mapa: 'al mapa', maqueta: 'a la maqueta' })[(it && it.fam) || 'plano'];
+/** La consigna del ejercicio 2, con el medio del ítem: «Escribe la medida en el mapa, en centímetros». */
+export const instruccionAlPlano = (it, i) => t(i, `Escribe la medida en ${medioDef(it, 'es')}, en centímetros.`, `Write the measure on ${medioDef(it, 'en')}, in centimetres.`);
 const UNIDAD_NOMBRE = { m: { es: 'metros', en: 'metres' }, km: { es: 'kilómetros', en: 'kilometres' } };
 const notaMaqueta = (it, i) => (it.fam === 'maqueta' && i === 'en' ? ' (scale model = maqueta)' : '');
 
@@ -92,7 +98,7 @@ export function quePaso(id, it, i) {
       return t(i, `La escala se escribe 1\u00a0:\u00a0N, con el 1 ${medioDe(it, 'es')} primero: 1\u00a0cm ${medioDe(it, 'es')} son N\u00a0cm de verdad.`, `A scale is written 1\u00a0:\u00a0N, with the 1 ${medioDe(it, 'en')} first: 1\u00a0cm ${medioDe(it, 'en')} is N\u00a0cm in real life.`);
     case 'dibujo-diminuto':
     case 'dibujo-enorme':
-      return t(i, `Con esa escala el dibujo mediría ${dibTxt(it, 'es')}.`, `With that scale the drawing would be ${dibTxt(it, 'en')} long.`);
+      return t(i, `Mediría ${dibTxt(it, 'es')}.`, `It would be ${dibTxt(it, 'en')} long.`);
     default:
       return t(i, 'Repasa qué se calcula en cada paso.', 'Check what is worked out in each step.');
   }
@@ -109,8 +115,8 @@ export function explicaARealidad(it, { idioma = 'es' } = {}) {
   const i = idioma, { D, pmm, rmm, unidad } = it;
   const lineas = [
     frase1(D, i, it),
-    t(i, `Del plano a la realidad se multiplica: ${c(`${mm(pmm, 'cm', 'es')} · ${nTxt(D)} = ${mm(rmm, 'cm', 'es')}`)}.`,
-      `From the plan to real life you multiply: ${c(`${mm(pmm, 'cm', 'en')} · ${nTxt(D)} = ${mm(rmm, 'cm', 'en')}`)}.`),
+    t(i, `${deMedio(it)} a la realidad se multiplica: ${c(`${mm(pmm, 'cm', 'es')} · ${nTxt(D)} = ${mm(rmm, 'cm', 'es')}`)}.`,
+      `From ${medioDef(it, 'en')} to real life you multiply: ${c(`${mm(pmm, 'cm', 'en')} · ${nTxt(D)} = ${mm(rmm, 'cm', 'en')}`)}.`),
     t(i, `Cambio de unidad: ${c(`${mm(rmm, 'cm', 'es')} = ${mm(rmm, unidad, 'es')}`)}.`, `Change of unit: ${c(`${mm(rmm, 'cm', 'en')} = ${mm(rmm, unidad, 'en')}`)}.`),
     t(i, `La respuesta es ${mm(rmm, unidad, 'es')}.`, `The answer is ${mm(rmm, unidad, 'en')}.`),
   ];
@@ -122,8 +128,8 @@ export function explicaAlPlano(it, { idioma = 'es' } = {}) {
   return pasos([
     frase1(D, i, it),
     t(i, `Cambio de unidad: ${c(`${mm(rmm, unidad, 'es')} = ${mm(rmm, 'cm', 'es')}`)}.`, `Change of unit: ${c(`${mm(rmm, unidad, 'en')} = ${mm(rmm, 'cm', 'en')}`)}.`),
-    t(i, `De la realidad al plano se divide: ${c(`${sinCm(rmm, 'es')} : ${nTxt(D)} = ${mm(pmm, 'cm', 'es')}`)}.`,
-      `From real life to the plan you divide: ${c(`${sinCm(rmm, 'en')} : ${nTxt(D)} = ${mm(pmm, 'cm', 'en')}`)}.`),
+    t(i, `De la realidad ${aMedio(it)} se divide: ${c(`${sinCm(rmm, 'es')} : ${nTxt(D)} = ${mm(pmm, 'cm', 'es')}`)}.`,
+      `From real life to ${medioDef(it, 'en')} you divide: ${c(`${sinCm(rmm, 'en')} : ${nTxt(D)} = ${mm(pmm, 'cm', 'en')}`)}.`),
     t(i, `La respuesta es ${mm(pmm, 'cm', 'es')}.`, `The answer is ${mm(pmm, 'cm', 'en')}.`),
   ]);
 }
@@ -132,8 +138,8 @@ export function explicaQueEscala(it, { idioma = 'es' } = {}) {
   const i = idioma, { D, pmm, rmm, unidad } = it, buena = escalaTxt(D);
   return pasos([
     t(i, `Pasa la medida real a centímetros: ${c(`${mm(rmm, unidad, 'es')} = ${mm(rmm, 'cm', 'es')}`)}.`, `Change the real measure to centimetres: ${c(`${mm(rmm, unidad, 'en')} = ${mm(rmm, 'cm', 'en')}`)}.`),
-    t(i, `Cuántas veces cabe la medida del plano: ${c(`${sinCm(rmm, 'es')} : ${sinCm(pmm, 'es')} = ${nTxt(D)}`)}.`,
-      `How many times the measure on the plan fits: ${c(`${sinCm(rmm, 'en')} : ${sinCm(pmm, 'en')} = ${nTxt(D)}`)}.`),
+    t(i, `Cuántas veces cabe la medida ${medioDe(it, 'es')}: ${c(`${sinCm(rmm, 'es')} : ${sinCm(pmm, 'es')} = ${nTxt(D)}`)}.`,
+      `How many times the measure ${medioDe(it, 'en')} fits: ${c(`${sinCm(rmm, 'en')} : ${sinCm(pmm, 'en')} = ${nTxt(D)}`)}.`),
     t(i, `1 cm ${medioDe(it, 'es')} son ${nTxt(D)} cm de verdad: la escala es ${c(buena)}.`, `1 cm ${medioDe(it, 'en')} is ${nTxt(D)} cm in real life: the scale is ${c(buena)}.`),
     t(i, `La respuesta es ${buena}.`, `The answer is ${buena}.`),
   ]);
@@ -183,7 +189,6 @@ export const TX = {
         <p>First change the real measure to <strong>centimetres</strong>; then <strong>divide</strong> by the scale.</p>
         <p>Example: a 6 m wall on a plan at a scale of ${c('1 : 200')}. Change of unit: ${c('6 m = 600 cm')}. Then: ${c('600 : 200 = 3')} cm.</p>`,
     },
-    instruccion: ej('Escribe la medida en el plano, en centímetros.', 'Write the measure on the plan, in centimetres.'),
     solucion: { es: it => explicaAlPlano(it, { idioma: 'es' }), en: it => explicaAlPlano(it, { idioma: 'en' }) },
   },
   ej3: {
