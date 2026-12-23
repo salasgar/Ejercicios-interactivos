@@ -1,7 +1,7 @@
 // Constructor de números: textos propios, siempre { es, en }. Los comunes (Comprobar,
 // Siguiente…) llegan a `montar` en `api.t`. Los números ya vienen formateados desde practica.js.
 
-import { fmt, errorPegado, escribir, permutaciones } from './logica.js';
+import { fmt, errorPegado, escribir, permutaciones, trampaComa } from './logica.js';
 
 /** Nombre de cada posición, de las unidades (0) hacia arriba. */
 export const POSICION = [
@@ -316,11 +316,11 @@ export function explicaComaPalabras(item, { tt, idioma }) {
       ? { es: 'En inglés la coma separa los grupos de tres cifras; en español se separan con un punto o un espacio.', en: 'In English a comma separates groups of three digits; in Spanish you use a point or a space.' }
       : { es: 'En español los grupos de tres cifras se separan con un punto o un espacio; en inglés, con una coma.', en: 'In Spanish groups of three digits are separated with a point or a space; in English, with a comma.' };
     // La trampa (leerlo con las reglas del otro idioma), solo si cambia la escritura: «75.443 sería 75.443» no dice nada.
-    const escrito = escribir(item.c, item.dir === 'en_es' ? 'en' : 'es', 'punto');
-    const trampa = item.mal !== null && item.mal !== item.correcto && item.mal !== escrito
+    const t = trampaComa(item);
+    const trampa = t
       ? (item.dir === 'en_es'
-        ? { es: ` Ojo: leído a la española, ${escrito} sería ${cuentaHtml(item.mal)}, otro número.`, en: ` Careful: read the Spanish way, ${escrito} would be ${cuentaHtml(item.mal)}, a different number.` }
-        : { es: ` Ojo: leído a la inglesa, ${escrito} sería ${cuentaHtml(item.mal)}, otro número.`, en: ` Careful: read the English way, ${escrito} would be ${cuentaHtml(item.mal)}, a different number.` })
+        ? { es: ` Ojo: leído a la española, ${t.escrito} sería ${cuentaHtml(t.mal)}, otro número.`, en: ` Careful: read the Spanish way, ${t.escrito} would be ${cuentaHtml(t.mal)}, a different number.` }
+        : { es: ` Ojo: leído a la inglesa, ${t.escrito} sería ${cuentaHtml(t.mal)}, otro número.`, en: ` Careful: read the English way, ${t.escrito} would be ${cuentaHtml(t.mal)}, a different number.` })
       : null;
     return `${tt(regla)} ${sol}${trampa ? tt(trampa) : ''}`;
   }

@@ -10,7 +10,7 @@ import {
   CONSIGNAS, generarConstruir, esAciertoConstruir, permutaciones, solucionDe,
   generarASuma, esAciertoASuma, generarANumero, esAciertoANumero, errorPegado, componentesDe,
   generarValor, generarPosicion, generarDescomposicion, esAciertoOpcion,
-  generarComa, generarComaDecimal, esAciertoComa, escribir, generarPalabras, esAciertoPalabras, enPalabras, generarComaPalabras, fmt, leerComo, leerEntero,
+  generarComa, generarComaDecimal, esAciertoComa, escribir, generarPalabras, esAciertoPalabras, enPalabras, generarComaPalabras, fmt, leerComo, leerEntero, trampaComa,
 } from '../practicas/constructor/logica.js';
 
 const N = 3000;
@@ -370,4 +370,22 @@ test('generarComaDecimal (para la U5): sigue dando decimales con opciones distin
     assert.equal(it.sub, 'decimal');
     assert.equal(new Set(it.opciones).size, 4);
   }
+});
+
+test('ejercicio 3, coma de miles: la trampa solo se cuenta si cambia la escritura (nunca «952,398 sería 952,398»)', () => {
+  const rng = crearRng(17);
+  let contadas = 0, calladas = 0;
+  for (let i = 0; i < 4000; i++) {
+    const item = generarComa(rng);
+    const t = trampaComa(item);
+    if (!t) { calladas++; continue; }
+    contadas++;
+    assert.notEqual(t.mal, t.escrito, JSON.stringify(item));
+    assert.notEqual(t.mal, item.correcto, JSON.stringify(item));
+  }
+  assert.ok(contadas > 1000 && calladas > 100, `${contadas} contadas, ${calladas} calladas`);
+  // El caso visto en la revisión: 952,398 en inglés, leído a la española, se escribe igual.
+  const visto = { tipo: 'coma', sub: 'miles', dir: 'en_es', c: 95239800, mal: leerComo('952,398', 'es', 'espacio'), correcto: '952 398' };
+  assert.equal(visto.mal, '952,398');
+  assert.equal(trampaComa(visto), null);
 });

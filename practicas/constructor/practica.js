@@ -8,7 +8,7 @@ import { elecciones, claseCorreccion } from '../_comun/piezas.js';
 import { TX, POSICION, explicaConstruir, feedbackConstruir, explicaDescomposicion, explicaComaPalabras } from './textos.js';
 import {
   fmt, generarConstruir, esAciertoConstruir, generarDescomposicion, esAciertoASuma, esAciertoANumero,
-  errorPegado, esAciertoOpcion, generarComaPalabras, esAciertoComa, escribir, esAciertoPalabras, enPalabras, leerEntero,
+  errorPegado, esAciertoOpcion, generarComaPalabras, esAciertoComa, escribir, esAciertoPalabras, enPalabras, leerEntero, trampaComa,
 } from './logica.js';
 
 const num = (n, api) => fmt(n, api.idioma);
@@ -233,7 +233,7 @@ function montarComa(contenedor, item, api) {
       const html = ({ tt }) => {
         let h = tt(fb)(item.dado, item.correcto);
         if (item.sub === 'decimal') h += tt(T.trampa_decimal)(escribir(item.c, 'es'), escribir(item.c, 'en'));
-        else if (item.mal !== null && item.mal !== item.correcto) h += tt(T.trampa)(escribir(item.c, item.dir === 'en_es' ? 'en' : 'es', 'punto'), item.mal);
+        else if (trampaComa(item)) h += tt(T.trampa)(trampaComa(item).escrito, trampaComa(item).mal);
         return h;
       };
       api.responder({ acierto: esAciertoComa(item, valor), html, espera: 3600 });

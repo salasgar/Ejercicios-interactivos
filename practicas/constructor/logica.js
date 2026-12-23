@@ -274,6 +274,17 @@ export function generarComaDecimal(rng) { return construirComa(rng, 'decimal'); 
 
 export const esAciertoComa = (item, elegida) => elegida === item.correcto;
 
+/**
+ * La trampa que vale la pena contar en un ítem coma de miles: { escrito, mal }, lo dado (con punto) y lo que
+ * sería leído con las reglas del otro idioma. null si no da número, si da lo correcto o si no cambia la
+ * escritura («952,398 sería 952,398» no dice nada: los dos se escriben igual).
+ */
+export function trampaComa(item) {
+  if (item.sub !== 'miles' || item.mal === null || item.mal === item.correcto) return null;
+  const escrito = escribir(item.c, item.dir === 'en_es' ? 'en' : 'es', 'punto');
+  return item.mal === escrito ? null : { escrito, mal: item.mal };
+}
+
 /** Parte de un número de 1 a 3 cifras con huecos: 0, 1..99, o «h0x» (305, 108…). */
 function grupo(rng, puedeSerCero) {
   const r = rng.azar();
