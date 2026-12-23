@@ -132,8 +132,8 @@ export const TX = {
       en: m => `${desglose(m, 'en')}: ${cuenta(cuentaDe(m))}.`,
     },
     tuyas: {
-      es: (st, n) => `Tus fichas hacen ${cuenta(nFichas(st) ? `${indice(st)} = ${valor(st)}` : '1')}, no ${n}.`,
-      en: (st, n) => `Your counters make ${cuenta(nFichas(st) ? `${indice(st)} = ${valor(st)}` : '1')}, not ${n}.`,
+      es: (st, n) => `Tus fichas hacen ${cuenta(nFichas(st) ? potYValor(st) : '1')}, no ${n}.`,
+      en: (st, n) => `Your counters make ${cuenta(nFichas(st) ? potYValor(st) : '1')}, not ${n}.`,
     },
     nota: {
       es: (e, m, color) => ({
@@ -180,8 +180,8 @@ export const TX = {
       en: (a, k) => `${cuenta(cuentaDe(deNumero(k)))}: ${quien(valor(a), k).n} adds ${desglose(deNumero(k), 'en')}. ${cuenta(`${valor(a)} · ${k} = ${indice(juntar(a, deNumero(k)))} = ${valor(a) * k}`)}.`,
     },
     tuyas: {
-      es: st => `Tu montón: ${cuenta(nFichas(st) ? `${indice(st)} = ${valor(st)}` : '1')}.`,
-      en: st => `Your pile: ${cuenta(nFichas(st) ? `${indice(st)} = ${valor(st)}` : '1')}.`,
+      es: st => `Tu montón: ${cuenta(nFichas(st) ? potYValor(st) : '1')}.`,
+      en: st => `Your pile: ${cuenta(nFichas(st) ? potYValor(st) : '1')}.`,
     },
     nota: {
       es: (e, a, b, color) => ({
@@ -218,8 +218,8 @@ export const TX = {
         <p>Here every division is <strong>exact</strong>: there are always enough counters to take away. What happens when one is missing comes in exercise 5.</p>`,
     },
     instruccion: {
-      es: (a, d) => `${quien(a, d).n} divide <strong>${valor(a)} : ${valor(d)}</strong>. ${valor(a)} = ${indice(a)} y ${valor(d)} = ${indice(d)}. Toca las fichas de ${valor(a)} que ${quien(a, d).n} quita.`,
-      en: (a, d) => `${quien(a, d).n} divides <strong>${valor(a)} : ${valor(d)}</strong>. ${valor(a)} = ${indice(a)} and ${valor(d)} = ${indice(d)}. Tap the counters of ${valor(a)} that ${quien(a, d).n} takes away.`,
+      es: (a, d) => `${quien(a, d).n} divide <strong>${valor(a)} : ${valor(d)}</strong>. ${escrito(a)} y ${escrito(d)}. Toca las fichas de ${valor(a)} que ${quien(a, d).n} quita.`,
+      en: (a, d) => `${quien(a, d).n} divides <strong>${valor(a)} : ${valor(d)}</strong>. ${escrito(a)} and ${escrito(d)}. Tap the counters of ${valor(a)} that ${quien(a, d).n} takes away.`,
     },
     atasca: { es: 'Pablo se atasca: no se puede', en: "Pablo gets stuck: it can't be done" },
     quienFalta: {
@@ -317,8 +317,8 @@ export const TX = {
     },
     // Una casilla por divisor, a propósito: el número de casillas enseña la fórmula del número de divisores.
     instruccion: {
-      es: a => `Halla los divisores de <strong>${valor(a)}</strong> encendiendo las fichas adecuadas: ${valor(a)} = ${indice(a)}. Hay ${numeroDivisores(a)} casillas, una por divisor.`,
-      en: a => `Find the divisors of <strong>${valor(a)}</strong> by switching on (encendiendo) the right counters: ${valor(a)} = ${indice(a)}. There are ${numeroDivisores(a)} boxes, one for each divisor.`,
+      es: a => `Halla los divisores de <strong>${valor(a)}</strong> encendiendo las fichas adecuadas: ${escrito(a)}. Hay ${numeroDivisores(a)} casillas, una por divisor.`,
+      en: a => `Find the divisors of <strong>${valor(a)}</strong> by switching on (encendiendo) the right counters: ${escrito(a)}. There are ${numeroDivisores(a)} boxes, one for each divisor.`,
     },
     casilla: { es: n => `Casilla ${n}: producto de las fichas encendidas`, en: n => `Box ${n}: product of the switched-on counters` },
     // Comprobación con fallos: solo cuántos faltan, nunca cuáles.
@@ -408,8 +408,8 @@ export const TX = {
       en: (a, b) => `${valor(a)} puts ${fichasTxt(a, 'en')} and ${valor(b)} puts ${fichasTxt(b, 'en')}; from each colour you keep the larger pile, and what is left is ${fichasTxt(montonMinimo(a, b), 'en')}: ${cuenta(`LCM(${valor(a)}, ${valor(b)}) = ${potYValor(montonMinimo(a, b))}`)}. Check: ${cuenta(`${valor(montonMinimo(a, b))} = ${valor(a)} · ${valor(montonMinimo(a, b)) / valor(a)} = ${valor(b)} · ${valor(montonMinimo(a, b)) / valor(b)}`)}.`,
     },
     tuyas: {
-      es: st => `Tu montón: ${cuenta(nFichas(st) ? `${indice(st)} = ${valor(st)}` : '1')}.`,
-      en: st => `Your pile: ${cuenta(nFichas(st) ? `${indice(st)} = ${valor(st)}` : '1')}.`,
+      es: st => `Tu montón: ${cuenta(nFichas(st) ? potYValor(st) : '1')}.`,
+      en: st => `Your pile: ${cuenta(nFichas(st) ? potYValor(st) : '1')}.`,
     },
     nota: {
       es: (e, a, b, c) => ({

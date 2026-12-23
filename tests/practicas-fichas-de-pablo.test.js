@@ -489,3 +489,17 @@ test('textos (reabierta 14-11): ningún feedback repite un número consigo mismo
   }
   assert.match(TX.mcd.buena.es({ 2: 1 }, { 3: 1 }).replace(/<[^>]+>/g, ''), /no tienen ninguna ficha en común: el m\.c\.d\. = 1/);
 });
+
+test('sin igualdades vacías: «7» y no «7 = 7» en el enunciado de «Dividir es quitar» ni en «Tu montón: 2» (revisión de la app, 23-12)', () => {
+  for (const idioma of ['es', 'en']) {
+    const enunciado = TX.quita.instruccion[idioma]({ 3: 3, 7: 2 }, { 7: 1 });
+    assert.ok(!/\b7 = 7\b/.test(enunciado), enunciado);
+    assert.ok(enunciado.includes('1323 = 3<sup>3</sup> · 7<sup>2</sup>'), enunciado);
+    for (const tuyas of [TX.construye.tuyas, TX.producto.tuyas, TX.mcm.tuyas]) {
+      const t = tuyas[idioma]({ 2: 1 }, 12).replace(/<[^>]+>/g, '');
+      assert.ok(!/\b2 = 2\b/.test(t), t);
+    }
+    const div = TX.divisores.instruccion[idioma]({ 3: 3, 5: 1 });
+    assert.ok(div.includes('135 = 3<sup>3</sup> · 5'), div);
+  }
+});
