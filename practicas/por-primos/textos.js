@@ -13,6 +13,8 @@ const NUM = {
 const num = (idioma, n) => NUM[idioma][n] ?? String(n);
 const pot = (p, e) => (e === 1 ? `${p}` : `${p}<sup>${e}</sup>`);
 const cuenta = html => `<span class="cuenta">${html}</span>`;
+/** «12 = 2<sup>2</sup> · 3», pero «5» y «1» solos, sin «5 = 5» ni «1 = 1» (revisión de la app, 23-12). */
+const ig = (v, f) => (String(v) === f ? f : `${v} = ${f}`);
 
 const regla = (es, en) => ({ es: `<strong>${es}</strong>`, en: `<strong>${en}</strong>` });
 
@@ -138,11 +140,11 @@ export const TX = {
       4: { es: 'El m.c.d. lleva cada primo con el menor exponente. Como solo se puede dividir, se baja lo que sobra.', en: 'The GCD has each prime with the smallest exponent. As you can only divide, you lower what is too much.' },
     },
     sube: {
-      es: (p, tiene, hace, n) => `el ${p}: tu número tiene exponente ${tiene} y el objetivo ${hace}; pulsa · ${p} (${n === 1 ? 'una vez' : `${n} veces`})`,
+      es: (p, tiene, hace, n) => `El ${p}: tu número tiene exponente ${tiene} y el objetivo ${hace}; pulsa · ${p} (${n === 1 ? 'una vez' : `${n} veces`})`,
       en: (p, tiene, hace, n) => `${p}: your number has exponent ${tiene} and the target ${hace}; press · ${p} (${n === 1 ? 'once' : `${n} times`})`,
     },
     baja: {
-      es: (p, tiene, hace, n) => `el ${p}: tu número tiene exponente ${tiene} y el objetivo ${hace}; pulsa : ${p} (${n === 1 ? 'una vez' : `${n} veces`})`,
+      es: (p, tiene, hace, n) => `El ${p}: tu número tiene exponente ${tiene} y el objetivo ${hace}; pulsa : ${p} (${n === 1 ? 'una vez' : `${n} veces`})`,
       en: (p, tiene, hace, n) => `${p}: your number has exponent ${tiene} and the target ${hace}; press : ${p} (${n === 1 ? 'once' : `${n} times`})`,
     },
     resto: { es: 'Los demás primos ya están bien.', en: 'The other primes are already fine.' },
@@ -162,7 +164,7 @@ export const TX = {
     todos: {
       regla: { es: 'Cada divisor lleva los mismos primos que el número, cada uno con un exponente desde 0 hasta el que tiene el número.', en: 'Each divisor has the same primes as the number, each one with an exponent from 0 up to the one the number has.' },
       primo: {
-        es: (p, e) => `el ${p} puede ir con exponente ${Array.from({ length: e }, (_, i) => i).join(', ')} o ${e}`,
+        es: (p, e) => `El ${p} puede ir con exponente ${Array.from({ length: e }, (_, i) => i).join(', ')} o ${e}`,
         en: (p, e) => `${p} can go with exponent ${Array.from({ length: e }, (_, i) => i).join(', ')} or ${e}`,
       },
       cuenta: { es: (n, k) => `${n} tiene ${k} divisores`, en: (n, k) => `${n} has ${k} divisors` },
@@ -172,40 +174,40 @@ export const TX = {
   expl: {
     // Cabecera de la comparación de exponentes.
     esMultiplo: {
-      es: (a, fa, b, fb) => `${cuenta(`${a} = ${fa}`)} es múltiplo de ${cuenta(`${b} = ${fb}`)}: tiene todos sus primos, cada uno con exponente igual o mayor.`,
-      en: (a, fa, b, fb) => `${cuenta(`${a} = ${fa}`)} is a multiple of ${cuenta(`${b} = ${fb}`)}: it has all its primes, each one with an equal or greater exponent.`,
+      es: (a, fa, b, fb) => `${cuenta(ig(a, fa))} es múltiplo de ${cuenta(ig(b, fb))}: tiene todos sus primos, cada uno con exponente igual o mayor.`,
+      en: (a, fa, b, fb) => `${cuenta(ig(a, fa))} is a multiple of ${cuenta(ig(b, fb))}: it has all its primes, each one with an equal or greater exponent.`,
     },
     esDivisor: {
-      es: (a, fa, b, fb) => `${cuenta(`${a} = ${fa}`)} es divisor de ${cuenta(`${b} = ${fb}`)}: ningún primo pasa del exponente que tiene el objetivo.`,
-      en: (a, fa, b, fb) => `${cuenta(`${a} = ${fa}`)} is a divisor of ${cuenta(`${b} = ${fb}`)}: no prime goes over the exponent in the target.`,
+      es: (a, fa, b, fb) => `${cuenta(ig(a, fa))} es divisor de ${cuenta(ig(b, fb))}: ningún primo pasa del exponente que tiene el objetivo.`,
+      en: (a, fa, b, fb) => `${cuenta(ig(a, fa))} is a divisor of ${cuenta(ig(b, fb))}: no prime goes over the exponent in the target.`,
     },
     // Fallo de múltiplo: lista de primos que faltan, [[p, tiene, hace falta], …].
     noMultiplo: {
-      es: (b, fb, a, fa, faltan) => `Para ser múltiplo de ${cuenta(`${b} = ${fb}`)} hacen falta, como mínimo, todos sus primos con sus exponentes. Tu número, ${cuenta(fa)}: ${faltan.map(([p, e, n]) => `${e === 0 ? `no tiene ningún ${p}` : `solo tiene ${pot(p, e)}`}, te ${n - e === 1 ? 'falta' : 'faltan'} ${num('es', n - e)} ${p} más`).join('; ')}.`,
-      en: (b, fb, a, fa, faltan) => `To be a multiple of ${cuenta(`${b} = ${fb}`)} you need at least all its primes with their exponents. Your number, ${cuenta(fa)}: ${faltan.map(([p, e, n]) => `${e === 0 ? `it has no ${p}` : `it only has ${pot(p, e)}`}, you need ${num('en', n - e)} more ${p}${n - e === 1 ? '' : 's'}`).join('; ')}.`,
+      es: (b, fb, a, fa, faltan) => `Para ser múltiplo de ${cuenta(ig(b, fb))} hacen falta, como mínimo, todos sus primos con sus exponentes. Tu número, ${cuenta(fa)}: ${faltan.map(([p, e, n]) => `${e === 0 ? `no tiene ningún ${p}` : `solo tiene ${pot(p, e)}`}, te ${n - e === 1 ? 'falta' : 'faltan'} ${num('es', n - e)} ${p} más`).join('; ')}.`,
+      en: (b, fb, a, fa, faltan) => `To be a multiple of ${cuenta(ig(b, fb))} you need at least all its primes with their exponents. Your number, ${cuenta(fa)}: ${faltan.map(([p, e, n]) => `${e === 0 ? `it has no ${p}` : `it only has ${pot(p, e)}`}, you need ${num('en', n - e)} more ${p}${n - e === 1 ? '' : 's'}`).join('; ')}.`,
     },
     // Fallo de divisor: lista de primos que sobran, [[p, tiene, objetivo], …].
     noDivisor: {
-      es: (b, fb, a, fa, sobran) => `Para ser divisor de ${cuenta(`${b} = ${fb}`)} no puedes pasarte del exponente de ningún primo. Tu número, ${cuenta(fa)}: ${sobran.map(([p, e, o]) => `${o === 0 ? `el objetivo no tiene ningún ${p}` : `el objetivo solo tiene ${pot(p, o)}`}, ${e - o === 1 ? 'sobra' : 'sobran'} ${num('es', e - o)} ${p}`).join('; ')}.`,
-      en: (b, fb, a, fa, sobran) => `To be a divisor of ${cuenta(`${b} = ${fb}`)} you cannot go over the exponent of any prime. Your number, ${cuenta(fa)}: ${sobran.map(([p, e, o]) => `${o === 0 ? `the target has no ${p}` : `the target only has ${pot(p, o)}`}, ${num('en', e - o)} ${p}${e - o === 1 ? '' : 's'} too many`).join('; ')}.`,
+      es: (b, fb, a, fa, sobran) => `Para ser divisor de ${cuenta(ig(b, fb))} no puedes pasarte del exponente de ningún primo. Tu número, ${cuenta(fa)}: ${sobran.map(([p, e, o]) => `${o === 0 ? `el objetivo no tiene ningún ${p}` : `el objetivo solo tiene ${pot(p, o)}`}, ${e - o === 1 ? 'sobra' : 'sobran'} ${num('es', e - o)} ${p}`).join('; ')}.`,
+      en: (b, fb, a, fa, sobran) => `To be a divisor of ${cuenta(ig(b, fb))} you cannot go over the exponent of any prime. Your number, ${cuenta(fa)}: ${sobran.map(([p, e, o]) => `${o === 0 ? `the target has no ${p}` : `the target only has ${pot(p, o)}`}, ${num('en', e - o)} ${p}${e - o === 1 ? '' : 's'} too many`).join('; ')}.`,
     },
     // Ejercicio 3.
     mcmSobra: {
-      es: (b, sobran, m, fm, a) => `Es múltiplo de ${b}, pero no el más pequeño: ${sobran.map(([p, n]) => `sobra${n === 1 ? '' : 'n'} ${num('es', n)} ${p}`).join('; ')}. El m.c.m. de ${a} y ${b} es ${cuenta(`${m} = ${fm}`)}.`,
-      en: (b, sobran, m, fm, a) => `It is a multiple of ${b}, but not the smallest: ${sobran.map(([p, n]) => `${num('en', n)} ${p}${n === 1 ? '' : 's'} too many`).join('; ')}. The LCM of ${a} and ${b} is ${cuenta(`${m} = ${fm}`)}.`,
+      es: (b, sobran, m, fm, a) => `Es múltiplo de ${b}, pero no el más pequeño: ${sobran.map(([p, n]) => `sobra${n === 1 ? '' : 'n'} ${num('es', n)} ${p}`).join('; ')}. El m.c.m. de ${a} y ${b} es ${cuenta(ig(m, fm))}.`,
+      en: (b, sobran, m, fm, a) => `It is a multiple of ${b}, but not the smallest: ${sobran.map(([p, n]) => `${num('en', n)} ${p}${n === 1 ? '' : 's'} too many`).join('; ')}. The LCM of ${a} and ${b} is ${cuenta(ig(m, fm))}.`,
     },
     mcmBien: {
-      es: (v, f, a, b) => `Has llegado a ${cuenta(`${f} = ${v}`)}, el m.c.m. de ${a} y ${b}: cada primo, con el mayor exponente.`,
-      en: (v, f, a, b) => `You have reached ${cuenta(`${f} = ${v}`)}, the LCM of ${a} and ${b}: each prime, with the greatest exponent.`,
+      es: (v, f, a, b) => `Has llegado a ${cuenta(String(v) === f ? f : `${f} = ${v}`)}, el m.c.m. de ${a} y ${b}: cada primo, con el mayor exponente.`,
+      en: (v, f, a, b) => `You have reached ${cuenta(String(v) === f ? f : `${f} = ${v}`)}, the LCM of ${a} and ${b}: each prime, with the greatest exponent.`,
     },
     // Ejercicio 4.
     mcdDeMas: {
-      es: (b, quitados, m, fm, a) => `Es divisor de ${b}, pero has dividido de más: ${quitados.map(([p, n]) => `no hacía falta quitar ${num('es', n)} ${p}`).join('; ')}. El m.c.d. de ${a} y ${b} es ${cuenta(`${m} = ${fm}`)}.`,
-      en: (b, quitados, m, fm, a) => `It is a divisor of ${b}, but you have divided too much: ${quitados.map(([p, n]) => `you did not need to take away ${num('en', n)} ${p}${n === 1 ? '' : 's'}`).join('; ')}. The GCD of ${a} and ${b} is ${cuenta(`${m} = ${fm}`)}.`,
+      es: (b, quitados, m, fm, a) => `Es divisor de ${b}, pero has dividido de más: ${quitados.map(([p, n]) => `no hacía falta quitar ${num('es', n)} ${p}`).join('; ')}. El m.c.d. de ${a} y ${b} es ${cuenta(ig(m, fm))}.`,
+      en: (b, quitados, m, fm, a) => `It is a divisor of ${b}, but you have divided too much: ${quitados.map(([p, n]) => `you did not need to take away ${num('en', n)} ${p}${n === 1 ? '' : 's'}`).join('; ')}. The GCD of ${a} and ${b} is ${cuenta(ig(m, fm))}.`,
     },
     mcdBien: {
-      es: (v, f, a, b) => `Has llegado a ${cuenta(v === 1 ? '1' : `${f} = ${v}`)}, el m.c.d. de ${a} y ${b}: cada primo, con el menor exponente.`,
-      en: (v, f, a, b) => `You have reached ${cuenta(v === 1 ? '1' : `${f} = ${v}`)}, the GCD of ${a} and ${b}: each prime, with the smallest exponent.`,
+      es: (v, f, a, b) => `Has llegado a ${cuenta(String(v) === f || v === 1 ? `${v}` : `${f} = ${v}`)}, el m.c.d. de ${a} y ${b}: cada primo, con el menor exponente.`,
+      en: (v, f, a, b) => `You have reached ${cuenta(String(v) === f || v === 1 ? `${v}` : `${f} = ${v}`)}, the GCD of ${a} and ${b}: each prime, with the smallest exponent.`,
     },
     // Ejercicio 5. Frases normales (sin `cuenta`, que no se parte en líneas).
     todosNo: {

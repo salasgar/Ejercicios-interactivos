@@ -58,7 +58,7 @@ test('por-primos · ejercicio 5: la respuesta es la lista de todos los divisores
       // Revisión 193: «exponente 0, 1 o 2» (con «o» antes del último), uno por primo.
       for (const [p, e] of item.factN) {
         const lista = `${Array.from({ length: e }, (_, k) => k).join(', ')} ${idioma === 'es' ? 'o' : 'or'} ${e}`;
-        assert.ok(html.includes(idioma === 'es' ? `el ${p} puede ir con exponente ${lista}.` : `${p} can go with exponent ${lista}.`), html);
+        assert.ok(html.includes(idioma === 'es' ? `El ${p} puede ir con exponente ${lista}.` : `${p} can go with exponent ${lista}.`), html);
       }
     }
   }

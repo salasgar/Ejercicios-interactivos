@@ -244,3 +244,36 @@ test('una lista guardada con 4 ejercicios se carga con el quinto vacío', () => 
   assert.strictEqual(adaptarProgreso('por-primos', guardada), guardada);
   assert.equal(guardada[4], undefined);
 });
+
+import { explicaToques, explicaTodos } from '../practicas/por-primos/logica.js';
+
+test('feedback y ayuda: sin igualdades vacías («1 = 1», «5 = 5») y los pasos de la ayuda en mayúscula (revisión de la app, 23-12)', () => {
+  const plano = h => h.replace(/<[^>]+>/g, '');
+  const rng = crearRng(2312);
+  // Ejercicio 2: llegar a 1 (dividiendo todo) es un divisor de cualquier objetivo.
+  for (let i = 0; i < 300; i++) {
+    const item = generar(2, rng);
+    for (const idioma of ['es', 'en']) {
+      const f = plano(explicar(item, [], idioma));
+      assert.ok(f.startsWith(idioma === 'es' ? '1 es divisor de ' : '1 is a divisor of '), f);
+    }
+  }
+  // Objetivo primo (5 o 7) en los ejercicios 1 y 2: «Para ser múltiplo de 5», sin «5 = 5».
+  const objetivo = [[5, 1]], partida = [[2, 1]];
+  for (const [j, actual] of [[1, [[2, 1]]], [2, [[2, 1], [5, 1]]]]) {
+    for (const idioma of ['es', 'en']) {
+      const f = plano(explicar({ ejercicio: j, objetivo, partida }, actual, idioma));
+      assert.ok(!/\b5 = 5\b/.test(f), f);
+    }
+  }
+  // La ayuda: cada paso de la lista empieza en mayúscula (en español, «El 3: …»).
+  for (let j = 1; j <= 4; j++) {
+    for (let i = 0; i < 300; i++) {
+      const item = generar(j, rng);
+      for (const paso of explicaToques(item, { idioma: 'es' }).match(/<li>[^<]*/g) ?? []) assert.match(paso, /^<li>El \d/, paso);
+    }
+  }
+  for (let i = 0; i < 100; i++) {
+    for (const paso of explicaTodos(generarTodos(rng), { idioma: 'es' }).match(/<li>[^<]*/g)) assert.match(paso, /^<li>El \d/, paso);
+  }
+});
