@@ -130,3 +130,13 @@ test('que-porcentaje · ahorros: el regalo cuesta como mucho 60,00 € (cota pro
   }
   assert.ok(n > 100, `${n} ítems de ahorros`);
 });
+
+test('ej. 3: la solución en inglés no lleva comillas españolas (revisión del 23-12-2026)', () => {
+  // Salía «The answer is: «It asks for the total».».
+  const rng = crearRng(323);
+  for (let i = 0; i < 300; i++) {
+    const it = L.generarTipo(rng);
+    assert.doesNotMatch(X.explicaTipo(it, 'en'), /[«»]/);
+    assert.match(X.explicaTipo(it, 'es'), /«/);
+  }
+});

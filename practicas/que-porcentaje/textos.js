@@ -184,7 +184,7 @@ export function datosDelEnunciado(item, idioma) {
 }
 const PREGUNTAS_ORDEN = ['porcentaje', 'parte', 'total'];
 
-export const explicaTipo = (item, idioma) => `${datosDelEnunciado(item, idioma)} ${respuesta(`«${PIDEN[item.pregunta][idioma]}»`, idioma)}`;
+export const explicaTipo = (item, idioma) => `${datosDelEnunciado(item, idioma)} ${respuesta(idioma === 'es' ? `«${PIDEN[item.pregunta][idioma]}»` : `“${PIDEN[item.pregunta][idioma]}”`, idioma)}`;
 export function feedbackTipo(item, elegida, idioma) {
   const eligio = idioma === 'es' ? `Has elegido «${PIDEN[elegida][idioma]}».` : `You chose “${PIDEN[elegida][idioma]}”.`;
   return limpio(`${eligio} ${explicaTipo(item, idioma)}`);
