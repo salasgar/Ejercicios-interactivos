@@ -34,7 +34,7 @@ const figuraSinRotulo = (a, idioma, anchoMax) => angulo({ grados: a.g, giro: a.g
 
 // ─── Ejercicio 1: por su medida ───────────────────────────────────────────────
 
-const FRASES = [L('Un ángulo mide {g}°.', 'An angle measures {g}°.'), L('El ángulo que hemos dibujado es de {g}°.', 'The angle we drew is {g}°.')];
+const FRASES = [L('Un ángulo mide {g}°.', 'An angle measures {g}°.'), L('La amplitud de un ángulo es de {g}°.', 'The size of an angle is {g}°.')];
 
 export function enunciadoMedida(item, idioma) {
   const pregunta = idioma === 'es' ? '¿Cómo es este ángulo?' : 'What kind of angle is it?';

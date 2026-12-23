@@ -137,3 +137,9 @@ test('clasifica-angulo · el 40° de la hoja 1 no sale en los ej. 1 y 2, y el in
   }
   assert.ok(n && TX);
 });
+
+test('ejercicio 1: la frase no habla de un dibujo que no se ve (revisión de la app, 23-12)', () => {
+  for (const it of items(ej1, 61).filter(i => i.forma === 'frase').slice(0, 300)) {
+    for (const idioma of IDIOMAS) assert.doesNotMatch(plano(X.enunciadoMedida(it, idioma)), /dibuj|drew|drawn|picture/, plano(X.enunciadoMedida(it, idioma)));
+  }
+});
