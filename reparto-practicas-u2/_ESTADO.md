@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-23T20:03Z por s-20261223T200318-1053043e al reclamar la 285 (revisión de la app, U7): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-23T19:43Z por s-20261223T194257-825eaf80 al reclamar la 284 (revisión de la app, U6): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-23T18:43Z por s-20261223T184212-a838d26f (alta de 284, 285 y 286): **solo se añaden sus tres filas**, no regeneración completa.
@@ -33,8 +35,6 @@ Actualizado 2026-12-16T00:18Z por s-20261215T235652-92b712f4 al cerrar la 274 (L
 Actualizado 2026-12-15T23:57Z por s-20261215T235652-92b712f4 al reclamar la 274 (publicación del paquete 4 de la U8: nombra-poligono y nombre-mas-preciso; 264 y 265 LISTAS, hoja 4 y examen 4 de la U8 LISTOS): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-15T23:54Z por s-20261215T232705-a4e03ac0 al cerrar la 273 (LISTA sin publicar: hipotenusa-o-cateto, pitagoras-figura y errores8 REABIERTAS; docs bfdd31cf; npm test 3357/3357; la reserva de Pitágoras espera decisión de Juan Luis): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-15T23:27Z por s-20261215T232705-a4e03ac0 al reclamar la 273 (publicación del paquete 3 de la U8: hipotenusa-o-cateto, pitagoras-figura y errores8; la hoja 3 y el examen 3 de la U8 ya están LISTOS; EXTERNO de las 271-276 al día en la copia s-20261215T232705-a4e03ac0 del script): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -418,13 +418,13 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 282 | Los tiempos de la 279 en la pestaña «Hoy» del panel y en el correo diario | tareas/tarea-282-tiempos-en-panel-y-correo.md | 279 LISTA (lo está desde el 9-12) · ningún reclamo vivo de otra tarea que toque `practicas/profesor-hoy.js` (la 281 lo tiene entre sus ficheros: **no en parale… | 45 min | MEDIO | — | reparto-practicas-u2/salidas/282-tiempos-panel-correo/ | LISTA | terminada 23:01Z (15-dic) · commit 5bd46a1 |
 | 283 | Una sola pregunta por respuesta: fuera las repreguntas (regla, repaso de todas las prácticas y arreglo de la U3 y la U4) | tareas/tarea-283-una-pregunta-por-respuesta.md | 281 LISTA (esta tarea usa su `tareaPara` y su campo `breve`) · ningún reclamo vivo de otra tarea sobre las carpetas de práctica que vayas a tocar ni sobre `pra… | 3 h | ALTO (cambia qué se le pregunta al alumno en ejercicios que cuentan para nota y que tienen progreso guardado; decidir qué repregunta es «realmente necesaria» es criterio, no mecánica) | — | reparto-practicas-u2/salidas/283-una-pregunta-por-respuesta/ | LISTA | terminada 23:22Z (15-dic) |
 | 284 | Revisar los ejercicios de la unidad 6 (línea F de la mejora, repartida) | tareas/tarea-284-revision-app-u6.md | ninguna | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/284-revision-app-u6/ | EN CURSO | s-20261223T194257-825eaf80 · caduca 22:42:57Z (23-dic) |
-| 285 | Revisar los ejercicios de la unidad 7 (línea F de la mejora, repartida) | tareas/tarea-285-revision-app-u7.md | ninguna | 120 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/285-revision-app-u7/ | PENDIENTE (prioridad baja) | — |
-| 286 | Revisar los ejercicios de la unidad 8 (línea F de la mejora, repartida) | tareas/tarea-286-revision-app-u8.md | ninguna | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/286-revision-app-u8/ | PENDIENTE (prioridad baja) | — |
+| 285 | Revisar los ejercicios de la unidad 7 (línea F de la mejora, repartida) | tareas/tarea-285-revision-app-u7.md | ninguna | 120 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/285-revision-app-u7/ | EN CURSO | s-20261223T200318-1053043e · caduca 00:03:18Z (24-dic) |
+| 286 | Revisar los ejercicios de la unidad 8 (línea F de la mejora, repartida) | tareas/tarea-286-revision-app-u8.md | ninguna | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/286-revision-app-u8/ | PENDIENTE | — |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-23 19:43Z**: BLOQUEADA 2 (276, 277) · EN CURSO 1 (284) · LISTA 281 · PENDIENTE 2 (285, 286).
+**Foto a 2026-12-23 20:03Z**: BLOQUEADA 2 (276, 277) · EN CURSO 2 (284, 285) · LISTA 281 · PENDIENTE 1 (286).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
