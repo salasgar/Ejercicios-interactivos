@@ -253,6 +253,7 @@ export function explicar(it, respuesta, idioma) {
   const codigo = diagnosticar(it, respuesta);
   if (codigo === null) return '';
   const A = numA(it), B = numB(it);
+  if (codigo === 'cero' && it.pide === 'mcm') return x.cero_mcm[idioma](A, B, Math.max(it.a, it.b));
   if (codigo === 'cero') {
     const resto = it.comunes.length
       ? x.cero_con_comunes[idioma](A, B, it.comunes.map(([p]) => p).join(', '))

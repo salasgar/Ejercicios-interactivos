@@ -103,11 +103,11 @@ export const TX = {
       en: (p, A, ea, B, eb) => `${p} appears ${veces.en(ea)} in ${A} and ${veces.en(eb)} in ${B}`,
     },
     sobra: {
-      es: (p, n) => `solo salen ${parejas.es(n)} de ${p}. Lo que sobra se queda en su lado.`,
+      es: (p, n) => `solo ${n === 1 ? 'sale' : 'salen'} ${parejas.es(n)} de ${p}. Lo que sobra se queda en su lado.`,
       en: (p, n) => `you can only make ${parejas.en(n)} of ${p}. The extra tiles stay on their own side.`,
     },
     falta: {
-      es: (p, n, hechas) => `salen ${parejas.es(n)} de ${p}, y en «común» ${hechas === 0 ? 'no has hecho ninguna' : `solo has hecho ${hechas}`}.`,
+      es: (p, n, hechas) => `${n === 1 ? 'sale' : 'salen'} ${parejas.es(n)} de ${p}, y en «común» ${hechas === 0 ? 'no has hecho ninguna' : `solo has hecho ${hechas}`}.`,
       en: (p, n, hechas) => `you can make ${parejas.en(n)} of ${p}, but in “common” you made ${hechas === 0 ? 'none' : `only ${hechas}`}.`,
     },
     lo_comun: { es: 'lo común', en: 'the common part' },
@@ -166,6 +166,11 @@ export const TX = {
     cero_sin_comunes: {
       es: 'Sin primos comunes, el m.c.d. es 1.',
       en: 'With no common prime factors, the GCD is 1.',
+    },
+    // El 0 en el m.c.m.: antes salía el texto del m.c.d. («Sin primos comunes, el m.c.d. es 1»).
+    cero_mcm: {
+      es: (A, B, mayor) => `El m.c.m. nunca es 0: es el menor múltiplo común de ${A} y ${B} sin contar el 0, así que nunca es menor que ${mayor}.`,
+      en: (A, B, mayor) => `The LCM is never 0: it is the smallest common multiple of ${A} and ${B} apart from 0, so it is never less than ${mayor}.`,
     },
     cero_con_comunes: {
       es: (A, B, lista) => `Además, ${A} y ${B} sí tienen primos comunes: ${lista}.`,
@@ -240,7 +245,8 @@ export const TX = {
     },
     // Revisión 193: la tarjeta dice dónde va cada ficha (eso es lo que se contesta), no el m.c.d.
     parejas: {
-      es: lista => `Haz parejas con el mismo primo, uno de cada número: salen ${lista}. Las parejas van al centro; lo que se queda sin pareja, a su lado.`,
+      // «sale 1 pareja de 3», «salen 2 parejas de 2», «salen 1 pareja de 2 y 1 pareja de 3» (revisión de la app, línea F).
+      es: lista => `Haz parejas con el mismo primo, uno de cada número: ${/^1 pareja de \d+$/.test(lista) ? 'sale' : 'salen'} ${lista}. Las parejas van al centro; lo que se queda sin pareja, a su lado.`,
       en: lista => `Make pairs with the same prime, one from each number: you get ${lista}. The pairs go in the middle; anything without a pair stays on its own side.`,
     },
     pareja_de: { es: (n, p) => `${parejas.es(n)} de ${p}`, en: (n, p) => `${parejas.en(n)} of ${p}` },

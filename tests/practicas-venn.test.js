@@ -370,3 +370,25 @@ test('venn: textos en los dos idiomas, sin «×», sin HCF y sin «primos entre 
   recorrer(NOMBRE, 'NOMBRE');
   assert.equal(TX.ejercicios.length, 4);
 });
+
+test('revisión de la app (línea F): el 0 en un m.c.m. habla del m.c.m. (antes, del m.c.d.), y «sale 1 pareja»', async () => {
+  const { explicaVenn } = await import('../practicas/venn/logica.js');
+  const rng = crearRng(41);
+  let vistos = 0;
+  for (let i = 0; i < 400; i++) {
+    const it = generarMcm(rng);
+    for (const idioma of ['es', 'en']) {
+      const html = explicar(it, 0, idioma);
+      assert.doesNotMatch(html, /m\.c\.d\.|GCD/, html);
+      assert.match(html, idioma === 'es' ? /El m\.c\.m\. nunca es 0/ : /The LCM is never 0/, html);
+      assert.ok(html.includes(String(Math.max(it.a, it.b))), html);
+    }
+    vistos++;
+  }
+  assert.ok(vistos > 100);
+  for (let i = 0; i < 400; i++) {
+    const it = generarVenn(rng);
+    const html = explicaVenn(it, 'es');
+    assert.doesNotMatch(html, /salen 1 pareja de \d+\./, html);
+  }
+});
