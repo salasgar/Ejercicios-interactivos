@@ -475,3 +475,52 @@ test('Ejercicio 4 de la práctica: nombres de los errores en los dos idiomas', (
   assert.ok(nombreDe('inicial-menos-final').en);
   assert.ok(nombreDe('calco-del-espanol').es);
 });
+
+// Revisión de la app (línea F, 23-12): los feedbacks decían cuentas falsas («1 − 4 = 3», «−36 − −32 → −4 = −4»),
+// nombraban errores que el alumno no había cometido y en español «no la del exponente».
+test('revisión de la app: toda cuenta «a op b = c» de un feedback es verdad y está bien escrita', () => {
+  const num = t => leerEntero(t.replace(/[()]/g, ''));
+  let vistas = 0;
+  for (const [, generar] of EJERCICIOS) for (const it of items(generar, 31)) {
+    for (const o of it.opciones) {
+      if (!o.por_que) continue;
+      for (const idioma of ['es', 'en']) {
+        assert.doesNotMatch(o.por_que[idioma], /[−+] −|→/, o.por_que[idioma]);
+        const m = o.por_que[idioma].match(/^(\(?−?\d+\)?) ([−+·]) (\(?−?\d+\)?) = (−?\d+)/);
+        if (!m) continue;
+        vistas++;
+        const [a, b, r] = [num(m[1]), num(m[3]), num(m[4])];
+        assert.equal(m[2] === '+' ? a + b : m[2] === '−' ? a - b : a * b, r, o.por_que[idioma]);
+      }
+    }
+  }
+  assert.ok(vistas > 1000, `cuentas vistas: ${vistas}`);
+});
+
+test('revisión de la app: «no el exponente», el −n² con los números del ítem y el pez sin errores que no son', () => {
+  for (const it of items(generarPotencias, 32).filter(i => i.plantilla === 'base_exponente')) {
+    for (const o of it.opciones) if (o.error === 'resultado-por-base') assert.match(o.por_que.es, /, no (la base|el exponente)\.$/);
+  }
+  let pez = 0, cuadrado = 0;
+  for (const it of items(generarPalabras, 33)) {
+    if (it.plantilla === 'frase_potencia' && !it.frase.startsWith('the opposite')) {
+      const n = Number(it.opciones.find(o => o.correcta).texto.match(/\d+/)[0]);
+      const f = it.opciones.find(o => o.error === 'parentesis-ignorado');
+      if (f) { cuadrado++; assert.ok(f.por_que.es.startsWith(`−${n}² = −${n * n}: sin paréntesis`), f.por_que.es); if (n !== 3) assert.doesNotMatch(f.por_que.es, /\(−3\)/); }
+    }
+    if (it.plantilla === 'profundidad' && it.frase.includes('turtle')) {
+      pez++;
+      const hondo = Number(it.frase.match(/fish is at −(\d+) m/)[1]);
+      for (const o of it.opciones.filter(x => !x.correcta)) {
+        assert.notEqual(o.error, 'suma-valores-absolutos', 'los dos son negativos');
+        assert.notEqual(o.error, 'diferencia-sin-signo');
+        if (o.texto === `${hondo} m`) assert.equal(o.error, 'dato-del-enunciado');
+      }
+    }
+    if (it.plantilla === 'cambio') {
+      const [x] = it.frase.match(/−?\d+(?= °C)/g).map(leerEntero);
+      for (const o of it.opciones) if (o.error === 'restar-negativo') assert.ok(x < 0, `${it.frase}: no se resta ningún negativo`);
+    }
+  }
+  assert.ok(pez > 50 && cuadrado > 50, `pez ${pez}, cuadrado ${cuadrado}`);
+});

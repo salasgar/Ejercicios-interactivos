@@ -37,6 +37,7 @@ export const ERRORES_LECTURA = {
   'resultado-por-base': { nombre: { es: 'Ha dado el resultado de la potencia en vez de la base o el exponente', en: 'Gave the value of the power instead of the base or the exponent' } },
   'par-impar-confundido': { nombre: { es: 'Ha confundido par e impar', en: 'Mixed up even and odd' } },
   'orden-contrario': { nombre: { es: 'Ha cambiado el sentido de la comparación', en: 'Reversed the comparison' } },
+  'dato-del-enunciado': { nombre: { es: 'Ha dado un dato del enunciado en vez de lo que se pregunta', en: 'Gave a number from the problem instead of what is asked' } },
 };
 
 /** Nombre {es, en} de cualquier error de la práctica. */
@@ -503,7 +504,7 @@ function baseExponente(rng) {
   const buena = pregunta ? b : e;
   const falsas = [
     { texto: fmt(pregunta ? e : b), error: 'base-exponente-confundidos', por_que: lastima(`${fmt(pregunta ? e : b)} es ${pregunta ? 'el exponente' : 'la base'}.`, `${fmt(pregunta ? e : b)} is the ${pregunta ? 'exponent' : 'base'}.`) },
-    { texto: fmt(Math.pow(b, e)), error: 'resultado-por-base', por_que: lastima(`${fmt(Math.pow(b, e))} es el valor de la potencia, no la ${pregunta ? 'base' : 'del exponente'}.`, `${fmt(Math.pow(b, e))} is the value of the power, not the ${parte}.`) },
+    { texto: fmt(Math.pow(b, e)), error: 'resultado-por-base', por_que: lastima(`${fmt(Math.pow(b, e))} es el valor de la potencia, no ${pregunta ? 'la base' : 'el exponente'}.`, `${fmt(Math.pow(b, e))} is the value of the power, not the ${parte}.`) },
     { texto: fmt(b * e), error: 'base-por-exponente', por_que: conError('base-por-exponente', `${aTexto(opNumero(b, '*', e))} = ${fmt(b * e)}`) },
   ];
   return armar(rng, {
@@ -587,7 +588,9 @@ function frasePotencia(rng) {
   const v = evaluar(buena);
   const falsas = simbolos(opuesto
     ? [[`(-${n})^2`, 'menos-en-la-base'], [`-${n}^3`, 'exponente-cambiado'], [`-${n} * 2`, 'base-por-exponente'], [`${n} ^ 2`, 'signo-cambiado']]
-    : [[`-${n}^2`, 'parentesis-ignorado'], [`(-${n})^3`, 'exponente-cambiado'], [`-${n} * 2`, 'base-por-exponente'], [`${n} * 2`, 'base-por-exponente']], v);
+    // El nombre del error trae su propio ejemplo, (−3)²: aquí, con los números del ítem (revisión de la app, línea F).
+    : [[`-${n}^2`, 'parentesis-ignorado', lastima(`−${n}² = ${fmt(-n * n)}: sin paréntesis, el menos no está en la base. «${frase}» eleva el −${n} entero.`,
+      `−${n}² = ${fmt(-n * n)}: without brackets, the minus sign is not part of the base. “${frase}” raises the whole −${n}.`)], [`(-${n})^3`, 'exponente-cambiado'], [`-${n} * 2`, 'base-por-exponente'], [`${n} * 2`, 'base-por-exponente']], v);
   return armar(rng, {
     plantilla: 'frase_potencia', instruccion: 'simbolos', frase,
     correcta: { texto: aTexto(buena), html: htmlEnt(buena) }, falsas,
@@ -620,8 +623,10 @@ function cambio(rng) {
   const g = k => `${fmt(k)} ${grados(k)}`;
   const cand = [
     ['inicial-menos-final', x - y, `${fmt(x)} − ${fmtPar(y)}`],
-    ['diferencia-sin-signo', Math.abs(Math.abs(x) - Math.abs(y)), `${Math.abs(x)} − ${Math.abs(y)}`],
-    ['restar-negativo', x + y, `${fmt(x)} + ${fmtPar(y)}`],
+    // El mayor menos el menor: con |x| < |y|, «1 − 4 = 3» era una cuenta falsa.
+    ['diferencia-sin-signo', Math.abs(Math.abs(x) - Math.abs(y)), `${Math.max(Math.abs(x), Math.abs(y))} − ${Math.min(Math.abs(x), Math.abs(y))}`],
+    // x + y: con x negativo, ha restado −x como si fuera positivo; con x positivo no se resta ningún negativo: ha sumado.
+    x < 0 ? ['restar-negativo', x + y, `${fmt(y)} − ${-x}`] : ['operacion-cambiada', x + y, `${fmt(y)} + ${x}`],
   ];
   const falsas = cand.filter(([, v]) => v !== d).map(([error, v, cuenta]) => ({
     texto: g(v), error, por_que: conError(error, `${cuenta} = ${fmt(v)}`),
@@ -657,7 +662,7 @@ function cuantoMas(rng) {
     ? `How much warmer is ${c1} (${fmt(calor)} °C) than ${c2} (${fmt(frio)} °C)?`
     : `How much colder is ${c2} (${fmt(frio)} °C) than ${c1} (${fmt(calor)} °C)?`;
   const cand = [
-    ['diferencia-sin-signo', Math.abs(Math.abs(calor) - Math.abs(frio)), `${Math.abs(calor)} − ${Math.abs(frio)}`],
+    ['diferencia-sin-signo', Math.abs(Math.abs(calor) - Math.abs(frio)), `${Math.max(calor, -frio)} − ${Math.min(calor, -frio)}`],
     ['restar-negativo', calor + frio, `${calor} + ${fmtPar(frio)}`],
     ['inicial-menos-final', frio - calor, `${fmt(frio)} − ${calor}`],
   ];
@@ -733,13 +738,16 @@ function profundidad(rng) {
   const hondo = rng.entero(10, 38), alto = rng.entero(2, hondo - 4);
   const d = hondo - alto;
   const m = z => `${fmt(z)} m`;
-  const cand = [['suma-valores-absolutos', hondo + alto, `${hondo} + ${alto}`], ['signo-cambiado', -d, `${fmt(-hondo)} − ${fmt(-alto)} → ${fmt(-d)}`], ['diferencia-sin-signo', Math.abs(hondo - alto) + alto, `${hondo} − ${alto} + ${alto}`]];
+  // La tercera es la profundidad del pez: un dato del enunciado, no una resta sin signos (antes decía «36 − 32 + 32 = 36»).
+  // Los dos son negativos: sumarlos no es «sumar aunque tienen signos distintos», es cambiar la operación.
+  const cand = [['operacion-cambiada', hondo + alto, `${hondo} + ${alto}`], ['signo-cambiado', -d, `${fmt(-hondo)} − ${fmtPar(-alto)}`],
+    ['dato-del-enunciado', hondo, null, lastima(`${hondo} m es lo hondo que está el pez, no lo que se pregunta: cuánto más hondo está que la tortuga.`, `${hondo} m is how deep the fish is, not what is asked: how much deeper it is than the turtle.`)]];
   const vistos = new Set([d]);
   const falsas = [];
-  for (const [error, val, c] of cand) {
+  for (const [error, val, c, por_que] of cand) {
     if (vistos.has(val)) continue;
     vistos.add(val);
-    falsas.push({ texto: m(val), error, por_que: conError(error, `${c} = ${fmt(val)}`) });
+    falsas.push({ texto: m(val), error, por_que: por_que ?? conError(error, `${c} = ${fmt(val)}`) });
   }
   return armar(rng, {
     plantilla: 'profundidad', instruccion: 'problema',
