@@ -2,6 +2,7 @@
 
 Actualizado: 2026-12-07 (alta de la coordinadora del reparto de la unidad 8, s-20261207T110100-8460df8b, el día de la firma F0 y **con el acta de la 02 de la U8 delante**, a partir de la ficha 232 de la unidad 7, con sus trampas)
 Precondición: **271 LISTA** para la primera tarea (y 272-276 para las siguientes: las propuestas dependen de qué prácticas quedan publicadas; se puede montar por paquetes y volver) · **Juan Luis delante**, con Chrome abierto, la extensión de Claude conectada y su sesión de Google iniciada en el panel · Disparo: MANUAL (sesión atendida) · **Plazo: mié 21-4 para la primera tarea (la tarea 50 del reparto de la U8 programa Classroom con estas tareas; la primera sale el lun 26-4 a las 8:00); después, por paquetes: jue 29-4 (la del mar 4-5), jue 6-5 (la del 10-5), jue 13-5 (la del 17-5), jue 20-5 (la del 24-5) y jue 27-5 (la del 31-5)**
+Espera: 271
 Duración esperada: 1 h (tiempo de sesión, no de persona) · Banda de modelo: ALTO · Encadenable con: la publicación que acabe de cerrar (271-276), en la misma sesión, si Juan Luis está delante
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/277-tareas-u8-panel/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
 Ficheros que toca (ninguna otra tarea en paralelo los toca): — (ninguno: solo su carpeta de salida; las tareas se crean en el panel, en Firestore, a través del editor)

@@ -2,6 +2,7 @@
 
 Actualizado: 2026-12-07 (alta de la coordinadora del reparto de la unidad 8, s-20261207T110100-8460df8b, el día de la firma F0 y **con el acta de la 02 de la U8 delante**, a partir de la ficha 227 de la unidad 7, con sus trampas)
 Precondición: 268 LISTA · la hoja 6 y el examen 6 (tareas 13 y 31) LISTOS en el reparto de la U8 (para el cotejo de casos) y los finales del bloque B (tareas 39-42) · no en paralelo con nada que toque `catalogo.js` o `docs/practicas-unidad8.md` · Disparo: MANUAL (sesión atendida) · **Plazo: jue 27-5 (la tarea semanal sale el lun 31-5 a las 8:00; ideal: en cuanto cierren las prácticas, la hoja 6 y el examen 6)**
+Espera: 268, U8:13, U8:31, U8:39, U8:40, U8:41, U8:42
 Duración esperada: 1 h 15 min (tiempo de sesión, no de persona) · Banda de modelo: ALTO · Encadenable con: 277 (si Juan Luis está delante)
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/276-publicar-u8-semana6/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
 Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/_comun/catalogo.js` (solo `disponible` de las 1), `docs/practicas-unidad8.md` (los apartados que la 257 dejó «por escribir» y la línea «**Publicadas** (a …)») y, solo si el test de una práctica que publicas exige `disponible: false`, esa línea de `tests/practicas-<slug>.test.js`, en el mismo commit
