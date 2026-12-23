@@ -33,6 +33,11 @@ Sale en clase el 1-2: es la primera de las tres.
   8000 ni el 9222 por defecto): puede haber otras dos revisiones en marcha. Al final, comprobar que no queda ninguno **tuyo**. Capturas en `/tmp/revision-app/u6/`.
 - Con la máquina muy cargada, Chrome no arranca (21-12, carga 20): espera y reintenta, no lo des por fallo de la app.
 - Un fallo de `practicas/_comun/` afecta a todas: no se toca aquí; se anota en la ENTREGA.
+- (284, 23-12) El primer `Page.navigate` de cada pasada da `ERR_CONNECTION_RESET` con `python3 -m http.server`: es el servidor, no la app.
+- (284, 23-12) El feedback no está en el ítem sino en `practica.js`/`textos.js`/`ayuda.js`: para leerlo de todas las respuestas, importar
+  `practica.js` en Node con `base.js` cambiado por un stub (`module.register` con un `resolve` propio) o copiarlo a `/tmp` con imports
+  absolutos y exportar sus funciones internas (`/tmp/revision-app/u6/exponer.mjs`).
+- (284, 23-12) Un test viejo puede pedir justo lo que se quiere quitar (el de la 191 en `transposicion`): se adapta conservando su intención.
 
 ## Al terminar
 `npm test` sin fallos y todo subido; `ENTREGA.md` y marcador `ENTREGA.md.ok-<sid>`; `hechos/terminadas/284--<sid>.md` con la duración real; `CERRADA`; tablón; un
