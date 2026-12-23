@@ -26,6 +26,17 @@ export function comprobarLinea(item, segundo) {
   return segundo === item.solucion;
 }
 
+/**
+ * El feedback del ejercicio 1: las dos listas de múltiplos hasta 60 y el primer segundo común. Va detrás de
+ * «¡Bien!» o de «No es correcto.», así que empieza en mayúscula («Azul: 4, 8…», antes «azul: 4, 8…»).
+ */
+export function feedbackLinea(item, idioma) {
+  const x = TX.linea;
+  const [a, b] = item.periodos;
+  const texto = `${x.lista(x.azul[idioma], multiplosHasta(a, 60))[idioma]}; ${x.lista(x.naranja[idioma], multiplosHasta(b, 60))[idioma]}; ${x.primera_vez(item.solucion)[idioma]}.`;
+  return texto[0].toUpperCase() + texto.slice(1);
+}
+
 // ─── Ejercicio 2: la hora de reloj ────────────────────────────────────────────
 // Pares (a, b) de dos cifras con m.c.m. entre 40 y 180 minutos.
 const PARES_HORA = [];

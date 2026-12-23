@@ -10,7 +10,7 @@ import {
   generarHora, comprobarHora, sumarMinutos,
   MAX_DECENAS, MAX_UNIDADES, minutosDeContadores, multiplosHasta,
   generarTresOMultiplo, comprobarTresOMultiplo,
-  explicaLinea, explicaHora, explicaTres,
+  explicaLinea, explicaHora, explicaTres, feedbackLinea,
 } from './logica.js';
 
 // ─── Ejercicio 1: predice la coincidencia (línea de tiempo tocable) ──────────
@@ -35,7 +35,6 @@ function filaRejilla(contenedor, desde, hasta) {
 const enunciadoLinea = (item, { tt }) => `<p class="instruccion instruccion--enunciado">${tt(TX.linea.pregunta(...item.periodos))}</p>`;
 
 function montarLinea(contenedor, item, api) {
-  const x = TX.linea;
   contenedor.innerHTML = enunciadoLinea(item, api);
   const caja = document.createElement('div');
   caja.className = 'reloj-linea';
@@ -83,9 +82,7 @@ function montarLinea(contenedor, item, api) {
     celda(item.solucion).classList.add('rejilla__celda--bien');
     if (!acierto) boton.classList.add('rejilla__celda--mal');
     animar();
-    const [a, b] = item.periodos;
-    const listaA = multiplosHasta(a, 60), listaB = multiplosHasta(b, 60);
-    const html = ({ tt }) => `${tt(x.lista(tt(x.azul), listaA))}; ${tt(x.lista(tt(x.naranja), listaB))}; ${tt(x.primera_vez(item.solucion))}.`;
+    const html = ({ idioma }) => feedbackLinea(item, idioma);
     api.responder({ acierto, html, espera: 3200 });
   }));
 }

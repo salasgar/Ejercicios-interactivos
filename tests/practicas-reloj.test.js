@@ -253,3 +253,18 @@ test('ejercicio 3: variedad, ningún ítem pasa del 10 % en 20 000', () => {
   }
   assert.ok(Math.max(...cuenta.values()) <= 2000);
 });
+
+import { feedbackLinea } from '../practicas/reloj/logica.js';
+
+test('ejercicio 1: el feedback empieza en mayúscula (va detrás de «¡Bien!» o «No es correcto.») y acaba en el primer común (revisión de la app, 23-12)', () => {
+  const rng = crearRng(2312);
+  for (let i = 0; i < 500; i++) {
+    const item = generarLinea(rng);
+    for (const idioma of ['es', 'en']) {
+      const f = feedbackLinea(item, idioma);
+      assert.match(f, idioma === 'es' ? /^Azul: / : /^Blue: /, f);
+      assert.match(f, idioma === 'es' ? /; naranja: / : /; orange: /, f);
+      assert.ok(f.endsWith(idioma === 'es' ? `en el segundo ${item.solucion}.` : `at second ${item.solucion}.`), f);
+    }
+  }
+});
