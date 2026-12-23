@@ -73,3 +73,18 @@ test('enunciado, figura y feedback salen limpios en los dos idiomas', () => {
     }
   }
 });
+
+test('restar de 90° o de 360° cuando x mide lo mismo que el dato: el feedback no habla de un llano (revisión de la app, 23-12)', () => {
+  for (const [tipo, semilla] of [['cruce', 51], ['paralelas', 52]]) {
+    for (const it of lote(tipo, semilla).slice(0, 600)) {
+      if (it.rel === 'contiguo') continue;
+      for (const e of erroresDe(it).filter(x => x.error === 'restar-de-90' || x.error === 'restar-de-360')) {
+        for (const idioma of ['es', 'en']) {
+          const t = plano(feedback(it, e.error, e.valor, idioma)).split(/ (El|The) /)[0];
+          assert.doesNotMatch(t, /llano|recta|straight/, t);
+          assert.match(t, new RegExp(`${it.dado}°`), t);
+        }
+      }
+    }
+  }
+});

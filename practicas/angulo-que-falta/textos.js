@@ -144,11 +144,16 @@ export const explicaCruceItem = (it, o) => explicacion(it, o);
 
 // ─── Feedback: una frase por error con nombre y, detrás, la misma explicación ──
 
+// Opuestos por el vértice, correspondientes y alternos internos miden lo mismo: no se resta nada (ni de 90° ni de 360°).
+const IGUALES = new Set(['opuesto', 'correspondiente', 'alterno']);
+const sinRestar = (it, i) => dos(`Aquí no hay que restar: <strong>x</strong> mide lo mismo que el ángulo de ${gr(it.dado)}.`, `There is nothing to subtract here: <strong>x</strong> is equal to the ${gr(it.dado)} angle.`, i);
 const APARTE = {
   'contiguo-por-opuesto': (it, m, i) => dos(`${gr(m)} es el ángulo de al lado: el opuesto por el vértice mide lo mismo que el que te dan, ${gr(it.dado)}.`, `${gr(m)} is the angle next to it: the vertically opposite angle is equal to the one you are given, ${gr(it.dado)}.`, i),
   'opuesto-por-contiguo': (it, m, i) => dos(`${gr(m)} es el opuesto, pero <strong>x</strong> está al lado: forman un llano y suman 180°.`, `${gr(m)} is the opposite angle, but <strong>x</strong> is next to it: together they make a straight line and add up to 180°.`, i),
-  'restar-de-360': (it, m, i) => dos(it.tipo === 'triangulo' ? 'Los ángulos de un triángulo suman 180°, no 360°.' : 'Los ángulos de un llano suman 180°, no 360°.', it.tipo === 'triangulo' ? 'The angles of a triangle add up to 180°, not 360°.' : 'Angles on a straight line add up to 180°, not 360°.', i),
-  'restar-de-90': (it, m, i) => dos('Se ha restado de 90°: dos ángulos que forman un llano suman 180°.', 'That was taken away from 90°: two angles on a straight line add up to 180°.', i),
+  'restar-de-360': (it, m, i) => (IGUALES.has(it.rel) ? sinRestar(it, i) : dos(it.tipo === 'triangulo' ? 'Los ángulos de un triángulo suman 180°, no 360°.' : 'Los ángulos de un llano suman 180°, no 360°.', it.tipo === 'triangulo' ? 'The angles of a triangle add up to 180°, not 360°.' : 'Angles on a straight line add up to 180°, not 360°.', i)),
+  'restar-de-90': (it, m, i) => (IGUALES.has(it.rel) ? sinRestar(it, i)
+    : it.tipo === 'llano' ? dos('Se ha restado de 90°, pero un llano son 180°, no 90°.', 'That was taken away from 90°, but a straight angle is 180°, not 90°.', i)
+      : dos('Se ha restado de 90°: dos ángulos que forman un llano suman 180°.', 'That was taken away from 90°: two angles on a straight line add up to 180°.', i)),
   'sumar-sin-restar': (it, m, i) => dos(`${gr(m)} es lo que suman los dos ángulos que se ven: falta restarlo de 180°.`, `${gr(m)} is what the two angles you can see add up to: you still have to subtract it from 180°.`, i),
   'restar-solo-uno': (it, m, i) => dos('Hay que restar de 180° todos los ángulos que se ven, no solo uno.', 'You have to subtract all the angles you can see from 180°, not just one.', i),
   'copiar-el-dato': (it, m, i) => dos(`${gr(m)} es el ángulo que ya te dan: <strong>x</strong> es el que falta.`, `${gr(m)} is the angle you are already given: <strong>x</strong> is the one that is missing.`, i),
