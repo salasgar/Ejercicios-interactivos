@@ -97,7 +97,6 @@ export const TX = {
       'mayor-menor': { es: 'Ordénalos de mayor a menor.', en: 'Put them in order from largest to smallest.' },
     },
   },
-  correcto: { es: '¡Bien!', en: 'Well done!' },
   porQue: {
     'porcentaje-al-denominador': { es: 'Has puesto el porcentaje como denominador, pero el denominador del porcentaje es 100.', en: 'You put the percentage as the denominator, but the denominator of a percentage is 100.' },
     invertida: { es: 'Has escrito la fracción al revés.', en: 'You wrote the fraction upside down.' },

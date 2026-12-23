@@ -40,7 +40,7 @@ function montarFaciles(contenedor, item, api) {
         error: elegida.correcta ? undefined : elegida.error,
         respuesta: txt(elegida.e, 'es').replace(/<[^>]+>/g, ''),
         espera: 2800,
-        html: ctx => (elegida.correcta ? `${ctx.tt(TX.correcto)} ${explicaFaciles(item, ctx)}` : feedback(explicaFaciles, item, elegida.error, ctx)),
+        html: ctx => (elegida.correcta ? explicaFaciles(item, ctx) : feedback(explicaFaciles, item, elegida.error, ctx)),
       });
     },
   });
@@ -61,7 +61,7 @@ function montarOtraForma(contenedor, item, api) {
     error: res.acierto ? undefined : res.error,
     respuesta,
     espera: 3000,
-    html: ctx => (res.acierto ? `${ctx.tt(TX.correcto)} ${explicaOtraForma(item, ctx)}` : feedback(explicaOtraForma, item, res.error, ctx)),
+    html: ctx => (res.acierto ? explicaOtraForma(item, ctx) : feedback(explicaOtraForma, item, res.error, ctx)),
   });
   if (item.a === 'f') {
     contenedor.innerHTML = `<p class="instruccion">${tt(TX.ej2.instruccion[item.tipo])}</p>
@@ -199,7 +199,7 @@ function montarUne(contenedor, item, api) {
       error: r.error ?? undefined,
       respuesta: item.fracciones.map((f, i) => `${f.num}/${f.den}→${txt(item.decimales[asig.d[i]], 'es')}→${txt(item.porcentajes[asig.p[i]], 'es')}`).join(' ').replace(/<[^>]+>/g, ''),
       espera: 3400,
-      html: ctx => (r.acierto ? `${ctx.tt(TX.correcto)} ${explicaUne(item, ctx)}` : feedback(explicaUne, item, r.error, ctx)),
+      html: ctx => (r.acierto ? explicaUne(item, ctx) : feedback(explicaUne, item, r.error, ctx)),
     });
   });
   pintar();
@@ -258,7 +258,7 @@ function montarOrdena(contenedor, item, api) {
       error: r.error ?? undefined,
       respuesta: secuencia.map(i => txt(item.numeros[i], 'es')).join(' ; ').replace(/<[^>]+>/g, ''),
       espera: 3400,
-      html: ctx => (r.acierto ? `${ctx.tt(TX.correcto)} ${explicaOrdena(item, ctx)}` : feedback(explicaOrdena, item, r.error, ctx)),
+      html: ctx => (r.acierto ? explicaOrdena(item, ctx) : feedback(explicaOrdena, item, r.error, ctx)),
     });
   });
   pintar();

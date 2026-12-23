@@ -209,3 +209,10 @@ test('tres-escrituras: el ej. 2 no saca casos de la hoja 3 ni del examen 3, y la
       assert.ok(!new RegExp(`(?<![\\d,.])${caso.replace('.', '\\.').replace(' ', '\\s')}`).test(intro), `${id} ${idioma}: ${caso}`);
   }
 });
+
+test('el acierto no repite el «¡Bien!» de la base (revisión del 23-12-2026)', async () => {
+  // Salía «✓ ¡Bien! ¡Bien! Un porcentaje es…»: la base ya pone «¡Bien!» / «Correct!».
+  const { readFileSync } = await import('node:fs');
+  const fuente = readFileSync(new URL('../practicas/tres-escrituras/practica.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(fuente, /TX\.correcto/);
+});
