@@ -44,7 +44,7 @@ La tarea 276 (2026-12-23) revisó el paquete 6 (`cuenta-ejes`) y lo reabrió (`�
 casos de la hoja 6 y del examen 6 (la lista de reserva ya está calculada y probada en
 `hechos/notas/s-20261223T220326-e3cb1407-cotejo-u8-paquete6.md`) y el ejemplo de su introducción es un caso del examen 6.
 **A 2026-12-23 no hay ninguna práctica de la U8 publicada.** Las reabiertas de los paquetes 1 a 5 ya han cerrado otra vez (las doce,
-entre el 10 y el 21-12), y el 23-12 la tarea 286 (revisión de la app, línea F) volvía a tocar once de ellas (todas menos `leelo8`); ninguna ficha de
+entre el 10 y el 21-12), y el 23-12 la tarea 286 (revisión de la app, línea F) revisó once de ellas (todas menos `leelo8`) y cambió ocho; ninguna ficha de
 publicación las vuelve a revisar: falta la tarea de publicación de lo re-cerrado que proponen la 273, la 274, la 275 y la 276.
 
 ## 1. Qué ve el alumno
