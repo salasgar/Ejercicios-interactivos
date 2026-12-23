@@ -8,7 +8,7 @@ import { crearRng } from '../practicas/_comun/rng.js';
 import { ERRORES_TIPICOS } from '../practicas/_comun/enteros.js';
 import { CATALOGO } from '../practicas/_comun/catalogo.js';
 import * as L from '../practicas/variacion/logica.js';
-import { txt, NOMBRES, INTRODUCCION } from '../practicas/variacion/textos.js';
+import { txt, NOMBRES, INTRODUCCION, explicaDiferencia } from '../practicas/variacion/textos.js';
 
 const N = 3000;
 const generar = (fn, semilla = 23) => { const rng = crearRng(semilla); return Array.from({ length: N }, () => fn(rng)); };
@@ -278,6 +278,18 @@ test('realismo de la reabierta de la 115: la moneda nunca es anterior al 600 a. 
   }
   assert.ok(monedasAC > N * 0.25);
   assert.ok(generar(L.generarAnios).some(i => i.era !== 'dC' && i.a > 1500), 'la vasija sí llega a ser antigua');
+});
+
+test('revisión de la app (línea F): una sola planta y un solo año van en singular («1 planta», «hay 1 año»)', () => {
+  const idioma = { idioma: 'es' }, en = { idioma: 'en' };
+  const planta = { tipo: 'diferencia', par: 'planta', lo: 6, hi: 7, d: 1 };
+  assert.match(explicaDiferencia(planta, idioma), /1 planta<\/span>\.$/);
+  assert.match(explicaDiferencia(planta, en), /1 floor<\/span>\.$/);
+  assert.match(explicaDiferencia({ ...planta, lo: 5, d: 2 }, idioma), /2 plantas<\/span>\.$/);
+  const cruza = { tipo: 'anios', era: 'cruza', a: 2, b: 898, d: 899 };
+  assert.match(txt('es').anios.explica(cruza), /Del 2 a\. C\. al 1 a\. C\. hay 1 año;/);
+  assert.match(txt('en').anios.explica(cruza), /From 2 BC to 1 BC there is 1 year;/);
+  assert.match(txt('es').anios.explica({ ...cruza, a: 3, d: 900 }), /hay 2 años;/);
 });
 
 test('el catálogo declara 5 ejercicios y la práctica los tiene todos', () => {

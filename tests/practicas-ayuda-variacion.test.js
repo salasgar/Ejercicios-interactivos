@@ -46,7 +46,7 @@ test('ej. 2: la respuesta es el mayor menos el menor, con su unidad', () => {
     assert.equal(item.d, item.hi - item.lo);
     for (const idioma of IDIOMAS) {
       const html = X.explicaDiferencia(item, ctx(idioma));
-      comprobar(html, idioma, `${item.hi - item.lo} ${X.txt(idioma).unidad(item)}`, `ej2 ${idioma}`);
+      comprobar(html, idioma, `${item.hi - item.lo} ${X.txt(idioma).unidad(item, item.hi - item.lo)}`, `ej2 ${idioma}`);
       assert.ok(html.includes(`${item.hi} − ${fmtPar(item.lo)} = ${item.hi - item.lo}`), `ej2 ${idioma}: falta la cuenta — ${plano(html)}`);
       // Ni «resta el mayor menos el menor» ni la diferencia dicha dos veces.
       assert.doesNotMatch(html, /resta el mayor|subtract the bigger one minus|La diferencia es|The difference is/, plano(html));
