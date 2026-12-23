@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-23T19:43Z por s-20261223T194257-825eaf80 al reclamar la 284 (revisión de la app, U6): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-23T18:43Z por s-20261223T184212-a838d26f (alta de 284, 285 y 286): **solo se añaden sus tres filas**, no regeneración completa.
 
 Actualizado 2026-12-21T08:50Z por s-20261221T075248-a86a86ed al cerrar la 275 (LISTA sin publicar: elementos-circunferencia y que-movimiento REABIERTAS; docs 385f5404; npm test 3394/3394; las dos listas de reserva calculadas en notas/): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -33,10 +35,6 @@ Actualizado 2026-12-15T23:57Z por s-20261215T235652-92b712f4 al reclamar la 274 
 Actualizado 2026-12-15T23:54Z por s-20261215T232705-a4e03ac0 al cerrar la 273 (LISTA sin publicar: hipotenusa-o-cateto, pitagoras-figura y errores8 REABIERTAS; docs bfdd31cf; npm test 3357/3357; la reserva de Pitágoras espera decisión de Juan Luis): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-15T23:27Z por s-20261215T232705-a4e03ac0 al reclamar la 273 (publicación del paquete 3 de la U8: hipotenusa-o-cateto, pitagoras-figura y errores8; la hoja 3 y el examen 3 de la U8 ya están LISTOS; EXTERNO de las 271-276 al día en la copia s-20261215T232705-a4e03ac0 del script): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-15T23:22Z por s-20261215T224649-e6f15d9d al cerrar la 283 (LISTA, commit c3d57268; npm test 3357/3357; una sola pregunta por ítem en la U3 y la U4, VARIOS_PASOS y la versión breve; fichas propuestas para las demás unidades en su ENTREGA): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-15T23:22Z por s-20261215T224649-e6f15d9d al cerrar la 283 (LISTA, commit c3d57268; npm test 3357/3357; una sola pregunta por ítem en la U3 y la U4, VARIOS_PASOS y la versión breve; fichas propuestas para las demás unidades en su ENTREGA): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -401,8 +399,8 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 263 | Práctica de la unidad 8 «Pitágoras en la figura» (pitagoras-figura) | tareas/tarea-263-pitagoras-figura.md | 257 LISTA · mejor con la hoja 3 y el examen 3 de la U8 ya LISTOS (tareas 10 y 22 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/263-pitagoras-figura/ | LISTA | terminada 13:11Z (16-dic) · commit b2cdfc5 |
 | 264 | Práctica de la unidad 8 «Nombra el polígono» (nombra-poligono) | tareas/tarea-264-nombra-poligono.md | 257 LISTA · mejor con la hoja 4 y el examen 4 de la U8 ya LISTOS (tareas 11 y 25 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 45 min | MEDIO | — | reparto-practicas-u2/salidas/264-nombra-poligono/ | LISTA | terminada 00:24Z (16-dic) · commit d7b230f |
 | 265 | Práctica de la unidad 8 «El nombre más preciso» (nombre-mas-preciso) | tareas/tarea-265-nombre-mas-preciso.md | 257 LISTA · mejor con la hoja 4 y el examen 4 de la U8 ya LISTOS (tareas 11 y 25 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/265-nombre-mas-preciso/ | LISTA | terminada 00:24Z (16-dic) · commit 6ad8bfd |
-| 266 | Práctica de la unidad 8 «Elementos de la circunferencia» (elementos-circunferencia) | tareas/tarea-266-elementos-circunferencia.md | 257 LISTA · mejor con la hoja 5 y el examen 5 de la U8 ya LISTOS (tareas 12 y 28 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 45 min | MEDIO | — | reparto-practicas-u2/salidas/266-elementos-circunferencia/ | LISTA | terminada 09:06Z (21-dic) · commit 71f8cafd (reabierta del 21-12 corregida; sin publicar) |
-| 267 | Práctica de la unidad 8 «¿Qué movimiento es?» (que-movimiento) | tareas/tarea-267-que-movimiento.md | 257 LISTA · mejor con la hoja 5 y el examen 5 de la U8 ya LISTOS (tareas 12 y 28 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/267-que-movimiento/ | LISTA | terminada (reabierta cerrada) 21-dic · commit e0d2a5bb |
+| 266 | Práctica de la unidad 8 «Elementos de la circunferencia» (elementos-circunferencia) | tareas/tarea-266-elementos-circunferencia.md | 257 LISTA · mejor con la hoja 5 y el examen 5 de la U8 ya LISTOS (tareas 12 y 28 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 45 min | MEDIO | — | reparto-practicas-u2/salidas/266-elementos-circunferencia/ | LISTA | terminada 09:06Z (21-dic) · commit 71f8caf |
+| 267 | Práctica de la unidad 8 «¿Qué movimiento es?» (que-movimiento) | tareas/tarea-267-que-movimiento.md | 257 LISTA · mejor con la hoja 5 y el examen 5 de la U8 ya LISTOS (tareas 12 y 28 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/267-que-movimiento/ | LISTA | terminada 10:08Z (21-dic) · commit e0d2a5b |
 | 268 | Práctica de la unidad 8 «Cuenta los ejes» (cuenta-ejes) | tareas/tarea-268-cuenta-ejes.md | 257 LISTA · mejor con la hoja 6 y el examen 6 de la U8 ya LISTOS (tareas 13 y 31 de aquel reparto): si existen, excluye sus casos desde el principio; si no, di… | 1 h | MEDIO | — | reparto-practicas-u2/salidas/268-cuenta-ejes/ | LISTA | terminada 07:43Z (10-dic) · commit 16bb0ca |
 | 269 | Práctica de la unidad 8 «Caza el error» (errores8) | tareas/tarea-269-errores8.md | 257 LISTA · mejor con las hojas y los exámenes ya LISTOS en el reparto de la U8 (es de toda la unidad, pero **se publica con el paquete 3**: las hojas son sus… | 1 h 15 min | MEDIO | — | reparto-practicas-u2/salidas/269-errores8/ | LISTA | terminada 00:44Z (21-dic) · commit 447da35 |
 | 270 | Práctica de la unidad 8 «Léelo en inglés» (leelo8) | tareas/tarea-270-leelo8.md | 257 LISTA · mejor con las hojas y los exámenes ya LISTOS en el reparto de la U8 (es de toda la unidad, pero **se publica con el paquete 1**: las hojas son sus… | 45 min | MEDIO | — | reparto-practicas-u2/salidas/270-leelo8/ | LISTA | terminada 09:34Z (10-dic) · commit bd086e2 |
@@ -419,14 +417,14 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 281 | Versión breve de las tareas semanales para los alumnos marcados (menos ejercicios, misma nota sobre 100) | tareas/tarea-281-version-breve.md | ningún reclamo vivo sobre los «Ficheros que toca» · `git status --short practicas/_comun/tareas.js practicas/semana.js practicas/vista-tareas.js practicas/port… | 3 h | ALTO (toca cómo se calcula la nota de una tarea en la página del alumno, en el panel y en el paso a Classroom: un error aquí cambia notas sin que nadie lo vea) | — | reparto-practicas-u2/salidas/281-version-breve/ | LISTA | terminada 14:37Z (14-dic) |
 | 282 | Los tiempos de la 279 en la pestaña «Hoy» del panel y en el correo diario | tareas/tarea-282-tiempos-en-panel-y-correo.md | 279 LISTA (lo está desde el 9-12) · ningún reclamo vivo de otra tarea que toque `practicas/profesor-hoy.js` (la 281 lo tiene entre sus ficheros: **no en parale… | 45 min | MEDIO | — | reparto-practicas-u2/salidas/282-tiempos-panel-correo/ | LISTA | terminada 23:01Z (15-dic) · commit 5bd46a1 |
 | 283 | Una sola pregunta por respuesta: fuera las repreguntas (regla, repaso de todas las prácticas y arreglo de la U3 y la U4) | tareas/tarea-283-una-pregunta-por-respuesta.md | 281 LISTA (esta tarea usa su `tareaPara` y su campo `breve`) · ningún reclamo vivo de otra tarea sobre las carpetas de práctica que vayas a tocar ni sobre `pra… | 3 h | ALTO (cambia qué se le pregunta al alumno en ejercicios que cuentan para nota y que tienen progreso guardado; decidir qué repregunta es «realmente necesaria» es criterio, no mecánica) | — | reparto-practicas-u2/salidas/283-una-pregunta-por-respuesta/ | LISTA | terminada 23:22Z (15-dic) |
-| 284 | Revisar los ejercicios de la unidad 6 (línea F de la mejora, repartida) | tareas/tarea-284-revision-app-u6.md | ninguna | 90 min | ALTO | — | salidas/284-revision-app-u6/ | PENDIENTE (prioridad baja) | |
-| 285 | Revisar los ejercicios de la unidad 7 (línea F de la mejora, repartida) | tareas/tarea-285-revision-app-u7.md | ninguna | 120 min | ALTO | — | salidas/285-revision-app-u7/ | PENDIENTE (prioridad baja) | |
-| 286 | Revisar los ejercicios de la unidad 8 (línea F de la mejora, repartida) | tareas/tarea-286-revision-app-u8.md | ninguna | 90 min | ALTO | — | salidas/286-revision-app-u8/ | PENDIENTE (prioridad baja) | |
+| 284 | Revisar los ejercicios de la unidad 6 (línea F de la mejora, repartida) | tareas/tarea-284-revision-app-u6.md | ninguna | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/284-revision-app-u6/ | EN CURSO | s-20261223T194257-825eaf80 · caduca 22:42:57Z (23-dic) |
+| 285 | Revisar los ejercicios de la unidad 7 (línea F de la mejora, repartida) | tareas/tarea-285-revision-app-u7.md | ninguna | 120 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/285-revision-app-u7/ | PENDIENTE (prioridad baja) | — |
+| 286 | Revisar los ejercicios de la unidad 8 (línea F de la mejora, repartida) | tareas/tarea-286-revision-app-u8.md | ninguna | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/286-revision-app-u8/ | PENDIENTE (prioridad baja) | — |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-21 08:50Z**: BLOQUEADA 2 (276, 277) · LISTA 279 · REABIERTA 2 (266, 267).
+**Foto a 2026-12-23 19:43Z**: BLOQUEADA 2 (276, 277) · EN CURSO 1 (284) · LISTA 281 · PENDIENTE 2 (285, 286).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -460,12 +458,14 @@ Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las ficha
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (533), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (535), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 267 · 2026-12-21 10:08 · s-20261221T100543-c3599f1b · e0d2a5bb · practicas/que-movimiento/{logica.js,textos.js,practica.js,estilos.css,reserva.j… · abierto 10:05Z
+LISTA · tarea 266 · 2026-12-21 09:06 · s-20261221T090044-687985da · 71f8cafd · practicas/elementos-circunferencia/{logica.js,textos.js,reserva.js,estilos.css}… · abierto 09:00Z; estimada 45 min
 LISTA · tarea 275 · 2026-12-21 08:50 · s-20261221T075248-a86a86ed · 385f5404 (docs/practicas-unidad8.md) · docs/practicas-unidad8.md | 28 ++++++++++++++++++++++++---- · 57 min (estimada 1 h 15 min)
 LISTA · tarea 269 · 2026-12-21 00:44 · s-20261221T004031-dfddc1ce · 447da359 · practicas/errores8/{logica.js,reserva.js}, tests/practicas-errores8.test.js · abierto 00:40Z, cerrada 00:44Z
 LISTA · tarea 262 · 2026-12-21 00:34 · s-20261221T002958-bb204edb · 99e4a900 · practicas/hipotenusa-o-cateto/{logica.js,reserva.js}, tests/practicas-hipotenus… · abierto 00:29Z, cerrada 00:34Z (21-dic)
