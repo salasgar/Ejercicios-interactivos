@@ -15,7 +15,7 @@ import {
   analizar, aFichas, evaluar, equivalentes, quitarSobrantes, corregir,
   FAMILIAS, instanciar, modeloDe, erroresDe, plantillaPorId, numerosValidos,
   generarSin, generarCon, generarPotencias, claveItem, P_VARIANTE, MAX_FICHAS, sumaRepetida, esRestaRepetida,
-  explicaExpresion,
+  explicaExpresion, cuenta,
 } from '../practicas/expresion/logica.js';
 
 // ─── Definiciones independientes ────────────────────────────────────────────────
@@ -739,5 +739,24 @@ test('catálogo: la práctica declara los tres ejercicios que fija el reparto', 
   assert.equal(practicaPorSlug('expresion').nEjercicios, 3);
   for (const ej of ['sin', 'con', 'potencias']) {
     for (const campo of ['nombre', 'detalle', 'introduccion']) assert.ok(TX[ej][campo].es && TX[ej][campo].en, `${ej}.${campo}`);
+  }
+});
+
+test('«Has escrito…»: el valor solo se enseña si es un natural (sin negativos ni decimales, que en la U1 no se han dado)', () => {
+  const sinEtiquetas = h => h.replace(/<[^>]+>/g, '');
+  assert.equal(sinEtiquetas(cuenta([6, '·', 8, '-', 50], -2, 'es')), '6 · 8 − 50');
+  assert.equal(sinEtiquetas(cuenta([2, '+', 6, ':', 48], 2 + 6 / 48, 'es')), '2 + 6 : 48');
+  assert.equal(sinEtiquetas(cuenta([50, '-', 6, '·', 8], 2, 'es')), '50 − 6 · 8 = 2');
+  assert.equal(sinEtiquetas(cuenta([8, '-', 8], 0, 'en')), '8 − 8 = 0');
+  // Y en miles de fallos de verdad (los errores típicos de cada plantilla), nunca un «−» tras el «=».
+  const rng = crearRng(5);
+  for (let i = 0; i < 3000; i++) {
+    const item = [generarSin, generarCon, generarPotencias][i % 3](rng, {});
+    if (item.tipo !== 'montar') continue;
+    for (const e of erroresDe(plantillaPorId(item.plantilla), item.numeros)) {
+      const fichas = aFichas(e.arbol);
+      const texto = sinEtiquetas(cuenta(fichas, corregir(item, fichas).valor, 'es'));
+      assert.ok(!/= −/.test(texto), texto);
+    }
   }
 });

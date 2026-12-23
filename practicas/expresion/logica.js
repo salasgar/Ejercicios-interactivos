@@ -521,9 +521,12 @@ export function htmlExpresion(fichas, idioma) {
   }).join('');
 }
 
-/** «expresión = valor» si el valor es un entero; si no, la expresión sola. */
+/**
+ * «expresión = valor» si el valor es un natural; si no, la expresión sola. Ni
+ * decimales ni negativos: en la unidad 1 no se han dado («6 · 8 − 50» se queda sin valor).
+ */
 export function cuenta(fichas, valor, idioma) {
-  const igual = Number.isInteger(valor) ? ` = ${String(valor).replace('-', '−')}` : '';
+  const igual = Number.isInteger(valor) && valor >= 0 ? ` = ${valor}` : '';
   return `<span class="cuenta">${htmlExpresion(fichas, idioma)}${igual}</span>`;
 }
 
