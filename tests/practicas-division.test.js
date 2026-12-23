@@ -8,7 +8,7 @@ import { crearRng } from '../practicas/_comun/rng.js';
 import {
   dividir, divTxt, generarCajas, generarPrueba, generarInversa, generarPruebaOInversa,
   generarSignificado, generarPuede, valeLaIgualdad, esPruebaDe, respuestaInversa,
-  solucionSignificado, puedeSer, OPCIONES_INVERSA,
+  solucionSignificado, puedeSer, OPCIONES_INVERSA, CABEN,
 } from '../practicas/division/logica.js';
 
 const N = 3000;
@@ -125,6 +125,19 @@ test('ejercicio 3: la solución es la de contar cajas, y «una caja más» solo 
   // Entre los problemas de «una caja más» hay casos con resto 0 (donde no hace falta una más).
   const cajaExacta = items.filter(i => i.pide === 'hacen' && i.r === 0).length;
   assert.ok(cajaExacta > 50);
+});
+
+test('ejercicio 3: lo que cabe en cada recipiente es creíble (cajas de 6 o 12 huevos, coches de 4 o 6 alumnos, furgonetas de 6 a 9 maletas)', () => {
+  const vistos = {};
+  for (const it of generarN(generarSignificado, 23)) {
+    (vistos[it.clave] ??= new Set()).add(it.d);
+    if (it.clave === 'huevos') assert.ok([6, 12].includes(it.d), JSON.stringify(it));
+    else if (it.clave === 'alumnos') assert.ok([4, 6].includes(it.d), JSON.stringify(it));
+    else if (it.clave === 'maletas') assert.ok(it.d >= 6 && it.d <= 9, JSON.stringify(it));
+    else assert.ok(it.d >= 3 && it.d <= 9, JSON.stringify(it));
+  }
+  assert.deepEqual([...vistos.huevos].sort((a, b) => a - b), [6, 12]);
+  assert.deepEqual(Object.keys(CABEN).sort(), ['alumnos', 'huevos', 'maletas']);
 });
 
 test('ejercicio 4: «puede» es falso exactamente cuando r ≥ d o d · q + r ≠ D', () => {

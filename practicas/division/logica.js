@@ -135,6 +135,13 @@ export const ESCENARIOS = {
 };
 
 /**
+ * Cuántos caben en cada recipiente, donde «de 3 a 9» no sería creíble: cajas de huevos
+ * de 6 o de 12, coches con 4 o 6 plazas para alumnos (además del conductor) y
+ * furgonetas de 6 a 9 maletas. Los demás, de 3 a 9.
+ */
+export const CABEN = { huevos: [6, 12], alumnos: [4, 6], maletas: [6, 7, 8, 9] };
+
+/**
  * Ítem: { escenario, clave, D, d, q, r, pide, solucion }.
  *  - pide 'llenas' → q; 'sueltos' → r  (escenarios de 'sobra')
  *  - pide 'hacen' → q si r = 0, q + 1 si no  (escenarios de 'caja')
@@ -142,7 +149,7 @@ export const ESCENARIOS = {
 export function generarSignificado(rng) {
   const escenario = rng.azar() < 0.5 ? 'sobra' : 'caja';
   const clave = rng.elegir(ESCENARIOS[escenario]);
-  const d = rng.entero(3, 9);
+  const d = CABEN[clave] ? rng.elegir(CABEN[clave]) : rng.entero(3, 9);
   const qMax = Math.min(MAX_CAJAS, Math.floor(MAX_OBJETOS / d) - 1);
   const q = rng.entero(2, qMax);
   const r = rng.azar() < 0.2 ? 0 : rng.entero(1, d - 1);
