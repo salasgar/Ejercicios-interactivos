@@ -390,10 +390,15 @@ export const errorDeEstaBien = (item, dijoBien) => {
 
 // ─── Ejercicio 5: problemas ──────────────────────────────────────────────────────────────────
 
+/** Cada fruta con su precio del kilo (céntimos) y lo que se lleva una familia como mucho (kg). Repaso de realismo
+ *  (23-12-2026): con la cota común salían fresas a 0,80 € el kilo y patatas a 6 €. Donde coinciden, los precios son
+ *  los de PRODUCTOS_KILO (ej. 7). */
 export const FRUTAS = [
-  { es: 'manzanas', en: 'apples' }, { es: 'plátanos', en: 'bananas' }, { es: 'uvas', en: 'grapes' }, { es: 'naranjas', en: 'oranges' },
-  { es: 'peras', en: 'pears' }, { es: 'tomates', en: 'tomatoes' }, { es: 'patatas', en: 'potatoes' }, { es: 'zanahorias', en: 'carrots' },
-  { es: 'fresas', en: 'strawberries' }, { es: 'melocotones', en: 'peaches' },
+  { es: 'manzanas', en: 'apples', kilo: [120, 300], kgMax: 3 }, { es: 'plátanos', en: 'bananas', kilo: [120, 250], kgMax: 3 },
+  { es: 'uvas', en: 'grapes', kilo: [200, 450], kgMax: 2 }, { es: 'naranjas', en: 'oranges', kilo: [80, 200], kgMax: 5 },
+  { es: 'peras', en: 'pears', kilo: [150, 300], kgMax: 3 }, { es: 'tomates', en: 'tomatoes', kilo: [120, 350], kgMax: 3 },
+  { es: 'patatas', en: 'potatoes', kilo: [80, 150], kgMax: 5 }, { es: 'zanahorias', en: 'carrots', kilo: [80, 150], kgMax: 3 },
+  { es: 'fresas', en: 'strawberries', kilo: [300, 600], kgMax: 2 }, { es: 'melocotones', en: 'peaches', kilo: [200, 400], kgMax: 3 },
 ];
 
 /**
@@ -463,9 +468,11 @@ export function generarProblema(rng) {
     if (tipo === 'importe' || tipo === 'precio') {
       const c = CONTEXTOS_PROBLEMAS.fruta;
       item.contexto = 'fruta';
-      item.nombre = rng.elegir(FRUTAS);
+      const fruta = rng.elegir(FRUTAS);
+      item.nombre = { es: fruta.es, en: fruta.en };
       item.peso = pesoFruta(rng);
-      item.precio = rng.entero(c.precio[0] / 5, c.precio[1] / 5) * 5;
+      if (comparar(D(item.peso), decimal(fruta.kgMax, 0)) > 0) continue;
+      item.precio = rng.entero(fruta.kilo[0] / 5, fruta.kilo[1] / 5) * 5;
       const producto = D(item.peso).m * item.precio / pot(D(item.peso).k);
       if (!Number.isInteger(producto) || producto < c.importe[0] || producto > c.importe[1]) continue;
       item.importe = producto;

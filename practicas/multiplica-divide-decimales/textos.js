@@ -360,16 +360,19 @@ function solucionComa(item, idioma) {
       : `${c(cuenta)}: ${por ? 'times' : 'divided by'} ${unoPor(item.p, idioma)} the point moves ${lugares(item.p, false)} to the ${lado}.`;
   }
   const ka = D(item.a).k, kb = D(item.b).k;
-  return es ? `${c(cuenta)}: ${n(item.a, idioma)} tiene ${ka} y ${n(item.b, idioma)} tiene ${kb}; ${ka + kb} cifras decimales en total.`
-    : `${c(cuenta)}: ${n(item.a, idioma)} has ${ka} and ${n(item.b, idioma)} has ${kb}; ${ka + kb} decimal places in total.`;
+  // Con un factor natural, «2 no tiene ninguna» (no «2 tiene 0»), y «1 cifra decimal» en singular.
+  const tiene = (k, en) => (k === 0 ? (en ? 'has none' : 'no tiene ninguna') : `${en ? 'has' : 'tiene'} ${k}`);
+  return es ? `${c(cuenta)}: ${n(item.a, idioma)} ${tiene(ka, false)} y ${n(item.b, idioma)} ${tiene(kb, false)}; ${ka + kb} ${ka + kb === 1 ? 'cifra decimal' : 'cifras decimales'} en total.`
+    : `${c(cuenta)}: ${n(item.a, idioma)} ${tiene(ka, true)} and ${n(item.b, idioma)} ${tiene(kb, true)}; ${ka + kb} decimal ${ka + kb === 1 ? 'place' : 'places'} in total.`;
 }
 
 function solucionEntre(item, idioma) {
   const es = idioma === 'es';
   const cuenta = c(`${cuentaEntre(item, idioma)} = ${n(item.cociente, idioma)}`);
-  if (item.forma === 'natural') {
+  // Un dividendo sin coma (36 : 5, también en la forma «decimal») se explica como el natural: no hay coma debajo de la que ponerla.
+  if (item.forma === 'natural' || D(item.dividendo).k === 0) {
     const pasos = pasosNatural(item.dividendo.m, item.divisor)
-      .map(p => `${p.parcial} : ${p.divisor} = ${p.cifra}${p.resto ? (es ? ` (sobran ${p.resto})` : ` (${p.resto} left over)`) : ''}`).join('; ');
+      .map(p => `${p.parcial} : ${p.divisor} = ${p.cifra}${p.resto ? (es ? ` (${p.resto === 1 ? 'sobra' : 'sobran'} ${p.resto})` : ` (${p.resto} left over)`) : ''}`).join('; ');
     return `${cuenta}. ${pasos}.`;
   }
   return es ? `${cuenta}: la coma del cociente va debajo de la del dividendo.` : `${cuenta}: the point of the quotient goes under the one of the dividend.`;
@@ -436,7 +439,7 @@ export function explicaComa(item, { idioma }) {
 /** Un paso de la división larga: «Se baja el 7: 57 : 12 = 4, sobran 9.» */
 function pasoDivision(p, divisor, idioma) {
   const es = idioma === 'es';
-  const cuenta = `${c(`${p.parcial} : ${divisor} = ${p.cifra}`)}${p.resto ? (es ? `, sobran ${p.resto}` : `, ${p.resto} left over`) : ''}`;
+  const cuenta = `${c(`${p.parcial} : ${divisor} = ${p.cifra}`)}${p.resto ? (es ? `, ${p.resto === 1 ? 'sobra' : 'sobran'} ${p.resto}` : `, ${p.resto} left over`) : ''}`;
   if (p.baja === null) return `${cuenta}.`;
   const que = p.cero ? (es ? 'se añade un 0' : 'add a 0') : (es ? `se baja el ${p.baja}` : `bring down the ${p.baja}`);
   const antes = p.coma ? (es ? `Se pone la coma en el cociente y ${que}` : `Put the decimal point in the quotient and ${que}`) : que[0].toUpperCase() + que.slice(1);

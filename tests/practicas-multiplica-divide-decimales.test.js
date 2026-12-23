@@ -238,7 +238,11 @@ test('ej. 5: cada problema respeta la cota de su contexto y el resultado sale ex
     cuenta[it.tipo] = (cuenta[it.tipo] ?? 0) + 1;
     assert.ok(Number.isInteger(it.precio) && Number.isInteger(it.importe ?? it.total));
     if (it.contexto === 'fruta') {
-      assert.ok(FRUTAS.some(x => x.es === it.nombre.es && x.en === it.nombre.en));
+      const fruta = FRUTAS.find(x => x.es === it.nombre.es && x.en === it.nombre.en);
+      assert.ok(fruta);
+      // Realismo: el precio del kilo y el peso, los de esa fruta (ni fresas a 0,80 € ni patatas a 6 €).
+      assert.ok(it.precio >= fruta.kilo[0] && it.precio <= fruta.kilo[1], `${fruta.es} a ${it.precio} céntimos el kilo`);
+      assert.ok(B(it.peso.m) <= B(fruta.kgMax) * P(it.peso.k), `${it.peso.m}e-${it.peso.k} kg de ${fruta.es}`);
       assert.ok(it.precio >= f.fruta.precio[0] && it.precio <= f.fruta.precio[1] && it.precio % 5 === 0, `precio ${it.precio}`);
       const pesoCent = B(it.peso.m) * P(2 - it.peso.k);
       assert.ok(pesoCent >= 50n && pesoCent <= 500n, 'de 0,5 a 5 kg');
@@ -575,4 +579,22 @@ test('ej. 7: la clave de repetición distingue ítems distintos y es estable', (
   const claves = new Set();
   for (let i = 0; i < 200; i++) { const it = L7.generarMasBarato(rng); assert.equal(claveDe(it), claveDe(JSON.parse(JSON.stringify(it)))); claves.add(claveDe(it)); }
   assert.ok(claves.size > 150, String(claves.size));
+});
+
+test('feedback: «1 cifra decimal» y «2 no tiene ninguna» (ej. 1), y sin «la coma del dividendo» si el dividendo no tiene coma (ej. 2)', () => {
+  let natural = 0, sinComa = 0;
+  for (const it of lote(generarComa, 401).filter(x => x.forma === 'producto')) {
+    for (const idioma of ['es', 'en']) {
+      const t = TX.ej1.solucion[idioma](it);
+      assert.doesNotMatch(t, /\b1 cifras|\b1 decimal places|tiene 0\b|has 0\b/, t);
+    }
+    if (it.b.k === 0) natural++;
+  }
+  for (const it of lote(generarEntre, 402)) {
+    if (it.dividendo.k !== 0) continue;
+    sinComa++;
+    assert.doesNotMatch(TX.ej2.solucion.es(it), /debajo de la del dividendo|sobran 1\)/);
+    assert.doesNotMatch(TX.ej2.solucion.en(it), /under the one of the dividend/);
+  }
+  assert.ok(natural > 50 && sinComa > 50, `${natural} con un factor natural, ${sinComa} sin coma en el dividendo`);
 });
