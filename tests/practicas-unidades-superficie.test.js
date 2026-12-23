@@ -229,7 +229,7 @@ test('ej. 4: «signo al revés» tiene nombre y explicación en los dos idiomas 
   assert.ok(NOMBRE_ERROR['signo-al-reves'].es && NOMBRE_ERROR['signo-al-reves'].en);
   for (const it of lote(generarComparar, 43).filter(it => it.relacion !== '=').slice(0, 200)) for (const i of IDIOMAS) {
     const f = sinHtml(quePaso('signo-al-reves', it, i));
-    assert.ok(/al revés|other way round/.test(f), f);
+    assert.ok(/al revés|wrong way round/.test(NOMBRE_ERROR['signo-al-reves'][i]) && /izquierda|left/.test(f), f);
     assert.ok(!/hectárea por|hectare as/.test(f), f);
   }
 });
@@ -305,4 +305,13 @@ test('textos: cada error con nombre tiene su frase en los dos idiomas y la intro
   }
   assert.ok(TX.ej1.introduccion.es.includes('<svg') && TX.ej1.introduccion.en.includes('<svg'));
   for (const k of ['ej1', 'ej2', 'ej3', 'ej4']) for (const i of IDIOMAS) assert.ok(TX[k].introduccion[i].includes('cuenta') && TX[k].nombre[i] && TX[k].detalle[i]);
+});
+
+test('ej. 4: el nombre del error y lo que ha pasado no repiten «al revés» (revisión de la app, 23-12)', () => {
+  for (const it of lote(generarComparar, 71).filter(x => x.relacion !== '=').slice(0, 200)) {
+    for (const i of IDIOMAS) {
+      const t = `${NOMBRE_ERROR['signo-al-reves'][i]}. ${sinHtml(quePaso('signo-al-reves', it, i))}`;
+      assert.equal((t.match(/al revés|other way round|wrong way round/g) ?? []).length, 1, t);
+    }
+  }
 });

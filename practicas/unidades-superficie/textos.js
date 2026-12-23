@@ -103,8 +103,8 @@ export function quePaso(id, it, i) {
     case 'saltos-de-longitud-mal-contados':
       return t(i, `Cada salto es por 100, y aquí hay dos: 100 · 100 = ${N(10000, 'es')}, no 1000.`, `Each step is by 100, and there are two here: 100 · 100 = ${N(10000, 'en')}, not 1000.`);
     case 'signo-al-reves':
-      return t(i, `Es al revés: pasadas a la misma unidad, la cantidad de la izquierda es la ${it.relacion === '<' ? 'menor' : 'mayor'}.`,
-        `It is the other way round: changed to the same unit, the amount on the left is the ${it.relacion === '<' ? 'smaller' : 'larger'} one.`);
+      return t(i, `Pasadas a la misma unidad, la cantidad de la izquierda es la ${it.relacion === '<' ? 'menor' : 'mayor'}.`,
+        `Changed to the same unit, the amount on the left is the ${it.relacion === '<' ? 'smaller' : 'larger'} one.`);
     case 'iguales-sin-ver':
       return t(i, 'Pasadas a la misma unidad, las dos cantidades valen lo mismo.', 'Changed to the same unit, both amounts are worth the same.');
     default:
