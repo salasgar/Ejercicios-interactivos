@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-23T21:33Z por s-20261223T213302-d07bc6cb al reclamar la 286 (revisión de la app, U8): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-23T20:50Z por s-20261223T200318-1053043e al cerrar la 285 (revisión de la app, U7: 11 prácticas arregladas en 12 commits, 3 revisadas, errores7 anotada; npm test 3453/3453): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-23T20:50Z por s-20261223T194257-825eaf80 al cerrar la 284 (LISTA: once prácticas de la U6 revisadas, cuatro arregladas; commits 4ce4fc97, 6f3f01b7, 18d74884, 71f150b1; npm test 3452/3452): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -33,8 +35,6 @@ Actualizado 2026-12-16T13:11Z por s-20261216T130649-e4fc0966 al cerrar la 263 (L
 Actualizado 2026-12-16T13:01Z por s-20261216T130142-df3ce848 al reabrir la 262, la 263 y la 269 solo para la reserva de Pitágoras (decisión de Juan Luis del 16-12: opción A): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-16T00:32Z por s-20261216T002651-af05b4b4 al cerrar la 263 (LISTA sin publicar, reabierta del 15-12 corregida salvo la reserva, que espera a Juan Luis; commit 211ffa1b; npm test 3363/3363): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-16T00:18Z por s-20261215T235652-92b712f4 al cerrar la 274 (LISTA sin publicar: nombra-poligono y nombre-mas-preciso REABIERTAS; docs 7df99da9; npm test 3357/3357; reserva de nombre-mas-preciso calculada en notas/): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -419,12 +419,12 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 283 | Una sola pregunta por respuesta: fuera las repreguntas (regla, repaso de todas las prácticas y arreglo de la U3 y la U4) | tareas/tarea-283-una-pregunta-por-respuesta.md | 281 LISTA (esta tarea usa su `tareaPara` y su campo `breve`) · ningún reclamo vivo de otra tarea sobre las carpetas de práctica que vayas a tocar ni sobre `pra… | 3 h | ALTO (cambia qué se le pregunta al alumno en ejercicios que cuentan para nota y que tienen progreso guardado; decidir qué repregunta es «realmente necesaria» es criterio, no mecánica) | — | reparto-practicas-u2/salidas/283-una-pregunta-por-respuesta/ | LISTA | terminada 23:22Z (15-dic) |
 | 284 | Revisar los ejercicios de la unidad 6 (línea F de la mejora, repartida) | tareas/tarea-284-revision-app-u6.md | ninguna | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/284-revision-app-u6/ | LISTA | terminada 20:50Z (23-dic) · commit 4ce4fc9 |
 | 285 | Revisar los ejercicios de la unidad 7 (línea F de la mejora, repartida) | tareas/tarea-285-revision-app-u7.md | ninguna | 120 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/285-revision-app-u7/ | LISTA | terminada 20:50Z (23-dic) · commit 7d81d31 |
-| 286 | Revisar los ejercicios de la unidad 8 (línea F de la mejora, repartida) | tareas/tarea-286-revision-app-u8.md | ninguna | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/286-revision-app-u8/ | PENDIENTE | — |
+| 286 | Revisar los ejercicios de la unidad 8 (línea F de la mejora, repartida) | tareas/tarea-286-revision-app-u8.md | ninguna | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/286-revision-app-u8/ | EN CURSO | s-20261223T213302-d07bc6cb · caduca 00:33:02Z (24-dic) |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-23 20:50Z**: BLOQUEADA 2 (276, 277) · LISTA 283 · PENDIENTE 1 (286).
+**Foto a 2026-12-23 21:33Z**: BLOQUEADA 2 (276, 277) · EN CURSO 1 (286) · LISTA 283.
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
