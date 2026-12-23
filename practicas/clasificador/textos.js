@@ -75,8 +75,8 @@ const LIMPIOS_MCD_TROZOS = [
   clase: 'mcd',
   trampa: false,
   dice: ['mayor'],
-  es: (a, b) => `Un trozo de ${d.oEs} mide ${a} cm y otro mide ${b} cm. Quieres cortar los dos trozos en ${d.tEs} iguales, lo más largos posible, sin que sobre nada. ¿Hace falta el m.c.d. o el m.c.m.?`,
-  en: (a, b) => `One piece of ${d.oEn} is ${a} cm long and another one is ${b} cm long. You want to cut both pieces into identical ${d.tEn}, as long as possible, with nothing left over. Do you need the GCD or the LCM?`,
+  es: (a, b) => `Un trozo de ${d.oEs} mide ${a} cm y otro mide ${b} cm. Quieres cortar los dos en ${d.tEs} iguales, lo más largos posible, sin que sobre nada. ¿Hace falta el m.c.d. o el m.c.m.?`,
+  en: (a, b) => `One piece of ${d.oEn} is ${a} cm long and another one is ${b} cm long. You want to cut both of them into identical ${d.tEn}, as long as possible, with nothing left over. Do you need the GCD or the LCM?`,
   razon: (a, b) => ({
     es: `La longitud de ${d.tsEs} tiene que ser un divisor de ${a} y de ${b}: la mayor posible es su máximo común divisor → m.c.d.`,
     en: `The length of ${d.tsEn} must be a divisor of ${a} and ${b}: the largest one possible is their greatest common divisor → GCD.`,

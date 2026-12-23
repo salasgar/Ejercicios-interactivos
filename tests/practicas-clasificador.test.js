@@ -230,3 +230,12 @@ test('razones del banco y textos: mayúscula al abrir frase y comillas del idiom
     assert.ok(!/[«»"]/.test(t.en), t.en);
   }
 });
+
+test('ningún enunciado repite «trozos en trozos» / «pieces into … pieces» (revisión de la app, 23-12)', () => {
+  const rng = crearRng(2312);
+  for (const p of BANCO) {
+    const nums = p.numeros(rng);
+    assert.ok(!/trozos en trozos|cortar los dos trozos/.test(p.es(...nums)), p.es(...nums));
+    assert.ok(!/pieces into identical pieces|cut both pieces/.test(p.en(...nums)), p.en(...nums));
+  }
+});
