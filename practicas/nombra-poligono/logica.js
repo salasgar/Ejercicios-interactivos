@@ -6,7 +6,7 @@
 // «cuadrado», un «rectángulo» o un «rombo» entre las opciones. Los ítems son JSON plano; la figura la dibuja
 // `geometria.js` desde `{ n, tipo, semilla }`.
 
-import { nombrePoligono, huellaCaso, ERRORES_TIPICOS } from '../_comun/geometria.js';
+import { nombrePoligono, huellaCaso, ERRORES_TIPICOS, poligono } from '../_comun/geometria.js';
 import { CASOS_HOJA, HUELLAS_EXAMEN } from './reserva.js';
 
 export const NS = Object.freeze([3, 4, 5, 6, 7, 8, 9, 10]);
@@ -46,8 +46,26 @@ export function falsos(n, rng) {
 const semilla = rng => rng.entero(1, 999999);
 const giroDe = rng => rng.entero(0, 359);
 
+/** Lo menos que gira el borde en un vértice (grados): con menos, dos lados casi en línea se ven como uno. */
+export const GIRO_MINIMO = 15;
+/** Lo menos que gira el borde en alguno de los vértices del polígono de la figura (0° si van en línea). */
+export function giroMinimo(f) {
+  const v = Object.values(poligono({ n: f.n, tipo: f.tipo, semilla: f.semilla }).puntos), n = v.length;
+  let m = 180;
+  for (let k = 0; k < n; k++) {
+    const [a, b, c] = [v[k], v[(k + 1) % n], v[(k + 2) % n]];
+    const u = [b[0] - a[0], b[1] - a[1]], w = [c[0] - b[0], c[1] - b[1]];
+    m = Math.min(m, Math.abs(Math.atan2(u[0] * w[1] - u[1] * w[0], u[0] * w[0] + u[1] * w[1])) * 180 / Math.PI);
+  }
+  return m;
+}
+/** La base deja vértices que giran solo 8°: en un decágono irregular, 7 de cada 10 tenían uno así y no se podían contar los lados. */
 function figuraNueva(rng, n, tipo) {
-  return { n, tipo, semilla: semilla(rng), giro: giroDe(rng) };
+  for (let i = 0; i < 200; i++) {
+    const f = { n, tipo, semilla: semilla(rng), giro: giroDe(rng) };
+    if (tipo === 'regular' || giroMinimo(f) >= GIRO_MINIMO) return f;
+  }
+  throw new Error('nombra-poligono: sin figura legible');
 }
 function elegirCaso(rng) {
   for (let i = 0; i < 500; i++) {

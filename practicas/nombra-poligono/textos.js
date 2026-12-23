@@ -83,6 +83,7 @@ const PIDE = {
   vertices: { es: 'vértices (esquinas)', en: 'vertices (corners)' },
   angulos: { es: 'ángulos', en: 'angles' },
 };
+const UNO = { lados: { es: 'lado', en: 'side' }, vertices: { es: 'vértice', en: 'vertex' }, angulos: { es: 'ángulo', en: 'angle' } };
 export const enunciadoCuantos = (it, idioma) => {
   const nombre = nombreDe(it.n, idioma);
   return `<p class="instruccion instruccion--enunciado">${idioma === 'es'
@@ -109,7 +110,8 @@ export function feedbackCuantos(it, escrito, idioma) {
   const quien = escrito >= 3 && escrito <= 10 ? nombreDe(escrito, idioma) : null;
   const motivo = quien
     ? (es ? `${escrito} es el número de un ${quien}, no de un ${nombre}.` : `${escrito} is the number for ${nombreArt(escrito, 'en')}, not for ${nombreArt(it.n, 'en')}.`)
-    : (es ? `un ${nombre} no tiene ${escrito}.` : `${nombreArt(it.n, 'en')} does not have ${escrito}.`);
+    : (es ? `un ${nombre} no tiene ${escrito} ${(escrito === 1 ? UNO : PIDE)[it.pregunta].es.replace(' (esquinas)', '')}.`
+      : `${nombreArt(it.n, 'en')} does not have ${escrito} ${(escrito === 1 ? UNO : PIDE)[it.pregunta].en.replace(' (corners)', '')}.`);
   return `${es ? `Has escrito ${escrito}: ` : `You wrote ${escrito}: `}${motivo} ${explicaCuantos(it, idioma)}`;
 }
 

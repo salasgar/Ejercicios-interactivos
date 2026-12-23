@@ -170,3 +170,20 @@ test('nombra-poligono · textos: los ocho nombres en los dos idiomas, sin clases
   }
   assert.equal(L.nombreDe(8, 'es'), 'octógono');
 });
+
+test('nombra-poligono · ej. 2: el feedback de un número sin polígono dice qué cuenta (revisión de la app, 23-12)', () => {
+  const plano = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(plano(X.feedbackCuantos({ n: 4, pregunta: 'angulos' }, 2, 'es')), /un cuadrilátero no tiene 2 ángulos\./);
+  assert.match(plano(X.feedbackCuantos({ n: 8, pregunta: 'vertices' }, 2, 'en')), /an octagon does not have 2 vertices\./);
+  assert.match(plano(X.feedbackCuantos({ n: 6, pregunta: 'lados' }, 1, 'es')), /un hexágono no tiene 1 lado\./);
+});
+
+test('nombra-poligono · ningún vértice casi en línea: el borde gira al menos 15° en cada uno (revisión de la app, 23-12)', () => {
+  const rng = crearRng(91);
+  for (let i = 0; i < 400; i++) {
+    const it = L.generarElige(rng);
+    for (const f of it.figuras) assert.ok(L.giroMinimo(f) >= L.GIRO_MINIMO, JSON.stringify(f));
+    const c = L.generarCual(rng);
+    assert.ok(L.giroMinimo(c) >= L.GIRO_MINIMO, JSON.stringify(c));
+  }
+});
