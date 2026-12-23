@@ -166,3 +166,25 @@ test('regla-de-tres: el feedback conserva el espacio duro entre cifra y unidad',
   }
   assert.ok(vistos > 500, `solo ${vistos} feedbacks con espacio duro`);
 });
+
+test('regla-de-tres: concordancia de las explicaciones (revisión del 23-12-2026)', () => {
+  // «la x va con las huevos», «con las €»; en inglés, «With less people», «less eggs».
+  const plano = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  let fewer = 0;
+  for (const idioma of IDIOMAS) {
+    for (const item of items(ej2, 52, 600)) {
+      assert.doesNotMatch(plano(X.explicaPlanteamiento(item, idioma)), /con las|goes with the/, item.ctx);
+      assert.doesNotMatch(plano(X.feedbackPlanteamiento(item, 'inversa-en-directa', idioma)), /less eggs/, item.ctx);
+    }
+    for (const item of items(ej4, 54, 1500)) {
+      const f = plano(X.explicaSentido(item, idioma));
+      assert.doesNotMatch(f, /less (people|tickets|notebooks|eggs)\b/, `${item.ctx}: ${f}`);
+      if (/fewer/.test(f)) fewer++;
+    }
+  }
+  assert.ok(fewer > 0, 'algún «fewer» en los contextos que se cuentan');
+  // «Lo que vale 1 persona», «The value of 1 person», «el precio de 1» con los gramos de harina.
+  for (const idioma of IDIOMAS) for (const item of items(ej1, 51, 300)) for (const paso of [0, 1]) {
+    assert.doesNotMatch(X.feedbackUnidad(item, { paso, escrito: '1', error: null }, idioma), /vale 1|value of 1|precio de 1/, item.ctx);
+  }
+});

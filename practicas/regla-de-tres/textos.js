@@ -68,8 +68,8 @@ export function feedbackUnidad(item, { paso, escrito, error }, idioma) {
   const causa = falloDe(error, idioma);
   const buena = idioma === 'es' ? 'La cuenta bien hecha:' : 'The correct working:';
   const sobre = paso === 0
-    ? (idioma === 'es' ? `Lo que vale ${unoDe(item, idioma)} sale de dividir.` : `The value of ${unoDe(item, idioma)} comes from dividing.`)
-    : (idioma === 'es' ? 'Esa casilla se calcula con el precio de 1, multiplicando.' : 'That box is worked out from the value of 1, by multiplying.');
+    ? (idioma === 'es' ? `Lo que corresponde a ${unoDe(item, idioma)} sale de dividir.` : `The amount for ${unoDe(item, idioma)} comes from dividing.`)
+    : (idioma === 'es' ? 'Esa casilla se calcula con lo que corresponde a 1, multiplicando.' : 'That box is worked out from the amount for 1, by multiplying.');
   return `${dijo} ${causa ? `${causa}. ` : ''}${sobre} ${buena} ${cuentaHtml(cuentaPaso(item, paso, idioma))}`.replace(/[ \t\n\r]+/g, ' ').trim();
 }
 
@@ -107,8 +107,8 @@ export function explicaPlanteamiento(item, idioma) {
   const a = num(val(item.a), idioma), b = num(val(item.b), idioma), c = num(val(item.c), idioma);
   const A = nombreMagnitud(item, 'A', idioma), B = nombreMagnitud(item, 'B', idioma);
   const regla = idioma === 'es'
-    ? `Las cantidades de lo mismo van en la misma columna (${A} con ${A}; ${B} con ${B}) y la x va con las ${B}.`
-    : `Amounts of the same thing go in the same column (${A} with ${A}; ${B} with ${B}) and x goes with the ${B}.`;
+    ? `Las cantidades de lo mismo van en la misma columna (${A} con ${A}; ${B} con ${B}) y la x va en la columna de ${B}.`
+    : `Amounts of the same thing go in the same column (${A} with ${A}; ${B} with ${B}) and x goes in the ${B} column.`;
   const filas = `${txt(item, 'a', idioma)} → ${txt(item, 'b', idioma)}; ${txt(item, 'c', idioma)} → x`;
   const cruz = idioma === 'es'
     ? `Se multiplica en cruz: x = ${b} · ${c} : ${a}.`
@@ -126,7 +126,7 @@ const MOTIVO_PLANTEAMIENTO = {
   },
   'inversa-en-directa': {
     es: item => `Has cruzado las filas: así, con más ${nombreMagnitud(item, 'A', 'es')} saldría menos ${nombreMagnitud(item, 'B', 'es')}, y aquí es al revés (con más, más).`,
-    en: item => `The rows are crossed: that would give less ${nombreMagnitud(item, 'B', 'en')} for more ${nombreMagnitud(item, 'A', 'en')}, but here more means more.`,
+    en: item => `The rows are crossed: that would give ${ctxDe(item.ctx).datos.b.etiqueta ? 'fewer' : 'less'} ${nombreMagnitud(item, 'B', 'en')} for more ${nombreMagnitud(item, 'A', 'en')}, but here more means more.`,
   },
   'razonar-sumando': {
     es: () => 'Has sumado en vez de multiplicar: si hay el doble, sale el doble (no «lo mismo y un poco más»).',
@@ -208,8 +208,11 @@ export function enunciadoSentido(item, idioma) {
 export function explicaSentido(item, idioma) {
   const bien = txt(item, 'd', idioma);
   const dado = respuestaDada(item, idioma);
+  // En inglés, «fewer» con lo que se cuenta (personas, entradas, huevos) y «less» con lo que se mide (kg, €, L).
+  const datos = ctxDe(item.ctx).datos;
+  const menosDe = lado => (idioma === 'es' ? 'menos' : (datos[lado].etiqueta ? 'fewer' : 'less'));
   const mas = idioma === 'es' ? 'más' : 'more';
-  const menos = idioma === 'es' ? 'menos' : 'less';
+  const menos = menosDe('b');
   const sube = val(item.c).num * val(item.a).den > val(item.a).num * val(item.c).den;
   const A = nombreMagnitud(item, 'A', idioma), B = nombreMagnitud(item, 'B', idioma);
   const lineasPorMotivo = {
@@ -218,7 +221,7 @@ export function explicaSentido(item, idioma) {
       : [`${txt(item, 'c', idioma)} is ${sube ? 'more' : 'less'} than ${txt(item, 'a', idioma)}, so the result is ${sube ? 'more' : 'less'}: ${bien} fits.`],
     'va-al-reves': idioma === 'es'
       ? [`Con ${sube ? 'más' : 'menos'} ${A} tiene que salir ${sube ? mas : menos} ${B}, y ${dado} sale ${sube ? 'menos' : 'más'}.`]
-      : [`With ${sube ? 'more' : 'less'} ${A} you should get ${sube ? mas : menos} ${B}, but ${dado} is ${sube ? 'less' : 'more'}.`],
+      : [`With ${sube ? 'more' : menosDe('a')} ${A} you should get ${sube ? mas : menos} ${B}, but ${dado} is ${sube ? 'less' : 'more'}.`],
     'unidad-equivocada': idioma === 'es'
       ? [`El número vale, pero ${dado} es una cantidad de ${A} y se pide una de ${B}.`]
       : [`The number is fine, but ${dado} is an amount of ${A} and the question asks for ${B}.`],
