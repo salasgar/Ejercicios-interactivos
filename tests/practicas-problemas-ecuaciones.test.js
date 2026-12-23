@@ -9,7 +9,7 @@ import {
   generarIncognita, generarEcuacion, generarResuelve, generarPide, generarSentido, corregirResuelve, leerCantidad,
   feedbackResuelve, solucionSentido, solucionPide, solucionEcuacion, solucionIncognita, porQueEcuacion, porQuePide,
   ESTA_DEFINIDO, claveItem, CASOS_HOJA, HUELLAS_EXAMEN, reservado, solucionDe, razonable, TIPOS,
-  problema, decimalDe, eurosDe, errorDeSentido, OPCIONES_SENTIDO,
+  problema, decimalDe, eurosDe, errorDeSentido, OPCIONES_SENTIDO, explicaError,
 } from '../practicas/problemas-ecuaciones/logica.js';
 import { TX } from '../practicas/problemas-ecuaciones/textos.js';
 
@@ -411,4 +411,60 @@ test('ej. 2 con dinero: el porqué de una ecuación falsa da la solución en eur
     }
   }
   assert.ok(vistos > 100, `pocos casos con dinero: ${vistos}`);
+});
+
+// Revisión de la app (tarea 284, 23-12): cotas propias de los contextos a los que no les valía la común.
+test('realismo: cine de 4 a 12 € (palomitas de 3 a 9 €), lápices de un alumno hasta 24 y póster de 30 a 40 cm de ancho', () => {
+  const rng = crearRng(284);
+  const vistos = new Set();
+  for (let i = 0; i < 6000; i++) {
+    const P = problema(rng);
+    const nums = (P.enun.es.match(/\d+(?:,\d+)?/g) ?? []).map(t => Number(t.replace(',', '.')));
+    if (P.tipo === 'entradas' && /cine/.test(P.enun.es)) {
+      vistos.add('cine');
+      assert.ok(P.x >= 400 && P.x <= 1200, P.enun.es);
+      assert.ok(nums[1] >= 3 && nums[1] <= 9, P.enun.es);
+    }
+    if (P.tipo === 'reparto-veces' && /lápices/.test(P.enun.es)) { vistos.add('lápices'); assert.ok(P.x >= 3 && P.x * 4 <= 24, P.enun.es); }
+    if (P.tipo === 'perimetro' && /póster/.test(P.enun.es)) { vistos.add('póster'); assert.ok(P.x >= 30 && P.x <= 40 && P.x + nums[0] <= 50, P.enun.es); }
+  }
+  assert.deepEqual([...vistos].sort(), ['cine', 'lápices', 'póster']);
+});
+
+test('«¿Tiene sentido?»: el error es el que no se vio, y se le dice al alumno de tú', () => {
+  const rng = crearRng(2849);
+  const vistos = new Set();
+  for (let i = 0; i < 3000; i++) {
+    const it = generarSentido(rng);
+    if (it.donde === 'ecuacion') assert.equal(errorDeSentido(it, 'resolucion'), 'sentido-ecuacion');
+    if (it.donde === 'resolucion') assert.equal(errorDeSentido(it, 'ecuacion'), 'sentido-resolucion');
+    if (it.donde !== 'bien') assert.equal(errorDeSentido(it, 'enunciado'), 'sentido-enunciado');
+    vistos.add(it.donde);
+  }
+  assert.ok(vistos.has('ecuacion') && vistos.has('resolucion'));
+  assert.equal(explicaError('sentido-resolucion', 'es'), 'No te has dado cuenta del error al resolver');
+  assert.equal(explicaError('sentido-ecuacion', 'es'), 'No te has dado cuenta de que la ecuación está mal planteada');
+});
+
+test('«¿Tiene sentido?»: el error de la otra persona se cuenta en tercera persona («ha olvidado», no «has olvidado»)', () => {
+  const rng = crearRng(2850);
+  for (let i = 0; i < 2000; i++) {
+    const it = generarSentido(rng);
+    if (it.donde === 'bien') continue;
+    const es = solucionSentido(it, 'es'), en = solucionSentido(it, 'en');
+    assert.doesNotMatch(es, /\(has |\(te has /, es);
+    assert.doesNotMatch(en, /\(you /i, en);
+    assert.match(es, /\(ha |\(se ha |\(no /, es);
+  }
+});
+
+test('«¿Tiene sentido?» no usa «Pienso un número» (un número pensado puede ser decimal, negativo o grande)', () => {
+  const rng = crearRng(2851);
+  const tipos = new Set();
+  for (let i = 0; i < 3000; i++) {
+    const it = generarSentido(rng);
+    assert.doesNotMatch(it.contexto.enun.es, /^Pienso un número/, it.contexto.enun.es);
+    tipos.add(it.contexto.tipo);
+  }
+  assert.equal(tipos.size, TIPOS.length - 1);
 });

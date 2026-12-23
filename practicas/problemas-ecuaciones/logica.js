@@ -46,7 +46,7 @@ export const ERRORES_PROPIOS = {
 const nombreTipico = id => ERRORES_PROPIOS[id] ?? ERRORES_TIPICOS[id]?.nombre ?? null;
 export const nombreDe = nombreTipico;
 export const ESTA_DEFINIDO = id => Boolean(nombreTipico(id));
-const segunda = { es: t => t.replace(/^Ha /, 'Has '), en: t => `You ${t.charAt(0).toLowerCase()}${t.slice(1)}` };
+const segunda = { es: t => t.replace(/^Ha /, 'Has ').replace(/^No se ha /, 'No te has '), en: t => `You ${t.charAt(0).toLowerCase()}${t.slice(1)}` };
 export const explicaError = (id, idioma) => {
   const n = nombreTipico(id);
   return n ? segunda[idioma](n[idioma]) : '';
@@ -272,12 +272,14 @@ PLANTILLAS.consecutivos = rng => {
   };
 };
 
+// `n`: lo que compra el que menos (el otro, hasta el cuádruple). Los lápices llevan su propia cota (revisión de la 284:
+// salían hasta 160 lápices de un alumno).
 const COSAS_PAR = [
-  { es: 'lápices', en: 'pencils' }, { es: 'cromos', en: 'stickers' }, { es: 'caramelos', en: 'sweets' },
+  { es: 'lápices', en: 'pencils', n: [3, 6] }, { es: 'cromos', en: 'stickers', n: [3, 40] }, { es: 'caramelos', en: 'sweets', n: [3, 40] },
 ];
 
 PLANTILLAS['reparto-veces'] = rng => {
-  const [A, B] = rng.elegir(PAREJAS), k = rng.elegir([2, 3, 4]), n = rng.entero(3, 40), T = (k + 1) * n, c = rng.elegir(COSAS_PAR);
+  const [A, B] = rng.elegir(PAREJAS), k = rng.elegir([2, 3, 4]), c = rng.elegir(COSAS_PAR), n = rng.entero(...c.n), T = (k + 1) * n;
   return {
     x: n, escala: 1, cota: { min: 1, max: 200 },
     enun: bi(`${A} y ${B} han comprado ${T} ${c.es} entre los dos. ${B} ha comprado ${MULT.es[k]} de ${c.es} que ${A}.`,
@@ -368,13 +370,15 @@ PLANTILLAS['edades-diferencia'] = rng => {
   };
 };
 
+// `p`, el precio de una entrada, y `b`, el del extra, en euros. El cine lleva su propia cota (revisión de la 284: salían
+// entradas de cine de 25 € y palomitas de 12 €).
 const COMPRAS = [
-  { k_es: 'entradas de cine', k_en: 'cinema tickets', extra_es: 'unas palomitas', extra_en: 'a bag of popcorn', una_es: 'cada entrada', una_en: 'each ticket' },
-  { k_es: 'entradas de museo', k_en: 'museum tickets', extra_es: 'una guía', extra_en: 'a guidebook', una_es: 'cada entrada', una_en: 'each ticket' },
+  { k_es: 'entradas de cine', k_en: 'cinema tickets', extra_es: 'unas palomitas', extra_en: 'a bag of popcorn', una_es: 'cada entrada', una_en: 'each ticket', p: [4, 12], b: [3, 9] },
+  { k_es: 'entradas de museo', k_en: 'museum tickets', extra_es: 'una guía', extra_en: 'a guidebook', una_es: 'cada entrada', una_en: 'each ticket', p: [3, 25], b: [2, 12] },
 ];
 
 PLANTILLAS.entradas = rng => {
-  const c = rng.elegir(COMPRAS), k = rng.entero(2, 6), p = rng.entero(3, 25), b = rng.entero(2, 12), T = k * p + b;
+  const c = rng.elegir(COMPRAS), k = rng.entero(2, 6), p = rng.entero(...c.p), b = rng.entero(...c.b), T = k * p + b;
   const e = (v, i) => euroCorto(v * 100, i);
   return {
     x: p * 100, escala: 100, dinero: true, cota: { min: 100, max: 6000 },
@@ -441,7 +445,8 @@ PLANTILLAS.cuadernos = rng => {
 
 const SITIOS = [
   { es: 'Un patio rectangular', en: 'A rectangular playground', una_es: 'el patio', una_en: 'the playground', largo: 'm', borde_es: 'su valla', borde_en: 'its fence', min: 8, max: 35, n: [3, 15] },
-  { es: 'Un póster rectangular', en: 'A rectangular poster', una_es: 'el póster', una_en: 'the poster', largo: 'cm', borde_es: 'su marco', borde_en: 'its frame', min: 15, max: 35, n: [5, 15] },
+  // Un póster de 15 cm de ancho es una postal (revisión de la 284): de 30 × 35 cm a 40 × 50 cm.
+  { es: 'Un póster rectangular', en: 'A rectangular poster', una_es: 'el póster', una_en: 'the poster', largo: 'cm', borde_es: 'su marco', borde_en: 'its frame', min: 30, max: 40, n: [5, 10] },
 ];
 
 PLANTILLAS.perimetro = rng => {
@@ -788,9 +793,13 @@ function falloAlResolver(P) {
   return null;
 }
 
+// «Pienso un número» no entra: un número pensado puede ser 25,6, −3 o 250, así que «no es un valor posible» sería falso y
+// «Sí, tiene sentido» también se podría defender (revisión de la 284).
+export const TIPOS_SENTIDO = TIPOS.filter(t => t !== 'pienso');
+
 export function generarSentido(rng) {
   for (let i = 0; i < 200; i++) {
-    const P = nuevoProblema(rng);
+    const P = nuevoProblema(rng, rng.elegir(TIPOS_SENTIDO));
     const tipo = rng.elegir(['bien', 'bien', 'ecuacion', 'ecuacion', 'resolucion']);
     if (tipo === 'bien') return sentidoBien(P);
     if (tipo === 'ecuacion') {
@@ -874,14 +883,20 @@ export function solucionSentido(item, idioma) {
   }
   if (item.donde === 'ecuacion') {
     return idioma === 'es'
-      ? `No tiene sentido: ${absurdo(item, 'es')}. La solución está bien calculada, pero la ecuación ${cuentaHtml(item.ecuacion.es)} no recoge el enunciado (${explicaError(item.errorId, 'es').toLowerCase()}). La buena es ${buena}.`
-      : `It does not make sense: ${absurdo(item, 'en')}. The solution is worked out correctly, but the equation ${cuentaHtml(item.ecuacion.en)} does not fit the statement (${explicaError(item.errorId, 'en').toLowerCase()}). The right one is ${buena}.`;
+      ? `No tiene sentido: ${absurdo(item, 'es')}. La solución está bien calculada, pero la ecuación ${cuentaHtml(item.ecuacion.es)} no recoge el enunciado (${deOtro(item.errorId, 'es')}). La buena es ${buena}.`
+      : `It does not make sense: ${absurdo(item, 'en')}. The solution is worked out correctly, but the equation ${cuentaHtml(item.ecuacion.en)} does not fit the statement (${deOtro(item.errorId, 'en')}). The right one is ${buena}.`;
   }
   const primero = resolucion(P, idioma)[0];
   return idioma === 'es'
-    ? `No tiene sentido: ${absurdo(item, 'es')}. La ecuación ${buena} está bien; el error está al resolverla: la línea ${cuentaHtml(item.linea.es)} no sale de ahí (${explicaError(item.errorId, 'es').toLowerCase()}). Bien sería ${cuentaHtml(primero)}.`
-    : `It does not make sense: ${absurdo(item, 'en')}. The equation ${buena} is fine; the mistake is when solving it: the line ${cuentaHtml(item.linea.en)} does not follow from it (${explicaError(item.errorId, 'en').toLowerCase()}). It should be ${cuentaHtml(primero)}.`;
+    ? `No tiene sentido: ${absurdo(item, 'es')}. La ecuación ${buena} está bien; el error está al resolverla: la línea ${cuentaHtml(item.linea.es)} no sale de ahí (${deOtro(item.errorId, 'es')}). Bien sería ${cuentaHtml(primero)}.`
+    : `It does not make sense: ${absurdo(item, 'en')}. The equation ${buena} is fine; the mistake is when solving it: the line ${cuentaHtml(item.linea.en)} does not follow from it (${deOtro(item.errorId, 'en')}). It should be ${cuentaHtml(primero)}.`;
 }
 
 export const claveItem = item => `${item.plantilla}|${item.clave}`;
-export const errorDeSentido = (item, elegida) => (elegida === 'bien' ? 'sentido-bien' : item.donde === 'bien' ? 'sentido-mal' : ERROR_DE_SENTIDO[elegida]);
+/** El error de la solución de «otra persona» (ej. 5), en tercera persona: «ha olvidado el «por»…» / «they forgot…» (revisión de la 284: decía «has olvidado»). */
+const deOtro = (id, idioma) => { const t = nombreTipico(id)[idioma]; return `${idioma === 'en' ? 'they ' : ''}${t.charAt(0).toLowerCase()}${t.slice(1)}`; };
+// Entre «ecuación» y «resolución», el error es el que no vio: el que de verdad tiene la solución (`item.donde`), no el que eligió.
+// (Revisión de la 284: con la resolución mal y «la ecuación no recoge el enunciado» elegida, decía «No se ha dado cuenta de que la
+// ecuación está mal planteada».) «El enunciado está mal» nunca es la buena: ese error sí es el elegido.
+export const errorDeSentido = (item, elegida) => (elegida === 'bien' ? 'sentido-bien' : item.donde === 'bien' ? 'sentido-mal'
+  : elegida === 'enunciado' ? 'sentido-enunciado' : ERROR_DE_SENTIDO[item.donde]);
