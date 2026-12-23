@@ -9,7 +9,7 @@ import {
   generarComplejo, claveComplejo, errorComplejo, buenoComplejo, generarUnidad, claveUnidad, leerMedida, esOtraUnidad,
 } from './logica.js';
 import {
-  TX, NO_SE_HACERLO, NOMBRE_ERROR, quePaso, enunciadoLongitud, enunciadoMasaCapacidad, enunciadoTiempo, enunciadoComplejo, enunciadoUnidad,
+  TX, NO_SE_HACERLO, NOMBRE_ERROR, quePaso, enunciadoLongitud, enunciadoMasaCapacidad, enunciadoTiempo, enunciadoComplejo, instruccionComplejo, enunciadoUnidad,
   explicaCambio, explicaTiempo, explicaComplejo, explicaUnidad,
 } from './textos.js';
 
@@ -90,7 +90,7 @@ const enunciado2 = enun(enunciadoMasaCapacidad, TX.ej2);
 const montar2 = (contenedor, item, api) => montarElegir(contenedor, item, api, { enun: enunciado2(item, api), tx: TX.ej2, texto: textoCantidad(item) });
 const enunciado3 = enun(enunciadoTiempo, TX.ej3);
 const montar3 = (contenedor, item, api) => montarElegir(contenedor, item, api, { enun: enunciado3(item, api), tx: TX.ej3, texto: textoCantidad(item) });
-const enunciado4 = enun(enunciadoComplejo, TX.ej4);
+const enunciado4 = (item, { idioma }) => `${instr(enunciadoComplejo(item, idioma))}${instr(instruccionComplejo(item, idioma))}`;
 const montar4 = (contenedor, item, api) => montarCampo(contenedor, item, api, {
   enun: enunciado4(item, api), unidad: item.pequena, bueno: buenoComplejo(item), solucion: TX.ej4.solucion, corregir: texto => errorComplejo(item, texto, api.idioma),
 });

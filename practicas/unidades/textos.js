@@ -33,6 +33,10 @@ export const enunciadoTiempo = (it, i) => (it.pasos === 'h-min'
   ? t(i, `Pasa a minutos: ${M(it.x, 'h', 'es')}.`, `Change to minutes: ${M(it.x, 'h', 'en')}.`)
   : t(i, `Pasa a horas (con decimales): ${M(it.x, 'min', 'es')}.`, `Change to hours (with decimals): ${M(it.x, 'min', 'en')}.`));
 
+/** La consigna del ejercicio 4: en «Pasa a metros: 9 km 275 m» no falta ningún número (revisión del 23-12-2026: decía «el número que falta»). */
+export const instruccionComplejo = (it, i) => (it.forma === 'a'
+  ? t(i, 'Escribe el número (en la unidad pequeña).', 'Write the number (in the small unit).')
+  : TX.ej4.instruccion[i]);
 export function enunciadoComplejo(it, i) {
   const { grande: G, pequena: P, big, small, total, forma } = it;
   if (forma === 'a') return t(i, `Pasa a ${nombre(P, 'es')}: ${big} ${G} ${small} ${P}.`, `Change to ${nombre(P, 'en')}: ${big} ${G} ${small} ${P}.`);

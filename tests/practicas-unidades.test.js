@@ -13,7 +13,7 @@ import {
   errorCambio, errorComplejo, fallosCambio, fallosComplejo, buenoComplejo,
 } from '../practicas/unidades/logica.js';
 import {
-  enunciadoLongitud, enunciadoMasaCapacidad, enunciadoTiempo, enunciadoComplejo, enunciadoUnidad, NOMBRE_ERROR, quePaso, TX,
+  enunciadoLongitud, enunciadoMasaCapacidad, enunciadoTiempo, enunciadoComplejo, enunciadoUnidad, NOMBRE_ERROR, quePaso, TX, instruccionComplejo,
 } from '../practicas/unidades/textos.js';
 
 const N = 3000;
@@ -286,4 +286,18 @@ test('quePaso de los saltos: con un salto, singular; nunca «there are 1» ni «
   }
   assert.match(sinHtml(quePaso('salto-de-unidad-de-mas', { mag: 'longitud', de: 'm', a: 'dm' }, 'en')), /there is 1 step/);
   assert.match(sinHtml(quePaso('salto-de-unidad-de-mas', { mag: 'longitud', de: 'm', a: 'cm' }, 'es')), /hay 2 saltos/);
+});
+
+test('ej. 4: la consigna dice «el número que falta» solo cuando falta uno (revisión del 23-12-2026)', async () => {
+  // «Pasa a metros: 9 km 275 m. Escribe el número que falta»: ahí no falta ningún número.
+  const { generarComplejo } = await import('../practicas/unidades/logica.js');
+  const { crearRng } = await import('../practicas/_comun/rng.js');
+  const rng = crearRng(2312);
+  const formas = new Set();
+  for (let k = 0; k < 400; k++) {
+    const it = generarComplejo(rng);
+    formas.add(it.forma);
+    for (const i of ['es', 'en']) assert.equal(/falta|missing/.test(instruccionComplejo(it, i)), it.forma !== 'a', `${it.forma} ${i}`);
+  }
+  assert.ok(formas.has('a') && formas.has('b1') && formas.has('b2'));
 });
