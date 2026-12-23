@@ -55,7 +55,8 @@ export const CTX_CONSTANTE = {
   fruta: { ks: [80, 90, 120, 150, 160, 180, 190, 240, 250, 300, 350, 450, 500, 600], umin: 2, umax: 9, din: true, unidadY: '€' },
   entrada: { ks: [300, 400, 500, 600, 800, 1000, 1200, 1500, 1800, 2000, 2500, 3000, 4000, 5000, 6000], umin: 2, umax: 9, din: true, unidadY: '€' },
   cuaderno: { ks: [50, 60, 75, 80, 95, 120, 150, 200, 250, 300, 400], umin: 2, umax: 12, din: true, unidadY: '€' },
-  receta: { ks: [25, 30, 40, 50, 60, 75, 80, 100, 120, 150], umin: 2, umax: 10, din: false, unidadY: 'g', yMax: 1000 },
+  // Gramos de pasta por persona: una ración va de 60 a 150 g (revisión del 23-12-2026: con 25 g, «5 personas, 150 g» no era creíble).
+  receta: { ks: [60, 70, 75, 80, 90, 100, 120, 125, 150], umin: 2, umax: 10, din: false, unidadY: 'g', yMax: 1000 },
   coche: { ks: [4, 5, 6, 7, 8, 9], umin: 2, umax: 8, din: false, unidadY: 'L', xMul: 100 },
 };
 
@@ -266,7 +267,7 @@ export const BANCO = [
     { es: 'el número de entradas', en: 'the number of tickets' }, { es: 'el precio total', en: 'the total price' },
     { es: 'Con el doble de entradas, paga el doble.', en: 'With twice the tickets, he pays twice as much.' }),
   B('gasolina', true,
-    { es: 'Un coche gasta lo mismo en cada kilómetro.', en: 'A car uses the same petrol in every kilometre.' },
+    { es: 'Un coche gasta lo mismo en cada kilómetro.', en: 'A car uses the same amount of petrol in every kilometre.' },
     { es: 'los kilómetros recorridos', en: 'the kilometres driven' }, { es: 'los litros de gasolina gastados', en: 'the litres of petrol used' },
     { es: 'Al doble de kilómetros le corresponde el doble de litros.', en: 'Twice the kilometres use twice the litres.' }),
   B('arroz', true,
@@ -294,7 +295,7 @@ export const BANCO = [
     { es: 'el número de pasos', en: 'the number of steps' }, { es: 'los metros que recorre', en: 'the metres she covers' },
     { es: 'Con el doble de pasos, recorre el doble de metros.', en: 'With twice the steps, she covers twice the metres.' }),
   B('grifo', true,
-    { es: 'Un depósito está vacío. Un grifo echa siempre el mismo agua cada minuto.', en: 'A tank is empty. A tap pours the same water every minute.' },
+    { es: 'Un depósito está vacío. Un grifo echa siempre la misma cantidad de agua cada minuto.', en: 'A tank is empty. A tap pours the same amount of water every minute.' },
     { es: 'los minutos con el grifo abierto', en: 'the minutes the tap is open' }, { es: 'los litros que hay en el depósito', en: 'the litres in the tank' },
     { es: 'En el doble de minutos, el doble de litros (parte de 0).', en: 'In twice the minutes, twice the litres (it starts at 0).' }),
   B('folios', true,

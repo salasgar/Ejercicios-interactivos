@@ -108,6 +108,8 @@ test('ej. 3: la solución es un decimal exacto y los errores valen otra cosa', (
     assert.ok(u0 >= 2 && u1 >= 2 && u0 <= c.umax && u1 <= c.umax, 'nunca la columna del 1');
     for (const col of it.cols) assert.equal(BigInt(col.y), BigInt(it.k) * BigInt(col.x / (c.xMul ?? 1)));
     if (c.yMax) assert.ok(it.cols.every(col => col.y <= c.yMax));
+    // Revisión del 23-12-2026: una ración de pasta, de 60 a 150 g por persona.
+    if (it.ctx === 'receta') assert.ok(it.k >= 60 && it.k <= 150, `${it.k} g de pasta por persona`);
     for (const idioma of ['es', 'en']) {
       assert.equal(errorDeConstante(it, decimal(sol, idioma), idioma), null);
       if (c.din) assert.equal(errorDeConstante(it, dineroCelda(it.k, idioma), idioma), null);
@@ -127,6 +129,9 @@ test('ej. 4: banco equilibrado, sin repetidos y sin porcentajes ni inversas', ()
   for (const b of BANCO) for (const campo of ['cond', 'a', 'b', 'por']) {
     assert.ok(b[campo].es.length > 5 && b[campo].en.length > 5, `${b.id}.${campo}`);
     assert.doesNotMatch(b[campo].es + b[campo].en, LIMPIO);
+    // Revisión del 23-12-2026: «el mismo agua» (es «la misma agua»), «the same petrol», «the same water».
+    assert.doesNotMatch(b[campo].es, /\bel mismo agua\b/, `${b.id}.${campo}`);
+    assert.doesNotMatch(b[campo].en, /\bthe same (petrol|water)\b/, `${b.id}.${campo}`);
   }
   const items = lote(generarDirectas, 11);
   const claves = new Set(items.map(claveDirectas));
