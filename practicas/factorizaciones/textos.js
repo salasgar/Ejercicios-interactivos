@@ -141,9 +141,10 @@ export const TX = {
       en: (a, b, p, ea, eb) => `No: ${b} has ${pot(p, eb)} and ${a} only ${pot(p, ea)}`,
     },
     sin_dividir: { es: 'No hace falta dividir: mira los exponentes.', en: 'No need to divide: look at the exponents.' },
+    // Con un solo primo y exponente 1 («2») no se escribe «vale 2 = 2» (revisión de la app, 23-12).
     tuya: {
-      es: (f, v) => `Lo que has escrito vale ${cuenta(`${f} = ${v}`)}.`,
-      en: (f, v) => `What you wrote is worth ${cuenta(`${f} = ${v}`)}.`,
+      es: (f, v) => `Lo que has escrito vale ${cuenta(f === String(v) ? `${v}` : `${f} = ${v}`)}.`,
+      en: (f, v) => `What you wrote is worth ${cuenta(f === String(v) ? `${v}` : `${f} = ${v}`)}.`,
     },
   },
 };

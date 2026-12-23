@@ -202,3 +202,21 @@ test('explicar: puntuación correcta (punto antes de «Compruébalo», mayúscul
     }
   }
 });
+
+test('explicar: lo que ha escrito el alumno nunca sale como «vale 2 = 2» (un solo primo con exponente 1) (revisión de la app, 23-12)', () => {
+  const rng = crearRng(2312);
+  let vistos = 0;
+  for (let i = 0; i < 3000; i++) {
+    const item = generarCociente(rng);
+    const primos = primosDe(item);
+    // Solo el primer primo, con exponente 1: lo escrito vale ese primo.
+    const exps = primos.map((_, k) => (k === 0 ? 1 : 0));
+    if (esCorrecta(item, exps)) continue;
+    vistos++;
+    for (const idioma of ['es', 'en']) {
+      const f = explicar(item, exps, idioma).replace(/<[^>]+>/g, '');
+      assert.ok(f.startsWith(idioma === 'es' ? `Lo que has escrito vale ${primos[0]}.` : `What you wrote is worth ${primos[0]}.`), f);
+    }
+  }
+  assert.ok(vistos > 100);
+});
