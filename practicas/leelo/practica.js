@@ -5,7 +5,7 @@
 
 import { arrancar } from '../_comun/base.js';
 import { elecciones } from '../_comun/piezas.js';
-import { TX, explicaEscuchar, explicaLeer, explicaCompletar } from './textos.js';
+import { TX, explicaEscuchar, explicaLeer, explicaCompletar, feedbackLeer } from './textos.js';
 import {
   generarEscuchar, opcionesEscuchar,
   generarLeer, opcionesLeer,
@@ -119,7 +119,7 @@ function montarLeer(contenedor, item, api) {
       botonOir.hidden = false;
       api.responder({
         acierto: valor === correcta,
-        html: ({ esc }) => (valor === correcta ? '' : esc(correcta)),
+        html: ({ esc, idioma }) => (valor === correcta ? '' : esc(feedbackLeer(correcta, idioma))),
       });
     },
   });

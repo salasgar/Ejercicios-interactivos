@@ -363,3 +363,15 @@ test('tarea 198: «La frase correcta es «…»» sin dos puntos, y «4 and 8 ar
   }
   assert.ok(vistos > 0);
 });
+
+import { feedbackLeer } from '../practicas/leelo/textos.js';
+
+test('ejercicio 2: el feedback de un fallo dice «La lectura correcta es «…».», con mayúscula y punto (revisión de la app, 23-12)', () => {
+  const rng = crearRng(2312);
+  for (let i = 0; i < 500; i++) {
+    const item = generarLeer(rng);
+    const { correcta } = opcionesLeer(item);
+    assert.equal(feedbackLeer(correcta, 'es'), `La lectura correcta es «${correcta}».`);
+    assert.equal(feedbackLeer(correcta, 'en'), `The correct reading is “${correcta}”.`);
+  }
+});

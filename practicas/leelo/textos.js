@@ -16,6 +16,7 @@ export const TX = {
     nombre: { es: '¿Cómo se lee?', en: 'How do you read it?' },
     detalle: { es: 'Elige la lectura correcta en inglés', en: 'Choose the correct reading in English' },
     escucha: { es: '▶ Oír la correcta', en: '▶ Hear the correct one' },
+    correcta: { es: 'La lectura correcta es', en: 'The correct reading is' },
   },
   completar: {
     nombre: { es: 'Completa la frase', en: 'Complete the sentence' },
@@ -23,6 +24,14 @@ export const TX = {
     correcta_fue: { es: 'La frase correcta es', en: 'The correct sentence is' },
   },
 };
+
+/**
+ * El feedback de un fallo en el ejercicio 2 (texto plano): «La lectura correcta es «…».», como el «La frase correcta
+ * es «…».» del ejercicio 3. Antes salía la lectura sola, en minúscula y sin punto, detrás de «No es correcto.».
+ */
+export function feedbackLeer(correcta, idioma) {
+  return idioma === 'es' ? `${TX.leer.correcta.es} «${correcta}».` : `${TX.leer.correcta.en} “${correcta}”.`;
+}
 
 // ─── «No lo sé»: la explicación de cada ejercicio (tarea 186) ─────────────────
 // Lo que se oye o se lee es siempre inglés; la explicación va en el idioma del alumno.
