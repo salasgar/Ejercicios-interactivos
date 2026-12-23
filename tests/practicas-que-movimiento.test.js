@@ -4,6 +4,7 @@
 // variedad no pasa del 10 % por clave; ningún texto lleva coordenadas, «×», «∠», «270°» ni un giro sin sentido.
 
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { crearRng } from '../practicas/_comun/rng.js';
 import {
@@ -280,4 +281,22 @@ test('detalles: variantes y figuras son enteros, la imagen original no se toca y
   assert.equal(X.nombreMov('giro', 'en'), 'rotation');
   assert.equal(X.nombreMov('simetria', 'en'), 'reflection');
   assert.equal(X.GIRO['90-antihorario'].en, '90° anticlockwise');
+});
+
+test('feedback de los ej. 1 y 3b: tras los dos puntos no va una frase con mayúscula (revisión de la app, 23-12)', () => {
+  const plano = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const idioma of ['es', 'en']) {
+    for (const it of lote(generarQue, 61, 400)) erroresQue(it).forEach((e, i) => {
+      if (e) { const t = plano(X.feedbackQue(it, TIPOS[i], e, idioma)); assert.doesNotMatch(t, /^[^.]*: (Aquí|Un |Here|A |In )/, t); }
+    });
+    for (const it of lote(generarDescribe, 62, 400).filter(x => x.sub !== 'a')) OPCIONES_GIRO.forEach(op => {
+      const e = errorGiro(it, op);
+      if (e) { const t = plano(X.feedbackGiro(it, op, e, idioma)); assert.doesNotMatch(t, /^[^.]*: (Media|Es un|Un cuarto|A half|It is|A quarter)/, t); }
+    });
+  }
+});
+
+test('que-movimiento · index.html carga su estilos.css (no lo cargaba: revisión de la app, 23-12)', () => {
+  const html = readFileSync(new URL('../practicas/que-movimiento/index.html', import.meta.url), 'utf8');
+  assert.match(html, /<link rel="stylesheet" href="\.\/estilos\.css">/);
 });

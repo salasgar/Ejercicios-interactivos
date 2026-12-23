@@ -16,3 +16,10 @@
 .figura-opcion__letra { font-weight: 700; }
 .figura-opcion .figura-geo { margin: 0; }
 .figura-opcion svg { width: 100%; max-width: 150px; height: auto; max-height: 130px; }
+/* En el móvil la fila no cabe y se partía mal: el campo solo, y «cuadros» pegado a los botones de la línea de abajo.
+   Ahora, en tres líneas: el rótulo; el campo con «cuadros»; los dos sentidos. */
+@media (max-width: 480px) {
+  .fila-eje { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: .4rem .5rem; margin-bottom: 1.1rem; }
+  .fila-eje__rotulo { grid-column: 1 / -1; min-width: 0; text-align: center; }
+  .fila-eje__unidad { min-width: 0; text-align: left; }
+}

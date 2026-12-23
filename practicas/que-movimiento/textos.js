@@ -165,7 +165,8 @@ const RAZON_QUE = {
 };
 export function feedbackQue(it, resp, error, idioma) {
   const es = idioma === 'es';
-  return `${es ? `Has dicho ${nombreMov(resp, 'es')}: ` : `You said ${nombreMov(resp, 'en')}: `}${RAZON_QUE[error][idioma]} ${explicaQue(it, idioma)}`;
+  // Punto y no dos puntos: cada razón es una frase entera, con su mayúscula («Has dicho giro: Aquí…» salía mal).
+  return `${es ? `Has dicho ${nombreMov(resp, 'es')}. ` : `You said ${nombreMov(resp, 'en')}. `}${RAZON_QUE[error][idioma]} ${explicaQue(it, idioma)}`;
 }
 
 // ─── Ejercicio 2: Elige la imagen ──────────────────────────────────────────────
@@ -274,7 +275,7 @@ const RAZON_GIRO = {
 const RAZON_MEDIA_VUELTA = { es: 'Un cuarto de vuelta deja los lados en esquina; aquí quedan en la misma línea, al revés: es media vuelta, 180°.', en: 'A quarter turn leaves the sides at a corner; here they lie on the same line, opposite ways: it is a half turn, 180°.' };
 export function feedbackGiro(it, op, error, idioma) {
   const es = idioma === 'es';
-  return `${es ? `Has elegido ${GIRO[op].es}: ` : `You picked ${GIRO[op].en}: `}${RAZON_GIRO[error](it)[idioma]} ${explicaDescribe(it, idioma)}`;
+  return `${es ? `Has elegido ${GIRO[op].es}. ` : `You picked ${GIRO[op].en}. `}${RAZON_GIRO[error](it)[idioma]} ${explicaDescribe(it, idioma)}`;
 }
 
 // ─── Introducciones (con un ejemplo resuelto y su figura) ──────────────────────
