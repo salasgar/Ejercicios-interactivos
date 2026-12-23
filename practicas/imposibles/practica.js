@@ -10,7 +10,7 @@ import { elecciones } from '../_comun/piezas.js';
 import { TX, BANCO_NOMBRAR } from './textos.js';
 import {
   generarPuede, generarProducto, generarNombrar, valorExpr,
-  feedbackPuede, feedbackProducto, explicaPuede, explicaProducto, explicaNombrar,
+  feedbackPuede, feedbackProducto, explicaPuede, explicaProducto, explicaNombrar, feedbackNombrar, textoExpr,
 } from './logica.js';
 
 // ─── Ejercicio 1: ¿Puede ser? ───────────────────────────────────────────────
@@ -87,11 +87,6 @@ function montarProducto(contenedor, item, api) {
 
 // ─── Ejercicio 3: nómbralo ──────────────────────────────────────────────────
 
-function textoExpr(c, idioma) {
-  if (c.fn === 'prod') return `${c.x} · ${c.y}`;
-  return idioma === 'es' ? `${c.fn === 'mcd' ? 'm.c.d.' : 'm.c.m.'}(${c.x}, ${c.y})` : `${c.fn === 'mcd' ? 'GCD' : 'LCM'}(${c.x}, ${c.y})`;
-}
-
 function enunciadoNombrar(item, { tt, esc }) {
   const plantilla = BANCO_NOMBRAR[item.plantilla];
   const r = valorExpr(item.cantidad, item.a, item.b);
@@ -108,12 +103,8 @@ function montarNombrar(contenedor, item, api) {
     alElegir(valor) {
       if (api.respondido()) return;
       botones.marcar([item.solucion], valor);
-      const elegida = item.opciones.find(o => o.valor === valor);
-      const correcta = item.opciones.find(o => o.valor === item.solucion);
       const acierto = valor === item.solucion;
-      const html = ({ tt, esc, idioma }) => (acierto
-        ? esc(tt(TX.nombrar.bienElEraRespuesta))
-        : `${esc(tt(TX.nombrar.valorDe)(textoExpr(elegida, idioma), valorExpr(elegida.fn, elegida.x, elegida.y)))}, ${esc(tt(TX.nombrar.yLaRespuestaEra))} ${esc(textoExpr(correcta, idioma))} = ${valorExpr(correcta.fn, correcta.x, correcta.y)}.`);
+      const html = ({ esc, idioma }) => esc(feedbackNombrar(item, valor, idioma));
       api.responder({ acierto, html, espera: 2200 });
     },
   });

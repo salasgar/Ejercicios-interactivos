@@ -206,6 +206,22 @@ export function explicaProducto(item, idioma) {
 /** «m.c.d.(12, 18)» o «GCD(12, 18)». */
 export const etiquetaExpr = (fn, x, y, idioma) => TX.etiquetaExpr[fn][idioma](x, y);
 
+/** El texto de una opción de «Nómbralo»: «m.c.d.(12, 18)», «GCD(12, 18)» o «12 · 18». */
+export const textoExpr = (o, idioma) => (o.fn === 'prod' ? `${o.x} · ${o.y}` : etiquetaExpr(o.fn, o.x, o.y, idioma));
+
+/**
+ * El feedback de «Nómbralo» (texto plano): la cuenta de lo elegido y, si no es la respuesta, la de la respuesta.
+ * Al acertar dice también la cuenta (antes, «✓ ¡Bien! ✓ Es la respuesta.», sin los números del ítem).
+ */
+export function feedbackNombrar(item, valor, idioma) {
+  const N = TX.nombrar;
+  const cuenta = o => N.valorDe[idioma](textoExpr(o, idioma), valorExpr(o.fn, o.x, o.y));
+  const correcta = item.opciones.find(o => o.valor === item.solucion);
+  if (valor === item.solucion) return N.bienElEraRespuesta[idioma](cuenta(correcta));
+  const elegida = item.opciones.find(o => o.valor === valor);
+  return `${cuenta(elegida)}, ${N.yLaRespuestaEra[idioma]} ${cuenta(correcta)}.`;
+}
+
 export function explicaNombrar(item, idioma) {
   const valor = valorExpr(item.cantidad, item.a, item.b);
   const expr = etiquetaExpr(item.cantidad, item.a, item.b, idioma);

@@ -101,7 +101,7 @@ export const TX = {
     elEsEs: { es: n => `El ${n} es…`, en: n => `The ${n} is…` },
     valorDe: { es: (expr, v) => `${expr} = ${v}`, en: (expr, v) => `${expr} = ${v}` },
     yLaRespuestaEra: { es: 'y la respuesta era', en: 'but the answer was' },
-    bienElEraRespuesta: { es: '✓ Es la respuesta.', en: '✓ That is the answer.' },
+    bienElEraRespuesta: { es: c => `${c}, justo el número del enunciado.`, en: c => `${c}, exactly the number in the problem.` },
   },
 
   // --- «No lo sé»: cómo se hace ese ítem ---

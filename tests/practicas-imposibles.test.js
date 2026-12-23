@@ -296,3 +296,22 @@ test('ejercicio 1: ningún feedback lleva «<» ni «>» sueltos (HTML mal forma
     assert.match(feedbackPuede({ cantidad: 'mcd', puede: false, violacion: 'mayor', propuesto: 72, a: 24, b: 36, contexto: null }, idioma), idioma === 'es' ? /72 es mayor que 24/ : /72 is bigger than 24/);
   }
 });
+
+import { feedbackNombrar } from '../practicas/imposibles/logica.js';
+
+test('ejercicio 3: el feedback de un acierto dice la cuenta del ítem, sin un segundo «✓» (revisión de la app, 23-12)', () => {
+  const rng = crearRng(2312);
+  for (let i = 0; i < 2000; i++) {
+    const item = generarNombrar(rng);
+    const r = valorExpr(item.cantidad, item.a, item.b);
+    const otra = item.opciones.find(o => o.valor !== item.solucion);
+    for (const idioma of ['es', 'en']) {
+      const bien = feedbackNombrar(item, item.solucion, idioma);
+      const nombre = idioma === 'es' ? (item.cantidad === 'mcd' ? 'm.c.d.' : 'm.c.m.') : (item.cantidad === 'mcd' ? 'GCD' : 'LCM');
+      assert.ok(bien.startsWith(`${nombre}(${item.a}, ${item.b}) = ${r}, `), bien);
+      assert.ok(!bien.includes('✓'), bien);
+      const mal = feedbackNombrar(item, otra.valor, idioma);
+      assert.ok(mal.includes(` = ${valorExpr(otra.fn, otra.x, otra.y)}, `) && mal.endsWith(`(${item.a}, ${item.b}) = ${r}.`), mal);
+    }
+  }
+});
