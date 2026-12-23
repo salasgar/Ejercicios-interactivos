@@ -302,3 +302,14 @@ test('leelo7 · paquete 5: desde el 19-4 sale vocabulario de la sesión 20 y ant
   assert.ok(vistos.size >= 10, [...vistos].join(','));
   for (const gen of [generarPalabra, generarConsigna, generarCompleta, generarLeelo]) for (const it of items(gen, 55, '2027-04-13')) assert.ok(it.paquete <= 4);
 });
+
+test('leelo7 · consigna: sin razones de dos números iguales y en inglés natural (revisión del 23-12-2026)', () => {
+  // «There are 7 boys and 7 girls», «The ratio 5 : 1 shares 42 sweets».
+  const plano = h => String(h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const it of items(generarConsigna, 61, '2027-06-01')) {
+    const t = plano(it.notacion);
+    assert.doesNotMatch(t, /There are (\d+) boys and \1 girls/, t);
+    assert.doesNotMatch(t, /ratio (\d+)\s*:\s*\1\b/, t);
+    assert.doesNotMatch(t, /The ratio .* shares/, t);
+  }
+});
