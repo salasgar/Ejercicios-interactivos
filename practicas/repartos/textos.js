@@ -60,7 +60,7 @@ export function enunciadoReparto(it, i) {
       `${A} and ${B} share ${T} cards in proportion to the packs each one put in: ${A}, ${a} ${sobres(a, i)}; ${B}, ${b} ${sobres(b, i)}. That is, in the ratio ${r}.`);
   }
   return t(i,
-    `Se preparan ${T} mL de refresco mezclando ${A} y ${B} en la razón ${r}: por cada ${a === 1 ? '' : `${a} `}${partes(a, i)} de ${A}, ${b} de ${B}.`,
+    `Se preparan ${T} mL de ${A === 'leche' ? 'café con leche' : 'refresco'} mezclando ${A} y ${B} en la razón ${r}: por cada ${a === 1 ? '' : `${a} `}${partes(a, i)} de ${A}, ${b} de ${B}.`,
     `${T} mL of drink are made by mixing ${A} and ${B} in the ratio ${r}: for every ${a === 1 ? '' : `${a} `}${partes(a, i)} of ${A}, ${b} of ${B}.`);
 }
 
@@ -78,7 +78,10 @@ export const NOMBRE_ERROR = {
   'razonar-sumando': { es: 'Has repartido sumando en vez de multiplicar', en: 'You added instead of multiplying' },
   'sumar-en-vez-de-multiplicar': { es: 'Has sumado en vez de multiplicar', en: 'You added instead of multiplying' },
   'otra-respuesta': { es: 'Ese número no sale de ningún camino habitual', en: 'That number does not come from any usual method' },
+  've-un-error-donde-no-lo-hay': { es: 'Este reparto está bien hecho: no tiene ningún error', en: 'This sharing is correct: there is no mistake' },
 };
+/** El nombre que encabeza el feedback de un fallo del ejercicio 3: el error del reparto que se enseña o, si estaba bien, que no lo tiene. */
+export const nombreErrorEstaBien = it => NOMBRE_ERROR[it.error ?? 've-un-error-donde-no-lo-hay'] ?? NOMBRE_ERROR['otra-respuesta'];
 
 /** Una frase para el error reconocido, con los números del ítem. */
 export function quePaso(id, it, i) {

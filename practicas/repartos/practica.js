@@ -9,7 +9,7 @@ import {
   generarEstaBien, claveEstaBien, errorDeEstaBien, generarCaza, claveCaza, leerNumero, nombresDe, CONTEXTOS,
 } from './logica.js';
 import {
-  TX, NO_SE_HACERLO, NOMBRE_ERROR, quePaso, enunciadoReparto, repartoDado, lineasCaza, etiquetaUnidad, fv,
+  TX, NO_SE_HACERLO, NOMBRE_ERROR, nombreErrorEstaBien, quePaso, enunciadoReparto, repartoDado, lineasCaza, etiquetaUnidad, fv,
   explicaCuenta, explicaReparte, explicaEstaBien, explicaCaza,
 } from './textos.js';
 
@@ -126,7 +126,7 @@ function montar3(contenedor, item, api) {
       const error = errorDeEstaBien(item, valor);
       api.responder({
         acierto: error === null, error: error ?? undefined, respuesta: valor, espera: error === null ? 2500 : 'boton',
-        html: textos => (error === null ? textos.tt(TX.ej3.solucion)(item) : `<p><strong>${textos.tt(NOMBRE_ERROR[item.error] ?? NOMBRE_ERROR['otra-respuesta'])}</strong></p>${textos.tt(TX.ej3.solucion)(item)}`),
+        html: textos => (error === null ? textos.tt(TX.ej3.solucion)(item) : `<p><strong>${textos.tt(nombreErrorEstaBien(item))}</strong></p>${textos.tt(TX.ej3.solucion)(item)}`),
       });
     },
   });

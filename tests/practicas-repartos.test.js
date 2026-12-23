@@ -9,7 +9,7 @@ import {
   CONTEXTOS, RAZONES, INGREDIENTES, generarCuenta, claveCuenta, erroresDeCuenta, generarReparte, claveReparte, erroresDeReparte,
   generarEstaBien, claveEstaBien, errorDeEstaBien, generarCaza, claveCaza, repartoMalo, dineroCelda, esReservado, ERRORES4_POR_LINEA,
 } from '../practicas/repartos/logica.js';
-import { TX, enunciadoReparto, quePaso, lineasCaza, explicaCuenta, explicaReparte, explicaEstaBien, explicaCaza, repartoDado } from '../practicas/repartos/textos.js';
+import { TX, enunciadoReparto, quePaso, lineasCaza, explicaCuenta, explicaReparte, explicaEstaBien, explicaCaza, repartoDado, nombreErrorEstaBien, NOMBRE_ERROR } from '../practicas/repartos/textos.js';
 
 const N = 3000;
 const lote = (generar, semilla) => { const rng = crearRng(semilla); return Array.from({ length: N }, () => generar(rng)); };
@@ -211,7 +211,21 @@ test('el enunciado dice la razón y proporcional a qué, en los dos idiomas', ()
     const es = enunciadoReparto(it, 'es'), en = enunciadoReparto(it, 'en');
     assert.ok(es.includes(`${it.a} : ${it.b}`) && en.includes(`${it.a} : ${it.b}`));
     assert.ok(it.ctx === 'refresco' ? /por cada/.test(es) : /en proporción a/.test(es));
+    // Revisión del 23-12-2026: la leche con café no es un «refresco».
+    if (it.ctx === 'refresco') assert.ok(/leche/.test(es) === /café con leche mezclando/.test(es), es);
     assert.ok(it.ctx === 'refresco' ? /for every/.test(en) : /in proportion to/.test(en));
   }
   assert.equal(RAZONES.length, 18);
+});
+
+test('ej. 3: el feedback de un fallo nombra lo que pasa con el reparto (revisión del 23-12-2026)', () => {
+  // Con un reparto bien hecho, el fallo salía como «Ese número no sale de ningún camino habitual»: ahí no se escribe ningún número.
+  for (const it of lote(generarEstaBien, 23).slice(0, 600)) {
+    for (const opinion of ['bien', 'no-suman', 'no-razon']) {
+      if (errorDeEstaBien(it, opinion) === null) continue;
+      const nombre = nombreErrorEstaBien(it);
+      assert.notEqual(nombre, NOMBRE_ERROR['otra-respuesta'], `${it.tipo} / ${opinion}`);
+      if (it.tipo === 'bien') assert.match(nombre.es, /está bien hecho/);
+    }
+  }
 });
