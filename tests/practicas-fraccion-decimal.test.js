@@ -386,3 +386,30 @@ test('todos los errores que declara la lógica tienen nombre y texto, y la clave
   assert.ok(typeof claveDe(b) === 'string');
   assert.ok(mismaFraccion(Fr({ num: 2, den: 4 }), Fr({ num: 1, den: 2 })));
 });
+
+test('ej. 4: «=» con un periódico cortado (16/9 y 1,7) no lo llama redondeo; con el redondeo (16/9 y 1,8), sí', () => {
+  const cortado = { ejercicio: 4, tipo: 'periodico', f: { num: 16, den: 9 }, d: { m: 17, k: 1 }, orden: 'fd', respuesta: '>' };
+  const redondeado = { ...cortado, d: { m: 18, k: 1 }, respuesta: '<' };
+  const t = TX.ej4.por_que['periodico-por-redondeo'];
+  assert.doesNotMatch(t.es(cortado), /redondeo/);
+  assert.match(t.es(cortado), /el principio, cortado/);
+  assert.doesNotMatch(t.en(cortado), /rounded/);
+  assert.match(t.es(redondeado), /es solo un redondeo/);
+  assert.match(t.en(redondeado), /only a rounded number/);
+});
+
+test('feedback: tras los puntos suspensivos del periódico no va otro punto («0,555…», no «0,555….»)', () => {
+  const rng = crearRng(907);
+  const sinEtiquetas = t => t.replace(/<[^>]+>/g, '');
+  let periodicos = 0;
+  const textos = [];
+  for (let i = 0; i < 3000; i++) {
+    const a = generarFraccionADecimal(rng), b = generarFraccionODecimal(rng);
+    for (const idioma of ['es', 'en']) {
+      textos.push(TX.ej1.solucion[idioma](a), TX.ej1.correcto[idioma](a), TX.ej4.solucion[idioma](b), TX.ej4.correcto[idioma](b));
+      if (a.tipo === 'tipo') textos.push(TX.ej1.por_que[a.periodica ? 'periodico-por-exacto' : 'exacto-por-periodico'][idioma](a));
+    }
+  }
+  for (const t of textos.map(sinEtiquetas)) { if (t.includes('…')) periodicos++; assert.doesNotMatch(t, /…\./, t); }
+  assert.ok(periodicos > 200, `pocos periódicos: ${periodicos}`);
+});

@@ -7,7 +7,7 @@
 // mixtos ni «×»; el feedback dice qué pasa con LOS NÚMEROS DE ESE ÍTEM.
 
 import { htmlFraccion } from '../_comun/fracciones.js';
-import { aTexto, dividir } from '../_comun/decimales.js';
+import { aTexto, dividir, redondear, mismoValor } from '../_comun/decimales.js';
 import { mcd } from '../_comun/aritmetica.js';
 import { D, Fr, decimalDe, primerasCifras } from './logica.js';
 
@@ -26,6 +26,8 @@ export const divisionDe = (f, idioma) => {
   const resultado = exacto ? n(exacto, idioma) : `${n(primerasCifras(f), idioma)}…`;
   return c(`${f.num} : ${f.den} = ${resultado}`);
 };
+/** El punto que cierra la frase de `divisionDe`: ninguno si acaba en «…» (sin «0,555….»; regla de la tarea 190). */
+const punto = f => (decimalDe(f) ? '.' : '');
 /** El decimal de la fracción tal como se enseña (exacto, o con «…» si es periódico). */
 const valorDe = (f, idioma) => (decimalDe(f) ? n(decimalDe(f), idioma) : `${n(primerasCifras(f), idioma)}…`);
 /** 0,75 = 75/100 = 3/4 (o 0,3 = 3/10 si ya es irreducible). */
@@ -70,16 +72,16 @@ export const TX = {
       const cuenta = divisionDe(item.f, i);
       if (item.tipo === 'tipo') {
         return item.periodica
-          ? (i === 'es' ? `${cuenta}. La división no termina nunca.` : `${cuenta}. The division never ends.`)
+          ? (i === 'es' ? `${cuenta} La división no termina nunca.` : `${cuenta} The division never ends.`)
           : (i === 'es' ? `${cuenta}. La división termina.` : `${cuenta}. The division ends.`);
       }
       return item.tipo === 'periodico'
-        ? (i === 'es' ? `${cuenta}. La división no termina nunca.` : `${cuenta}. The division never ends.`)
+        ? (i === 'es' ? `${cuenta} La división no termina nunca.` : `${cuenta} The division never ends.`)
         : (i === 'es' ? `${cuenta}.` : `${cuenta}.`);
     }),
     solucion: bi((i, item) => (i === 'es'
-      ? `Se divide el numerador entre el denominador: ${divisionDe(item.f, i)}.`
-      : `Divide the numerator by the denominator: ${divisionDe(item.f, i)}.`)),
+      ? `Se divide el numerador entre el denominador: ${divisionDe(item.f, i)}${punto(item.f)}`
+      : `Divide the numerator by the denominator: ${divisionDe(item.f, i)}${punto(item.f)}`)),
     por_que: {
       'fraccion-al-reves': bi((i, item, v) => (i === 'es'
         ? `${n(v, i)} sale de dividir al revés (${c(`${item.f.den} : ${item.f.num}`)}). `
@@ -100,11 +102,11 @@ export const TX = {
         ? `${n(v, i)} no es ${h(item.f)}: has parado en la primera cifra y la división no termina nunca. `
         : `${n(v, i)} is not ${h(item.f)}: you stopped at the first digit, and the division never ends. `)),
       'periodico-por-exacto': bi((i, item) => (i === 'es'
-        ? `Esa división no termina nunca: ${divisionDe(item.f, i)}. `
-        : `That division never ends: ${divisionDe(item.f, i)}. `)),
+        ? `Esa división no termina nunca: ${divisionDe(item.f, i)}${punto(item.f)} `
+        : `That division never ends: ${divisionDe(item.f, i)}${punto(item.f)} `)),
       'exacto-por-periodico': bi((i, item) => (i === 'es'
-        ? `Esa división termina: ${divisionDe(item.f, i)}. `
-        : `That division ends: ${divisionDe(item.f, i)}. `)),
+        ? `Esa división termina: ${divisionDe(item.f, i)}${punto(item.f)} `
+        : `That division ends: ${divisionDe(item.f, i)}${punto(item.f)} `)),
       'otra-respuesta': bi((i, item, v) => (i === 'es' ? `${n(v, i)} no es la respuesta. ` : `${n(v, i)} is not the answer. `)),
     },
   },
@@ -232,8 +234,8 @@ export const TX = {
       const f = h(item.f), d = n(item.d, i);
       const [izq, der] = item.orden === 'fd' ? [f, d] : [d, f];
       return i === 'es'
-        ? `Se pasa la fracción a decimal: ${divisionDe(item.f, i)}. Así que ${cf(`${izq} ${SIGNO[item.respuesta]} ${der}`)}. `
-        : `Change the fraction into a decimal: ${divisionDe(item.f, i)}. So ${cf(`${izq} ${SIGNO[item.respuesta]} ${der}`)}. `;
+        ? `Se pasa la fracción a decimal: ${divisionDe(item.f, i)}${punto(item.f)} Así que ${cf(`${izq} ${SIGNO[item.respuesta]} ${der}`)}. `
+        : `Change the fraction into a decimal: ${divisionDe(item.f, i)}${punto(item.f)} So ${cf(`${izq} ${SIGNO[item.respuesta]} ${der}`)}. `;
     }),
     por_que: {
       'numerador-contra-decimas': bi((i, item) => (i === 'es'
@@ -242,9 +244,13 @@ export const TX = {
       'fraccion-al-reves': bi((i, item) => (i === 'es'
         ? `Has dividido al revés: se divide el numerador (${item.f.num}) entre el denominador (${item.f.den}). `
         : `You divided the wrong way round: divide the numerator (${item.f.num}) by the denominator (${item.f.den}). `)),
-      'periodico-por-redondeo': bi((i, item) => (i === 'es'
-        ? `${h(item.f)} no es igual a ${n(item.d, i)}: su división no termina nunca y ${n(item.d, i)} es solo un redondeo. `
-        : `${h(item.f)} is not equal to ${n(item.d, i)}: its division never ends and ${n(item.d, i)} is only a rounded number. `)),
+      // 16/9 = 1,777… frente a 1,7: no es el redondeo (que sería 1,8), sino el decimal cortado.
+      'periodico-por-redondeo': bi((i, item) => {
+        const redondeo = mismoValor(redondear(dividir(item.f.num, item.f.den, 6).cociente, D(item.d).k), D(item.d));
+        return i === 'es'
+          ? `${h(item.f)} no es igual a ${n(item.d, i)}: su división no termina nunca y ${n(item.d, i)} es solo ${redondeo ? 'un redondeo' : 'el principio, cortado'}. `
+          : `${h(item.f)} is not equal to ${n(item.d, i)}: its division never ends and ${n(item.d, i)} is only ${redondeo ? 'a rounded number' : 'the beginning of it, cut off'}. `;
+      }),
       'no-ve-que-son-iguales': bi((i, item) => (i === 'es'
         ? `Son el mismo número: ${h(item.f)} y ${n(item.d, i)} valen lo mismo. `
         : `They are the same number: ${h(item.f)} and ${n(item.d, i)} have the same value. `)),
