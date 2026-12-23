@@ -4,6 +4,7 @@
 // dentro de su cota; ningún texto lleva restos.
 
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { crearRng } from '../practicas/_comun/rng.js';
 import { TERNAS, esTerna } from '../practicas/_comun/geometria.js';
@@ -173,4 +174,9 @@ test('la figura sale sin la medida pedida: lleva la x', () => {
 test('explicacion exportada y pura: la misma entrada da lo mismo', () => {
   const it = generarHipotenusa(crearRng(5));
   assert.equal(explicacion(it, { idioma: 'es' }), explicacion(it, { idioma: 'es' }));
+});
+
+test('pitagoras-figura · index.html carga su estilos.css (no lo cargaba: revisión de la app, 23-12)', () => {
+  const html = readFileSync(new URL('../practicas/pitagoras-figura/index.html', import.meta.url), 'utf8');
+  assert.match(html, /<link rel="stylesheet" href="\.\/estilos\.css">/);
 });

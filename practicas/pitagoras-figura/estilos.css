@@ -5,3 +5,5 @@
 .campo-numero.respuesta--mal { border-color: var(--error); background: var(--error-claro); color: var(--error); }
 .figura-pitagoras { display: flex; justify-content: center; margin: .5rem 0; }
 .figura-pitagoras svg { max-width: 100%; height: auto; }
+/* El campo de la base lleva «margin: 0 auto»: dentro de la fila, «x =» y la unidad se iban a los bordes. */
+.respuesta-x input.campo-numero { margin: 0; }
