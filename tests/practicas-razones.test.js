@@ -75,6 +75,8 @@ test('ejercicio 1: ningún enunciado ni feedback tiene un 1 (nada de «hay 1 …
   for (const it of lote(generarRazon, 2129, 600)) for (const idioma of IDIOMAS) {
     const textos = [enunciadoRazon(it, { idioma }), ...it.opciones.map(o => feedbackRazon(it, o.error, idioma))].map(plano).join(' ');
     assert.doesNotMatch(textos, /(^|[^\d])1([^\d]|$)/, claveRazon(it));
+    // Revisión del 23-12-2026: «son los chicos, no los chicas», «los bolas», «los manzanas».
+    if (idioma === 'es') assert.doesNotMatch(textos, /\blos (chicas|bolas|manzanas|peras)\b/, claveRazon(it));
   }
 });
 
@@ -129,6 +131,9 @@ test('ejercicio 2: (a) una sola equivalente por valor; (b) solo vale la irreduci
     entre(it.k, 2, 50, 'factor');
     assert.equal(mcd(a, b), it.k, 'el m.c.d. del feedback es el de los datos');
     for (const t of [a, b]) { assert.ok(t <= MAX_TERMINO_SENCILLA); entre(t, c.min, c.max, `cota de ${it.ctx}`); }
+    // Revisión del 23-12-2026: una clase de 24 chicos y 27 chicas, o 300 g de azúcar por cada 50 g de harina, no son creíbles.
+    if (c.maxTotal) assert.ok(a + b <= c.maxTotal, `${it.ctx}: ${a} + ${b} pasa de ${c.maxTotal}`);
+    if (c.maxRazon) assert.ok(a <= c.maxRazon * b, `${it.ctx}: ${a} por cada ${b}`);
     assert.equal(errorSencilla(it, it.p, it.q), null);
     for (const m of [2, 3, 5]) assert.equal(errorSencilla(it, it.p * m, it.q * m), 'sin-simplificar-del-todo');
     assert.equal(errorSencilla(it, a, b), 'sin-simplificar-del-todo');
@@ -138,6 +143,8 @@ test('ejercicio 2: (a) una sola equivalente por valor; (b) solo vale la irreduci
   }
   assert.ok(maxRepeticion(items, claveEquivalentes) <= 0.1);
   assert.equal(new Set(escribir.map(i => i.ctx)).size, Object.keys(CONTEXTOS_SENCILLA).length);
+  assert.equal(CONTEXTOS_SENCILLA.clase.maxTotal, 30);
+  assert.equal(CONTEXTOS_SENCILLA.azucar.maxRazon, 2);
 });
 
 test('ejercicio 2: textos y feedback en los dos idiomas, con los números', () => {
@@ -254,6 +261,8 @@ test('ejercicio 4: se admite cualquier escritura del valor y cada error es disti
       const { u, v, w } = cruz(it);
       assert.ok(f.includes(`${u} · ${v} = ${w} · x`) && f.includes(`x = ${u * v} : ${w} = ${it.x}`), f);
       if (it.abajo) assert.ok(f.includes(`${it.b} · ${it.d} = ${it.a} · x`), 'x abajo: b · d = a · x, sin despejar la x de abajo');
+      // Revisión del 23-12-2026: el alumno casi siempre ha sumado (3/4 = x/20 → 19), y el feedback decía solo «Restar».
+      if (error === 'suma-en-vez-de-multiplicar') assert.ok(/^(Sumar o restar|Adding or subtracting)/.test(f), f);
     }
   }
   assert.ok(cuentaErrores['suma-en-vez-de-multiplicar'] > 500 && cuentaErrores['da-el-factor'] > 100, JSON.stringify(cuentaErrores));

@@ -62,10 +62,12 @@ export const gruposRazon = it => { const [x, y] = it.sujeto === 0 ? [it.a, it.b]
 /**
  * Los contextos de «la razón más sencilla»: cota por término ([mín, máx]) creíble en ese contexto
  * (el test comprueba cada ítem contra ella). 18 chicos y 12 chicas; 150 g de azúcar por cada 250 g de harina.
+ * Algunos llevan además `maxTotal` (una clase no pasa de 30 alumnos) o `maxRazon` (una receta no lleva más del
+ * doble de azúcar que de harina): revisión de la app del 23-12-2026.
  */
 export const CONTEXTOS_SENCILLA = Object.freeze({
-  clase: { min: 4, max: 30 },
-  azucar: { min: 50, max: 300 },
+  clase: { min: 4, max: 30, maxTotal: 30 },
+  azucar: { min: 50, max: 300, maxRazon: 2 },
   bolsa: { min: 4, max: 60 },
   zumo: { min: 50, max: 300 },
   concierto: { min: 20, max: 300 },
@@ -106,6 +108,7 @@ function generarSencilla(rng) {
     const a = p * k, b = q * k;
     if (a > MAX_TERMINO_SENCILLA || b > MAX_TERMINO_SENCILLA) continue;
     if (a < c.min || a > c.max || b < c.min || b > c.max) continue;
+    if ((c.maxTotal && a + b > c.maxTotal) || (c.maxRazon && a > c.maxRazon * b)) continue;
     return { tipo: 'escribir', ctx, p, q, k };
   }
   throw new Error('razones: sin ítem de razón más sencilla');

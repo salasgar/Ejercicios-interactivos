@@ -166,7 +166,7 @@ export function feedbackRazon(it, error, idioma) {
       : dos(`Al revés: la parte (${x}) va arriba y el total (${total}) abajo.`, `The wrong way round: the part (${x}) goes on top and the total (${total}) below.`, idioma),
     'parte-parte-como-parte-todo': dos(`${fr(x, total)} compara ${X} con el total; se pide ${X} con ${Y}.`, `${fr(x, total)} compares ${X} with the total; it asks for ${X} with ${Y}.`, idioma),
     'parte-todo-como-parte-parte': dos(`${fr(x, y)} compara ${X} con ${Y}; se pide la fracción del total, que es ${total}.`, `${fr(x, y)} compares ${X} with ${Y}; it asks for the fraction of the total, which is ${total}.`, idioma),
-    'otra-parte-sobre-el-total': dos(`${fr(y, total)} son los ${Y}, no los ${X}.`, `${fr(y, total)} is the ${Y}, not the ${X}.`, idioma),
+    'otra-parte-sobre-el-total': dos(`${fr(y, total)} es la fracción de ${Y}, no de ${X}.`, `${fr(y, total)} is the fraction of ${Y}, not of ${X}.`, idioma),
   }[error];
   return aparte ? `${aparte} ${base}` : base;
 }
@@ -331,7 +331,7 @@ export function feedbackTermino(it, error, idioma) {
   const base = dos(`Productos cruzados: ${cuenta(`${u} · ${v} = ${w} · x`)}, es decir, ${cuenta(`${uv} = ${w}x`)}, y ${cuenta(`x = ${uv} : ${w} = ${it.x}`)}.`,
     `Cross products: ${cuenta(`${u} · ${v} = ${w} · x`)}, that is, ${cuenta(`${uv} = ${w}x`)}, and ${cuenta(`x = ${uv} : ${w} = ${it.x}`)}.`, idioma);
   const aparte = {
-    'suma-en-vez-de-multiplicar': dos(`Restar mantiene la diferencia, no la razón: hay que multiplicar o dividir los dos términos por el mismo número.`, `Subtracting keeps the difference, not the ratio: you have to multiply or divide both terms by the same number.`, idioma),
+    'suma-en-vez-de-multiplicar': dos(`Sumar o restar el mismo número mantiene la diferencia, no la razón: hay que multiplicar o dividir los dos términos por el mismo número.`, `Adding or subtracting the same number keeps the difference, not the ratio: you have to multiply or divide both terms by the same number.`, idioma),
     'da-el-factor': dos(`${factorDe(it)} es el número por el que se multiplica ${w}, pero falta aplicarlo también a ${u}.`, `${factorDe(it)} is the number ${w} is multiplied by, but it still has to be applied to ${u} as well.`, idioma),
   }[error];
   return `${aparte ? `${aparte} ` : ''}${base}`;
