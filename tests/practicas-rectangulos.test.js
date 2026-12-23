@@ -190,3 +190,14 @@ test('tarea 198: el «<» del feedback va escapado (&lt;) y no queda ninguno sue
     assert.ok(!html.replace(/<[^>]*>/g, '').includes('<'), html);
   }
 });
+
+test('revisión de la app (línea F): «≤ 34 < 6 · 6» con su espacio y sin «No es correcto. No es correcto:» en el cuadrado', async () => {
+  const { TX, explicaRectangulos } = await import('../practicas/rectangulos/textos.js');
+  const plano = h => h.replace(/<[^>]*>/g, '').replace(/&lt;/g, '<');
+  for (const i of ['es', 'en']) {
+    for (const html of [TX.parar.correcto[i](5, 34), TX.parar.incorrecto[i](7, 5, 34), TX.rect.se_para_en[i](5, 34), explicaRectangulos({ n: 34 }, { idioma: i })]) {
+      assert.match(plano(html), /≤ 34 < 6 · 6 = 36/, html);
+    }
+    assert.doesNotMatch(TX.cuadrado.incorrecto[i](25, 5), /correct/i);
+  }
+});
