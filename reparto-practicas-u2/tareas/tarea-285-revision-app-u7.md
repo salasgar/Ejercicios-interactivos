@@ -33,6 +33,8 @@ Sale en clase en marzo.
   8000 ni el 9222 por defecto): puede haber otras dos revisiones en marcha. Al final, comprobar que no queda ninguno **tuyo**. Capturas en `/tmp/revision-app/u7/`.
 - Con la máquina muy cargada, Chrome no arranca (21-12, carga 20): espera y reintenta, no lo des por fallo de la app.
 - Un fallo de `practicas/_comun/` afecta a todas: no se toca aquí; se anota en la ENTREGA.
+- (s-20261223T200318-1053043e) `leelo7` filtra por fecha (`PAQUETES_DESDE`): antes del 1-3-2027 la app solo enseña el paquete 1; el resto se ve en Node con `{ fecha: '2027-06-01' }`.
+- (ídem) Duración real: 47 min para las quince, con la máquina a carga 10-27 (otra revisión en paralelo): la pantalla, encadenada en segundo plano mientras se lee el código.
 
 ## Al terminar
 `npm test` sin fallos y todo subido; `ENTREGA.md` y marcador `ENTREGA.md.ok-<sid>`; `hechos/terminadas/285--<sid>.md` con la duración real; `CERRADA`; tablón; un

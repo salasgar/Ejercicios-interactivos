@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-23T20:50Z por s-20261223T200318-1053043e al cerrar la 285 (revisión de la app, U7: 11 prácticas arregladas en 12 commits, 3 revisadas, errores7 anotada; npm test 3453/3453): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-23T20:50Z por s-20261223T194257-825eaf80 al cerrar la 284 (LISTA: once prácticas de la U6 revisadas, cuatro arregladas; commits 4ce4fc97, 6f3f01b7, 18d74884, 71f150b1; npm test 3452/3452): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-23T20:03Z por s-20261223T200318-1053043e al reclamar la 285 (revisión de la app, U7): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -33,8 +35,6 @@ Actualizado 2026-12-16T13:01Z por s-20261216T130142-df3ce848 al reabrir la 262, 
 Actualizado 2026-12-16T00:32Z por s-20261216T002651-af05b4b4 al cerrar la 263 (LISTA sin publicar, reabierta del 15-12 corregida salvo la reserva, que espera a Juan Luis; commit 211ffa1b; npm test 3363/3363): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-16T00:18Z por s-20261215T235652-92b712f4 al cerrar la 274 (LISTA sin publicar: nombra-poligono y nombre-mas-preciso REABIERTAS; docs 7df99da9; npm test 3357/3357; reserva de nombre-mas-preciso calculada en notas/): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-15T23:57Z por s-20261215T235652-92b712f4 al reclamar la 274 (publicación del paquete 4 de la U8: nombra-poligono y nombre-mas-preciso; 264 y 265 LISTAS, hoja 4 y examen 4 de la U8 LISTOS): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -418,13 +418,13 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 282 | Los tiempos de la 279 en la pestaña «Hoy» del panel y en el correo diario | tareas/tarea-282-tiempos-en-panel-y-correo.md | 279 LISTA (lo está desde el 9-12) · ningún reclamo vivo de otra tarea que toque `practicas/profesor-hoy.js` (la 281 lo tiene entre sus ficheros: **no en parale… | 45 min | MEDIO | — | reparto-practicas-u2/salidas/282-tiempos-panel-correo/ | LISTA | terminada 23:01Z (15-dic) · commit 5bd46a1 |
 | 283 | Una sola pregunta por respuesta: fuera las repreguntas (regla, repaso de todas las prácticas y arreglo de la U3 y la U4) | tareas/tarea-283-una-pregunta-por-respuesta.md | 281 LISTA (esta tarea usa su `tareaPara` y su campo `breve`) · ningún reclamo vivo de otra tarea sobre las carpetas de práctica que vayas a tocar ni sobre `pra… | 3 h | ALTO (cambia qué se le pregunta al alumno en ejercicios que cuentan para nota y que tienen progreso guardado; decidir qué repregunta es «realmente necesaria» es criterio, no mecánica) | — | reparto-practicas-u2/salidas/283-una-pregunta-por-respuesta/ | LISTA | terminada 23:22Z (15-dic) |
 | 284 | Revisar los ejercicios de la unidad 6 (línea F de la mejora, repartida) | tareas/tarea-284-revision-app-u6.md | ninguna | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/284-revision-app-u6/ | LISTA | terminada 20:50Z (23-dic) · commit 4ce4fc9 |
-| 285 | Revisar los ejercicios de la unidad 7 (línea F de la mejora, repartida) | tareas/tarea-285-revision-app-u7.md | ninguna | 120 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/285-revision-app-u7/ | EN CURSO | s-20261223T200318-1053043e · caduca 00:03:18Z (24-dic) |
+| 285 | Revisar los ejercicios de la unidad 7 (línea F de la mejora, repartida) | tareas/tarea-285-revision-app-u7.md | ninguna | 120 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/285-revision-app-u7/ | LISTA | terminada 20:50Z (23-dic) · commit 7d81d31 |
 | 286 | Revisar los ejercicios de la unidad 8 (línea F de la mejora, repartida) | tareas/tarea-286-revision-app-u8.md | ninguna | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/286-revision-app-u8/ | PENDIENTE | — |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-23 20:50Z**: BLOQUEADA 2 (276, 277) · EN CURSO 1 (285) · LISTA 282 · PENDIENTE 1 (286).
+**Foto a 2026-12-23 20:50Z**: BLOQUEADA 2 (276, 277) · LISTA 283 · PENDIENTE 1 (286).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -458,12 +458,13 @@ Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las ficha
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (536), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (537), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 285 · 2026-12-23 20:50 · s-20261223T200318-1053043e · 7d81d318 (razones), 96a9c720 (tabla-proporcional)… · — · abierto 20:03:18Z, terminada 20:50:11 (≈ 46 min;…
 LISTA · tarea 284 · 2026-12-23 20:50 · s-20261223T194257-825eaf80 · 4ce4fc97 (traduce), 6f3f01b7 (transposicion), 18d… · — · 68 min (estimada 90 min)
 LISTA · tarea 267 · 2026-12-21 10:08 · s-20261221T100543-c3599f1b · e0d2a5bb · practicas/que-movimiento/{logica.js,textos.js,practica.js,estilos.css,reserva.j… · abierto 10:05Z
 LISTA · tarea 266 · 2026-12-21 09:06 · s-20261221T090044-687985da · 71f8cafd · practicas/elementos-circunferencia/{logica.js,textos.js,reserva.js,estilos.css}… · abierto 09:00Z; estimada 45 min
