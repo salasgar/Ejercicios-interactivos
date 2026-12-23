@@ -400,7 +400,7 @@ function leerEnEspanolItem(rng, sesion) {
     const texto = lecturaConOrdenes(Number(e), Number(dec), k2);
     falsas.push({
       texto, error: 'orden-mal-nombrado',
-      por_que: par(`«${dec}» después de la coma son ${k} cifras: se llaman ${ORDENES[-k].es}, no ${ORDENES[-k2].es}.`, `${dec} after the point is ${k} digits: they are ${ORDENES[-k].es}, not ${ORDENES[-k2].es}.`),
+      por_que: par(`«${dec}» después de la coma ${k === 1 ? 'es 1 cifra' : `son ${k} cifras`}: se llaman ${ORDENES[-k].es}, no ${ORDENES[-k2].es}.`, `${dec} after the point is ${k === 1 ? '1 digit' : `${k} digits`}: they are ${ORDENES[-k].es}, not ${ORDENES[-k2].es}.`),
     });
   }
   for (const [v, error] of [[porPotenciaDe10(d, 1), 'coma-mal-colocada'], [porPotenciaDe10(d, -1), 'coma-mal-colocada']]) {
@@ -699,6 +699,9 @@ const completa = (rng, { plantilla, en, ok, falsas, solucion, sesion }) => armar
 });
 const noEncaja = (texto, error, porQue) => ({ texto, error, por_que: porQue });
 
+/** «El 2 es la segunda cifra», no «el 2 es la cifra 2» (se confunde la cifra con su lugar). */
+const ORDINAL = { es: { 1: 'primera', 2: 'segunda', 3: 'tercera' }, en: { 1: 'first', 2: 'second', 3: 'third' } };
+
 function completaOrden(rng) {
   for (let i = 0; i < 100; i++) {
     const d = decimalAzar(rng, { k: [2, 3], entera: [1, 99] });
@@ -713,11 +716,11 @@ function completaOrden(rng) {
     const x = num(d, 'en');
     const falsas = [
       noEncaja(con, 'confunde-parecidas', par(`«${con}» son las ${{ tens: 'decenas', hundreds: 'centenas', thousands: 'unidades de millar' }[con]}, que están a la izquierda del punto; «${nombre}» están a la derecha.`, `“${con}” are on the left of the point; “${nombre}” are on the right.`)),
-      ...otros.map(o => noEncaja(o, 'otro-orden', par(`El ${p.c} es la cifra número ${p.i} después del punto: son los «${nombre}», no los «${o}».`, `The ${p.c} is digit number ${p.i} after the point: that is the “${nombre}”, not the “${o}”.`))),
+      ...otros.map(o => noEncaja(o, 'otro-orden', par(`El ${p.c} es la ${ORDINAL.es[p.i]} cifra después del punto: son los «${nombre}», no los «${o}».`, `The ${p.c} is the ${ORDINAL.en[p.i]} digit after the point: that is the “${nombre}”, not the “${o}”.`))),
     ];
     return completa(rng, {
       plantilla: 'completa_orden', en: `In ${x}, the ${p.c} is in the ${HUECO} place.`, ok: nombre, falsas, sesion: 1,
-      solucion: par(`En ${num(d, 'es')} el ${p.c} es la cifra ${p.i} después de la coma: «${nombre}».`, `In ${x}, the ${p.c} is the ${p.i === 1 ? 'first' : p.i === 2 ? 'second' : 'third'} digit after the point: the “${nombre}” place.`),
+      solucion: par(`En ${num(d, 'es')} el ${p.c} es la ${ORDINAL.es[p.i]} cifra después de la coma: «${nombre}».`, `In ${x}, the ${p.c} is the ${ORDINAL.en[p.i]} digit after the point: the “${nombre}” place.`),
     });
   }
   throw new ItemPobre('completa_orden');

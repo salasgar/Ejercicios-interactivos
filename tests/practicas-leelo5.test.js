@@ -609,3 +609,26 @@ test('completa_vuelta no usa «Her»/«she» con nombres de chico y consigna_ord
     if (c.plantilla === 'consigna_orden') for (const o of c.opciones) assert.ok(!/\d,\d+, \d/.test(o.texto), o.texto);
   }
 });
+
+test('ej. 2: el «por qué» de las lecturas con órdenes concuerda («es 1 cifra», «1 digit»; no «son 1 cifras»)', () => {
+  let vistos = 0;
+  for (const it of items(generarLeelo, 2201)) {
+    for (const o of it.opciones.filter(x => x.error === 'orden-mal-nombrado')) {
+      vistos++;
+      assert.doesNotMatch(plano(o.por_que.es), /\b1 cifras/, plano(o.por_que.es));
+      assert.doesNotMatch(plano(o.por_que.en), /\b1 digits/, plano(o.por_que.en));
+    }
+  }
+  assert.ok(vistos > 50, `pocos ítems de leer en español: ${vistos}`);
+});
+
+test('ej. 4: el lugar de la cifra va con ordinal («el 2 es la segunda cifra», no «la cifra 2»)', () => {
+  let vistos = 0;
+  for (const it of items(generarCompleta, 2202).filter(x => x.plantilla === 'completa_orden')) {
+    vistos++;
+    const textos = [it.solucion.es, it.solucion.en, ...it.opciones.filter(o => o.por_que).flatMap(o => [o.por_que.es, o.por_que.en])].map(plano);
+    for (const t of textos) assert.doesNotMatch(t, /la cifra (número )?\d|digit number \d/, t);
+    assert.match(plano(it.solucion.es), /es la (primera|segunda|tercera) cifra después de la coma/);
+  }
+  assert.ok(vistos > 50, `pocos ítems del lugar: ${vistos}`);
+});
