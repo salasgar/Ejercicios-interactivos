@@ -33,6 +33,11 @@ Los alumnos aún no la ven (`disponible: false`): eso no se cambia. `cuenta-ejes
   8000 ni el 9222 por defecto): puede haber otras dos revisiones en marcha. Al final, comprobar que no queda ninguno **tuyo**. Capturas en `/tmp/revision-app/u8/`.
 - Con la máquina muy cargada, Chrome no arranca (21-12, carga 20): espera y reintenta, no lo des por fallo de la app.
 - Un fallo de `practicas/_comun/` afecta a todas: no se toca aquí; se anota en la ENTREGA.
+- (286, 23-12) Dos Chrome con el mismo puerto de depuración se cruzan: el script se conecta al de otra sesión y las capturas
+  salen de otra práctica. Puerto propio **por cada ejecución** (`PUERTO=…`), no solo por sesión.
+- (286, 23-12) El `http.server` local corta conexiones (`ERR_CONNECTION_RESET`) y la primera carga se queda en «Cargando…»:
+  repetir esa pasada, no es un fallo de la app. Y mirar que `index.html` enlace el `estilos.css` de la práctica: dos no lo hacían.
+- Duración real de la 286: ≈ 37 min (estimada 90).
 
 ## Al terminar
 `npm test` sin fallos y todo subido; `ENTREGA.md` y marcador `ENTREGA.md.ok-<sid>`; `hechos/terminadas/286--<sid>.md` con la duración real; `CERRADA`; tablón; un
