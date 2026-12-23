@@ -32,6 +32,8 @@ export const TX = {
       en: 'Operations are done from left to right: join the ones on the left first.',
     },
     juntarlas: { es: 'Juntar', en: 'Join' },
+    // Con el exponente sin poner (□) no se corrige: se avisa, sin quitar vida (como `campoNumero`, que no deja comprobar vacío).
+    sin_exponente: { es: 'Primero pon el exponente con + y −.', en: 'First set the exponent with + and −.' },
     cancelar: { es: 'Cancelar', en: 'Cancel' },
     exponente: { es: 'Exponente', en: 'Exponent' },
     suma: {
@@ -72,6 +74,7 @@ export const TX = {
     },
     instruccion_potencia: { es: 'Escribe como una sola potencia.', en: 'Write it as a single power.' },
     instruccion_cadena: { es: 'Escribe como una sola potencia.', en: 'Write it as a single power.' },
+    sin_exponente: { es: 'Primero pon el exponente con + y −.', en: 'First set the exponent with + and −.' },
     exponente: { es: 'Exponente', en: 'Exponent' },
     comprobar: { es: 'Comprobar', en: 'Check' },
     potencia_cuenta: {

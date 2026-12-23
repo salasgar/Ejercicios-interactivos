@@ -205,3 +205,25 @@ test('reapertura: textos de la potencia de potencia sin la frase dentro de la cu
   assert.equal(TX.potencia.potencia_regla.es(6, 4, 24), 'Se multiplican los exponentes: 6 · 4 = 24.');
   assert.equal(TX.potencia.potencia_regla.en(6, 4, 24), 'Multiply the exponents: 6 · 4 = 24.');
 });
+
+test('el exponente sin poner (□, valor 0) nunca es la respuesta: por eso se avisa en vez de contarlo como fallo', async () => {
+  const L = await import('../practicas/propiedades/logica.js');
+  const rng = crearRng(31);
+  for (let i = 0; i < 5000; i++) {
+    const sesion = { aciertos: i % 8 };
+    assert.ok(L.generarPotencias(rng, sesion).solucion >= 2);
+    let { terminos, operadores: ops } = L.generarJuntar(rng, sesion);
+    // juntando siempre la primera pareja que se puede, ningún exponente intermedio es 0
+    while (!L.terminado(terminos, ops)) {
+      const par = ops.findIndex((_, q) => L.razonNoJunta(terminos, ops, q) === null);
+      if (par < 0) break;
+      const e = L.exponenteJunto(terminos, ops, par);
+      assert.ok(e >= 2, `${e}`);
+      ({ terminos, ops } = L.juntar(terminos, ops, par, e));
+    }
+  }
+  for (const idioma of ['es', 'en']) {
+    assert.ok(TX.juntar.sin_exponente[idioma].length > 10);
+    assert.ok(TX.potencia.sin_exponente[idioma].length > 10);
+  }
+});

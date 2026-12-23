@@ -100,6 +100,9 @@ function montarJuntar(contenedor, item, api) {
     juntador.querySelector('#juntar').addEventListener('click', () => {
       if (api.respondido()) return;
       const mio = control.valor();
+      // □ no es una respuesta (los exponentes que salen son siempre 2 o más): se avisa y no cuenta como fallo.
+      if (mio === 0) { decir(tt(TX.juntar.sin_exponente), true); return; }
+      decir('');
       const bueno = exponenteJunto(terminos, ops, par);
       control.bloquear();
       const x = TX.juntar;
@@ -159,6 +162,7 @@ function montarPotencias(contenedor, item, api) {
     <p class="instruccion">${tt(esPotencia ? x.instruccion_potencia : x.instruccion_cadena)}</p>
     <div class="cadena" id="cadena"></div>
     <div class="centro" id="paso"></div>
+    <p class="aviso-prop aviso-prop--mal" id="aviso" aria-live="polite"></p>
     <button type="button" class="comprobar" id="comprobar">${tt(x.comprobar)}</button>`;
   contenedor.querySelector('#cadena').innerHTML = `<span class="parte">${terminos.map((t, i) => (i ? `${simbolo(ops[i - 1], idioma)} ${pot(t)}` : pot(t))).join(' ')} =</span>`;
   const control = pasos(contenedor.querySelector('#paso'), {
@@ -169,6 +173,10 @@ function montarPotencias(contenedor, item, api) {
   contenedor.querySelector('#comprobar').addEventListener('click', ev => {
     if (api.respondido()) return;
     const mio = control.valor();
+    // □ no es una respuesta (la solución es siempre 2 o más): se avisa y no cuenta como fallo.
+    const aviso = contenedor.querySelector('#aviso');
+    if (mio === 0) { aviso.textContent = tt(x.sin_exponente); return; }
+    aviso.textContent = '';
     control.bloquear();
     ev.target.hidden = true;
     const bueno = item.solucion;
