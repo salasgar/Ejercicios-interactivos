@@ -313,3 +313,16 @@ test('leelo7 · consigna: sin razones de dos números iguales y en inglés natur
     assert.doesNotMatch(t, /The ratio .* shares/, t);
   }
 });
+
+test('leelo7 · completa: la nota de «for every» lleva los números de la frase (revisión del 23-12-2026)', () => {
+  let vistos = 0;
+  for (const it of items(generarCompleta, 71, '2027-06-01')) {
+    if (it.plantilla !== 'completa_every') continue;
+    vistos++;
+    const [, a, b] = it.notacion.match(/There are (\d+) boys for ______ (\d+) girls/);
+    assert.notEqual(a, b);
+    assert.match(it.solucion.es, new RegExp(`${a} chicos por cada ${b} chicas`));
+    assert.match(it.solucion.en, new RegExp(`${a} boys for every ${b} girls`));
+  }
+  assert.ok(vistos > 10, `solo ${vistos} ítems de «for every»`);
+});

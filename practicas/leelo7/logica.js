@@ -446,7 +446,13 @@ export const COMPLETAS = [
   { id: 'proportion', paquete: 1, sesion: 1, nota: par('Una igualdad de dos razones es una «proportion».', 'An equality of two ratios is a “proportion”.'),
     crear: rng => { const a = rng.entero(1, 5), b = rng.entero(a + 1, 7), k = rng.entero(2, 5); return { datos: [a, b, k], frase: `A ${HUECO} says that two ratios are equal, for example ${a}/${b} = ${a * k}/${b * k}.`, correcta: 'proportion', falsas: ['unit', 'total', 'term'] }; } },
   { id: 'every', paquete: 1, sesion: 1, nota: par('«for every» es «por cada»: 3 chicos por cada 4 chicas.', '“for every” means “for each”: 3 boys for every 4 girls.'),
-    crear: rng => { const a = rng.entero(2, 5), b = rng.entero(2, 6); return { datos: [a, b], frase: `There are ${a} boys for ${HUECO} ${b} girls.`, correcta: 'every', falsas: ['from', 'into', 'than'] }; } },
+    crear: rng => {
+      const a = rng.entero(2, 5), b = rng.entero(2, 6);
+      if (a === b) throw new ItemPobre('igual');
+      // La nota, con los números del ítem (revisión del 23-12-2026: decía «3 chicos por cada 4 chicas» con «3 boys for every 6 girls»).
+      const nota = par(`«for every» es «por cada»: ${a} chicos por cada ${b} chicas.`, `“for every” means “for each”: ${a} boys for every ${b} girls.`);
+      return { datos: [a, b], frase: `There are ${a} boys for ${HUECO} ${b} girls.`, correcta: 'every', falsas: ['from', 'into', 'than'], nota };
+    } },
   { id: 'inversely', paquete: 2, sesion: 5, nota: par('Si una cantidad sube y la otra baja, son «inversely proportional».', 'If one quantity goes up and the other goes down, they are “inversely proportional”.'),
     crear: rng => { const [x, y] = rng.elegir([['workers', 'days'], ['taps', 'hours'], ['machines', 'days'], ['cooks', 'hours'], ['pumps', 'minutes']]); return { datos: [x.length], frase: `The more ${x}, the fewer ${y}: ${x} and ${y} are ${HUECO} proportional.`, correcta: 'inversely', falsas: ['simply', 'mostly', T('directly', { paquete: 1, contrario: true })] }; } },
   { id: 'share', paquete: 2, sesion: 7, nota: par('Se dice «share … in the ratio».', 'We say “share … in the ratio”.'),
@@ -500,7 +506,8 @@ export function generarCompleta(rng, sesion) {
           por_que: par(`«${f.texto}» no encaja en la frase: aquí va «${m.correcta}».`, `“${f.texto}” does not fit the sentence: “${m.correcta}” goes here.`),
         }));
       const completa = m.frase.replace(HUECO, m.correcta);
-      const solucion = par(`«${completa}» ${c.nota.es}`, `“${completa}” ${c.nota.en}`);
+      const nota = m.nota ?? c.nota;
+      const solucion = par(`«${completa}» ${nota.es}`, `“${completa}” ${nota.en}`);
       return armar(rng, {
         plantilla: `completa_${c.id}`, instruccion: 'completa', notacion: frase(m.frase),
         correcta: { texto: m.correcta }, falsas, solucion, sesion: c.sesion, paquete: c.paquete, idioma,
