@@ -15,8 +15,15 @@ const rango = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 // --- Ejercicio 1: la baldosa más grande -----------------------------------------
 
 /**
+ * Repaso de realismo (revisión de la app, 23-12): el lado de la baldosa, como mucho 12 dm (las de gran formato
+ * llegan a 120 cm). Sin cota salían baldosas de 45 dm (4,5 m): un 8 % de los ítems del ejercicio 1 y un 32 % de
+ * los del 2 pasaban de 12 dm.
+ */
+export const LADO_MAX = 12;
+
+/**
  * Ítem: { tipo: 'baldosa', a, b, g, candidatos }. a, b entre 12 y 90, a ≠ b,
- * g = m.c.d.(a, b) ≥ 2. `candidatos` (hasta 8, ordenados) incluye siempre g,
+ * g = m.c.d.(a, b) entre 2 y LADO_MAX. `candidatos` (hasta 8, ordenados) incluye siempre g,
  * al menos un divisor común menor que g (al menos el 1) y al menos un lado
  * que no divide a a o a b.
  */
@@ -30,7 +37,7 @@ export function generarBaldosa(rng) {
     divB = divisores(b);
     comunes = divA.filter(d => divB.includes(d)); // = divisores(g)
     intentos++;
-  } while (intentos < 300 && (a === b || g < 2 || comunes.length > 5));
+  } while (intentos < 300 && (a === b || g < 2 || g > LADO_MAX || comunes.length > 5));
 
   const soloA = divA.filter(d => !divB.includes(d));
   const soloB = divB.filter(d => !divA.includes(d));
@@ -80,7 +87,7 @@ export function generarCuantas(rng) {
     p = a / g;
     q = b / g;
     intentos++;
-  } while (intentos < 300 && (a === b || g < 2 || p * q > 72));
+  } while (intentos < 300 && (a === b || g < 2 || g > LADO_MAX || p * q > 72));
   const cuantas = p * q;
   const errorSuma = p + q;
   return { tipo: 'cuantas', a, b, g, cuantas, errorSuma };

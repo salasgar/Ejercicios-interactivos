@@ -202,3 +202,16 @@ test('tarea 198: la baldosa lleva siempre su unidad («8 dm de lado»), también
   assert.match(TX.cuantas.introduccion.en.replace(/\s+/g, ' '), /tiles with a side of 8 dm/);
   assert.ok(!/baldosas de lado \d|tiles of side \d/.test(TX.cuantas.introduccion.es + TX.cuantas.introduccion.en + TX.cuantas.instruccion.es(1, 2, 3) + TX.cuantas.instruccion.en(1, 2, 3)));
 });
+
+import { LADO_MAX } from '../practicas/baldosas/logica.js';
+
+test('realismo: la baldosa mide como mucho 12 dm de lado en los ejercicios 1 y 2 (revisión de la app, 23-12)', () => {
+  assert.equal(LADO_MAX, 12);
+  const rng = crearRng(2312);
+  for (let i = 0; i < 5000; i++) {
+    for (const item of [generarBaldosa(rng), generarCuantas(rng)]) {
+      assert.ok(item.g >= 2 && item.g <= 12, `${item.a} × ${item.b}: baldosa de ${item.g} dm`);
+      assert.notEqual(item.a, item.b);
+    }
+  }
+});
