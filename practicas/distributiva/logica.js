@@ -11,9 +11,9 @@ const P = '·';
 // ─── Ejercicio 1: parte el rectángulo ──────────────────────────────────────────
 
 /**
- * a ≤ 9 filas; lado largo ≤ 20 celdas.
- * Suma:  a · (b + c), lado largo = b + c, el corte va en b.
- * Resta: a · (b − c), lado largo = b (se quita un trozo de c), el corte va en b − c.
+ * a ≤ 9 filas; el lado de arriba (el que se parte), ≤ 20 celdas. Puede ser el más corto (9 filas de 3).
+ * Suma:  a · (b + c), lado de arriba = b + c, el corte va en b.
+ * Resta: a · (b − c), lado de arriba = b (se quita un trozo de c), el corte va en b − c.
  */
 export function generarPartir(rng) {
   const a = rng.entero(2, 9);

@@ -12,8 +12,8 @@ export const TX = {
     nombre: { es: 'Parte el rectángulo', en: 'Cut the rectangle' },
     detalle: { es: 'Arrastra el corte y calcula el total', en: 'Drag the cut and work out the total' },
     introduccion: {
-      es: '<p>Un producto con un paréntesis es un rectángulo. Arrastra la raya hasta el sitio donde se parte el lado largo.</p>',
-      en: '<p>A product with brackets is a rectangle. Drag the line to the place where the long side splits.</p>',
+      es: '<p>Un producto con un paréntesis es un rectángulo. Arrastra la raya hasta el sitio donde se parte el lado de arriba.</p>',
+      en: '<p>A product with brackets is a rectangle. Drag the line to the place where the top side splits.</p>',
     },
     pregunta_suma: {
       es: (a, b, c) => `Parte el rectángulo de <strong>${a} · (${b} + ${c})</strong>.`,
@@ -132,11 +132,12 @@ const pasos = lista => `<ol class="pasos-ayuda">${lista.map(p => `<li>${p}</li>`
 /** Ejercicio 1: parte el rectángulo y calcula el total. */
 export function explicaPartir(item, { tt }) {
   const { a, b, c, resta, largo, corte, solucion } = item;
+  // «El lado de arriba» y no «el lado largo»: con 9 filas de 3 celdas, el lado que se parte es el corto (revisión de la línea F).
   const corta = resta
-    ? { es: `El lado largo mide ${largo} celdas. Se corta tras la celda ${corte}: el trozo de la derecha (${c} celdas) se quita.`,
-        en: `The long side is ${largo} cells. Cut after cell ${corte}: the piece on the right (${c} cells) is taken away.` }
-    : { es: `El lado largo mide ${largo} celdas: ${b} + ${c}. Se corta tras la celda ${corte}.`,
-        en: `The long side is ${largo} cells: ${b} + ${c}. Cut after cell ${corte}.` };
+    ? { es: `El lado de arriba mide ${largo} celdas. Se corta tras la celda ${corte}: el trozo de la derecha (${c} celdas) se quita.`,
+        en: `The top side is ${largo} cells. Cut after cell ${corte}: the piece on the right (${c} cells) is taken away.` }
+    : { es: `El lado de arriba mide ${largo} celdas: ${b} + ${c}. Se corta tras la celda ${corte}.`,
+        en: `The top side is ${largo} cells: ${b} + ${c}. Cut after cell ${corte}.` };
   // Revisión 193: en la resta no son «dos trozos» que se suman, sino el rectángulo entero menos el trozo que se quita.
   const calcula = resta
     ? { es: `El rectángulo entero tiene ${a} filas de ${b}, y el trozo que se quita, ${a} filas de ${c}: ${cuenta(igualdad(item))}.`,

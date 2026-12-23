@@ -74,3 +74,17 @@ test('distributiva (revisión 193): en la resta, el rectángulo entero menos el 
     assert.equal(t.split('La respuesta es').length, 2, t);
   }
 });
+
+test('ejercicio 1: la ayuda no llama «lado largo» al que se parte, que a veces es el corto (9 filas de 3 celdas)', () => {
+  const tt = idioma => o => o[idioma];
+  const corto = { tipo: 'partir', a: 9, b: 2, c: 1, resta: false, largo: 3, corte: 2, solucion: 27 };
+  for (const idioma of ['es', 'en']) {
+    const texto = X.explicaPartir(corto, { tt: tt(idioma) });
+    assert.ok(!/lado largo|long side/.test(texto), texto);
+    assert.ok(/lado de arriba|top side/.test(texto), texto);
+    assert.ok(!/lado largo|long side/.test(X.TX.partir.introduccion[idioma]));
+  }
+  // y el caso sale de verdad: en 3000 ítems, alguno tiene el lado que se parte más corto que las filas
+  const rng = crearRng(4);
+  assert.ok(Array.from({ length: 3000 }, () => L.generarPartir(rng)).some(it => it.largo < it.a));
+});
