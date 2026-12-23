@@ -148,3 +148,19 @@ test('textos: sin × en el feedback inglés, sin «exponente 0 vale 1», y los m
     }
   }
 });
+
+test('las explicaciones no dicen «1 ceros» ni «1 zeros» (10¹ es un 1 seguido de un cero)', async () => {
+  const { explicarPlantilla } = await import('../practicas/especiales/textos.js');
+  const t = explicarPlantilla(9, { n: 1 }, 10, 10);
+  assert.match(t.es, /seguido de un cero: 10\./);
+  assert.match(t.en, /followed by one zero: 10\./);
+  assert.match(explicarPlantilla(9, { n: 3 }, 1000, 1000).es, /seguido de 3 ceros/);
+  for (const id of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]) {
+    // n = 1 solo lo sacan las plantillas 4, 5 y 9 (en las demás el generador empieza en 2)
+    for (let n = [4, 5, 9].includes(id) ? 1 : 2; n <= 6; n++) {
+      let e;
+      try { e = explicarPlantilla(id, { a: 3, n }, 3 ** n, 0); } catch { continue; }
+      for (const s of [e.es, e.en]) assert.ok(!/\b1 (ceros|zeros|veces|times)\b/.test(s), `${id}, n = ${n}: ${s}`);
+    }
+  }
+});

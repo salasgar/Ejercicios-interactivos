@@ -80,8 +80,8 @@ export function explicarPlantilla(id, vars, lado1, lado2) {
       en: () => `${a}<sup>1</sup> = ${a}, not 1: an exponent of 1 leaves the number unchanged, it does not turn it into 1.`,
     },
     9: {
-      es: () => `10<sup>${n}</sup> es un 1 seguido de ${n} ceros: ${lado1}.`,
-      en: () => `10<sup>${n}</sup> is a 1 followed by ${n} zeros: ${lado1}.`,
+      es: () => `10<sup>${n}</sup> es un 1 seguido de ${n === 1 ? 'un cero' : `${n} ceros`}: ${lado1}.`,
+      en: () => `10<sup>${n}</sup> is a 1 followed by ${n === 1 ? 'one zero' : `${n} zeros`}: ${lado1}.`,
     },
     10: {
       es: () => `10<sup>${n}</sup> = ${lado1}, no ${lado2}: la potencia no es multiplicar 10 por el exponente.`,
