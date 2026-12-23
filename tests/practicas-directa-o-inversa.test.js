@@ -34,6 +34,9 @@ test('ej. 1: el banco tiene al menos 10 situaciones por casilla, con su condici�
   for (const s of L.BANCO) {
     const [x1, y1, x2, y2] = s.par;
     assert.equal(x2, 2 * x1, `${s.id}: el segundo caso es el doble`);
+    // Revisión del 23-12-2026: «uses the same petrol», «gives the same water» (es «the same amount of»).
+    assert.doesNotMatch(s.cond.en, /\bthe same (petrol|water)\b/, s.id);
+    assert.doesNotMatch(s.cond.es, /con las mismas páginas/, s.id);
     const real = L.claseDePar(s.par);
     assert.equal(real, s.clase, `${s.id}: ${real}`);
     if (s.clase === 'directa') assert.equal(x1 * y2, x2 * y1, s.id);
