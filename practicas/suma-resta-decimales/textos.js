@@ -243,9 +243,10 @@ export const TX = {
       'alinea-a-la-derecha': bi((i, item, v) => (i === 'es'
         ? `${n(v, i)} sale de alinear los números a la derecha, sin mirar las comas. `
         : `${n(v, i)} comes from lining the numbers up on the right, without looking at the decimal points. `)),
+      // En la botella, lo que se quita son vasos, no trozos.
       'olvida-un-trozo': bi((i, item, v) => (i === 'es'
-        ? `${n(v, i)} sale de quitar solo un trozo (${n(item.datos[1], i)}): hay que quitar también el otro (${n(item.datos[2], i)}). `
-        : `${n(v, i)} comes from taking away only one piece (${n(item.datos[1], i)}): take away the other one (${n(item.datos[2], i)}) too. `)),
+        ? `${n(v, i)} sale de quitar solo ${item.contexto === 'botella' ? 'un vaso' : 'un trozo'} (${n(item.datos[1], i)}): hay que quitar también el otro (${n(item.datos[2], i)}). `
+        : `${n(v, i)} comes from taking away only one ${item.contexto === 'botella' ? 'glass' : 'piece'} (${n(item.datos[1], i)}): take away the other one (${n(item.datos[2], i)}) too. `)),
       'da-lo-cortado': bi((i, item, v) => (i === 'es'
         ? `${n(v, i)} es lo que se ha quitado (${n(item.datos[1], i)} + ${n(item.datos[2], i)}), y piden lo que queda. `
         : `${n(v, i)} is what was taken away (${n(item.datos[1], i)} + ${n(item.datos[2], i)}), and they ask for what is left. `)),
@@ -253,8 +254,8 @@ export const TX = {
         ? `${n(v, i)} sale de sumar. «Cuánto más» se calcula restando: ${n(item.datos[1], i)} ${MENOS} ${n(item.datos[0], i)}. `
         : `${n(v, i)} comes from adding. «How much more» is worked out by subtracting: ${n(item.datos[1], i)} ${MENOS} ${n(item.datos[0], i)}. `)),
       'coma-olvidada': bi((i, item, v) => (i === 'es'
-        ? `Falta la coma: ${n(v, i)} tiene las cifras bien, pero el resultado lleva ${D(item.respuesta).normalizar().k} cifras decimales. `
-        : `The decimal point is missing: ${n(v, i)} has the right digits, but the answer has ${D(item.respuesta).normalizar().k} decimal places. `)),
+        ? `Falta la coma: ${n(v, i)} tiene las cifras bien, pero el resultado lleva ${D(item.respuesta).normalizar().k} ${D(item.respuesta).normalizar().k === 1 ? 'cifra decimal' : 'cifras decimales'}. `
+        : `The decimal point is missing: ${n(v, i)} has the right digits, but the answer has ${D(item.respuesta).normalizar().k} decimal ${D(item.respuesta).normalizar().k === 1 ? 'place' : 'places'}. `)),
       'coma-corrida': bi((i, item, v) => (i === 'es'
         ? `En ${n(v, i)} las cifras están bien, pero la coma no está en su sitio. `
         : `In ${n(v, i)} the digits are right, but the decimal point is in the wrong place. `)),

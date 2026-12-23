@@ -253,11 +253,14 @@ export const CONTEXTOS_SUPER = {
   gasolina: { min: 600, max: 4800, n: [1, 2], totalMax: 9600 },
 };
 
+/** Cada fruta con su tope en céntimos (repaso de realismo, 23-12-2026): el precio más alto del kilo por lo que se lleva
+ *  una familia como mucho (5 kg de patatas o naranjas, 3 kg de lo demás, 2 kg de uvas o fresas). Con el tope común de
+ *  15 € salían «Zanahorias 12,75 €», unos 12 kg. */
 export const FRUTAS = [
-  { es: 'Manzanas', en: 'Apples' }, { es: 'Plátanos', en: 'Bananas' }, { es: 'Uvas', en: 'Grapes' },
-  { es: 'Naranjas', en: 'Oranges' }, { es: 'Peras', en: 'Pears' }, { es: 'Tomates', en: 'Tomatoes' },
-  { es: 'Patatas', en: 'Potatoes' }, { es: 'Zanahorias', en: 'Carrots' }, { es: 'Fresas', en: 'Strawberries' },
-  { es: 'Melocotones', en: 'Peaches' },
+  { es: 'Manzanas', en: 'Apples', max: 900 }, { es: 'Plátanos', en: 'Bananas', max: 750 }, { es: 'Uvas', en: 'Grapes', max: 800 },
+  { es: 'Naranjas', en: 'Oranges', max: 1000 }, { es: 'Peras', en: 'Pears', max: 900 }, { es: 'Tomates', en: 'Tomatoes', max: 900 },
+  { es: 'Patatas', en: 'Potatoes', max: 750 }, { es: 'Zanahorias', en: 'Carrots', max: 450 }, { es: 'Fresas', en: 'Strawberries', max: 1200 },
+  { es: 'Melocotones', en: 'Peaches', max: 1200 },
 ];
 
 const euros = c => decimal(c, 2);
@@ -288,15 +291,16 @@ export function generarSuper(rng) {
     const cota = CONTEXTOS_SUPER[contexto];
     const pregunta = rng.azar() < 0.5 ? 'total' : 'vuelta';
     const n = contexto === 'gasolina' ? (pregunta === 'total' ? 2 : 1) : rng.entero(...cota.n);
-    const importes = Array.from({ length: n }, () => {
-      const c = rng.entero(cota.min, cota.max);
+    const nombres = contexto === 'fruta' ? rng.barajar(FRUTAS).slice(0, n) : null;
+    const importes = Array.from({ length: n }, (_, i) => {
+      const c = rng.entero(cota.min, nombres ? Math.min(cota.max, nombres[i].max) : cota.max);
       return rng.azar() < 0.2 ? Math.round(c / 10) * 10 : c;
     });
     const total = importes.reduce((s, c) => s + c, 0);
     if (total > cota.totalMax || importes.some(c => c < cota.min || c > cota.max)) continue;
     if (esCalculoReservado(importes.map(c => ({ m: c, k: 2 })), importes.slice(1).map(() => '+'))) continue;
     const item = { ejercicio: 2, contexto, pregunta, importes };
-    if (contexto === 'fruta') item.nombres = rng.barajar(FRUTAS).slice(0, n);
+    if (nombres) item.nombres = nombres;
     if (pregunta === 'vuelta') {
       const posibles = BILLETES.filter(b => b * 100 > total);
       if (posibles.length === 0) continue;

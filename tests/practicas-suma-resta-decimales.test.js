@@ -185,6 +185,10 @@ test('ej. 2: las cotas del contexto, el billete cubre el total, la vuelta nunca 
       assert.equal(it.nombres.length, it.importes.length);
       assert.equal(new Set(it.nombres.map(f => f.es)).size, it.nombres.length, 'frutas repetidas');
       assert.ok(it.nombres.every(f => FRUTAS.includes(f)));
+      // Realismo: cada fruta con su tope (ni 12 kg de zanahorias ni 15 € de patatas).
+      it.importes.forEach((c, i) => assert.ok(c <= it.nombres[i].max, `${it.nombres[i].es}: ${c} céntimos`));
+      assert.ok(FRUTAS.every(f => f.max <= 1200), 'ninguna fruta pasa de 12 €');
+      assert.ok(FRUTAS.find(f => f.es === 'Zanahorias').max <= 500 && FRUTAS.find(f => f.es === 'Patatas').max <= 800);
     } else assert.equal(it.pregunta === 'total' ? it.importes.length : it.importes.length, it.pregunta === 'total' ? 2 : 1);
     if (it.pregunta === 'vuelta') {
       assert.ok(BILLETES.includes(it.billete));
@@ -364,4 +368,24 @@ test('«change» se aclara con «(la vuelta)» y los enunciados en inglés no ll
 test('la clave de un ítem distingue ítems distintos', () => {
   const claves = new Set(lote(generarMueve, 601).slice(0, 500).map(claveDe));
   assert.ok(claves.size > 300);
+});
+
+test('ej. 3: «Falta la coma» concuerda con las cifras decimales del resultado («1 cifra decimal», no «1 cifras»)', () => {
+  let vistos = 0;
+  for (const it of lote(generarMedidas, 303)) {
+    for (const c of candidatosMedidas(it).filter(x => x.error === 'coma-olvidada' && x.valor)) {
+      vistos++;
+      for (const idioma of ['es', 'en']) assert.doesNotMatch(TX.ej3.por_que['coma-olvidada'][idioma](it, c.valor), /\b1 cifras|\b1 decimal places/);
+    }
+  }
+  assert.ok(vistos > 50, `pocos ítems con la coma olvidada: ${vistos}`);
+});
+
+test('ej. 3: en la botella, lo que se quita son vasos («un vaso», «one glass»), no trozos', () => {
+  const botella = { ejercicio: 3, contexto: 'botella', forma: 'resto2', datos: [{ m: 15, k: 1 }, { m: 23, k: 2 }, { m: 32, k: 2 }], respuesta: { m: 95, k: 2 } };
+  const liston = { ...botella, contexto: 'liston' };
+  const v = { m: 127, k: 2 };
+  assert.match(TX.ej3.por_que['olvida-un-trozo'].es(botella, v), /solo un vaso \(0,23\)/);
+  assert.match(TX.ej3.por_que['olvida-un-trozo'].en(botella, v), /only one glass \(0\.23\)/);
+  assert.match(TX.ej3.por_que['olvida-un-trozo'].es(liston, v), /solo un trozo/);
 });
