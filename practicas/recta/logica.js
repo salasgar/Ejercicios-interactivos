@@ -240,7 +240,7 @@ const EXPLICACION_FIJA = {
   mult_si_mismo: { es: n => `<span class="cuenta">${n} = ${n} · 1</span>: todo número es múltiplo de sí mismo.`, en: n => `<span class="cuenta">${n} = ${n} · 1</span>: every number is a multiple of itself.` },
   div_si_mismo: { es: n => `<span class="cuenta">${n} : ${n} = 1</span> exacta: todo número es divisor de sí mismo.`, en: n => `<span class="cuenta">${n} : ${n} = 1</span> exactly: every number is a divisor of itself.` },
   multiplos_se_acaban: { es: n => `Los múltiplos de ${n} no se acaban nunca: siempre hay uno más grande.`, en: n => `The multiples of ${n} never end: there is always a bigger one.` },
-  divisores_se_acaban: { es: n => `Los divisores de ${n} son un número limitado: el mayor es ${n} mismo.`, en: n => `The divisors of ${n} are a limited set: the biggest one is ${n} itself.` },
+  divisores_se_acaban: { es: n => `Los divisores de ${n} son un número limitado: el mayor es el propio ${n}.`, en: n => `The divisors of ${n} are a limited set: the biggest one is ${n} itself.` },
 };
 
 function explicarVF(item, idioma) {

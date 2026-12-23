@@ -227,3 +227,9 @@ test('explicar (vf): los falsos con dos números usan la tabla y avisan si es al
     }
   }
 });
+
+test('revisión de la app (línea F): «el mayor es el propio 15», no «15 mismo»', () => {
+  const es = explicar({ tipo: 'vf', plantilla: 'divisores_se_acaban', n: 15, verdad: true }, false, 'es');
+  assert.match(es, /el mayor es el propio 15\./);
+  assert.doesNotMatch(es, /15 mismo/);
+});
