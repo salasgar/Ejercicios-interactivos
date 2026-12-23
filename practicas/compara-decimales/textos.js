@@ -168,7 +168,7 @@ export const TX = {
     ],
     campo: { es: 'Tu resultado', en: 'Your answer' },
     metodo: {
-      // N, dígito siguiente, nombre de su orden (singular), R el resultado
+      // N, dígito siguiente, nombre de su orden (en plural: «las décimas», «the tenths digit»), R el resultado
       es: (N, sig, orden, sube, R) => `Miramos solo la cifra siguiente, la de las ${orden} de ${N}: es ${sig}. ${sube ? 'Es 5 o más: la última cifra que dejamos sube' : 'Es 4 o menos: la última cifra que dejamos se queda'}. Resultado: ${R}.`,
       en: (N, sig, orden, sube, R) => `We look only at the next digit, the ${orden} digit of ${N}: it is ${sig}. ${sube ? 'It is 5 or more: the last digit we keep goes up' : 'It is 4 or less: the last digit we keep stays'}. Answer: ${R}.`,
     },

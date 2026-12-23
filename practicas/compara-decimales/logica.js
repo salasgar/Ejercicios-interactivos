@@ -146,13 +146,23 @@ export function generarComparar(rng) {
 /** La respuesta buena: '<', '=' o '>'. */
 export const simboloComparar = item => simbolo(comparar(D(item.a), D(item.b)));
 
+/**
+ * En un ítem «ceros» (e,0d frente a e,t): ¿sin el cero de en medio se escribirían igual? Solo entonces
+ * «el cero de en medio no cuenta» explica haber elegido «=» (2,05 y 2,5 sí; 7,02 y 7,8 no: sin el
+ * cero sería 7,2, que tampoco es 7,8).
+ */
+const quitarCeroEnMedio = item => {
+  const [x, y] = item.a.k === 2 ? [item.a, item.b] : [item.b, item.a];
+  return comparar(decimal(Math.floor(x.m / 100) * 10 + (x.m % 10), 1), D(y)) === 0;
+};
+
 /** El error típico que explica el símbolo elegido mal; null si acertó. */
 export function errorComparar(item, elegido) {
   const a = D(item.a), b = D(item.b);
   const c = elegido === '<' ? -1 : elegido === '>' ? 1 : 0;
   const real = comparar(a, b);
   if (c === real) return null;
-  if (c === 0) return item.caso === 'ceros' ? 'cero-en-medio-sin-valor' : 'cree-iguales';
+  if (c === 0) return item.caso === 'ceros' && quitarCeroEnMedio(item) ? 'cero-en-medio-sin-valor' : 'cree-iguales';
   if (real === 0) return 'cero-final-cambia-el-valor';
   if ((a.m < 0 || b.m < 0) && comparar(a.abs(), b.abs()) === c) return 'ignora-el-signo';
   if (compararPorCifras(a, b) === c) return 'compara-por-cifras';
@@ -441,7 +451,7 @@ export function explicarRedondeo(item, error, idioma) {
   const R = aTexto(redondeoBueno(item), idioma);
   const sig = cifraSiguiente(d, c);
   const o = ORDENES[-(c + 1)];
-  const orden = idioma === 'es' ? o.es : o.singular.en;
+  const orden = o[idioma];   // «las décimas» / «the tenths digit» (no «the tenth digit», que sería la décima cifra)
   let texto = t.metodo[idioma](aTexto(d, idioma), sig, orden, sig >= 5, R);
   if (haceArrastre(item.d, c)) texto += ` ${t.acarreo[idioma](aTexto(truncar(d, c), idioma), R)}`;
   return error ? `${t.errores[error][idioma]} ${texto}` : texto;

@@ -68,7 +68,12 @@ test('mayor: cada símbolo malo se explica con un error con nombre', () => {
       const e = errorComparar(item, mala);
       assert.ok(e && TX.comp.errores[e], `${item.caso}: ${mala} → ${e}`);
       vistos.add(e);
-      if (mala === '=') assert.equal(e, item.caso === 'ceros' ? 'cero-en-medio-sin-valor' : 'cree-iguales');
+      if (mala === '=') {
+        // «El cero de en medio no cuenta» solo si, quitándolo, se escriben igual (2,05 y 2,5; no 7,02 y 7,8).
+        const [ta, tb] = [item.a, item.b].map(x => aTexto(D(x), 'es'));
+        const seIgualan = item.caso === 'ceros' && (ta.replace(',0', ',') === tb || tb.replace(',0', ',') === ta);
+        assert.equal(e, seIgualan ? 'cero-en-medio-sin-valor' : 'cree-iguales', `${ta} y ${tb}`);
+      }
       if (buena === '=') assert.equal(e, 'cero-final-cambia-el-valor');
       if (item.caso === 'negativo' && buena !== '=' && mala !== '=') {
         const [a, b] = [item.a, item.b];
@@ -347,6 +352,8 @@ test('feedback: el caso «ceros» lleva los dos números y el símbolo; el redon
   }
   for (const it of generarN(generarRedondeo, 7, 400)) {
     assert.doesNotMatch(explicarRedondeo(it, null, 'es'), /las (unidad|decena|centena|décima|centésima|milésima) /, 'orden en singular');
+    // En inglés, «the tenths digit» (la cifra de las décimas), no «the tenth digit» (la décima cifra).
+    assert.match(explicarRedondeo(it, null, 'en'), /the (tenths|hundredths|thousandths) digit of /, 'orden en inglés');
   }
 });
 
