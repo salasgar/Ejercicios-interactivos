@@ -54,7 +54,7 @@ test('divisiones · ejercicio 2: cuenta las veces de cada primo y la respuesta e
       assert.equal(valorDe(item.factorizacion), item.n);
       for (const [p, e] of item.factorizacion) {
         assert.equal(item.lista.filter(x => x === p).length, e);
-        assert.ok(html.includes(idioma === 'es' ? `el ${p} aparece ${e} ` : `${p} appears ${e} `), html);
+        assert.ok(html.includes(idioma === 'es' ? `El ${p} aparece ${e} ` : `${p} appears ${e} `), html);
       }
     }
   }

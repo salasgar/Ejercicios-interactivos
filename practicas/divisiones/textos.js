@@ -54,7 +54,7 @@ const RESPUESTA = {
 };
 
 const veces = (p, e, idioma) => (idioma === 'es'
-  ? `el ${p} aparece ${e} ${e === 1 ? 'vez' : 'veces'}`
+  ? `El ${p} aparece ${e} ${e === 1 ? 'vez' : 'veces'}`
   : `${p} appears ${e} time${e === 1 ? '' : 's'}`);
 
 // Primos de los botones de la escalera (los mismos que PRIMOS_ESCALERA de logica.js).
