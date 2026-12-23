@@ -65,7 +65,7 @@ test('ej. 2: la explicación acaba con el cociente exacto (cociente · divisor =
 
 test('ej. 2: la división larga, paso a paso, cuadra y sus cifras dan el cociente; la coma, solo si hay decimales', () => {
   const PASO = /<li>(.*?)<\/li>/g;
-  const CUENTA = /<span class="cuenta">(\d+) : (\d+) = (\d+)<\/span>(?:, (?:sobran (\d+)|(\d+) left over))?/;
+  const CUENTA = /<span class="cuenta">(\d+) : (\d+) = (\d+)<\/span>(?:, (?:sobran? (\d+)|(\d+) left over))?/;
   for (const item of items(L.generarEntre, 22)) {
     for (const idioma of IDIOMAS) {
       const html = X.explicaEntre(item, ctx(idioma));
