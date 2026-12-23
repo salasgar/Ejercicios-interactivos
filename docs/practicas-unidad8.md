@@ -23,7 +23,7 @@ Son trece mini-aplicaciones para 1.º ESO bilingüe sobre la unidad 8, **Geometr
   distractores, cada uno con `null` cuando no sirve), la huella FNV-1a del caso normalizado por valor y por figura, y
   **el banco de contextos con la cota del acta**. La API está en su cabecera y en la ENTREGA de la tarea 257.
 
-**Publicadas** (a 2026-12-21): ninguna. La tarea 271 revisó el paquete 1 (`clasifica-angulo`, `angulo-que-falta` y `leelo8`)
+**Publicadas** (a 2026-12-23): ninguna. La tarea 271 revisó el paquete 1 (`clasifica-angulo`, `angulo-que-falta` y `leelo8`)
 y reabrió las tres (`reparto-practicas-u2/hechos/reabiertas/258--…`, `259--…` y `270--…`; cerradas el 10-12, falta volver a
 revisarlas y publicarlas). La tarea 272 revisó el paquete 2 (`unidades-superficie` y `perimetro-o-area`) y reabrió las dos
 (`…/260--s-20261214T120024-95ef1add-revision.md` y `261--…`): sacaban casos del papel y les faltaba una lista de reserva que
@@ -40,8 +40,12 @@ La tarea 275 revisó el paquete 5 (`elementos-circunferencia` y `que-movimiento`
 del examen 5 en el ej. 1, el radio y el diámetro por encima del 10 % y dos palabras partidas a 375 px; en la segunda, giros que no son
 alrededor de un vértice de F, medidas falsas y «·» de separador en la explicación del ej. 2 y «le falta o le sobra un cuadro» falso;
 las dos listas de reserva ya están calculadas en `hechos/notas/s-20261221T075248-a86a86ed-cotejo-u8-paquete5.md`.
-Las reabiertas del paquete 1 al 4 ya han cerrado (10, 14, 16 y 21-12), pero ninguna ficha de publicación las vuelve a revisar: falta
-la tarea corta de publicación de lo re-cerrado que proponen la 273, la 274 y la 275.
+La tarea 276 (2026-12-23) revisó el paquete 6 (`cuenta-ejes`) y lo reabrió (`…/268--s-20261223T220326-e3cb1407-revision.md`): saca
+casos de la hoja 6 y del examen 6 (la lista de reserva ya está calculada y probada en
+`hechos/notas/s-20261223T220326-e3cb1407-cotejo-u8-paquete6.md`) y el ejemplo de su introducción es un caso del examen 6.
+**A 2026-12-23 no hay ninguna práctica de la U8 publicada.** Las reabiertas de los paquetes 1 a 5 ya han cerrado otra vez (las doce,
+entre el 10 y el 21-12), y el 23-12 la tarea 286 (revisión de la app, línea F) volvía a tocar once de ellas (todas menos `leelo8`); ninguna ficha de
+publicación las vuelve a revisar: falta la tarea de publicación de lo re-cerrado que proponen la 273, la 274, la 275 y la 276.
 
 ## 1. Qué ve el alumno
 
@@ -163,6 +167,19 @@ Lo aprendido en la revisión del paquete 5 (tarea 275, 2026-12-21):
 - **Las frases que dicen cómo es un distractor se comprueban con el barrido**: «le falta o le sobra un cuadro» era cierto en uno de
   cada tres ítems.
 
+Lo aprendido en la revisión del paquete 6 (tarea 276, 2026-12-23):
+
+- **Sin medidas en la figura, el caso es la forma**: dos polígonos semejantes (girados, reflejados o a otra escala) son el mismo caso;
+  el rectángulo 6 × 3 de la práctica y uno 2:1 del papel también. Se comparan vértice a vértice con una semejanza del plano.
+- **Y con la misma pregunta**: «¿cuántos ejes?» se coteja con contar o dibujar los ejes; «¿es un eje?», con «Which line is a line of
+  symmetry?» (la figura y una de sus rectas candidatas). Sin mirar la pregunta, casi cualquier rectángulo o triángulo está en algún
+  problema de área del papel, y apartarlos no tendría sentido. El cuadrado, el equilátero, los regulares, el círculo y las letras de
+  palo no tienen dato libre: son el contenido.
+- **El ejemplo de la introducción, otra vez**: el rectángulo 2:1 con su eje vertical era el caso del examen 6 con su respuesta (ya
+  pasó en el paquete 4).
+- **Opciones numéricas ordenadas**: con distractores n − 1, 0 y 1, la buena cae casi siempre en la segunda posición (43 % en
+  `cuenta-ejes`); el barrido cuenta la posición de la buena.
+
 Tests: `tests/practicas-geometria.test.js` (la base de la unidad) y dos por práctica (lógica y «No lo sé»).
 
 ## 4. El contrato de una práctica
@@ -199,21 +216,21 @@ unidad 8:
 Una fila por práctica, en el orden de los paquetes de la portada. Los ejercicios y las cotas de cada una están en su ENTREGA
 (`reparto-practicas-u2/salidas/NN-<slug>/`) y los escribe aquí la tarea que la publique (271-276).
 
-| id | Práctica | Ejercicios | Paquete | Estado (16-12-2026) |
+| id | Práctica | Ejercicios | Paquete | Estado (23-12-2026) |
 |---|---|---|---|---|
-| 103 | `clasifica-angulo` | 3: por su medida, en la figura, ¿cuál es…? | 1 | reabierta por la 271 (rótulos del ej. 3, inglés, un caso de la hoja) |
-| 104 | `angulo-que-falta` | 4: dos rectas que se cortan, en el triángulo, en línea recta, entre paralelas | 1 | reabierta por la 271 (falta su `estilos.css`; dos frases de feedback) |
-| 105 | `unidades-superficie` | 4: ¿por cuánto se multiplica?, cambia de unidad (m², dm², cm²), la hectárea, ¿cuál es mayor? | 2 | reabierta por la 272 (casos del examen 2 y del final A, «10,000» en inglés, un feedback del ej. 4) |
-| 106 | `perimetro-o-area` | 3: ¿qué te piden?, elige la respuesta, calcula las dos | 2 | reabierta por la 272 (casos del papel, regla 10 en el ej. 3, «(m)» con figuras en cm) |
-| 107 | `hipotenusa-o-cateto` | 3: señala la hipotenusa, ¿se suma o se resta?, elige el planteamiento | 3 | reabierta por la 273 (reserva de Pitágoras, pendiente de decisión; una mayúscula tras los dos puntos) |
-| 108 | `pitagoras-figura` | 4: la hipotenusa, un cateto, la diagonal del rectángulo, mezclados | 3 | reabierta por la 273 (reserva de Pitágoras, pendiente de decisión; «10,000» en inglés; «tablero» fuera de la cota del acta) |
-| 109 | `nombra-poligono` | 3: ¿cómo se llama?, ¿cuántos lados tiene?, elige el polígono (de 3 a 10 lados; regulares, irregulares y cóncavos) | 4 | reabierta por la 274 («a octagon» en inglés; feedback del ej. 1 sin artículo); sin reserva (cotejo: 0 por la forma) |
-| 110 | `nombre-mas-preciso` | 4: por sus marcas, por sus propiedades, ¿verdadero o falso?, ¿qué nombres le valen? | 4 | reabierta por la 274 (feedback falso del romboide; formas del papel, con la reserva calculada; ejemplo de la introducción; «Paralelogramo» partido a 375 px) |
-| 111 | `elementos-circunferencia` | 3: ¿qué es lo resaltado?, ¿circunferencia o círculo?, elige en la figura | 5 | reabierta por la 275 (el arco del ej. 3 se elige por el botón; casos del examen 5, con la reserva calculada; radio y diámetro por encima del 10 %; dos palabras partidas a 375 px; «round square») |
-| 112 | `que-movimiento` | 3: ¿qué movimiento es?, elige la imagen, descríbelo | 5 | reabierta por la 275 (giros fuera de un vértice; medidas falsas y «·» en el ej. 2; «un cuadro» falso; casos del final B, con la reserva calculada; campos del 3a sin rótulo) |
-| 113 | `cuenta-ejes` | 3 | 6 | lista (268); la revisa la 276 |
-| 114 | `errores8` | 3: ¿dónde está el error? (en columnas), ¿qué error es?, corrígelo | toda la unidad (se publica con el 3) | reabierta por la 273 (no filtra por fecha en la app; figura de Pitágoras contra el enunciado; reserva) |
-| 115 | `leelo8` | 4: la palabra, léelo, la consigna, completa | toda la unidad | reabierta por la 271 (inclusiones en «La palabra», casos del papel en «Completa») |
+| 103 | `clasifica-angulo` | 3: por su medida, en la figura, ¿cuál es…? | 1 | reabierta por la 271 (rótulos del ej. 3, inglés, un caso de la hoja); cerrada otra vez el 10-12, falta revisarla y publicarla |
+| 104 | `angulo-que-falta` | 4: dos rectas que se cortan, en el triángulo, en línea recta, entre paralelas | 1 | reabierta por la 271 (falta su `estilos.css`; dos frases de feedback); cerrada otra vez el 10-12, falta revisarla y publicarla |
+| 105 | `unidades-superficie` | 4: ¿por cuánto se multiplica?, cambia de unidad (m², dm², cm²), la hectárea, ¿cuál es mayor? | 2 | reabierta por la 272 (casos del examen 2 y del final A, «10,000» en inglés, un feedback del ej. 4); cerrada otra vez el 14-12, falta revisarla y publicarla |
+| 106 | `perimetro-o-area` | 3: ¿qué te piden?, elige la respuesta, calcula las dos | 2 | reabierta por la 272 (casos del papel, regla 10 en el ej. 3, «(m)» con figuras en cm); cerrada otra vez el 14-12, falta revisarla y publicarla |
+| 107 | `hipotenusa-o-cateto` | 3: señala la hipotenusa, ¿se suma o se resta?, elige el planteamiento | 3 | reabierta por la 273 (reserva de Pitágoras; una mayúscula tras los dos puntos); cerrada otra vez el 21-12 (reserva por la opción A de Juan Luis), falta revisarla y publicarla |
+| 108 | `pitagoras-figura` | 4: la hipotenusa, un cateto, la diagonal del rectángulo, mezclados | 3 | reabierta por la 273 (reserva de Pitágoras; «10,000» en inglés; «tablero» fuera de la cota del acta); cerrada otra vez el 16-12 (reserva por la opción A de Juan Luis), falta revisarla y publicarla |
+| 109 | `nombra-poligono` | 3: ¿cómo se llama?, ¿cuántos lados tiene?, elige el polígono (de 3 a 10 lados; regulares, irregulares y cóncavos) | 4 | reabierta por la 274 («a octagon» en inglés; feedback del ej. 1 sin artículo); sin reserva (cotejo: 0 por la forma); cerrada otra vez el 16-12, falta revisarla y publicarla |
+| 110 | `nombre-mas-preciso` | 4: por sus marcas, por sus propiedades, ¿verdadero o falso?, ¿qué nombres le valen? | 4 | reabierta por la 274 (feedback falso del romboide; formas del papel, con la reserva calculada; ejemplo de la introducción; «Paralelogramo» partido a 375 px); cerrada otra vez el 16-12, falta revisarla y publicarla |
+| 111 | `elementos-circunferencia` | 3: ¿qué es lo resaltado?, ¿circunferencia o círculo?, elige en la figura | 5 | reabierta por la 275 (el arco del ej. 3 se elige por el botón; casos del examen 5, con la reserva calculada; radio y diámetro por encima del 10 %; dos palabras partidas a 375 px; «round square»); cerrada otra vez el 21-12, falta revisarla y publicarla |
+| 112 | `que-movimiento` | 3: ¿qué movimiento es?, elige la imagen, descríbelo | 5 | reabierta por la 275 (giros fuera de un vértice; medidas falsas y «·» en el ej. 2; «un cuadro» falso; casos del final B, con la reserva calculada; campos del 3a sin rótulo); cerrada otra vez el 21-12, falta revisarla y publicarla |
+| 113 | `cuenta-ejes` | 3: ¿cuántos ejes tiene?, ¿es un eje de simetría?, ¿cuáles tienen eje? (cuadriláteros, triángulos, regulares, el círculo y letras de palo) | 6 | reabierta por la 276 (casos de la hoja 6 y del examen 6, con la reserva calculada y probada; el ejemplo de la introducción es un caso del examen 6) |
+| 114 | `errores8` | 3: ¿dónde está el error? (en columnas), ¿qué error es?, corrígelo | toda la unidad (se publica con el 3) | reabierta por la 273 (no filtra por fecha en la app; figura de Pitágoras contra el enunciado; reserva); cerrada otra vez el 21-12, falta revisarla y publicarla |
+| 115 | `leelo8` | 4: la palabra, léelo, la consigna, completa | toda la unidad | reabierta por la 271 (inclusiones en «La palabra», casos del papel en «Completa»); cerrada otra vez el 10-12, falta revisarla (con el cotejo final contra todo el papel) y publicarla |
 
 ## 7. Qué práctica cubre qué destreza de la unidad 8
 
