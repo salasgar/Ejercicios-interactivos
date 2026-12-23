@@ -53,3 +53,13 @@ test('fabrica · revisión 193: «Sin dividir» es un sí/no de leer la factoriz
   assert.equal(divisible.noLoSe, undefined);
   assert.equal(typeof divisible.explicacion, 'function');
 });
+
+test('revisión de la app (línea F): cada paso de la ayuda empieza en mayúscula («El 2 tiene exponente 2», no «el 2…»)', () => {
+  for (const [fn, gen] of [[X.explicaContar, L.generarContar], [X.explicaDivisible, L.generarDivisible]]) {
+    for (const item of generar(gen, 7, 300)) {
+      for (const idioma of ['es', 'en']) {
+        for (const [, li] of fn(item, ctx(idioma)).matchAll(/<li>(.)/g)) assert.equal(li, li.toUpperCase(), fn(item, ctx(idioma)));
+      }
+    }
+  }
+});

@@ -56,7 +56,7 @@ export function explicaContar(item, { idioma }) {
   const regla = idioma === 'es'
     ? 'Para contar los divisores: se suma 1 a cada exponente y se multiplican los resultados.'
     : 'To count the divisors: add 1 to each exponent and multiply the results.';
-  const pasos = item.fact.map(([p, e]) => `<li>${idioma === 'es' ? `el ${p} tiene exponente ${e}` : `${p} has exponent ${e}`}: <span class="cuenta">${e} + 1 = ${e + 1}</span>.</li>`);
+  const pasos = item.fact.map(([p, e]) => `<li>${idioma === 'es' ? `El ${p} tiene exponente ${e}` : `${p} has exponent ${e}`}: <span class="cuenta">${e} + 1 = ${e + 1}</span>.</li>`);
   const cuenta = item.fact.map(([, e]) => e + 1).join(' · ');
   const producto = `<span class="cuenta">${cuenta} = ${item.solucion}</span>`;
   const mult = item.fact.length > 1 ? `<p>${idioma === 'es' ? 'Multiplicamos' : 'We multiply'}: ${producto}.</p>` : '';
@@ -72,9 +72,9 @@ export function explicaDivisible(item, { idioma }) {
   const pasos = item.factD.map(([p, necesita]) => {
     const tiene = fMapa.get(p) ?? 0;
     const texto = tiene === 0
-      ? (idioma === 'es' ? `el ${p} no aparece en ${item.n}` : `${p} does not appear in ${item.n}`)
+      ? (idioma === 'es' ? `El ${p} no aparece en ${item.n}` : `${p} does not appear in ${item.n}`)
       : (idioma === 'es'
-        ? `el ${p} tiene exponente ${tiene} en ${item.n} y hace falta ${necesita}`
+        ? `El ${p} tiene exponente ${tiene} en ${item.n} y hace falta ${necesita}`
         : `${p} has exponent ${tiene} in ${item.n} and ${necesita} is needed`);
     const ok = tiene >= necesita;
     return `<li>${texto}: ${ok ? (idioma === 'es' ? 'vale' : 'it is enough') : (idioma === 'es' ? 'no vale' : 'it is not enough')}.</li>`;
