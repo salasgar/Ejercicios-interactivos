@@ -4,9 +4,9 @@
 
 import { arrancar } from '../_comun/base.js';
 import { elecciones } from '../_comun/piezas.js';
-import { TX, explicaTraduce, NO_SE_HACERLO } from './textos.js';
+import { TX, explicaTraduce, NO_SE_HACERLO, comillas } from './textos.js';
 import {
-  generarElige, generarEscribe, generarFrase, generarSituacion, corregirEscribe, claveItem, nombreDe,
+  generarElige, generarEscribe, generarFrase, generarSituacion, corregirEscribe, claveItem, explicaError,
 } from './logica.js';
 
 const glosa = (item, { tt }) => (item.glosa ? `<p class="glosa">${tt(TX.escribe.glosa)}: ${tt({ es: item.glosa, en: item.glosa })}</p>` : '');
@@ -14,7 +14,7 @@ const cuentaHtml = h => `<span class="cuenta">${h}</span>`;
 
 const enunciadoFrase = (item, api) => `
     <p class="instruccion">${api.tt(TX.instrucciones[item.instruccion])}</p>
-    <p class="frase">«${api.esc(api.tt(item.frase))}»</p>
+    <p class="frase">${api.esc(comillas(api.tt(item.frase), api.idioma))}</p>
     ${glosa(item, api)}`;
 
 const enunciadoExpresion = (item, api) => `
@@ -86,7 +86,7 @@ function montarEscribe(contenedor, item, api) {
       error: r.acierto ? undefined : r.error,
       respuesta: campo.value.trim(),
       espera: 2200,
-      html: ({ tt: t, idioma }) => `${r.acierto ? '' : `${nombreDe(r.error)[idioma]}. `}${t(item.solucion)}`,
+      html: ({ tt: t, idioma }) => `${r.acierto ? '' : `${explicaError(r.error, idioma)}. `}${t(item.solucion)}`,
     });
   }
   campo.addEventListener('input', actualizar);

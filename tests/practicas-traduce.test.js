@@ -8,7 +8,7 @@ import { crearRng } from '../practicas/_comun/rng.js';
 import { leerExpresion, huella, lineal } from '../practicas/_comun/algebra.js';
 import {
   generarElige, generarEscribe, generarFrase, generarSituacion, corregirEscribe, leerEscrito,
-  ESTA_DEFINIDO, COTAS, claveItem, fraseDe, FRASES_S1, CASOS_HOJA, HUELLAS_EXAMEN, reservado, esDe,
+  ESTA_DEFINIDO, COTAS, claveItem, fraseDe, FRASES_S1, CASOS_HOJA, HUELLAS_EXAMEN, reservado, esDe, explicaError,
 } from '../practicas/traduce/logica.js';
 
 const N = 3000;
@@ -229,6 +229,40 @@ test('la solución de una situación no repite la expresión («E: E»)', () => 
     for (const idioma of ['es', 'en']) {
       const partes = sinTags(it.solucion[idioma]).replace(/\.$/, '').split(': ');
       for (let i = 1; i < partes.length; i++) assert.notEqual(partes[i], partes[i - 1], `${it.clave}: ${it.solucion[idioma]}`);
+    }
+  }
+});
+
+// Revisión de la app (tarea 284, 23-12).
+test('la letra de una situación no se confunde con una palabra («te subes a a atracciones», «go on a rides»)', () => {
+  for (const cot of Object.values(COTAS)) assert.notEqual(cot.letra, 'a');
+  for (const it of items(generarSituacion, 284)) {
+    if (!it.pregunta) continue;
+    assert.doesNotMatch(it.pregunta.es, /\ba a\b/, it.pregunta.es);
+    assert.doesNotMatch(it.pregunta.en, /\bon a\b/, it.pregunta.en);
+  }
+});
+
+test('la solución de una situación empieza por mayúscula (sale sola en el feedback de un acierto)', () => {
+  for (const it of items(generarSituacion, 285)) {
+    for (const idioma of ['es', 'en']) {
+      const t = sinTags(it.solucion[idioma]);
+      assert.ok(!/^[a-záéíóúñ]{2,}/.test(t), `${it.clave}: ${t}`);
+    }
+  }
+});
+
+test('el feedback de un error habla al alumno, con los números del ítem y sin comillas españolas en inglés', () => {
+  assert.equal(explicaError('otra-expresion', 'es'), 'Has escrito otra expresión');
+  assert.equal(explicaError('otra-expresion', 'en'), 'You wrote a different expression');
+  assert.equal(explicaError('menos-que-al-reves', 'es'), 'Has restado al revés');
+  for (const g of [generarElige, generarFrase, generarSituacion]) {
+    for (const it of items(g, 286)) {
+      for (const o of it.opciones) {
+        if (o.correcta) continue;
+        assert.doesNotMatch(o.por_que.en, /[«»]/, o.por_que.en);
+        assert.doesNotMatch(o.por_que.es, /tres menos que un número» es x − 3/, o.por_que.es);
+      }
     }
   }
 });

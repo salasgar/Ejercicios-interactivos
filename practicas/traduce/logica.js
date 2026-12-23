@@ -61,7 +61,13 @@ export const ESTA_DEFINIDO = id => Boolean(nombreDe(id));
 
 /** «Ha sumado…» → «Has sumado…»; «Added…» → «You added…» (para el feedback). */
 const segunda = { es: t => t.replace(/^Ha /, 'Has '), en: t => `You ${t.charAt(0).toLowerCase()}${t.slice(1)}` };
-const explicaError = (id, idioma) => segunda[idioma](nombreDe(id)[idioma]);
+/**
+ * Lo que se le dice al alumno. El nombre de `menos-que-al-reves` (algebra.js) lleva un ejemplo fijo, «tres menos que un
+ * número es x − 3», que no es el del ítem (y en inglés, con comillas españolas): aquí va sin él, porque detrás viene la
+ * solución con los números del ítem.
+ */
+const PARA_EL_ALUMNO = { 'menos-que-al-reves': { es: 'Ha restado al revés', en: 'Subtracted the wrong way round' } };
+export const explicaError = (id, idioma) => segunda[idioma]((PARA_EL_ALUMNO[id] ?? nombreDe(id))[idioma]);
 
 // ─── Casos reservados (hoja 1, exámenes y final de la unidad 6) ───────────────────────────
 
@@ -355,7 +361,7 @@ const eur = n => ({ es: `${dos(n, 'es')} €`, en: `€${dos(n, 'en')}` });
 export const COTAS = {
   movil: { f: [5, 15], p: [1, 3], c: [2, 12], tope: 60, letra: 'g' },
   taxi: { f: [3, 5], p: [1, 2], c: [2, 30], tope: 70, letra: 'k' },
-  feria: { f: [3, 10], p: [1, 3], c: [2, 10], tope: 40, letra: 'a' },
+  feria: { f: [3, 10], p: [1, 3], c: [2, 10], tope: 40, letra: 'n' }, // no la «a»: «te subes a a atracciones», «go on a rides»
   bici: { f: [2, 6], p: [2, 4], c: [2, 8], tope: 40, letra: 'h' },
   lapices: { f: [2, 6], p: [1, 2], c: [2, 20], tope: 50, letra: 'n' },
 };
@@ -469,12 +475,12 @@ const CANTIDADES = [
   { id: 'dentro', n: [2, 20],
     es: n => `Sara tiene x años. ¿Cuántos años tendrá dentro de ${n} años?`,
     en: n => `Sara is x years old. How old will she be in ${n} years' time?`,
-    glosa: "in n years' time (dentro de n años)", correcta: n => x(1, n), paso: n => `dentro de ${n} años se suman ${n}`, paso_en: n => `in ${n} years you add ${n}`,
+    glosa: "in n years' time (dentro de n años)", correcta: n => x(1, n), paso: n => `Dentro de ${n} años se suman ${n}`, paso_en: n => `In ${n} years you add ${n}`,
     falsas: n => [[x(n), 'mas-como-por'], [x(1, -n), 'dentro-y-hace-confundidos'], [x(-1, n), 'menos-que-al-reves']] },
   { id: 'hace', n: [2, 10],
     es: n => `Sara tiene x años. ¿Cuántos años tenía hace ${n} años?`,
     en: n => `Sara is x years old. How old was she ${n} years ago?`,
-    glosa: 'n years ago (hace n años)', correcta: n => x(1, -n), paso: n => `hace ${n} años se restan ${n}`, paso_en: n => `${n} years ago you take away ${n}`,
+    glosa: 'n years ago (hace n años)', correcta: n => x(1, -n), paso: n => `Hace ${n} años se restan ${n}`, paso_en: n => `${n} years ago you take away ${n}`,
     falsas: n => [[x(1, n), 'dentro-y-hace-confundidos'], [x(n), 'menos-como-por'], [x(-1, n), 'menos-que-al-reves']] },
   { id: 'cuadernos', n: [2, 9],
     es: n => `Un cuaderno cuesta x euros. ¿Cuántos euros cuestan ${n} cuadernos?`,
