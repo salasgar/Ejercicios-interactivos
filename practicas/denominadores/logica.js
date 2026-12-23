@@ -43,7 +43,8 @@ export const ERRORES_PROPIOS = {
 };
 export const nombreDe = id => ERRORES_TIPICOS[id]?.nombre ?? ERRORES_PROPIOS[id];
 export const ESTA_DEFINIDO = id => Boolean(nombreDe(id));
-const segunda = { es: t => t.replace(/^Ha /, 'Has '), en: t => `You ${t.charAt(0).toLowerCase()}${t.slice(1)}` };
+// «… y no ha multiplicado…» (olvidar-numerador, algebra.js) también pasa a «tú» (revisión de la 284: salía «Has dividido… y no ha multiplicado»).
+const segunda = { es: t => t.replace(/^Ha /, 'Has ').replace(/ y no ha /g, ' y no has '), en: t => `You ${t.charAt(0).toLowerCase()}${t.slice(1)}` };
 export const explicaError = (id, idioma) => segunda[idioma](nombreDe(id)[idioma]);
 const SIN_EXPLICAR = new Set(['otra-solucion']);
 export const explicaSiHace = (id, idioma) => (id && !SIN_EXPLICAR.has(id) ? `${explicaError(id, idioma).replace(/\.$/, '')}. ` : '');
@@ -231,14 +232,16 @@ export function generarSin(rng) {
   const m = q.mcmDenominadores();
   const buena = q.sinDenominadores(m);
   const malos = rng.barajar(candidatosCerrados(q)).slice(0, 3);
+  const dens = denominadoresDe(q), unico = dens.length === 1;
   const ops = [{ valor: buena.aTexto(), html: buena.aHtml(), correcta: true, error: null },
     ...malos.map(c => ({ valor: c.ecuacion.aTexto(), html: c.ecuacion.aHtml(), correcta: false, error: c.id }))];
   return {
     plantilla, clave: q.aTexto(), origen: q.aTexto(), htmlOrigen: q.aHtml(), mcm: m,
     opciones: rng.barajar(ops),
+    // Con un solo denominador, «El único denominador es 4» y no «El m.c.m. de 4 es 4» (la 191 lo cambió solo en la ayuda).
     solucion: {
-      es: `El m.c.m. de ${lista(denominadoresDe(q), 'es')} es ${m}. Se multiplican <strong>los dos miembros, término a término</strong>, por ${m}: ${cuenta(q.aHtml())} → ${cuenta(buena.aHtml())}.`,
-      en: `The LCM of ${lista(denominadoresDe(q), 'en')} is ${m}. Multiply <strong>both sides, term by term</strong>, by ${m}: ${cuenta(q.aHtml())} → ${cuenta(buena.aHtml())}.`,
+      es: `${unico ? `El único denominador es ${m}` : `El m.c.m. de ${lista(dens, 'es')} es ${m}`}. Se multiplican <strong>los dos miembros, término a término</strong>, por ${m}: ${cuenta(q.aHtml())} → ${cuenta(buena.aHtml())}.`,
+      en: `${unico ? `The only denominator is ${m}` : `The LCM of ${lista(dens, 'en')} is ${m}`}. Multiply <strong>both sides, term by term</strong>, by ${m}: ${cuenta(q.aHtml())} → ${cuenta(buena.aHtml())}.`,
     },
     sesion: 11,
   };

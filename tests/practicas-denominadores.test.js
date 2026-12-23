@@ -225,3 +225,26 @@ test('casos reservados: las listas están completas y ningún ítem las toca, co
   assert.ok(e instanceof Ecuacion);
   assert.ok(leerExpresion('x/2', { letras: ['x'] }).ok);
 });
+
+// Revisión de la app (tarea 284, 23-12).
+test('el feedback de un error habla al alumno de tú en toda la frase («Has dividido… y no has multiplicado…»)', async () => {
+  const { explicaSiHace, ERRORES_PROPIOS } = await import('../practicas/denominadores/logica.js');
+  const { ERRORES_TIPICOS } = await import('../practicas/_comun/algebra.js');
+  assert.equal(explicaSiHace('olvidar-numerador', 'es'), 'Has dividido el m.c.m. entre el denominador y no has multiplicado por el numerador. ');
+  for (const id of [...Object.keys(ERRORES_TIPICOS), ...Object.keys(ERRORES_PROPIOS)]) {
+    const t = explicaSiHace(id, 'es');
+    assert.doesNotMatch(t, /\b(ha|se ha)\b/, `${id}: ${t}`);
+  }
+});
+
+test('ej. 2 con un solo denominador: «El único denominador es 4», no «El m.c.m. de 4 es 4»', () => {
+  const rng = crearRng(2847);
+  let unicos = 0;
+  for (let i = 0; i < 3000; i++) {
+    const it = generarSin(rng);
+    assert.doesNotMatch(it.solucion.es, /m\.c\.m\. de (\d+) es \1\./, it.solucion.es);
+    assert.doesNotMatch(it.solucion.en, /LCM of (\d+) is \1\./, it.solucion.en);
+    if (/único denominador/.test(it.solucion.es)) { unicos++; assert.match(it.solucion.en, /only denominator/); }
+  }
+  assert.ok(unicos > 50, `pocos ítems con un solo denominador: ${unicos}`);
+});
