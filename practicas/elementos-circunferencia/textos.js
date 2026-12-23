@@ -40,7 +40,7 @@ export const DEFINICION = {
 };
 const NO_ES = {
   'senuelo-interior': { es: 'va del centro a un punto de dentro: no llega a la circunferencia, así que no es un radio', en: 'goes from the centre to a point inside: it does not reach the circumference, so it is not a radius' },
-  'senuelo-centro': { es: 'pasa por el centro pero no llega a la circunferencia por los dos lados: no es un diámetro ni una cuerda', en: 'goes through the centre but does not reach the circumference on both sides: it is not a diameter or a chord' },
+  'senuelo-centro': { es: 'pasa por el centro pero no llega a la circunferencia por ninguno de los dos lados: no es un diámetro ni una cuerda', en: 'goes through the centre but does not reach the circumference at either end: it is not a diameter or a chord' },
 };
 
 const ALT = { es: 'Circunferencia con una parte resaltada en color y más gruesa.', en: 'A circle with one part highlighted in colour and thicker.' };
@@ -112,7 +112,8 @@ export function explicaCual(it, idioma) {
 export function feedbackCual(it, elegida, idioma) {
   const es = idioma === 'es';
   const mal = NOMBRES_PARTE[idioma][elegida];
-  return `${es ? `Has elegido ${mal}: ${DEF_PARTE[elegida].es}. ` : `You picked ${mal}: ${DEF_PARTE[elegida].en}. `}${explicaCual(it, idioma)}`;
+  // Sin la definición de lo elegido: la explicación de debajo empieza justo por ella (salía dos veces seguidas).
+  return `${es ? `Has elegido ${mal}. ` : `You picked ${mal}. `}${explicaCual(it, idioma)}`;
 }
 
 // ─── Ejercicio 3 ───────────────────────────────────────────────────────────────
@@ -140,7 +141,7 @@ const QUE_ES = {
   radio: { es: 'un radio', en: 'a radius' }, diametro: { es: 'un diámetro', en: 'a diameter' }, cuerda: { es: 'una cuerda', en: 'a chord' },
   arco: { es: 'un arco', en: 'an arc' },
   'senuelo-interior': { es: 'un segmento que no llega a la circunferencia', en: 'a segment that does not reach the circumference' },
-  'senuelo-centro': { es: 'un segmento que no llega a la circunferencia por los dos lados', en: 'a segment that does not reach the circumference on both sides' },
+  'senuelo-centro': { es: 'un segmento que no llega a la circunferencia por ninguno de los dos lados', en: 'a segment that does not reach the circumference at either end' },
 };
 export function feedbackElige(it, elegida, idioma) {
   const es = idioma === 'es';

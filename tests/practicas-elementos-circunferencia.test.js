@@ -2,6 +2,7 @@
 // ítem de acuerdo, ejercicio 3 con exactamente una respuesta, variedad, casos reservados y textos sanos.
 
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { crearRng } from '../practicas/_comun/rng.js';
 import { CATALOGO } from '../practicas/_comun/catalogo.js';
@@ -143,4 +144,18 @@ test('elementos-circunferencia · ej. 1: los elementos finos no son el resaltado
 test('elementos-circunferencia · errores con nombre', () => {
   assert.equal(L.errorPor('cuerda', 'diametro'), 'diametro-por-cuerda');
   assert.equal(L.errorPor('cuerda', 'arco'), 'arco-por-cuerda');
+});
+
+test('elementos-circunferencia · ej. 2: el feedback no repite la definición dos veces seguidas (revisión de la app, 23-12)', () => {
+  const plano = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const it of items(ej2, 81).slice(0, 300)) for (const idioma of ['es', 'en']) {
+    const mal = it.parte === 'circulo' ? 'circunferencia' : 'circulo';
+    const t = plano(X.feedbackCual(it, mal, idioma));
+    assert.equal((t.match(/la línea del borde|the line round the edge/g) ?? []).length, 1, t);
+  }
+});
+
+test('elementos-circunferencia · el segmento que pasa por el centro no llega por ninguno de los dos lados (revisión de la app, 23-12)', () => {
+  const todo = Object.values(X).filter(v => typeof v === 'object').map(v => JSON.stringify(v)).join(' ') + readFileSync(new URL('../practicas/elementos-circunferencia/textos.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(todo, /por los dos lados|on both sides/);
 });
