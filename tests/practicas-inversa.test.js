@@ -82,6 +82,8 @@ test('ej. 3: la solución es exacta, dentro de la cota, y los errores valen otra
       assert.ok(Number.isInteger(y) && y >= c.yMin && y <= c.yMax, `${it.ctx} y=${y}`);
     }
     if (it.ctx === 'coche') assert.ok(it.a % 5 === 0 && it.c % 5 === 0);
+    // Revisión del 23-12-2026: «un coche va a 30 km/h y tarda 8 horas» no es creíble; de 50 a 120 km/h.
+    if (it.ctx === 'coche') assert.ok(it.a >= 50 && it.c >= 50, `coche a ${it.a} y ${it.c} km/h`);
     const sol = solucionProblema(it);
     for (const idioma of ['es', 'en']) {
       const txt = c.din ? dineroCelda((it.P * m) / it.c, idioma) : decimal(sol, idioma);

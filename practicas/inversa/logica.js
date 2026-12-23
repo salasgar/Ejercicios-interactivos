@@ -28,7 +28,8 @@ export const CONTEXTOS = {
   grifos: { din: false, xMin: 2, xMax: 6, yMin: 1, yMax: 24, Ps: [6, 12, 18, 24, 36, 48, 60, 72, 96, 120] },
   caballos: { din: false, xMin: 2, xMax: 12, yMin: 5, yMax: 60, Ps: [60, 72, 90, 120, 144, 180, 240, 300, 360] },
   amigos: { din: true, xMin: 2, xMax: 8, yMin: 150, yMax: 6000, Ps: [12, 18, 24, 30, 36, 48, 60, 72, 84, 96, 120] },
-  coche: { din: false, xMin: 30, xMax: 120, yMin: 1, yMax: 10, paso: 5, Ps: [60, 90, 120, 150, 180, 240, 300, 360, 400, 480, 600, 720, 900] },
+  // El coche, de 50 a 120 km/h (revisión del 23-12-2026: «va a 30 km/h y tarda 8 horas» no era creíble).
+  coche: { din: false, xMin: 50, xMax: 120, yMin: 1, yMax: 10, paso: 5, Ps: [60, 90, 120, 150, 180, 240, 300, 360, 400, 480, 600, 720, 900] },
 };
 export const CTX_TABLA = ['obreros', 'grifos', 'caballos', 'amigos'];
 export const CTX_PROBLEMA = ['obreros', 'grifos', 'caballos', 'amigos', 'coche'];
