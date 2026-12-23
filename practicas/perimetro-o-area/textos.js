@@ -123,7 +123,7 @@ export function feedbackElige(it, elegida, error, idioma) {
       : `the number is right, but the unit is not: ${pide === 'perimetro' ? `a perimeter is a length (${it.u})` : `an area is a surface (${it.u}²)`}`;
   } else if (error === pide + '-unidad-cambiada' || error.endsWith('-unidad-cambiada')) {
     motivo = es ? `ese número es el ${otro === 'area' ? 'del área' : 'del perímetro'} y, además, la unidad no es la de ${NOMBRE[pide].es.replace('el ', '')}`
-      : `that number is the ${otro}’s and the unit is not the ${pide}’s either`;
+      : `that number is the ${otro === 'area' ? 'area' : 'perimeter'}, and the unit is not right for ${pide === 'area' ? 'an area' : 'a perimeter'} either`;
   } else {
     motivo = es ? `es ${NOMBRE[otro].es} (${queEs(otro, it, idioma).replace(/ \(.*$/, '')}), no ${NOMBRE[pide].es}`
       : `that is ${NOMBRE[otro].en} (${queEs(otro, it, idioma).replace(/ \(.*$/, '')}), not ${NOMBRE[pide].en}`;

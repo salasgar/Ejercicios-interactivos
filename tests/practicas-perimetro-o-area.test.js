@@ -131,3 +131,13 @@ test('perimetro-o-area · ej. 2: ningún ítem es un caso del papel y el feedbac
   }
   assert.ok(CASOS_HOJA.length > 0 && L.esReservado({ b: 13, h: 4 }) && L.esReservado({ b: 4, h: 13 }));
 });
+
+test('perimetro-o-area · ej. 2: el feedback en inglés no lleva palabras en español (revisión de la app, 23-12)', () => {
+  for (const it of items(ej2, 7).slice(0, 400)) {
+    for (const o of L.opcionesDe(it)) {
+      if (o.error === null) continue;
+      const t = X.feedbackElige(it, o.valor, o.error, 'en').replace(/<[^>]+>/g, ' ');
+      assert.doesNotMatch(t, /perimetro|’s/, t);
+    }
+  }
+});
