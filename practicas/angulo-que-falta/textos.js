@@ -161,7 +161,7 @@ const APARTE = {
   'correspondiente-por-contiguo': (it, m, i) => dos('Estos dos ángulos están uno al lado del otro: suman 180° y no miden lo mismo.', 'These two angles are next to each other: they add up to 180° and are not equal.', i),
   'otro-valor': (it, m, i) => {
     const varios = (it.dados?.length ?? 1) > 1;
-    return dos(`${gr(m)} no es. Mira cómo están colocados <strong>x</strong> y ${varios ? 'los ángulos que te dan' : 'el ángulo que te dan'}.`, `${gr(m)} is not correct. Look at where <strong>x</strong> and ${varios ? 'the given angles are' : 'the given angle is'}.`, i);
+    return dos(`${gr(m)} no es. Mira cómo están colocados <strong>x</strong> y ${varios ? 'los ángulos que te dan' : 'el ángulo que te dan'}.`, `${gr(m)} is not correct. Look at where <strong>x</strong> and ${varios ? 'the given angles' : 'the given angle'} are.`, i);
   },
 };
 export function feedback(it, error, mia, idioma) {

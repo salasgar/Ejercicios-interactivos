@@ -88,3 +88,9 @@ test('restar de 90° o de 360° cuando x mide lo mismo que el dato: el feedback 
     }
   }
 });
+
+test('«otro-valor» en inglés: «where x and the given angle are» (revisión de la app, 23-12)', () => {
+  const it = lote('cruce', 53)[0];
+  const t = plano(feedback(it, 'otro-valor', 2, 'en'));
+  assert.match(t, /Look at where x and the given angle are\./, t);
+});
