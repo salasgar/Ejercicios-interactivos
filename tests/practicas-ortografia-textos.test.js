@@ -440,3 +440,9 @@ test('ortografia-textos: leerTexto y leerPuntuado parten bien (signos pegados, f
   assert.equal(trasDosPuntos('<b>tú</b> lleva'), '<b>tú</b> lleva');
   assert.ok(conjuntoIgual([1, 2], [2, 1]));
 });
+
+// Línea F de la mejora (24-12-2026): en un ejercicio de puntuación, «van dos puntos» se lee como el signo «:».
+test('ortografia-textos: ninguna explicación de la puntuación dice «dos puntos» por «dos signos de punto»', async () => {
+  const { PUNTUA, explicacionPuntua } = await import('../practicas/ortografia-textos/logica.js');
+  for (const it of PUNTUA) assert.doesNotMatch(explicacionPuntua(it), /van dos puntos/, it.texto);
+});
