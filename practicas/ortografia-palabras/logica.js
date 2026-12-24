@@ -525,10 +525,14 @@ export function generarHomofonos(rng, sesion, { forzado = null } = {}) {
   return { i: HOMOFONOS.indexOf(item), nivel: actual };
 }
 
-/** «Aquí va <b>tuvo</b>, del verbo tener. «Tubo» es un cilindro hueco…». */
+/**
+ * «Aquí va <b>tuvo</b>: del verbo tener…; en cambio, «tubo» es un cilindro hueco…». Revisión 192: antes las otras
+ * iban detrás de un punto y la frase empezaba en minúscula («… el saludo. «ola» es…»); la 192 lo corrigió solo
+ * en la tarjeta (`porQueHomofono`), y desde el 24-12-2026 (línea F de la mejora) también en el feedback.
+ */
 export function explicacionHomofono(item) {
   const otras = opcionesHomofono(item).filter(p => p !== item.buena);
-  return `Aquí va <b>${item.buena}</b>: ${SIGNIFICADOS[item.buena]}. ${otras.map(o => `«${o}» es ${SIGNIFICADOS[o]}`).join('; ')}.`;
+  return `Aquí va <b>${item.buena}</b>: ${SIGNIFICADOS[item.buena]}; en cambio, ${otras.map(o => `«${o}» es ${SIGNIFICADOS[o]}`).join(', y ')}.`;
 }
 
 export const idErrorHomofono = (item, puso) => idConfusion(puso, item.buena);
@@ -777,15 +781,6 @@ const ayudaHueco = (item, regla, explicacion) => `<p>${regla}</p>
 
 export const ayudaJuntas = item => ayudaHueco(item, 'Lee la frase con cada opción y fíjate en qué quiere decir: la palabra buena es la que da sentido a la frase.', explicacionJuntas(item));
 
-/**
- * Lo mismo que `explicacionHomofono`, pero sin empezar frase en minúscula detrás de punto («… el saludo. «ola» es…»):
- * las otras van detrás de punto y coma.
- */
-export function porQueHomofono(item) {
-  const otras = opcionesHomofono(item).filter(p => p !== item.buena);
-  return `Aquí va <b>${item.buena}</b>: ${SIGNIFICADOS[item.buena]}; en cambio, ${otras.map(o => `«${o}» es ${SIGNIFICADOS[o]}`).join(', y ')}.`;
-}
-
-export const ayudaHomofono = item => ayudaHueco(item, 'Estas palabras suenan igual pero significan cosas distintas. Mira qué se dice en la frase y elige la que encaja.', porQueHomofono(item));
+export const ayudaHomofono = item => ayudaHueco(item, 'Estas palabras suenan igual pero significan cosas distintas. Mira qué se dice en la frase y elige la que encaja.', explicacionHomofono(item));
 
 export const ayudaNumero = item => ayudaHueco(item, 'Mira cómo se escribe la palabra o el símbolo: tiene una forma correcta fija, y la otra es una falta típica.', explicacionNumero(item));

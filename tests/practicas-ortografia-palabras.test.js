@@ -227,3 +227,11 @@ test('ortografia-palabras: ninguna frase del ejercicio 3 caduca con el año (est
     assert.ok(!/\b202[6-9]\b/.test(`${it.frase} ${it.buena}`) && !/dos mil veinti/.test(it.buena), it.frase);
   }
 });
+
+// Línea F de la mejora (24-12-2026): el feedback de fallo del ej. 2 no empieza frase en minúscula tras un punto.
+test('ortografia-palabras: el feedback de los homófonos no empieza frase en minúscula', () => {
+  for (const it of HOMOFONOS) {
+    const texto = explicacionHomofono(it).replace(/<[^>]+>/g, '');
+    assert.doesNotMatch(texto, /[.?!] «?[a-záéíóúñ]/, texto);
+  }
+});
