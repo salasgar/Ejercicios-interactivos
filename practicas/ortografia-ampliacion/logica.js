@@ -238,7 +238,7 @@ export const ERRORES = {
   satisfaras: { buena: 'satisfarás', mala: 'satisfacerás', regla: '«satisfacer» se conjuga como «hacer»: satisfizo como hizo, satisfarás como harás.' },
   deshizo: { buena: 'deshizo', mala: 'deshació', regla: '«deshacer» se conjuga como «hacer»: deshizo como hizo.' },
   cabran: { buena: 'cabrán', mala: 'caberán', regla: '«caber» es irregular también en el futuro: cabré, cabrás, cabrán.' },
-  yendo: { buena: 'yendo', mala: 'llendo', regla: 'el gerundio de «ir» es yendo, con y: se escribe con y, como cayendo o leyendo.' },
+  yendo: { buena: 'yendo', mala: 'llendo', regla: 'el gerundio de «ir» es yendo, con y, como cayendo o leyendo.' },
   ve: { buena: 've', mala: 'vé', regla: 'el imperativo de «ir» con «tú» es ve: es de una sílaba y no lleva tilde (como «da» o «fue»).' },
 };
 
@@ -486,12 +486,16 @@ function generadorElegir(banco) {
 export const generarSiglas = generadorElegir(SIGLAS);
 export const generarAvanzada = generadorElegir(AVANZADA);
 
-/** La buena y, si eligió una mala, qué le falla a esa; si acertó, qué le falla a las otras. */
+/**
+ * La buena y, si eligió una mala, qué le falla a esa; si acertó, la regla que cumple la buena. Hallazgo 4 de la
+ * revisión 192, arreglado el 24-12-2026 (línea F de la mejora): antes copiaba cada mala entera con su punto final
+ * en medio de la frase («En <i>… el D.N.I.</i> sobran…») y repetía el motivo cuando las dos malas fallaban en lo
+ * mismo (ONGs / ONG's).
+ */
 export function explicacionElegir(item, k) {
   const bien = `Bien escrita: <b>${esc(item.bien)}</b>`;
-  const fallo = ([texto, id]) => `En <i>${esc(texto)}</i> ${esc(MOTIVOS[id])}.`;
-  if (Number(k) > 0) return `${bien}<br>${fallo(item.malas[k - 1])}`;
-  return `${bien}<br>${item.malas.map(fallo).join(' ')}`;
+  if (Number(k) > 0) return `${bien}<br>En la que has elegido, ${esc(MOTIVOS[item.malas[k - 1][1]])}.`;
+  return `${bien}<br>${reglasElegir(item).map(esc).join(' ')}`;
 }
 
 /** El `idError` de la mala elegida (nada si acertó). */

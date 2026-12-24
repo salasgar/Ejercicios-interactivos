@@ -252,3 +252,16 @@ test('ortografia-ampliacion: ninguna frase repite las de la 45, la 137 (puntuaci
   // Y que se ha comparado con algo (si la 137 deja de exportar sus bancos, este test no sirve).
   assert.ok(ajenas.size > 100, `solo ${ajenas.size} frases ajenas`);
 });
+
+// Línea F de la mejora (24-12-2026), hallazgo 4 de la 192: el feedback de los ej. 3 y 4 no copia la mala con su
+// punto en medio de la frase ni repite el mismo motivo dos veces.
+test('ortografia-ampliacion: el feedback de «¿cuál está bien escrita?» sin la mala copiada ni motivos repetidos', () => {
+  for (const it of [...SIGLAS, ...AVANZADA]) {
+    for (let k = 0; k <= it.malas.length; k++) {
+      const html = explicacionElegir(it, k);
+      assert.doesNotMatch(html, /<i>/, html);
+      const frases = html.split('<br>')[1].split(/(?<=\.) /);
+      assert.equal(new Set(frases).size, frases.length, html);
+    }
+  }
+});
