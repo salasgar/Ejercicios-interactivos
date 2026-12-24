@@ -216,7 +216,7 @@ export function explicacionComa(item) {
   if (item.tipo === 'escrita') {
     const { voc, frases } = VOCATIVO_ESCRITA[item.i];
     const dos = frases.length > 2 ? ' Como va en medio de la frase, lleva una coma delante y otra detrás.' : '';
-    return `Bien escrita: <i>${frases[0]}</i> «${voc}» es a quien se habla (vocativo), y se separa con coma del resto de la frase.${dos}`;
+    return `Bien escrita: <i>${frases[0]}</i> Aquí «${voc}» es a quien se habla (vocativo), y se separa con coma del resto de la frase.${dos}`;
   }
   const p = GRUPOS[item.grupo][item.i];
   return `<i>${p.frases[item.cual]}</i> ${p.por}`;

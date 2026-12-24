@@ -324,7 +324,7 @@ test('sujeto e inciso: generador, opciones, explicación e identificador del err
   const lapiz = { tipo: 'sujeto', i: 0, orden: [0, 1] };
   assert.match(explicacionSujeto(lapiz, 1), /«El lápiz que te dejé» es el sujeto, y «era…»/);
   const aquel = { tipo: 'inciso', i: 0, orden: [0, 1, 2] };
-  assert.match(explicacionSujeto(aquel, 1), /«el que yo te dejé».*«Aquel lápiz era rojo\.».*le falta la de delante/);
+  assert.match(explicacionSujeto(aquel, 1), /«el que yo te dejé».*«Aquel lápiz era rojo».*le falta la de delante/);
 });
 
 test('tildes: los pares de Juan Luis solo cambian en la tilde (y la puntuación o el artículo que la deciden), con dos sentidos distintos', () => {
@@ -356,7 +356,7 @@ test('tildes: las explicaciones nuevas usan la frase del ejercicio', () => {
   assert.match(explicacionTilde('interrogativos', examen), /«¿Qué examen era difícil\?»/);
   const como = L.findIndex(f => f[0] === '_ voy a ir, no me importa.');
   assert.ok(alPrincipio('interrogativos', como));
-  assert.match(explicacionTilde('interrogativos', como), /Va <b>Como<\/b>, sin tilde.*«Ya que voy a ir, no me importa\.»/);
+  assert.match(explicacionTilde('interrogativos', como), /Va <b>Como<\/b>, sin tilde.*«Ya que voy a ir, no me importa»/);
   const si = listaDe('diacriticas').findIndex(f => f[0] === '_ ha hecho los deberes; no le suspendas.');
   assert.match(explicacionTilde('diacriticas', si), /Va <b>Sí<\/b>/);
 });
@@ -506,4 +506,44 @@ test('niveles: los ítems llevan el mismo nombre y la misma clave de siempre (el
   assert.equal(DIACRITICAS[0][0], 'Yo no _ nadar.');
   assert.equal(DIACRITICAS[26][0], 'Hoy tengo _ deberes que ayer.');
   assert.equal(PAREJAS.a_ha.frases[39][0], 'Llamé _ mi tía por su cumpleaños.');
+});
+
+// Línea F de la mejora (24-12-2026): el motivo de cada mala del ejercicio 10 dice cuántos espacios sobran,
+// y la regla del espacio de detrás no dice «siempre» («¿Vienes?, dijo» lleva la coma pegada).
+test('ortografía, signos: «sobra un espacio» solo donde sobra uno, y la regla sin «siempre»', async () => {
+  const { SIGNOS } = await import('../practicas/ortografia/signos.js');
+  for (const { bien, malas } of SIGNOS) {
+    for (const [mala, motivo] of malas) {
+      const sobran = mala.length - bien.length;
+      if (/^sobra un espacio/.test(motivo)) assert.equal(sobran, 1, mala);
+      if (/^sobran dos espacios/.test(motivo)) assert.equal(sobran, 2, mala);
+      assert.doesNotMatch(motivo, /va siempre un espacio/, mala);
+    }
+  }
+});
+
+// Línea F de la mejora (24-12-2026): el feedback de los ejercicios 6 y 11 no empieza frase en minúscula tras el
+// punto de la frase buena («…habitantes. «la capital de España» es…»), y el punto no va dentro de las comillas.
+test('ortografía, comas y sujeto: el feedback no empieza frase en minúscula ni mete el punto en las comillas', async () => {
+  const { VOCATIVO_ESCRITA, explicacionComa } = await import('../practicas/ortografia/comas.js');
+  const { SUJETOS, INCISOS, explicacionSujeto } = await import('../practicas/ortografia/sujeto.js');
+  const htmls = [
+    ...VOCATIVO_ESCRITA.map((v, i) => explicacionComa({ tipo: 'escrita', i, orden: v.frases.map((_, k) => k) })),
+    ...SUJETOS.map((_, i) => explicacionSujeto({ tipo: 'sujeto', i }, 0)),
+    ...INCISOS.flatMap((_, i) => [0, 1, 2].map(k => explicacionSujeto({ tipo: 'inciso', i }, k))),
+  ];
+  for (const html of htmls) {
+    const texto = html.replace(/<[^>]+>/g, '');
+    assert.doesNotMatch(texto, /[.?!] «[a-záéíóúñ]/, texto);
+    assert.doesNotMatch(texto, /\.»/, texto);
+  }
+});
+
+// Línea F de la mejora (24-12-2026): al acertar el ej. 10, «A las otras: le falta…» no concordaba.
+test('ortografía, signos: al acertar, cada mala con su fallo y sin «A las otras»', () => {
+  SIGNOS.forEach((s, i) => {
+    const html = explicacionSignos({ i, orden: [0, 1, 2] }, 0);
+    assert.doesNotMatch(html, /A las otras/, html);
+    for (const [mala, motivo] of s.malas) assert.ok(html.includes(`En <i>${mala}</i>, ${motivo}.`), html);
+  });
 });

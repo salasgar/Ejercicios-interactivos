@@ -13,22 +13,25 @@ const FALTA_ABRE_P = 'le falta el ¿ del principio: en español la pregunta se a
 const FALTA_ABRE_E = 'le falta el ¡ del principio: en español la exclamación se abre y se cierra';
 const ESPACIO_DENTRO = 'sobra un espacio: los signos ¿ ? ¡ ! van pegados a la primera y a la última palabra';
 const CIERRE_AL_REVES = 'el signo del final está al revés: se abre con ¿ ¡ y se cierra con ? !';
-const SIN_ESPACIO = 'falta un espacio: detrás de una coma, de un punto o de un signo de cierre va siempre un espacio';
+const SIN_ESPACIO = 'falta un espacio: detrás de una coma, de un punto o de un signo de cierre, la palabra que sigue va separada por un espacio';
 const ESPACIO_ANTES = 'sobra un espacio: delante de una coma o de un punto no va espacio';
+// Línea F de la mejora (24-12-2026): en las malas con dos espacios de más, «sobra un espacio» no era verdad.
+const DOS_DENTRO = 'sobran dos espacios: los signos ¿ ? ¡ ! van pegados a la primera y a la última palabra';
+const DOS_ANTES = 'sobran dos espacios: delante de una coma no va espacio';
 
 // Niveles (tarea 143, 2026-11-06): 1, una frase sola con ¿? o ¡!; 2, un vocativo o dos
 // frases seguidas con un solo signo; 3, la coma y el punto, o ¿? y ¡! en la misma frase.
 // Lo nuevo va al FINAL de la lista (la clave del ítem es la posición).
 export const SIGNOS = [
   { nivel: 1, bien: '¿Vienes al cine?', malas: [['Vienes al cine?', FALTA_ABRE_P], ['¿ Vienes al cine?', ESPACIO_DENTRO]] },
-  { nivel: 1, bien: '¡Qué frío hace!', malas: [['Qué frío hace!', FALTA_ABRE_E], ['¡ Qué frío hace !', ESPACIO_DENTRO]] },
+  { nivel: 1, bien: '¡Qué frío hace!', malas: [['Qué frío hace!', FALTA_ABRE_E], ['¡ Qué frío hace !', DOS_DENTRO]] },
   { nivel: 1, bien: '¿Cuándo es el examen?', malas: [['Cuándo es el examen?', FALTA_ABRE_P], ['¿Cuándo es el examen¿', CIERRE_AL_REVES]] },
   { nivel: 1, bien: '¡Feliz cumpleaños!', malas: [['Feliz cumpleaños!', FALTA_ABRE_E], ['¡Feliz cumpleaños¡', CIERRE_AL_REVES]] },
   { nivel: 2, bien: 'Profe, ¿el examen es el viernes?', malas: [['Profe, el examen es el viernes?', FALTA_ABRE_P], ['Profe,¿el examen es el viernes?', SIN_ESPACIO]] },
   { nivel: 2, bien: '¿Me ayudas? Es que no lo entiendo.', malas: [['Me ayudas? Es que no lo entiendo.', FALTA_ABRE_P], ['¿Me ayudas?Es que no lo entiendo.', SIN_ESPACIO]] },
   { nivel: 2, bien: 'Gracias. ¡Eres el mejor!', malas: [['Gracias. Eres el mejor!', FALTA_ABRE_E], ['Gracias.¡Eres el mejor!', SIN_ESPACIO]] },
-  { nivel: 3, bien: '¿De verdad? ¡No me lo creo!', malas: [['¿ De verdad? ¡ No me lo creo!', ESPACIO_DENTRO], ['De verdad? No me lo creo!', 'le faltan los signos del principio: ¿ en la pregunta y ¡ en la exclamación']] },
-  { nivel: 3, bien: 'Hola, Pablo, ¿qué tal?', malas: [['Hola,Pablo,¿qué tal?', SIN_ESPACIO], ['Hola , Pablo , ¿qué tal?', ESPACIO_ANTES]] },
+  { nivel: 3, bien: '¿De verdad? ¡No me lo creo!', malas: [['¿ De verdad? ¡ No me lo creo!', DOS_DENTRO], ['De verdad? No me lo creo!', 'le faltan los signos del principio: ¿ en la pregunta y ¡ en la exclamación']] },
+  { nivel: 3, bien: 'Hola, Pablo, ¿qué tal?', malas: [['Hola,Pablo,¿qué tal?', SIN_ESPACIO], ['Hola , Pablo , ¿qué tal?', DOS_ANTES]] },
   { nivel: 3, bien: 'He terminado. Mañana te lo enseño.', malas: [['He terminado.Mañana te lo enseño.', SIN_ESPACIO], ['He terminado .Mañana te lo enseño.', 'el espacio está en el lado equivocado: va detrás del punto, no delante']] },
   { nivel: 3, bien: 'Compré pan, leche y huevos.', malas: [['Compré pan,leche y huevos.', SIN_ESPACIO], ['Compré pan , leche y huevos.', ESPACIO_ANTES]] },
   { nivel: 3, bien: 'Vale, mañana te lo traigo.', malas: [['Vale,mañana te lo traigo.', SIN_ESPACIO], ['Vale ,mañana te lo traigo.', 'el espacio está en el lado equivocado: va detrás de la coma, no delante']] },
@@ -66,7 +69,8 @@ export function opcionesSignos(item) {
 export function explicacionSignos(item, elegida) {
   const { bien, malas } = SIGNOS[item.i];
   const fallo = elegida > 0 ? ` A la que has elegido ${malas[elegida - 1][1]}.` : '';
-  const otras = elegida > 0 ? '' : ` A las otras: ${malas.map(m => m[1]).join('; y ')}.`;
+  // Línea F (24-12-2026): «A las otras: le falta…» no concordaba; cada mala con su fallo, como en la tarjeta.
+  const otras = elegida > 0 ? '' : ` ${malas.map(([texto, motivo]) => `En <i>${texto}</i>, ${motivo}.`).join(' ')}`;
   return `Bien escrita: <i>${bien}</i>${fallo}${otras}`;
 }
 

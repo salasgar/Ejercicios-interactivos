@@ -35,7 +35,7 @@ export function ayudaRevision(item, { esc }) {
 /** Ejercicios 6-7: las comas (elegir la frase bien escrita o la que dice lo que se pide). */
 export function ayudaComa(item) {
   const buena = opciones(item).find(o => o.k === opcionBuena(item));
-  const porque = sinFraseInicial(explicacionComa(item), item.tipo === 'escrita' ? 'Aquí ' : '');
+  const porque = sinFraseInicial(explicacionComa(item));
   return `${porque}${respuesta(`<i>${buena.texto}</i>`)}`;
 }
 
@@ -59,5 +59,5 @@ export function ayudaSignos(item) {
 }
 
 export function ayudaSujeto(item) {
-  return `${sinFraseInicial(explicacionSujeto(item, 0), 'Aquí ')}${respuesta(`<i>${opcionesSujeto(item).find(o => o.k === 0).texto}</i>`)}`;
+  return `${sinFraseInicial(explicacionSujeto(item, 0))}${respuesta(`<i>${opcionesSujeto(item).find(o => o.k === 0).texto}</i>`)}`;
 }

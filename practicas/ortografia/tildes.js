@@ -272,7 +272,7 @@ export function explicacionTilde(grupo, n) {
       return `Va <b>${b}</b>, con tilde: aunque no lleve ¿?, lleva dentro una pregunta: «${pregunta}».`;
     }
     if (motivo === 'exclamacion') return `Va <b>${b}</b>, con tilde: es una exclamación.`;
-    if (motivo === 'causa') return `Va <b>${b}</b>, sin tilde: aquí no pregunta; quiere decir «ya que» («Ya que${despues}»).`;
+    if (motivo === 'causa') return `Va <b>${b}</b>, sin tilde: aquí no pregunta; quiere decir «ya que» («Ya que${despues.replace(/\.$/, '')}»).`;
     return `Va <b>${b}</b>, sin tilde: aquí no pregunta ni exclama; ${SIGNIFICA[buena]}.`;
   }
   return `Va <b>${b}</b>: ${DIACRITICA[buena]}.`;

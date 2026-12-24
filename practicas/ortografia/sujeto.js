@@ -91,10 +91,10 @@ export function explicacionSujeto(item, elegida) {
   if (item.tipo === 'sujeto') {
     const [sujeto, resto] = SUJETOS[item.i];
     const verbo = resto.split(' ')[0];
-    return `Bien escrita: <i>${buena}</i> «${sujeto}» es el sujeto, y «${verbo}…», lo que se dice de él. Aunque el sujeto sea largo, <b>no se separa del verbo con una coma</b>.`;
+    return `Bien escrita: <i>${buena}</i> Aquí «${sujeto}» es el sujeto, y «${verbo}…», lo que se dice de él. Aunque el sujeto sea largo, <b>no se separa del verbo con una coma</b>.`;
   }
   const [antes, inciso, despues] = INCISOS[item.i];
-  const regla = `Bien escrita: <i>${buena}</i> «${inciso}» es una explicación metida en medio: se puede quitar y la frase sigue entera («${antes} ${despues}»). Por eso va <b>entre dos comas</b>, una delante y otra detrás.`;
+  const regla = `Bien escrita: <i>${buena}</i> Aquí «${inciso}» es una explicación metida en medio: se puede quitar y la frase sigue entera («${antes} ${despues.replace(/\.$/, '')}»). Por eso va <b>entre dos comas</b>, una delante y otra detrás.`;
   if (elegida === 1) return `${regla} A la que has elegido le falta la de delante, y así parece que la coma separa el sujeto del verbo.`;
   if (elegida === 2) return `${regla} A la que has elegido le falta la de detrás: el inciso se abre y se cierra.`;
   return regla;
