@@ -27,7 +27,7 @@ const limpia = palabra => palabra.replace(/[.,;:¿?¡!«»]/g, '');
 export const REGLAS_MAYUSCULAS = {
   'minuscula-tras-punto': c => `«${c}» empieza una frase (la primera o la que sigue a un punto): va con mayúscula.`,
   'minuscula-en-nombre-propio': c => `«${c}» es un nombre propio, de persona o de lugar: va con mayúscula.`,
-  'mayuscula-en-nombre-comun': c => `«${c}» es un nombre común: va con minúscula aunque no sea la primera palabra.`,
+  'mayuscula-en-nombre-comun': c => `«${c}» es un nombre común y no empieza la frase: va con minúscula.`,
   'mayuscula-en-dia': c => `«${c}» es un día de la semana: los días van con minúscula.`,
   'mayuscula-en-mes': c => `«${c}» es un mes: los meses van con minúscula.`,
   'mayuscula-en-estacion': c => `«${c}» es una estación del año: las estaciones van con minúscula.`,
@@ -138,7 +138,7 @@ export const MOTIVOS = {
   'coma-antes-de-y-final': 'sobra la coma antes de la «y» (o la «o») del final: en una enumeración, esa última coma la sustituye la «y»',
   'sin-coma-enumeracion': 'faltan las comas que separan los elementos de la enumeración',
   'minuscula-tras-punto': 'después de un punto la frase siguiente empieza con mayúscula',
-  'falta-punto': 'falta un punto: son dos frases y la primera tiene que acabar en punto',
+  'falta-punto': 'falta un punto: cada frase acaba con el suyo, y aquí una se ha quedado sin él',
   'sin-coma-pero': 'falta la coma delante de «pero» o de «sino»: separa dos ideas que se oponen',
   'sin-coma-conector': 'falta la coma detrás del conector con el que empieza la frase',
   'sin-coma-respuesta': 'falta la coma detrás de «sí» o de «no» cuando se está contestando',
@@ -149,7 +149,7 @@ export const MOTIVOS = {
   'sin-coma-etc': 'falta la coma delante de «etc.»',
   'etc-sin-punto': '«etc.» es una abreviatura y se escribe siempre con su punto',
   'punto-dentro-parentesis': 'el punto de la frase va fuera del paréntesis, no dentro',
-  'coma-y-mal-puesta': 'la coma está donde no corresponde: va delante de la «y» que empieza otra idea, no entre dos elementos de la lista',
+  'coma-y-mal-puesta': 'la coma está donde no corresponde: va justo delante de la «y» que empieza otra idea (…, y después…)',
   // 3. Dos puntos, puntos suspensivos, saludo, raya y comillas
   'coma-tras-saludo': 'tras el saludo de una carta o de un correo van dos puntos, no coma (la coma es un calco del inglés)',
   'sin-coma-vocativo-saludo': 'falta la coma que separa el saludo de la persona a quien te diriges',
@@ -244,7 +244,7 @@ export const DOS_PUNTOS = [
   ps(1, 'Buenos días, profesor:\nNo puedo venir mañana.', ['Buenos días profesor:\nNo puedo venir mañana.', 'sin-coma-vocativo-saludo'], ['Buenos días, profesor,\nNo puedo venir mañana.', 'coma-tras-saludo']),
   ps(1, 'Querida Lucía:\nGracias por tu regalo.', ['Querida Lucía,\nGracias por tu regalo.', 'coma-tras-saludo'], ['Querida Lucía:\ngracias por tu regalo.', 'minuscula-tras-saludo']),
   ps(1, 'Hola, Pablo:\nMañana jugamos a las cinco.', ['Hola Pablo:\nMañana jugamos a las cinco.', 'sin-coma-vocativo-saludo'], ['Hola, Pablo:\nmañana jugamos a las cinco.', 'minuscula-tras-saludo']),
-  ps(1, 'Buenas tardes:\nQuería preguntarle una duda.', ['Buenas tardes,\nQuería preguntarle una duda.', 'coma-tras-saludo'], ['Buenas tardes:\nquería preguntarle una duda.', 'minuscula-tras-saludo']),
+  ps(1, 'Buenas tardes:\nQuería hacerle una pregunta.', ['Buenas tardes,\nQuería hacerle una pregunta.', 'coma-tras-saludo'], ['Buenas tardes:\nquería hacerle una pregunta.', 'minuscula-tras-saludo']),
   ps(1, 'Hola, Marcos:\nTe paso los apuntes.', ['Hola, Marcos,\nTe paso los apuntes.', 'coma-tras-saludo'], ['Hola Marcos:\nTe paso los apuntes.', 'sin-coma-vocativo-saludo']),
   ps(1, 'Estimada profesora:\nLe escribo por la tarea.', ['Estimada profesora,\nLe escribo por la tarea.', 'coma-tras-saludo'], ['Estimada profesora;\nLe escribo por la tarea.', 'punto-y-coma-tras-saludo']),
   ps(1, 'Querido Pablo:\nFeliz cumpleaños.', ['Querido Pablo,\nFeliz cumpleaños.', 'coma-tras-saludo'], ['Querido Pablo:\nfeliz cumpleaños.', 'minuscula-tras-saludo']),
@@ -488,15 +488,9 @@ export function ayudaElegir(item) {
 }
 
 /** La ayuda de «No lo sé» de las mayúsculas: qué palabras hay que tocar y por qué. */
-// Revisión 192: la regla del nombre común decía «va con minúscula aunque no sea la primera palabra», que es
-// al revés (va con minúscula PORQUE no empieza la frase); la tarjeta la dice bien y el feedback queda como
-// hallazgo. Y la respuesta nombra cada palabra como sale en pantalla (para saber cuál tocar) y como se
-// escribe bien, para que ninguna forma mal escrita quede sin su corrección al lado.
-const REGLAS_AYUDA_MAYUSCULAS = {
-  ...REGLAS_MAYUSCULAS,
-  'mayuscula-en-nombre-comun': c => `«${c}» es un nombre común y no empieza la frase: va con minúscula.`,
-};
-
+// Revisión 192: la respuesta nombra cada palabra como sale en pantalla (para saber cuál tocar) y como se
+// escribe bien, para que ninguna forma mal escrita quede sin su corrección al lado. (La regla del nombre común,
+// que la 192 corrigió solo aquí, está corregida en REGLAS_MAYUSCULAS desde el 24-12-2026: línea F de la mejora.)
 const enLista = palabras => (palabras.length > 1 ? `${palabras.slice(0, -1).join(', ')} y ${palabras.at(-1)}` : palabras[0]);
 
 export function ayudaMayusculas(item) {
@@ -504,7 +498,7 @@ export function ayudaMayusculas(item) {
   const puesta = item.texto.split(' ');
   const corregida = item.correcto.split(' ');
   const frase = corregida.map((p, i) => (buenas.includes(i) ? `<b>${esc(p)}</b>` : esc(p))).join(' ');
-  const motivos = buenas.map((i, k) => esc(REGLAS_AYUDA_MAYUSCULAS[item.tipos[k]](limpia(corregida[i])))).join(' ');
+  const motivos = buenas.map((i, k) => esc(REGLAS_MAYUSCULAS[item.tipos[k]](limpia(corregida[i])))).join(' ');
   const tocar = enLista(buenas.map(i => `«${esc(limpia(puesta[i]))}»`));
   const quedan = enLista(buenas.map(i => `<b>«${esc(limpia(corregida[i]))}»</b>`));
   return `Bien escrita: ${frase} ${motivos}<br>La respuesta es tocar ${tocar}, que se ${buenas.length > 1 ? 'escriben' : 'escribe'} ${quedan}.`;

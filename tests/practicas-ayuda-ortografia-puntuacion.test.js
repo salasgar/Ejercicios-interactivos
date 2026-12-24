@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { crearRng } from '../practicas/_comun/rng.js';
 import { CATALOGO } from '../practicas/_comun/catalogo.js';
 import { declaracionDe } from '../practicas/_comun/base.js';
-import { MAYUSCULAS, PUNTO_COMA, DOS_PUNTOS, BANCO_CORREOS, MOTIVOS, esAsuntoCuerpo, buenasMayusculas } from '../practicas/ortografia-puntuacion/logica.js';
+import { MAYUSCULAS, PUNTO_COMA, DOS_PUNTOS, BANCO_CORREOS, MOTIVOS, esAsuntoCuerpo, buenasMayusculas, explicacionMayusculas } from '../practicas/ortografia-puntuacion/logica.js';
 
 const N = 1000;
 const plano = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
@@ -79,4 +79,20 @@ test('ortografia-puntuacion, mayúsculas: la explicación nombra cada palabra qu
       assert.ok(item.opciones.some(o => (o.k ?? o) === buena || o.texto === buena || o === buena || o.k === it.donde), 'la buena es una opción');
     }
   });
+});
+
+// Línea F de la mejora (24-12-2026): el feedback de fallo decía cosas que no eran verdad en todos sus ítems.
+test('ortografia-puntuacion: los motivos del feedback valen para cada ítem en que salen', () => {
+  // La regla del nombre común, al revés (la 192 la corrigió solo en la tarjeta).
+  for (const it of MAYUSCULAS) assert.doesNotMatch(explicacionMayusculas(it, []), /aunque no sea la primera palabra/, it.texto);
+  // «falta-punto» decía «son dos frases» también en frases sueltas sin su punto final («Llegó tarde (como siempre)»).
+  const sueltas = PUNTO_COMA.flatMap(it => it.malas).filter(([texto, id]) => id === 'falta-punto' && !/[a-záéíóú] [A-ZÁÉÍÓÚ]/.test(texto));
+  assert.ok(sueltas.length > 0);
+  assert.doesNotMatch(MOTIVOS['falta-punto'], /dos frases/);
+  // «coma-y-mal-puesta» decía «no entre dos elementos de la lista» también de la coma puesta detrás de la «y».
+  const trasLaY = PUNTO_COMA.flatMap(it => it.malas).filter(([texto, id]) => id === 'coma-y-mal-puesta' && / y, /.test(texto));
+  assert.ok(trasLaY.length > 0);
+  assert.doesNotMatch(MOTIVOS['coma-y-mal-puesta'], /entre dos elementos/);
+  // «Preguntar una duda» no se dice: se pregunta algo o se plantea una duda.
+  for (const it of DOS_PUNTOS) assert.doesNotMatch([it.bien, ...it.malas.map(m => m[0])].join(' '), /preguntarle una duda/i, it.bien);
 });
