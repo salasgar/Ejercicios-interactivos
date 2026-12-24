@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { crearRng } from '../practicas/_comun/rng.js';
 import { CATALOGO } from '../practicas/_comun/catalogo.js';
 import { declaracionDe } from '../practicas/_comun/base.js';
-import { MAYUSCULAS, PUNTO_COMA, DOS_PUNTOS, BANCO_CORREOS, MOTIVOS, esAsuntoCuerpo, buenasMayusculas, explicacionMayusculas } from '../practicas/ortografia-puntuacion/logica.js';
+import { MAYUSCULAS, PUNTO_COMA, DOS_PUNTOS, BANCO_CORREOS, MOTIVOS, esAsuntoCuerpo, buenasMayusculas, explicacionMayusculas, explicacionElegir } from '../practicas/ortografia-puntuacion/logica.js';
 
 const N = 1000;
 const plano = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
@@ -95,4 +95,19 @@ test('ortografia-puntuacion: los motivos del feedback valen para cada ítem en q
   assert.doesNotMatch(MOTIVOS['coma-y-mal-puesta'], /entre dos elementos/);
   // «Preguntar una duda» no se dice: se pregunta algo o se plantea una duda.
   for (const it of DOS_PUNTOS) assert.doesNotMatch([it.bien, ...it.malas.map(m => m[0])].join(' '), /preguntarle una duda/i, it.bien);
+});
+
+// Línea F de la mejora (24-12-2026): el feedback de los ej. 2-4 no copia la mala con su punto en medio de la frase
+// ni repite el motivo; todas las malas tienen dos opciones malas (el texto de acierto lo da por hecho).
+test('ortografia-puntuacion: el feedback de «¿cuál está bien escrita?» sin la mala copiada ni motivos repetidos', () => {
+  for (const it of [...PUNTO_COMA, ...DOS_PUNTOS, ...BANCO_CORREOS.filter(i => !esAsuntoCuerpo(i))]) {
+    assert.equal(it.malas.length, 2, it.bien);
+    for (let k = 0; k <= 2; k++) {
+      const html = explicacionElegir(it, k);
+      assert.doesNotMatch(html, /<i>/, html);
+      const motivos = it.malas.map(([, id]) => MOTIVOS[id]);
+      if (k > 0) assert.ok(html.includes(MOTIVOS[it.malas[k - 1][1]]), html);
+      else for (const m of new Set(motivos)) assert.equal(html.split(m).length - 1, 1, html);
+    }
+  }
 });

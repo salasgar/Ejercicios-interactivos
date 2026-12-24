@@ -443,7 +443,12 @@ export const generarCorreos = generadorElegir(BANCO_CORREOS);
 
 // --- Explicaciones e idError de «¿cuál está bien escrita?» (k = 0 es la buena) --------
 
-/** La buena y, si eligió una mala, qué le falla a esa; si acertó, qué le falla a las otras. */
+/**
+ * La buena y, si eligió una mala, qué le falla a esa; si acertó, qué les falla a las otras. Línea F de la mejora
+ * (24-12-2026), como el hallazgo 4 de la 192 en ortografia-ampliacion: antes copiaba cada mala entera, con su
+ * punto final, y seguía en minúscula («En <i>Compré pan, leche, huevos, y fruta.</i> sobra la coma…»); y si las
+ * dos fallaban en lo mismo, el motivo salía dos veces.
+ */
 export function explicacionElegir(item, k) {
   if (esAsuntoCuerpo(item)) {
     return item.donde === 'asunto'
@@ -451,9 +456,9 @@ export function explicacionElegir(item, k) {
       : `«${esc(item.texto)}» es lo que le cuentas o le preguntas al profesor: va en el <b>cuerpo</b>. El asunto es un título corto.`;
   }
   const bien = `Bien escrita: <b>${html(item.bien)}</b>`;
-  const fallo = ([texto, id]) => `En <i>${html(texto)}</i> ${esc(MOTIVOS[id])}.`;
-  if (Number(k) > 0) return `${bien}<br>${fallo(item.malas[k - 1])}`;
-  return `${bien}<br>${item.malas.map(fallo).join(' ')}`;
+  if (Number(k) > 0) return `${bien}<br>En la que has elegido, ${esc(MOTIVOS[item.malas[k - 1][1]])}.`;
+  const [m1, m2] = item.malas.map(([, id]) => esc(MOTIVOS[id]));
+  return `${bien}<br>${m1 === m2 ? `En las otras dos, ${m1}.` : `En una de las otras, ${m1}; en la otra, ${m2}.`}`;
 }
 
 /** La ayuda de «No lo sé» de «¿cuál está bien escrita?»: la explicación y la respuesta, explícita al final. */
