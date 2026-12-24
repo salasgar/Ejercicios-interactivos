@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { crearRng } from '../practicas/_comun/rng.js';
 import { CATALOGO } from '../practicas/_comun/catalogo.js';
 import { declaracionDe } from '../practicas/_comun/base.js';
-import { HACHES, BV, GJ, OTRAS } from '../practicas/ortografia-letras/logica.js';
+import { HACHES, BV, GJ, OTRAS, explicacionHaches, explicacionLetras } from '../practicas/ortografia-letras/logica.js';
 
 const N = 1000;
 const plano = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
@@ -60,4 +60,11 @@ test('ortografia-letras: ninguna tarjeta repite las reglas que la revisión 192 
   const hayQue = HACHES.findIndex(it => it.buena === 'hay' && /_ que /.test(it.texto));
   assert.ok(hayQue >= 0);
   assert.match(practica.ejercicios[0].explicacion({ i: hayQue }, textos), /«hay que» quiere decir «es necesario»/);
+});
+
+// Línea F de la mejora (24-12-2026): la 192 las corrigió solo en la tarjeta; el feedback de fallo seguía con ellas.
+test('ortografia-letras: el feedback de fallo tampoco dice las reglas que la revisión 192 corrigió', () => {
+  const feedbacks = [...HACHES.map(explicacionHaches), ...[BV, GJ, OTRAS].flatMap(banco => banco.map(explicacionLetras))];
+  for (const html of feedbacks) for (const [mal, porque] of FALSAS) assert.doesNotMatch(html, mal, `${porque}: ${plano(html)}`);
+  assert.doesNotMatch(explicacionLetras(BV.find(it => it.palabra === 'obvio')), /«via»/, 'en una práctica de ortografía, «vía» con tilde');
 });

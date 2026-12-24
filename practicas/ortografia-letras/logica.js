@@ -53,8 +53,8 @@ export const REGLAS = {
   // b / v
   aba: { letra: 'b', patron: /(aba|abas|aban|ábamos)$/, texto: 'Los verbos en pasado acabados en <b>-aba, -abas, -aban, -ábamos</b> (el imperfecto de los verbos en -ar) se escriben con <b>b</b>: {p}.' },
   bu: { letra: 'b', patron: /^bu/, texto: 'Las palabras que empiezan por <b>bu-</b>, <b>bur-</b> o <b>bus-</b> se escriben con <b>b</b>: {p}.' },
-  mb: { letra: 'b', patron: /mb/, texto: 'Después de la <b>m</b> solo puede ir <b>b</b> (nunca «mv»): {p}.' },
-  'bl-br': { letra: 'b', patron: /b[lr]/, texto: 'Las sílabas <b>bl</b> y <b>br</b> se escriben con <b>b</b> (en español no existen «vl» ni «vr»): {p}.' },
+  mb: { letra: 'b', patron: /mb/, texto: 'Después de la <b>m</b> se escribe <b>b</b>, nunca v (no existe «mv»): {p}.' },
+  'bl-br': { letra: 'b', patron: /b[lr]/, texto: 'Delante de <b>l</b> y de <b>r</b> se escribe <b>b</b>, nunca v (en español no existen «vl» ni «vr»): {p}.' },
   nv: { letra: 'v', patron: /nv/, texto: 'Después de la <b>n</b> se escribe <b>v</b> (nunca «nb»): {p}.' },
   ir: { letra: 'v', patron: /^(voy|vas|vamos|vais|van)$/, texto: 'El presente del verbo <b>ir</b> (voy, vas, va, vamos, vais, van) se escribe con <b>v</b>: {p}.' },
   ver: { letra: 'v', patron: /^(veo|ves|vemos|veis)$/, texto: 'El presente del verbo <b>ver</b> (veo, ves, ve, vemos, veis, ven) se escribe con <b>v</b>: {p}.' },
@@ -68,7 +68,7 @@ export const REGLAS = {
   vice: { letra: 'v', patron: /^(vice|villa)/, texto: 'Las palabras que empiezan por <b>vice-</b> («en lugar de») o <b>villa-</b> se escriben con <b>v</b>: {p}.' },
   adv: { letra: 'v', patron: /^adv/, texto: 'Las palabras que empiezan por <b>adv-</b> se escriben con <b>v</b>: {p}.' },
   ev: { letra: 'v', patron: /^ev[aeio]/, texto: 'Las palabras que empiezan por <b>eva-, eve-, evi-, evo-</b> se escriben con <b>v</b>: {p}. (Excepciones: ebanista y ebanistería.)' },
-  bien: { letra: 'b', patron: /^(bien|ben)/, texto: 'Las palabras con <b>bien-</b> o <b>bene-</b> (del latín «bien») se escriben con <b>b</b>: {p}.' },
+  bien: { letra: 'b', patron: /^(bien|ben)/, texto: 'Las palabras que empiezan por <b>bien-</b> o <b>bene-</b> (que quieren decir «bien») se escriben con <b>b</b>: {p}.' },
   bi: { letra: 'b', patron: /^bi/, texto: 'El prefijo <b>bi-</b> o <b>bis-</b> («dos») se escribe con <b>b</b>: {p}.' },
   sub: { letra: 'b', patron: /^sub/, texto: 'El prefijo <b>sub-</b> («debajo») se escribe con <b>b</b>: {p}.' },
   buir: { letra: 'b', patron: /buir$/, texto: 'Los verbos acabados en <b>-buir</b> se escriben con <b>b</b>: {p}.' },
@@ -78,7 +78,7 @@ export const REGLAS = {
   aje: { letra: 'j', patron: /(aje|eje)$/, texto: 'Las palabras acabadas en <b>-aje</b> y <b>-eje</b> se escriben con <b>j</b>: {p}.' },
   jero: { letra: 'j', patron: /j(ero|era|ería)$/, texto: 'Las palabras acabadas en <b>-jero, -jera, -jería</b> se escriben con <b>j</b>: {p}.' },
   gen: { letra: 'g', patron: /gen$/, texto: 'Las palabras acabadas en <b>-gen</b> se escriben con <b>g</b>: {p}.' },
-  'gue-gui': { letra: 'g', patron: /gu[ei]/, texto: 'El sonido de «guerra» y «guitarra» se escribe <b>gue, gui</b>; la u no suena. Con j sería otro sonido: {p}.' },
+  'gue-gui': { letra: 'g', patron: /gu[ei]/, texto: 'El sonido de «guerra» y «guitarra» se escribe <b>gue, gui</b>, y la u no suena; con j sonaría como en «jefe» o «jirafa»: {p}.' },
   ej: { letra: 'j', patron: /^ej/, texto: 'Las palabras que empiezan por <b>ej-</b> se escriben con <b>j</b>: {p}.' },
   geo: { letra: 'g', patron: /^geo/, texto: 'Las palabras con <b>geo-</b> («tierra») se escriben con <b>g</b>: {p}.' },
   'ger-gir': { letra: 'g', patron: /(ger|gir)$/, texto: 'Los verbos acabados en <b>-ger</b> y <b>-gir</b> se escriben con <b>g</b>: {p}. (Excepciones: tejer y crujir.)' },
@@ -99,9 +99,9 @@ export const REGLAS = {
   ll: { letra: 'll', patron: /ll/, texto: 'Se escribe con <b>ll</b>: {p}. Ayuda pensar en una palabra de su familia: «{n}».' },
   y: { letra: 'y', patron: /y/, texto: 'Se escribe con <b>y</b>: {p}. Ayuda pensar en una palabra de su familia: «{n}».' },
   'y-corta': { letra: 'y', patron: /^y[oa]$/, texto: 'Las palabras cortas «yo» y «ya» se escriben con <b>y</b>: no existen «llo» ni «lla». Es uno de los fallos más frecuentes en los correos.' },
-  'y-final': { letra: 'y', patron: /y(es)?$/, texto: 'Detrás de otra vocal, el sonido «i» del final de palabra se escribe <b>y</b> ({n}): {p}.' },
+  'y-final': { letra: 'y', patron: /y(es)?$/, texto: 'Al final de la palabra, el sonido «i» átono (sin la fuerza de la voz) detrás de otra vocal se escribe <b>y</b> ({n}): {p}.' },
   'm-pb': { letra: 'm', patron: /m[pb]/, texto: 'Antes de <b>p</b> y de <b>b</b> se escribe siempre <b>m</b> (nunca «np» ni «nb»): {p}.' },
-  'n-otras': { letra: 'n', patron: /n[ctsdv]/, texto: 'Delante de las demás consonantes (c, t, s, d, v…) se escribe <b>n</b>: {p}.' },
+  'n-otras': { letra: 'n', patron: /n[ctsdv]/, texto: 'Delante de <b>c, d, s, t</b> y <b>v</b> se escribe <b>n</b>, nunca m: {p}.' },
   rr: { letra: 'rr', patron: /[aeiouáéíóú]rr[aeiouáéíóú]/, texto: 'Entre dos vocales, el sonido fuerte de la r se escribe <b>rr</b>: {p}.' },
   'r-suave': { letra: 'r', patron: /[aeiou]r[aeiou]/, texto: 'Entre dos vocales, una sola <b>r</b> suena suave: {p}. Con <b>rr</b> sonaría fuerte, y sería otra palabra.' },
   'r-inicial': { letra: 'r', patron: /^r[aeiou]/, texto: 'Al principio de la palabra el sonido fuerte se escribe con una sola <b>r</b>: {p}.' },
@@ -226,23 +226,21 @@ const EXPLICA_H = {
   'abría': f => `Va <b>abría</b>, del verbo <b>abrir</b> (la puerta se abría): «${f}». Abrir no lleva h. «Habría» es del verbo haber y va con un participio.`,
 };
 
-/** La explicación del ítem 1 (HTML): la regla aplicada a esa frase, con la palabra buena en `<b>`. */
+/**
+ * La explicación del ítem 1 (HTML): la regla aplicada a esa frase, con la palabra buena en `<b>`.
+ * Revisión 192: en «hay que madrugar» no «existe algo»: «hay que» es «es necesario».
+ */
 export function explicacionHaches(item) {
   const rellena = rellenarHaches(item, `<b>${item.buena}</b>`).replace(/\.$/, '');
+  if (item.buena === 'hay' && /_ que /.test(item.texto)) {
+    return `Va <b>hay</b>, del verbo <b>haber</b> («hay que» quiere decir «es necesario»): «${rellena}». Se puede cambiar por «había». «Ahí» sería un lugar y «ay», un quejido.`;
+  }
   return EXPLICA_H[item.buena](rellena);
 }
 
-/**
- * La ayuda de «No lo sé» del ejercicio 1: la explicación del ítem y la respuesta, explícita al final.
- * Revisión 192: en «hay que madrugar» no «existe algo»: «hay que» es «es necesario». La tarjeta lo
- * dice así; el feedback (EXPLICA_H.hay) sigue con «algo existe» (hallazgo de la 192).
- */
+/** La ayuda de «No lo sé» del ejercicio 1: la explicación del ítem y la respuesta, explícita al final. */
 export function ayudaHaches(item) {
-  const hayQue = item.buena === 'hay' && /_ que /.test(item.texto);
-  const explicacion = hayQue
-    ? `Va <b>hay</b>, del verbo <b>haber</b> («hay que» quiere decir «es necesario»): «${rellenarHaches(item, '<b>hay</b>').replace(/\.$/, '')}». Se puede cambiar por «había». «Ahí» sería un lugar y «ay», un quejido.`
-    : explicacionHaches(item);
-  return `${explicacion} La respuesta es <b>${item.buena}</b>.`;
+  return `${explicacionHaches(item)} La respuesta es <b>${item.buena}</b>.`;
 }
 
 /** `idError` del ejercicio 1: lo que puso el alumno en vez de lo bueno («ahi-por-hay»). */
@@ -296,12 +294,12 @@ const LINEAS_BV = [
   '2|bl-br|ha_lar|b', '2|bl-br|a_rir|b',
   // Nivel 3: excepciones
   '3|exc-bv|ára_e|b||| «Árabe» acaba en -abe y lleva <b>b</b>: es una excepción a los adjetivos en -ave, -avo, que llevan v.',
-  '3|exc-bv|síla_a|b||| «Sílaba» acaba en -aba y lleva <b>b</b>, como los verbos en -aba; en cambio «cantaba» es de un verbo.',
+  '3|exc-bv|síla_a|b|||«Sílaba» no es un verbo, así que la regla de -aba (cantaba, jugaba) no le sirve: lleva <b>b</b> y hay que aprenderla.',
   '3|exc-bv|her_ir|v||| «Hervir» acaba en -vir y lleva <b>v</b>: es una excepción a los verbos en -bir (como servir y vivir).',
   '3|exc-bv|ser_ir|v||| «Servir» acaba en -vir y lleva <b>v</b>: es una excepción a los verbos en -bir (como hervir y vivir).',
   '3|exc-bv|mo_ilidad|v||| «Movilidad» viene de «móvil» y lleva <b>v</b>: es una excepción a las palabras en -bilidad.',
   '3|exc-bv|ci_ilidad|v||| «Civilidad» viene de «civil» y lleva <b>v</b>: es una excepción a las palabras en -bilidad.',
-  '3|exc-bv|ob_io|v||| «Obvio» lleva <b>bv</b>: la b del prefijo ob- y la v de «via» («camino»); no es «obio».',
+  '3|exc-bv|ob_io|v||| «Obvio» lleva <b>bv</b>: la b del prefijo ob- y la v de «vía» («camino»); no es «obio».',
   // Nivel 3: homófonos, en frase
   '3|homofono-bv|tu_o|b||El agua sale por el {} de la fuente.',
   '3|homofono-bv|tu_o|v||Mi hermano {} fiebre toda la noche.',
@@ -358,7 +356,7 @@ const LINEAS_GJ = [
   '3|exc-gj|te_er|j||| «Tejer» lleva <b>j</b>: es una excepción a los verbos en -ger (coger, proteger), que llevan g.',
   '3|exc-gj|cru_ir|j||| «Crujir» lleva <b>j</b>: es una excepción a los verbos en -gir (elegir, dirigir), que llevan g.',
   '3|exc-gj|li_ero|g||| «Ligero» lleva <b>g</b>: las palabras en -jero llevan j (relojero, extranjero), pero esta es una excepción.',
-  '3|exc-gj|in_eniero|g||| «Ingeniero» lleva <b>g</b> (viene de «ingenio»): las palabras en -jero llevan j, pero esta es una excepción.',
+  '3|exc-gj|in_eniero|g|||«Ingeniero» lleva <b>g</b> porque viene de «ingenio», que también la lleva. No acaba en -jero: acaba en -niero.',
   '3|memoria-j|_efe|j', '3|memoria-j|_ersey|j', '3|memoria-j|_irafa|j', '3|memoria-j|_inete|j',
   '3|memoria-j|beren_ena|j', '3|memoria-j|_engibre|j', '3|memoria-j|a_eno|j', '3|memoria-j|mu_er|j',
   '3|memoria-j|ob_eto|j', '3|memoria-j|su_eto|j', '3|memoria-j|tar_eta|j',
@@ -439,40 +437,14 @@ export function explicacionLetras(item) {
   return base;
 }
 
-/**
- * Revisión 192: reglas de REGLAS que, dichas tal cual, no son verdad siempre. La tarjeta de «No lo sé»
- * las dice bien; el feedback de fallo sigue con el texto de REGLAS (hallazgo de la 192).
- *   - mb: «después de la m solo puede ir b» es falso (campo, himno): es «b y no v».
- *   - bl-br: bl y br no son sílabas.
- *   - n-otras: «delante de las demás consonantes, n» es falso delante de n (himno, alumno, gimnasio).
- *   - y-final: «detrás de otra vocal, la i final es y» es falso en leí, oí, caí, fui (i tónica); muy sí lleva y.
- *   - bien: el latín es «bene», no «bien».
- *   - gue-gui: «con j sería otro sonido: hoguera» no decía qué sonido.
- */
-export const AYUDA_REGLAS = {
-  mb: 'Después de la <b>m</b> se escribe <b>b</b>, nunca v (no existe «mv»): {p}.',
-  'bl-br': 'Delante de <b>l</b> y de <b>r</b> se escribe <b>b</b>, nunca v (en español no existen «vl» ni «vr»): {p}.',
-  'n-otras': 'Delante de <b>c, d, s, t</b> y <b>v</b> se escribe <b>n</b>, nunca m: {p}.',
-  'y-final': 'Al final de la palabra, el sonido «i» átono (sin la fuerza de la voz) detrás de otra vocal se escribe <b>y</b> ({n}): {p}.',
-  'gue-gui': 'El sonido de «guerra» y «guitarra» se escribe <b>gue, gui</b>, y la u no suena; con j sonaría como en «jefe» o «jirafa»: {p}.',
-  bien: 'Las palabras que empiezan por <b>bien-</b> o <b>bene-</b> (que quieren decir «bien») se escriben con <b>b</b>: {p}.',
-};
-
-/**
- * Revisión 192: dos notas de excepción que enseñaban mal. «Sílaba» no lleva b «como los verbos en -aba»
- * (lava, octava y esclava acaban igual y llevan v); «ingeniero» no es una palabra en -jero.
- */
-export const AYUDA_NOTAS = {
-  'sílaba': '«Sílaba» no es un verbo, así que la regla de -aba (cantaba, jugaba) no le sirve: lleva <b>b</b> y hay que aprenderla.',
-  ingeniero: '«Ingeniero» lleva <b>g</b> porque viene de «ingenio», que también la lleva. No acaba en -jero: acaba en -niero.',
-};
+// Revisión 192: las reglas mb, bl-br, n-otras, y-final, bien y gue-gui y las notas de «sílaba» e «ingeniero»
+// no eran verdad siempre (campo, himno, fui; lava y octava; ingeniero no acaba en -jero). La 192 las corrigió
+// solo en la tarjeta del «No lo sé»; desde el 24-12-2026 (línea F de la mejora) están corregidas en el banco,
+// así que el feedback de fallo y la tarjeta dicen lo mismo.
 
 /** La ayuda de «No lo sé» de los ejercicios 2-4: la explicación del ítem y la respuesta, explícita al final. */
 export function ayudaLetras(item) {
-  const regla = AYUDA_REGLAS[item.regla];
-  const explicacion = AYUDA_NOTAS[item.palabra]
-    ?? (regla ? regla.replaceAll('{p}', `<b>${item.palabra}</b>`).replaceAll('{n}', item.nota ?? '') : explicacionLetras(item));
-  return `${explicacion} La respuesta es <b>${item.buena}</b>: <b>${item.palabra}</b>.`;
+  return `${explicacionLetras(item)} La respuesta es <b>${item.buena}</b>: <b>${item.palabra}</b>.`;
 }
 
 /**
