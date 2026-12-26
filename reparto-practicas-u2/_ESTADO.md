@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-26T20:08Z por s-20261226T200806-9434c669 (alta de 287 a 293): **solo se añaden sus filas**, no regeneración completa.
+
 Actualizado 2026-12-26T01:52:39Z por s-20261226T014747-5634a255 al cerrar la 268 reabierta (reserva de la hoja 6 y el examen 6 y introducción 7 × 3; commit 95f003a4; npm test 3474/3474; sin publicar): solo esta línea, sin regenerar la tabla.
 
 Actualizado 2026-12-23T22:25Z por s-20261223T220326-e3cb1407 al cerrar la 276 (LISTA sin publicar: cuenta-ejes REABIERTA, con la reserva calculada y probada; lo re-cerrado de los paquetes 1-5, sin publicador; docs 63591d33 y 7b2f68ef; npm test 3465/3465): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -422,6 +424,13 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 284 | Revisar los ejercicios de la unidad 6 (línea F de la mejora, repartida) | tareas/tarea-284-revision-app-u6.md | ninguna | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/284-revision-app-u6/ | LISTA | terminada 20:50Z (23-dic) · commit 4ce4fc9 |
 | 285 | Revisar los ejercicios de la unidad 7 (línea F de la mejora, repartida) | tareas/tarea-285-revision-app-u7.md | ninguna | 120 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/285-revision-app-u7/ | LISTA | terminada 20:50Z (23-dic) · commit 7d81d31 |
 | 286 | Revisar los ejercicios de la unidad 8 (línea F de la mejora, repartida) | tareas/tarea-286-revision-app-u8.md | ninguna | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/286-revision-app-u8/ | LISTA | terminada 22:06Z (23-dic) · commit 4018c59 |
+| 287 | Arreglos en la base común de la app | tareas/tarea-287-arreglos-de-la-base-comun.md | sin cambios git: practicas/_comun/* | 90 min | ALTO | — | salidas/287-arreglos-de-la-base-comun/ | BLOQUEADA (prioridad media) | |
+| 288 | «Sum» solo para las sumas, en las quince prácticas en inglés | tareas/tarea-288-sum-por-calculation.md | 287 | 60 min | ALTO | — | salidas/288-sum-por-calculation/ | BLOQUEADA (prioridad baja) | |
+| 289 | El porqué de los «Léelo en inglés», igual en toda la familia | tareas/tarea-289-porque-de-los-leelo.md | 288 | 60 min | ALTO | — | salidas/289-porque-de-los-leelo/ | BLOQUEADA (prioridad baja) | |
+| 290 | Cambios de diseño aprobados en doce ejercicios | tareas/tarea-290-cambios-de-diseno-aprobados.md | 289 | 150 min | ALTO | — | salidas/290-cambios-de-diseno-aprobados/ | BLOQUEADA (prioridad media) | |
+| 291 | Tres ejercicios nuevos de la U6: cuántas soluciones, cerillas y dos clases de cosas | tareas/tarea-291-ejercicios-nuevos-u6.md | ninguna | 150 min | ALTO | — | salidas/291-ejercicios-nuevos-u6/ | PENDIENTE (prioridad alta) | |
+| 292 | Dos ítems nuevos de la U7: el reparto al revés y el total desde el complementario | tareas/tarea-292-items-nuevos-u7.md | 290 | 90 min | ALTO | — | salidas/292-items-nuevos-u7/ | BLOQUEADA (prioridad media) | |
+| 293 | Dos ejercicios nuevos de la U8: ¿se puede construir el triángulo?, y ¿llega?, ¿cabe? | tareas/tarea-293-ejercicios-nuevos-u8.md | 277, 287 | 120 min | ALTO | — | salidas/293-ejercicios-nuevos-u8/ | BLOQUEADA (prioridad baja) | |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
