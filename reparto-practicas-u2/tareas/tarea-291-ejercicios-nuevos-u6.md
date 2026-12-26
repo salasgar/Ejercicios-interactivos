@@ -35,3 +35,11 @@ nunca `--autostash`); foto del momento. Si paras: `hechos/fallos/291--<sid>.md` 
 
 ## Prohibido
 Nombres de alumnos en ningún sitio: el repositorio es público. `git add .`, `-A`, `commit -a`, `stash`, `--autostash`, `reset --hard`. Cambiar `disponible`.
+
+## Trampas conocidas
+- (s-20261226T230718-3c9e6a42) Un ejercicio nuevo obliga a tocar fuera de las tres carpetas: `nEjercicios` en `_comun/catalogo.js` (y el total de la U6 en `practicas-comun.test.js`) y, si cubre destrezas, `_comun/registro.js` a la vez que el §7 de `docs/practicas-unidad6.md` (el test los compara).
+- En zsh, `git commit -- $F` con una variable de texto no se parte en rutas: usar una lista, `F=(a b c)`.
+- El servidor local de los clics tarda en arrancar: la primera página falla con `ERR_CONNECTION_RESET` si no se espera.
+
+## Duración real
+≈ 30 min de reloj (abierto 23:07Z, cerrada 23:36Z del 26-12), con el contexto ya leído; estimada 150 min.

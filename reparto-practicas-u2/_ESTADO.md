@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-26T23:36Z por s-20261226T230718-3c9e6a42 al cerrar la 291 (LISTA: cuatro ejercicios nuevos de la U6, commit a3bbb4e1; npm test 3761/3761): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-26T23:08Z por s-20261226T230718-3c9e6a42 al reclamar la 291 (tres ejercicios nuevos de la U6): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-26T20:08Z por s-20261226T200806-9434c669 (alta de 287 a 293): **solo se añaden sus filas**, no regeneración completa.
@@ -33,8 +35,6 @@ Actualizado 2026-12-23T20:50Z por s-20261223T194257-825eaf80 al cerrar la 284 (L
 Actualizado 2026-12-23T20:03Z por s-20261223T200318-1053043e al reclamar la 285 (revisión de la app, U7): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-23T19:43Z por s-20261223T194257-825eaf80 al reclamar la 284 (revisión de la app, U6): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-23T18:43Z por s-20261223T184212-a838d26f (alta de 284, 285 y 286): **solo se añaden sus tres filas**, no regeneración completa.
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -424,7 +424,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 288 | «Sum» solo para las sumas, en las quince prácticas en inglés | tareas/tarea-288-sum-por-calculation.md | 287 | 60 min | ALTO | — | salidas/288-sum-por-calculation/ | BLOQUEADA (prioridad baja) | |
 | 289 | El porqué de los «Léelo en inglés», igual en toda la familia | tareas/tarea-289-porque-de-los-leelo.md | 288 | 60 min | ALTO | — | salidas/289-porque-de-los-leelo/ | BLOQUEADA (prioridad baja) | |
 | 290 | Cambios de diseño aprobados en doce ejercicios | tareas/tarea-290-cambios-de-diseno-aprobados.md | 289 | 150 min | ALTO | — | salidas/290-cambios-de-diseno-aprobados/ | BLOQUEADA (prioridad media) | |
-| 291 | Tres ejercicios nuevos de la U6: cuántas soluciones, cerillas y dos clases de cosas | tareas/tarea-291-ejercicios-nuevos-u6.md | ninguna | 150 min | ALTO | — | salidas/291-ejercicios-nuevos-u6/ | EN CURSO (prioridad alta) | s-20261226T230718-3c9e6a42 · caduca 04:07:18Z (27-dic) |
+| 291 | Tres ejercicios nuevos de la U6: cuántas soluciones, cerillas y dos clases de cosas | tareas/tarea-291-ejercicios-nuevos-u6.md | ninguna | 150 min | ALTO | — | salidas/291-ejercicios-nuevos-u6/ | LISTA | terminada 23:36Z (26-dic) · commit a3bbb4e |
 | 292 | Dos ítems nuevos de la U7: el reparto al revés y el total desde el complementario | tareas/tarea-292-items-nuevos-u7.md | 290 | 90 min | ALTO | — | salidas/292-items-nuevos-u7/ | BLOQUEADA (prioridad media) | |
 | 293 | Dos ejercicios nuevos de la U8: ¿se puede construir el triángulo?, y ¿llega?, ¿cabe? | tareas/tarea-293-ejercicios-nuevos-u8.md | 277, 287 | 120 min | ALTO | — | salidas/293-ejercicios-nuevos-u8/ | BLOQUEADA (prioridad baja) | |
 | 294 | Cuatro arreglos sueltos de la revisión: `semaforo`, `jerarquia-enteros` y `razones` | tareas/tarea-294-arreglos-sueltos-revision.md | 288 | 90 min | ALTO | — | salidas/294-arreglos-sueltos-revision/ | BLOQUEADA (prioridad media) | |
@@ -432,7 +432,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-26 23:08Z**: BLOQUEADA 1 (277) · EN CURSO 1 (291) · LISTA 285 · PENDIENTE 7 (287, 288, 289, 290, 292, 293, 294).
+**Foto a 2026-12-26 23:36Z**: BLOQUEADA 1 (277) · LISTA 286 · PENDIENTE 7 (287, 288, 289, 290, 292, 293, 294).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -466,12 +466,13 @@ Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las ficha
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (540), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (541), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 291 · 2026-12-26 23:36 · s-20261226T230718-3c9e6a42 · a3bbb4e1 (código, tests, catálogo, registro, docs… · — · abierto 23:07:18Z, terminada 2026-12-26T23:36:10Z…
 LISTA · tarea 268 · 2026-12-26 01:52 · s-20261226T014747-5634a255 · 95f003a4 · practicas/cuenta-ejes/{reserva.js,textos.js}, tests/practicas-cuenta-ejes.test.… · ~12 min
 LISTA · tarea 276 · 2026-12-23 22:24 · s-20261223T220326-e3cb1407 · 63591d33 (docs/practicas-unidad8.md) · docs/practicas-unidad8.md | 51 +++++++++++++++++++++++++++++++---------------- · 21 min (estimada 1 h 15 min)
 LISTA · tarea 286 · 2026-12-23 22:06 · s-20261223T213302-d07bc6cb · 4018c599 (clasifica-angulo), 14cbb550, e970d841 y… · — · abierto 21:33:02Z, terminada 22:06 (≈ 37 min; est…
