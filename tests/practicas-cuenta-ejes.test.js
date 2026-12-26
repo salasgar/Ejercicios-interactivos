@@ -123,8 +123,12 @@ test('cuenta-ejes · variedad: ningún ítem en más del 10 % por clave', () => 
 });
 
 test('cuenta-ejes · casos reservados: hoja y examen no salen nunca (con listas de prueba)', () => {
-  assert.equal(CASOS_HOJA.length, 0);
-  assert.equal(HUELLAS_EXAMEN.size, 0);
+  assert.equal(CASOS_HOJA.length, 3);
+  assert.equal(HUELLAS_EXAMEN.size, 25);
+  for (const [def, ej, s] of [[ej1, 1, 20], [ej2, 2, 21], [ej3, 3, 22]]) {
+    const caso = ej === 1 ? L.casoUno : ej === 2 ? L.casoDos : L.casoTres;
+    assert.ok(items(def, s).every(it => !L.esReservado(ej, caso(it))), `ej. ${ej}`);
+  }
   const its = items(ej1, 13);
   const caso = L.casoUno(its.find(i => i.fig.tipo === 'letra'));
   CASOS_HOJA.push([1, caso]);

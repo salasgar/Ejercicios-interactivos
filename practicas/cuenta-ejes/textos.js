@@ -215,9 +215,9 @@ export function feedbackTres(it, marcadas, idioma) {
 
 // ─── Introducciones ────────────────────────────────────────────────────────────
 
-const rect = verticesDe('rectangulo', { base: 6, altura: 3 });
+const rect = verticesDe('rectangulo', { base: 7, altura: 3 });
 const EJEMPLO1 = idioma => figuraEjes({ vertices: rect, marcas: true, ejes: true, idioma }).svg;
-const EJEMPLO2 = idioma => figuraEjes({ vertices: rect, marcas: true, idioma, recta: { punto: [3, 1.5], direccion: [0, 1] } }).svg;
+const EJEMPLO2 = idioma => figuraEjes({ vertices: rect, marcas: true, idioma, recta: { punto: [3.5, 1.5], direccion: [0, 1] } }).svg;
 const EJEMPLO3 = idioma => letra({ le: 'A', ejes: true, idioma }).svg;
 export const INTRO = {
   uno: {
