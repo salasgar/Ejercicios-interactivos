@@ -190,6 +190,10 @@ export const CATALOGO = [
   { id: 113, slug: 'cuenta-ejes', ruta: 'cuenta-ejes/', unidad: 8, nombre: { es: 'Cuenta los ejes', en: 'Count the lines of symmetry' }, nEjercicios: 3, disponible: false },
   { id: 114, slug: 'errores8', ruta: 'errores8/', unidad: 8, nombre: { es: 'Caza el error', en: 'Spot the mistake' }, nEjercicios: 4, ocultos: [1, 2, 3], disponible: false },
   { id: 115, slug: 'leelo8', ruta: 'leelo8/', unidad: 8, nombre: { es: 'Léelo en inglés', en: 'Say it in English' }, nEjercicios: 4, disponible: false },
+  // Repaso de todo (2026-12-26, pedida por Juan Luis): el ejercicio n, para después del examen final de la unidad n,
+  // repasa las unidades 1 a n con el mismo peso. No es de ninguna unidad: sección propia de la portada, y `transversal`
+  // para que en una tarea semanal no salga como «repaso U1».
+  { id: 116, slug: 'repaso', ruta: 'repaso/', unidad: 1, transversal: true, seccion: 'repaso', nombre: { es: 'Repaso de todo', en: 'Review of everything' }, nEjercicios: 8, disponible: true },
   // La plantilla es el ejemplo del contrato: funciona, pero no sale en la portada.
   { id: 31, slug: 'plantilla', ruta: 'plantilla/', unidad: null, nombre: { es: 'Práctica de plantilla', en: 'Template practice' }, nEjercicios: 2, disponible: true },
 ];
@@ -221,6 +225,7 @@ export const UNIDADES = [
  * recordar si el alumno la dejó abierta); el título, «Ortografía y gramática» desde el 2026-12-01.
  */
 export const SECCIONES = [
+  { id: 'repaso', titulo: { es: 'Repaso de todo', en: 'Review of everything' } },
   { id: 'ortografia', titulo: { es: 'Ortografía y gramática', en: 'Spanish spelling and grammar' } },
 ];
 

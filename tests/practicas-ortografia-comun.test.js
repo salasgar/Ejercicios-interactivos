@@ -222,15 +222,16 @@ test('ortografía común: las diez prácticas de la sección, y cada esqueleto d
 test('portada: la ortografía sale en su sección, con lo publicado en el orden del catálogo, y no en la de la U3', async () => {
   const { seccionesPropias, seccionesPorUnidad } = await import('../practicas/vista-tareas.js');
   const { seccionSaleAbierta } = await import('../practicas/portada.js');
-  const propias = seccionesPropias();
-  assert.deepEqual(propias.map(s => s.seccion.id), ['ortografia']);
+  const laSuya = lista => lista.filter(s => s.seccion.id === 'ortografia');   // la otra sección propia, «Repaso de todo», va aparte
+  const propias = laSuya(seccionesPropias());
+  assert.equal(propias.length, 1);
   assert.deepEqual(propias[0].seccion.titulo, { es: 'Ortografía y gramática', en: 'Spanish spelling and grammar' });
   const publicadas = CATALOGO.filter(p => p.seccion === 'ortografia' && p.disponible).map(p => p.slug);
   assert.deepEqual(propias[0].practicas.map(p => p.slug), publicadas);
   assert.equal(publicadas[0], 'ortografia', 'la 45, la primera');
   // Al publicar un bloque, sale detrás de la 45; sin nada publicado, la sección no sale.
   const conTildes = CATALOGO.map(p => (p.slug === 'ortografia-tildes' ? { ...p, disponible: true } : p));
-  assert.deepEqual(seccionesPropias({ catalogo: conTildes })[0].practicas.map(p => p.slug).slice(0, 2), ['ortografia', 'ortografia-tildes']);
+  assert.deepEqual(laSuya(seccionesPropias({ catalogo: conTildes }))[0].practicas.map(p => p.slug).slice(0, 2), ['ortografia', 'ortografia-tildes']);
   assert.deepEqual(seccionesPropias({ catalogo: CATALOGO.map(p => (p.seccion ? { ...p, disponible: false } : p)) }), []);
   // En la U3 (desde el 16-11) ya no sale ninguna práctica con sección.
   for (const s of seccionesPorUnidad('2026-11-20', { tareas: [] })) {

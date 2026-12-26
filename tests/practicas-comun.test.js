@@ -78,6 +78,7 @@ test('catálogo: los ids y los slugs fijados por el reparto, sin repetir', () =>
     [103, 'clasifica-angulo', 3], [104, 'angulo-que-falta', 4], [105, 'unidades-superficie', 4], [106, 'perimetro-o-area', 3],
     [107, 'hipotenusa-o-cateto', 3], [108, 'pitagoras-figura', 4], [109, 'nombra-poligono', 3], [110, 'nombre-mas-preciso', 4],
     [111, 'elementos-circunferencia', 3], [112, 'que-movimiento', 3], [113, 'cuenta-ejes', 3], [114, 'errores8', 4], [115, 'leelo8', 4],
+    [116, 'repaso', 8],   // repaso de todo: el ejercicio n, tras el examen final de la unidad n
     [31, 'plantilla', 2],
   ]);
   const u3 = CATALOGO.filter(p => p.id >= 33 && p.id <= 44);
