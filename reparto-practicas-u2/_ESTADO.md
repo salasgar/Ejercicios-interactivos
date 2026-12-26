@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-26T01:52:39Z por s-20261226T014747-5634a255 al cerrar la 268 reabierta (reserva de la hoja 6 y el examen 6 y introducción 7 × 3; commit 95f003a4; npm test 3474/3474; sin publicar): solo esta línea, sin regenerar la tabla.
+
 Actualizado 2026-12-23T22:25Z por s-20261223T220326-e3cb1407 al cerrar la 276 (LISTA sin publicar: cuenta-ejes REABIERTA, con la reserva calculada y probada; lo re-cerrado de los paquetes 1-5, sin publicador; docs 63591d33 y 7b2f68ef; npm test 3465/3465): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-23T22:06Z por s-20261223T213302-d07bc6cb al cerrar la 286 (revisión de la app, U8: 8 prácticas arregladas en 11 commits, 2 revisadas, errores8 anotada; npm test 3465/3465): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
