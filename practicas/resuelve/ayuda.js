@@ -6,6 +6,7 @@ import { aTexto as textoFraccion, fraccion, htmlFraccion } from '../_comun/fracc
 import { TX } from './textos.js';
 import {
   ecDe, ecuacionAC, ecuacionSolucion, solDe, nombreDe, movimientos, lineasPrevias, lineasDeResolucion, solucionDe, huecoMalo,
+  claseDe, errorCuantas,
 } from './logica.js';
 
 export const cuenta = html => `<span class="cuenta">${html}</span>`;
@@ -169,4 +170,45 @@ export function feedback3(item, valor, error, textos) {
     'otra-respuesta': () => '',
   }[error]();
   return `${extra} ${res} ${comp}`.trim();
+}
+
+// ─── Ejercicio 5: ¿cuántas soluciones? (tarea 291) ─────────────────────────────────────────────
+
+/** La resolución hasta «A · x = C» (y «x = s» si hay una solución), sin repetir la última línea. */
+export const resolucionCuantas = ec => [ec, ...ec.pasos().filter(p => p.tipo !== 'infinitas' && p.tipo !== 'sin-solucion').map(p => p.ecuacion)]
+  .map(e => cuenta(htmlEc(e))).join(' → ');
+
+/** Lo que queda y lo que quiere decir, con los números del ítem; con una solución, también la comprobación. */
+export function conclusionCuantas(item, { tt }, { raya = false } = {}) {
+  const comprobar = raya ? comprobacionConRaya : comprobacion;
+  const ec = ecDe(item);
+  const { A, C } = ec.forma();
+  const l = htmlEc(ecuacionAC(A, C));
+  const x = TX.ej5.conclusion[item.tipo];
+  if (item.tipo === 'ninguna') return tt(x)(l, textoFraccion(C));
+  if (item.tipo === 'infinitas') return `${tt(x)(l)} ${comprobar(ec, fraccion(1), tt)}. ${comprobar(ec, fraccion(2), tt)}.`;
+  const s = solucionDe(ec);
+  return `${tt(x)(l, htmlSol(s))} ${comprobar(ec, s, tt)}.`;
+}
+
+const segundaPersona = { es: t => t.replace(/^Ha /, 'Has '), en: t => `You ${t.charAt(0).toLowerCase()}${t.slice(1)}` };
+
+/** El feedback al elegir `elegida` ('una', 'ninguna' o 'infinitas'). */
+export function feedback5(item, elegida, textos) {
+  const { tt, idioma } = textos;
+  const error = errorCuantas(item.tipo, elegida);
+  const res = `${tt(TX.ej5.resolucion)} ${resolucionCuantas(ecDe(item))}.`;
+  const cierre = conclusionCuantas(item, textos);
+  if (error === null) return `${res} ${cierre}`;
+  return `${segundaPersona[idioma](nombreDe(error)[idioma])}. ${res} ${cierre}`;
+}
+
+export function explicaCuantas(item, textos) {
+  const { idioma, tt } = textos;
+  const es = idioma === 'es';
+  const regla = es
+    ? 'Pasa los términos con x a un miembro y los números al otro, y reduce: el número que queda delante de la x dice cuántas soluciones hay.'
+    : 'Move the terms with x to one side and the numbers to the other side, and add them up: the number left in front of x tells you how many solutions there are.';
+  const res = `${tt(TX.ej5.resolucion)} ${resolucionCuantas(ecDe(item))}.`;
+  return `${regla} ${res} ${conclusionCuantas(item, textos, { raya: true })} ${respuesta(idioma, comillas(idioma, tt(TX.ej5.opcion[claseDe(item.tipo)])))}`;
 }

@@ -1,5 +1,7 @@
 // PRÁCTICA «Valor numérico» (unidad 6, semana 1, sesión 2): sustituir la letra por un número y calcular.
-// Tres ejercicios: sustituye y calcula, la tabla de valores y «¿qué expresión vale N?».
+// Cuatro ejercicios: sustituye y calcula, la tabla de valores, «¿qué expresión vale N?» y las cerillas (tarea 291:
+// ¿cuántas tiene la figura n?; la lógica, el dibujo y los textos, en ../_comun/cerillas.js, que comparte con
+// problemas-ecuaciones).
 //
 // Reparto de ficheros: logica.js (puro: ítems, errores, corrección), textos.js, practica.js (interfaz),
 // estilos.css (la tabla y la expresión destacada).
@@ -7,6 +9,9 @@
 import { arrancar } from '../_comun/base.js';
 import { elecciones } from '../_comun/piezas.js';
 import { deTexto } from '../_comun/algebra.js';
+import {
+  TXC, htmlFiguras, generarDelante, errorDelante, feedbackDelante, explicaDelante,
+} from '../_comun/cerillas.js';
 import { TX, xIgual, NO_SE_HACERLO, explicaSustituye, explicaTabla, explicaQueValor } from './textos.js';
 import {
   F, numTexto, htmlDe, claveDe, generarSustituye, generarTabla, generarQueValor, errorDeSustituye, erroresDeTabla,
@@ -140,6 +145,44 @@ function montar3(contenedor, item, api) {
   });
 }
 
+// ─── Ejercicio 4: cerillas (tarea 291) ──────────────────────────────────────────────────────────
+
+const enunciado4 = (item, api) => {
+  const { tt } = api;
+  const dato = item.modo === 'formula' ? tt(TXC.formula)(item.k) : tt(TXC.fijate);
+  return `<p class="instruccion">${tt(TXC.fila)(item.k)} ${dato}</p>${htmlFiguras(item.k, api)}
+  <p class="pregunta-cerillas">${tt(TXC.pregunta)(item.n)}</p>`;
+};
+
+function montar4(contenedor, item, api) {
+  const { tt } = api;
+  contenedor.innerHTML = `${enunciado4(item, api)}${campo('campo', api.esc(tt(TXC.campoDelante)), 'campo-numero--valor')}
+    <button type="button" class="comprobar" id="comprobar" disabled>${api.t.comprobar}</button>`;
+  const caja = contenedor.querySelector('#campo'), boton = contenedor.querySelector('#comprobar');
+  const actualizar = () => {
+    const malo = caja.value.trim() !== '' && leer(caja.value) === null;
+    caja.classList.toggle('campo-numero--malo', malo);
+    caja.setAttribute('aria-invalid', String(malo));
+    boton.disabled = leer(caja.value) === null || api.respondido();
+  };
+  const comprobar = () => {
+    const v = leer(caja.value);
+    if (api.respondido() || v === null) return;
+    caja.disabled = true;
+    boton.hidden = true;
+    const valor = v.simplificar().den === 1 ? v.simplificar().num : NaN;
+    const error = errorDelante(item, valor);
+    api.responder({
+      acierto: error === null, error: error ?? undefined, respuesta: caja.value.trim(), espera: 3000,
+      html: textos => feedbackDelante(item, valor, textos),
+    });
+  };
+  caja.addEventListener('input', actualizar);
+  caja.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); comprobar(); } });
+  boton.addEventListener('click', comprobar);
+  actualizar();
+}
+
 // ─── La práctica ─────────────────────────────────────────────────────────────────────────────
 
 const ejercicio = (tx, generar, montar, enunciado, explicacion, noLoSe) => ({
@@ -153,5 +196,6 @@ arrancar({
     ejercicio(TX.ej1, generarSustituye, montar1, enunciado1, explicaSustituye, true),
     ejercicio(TX.ej2, generarTabla, montar2, enunciado2, explicaTabla, true),
     ejercicio(TX.ej3, generarQueValor, montar3, enunciado3, explicaQueValor),
+    { ...ejercicio(TX.ej4, generarDelante, montar4, enunciado4, explicaDelante, true), clave: it => `${it.modo}:${it.k}:${it.n}` },
   ],
 });

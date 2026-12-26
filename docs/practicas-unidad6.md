@@ -143,14 +143,14 @@ completan aquí las tareas 157-159.
 | Semana | `slug` | id | Tarea | Ejercicios | Cotas |
 |---|---|---|---|---|---|
 | 1 | `traduce` | 69 | 145 | Elige la expresión (de una frase a su expresión) · Escríbela (teclear la expresión de una frase) · Elige la frase (de una expresión a su frase) · Situaciones (edades, precios y tarifas con una letra) | tarifas: móvil 5-15 € + 1-3 €/GB y 2-12 GB, taxi 3-5 € + 1-2 €/km y 2-30 km, feria 3-10 € + 1-3 € y 2-10 atracciones, bici 2-6 € + 2-4 €/h y 2-8 h, carpeta 2-6 € + lápices a 1-2 €; hermano 2-9 años mayor, «dentro de» 2-20 años, «hace» 2-10 años; de 2 a 9 cuadernos; el dinero con dos decimales |
-| 1 | `valor-numerico` | 70 | 146 | Sustituye y calcula (escribir o elegir) · La tabla (la expresión con dos o tres valores) · ¿Qué valor? (qué expresión vale N) | sin contextos; \|resultado\| ≤ 60; coeficientes 2-9, constantes 1-9 (6-20 en `b − ax`); x natural 2-9, negativo −1…−6, o 0,5 / 1,5 / 2,5 |
+| 1 | `valor-numerico` | 70 | 146 | Sustituye y calcula (escribir o elegir) · La tabla (la expresión con dos o tres valores) · ¿Qué valor? (qué expresión vale N) · Cerillas (291) | sin contextos; \|resultado\| ≤ 60; coeficientes 2-9, constantes 1-9 (6-20 en `b − ax`); x natural 2-9, negativo −1…−6, o 0,5 / 1,5 / 2,5 |
 | 1 | `terminos-semejantes` | 71 | 147 | ¿Semejantes? (sí o no) · Coeficiente y parte literal · Reduce (teclear el resultado) · Caza el error (una reducción: bien, o qué error tiene) | sin contextos; coeficientes enteros de 1 a 9 |
 | 2 | `es-solucion` | 72 | 148 | Compruébalo (¿es x = v solución?, sí o no) · ¿Qué ecuación? (la única de cuatro que tiene esa solución) · ¿Identidad o ecuación? · Inventa una (cualquier ecuación con esa solución; se corrige resolviéndola) | sin contextos; x en un solo miembro y sin paréntesis salvo en el ej. 3; coeficientes 2-9 (−2…−5 si es negativo), constantes 1-12 (hasta 20 en `b − ax`); soluciones −6…12, nunca 0; \|c\| y el valor probado ≤ 60 |
 | 2 | `transposicion` | 73 | 149 | Con números (la operación que falta o el número del hueco) · Una operación · Dos operaciones, paso a paso (el primer paso y la solución) · 3x = 12 frente a 12x = 3 · Comprueba y corrige | sin contextos; ej. 1 con números de 2 a 100; ej. 2 y 5, coeficientes 2-9, términos 2-12, `x/n` con n 2-9; ej. 3, c de 1 a 100 y solución natural ≤ 48; ej. 4, números 2-15 (solución entera o fracción; vale el decimal exacto) |
-| 3 | `resuelve` | 74 | 150 | El primer paso · Paso a paso · Resuélvela · ¿Está bien resuelta? | sin contextos; sin paréntesis ni denominadores; \|coeficiente de x\| ≤ 9, números sueltos ≤ 12 (hasta 40 en «reducir», ej. 2); solución entera \|s\| ≤ 12, o fracción con denominador ≤ 9 y \|numerador\| ≤ 20; x = 0 en los ej. 2 y 3 |
+| 3 | `resuelve` | 74 | 150 | El primer paso · Paso a paso · Resuélvela · ¿Está bien resuelta? · ¿Cuántas soluciones? (291) | sin contextos; sin paréntesis ni denominadores; \|coeficiente de x\| ≤ 9, números sueltos ≤ 12 (hasta 40 en «reducir», ej. 2); solución entera \|s\| ≤ 12, o fracción con denominador ≤ 9 y \|numerador\| ≤ 20; x = 0 en los ej. 2 y 3 |
 | 3 | `parentesis-algebra` | 75 | 151 | Quita el paréntesis · ¿Cuál es el desarrollo? · Resuelve con paréntesis · Caza el error | sin contextos; un paréntesis por miembro; número delante del paréntesis de 1 a 6, positivo o negativo (o solo el signo menos), coeficientes dentro de 1 a 5, números 1-9, término delante hasta 9 (hasta 40 en el segundo miembro de las ecuaciones); solución entera casi siempre (fracción en ~12 %, \|numerador\| ≤ 40, denominador ≤ 6) |
 | 3 | `denominadores` | 76 | 152 | ¿Por cuánto multiplico? · Sin denominadores · Resuélvela · Paso a paso | sin contextos; denominadores 2-12 con m.c.m. ≤ 30; hasta tres fracciones; sin paréntesis en los numeradores; solución entera casi siempre |
-| 4 | `problemas-ecuaciones` | 77 | 153 | ¿Qué es x? · ¿Qué ecuación? · Resuelve y contesta · ¿Qué pide? · ¿Tiene sentido? | ocho contextos: consecutivos (el menor de 5 a 120), reparto «el doble, el triple…» (3-40 cada uno, total ≤ 200), reparto de tres (3-30, sobran 2-9), hermanos (el menor 6-16, diferencia 2-8), entradas (3-25 €, extra 2-12 €), cuadernos y bolígrafo (0,50-6,00 € y 0,50-4,00 €, de 5 en 5 céntimos), perímetro con palabras (lados ≤ 50), «pienso un número» (2-60, resultado positivo); solución natural o dinero exacto al céntimo |
+| 4 | `problemas-ecuaciones` | 77 | 153 | ¿Qué es x? · ¿Qué ecuación? · Resuelve y contesta · ¿Qué pide? · ¿Tiene sentido? · ¿Qué figura? (291) · Dos clases de cosas (291) | ocho contextos: consecutivos (el menor de 5 a 120), reparto «el doble, el triple…» (3-40 cada uno, total ≤ 200), reparto de tres (3-30, sobran 2-9), hermanos (el menor 6-16, diferencia 2-8), entradas (3-25 €, extra 2-12 €), cuadernos y bolígrafo (0,50-6,00 € y 0,50-4,00 €, de 5 en 5 céntimos), perímetro con palabras (lados ≤ 50), «pienso un número» (2-60, resultado positivo); solución natural o dinero exacto al céntimo |
 | toda | `errores6` | 78 | 154 | ¿Dónde está el error? · ¿Qué error es? · Corrígelo | sin contextos; doce plantillas, una por error típico; coeficientes 1-12, soluciones −12…15, constantes ≤ 30, denominadores 2-7, factor del paréntesis 1-6; ningún número de las líneas pasa de 1500 |
 | toda | `leelo6` | 79 | 155 | La palabra (38 términos, del inglés al español y al revés) · Léelo (leer y escribir expresiones y ecuaciones) · La consigna (de examen, en inglés) · Completa (la palabra que falta) | coeficientes 2-9, constantes 1-9, denominadores 2-6, x de 2 a 6; lápices 5-30, edades 8-16, «hace» 1-5 años |
 
@@ -236,8 +236,8 @@ la semana (156-159) pone al día esta tabla y `DESTREZAS` a la vez.**
 | U6-1C-07 | 1 |  | Calcular el valor numérico con una fracción o un decimal sencillos | `valor-numerico` |
 | U6-1C-08 | 1 |  | Calcular el valor numérico de una expresión con dos letras | — |
 | U6-1C-09 | 1 |  | Calcular el valor numérico de una expresión con x² | — |
-| U6-1C-10 | 1 |  | Calcular los términos de una sucesión dada por su término general | — |
-| U6-1C-11 | 1 |  | Hallar el término general de una sucesión o de un patrón de figuras que crece siempre lo mismo | — |
+| U6-1C-10 | 1 |  | Calcular los términos de una sucesión dada por su término general | `valor-numerico` 4 |
+| U6-1C-11 | 1 |  | Hallar el término general de una sucesión o de un patrón de figuras que crece siempre lo mismo | `valor-numerico` 4 (un tercio, sin la fórmula) |
 | U6-1C-12 | 1 | sí | Reconocer términos semejantes: los que tienen la misma parte literal | `terminos-semejantes` |
 | U6-1C-13 | 1 | sí | Sumar y restar términos semejantes con x | `terminos-semejantes` |
 | U6-1C-14 | 1 | sí | Reducir una expresión con términos con x y términos sin x | `terminos-semejantes` |
@@ -247,7 +247,7 @@ la semana (156-159) pone al día esta tabla y `DESTREZAS` a la vez.**
 | U6-2A-01 | 2 | sí | Traducir un enunciado a una ecuación | `problemas-ecuaciones` |
 | U6-2A-02 | 2 | sí | Resolver un problema de «pienso un número» de dos pasos y comprobar la solución en el enunciado | `problemas-ecuaciones` |
 | U6-2A-03 | 2 |  | Resolver un problema con contexto de una ecuación de dos pasos (ax + b = c) | `problemas-ecuaciones` |
-| U6-2A-04 | 2 |  | Hallar con una ecuación qué término de una sucesión vale un número dado | — |
+| U6-2A-04 | 2 |  | Hallar con una ecuación qué término de una sucesión vale un número dado | `problemas-ecuaciones` 6 |
 | U6-2B-01 | 2 |  | Vocabulario de la ecuación: equation, left-hand side, right-hand side, solution, solve, check, ident… | `leelo6` |
 | U6-2B-02 | 2 |  | Escribir en palabras una ecuación, en inglés y en español | `leelo6` |
 | U6-2B-03 | 2 |  | Entender en inglés las instrucciones de resolver: solve (for x), add, subtract, multiply or divide b… | `leelo6` |
@@ -268,11 +268,11 @@ la semana (156-159) pone al día esta tabla y `DESTREZAS` a la vez.**
 | U6-3A-02 | 3 |  | Traducir frases con paréntesis: el doble de la suma de un número y cinco frente al doble de un númer… | — |
 | U6-3A-03 | 3 |  | Resolver un problema con la mitad, la tercera o la cuarta parte de un número | — |
 | U6-3B-01 | 3 |  | Vocabulario de los paréntesis y los denominadores: brackets, expand the brackets, denominator, lowes… | `leelo6` |
-| U6-3B-02 | 3 |  | Decir en inglés y en español cuántas soluciones tiene una ecuación | `leelo6` |
+| U6-3B-02 | 3 |  | Decir en inglés y en español cuántas soluciones tiene una ecuación | `leelo6`, `resuelve` 5 |
 | U6-3C-01 | 3 | sí | Resolver ecuaciones con la x en los dos miembros, sin paréntesis ni denominadores | `resuelve` |
 | U6-3C-02 | 3 | sí | Resolver ecuaciones con la x en los dos miembros y solución negativa o fraccionaria | `resuelve` |
-| U6-3C-03 | 3 |  | Reconocer una ecuación con solución x = 0 | `resuelve` |
-| U6-3C-04 | 3 |  | Reconocer las ecuaciones sin solución (0x = 2) y con infinitas soluciones (0x = 0) | — |
+| U6-3C-03 | 3 |  | Reconocer una ecuación con solución x = 0 | `resuelve` (también el 5) |
+| U6-3C-04 | 3 |  | Reconocer las ecuaciones sin solución (0x = 2) y con infinitas soluciones (0x = 0) | `resuelve` 5 |
 | U6-3C-05 | 3 |  | Encontrar el error en una ecuación resuelta paso a paso | `resuelve`, `errores6` |
 | U6-3C-06 | 3 | sí | Quitar un paréntesis con un número delante (propiedad distributiva), también negativo | `parentesis-algebra` |
 | U6-3C-07 | 3 | sí | Quitar un paréntesis con un signo menos delante | `parentesis-algebra` |
@@ -289,7 +289,7 @@ la semana (156-159) pone al día esta tabla y `DESTREZAS` a la vez.**
 | U6-4A-03 | 4 | sí | Resolver problemas de repartos: uno tiene el doble, el triple o n más que otro, y entre todos hay un… | `problemas-ecuaciones` |
 | U6-4A-04 | 4 |  | Resolver problemas de perímetros descritos con palabras | `problemas-ecuaciones` |
 | U6-4A-05 | 4 | sí | Resolver problemas de edades (ahora, dentro de n años, hace n años) con una tabla | `problemas-ecuaciones` |
-| U6-4A-06 | 4 |  | Resolver problemas de dos clases de cosas con un total de piezas y un total de valor: monedas, cabez… | — |
+| U6-4A-06 | 4 |  | Resolver problemas de dos clases de cosas con un total de piezas y un total de valor: monedas, cabez… | `problemas-ecuaciones` 7 |
 | U6-4A-07 | 4 |  | Resolver problemas de «¿cuántos tiene que darle uno a otro para que…?» | — |
 | U6-4A-08 | 4 |  | Interpretar la solución de un problema: que tenga sentido en el contexto y que conteste a lo que se… | `problemas-ecuaciones` |
 | U6-4A-09 | 4 |  | Resolver problemas de dinero con precios con céntimos | `problemas-ecuaciones` |
@@ -310,22 +310,36 @@ que la ficha las nombre del todo, y dónde encajan sin cambiar el número de eje
 - `resuelve`: **U6-3C-03** (la solución `x = 0`) como un caso más de los ejercicios 2 y 3.
 - `leelo6`: **U6-3B-02** (decir cuántas soluciones tiene) solo si F0 admite los casos sin solución.
 
+### Lo que añadió la tarea 291 (2026-12-27)
+
+Tres ideas de `comun/IDEAS-DE-LA-WEB.md` (D6.9, D6.4 y D6.11) que Juan Luis aprobó el 26-12, como ejercicios
+nuevos al final de su práctica (los ids, los puntos y el progreso de los demás no cambian):
+
+- `resuelve` 5, **¿Cuántas soluciones?** (U6-3C-04, 3C-03 y 3B-02; sesión 9): `ax + b = cx + d` con coeficientes
+  de −6 a 6 y números de −10 a 10; un sexto con infinitas, un sexto sin solución, un tercio con `x = 0` y un tercio
+  corriente. Tres botones (una, ninguna, infinitas); el valor de x sale en el feedback. No salen la hoja 3, los
+  exámenes ni la lista «Ecuaciones con o sin solución» de Juan Luis (para clase).
+- `valor-numerico` 4, **Cerillas** (U6-1C-10 y 1C-11; sesión 2): polígonos de 3 a 6 lados en fila; la figura n
+  tiene (k − 1)n + 1 cerillas, con n de 5 a 60; dos tercios con la fórmula escrita y un tercio mirando el dibujo.
+- `problemas-ecuaciones` 6, **¿Qué figura?** (U6-2A-04 y 4A-08; sesión 7): la misma fila al revés, con N de 20 a
+  300; la mitad de las veces ninguna figura tiene N cerillas. La lógica y el dibujo de las cerillas, en
+  `practicas/_comun/cerillas.js` (para las dos prácticas).
+- `problemas-ecuaciones` 7, **Dos clases de cosas** (U6-4A-06; sesión 14): gallinas y conejos (6-30 cabezas),
+  monedas de 1 y 2 € y de 10 y 20 céntimos (5-25 monedas), bicis y triciclos (5-20); elegir la ecuación con una sola
+  x. En `practicas/problemas-ecuaciones/dos-clases.js`.
+
 ### Destrezas de la unidad 6 sin práctica
 
 - **U6-1C-02** (los papeles de la letra), **U6-2C-13** (escribir el paso a paso) y **U6-3C-14**
   (numeradores con paréntesis): `tipo_test = no`, son del papel.
 - **U6-2C-05** (la balanza): se explica en clase; en la app, el feedback de `transposicion` puede
   nombrarla («restamos 3 en los dos miembros»).
-- **U6-1A-06** (el perímetro descrito con palabras, como expresión) y **U6-4A-06**, **U6-4A-07**
-  (monedas, cabezas y patas; «cuántos tiene que darle»): la propuesta los deja para el papel. U6-1A-06
+- **U6-1A-06** (el perímetro descrito con palabras, como expresión) y **U6-4A-07** («cuántos tiene que
+  darle»): la propuesta los deja para el papel (U6-4A-06, monedas, cabezas y patas, ya está: `problemas-ecuaciones` 7). U6-1A-06
   cabría en `terminos-semejantes` 3 si Juan Luis lo quiere.
 - **U6-1C-08** (dos letras en el valor numérico) y **U6-1C-17** (comprobar una reducción
   sustituyendo): `algebra.js` ya lo permite (`evaluar({ a, b })`); cabrían en `valor-numerico` 1 y en
   el feedback de `terminos-semejantes` 3, si la 146 y la 147 lo quieren y F0 los mantiene.
-- **U6-1C-11** (el término general de un patrón, reto), **U6-2A-04** (qué término de una sucesión vale
-  un número) y **U6-3C-04** (sin solución, infinitas): dependen de F0 (puntos c y f); si entran, como
-  ejercicio de `es-solucion` o de `resuelve` (propuesta en la ENTREGA de esa tarea), no como práctica
-  nueva.
 - **U6-3A-02** (frases con paréntesis: el doble de la suma) es de la sesión 10, y `traduce` se publica
   en la semana 1: `FRASES` lo trae (`doble-de-la-suma`) para que `traduce` lo use solo si su tarea de
   publicación lo deja para la semana 3, o para `parentesis-algebra`.

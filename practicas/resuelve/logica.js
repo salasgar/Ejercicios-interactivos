@@ -4,6 +4,7 @@
 //   2. Paso a paso        tres huecos en cadena: Ax = C, y después x = solución
 //   3. Resuélvela         escribir la solución (o elegirla entre cuatro, salvo x = 0)
 //   4. ¿Está bien resuelta?  tocar el paso malo de una resolución de tres pasos (un tercio, sin error)
+//   5. ¿Cuántas soluciones?  una, ninguna o infinitas (tarea 291, D6.9: U6-3C-04, 3C-03 y 3B-02; sesión 9)
 //
 // Un ítem es DATOS (números sueltos, sin funciones ni HTML). Un término es { c, x, d? }: coeficiente
 // entero (o c/d si hay denominador, solo en la línea final «x = 3/2») y si lleva x. Toda cuenta es
@@ -462,6 +463,100 @@ export function sumaDe(terminos) {
 
 /** Las ecuaciones de la resolución completa de un ítem (para el feedback): [{ tipo, ecuacion, divisor? }]. */
 export const resolucionDe = item => ecDe(item).pasos();
+
+// --- Ejercicio 5: ¿cuántas soluciones? (tarea 291) -----------------------------------------------
+// ax + b = cx + d con coeficientes de −6 a 6 y números de −10 a 10 (IDEAS-DE-LA-WEB, D6.9). Reparto: un sexto
+// con a = c y b = d (infinitas), un sexto con a = c y b ≠ d (ninguna), un tercio con b = d y a ≠ c (x = 0, la
+// trampa buena) y un tercio corriente. Para que «infinitas» no sea ver dos miembros iguales, los términos cambian
+// de orden y a veces se parten (3x + 5 = 2 + 3x + 3; 5x − 2x + 4 = 3x + 4). Una sola pregunta: cuántas; el valor
+// de x sale en el feedback (regla 10).
+
+export const COEF_MAX_CUANTAS = 6;
+export const NUM_MAX_CUANTAS = 10;
+export const CLASES_CUANTAS = ['una', 'ninguna', 'infinitas'];
+
+// La lista «Ecuaciones con o sin solución» de Juan Luis (D6.9): es para clase, en la sesión 9; la app no la repite.
+export const CASOS_LISTA_CUANTAS = [
+  '0x = 3', '0x = 0', '3x = 3x', '−x = −7', '3x = 0', '5x = 3x', '−x = 7', '3 + x = 0', '−3x = 3', '2x = −x',
+  '1 − 5x = 3 − x', 'x = x + 1', '−x = x', '−x = −x', 'x = x',
+];
+// Los ejemplos de la introducción del ejercicio 5 (textos.js).
+export const EJEMPLOS_INTRO_CUANTAS = ['6x + 4 = 2x + 4', '5x − 2 = 5x + 3', '7 − 2x = −2x + 7'];
+
+export const ERRORES_CUANTAS = {
+  'cero-como-sin-solucion': { es: 'Ha dicho que no tiene solución porque sale 0 (y x = 0 es una solución)', en: 'Said it has no solution because the result is 0 (and x = 0 is a solution)' },
+  'cero-como-infinitas': { es: 'Ha dicho que tiene infinitas soluciones, y solo tiene una: x = 0', en: 'Said it has infinitely many solutions, but it has only one: x = 0' },
+  'infinitas-como-ninguna': { es: 'Ha dicho que no tiene solución porque «las x se van» (y se van también los números: 0x = 0)', en: 'Said it has no solution because “the x terms cancel” (and so do the numbers: 0x = 0)' },
+  'ninguna-como-infinitas': { es: 'Ha dicho que tiene infinitas soluciones, pero queda 0x igual a un número que no es 0', en: 'Said it has infinitely many solutions, but 0x equals a number that is not 0' },
+  'sin-x-como-una': { es: 'Ha dicho que tiene una solución, pero las x se van', en: 'Said it has one solution, but the x terms cancel out' },
+  'una-como-ninguna': { es: 'Ha dicho que no tiene solución, y tiene una', en: 'Said it has no solution, but it has one' },
+  'una-como-infinitas': { es: 'Ha dicho que tiene infinitas soluciones, y solo tiene una', en: 'Said it has infinitely many solutions, but it has only one' },
+};
+Object.assign(ERRORES_PROPIOS, Object.fromEntries(Object.entries(ERRORES_CUANTAS).map(([id, nombre]) => [id, { nombre }])));
+
+/** La clase de la respuesta de un tipo de ítem: 'una' (también con x = 0), 'ninguna' o 'infinitas'. */
+export const claseDe = tipo => (tipo === 'cero' ? 'una' : tipo);
+
+/** El error de elegir `elegida` en un ítem de tipo `tipo` (null si está bien). */
+export function errorCuantas(tipo, elegida) {
+  if (elegida === claseDe(tipo)) return null;
+  if (tipo === 'cero') return elegida === 'ninguna' ? 'cero-como-sin-solucion' : 'cero-como-infinitas';
+  if (tipo === 'una') return elegida === 'ninguna' ? 'una-como-ninguna' : 'una-como-infinitas';
+  if (elegida === 'una') return 'sin-x-como-una';
+  return tipo === 'infinitas' ? 'infinitas-como-ninguna' : 'ninguna-como-infinitas';
+}
+
+/** El tipo de una ecuación: 'una', 'cero' (x = 0), 'ninguna' o 'infinitas'. */
+export function tipoCuantas(ec) {
+  const s = ec.resolver();
+  if (s instanceof Fraccion) return s.num === 0 ? 'cero' : 'una';
+  return s.tipo;
+}
+
+const LISTA_E_INTRO_CUANTAS = [...CASOS_LISTA_CUANTAS, ...EJEMPLOS_INTRO_CUANTAS];
+const clavesLista = () => clavesDe(LISTA_E_INTRO_CUANTAS);
+const nzC = (rng, m) => nz(rng, m);
+const numC = rng => rng.entero(-NUM_MAX_CUANTAS, NUM_MAX_CUANTAS);
+
+/** Un miembro: la x (a veces partida en dos términos) y el número (a veces partido en dos), en un orden al azar. */
+function miembroCuantas(rng, coef, num) {
+  const xs = [];
+  if (rng.azar() < 0.25) {
+    for (let i = 0; i < 20 && !xs.length; i++) {
+      const p = nzC(rng, 9), q = coef - p;
+      if (q !== 0 && Math.abs(q) <= 9 && p !== coef) xs.push(T(p, true), T(q, true));
+    }
+  }
+  if (!xs.length) xs.push(T(coef, true));
+  const ns = num === 0 ? [] : constantes(rng, num, rng.azar() < 0.5);
+  const lista = [...xs];
+  for (const n of ns) lista.splice(rng.entero(0, lista.length), 0, n);
+  return lista;
+}
+
+/** Ítem: { tipo: 'una' | 'cero' | 'ninguna' | 'infinitas', izq, der }. */
+export function generarCuantas(rng) {
+  const r = rng.azar();
+  const tipo = r < 1 / 6 ? 'infinitas' : r < 1 / 3 ? 'ninguna' : r < 2 / 3 ? 'cero' : 'una';
+  for (let i = 0; i < 5000; i++) {
+    const a = nzC(rng, COEF_MAX_CUANTAS);
+    const c = tipo === 'infinitas' || tipo === 'ninguna' ? a : nzC(rng, COEF_MAX_CUANTAS);
+    const b = numC(rng);
+    const d = tipo === 'infinitas' || tipo === 'cero' ? b : numC(rng);
+    if ((tipo === 'cero' || tipo === 'una') && a === c) continue;
+    if ((tipo === 'ninguna' || tipo === 'una') && b === d) continue;
+    if (tipo === 'una' && !solucionValida(fraccion(d - b, a - c).simplificar())) continue;
+    const datos = { izq: miembroCuantas(rng, a, b), der: miembroCuantas(rng, c, d) };
+    if (rng.azar() < 0.5) [datos.izq, datos.der] = [datos.der, datos.izq];
+    const ec = ecDe(datos);
+    if (tipoCuantas(ec) !== tipo) continue;
+    // Dos miembros escritos igual (2x + 8 = 2x + 8) solo a veces: lo normal es que haya que reducir para verlo.
+    if (terminosATexto(ec.terminosIzq) === terminosATexto(ec.terminosDer) && rng.azar() < 0.7) continue;
+    if (esReservada(ec) || clavesLista().has(ec.clave())) continue;
+    return { tipo, ...datos };
+  }
+  throw new Error(`No sale un ítem de «¿cuántas soluciones?» de tipo ${tipo}`);
+}
 
 export { fraccion };
 export { TIPOS_SOL, tipoSol };

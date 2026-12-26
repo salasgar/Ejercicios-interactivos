@@ -178,4 +178,42 @@ export const TX = {
     },
     no_hay_error: { es: 'En realidad todos los pasos están bien.', en: 'In fact every step is right.' },
   },
+
+  // --- Ejercicio 5: ¿cuántas soluciones? (tarea 291) ---------------------------------------------
+  // Las frases de U6-3B-02: «It has one solution / no solution / infinitely many solutions». Los ejemplos de la
+  // introducción están en EJEMPLOS_INTRO_CUANTAS de logica.js (no salen como ítem).
+  ej5: {
+    nombre: { es: '¿Cuántas soluciones?', en: 'How many solutions?' },
+    detalle: { es: 'Di si la ecuación tiene una solución, ninguna o infinitas', en: 'Say whether the equation has one solution, none or infinitely many' },
+    introduccion: {
+      es: `<h2>Cómo se hace</h2>
+        <p>Pasa las x a un miembro y los números al otro, y reduce. Queda <span class="cuenta">A · x = C</span>. Mira el número A:</p>
+        <ul>
+          <li>Si A <strong>no es 0</strong>, hay <strong>una solución</strong>, también cuando sale 0: <span class="cuenta">6x + 4 = 2x + 4</span> → <span class="cuenta">4x = 0</span> → <span class="cuenta">x = 0</span>.</li>
+          <li>Si las x se van y queda <span class="cuenta">0x = 5</span>, <strong>no tiene solución</strong>: ningún número por 0 da 5. Ejemplo: <span class="cuenta">5x − 2 = 5x + 3</span>.</li>
+          <li>Si queda <span class="cuenta">0x = 0</span>, tiene <strong>infinitas soluciones</strong>: vale cualquier número. Ejemplo: <span class="cuenta">7 − 2x = −2x + 7</span>.</li>
+        </ul>`,
+      en: `<h2>How it works</h2>
+        <p>Move the x terms to one side and the numbers to the other side, and add them up. You get <span class="cuenta">A · x = C</span>. Look at the number A:</p>
+        <ul>
+          <li>If A <strong>is not 0</strong>, there is <strong>one solution</strong>, even when it is 0: <span class="cuenta">6x + 4 = 2x + 4</span> → <span class="cuenta">4x = 0</span> → <span class="cuenta">x = 0</span>.</li>
+          <li>If the x terms cancel out (se van) and you get <span class="cuenta">0x = 5</span>, it has <strong>no solution</strong>: no number times 0 gives 5. Example: <span class="cuenta">5x − 2 = 5x + 3</span>.</li>
+          <li>If you get <span class="cuenta">0x = 0</span>, it has <strong>infinitely many solutions</strong>: any number works. Example: <span class="cuenta">7 − 2x = −2x + 7</span>.</li>
+        </ul>`,
+    },
+    instruccion: { es: '¿Cuántas soluciones tiene esta ecuación?', en: 'How many solutions does this equation have?' },
+    opcion: {
+      una: { es: 'Tiene una solución', en: 'It has one solution' },
+      ninguna: { es: 'No tiene solución', en: 'It has no solution' },
+      infinitas: { es: 'Tiene infinitas soluciones', en: 'It has infinitely many solutions' },
+    },
+    // La conclusión de cada tipo, con la línea «A · x = C» y la solución ya escritas en HTML.
+    conclusion: {
+      una: { es: (l, s) => `Queda <span class="cuenta">${l}</span>, con un número delante de la x que no es 0: <strong>tiene una solución</strong>, <span class="cuenta">${s}</span>.`, en: (l, s) => `You get <span class="cuenta">${l}</span>, and the number in front of x is not 0: <strong>it has one solution</strong>, <span class="cuenta">${s}</span>.` },
+      cero: { es: (l, s) => `Queda <span class="cuenta">${l}</span>: <strong>tiene una solución</strong>, <span class="cuenta">${s}</span>. Que salga 0 no quiere decir que no tenga solución: 0 es un número.`, en: (l, s) => `You get <span class="cuenta">${l}</span>: <strong>it has one solution</strong>, <span class="cuenta">${s}</span>. Getting 0 does not mean there is no solution: 0 is a number.` },
+      ninguna: { es: (l, n) => `Las x se van y queda <span class="cuenta">${l}</span>: ningún número multiplicado por 0 da ${n}. <strong>No tiene solución.</strong>`, en: (l, n) => `The x terms cancel out and you get <span class="cuenta">${l}</span>: no number times 0 gives ${n}. <strong>It has no solution.</strong>` },
+      infinitas: { es: l => `Las x se van, pero los números también, y queda <span class="cuenta">${l}</span>: cualquier número multiplicado por 0 da 0. <strong>Tiene infinitas soluciones</strong> (vale cualquier x).`, en: l => `The x terms cancel out, but so do the numbers, and you get <span class="cuenta">${l}</span>: any number times 0 gives 0. <strong>It has infinitely many solutions</strong> (any x works).` },
+    },
+    resolucion: { es: 'La resolución:', en: 'The working:' },
+  },
 };

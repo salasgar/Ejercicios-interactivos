@@ -468,3 +468,98 @@ test('«¿Tiene sentido?» no usa «Pienso un número» (un número pensado pued
   }
   assert.equal(tipos.size, TIPOS.length - 1);
 });
+
+// ─── Ejercicio 7 (tarea 291): dos clases de cosas ─────────────────────────────────────────────────
+import * as D from '../practicas/problemas-ecuaciones/dos-clases.js';
+import { TX as TXPE } from '../practicas/problemas-ecuaciones/textos.js';
+
+/** Los dos miembros de una ecuación escrita («2x + 4(8 − x) = 22», «x + 2 · 12 − x = 15», «… = 2,70») con x = v, en céntimos de unidad. */
+function miembros(texto, v) {
+  const js = texto.replace(/−/g, '-').replace(/·/g, '*').replace(/(\d),(\d)/g, '$1.$2')
+    .replace(/(\d)\(/g, '$1*(').replace(/(\d)x/g, '$1*x');
+  const [i, d] = js.split('=');
+  const evalua = e => Math.round(Function('x', `return (${e});`)(v) * 100);
+  return [evalua(i), evalua(d)];
+}
+
+test('ej. 7: cotas de realismo de cada contexto, al menos uno de cada clase, y nada de la hoja 4', () => {
+  const rng = crearRng(2918);
+  const vistos = new Set();
+  for (let i = 0; i < 3000; i++) {
+    const it = D.generarDosClases(rng);
+    const C = D.CONTEXTOS[it.contexto];
+    assert.ok(it.T >= C.min && it.T <= C.max, JSON.stringify(it));
+    assert.ok(it.nx >= 1 && it.T - it.nx >= 1, JSON.stringify(it));
+    const a = C.valores[it.x], b = C.valores[1 - it.x];
+    assert.equal(it.V, a * it.nx + b * (it.T - it.nx));
+    assert.ok(!D.RESERVADOS_DOS_CLASES.some(r => r.contexto === it.contexto && r.T === it.T && r.V === it.V));
+    vistos.add(D.claveDosClases(it));
+  }
+  assert.ok(vistos.size >= 500, `${vistos.size} distintos`);
+  // Todo lo que puede salir, contado: 425 granjas (de 6 a 30 cabezas; una, la de la hoja 4, no sale), monedas y bicis.
+  const cuenta = {};
+  for (const [nombre, C] of Object.entries(D.CONTEXTOS)) {
+    const pares = new Set();
+    let maxV = 0;
+    for (let T = C.min; T <= C.max; T++) for (let n0 = 1; n0 < T; n0++) { const V = C.valores[0] * n0 + C.valores[1] * (T - n0); pares.add(`${T}/${V}`); maxV = Math.max(maxV, V); }
+    cuenta[nombre] = { pares: pares.size, maxV };
+  }
+  assert.deepEqual(cuenta, {
+    granja: { pares: 425, maxV: 118 },   // como mucho 30 animales y 118 patas
+    euros: { pares: 294, maxV: 49 },     // como mucho 25 monedas y 49 €
+    centimos: { pares: 294, maxV: 490 }, // como mucho 4,90 €
+    parque: { pares: 184, maxV: 59 },    // como mucho 20 vehículos y 59 ruedas
+  });
+});
+
+test('ej. 7: una sola buena, que se cumple con el número de verdad; las otras tres, no, y con soluciones distintas', () => {
+  const rng = crearRng(2919);
+  const usados = new Set();
+  for (let i = 0; i < 3000; i++) {
+    const it = D.generarDosClases(rng);
+    assert.equal(it.opciones.length, 4);
+    assert.equal(it.opciones.filter(o => o.correcta).length, 1);
+    const sols = new Set(it.opciones.map(o => (o.sol === null ? 'ninguna' : `${o.sol.num}/${o.sol.den}`)));
+    assert.equal(sols.size, 4, JSON.stringify(it.opciones));
+    for (const o of it.opciones) {
+      for (const idioma of ['es', 'en']) {
+        const [izq, der] = miembros(o.txt[idioma], it.nx);
+        assert.equal(izq === der, o.correcta, `${o.txt[idioma]} con x = ${it.nx}`);
+      }
+      if (o.correcta) assert.deepEqual(o.sol, { num: it.nx, den: 1 });
+      else {
+        assert.ok(D.ERRORES_DOS_CLASES[o.id], o.id);
+        usados.add(o.id);
+        if (o.id === 'mezcla-euros-y-centimos') assert.equal(it.contexto, 'centimos');
+      }
+    }
+  }
+  assert.deepEqual([...usados].sort(), Object.keys(D.ERRORES_DOS_CLASES).sort(), 'todos los errores salen alguna vez');
+});
+
+test('ej. 7: el feedback y la explicación llevan la ecuación buena, la solución y su comprobación, en los dos idiomas', () => {
+  const rng = crearRng(2920);
+  for (let i = 0; i < 1000; i++) {
+    const it = D.generarDosClases(rng);
+    const C = D.CONTEXTOS[it.contexto];
+    const buena = it.opciones.find(o => o.correcta);
+    for (const idioma of ['es', 'en']) {
+      const sol = D.solucionDosClases(it, idioma).replace(/<[^>]+>/g, '');
+      assert.ok(sol.includes(buena.txt[idioma]), sol);
+      assert.ok(sol.includes(`x = ${it.nx}`), sol);
+      assert.ok(sol.includes(`= ${it.V})`), sol);
+      assert.doesNotMatch(sol, /undefined|NaN|null|(?:^|[\s(:])1 (gallinas|conejos|bicis|triciclos|hens|rabbits|bikes|tricycles|monedas|coins|€1 coins|€2 coins|10-cent coins|20-cent coins)\b/, sol);
+      for (const o of it.opciones.filter(x => !x.correcta)) {
+        const pq = D.porQueDosClases(it, o, idioma).replace(/<[^>]+>/g, '');
+        assert.ok(pq.startsWith(idioma === 'es' ? 'Has ' : 'You '), pq);
+        assert.doesNotMatch(pq, /undefined|NaN|null|\[object/, pq);
+      }
+      const enun = D.enunciadoDosClases(it)[idioma];
+      assert.ok(enun.includes(String(it.T)), enun);
+      assert.ok(enun.includes(C.centimos ? D.euros(it.V, idioma) : String(it.V)), enun);
+    }
+  }
+  // La introducción: 2x + 4(7 − x) = 20 da x = 4 (4 patos y 3 cerdos: 8 + 12 = 20).
+  assert.ok(TXPE.ejercicios[6].introduccion.es.includes('2<i>x</i> + 4(7 − <i>x</i>) = 20'));
+  assert.equal(2 * 4 + 4 * 3, 20);
+});

@@ -22,3 +22,12 @@
 .campo-expresion--mal { border-color: var(--error); background: var(--error-claro); }
 .aviso-campo { color: var(--error); font-size: .92rem; min-height: 1.3rem; margin: 0 0 .4rem; }
 
+
+/* Ejercicio 6 (tarea 291): las figuras de cerillas 1, 2 y 3, la casilla de la figura y el botón «Ninguna figura». */
+.cerillas-figuras { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: .6rem 1.2rem; margin: .4rem 0 .8rem; }
+.cerillas-figura { margin: 0; text-align: center; }
+.cerillas-figura svg { display: block; margin: 0 auto .25rem; max-width: 100%; height: auto; }
+.cerillas-figura figcaption { font-size: .9rem; color: var(--texto-suave); }
+.figura-respuesta { display: flex; align-items: center; gap: .6rem; font-size: 1.1rem; font-weight: 600; }
+.figura-respuesta .campo-figura { max-width: 7rem; }
+.boton-ninguna { display: block; width: 100%; margin-top: .8rem; }

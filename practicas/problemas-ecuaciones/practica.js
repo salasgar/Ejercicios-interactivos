@@ -4,7 +4,11 @@
 
 import { arrancar } from '../_comun/base.js';
 import { elecciones } from '../_comun/piezas.js';
-import { TX, explicaIncognita, explicaEcuacion, explicaResuelve, explicaPide, explicaSentido } from './textos.js';
+import { TX, explicaIncognita, explicaEcuacion, explicaResuelve, explicaPide, explicaSentido, explicaDosClases } from './textos.js';
+import { TXC, htmlFiguras, generarAtras, errorAtras, feedbackAtras, explicaAtras } from '../_comun/cerillas.js';
+import {
+  generarDosClases, enunciadoDosClases, preguntaDosClases, solucionDosClases, porQueDosClases, claveDosClases,
+} from './dos-clases.js';
 import {
   generarIncognita, generarEcuacion, generarResuelve, generarPide, generarSentido, corregirResuelve,
   solucionIncognita, porQueDato, solucionEcuacion, porQueEcuacion, feedbackResuelve, solucionPide, solucionPideCorta, porQuePide,
@@ -153,6 +157,75 @@ function montarResuelve(contenedor, item, api) {
   actualizar();
 }
 
+// ─── Ejercicio 6: ¿qué figura? (cerillas hacia atrás, tarea 291) ─────────────────────────────────
+
+const enunciadoFigura = (item, api) => {
+  const { tt } = api;
+  return `<p class="instruccion">${tt(TXC.fila)(item.k)} ${tt(TXC.formula)(item.k)}</p>${htmlFiguras(item.k, api)}
+    <p class="pregunta">${tt(TXC.preguntaAtras)(item.N)}</p>`;
+};
+
+/** Un número natural (1, 2, 3…) o null. */
+const natural = texto => (/^\s*\d{1,4}\s*$/.test(texto) && Number(texto) >= 1 ? Number(texto) : null);
+
+function montarFigura(contenedor, item, api) {
+  const { tt, esc } = api;
+  contenedor.innerHTML = `
+    ${enunciadoFigura(item, api)}
+    <div class="figura-respuesta"><label for="campo-figura">${tt(TXC.figuraN)}</label>
+      <input type="text" id="campo-figura" class="campo-expresion campo-figura" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(tt(TXC.campoAtras))}"></div>
+    <button type="button" class="comprobar" id="comprobar" disabled>${api.t.comprobar}</button>
+    <button type="button" class="eleccion boton-ninguna" id="ninguna">${tt(TXC.ninguna)(item.N)}</button>`;
+  const campo = contenedor.querySelector('#campo-figura');
+  const boton = contenedor.querySelector('#comprobar');
+  const ninguna = contenedor.querySelector('#ninguna');
+  const actualizar = () => {
+    const malo = campo.value.trim() !== '' && natural(campo.value) === null;
+    campo.classList.toggle('campo-expresion--malo', malo);
+    campo.setAttribute('aria-invalid', String(malo));
+    boton.disabled = natural(campo.value) === null || api.respondido();
+  };
+  const responder = valor => {
+    if (api.respondido()) return;
+    campo.disabled = true;
+    boton.hidden = true;
+    ninguna.disabled = true;
+    const error = errorAtras(item, valor);
+    if (valor === null) ninguna.classList.add(error === null ? 'eleccion--correcta' : 'eleccion--mal');
+    else campo.classList.add(error === null ? 'campo-expresion--bien' : 'campo-expresion--mal');
+    if (error !== null && item.n === null) ninguna.classList.add('eleccion--correcta');
+    api.responder({
+      acierto: error === null, error: error ?? undefined, respuesta: valor === null ? 'ninguna' : String(valor), espera: 3600,
+      html: textos => feedbackAtras(item, valor, textos),
+    });
+  };
+  const comprobar = () => { const v = natural(campo.value); if (v !== null) responder(v); };
+  campo.addEventListener('input', actualizar);
+  campo.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); comprobar(); } });
+  boton.addEventListener('click', comprobar);
+  ninguna.addEventListener('click', () => responder(null));
+  actualizar();
+}
+
+// ─── Ejercicio 7: dos clases de cosas (tarea 291) ─────────────────────────────────────────────────
+
+const enunciadoDos = (item, { tt }) => `
+    <p class="instruccion">${tt(TX.instrucciones.dosClases)}</p><p class="problema">${tt(enunciadoDosClases(item))}</p><p class="pregunta">${tt(preguntaDosClases(item))}</p>`;
+
+function montarDos(contenedor, item, api) {
+  const opciones = item.opciones.map((o, i) => ({ valor: String(i), html: htmlEc(o.txt[api.idioma]) }));
+  montarElegir(contenedor, item, api, enunciadoDos, opciones, 'elecciones elecciones--1', valor => {
+    const o = item.opciones[Number(valor)];
+    return {
+      correctas: item.opciones.map((x, i) => (x.correcta ? String(i) : null)).filter(i => i !== null),
+      respuesta: {
+        acierto: o.correcta, error: o.id ?? undefined, respuesta: o.txt.es,
+        html: ({ idioma }) => (o.correcta ? '' : `${porQueDosClases(item, o, idioma)} `) + solucionDosClases(item, idioma),
+      },
+    };
+  });
+}
+
 const ejercicio = (i, { generar, montar, enunciado, explicacion, noLoSe }) => ({
   nombre: TX.ejercicios[i].nombre,
   detalle: TX.ejercicios[i].detalle,
@@ -170,5 +243,7 @@ arrancar({
     ejercicio(2, { generar: generarResuelve, montar: montarResuelve, enunciado: enunciadoResuelve, explicacion: explicaResuelve, noLoSe: NO_SE_HACERLO }),
     ejercicio(3, { generar: generarPide, montar: montarPide, enunciado: enunciadoPide, explicacion: explicaPide }),
     ejercicio(4, { generar: generarSentido, montar: montarSentido, enunciado: enunciadoSentido, explicacion: explicaSentido }),
+    { ...ejercicio(5, { generar: generarAtras, montar: montarFigura, enunciado: enunciadoFigura, explicacion: explicaAtras }), clave: it => `figura|${it.k}|${it.N}` },
+    { ...ejercicio(6, { generar: generarDosClases, montar: montarDos, enunciado: enunciadoDos, explicacion: explicaDosClases }), clave: claveDosClases },
   ],
 });

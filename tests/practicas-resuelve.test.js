@@ -335,3 +335,98 @@ test('ningún feedback de los ejercicios 2 y 3 lleva «-» del teclado, ni «: �
     }
   }
 });
+
+// --- Ejercicio 5: ¿cuántas soluciones? (tarea 291, D6.9) ------------------------------------------
+import {
+  generarCuantas, tipoCuantas, claseDe, errorCuantas, CLASES_CUANTAS, CASOS_LISTA_CUANTAS, EJEMPLOS_INTRO_CUANTAS,
+  COEF_MAX_CUANTAS, NUM_MAX_CUANTAS,
+} from '../practicas/resuelve/logica.js';
+import { feedback5 } from '../practicas/resuelve/ayuda.js';
+
+/** El tipo calculado a mano, con BigInt: 'una', 'cero', 'ninguna' o 'infinitas'. */
+function tipoIndep({ izq, der }) {
+  const x = ts => ts.filter(t => t.x).reduce((s, t) => s + BigInt(t.c), 0n);
+  const n = ts => ts.filter(t => !t.x).reduce((s, t) => s + BigInt(t.c), 0n);
+  const A = x(izq) - x(der), C = n(der) - n(izq);
+  if (A === 0n) return C === 0n ? 'infinitas' : 'ninguna';
+  return C === 0n ? 'cero' : 'una';
+}
+
+test('ej. 5: el tipo es el de la cuenta a mano y el reparto es un sexto, un sexto, un tercio y un tercio', () => {
+  const items = lote(generarCuantas, 291);
+  const cuenta = { una: 0, cero: 0, ninguna: 0, infinitas: 0 };
+  for (const it of items) {
+    assert.equal(it.tipo, tipoIndep(it), ecDe(it).aTexto());
+    assert.equal(tipoCuantas(ecDe(it)), it.tipo);
+    cuenta[it.tipo]++;
+  }
+  const f = k => cuenta[k] / N;
+  assert.ok(Math.abs(f('infinitas') - 1 / 6) < 0.04 && Math.abs(f('ninguna') - 1 / 6) < 0.04, JSON.stringify(cuenta));
+  assert.ok(Math.abs(f('cero') - 1 / 3) < 0.05 && Math.abs(f('una') - 1 / 3) < 0.05, JSON.stringify(cuenta));
+});
+
+test('ej. 5: cotas (cada miembro reducido: x de −6 a 6 sin 0, número de −10 a 10), más de 8 ítems y casi nunca dos miembros iguales', () => {
+  const items = lote(generarCuantas, 2911);
+  const vistos = new Set();
+  let iguales = 0;
+  for (const it of items) {
+    for (const m of [it.izq, it.der]) {
+      const a = m.filter(t => t.x).reduce((s, t) => s + t.c, 0), b = m.filter(t => !t.x).reduce((s, t) => s + t.c, 0);
+      assert.ok(a !== 0 && Math.abs(a) <= COEF_MAX_CUANTAS && Math.abs(b) <= NUM_MAX_CUANTAS, JSON.stringify(m));
+      assert.ok(m.every(t => t.c !== 0 && (t.d ?? 1) === 1 && Math.abs(t.c) <= 12));
+    }
+    if (it.tipo === 'una') { const sol = ecDe(it).resolver(); assert.ok(sol.den === 1 ? Math.abs(sol.num) <= SOL_ENTERA_MAX : sol.den <= SOL_DEN_MAX && Math.abs(sol.num) <= SOL_NUM_MAX); }
+    const ec = ecDe(it);
+    vistos.add(ec.aTexto());
+    if (ec.izq.clave() === ec.der.clave() && JSON.stringify(it.izq) === JSON.stringify(it.der)) iguales++;
+  }
+  assert.ok(vistos.size >= 2000, `${vistos.size} ecuaciones distintas`);
+  assert.ok(iguales < N * 0.06, `${iguales} con los dos miembros escritos igual`);
+});
+
+test('ej. 5: no salen la hoja, el examen, la lista de Juan Luis ni los ejemplos de la introducción', () => {
+  const reservadas = new Set([...CASOS_HOJA, ...EJEMPLOS_INTRO, ...CASOS_LISTA_CUANTAS, ...EJEMPLOS_INTRO_CUANTAS]
+    .flatMap(t => { const e = deEcuacion(t); return [e.clave(), `${e.der.clave()}=${e.izq.clave()}`]; }));
+  assert.equal(CASOS_LISTA_CUANTAS.length, 15);
+  for (const t of EJEMPLOS_INTRO_CUANTAS) assert.ok(TX.ej5.introduccion.es.includes(t) && TX.ej5.introduccion.en.includes(t), t);
+  for (const it of lote(generarCuantas, 2912)) {
+    const ec = ecDe(it);
+    assert.ok(!reservadas.has(ec.clave()), ec.aTexto());
+    assert.ok(!HUELLAS_EXAMEN.has(huellaCanonica(ec)), ec.aTexto());
+  }
+});
+
+test('ej. 5: solo la clase buena acierta, cada error tiene nombre y el de x = 0 es «sale 0, no tiene solución»', () => {
+  for (const tipo of ['una', 'cero', 'ninguna', 'infinitas']) {
+    for (const c of CLASES_CUANTAS) {
+      const e = errorCuantas(tipo, c);
+      assert.equal(e === null, c === claseDe(tipo), `${tipo}/${c}`);
+      if (e) for (const idi of ['es', 'en']) assert.ok(nombreDe(e)?.[idi], `${e} (${idi})`);
+    }
+  }
+  assert.equal(errorCuantas('cero', 'ninguna'), 'cero-como-sin-solucion');
+  assert.equal(errorCuantas('infinitas', 'ninguna'), 'infinitas-como-ninguna');
+  assert.equal(errorCuantas('ninguna', 'una'), 'sin-x-como-una');
+});
+
+test('ej. 5: el feedback lleva lo que queda (A · x = C), la conclusión buena y, al fallar, el error en segunda persona', () => {
+  const textos = idioma => ({ idioma, tt: o => o[idioma], t: {}, esc: x => x });
+  for (const it of lote(generarCuantas, 2913).slice(0, 600)) {
+    const { A, C } = ecDe(it).forma();
+    for (const idioma of ['es', 'en']) {
+      for (const c of CLASES_CUANTAS) {
+        const html = feedback5(it, c, textos(idioma));
+        const plano = html.replace(/<[^>]+>/g, '');
+        assert.doesNotMatch(html, /undefined|NaN|null|\[object|×/);
+        assert.ok(plano.includes(`${A.num === 0 ? '0' : ''}x = `), plano);
+        if (it.tipo === 'cero') assert.ok(plano.includes('x = 0'), plano);
+        if (it.tipo === 'ninguna') assert.ok(plano.includes(`0x = ${textoNum(C)}`), plano);
+        if (it.tipo === 'infinitas') assert.ok(plano.includes('0x = 0'), plano);
+        const error = errorCuantas(it.tipo, c);
+        if (error) assert.ok(plano.startsWith(idioma === 'es' ? 'Has ' : 'You '), plano);
+        else assert.ok(plano.startsWith(idioma === 'es' ? 'La resolución:' : 'The working:'), plano);
+      }
+    }
+  }
+});
+const textoNum = f => (f.num < 0 ? `−${-f.num}` : String(f.num)) + (f.den === 1 ? '' : `/${f.den}`);

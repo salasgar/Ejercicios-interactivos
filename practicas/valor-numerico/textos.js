@@ -169,6 +169,19 @@ export const TX = {
       return cabeza + (i === 'es' ? `El ${numTexto(item.N, i)} sale de ` : `That ${numTexto(item.N, i)} comes from `) + causa[i](elegida.e, item.v);
     }),
   },
+  // Ejercicio 4 (tarea 291): las cerillas. Los textos del ítem están en ../_comun/cerillas.js (TXC).
+  ej4: {
+    nombre: { es: 'Cerillas', en: 'Matchsticks' },
+    detalle: { es: '¿Cuántas cerillas tiene la figura 50 de una fila de polígonos?', en: 'How many matchsticks does figure 50 of a row of shapes have?' },
+    introduccion: {
+      es: `<h3>Cerillas</h3>
+        <p>Con cerillas se hacen filas de cuadrados: 4, 7, 10… Cada cuadrado nuevo añade 3 cerillas, porque un lado ya estaba. La figura <i>n</i> tiene <span class="cuenta">3<i>n</i> + 1</span> cerillas.</p>
+        <p>Para saber cuántas tiene una figura, sustituye <i>n</i> por su número: la figura 10 tiene <span class="cuenta">3 · 10 + 1 = 31</span>. A veces no te dan la fórmula: búscala tú mirando las figuras.</p>`,
+      en: `<h3>Matchsticks</h3>
+        <p>You can make rows of squares with matchsticks (cerillas): 4, 7, 10… Each new square adds 3 matchsticks, because one side was already there. Figure <i>n</i> has <span class="cuenta">3<i>n</i> + 1</span> matchsticks.</p>
+        <p>To find how many a figure has, replace <i>n</i> with its number: figure 10 has <span class="cuenta">3 · 10 + 1 = 31</span>. Sometimes you are not given the formula: find it by looking at the figures.</p>`,
+    },
+  },
 };
 
 export const NO_SE_HACERLO = { es: 'No sé hacerlo', en: 'I don’t know how' };

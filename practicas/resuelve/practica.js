@@ -4,6 +4,7 @@
 //   2. Paso a paso           tres huecos (el número de la x, el del otro miembro, la solución)
 //   3. Resuélvela            escribir (o elegir) el valor de x
 //   4. ¿Está bien resuelta?  tocar el paso con el error, o «Todo está bien»
+//   5. ¿Cuántas soluciones?  una, ninguna o infinitas (tarea 291)
 
 import { arrancar } from '../_comun/base.js';
 import { elecciones } from '../_comun/piezas.js';
@@ -12,10 +13,10 @@ import { aTexto as textoFraccion, fraccion } from '../_comun/fracciones.js';
 import { TX } from './textos.js';
 import {
   cuenta, htmlEc, htmlDatos, htmlSol, entreParentesis, comprobacion, resolucionHtml, sumaDeNumeros,
-  explicaPrimerPaso, explicaPasoAPaso, explicaResuelve, explicaResolucion, feedback2, feedback3,
+  explicaPrimerPaso, explicaPasoAPaso, explicaResuelve, explicaResolucion, feedback2, feedback3, feedback5, explicaCuantas,
 } from './ayuda.js';
 import {
-  generarPrimerPaso, generarPasoAPaso, generarResuelve, generarResolucion,
+  generarPrimerPaso, generarPasoAPaso, generarResuelve, generarResolucion, generarCuantas, CLASES_CUANTAS, claseDe, errorCuantas,
   ecDe, ecuacionAC, ecuacionSolucion, solDe, nombreDe,
   lineasPrevias, huecoMalo, errorHueco, leerSolucion, errorSolucion, movimientos, lineasDeResolucion, solucionDe,
 } from './logica.js';
@@ -232,6 +233,31 @@ function montar4(contenedor, item, api) {
   });
 }
 
+// ─── Ejercicio 5: ¿cuántas soluciones? ───────────────────────────────────────────────────────
+
+const enunciado5 = (item, { tt }) => `<p class="instruccion">${tt(TX.ej5.instruccion)}</p>
+  <div class="operacion">${htmlDatos(item)}</div>`;
+
+function montar5(contenedor, item, api) {
+  const { tt } = api;
+  contenedor.innerHTML = enunciado5(item, api);
+  const botones = elecciones(contenedor, {
+    clase: 'elecciones',
+    opciones: CLASES_CUANTAS.map(c => ({ valor: c, html: tt(TX.ej5.opcion[c]) })),
+    alElegir(c) {
+      if (api.respondido()) return;
+      botones.marcar([claseDe(item.tipo)], c);
+      const error = errorCuantas(item.tipo, c);
+      api.responder({
+        acierto: error === null,
+        html: textos => feedback5(item, c, textos),
+        espera: 3200,
+        ...(error ? { error, respuesta: TX.ej5.opcion[c].es } : {}),
+      });
+    },
+  });
+}
+
 // ─── La práctica ──────────────────────────────────────────────────────────────────────────────
 
 const NO_SE = { es: 'No sé hacerlo', en: 'I don’t know how' };
@@ -247,5 +273,6 @@ arrancar({
     ejercicio(TX.ej2, generarPasoAPaso, montar2, enunciado2, explicaPasoAPaso, true),
     ejercicio(TX.ej3, generarResuelve, montar3, enunciado3, explicaResuelve, true),
     ejercicio(TX.ej4, generarResolucion, montar4, enunciado4, explicaResolucion, false),
+    ejercicio(TX.ej5, generarCuantas, montar5, enunciado5, explicaCuantas, false),
   ],
 });

@@ -2,6 +2,7 @@
 
 import { solucionIncognita, solucionEcuacion, feedbackResuelve, solucionPide, solucionSentido } from './logica.js';
 import { fraccion, htmlFraccion } from '../_comun/fracciones.js';
+import { solucionDosClases } from './dos-clases.js';
 
 const c = h =>`<span class="cuenta">${h}</span>`;
 const x = '<i>x</i>';
@@ -70,6 +71,32 @@ export const TX = {
           <p>If it does not make sense, there is a mistake. It can be in the <strong>equation</strong> (it does not say what the statement says) or when <strong>solving</strong> it (a wrong step).</p>`,
       },
     },
+    // Ejercicios 6 y 7 (tarea 291): las cerillas hacia atrás (D6.4; la lógica y los textos del ítem, en
+    // ../_comun/cerillas.js) y las dos clases de cosas (D6.11; en ./dos-clases.js).
+    {
+      nombre: { es: '¿Qué figura?', en: 'Which figure?' },
+      detalle: { es: '¿Qué figura de cerillas tiene 100? A veces, ninguna', en: 'Which matchstick figure has 100? Sometimes, none' },
+      introduccion: {
+        es: `<h3>¿Qué figura?</h3>
+          <p>En una fila de cuadrados hechos con cerillas, la figura <i>n</i> tiene ${c('3<i>n</i> + 1')} cerillas. ¿Qué figura tiene 61? Se plantea una ecuación: ${c('3<i>n</i> + 1 = 61')} → ${c('3<i>n</i> = 60')} → ${c('<i>n</i> = 20')}. Es la figura 20.</p>
+          <p>¿Y con 62? ${c('3<i>n</i> = 61')}, y 61 : 3 no es exacta: <i>n</i> no es un número natural, así que <strong>ninguna figura</strong> tiene 62 cerillas (la 20 tiene 61 y la 21, 64).</p>`,
+        en: `<h3>Which figure?</h3>
+          <p>In a row of squares made with matchsticks (cerillas), figure <i>n</i> has ${c('3<i>n</i> + 1')} matchsticks. Which figure has 61? You write an equation: ${c('3<i>n</i> + 1 = 61')} → ${c('3<i>n</i> = 60')} → ${c('<i>n</i> = 20')}. It is figure 20.</p>
+          <p>And with 62? ${c('3<i>n</i> = 61')}, and 61 : 3 is not exact: <i>n</i> is not a whole number, so <strong>no figure</strong> has 62 matchsticks (figure 20 has 61 and figure 21 has 64).</p>`,
+      },
+    },
+    {
+      nombre: { es: 'Dos clases de cosas', en: 'Two kinds of things' },
+      detalle: { es: 'Cabezas y patas, monedas, ruedas: la ecuación con una sola x', en: 'Heads and legs, coins, wheels: the equation with just one x' },
+      introduccion: {
+        es: `<h3>Dos clases de cosas</h3>
+          <p>«En un corral hay patos y cerdos: 7 cabezas y 20 patas.» Con ${x} = los patos, los cerdos son <strong>los que faltan hasta 7</strong>: ${c(`7 − ${x}`)}. Patas: 2 cada pato y 4 cada cerdo, así que ${c(`2${x} + 4(7 − ${x}) = 20`)}.</p>
+          <p>Una sola ${x}: la otra clase es «total − ${x}». Con monedas de céntimos, todo en céntimos.</p>`,
+        en: `<h3>Two kinds of things</h3>
+          <p>“In a farmyard there are ducks and pigs: 7 heads and 20 legs.” With ${x} = the ducks, the pigs are <strong>the ones left up to 7</strong>: ${c(`7 − ${x}`)}. Legs: 2 for each duck and 4 for each pig, so ${c(`2${x} + 4(7 − ${x}) = 20`)}.</p>
+          <p>Just one ${x}: the other kind is “total − ${x}”. With cent coins, everything in cents.</p>`,
+      },
+    },
   ],
   instrucciones: {
     incognita: { es: 'Lee el problema. ¿Qué debe ser x? Elige algo que todavía no sabes.', en: 'Read the problem. What should x be? Choose something you do not know yet.' },
@@ -77,6 +104,7 @@ export const TX = {
     resuelve: { es: 'Resuelve el problema y escribe la respuesta (solo el número).', en: 'Solve the problem and write the answer (just the number).' },
     pide: { es: 'Este problema ya está resuelto. Contesta a la pregunta.', en: 'This problem is already solved. Answer the question.' },
     sentido: { es: 'Mira cómo lo ha resuelto otra persona. ¿Tiene sentido la solución?', en: 'Look at how someone else solved it. Does the solution make sense?' },
+    dosClases: { es: 'Elige la ecuación que plantea el problema.', en: 'Choose the equation that sets up the problem.' },
   },
   etiquetas: {
     ecuacion: { es: 'Ecuación', en: 'Equation' },
@@ -144,3 +172,11 @@ export function explicaSentido(item, ctx) {
 }
 
 const conRaya = html => html.replace(/(−?)(\d+)\/(\d+)/g, (_, menos, n, d) => htmlFraccion(fraccion(menos ? -Number(n) : Number(n), Number(d))));
+
+/** Ejercicio 7 (tarea 291): dos clases de cosas. */
+export function explicaDosClases(item, ctx) {
+  return regla(ctx, {
+    es: 'Usa una sola x: si x es el número de una clase, los de la otra son «total − x». Multiplica cada clase por lo que vale cada una (patas, ruedas, euros) y suma.',
+    en: 'Use just one x: if x is the number of one kind, the other kind is “total − x”. Multiply each kind by what each one is worth (legs, wheels, euros) and add.',
+  }) + `<p>${solucionDosClases(item, ctx.idioma)}</p>`;
+}

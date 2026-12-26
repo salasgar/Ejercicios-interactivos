@@ -67,3 +67,19 @@ test('resuelve ej. 4: dice dónde está el error (o que no hay) y cómo queda bi
     }
   }
 });
+
+test('resuelve ej. 5: la explicación lleva lo que queda al reducir y la respuesta (una, ninguna o infinitas)', () => {
+  for (const idioma of IDIOMAS) {
+    for (const item of items(L.generarCuantas, 5)) {
+      const html = A.explicaCuantas(item, ctx(idioma));
+      sinRestos(html, 'ej5');
+      const plano = html.replace(/<[^>]+>/g, '');
+      const opcion = TX5[idioma][L.claseDe(item.tipo)];
+      lleva(plano, opcion, 'ej5');
+      if (item.tipo === 'cero') lleva(plano, 'x = 0', 'ej5');
+      if (item.tipo === 'infinitas') lleva(plano, '0x = 0', 'ej5');
+    }
+  }
+});
+import { TX as TXR } from '../practicas/resuelve/textos.js';
+const TX5 = Object.fromEntries(IDIOMAS.map(i => [i, Object.fromEntries(Object.entries(TXR.ej5.opcion).map(([k, v]) => [k, v[i]]))]));
