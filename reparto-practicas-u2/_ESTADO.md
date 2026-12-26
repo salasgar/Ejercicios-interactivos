@@ -431,6 +431,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 291 | Tres ejercicios nuevos de la U6: cuántas soluciones, cerillas y dos clases de cosas | tareas/tarea-291-ejercicios-nuevos-u6.md | ninguna | 150 min | ALTO | — | salidas/291-ejercicios-nuevos-u6/ | PENDIENTE (prioridad alta) | |
 | 292 | Dos ítems nuevos de la U7: el reparto al revés y el total desde el complementario | tareas/tarea-292-items-nuevos-u7.md | 290 | 90 min | ALTO | — | salidas/292-items-nuevos-u7/ | BLOQUEADA (prioridad media) | |
 | 293 | Dos ejercicios nuevos de la U8: ¿se puede construir el triángulo?, y ¿llega?, ¿cabe? | tareas/tarea-293-ejercicios-nuevos-u8.md | 277, 287 | 120 min | ALTO | — | salidas/293-ejercicios-nuevos-u8/ | BLOQUEADA (prioridad baja) | |
+| 294 | Cuatro arreglos sueltos de la revisión: `semaforo`, `jerarquia-enteros` y `razones` | tareas/tarea-294-arreglos-sueltos-revision.md | 288 | 90 min | ALTO | — | salidas/294-arreglos-sueltos-revision/ | BLOQUEADA (prioridad media) | |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
