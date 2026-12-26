@@ -18,6 +18,8 @@ import { leer, escribir, borrar, cerrarSesion, progresoGuardado } from './_comun
 import { T, esc } from './_comun/textos.js';
 import { TAREAS, estadoTarea, fechaISO, tareaPara } from './_comun/tareas.js';
 import { diaDe } from './_comun/contador.js';
+import { problemaDe } from './ingenio/logica.js';
+import { PROFESOR_UID } from '../src/config.js';
 import { progresoDeTarea, asignacionGuardada, cargarAsignacion, asignadaAMi, alumnoGuardado, tocaLeerAsignacion, vistaPlazo, seccionesPorUnidad, seccionesPropias, unidadesAbiertas, recordarUnidad, contextoGuardado, identificar } from './vista-tareas.js';
 
 // El orden de la portada no es el del catálogo (que no se puede renumerar):
@@ -439,6 +441,25 @@ function htmlTareas(t, tareas, actual) {
 /** Una sección propia (la ortografía) se pliega y solo sale abierta si el alumno la abrió (se recuerda por su id). */
 export const seccionSaleAbierta = (id, abiertas = {}) => Boolean(abiertas[id]);
 
+/**
+ * La sección del problema de ingenio de la semana (voluntario): sale abierta mientras el alumno no la pliegue,
+ * y solo los días en que hay algo que enseñar. Los problemas los programa Juan Luis para sus alumnos
+ * (y para quien entra sin código): los de otros profesores no la ven.
+ */
+export const veIngenio = profesor => !profesor || profesor === PROFESOR_UID;
+
+function htmlIngenio(t, abiertas) {
+  const toca = veIngenio(profesor) ? problemaDe(fechaISO(new Date())) : null;
+  if (!toca) return '';
+  const { actual, anterior } = toca;
+  return `<details class="portada__unidad" data-seccion="ingenio"${abiertas.ingenio === false ? '' : ' open'}>
+          <summary><h2 class="portada__titulo-unidad">${t.ingenio_titulo}</h2></summary>
+          <ul class="lista"><li class="lista__item">
+            <div><h3>${esc((actual ?? anterior).titulo[idioma])}</h3><div class="detalle">${actual ? t.ingenio_ayuda(Boolean(anterior)) : t.ingenio_solo_solucion}</div></div>
+            <a class="boton" href="ingenio/">${t.portada_abrir}</a>
+          </li></ul></details>`;
+}
+
 /** Una sección de unidad: sus tareas y sus prácticas (con subtítulos si la unidad tiene bloques). */
 function htmlUnidad(t, seccion, filaPractica) {
   // Las de una sección propia (`seccion` en el catálogo) salen en la suya, no en la de su unidad.
@@ -481,9 +502,10 @@ function pintar() {
   const propias = seccionesPropias().map(({ seccion, practicas }) => `<details class="portada__unidad" data-seccion="${seccion.id}"${seccionSaleAbierta(seccion.id, abiertas) ? ' open' : ''}>
           <summary><h2 class="portada__titulo-unidad">${seccion.titulo[idioma]}</h2></summary>
           <ul class="lista">${practicas.map(fila).join('')}</ul></details>`);
+  // El problema de ingenio, lo primero: es una sola tarjeta, y debajo de la unidad actual no se vería.
   // Las secciones propias, debajo de la unidad actual y encima de las anteriores (arriba del todo si la actual no sale).
   const hayActual = Boolean(porUnidad[0]?.actual);
-  const secciones = [...deUnidades.slice(0, hayActual ? 1 : 0), ...propias, ...deUnidades.slice(hayActual ? 1 : 0)].join('');
+  const secciones = [htmlIngenio(t, abiertas), ...deUnidades.slice(0, hayActual ? 1 : 0), ...propias, ...deUnidades.slice(hayActual ? 1 : 0)].join('');
   const frase = { 'no-existe': t.entrada_no_existe, 'sin-red': t.espacio_sin_red, 'sin-tareas': t.espacio_sin_tareas }[avisoEspacio];
   app.innerHTML = `
     <section>

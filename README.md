@@ -164,6 +164,12 @@ en el catálogo), tras corregir lo que encontraron las dos revisiones; el reto
   separado del de la práctica libre; **la tarea 1 de Juan Luis es la excepción**
   (`progresoPorPractica: true`): sigue con el progreso de las prácticas, como se
   mandó. Detalle en [docs/practicas-unidad2.md](docs/practicas-unidad2.md), §1.
+- **Problema de ingenio de la semana** (desde el 2026-12-26; el primero sale el 2027-01-07):
+  `practicas/ingenio/`, con su sección propia arriba en la portada. Voluntario: no guarda ni envía
+  nada. Cada lunes sale un problema y, con él, la solución del anterior. Los problemas y sus fechas
+  están en `practicas/ingenio/problemas.js` (21, hasta junio de 2027; siete son del catálogo de
+  `acertijos/`); para el curso siguiente hay que poner fechas nuevas. Solo la ven los alumnos de
+  Juan Luis y quien entra sin código. Las soluciones futuras están en ese fichero, que es público.
 - **Informe diario**: `node herramientas/informe-actividad.mjs --espacio <uid>`
   (por REST, con una cuenta lectora en `LECTOR_EMAIL` y `LECTOR_CLAVE`; solo números
   de lista) resume la actividad en la tarea vigente (la obligatoria de plazo abierto

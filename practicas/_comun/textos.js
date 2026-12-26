@@ -89,6 +89,9 @@ export const T = {
     portada_vacia: 'Todavía no hay prácticas publicadas.',
     portada_tareas: 'Tareas de la semana',
     portada_practicas: 'Todas las prácticas',
+    ingenio_titulo: 'Problema de ingenio de la semana',
+    ingenio_ayuda: conSolucion => `Voluntario: no cuenta para la nota.${conSolucion ? ' Dentro está también la solución del anterior.' : ''}`,
+    ingenio_solo_solucion: 'Ya está la solución del último problema.',
     // Tarea de la semana
     volver_semana: '← Tarea de la semana',
     semana_titulo: 'Tarea de la semana',
@@ -218,6 +221,9 @@ export const T = {
     portada_vacia: 'There are no practices yet.',
     portada_tareas: 'Weekly tasks',
     portada_practicas: 'All the practices',
+    ingenio_titulo: 'Brain teaser of the week',
+    ingenio_ayuda: conSolucion => `Optional: it does not count towards your mark.${conSolucion ? ' The solution to the previous one is inside too.' : ''}`,
+    ingenio_solo_solucion: 'The solution to the last problem is here.',
     // Tarea de la semana
     volver_semana: '← Weekly task',
     semana_titulo: 'Weekly task',
