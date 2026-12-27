@@ -125,9 +125,16 @@ export function criterio(n, d) {
     const diferencia = Math.abs(a - b);
     const divisible = diferencia % 11 === 0;
     const resta = `${Math.max(a, b)} − ${Math.min(a, b)} = ${diferencia}`;
+    // Tarea 287: con una sola cifra en un lado, «la de lugar par es 2», no «las de lugar par suman 2».
+    const impar = impares.length === 1
+      ? { es: `la cifra de lugar impar es ${impares[0]}`, en: `the digit in an odd place is ${impares[0]}` }
+      : { es: `las cifras de lugar impar suman ${suma(impares)}`, en: `the digits in odd places add up to ${suma(impares)}` };
+    const par = pares.length === 0 ? { es: 'no hay ninguna de lugar par', en: 'there are none in even places' }
+      : pares.length === 1 ? { es: `la de lugar par es ${pares[0]}`, en: `the digit in an even place is ${pares[0]}` }
+        : { es: `las de lugar par suman ${suma(pares)}`, en: `the digits in even places add up to ${suma(pares)}` };
     return { divisible, razon: {
-      es: `las cifras de lugar impar suman ${suma(impares)} y las de lugar par suman ${suma(pares)}; la diferencia es ${resta}, que ${divisible ? 'es' : 'no es'} múltiplo de 11`,
-      en: `the digits in odd places add up to ${suma(impares)} and the digits in even places add up to ${suma(pares)}; the difference is ${resta}, which ${divisible ? 'is' : 'is not'} a multiple of 11`,
+      es: `${impar.es} y ${par.es}; la diferencia es ${resta}, que ${divisible ? 'es' : 'no es'} múltiplo de 11`,
+      en: `${impar.en} and ${par.en}; the difference is ${resta}, which ${divisible ? 'is' : 'is not'} a multiple of 11`,
     } };
   }
   throw new Error(`No hay criterio de divisibilidad entre ${d}`);

@@ -8,6 +8,7 @@
 //   claseCorreccion  clase de un botón de número al corregir (cuatro estados)
 //   pegarSignos  (lo usa la base, no las prácticas) mete dentro de cada cuenta
 //                el signo que la sigue o la precede, para que no se quede solo
+//   pegarEuros, vigilarEuros  (los usa la base) espacio duro delante del «€»
 
 /**
  * Botones de elegir una opción.
@@ -162,6 +163,9 @@ export function claseCorreccion(pulsado, correcto) {
 /** Signos que no pueden quedarse solos al principio de un renglón detrás de una cuenta, ni al final delante de ella. */
 export const SIGNOS_CIERRE = '.,;:)»”!?…';
 export const SIGNOS_APERTURA = '(«“¿¡';
+const NBSP = '\u00a0';
+/** Un «€» con su espacio delante (normal o duro), detrás de una cuenta: viaja con ella como un signo de cierre. */
+const EURO_DETRAS = /^[ \u00a0]€$/;
 const SIN_CIERRE = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 
 /** Etiquetas en línea que pueden envolver una cuenta sin que el signo deje de ir con ella: `<strong>…cuenta…</strong>.` */
@@ -215,7 +219,12 @@ function moverSignos(html, elegidos, colocar) {
     let z1 = e.fin;
     for (let m; (m = CIERRA_EN_LINEA.exec(html.slice(z1)));) z1 += m[0].length;
     let z2 = z1;
-    while (z2 < html.length && SIGNOS_CIERRE.includes(html[z2])) z2++;
+    // Tarea 287: el «€» detrás de la cuenta («${c('60 : 5 = 12')} €») también va con ella, con su espacio duro.
+    while (z2 < html.length) {
+      if (SIGNOS_CIERRE.includes(html[z2])) z2++;
+      else if (EURO_DETRAS.test(html.slice(z2, z2 + 2))) z2 += 2;
+      else break;
+    }
     if (z2 === z1) z1 = z2 = e.fin;
     if (a0 === a1 && z1 === z2) continue;
     salida += html.slice(pos, a0) + html.slice(a1, e.inicio) + colocar(e, html.slice(a0, a1), html.slice(z1, z2)) + html.slice(e.fin, z1);
@@ -269,6 +278,44 @@ function juntarFracciones(html) {
  * y es idempotente: lo ya pegado no queda al lado de la cuenta ni de la fracción.
  */
 export function pegarSignos(html) {
-  if (typeof html !== 'string' || !/cuenta|frac/.test(html)) return html;
-  return juntarFracciones(meterEnCuentas(html));
+  if (typeof html !== 'string') return html;
+  const pegado = pegarEuros(html);
+  if (!/cuenta|frac/.test(pegado)) return pegado;
+  return juntarFracciones(meterEnCuentas(pegado));
+}
+
+/**
+ * Tarea 287: que el «€» no se quede solo al principio de un renglón («40 / €.», visto a 375 px en letra grande).
+ * Cambia por un espacio duro (U+00A0) los espacios entre un número y su «€» («40 €»), y los de un «€» detrás de
+ * una etiqueta o al principio de un nodo de texto («<strong>40</strong> €»). «You have €40» queda igual. Sirve para
+ * texto y para HTML, y es idempotente. Lo usan `pegarSignos` (el feedback) y `vigilarEuros` (lo que pinta la práctica).
+ */
+export function pegarEuros(texto) {
+  return typeof texto === 'string' && texto.includes('€') ? texto.replace(/(^|\d|>) +€/g, `$1${NBSP}€`) : texto;
+}
+
+/**
+ * Tarea 287: aplica `pegarEuros` a todo el texto que se pinte dentro de `raiz`, ahora y cada vez que cambie (cada
+ * práctica pinta su ítem a su manera, con `innerHTML` o nodo a nodo, y lo repinta al responder). Solo toca nodos
+ * de texto con un «€» detrás de un espacio, así que el cambio no se vuelve a disparar. Sin `MutationObserver`
+ * (Node), no hace nada. Devuelve el observador (o null).
+ */
+export function vigilarEuros(raiz) {
+  if (!raiz || typeof MutationObserver === 'undefined') return null;
+  const arreglarTexto = nodo => { if (/(^|\d) +€/.test(nodo.data)) nodo.data = pegarEuros(nodo.data); };
+  const arreglar = nodo => {
+    if (nodo.nodeType === 3) return arreglarTexto(nodo);
+    if (nodo.nodeType !== 1 || !nodo.textContent.includes('€')) return;
+    const andador = nodo.ownerDocument.createTreeWalker(nodo, 4 /* NodeFilter.SHOW_TEXT */);
+    for (let t = andador.nextNode(); t; t = andador.nextNode()) arreglarTexto(t);
+  };
+  arreglar(raiz);
+  const observador = new MutationObserver(cambios => {
+    for (const c of cambios) {
+      if (c.type === 'characterData') arreglar(c.target);
+      else c.addedNodes.forEach(arreglar);
+    }
+  });
+  observador.observe(raiz, { childList: true, characterData: true, subtree: true });
+  return observador;
 }

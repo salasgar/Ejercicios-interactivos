@@ -81,8 +81,9 @@ test('geometría: las ternas del acta, contra una lista escrita a mano', () => {
   }
   const clave = t => t.map(x => x.toString()).join('-');
   assert.ok(G.TERNAS.some(t => clave(t) === '60-80-100') && !G.TERNAS.some(t => clave(t) === '10-24-26'));
-  // Las cinco escaleras del papel (figuras_u8.py): de 2 a 6 m, el pie de 0,5 a 2 m y nunca más lejos que alta.
-  assert.deepEqual(G.ternasDe(G.contexto('escalera')).map(clave).sort(), ['3/2-2-5/2', '6/5-8/5-2', '7/10-12/5-5/2', '7/5-24/5-5', '9/5-12/5-3'].sort());
+  // Tarea 287 (antes, las cinco escaleras del papel de figuras_u8.py, tres de ellas a 53°, que resbalan): lo alto,
+  // al menos 2,5 veces el pie. Con las ternas del acta quedan tres, de 2,5, 5 y 7,5 m.
+  assert.deepEqual(G.ternasDe(G.contexto('escalera')).map(clave).sort(), ['7/10-12/5-5/2', '7/5-24/5-5', '21/10-36/5-15/2'].sort());
 });
 
 test('geometría: clasificar (cuadriláteros, inclusiva; triángulos por sus lados, exclusiva; polígonos)', () => {

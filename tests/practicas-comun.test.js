@@ -384,9 +384,13 @@ test('criterios de divisibilidad: aciertan siempre y dan la razón con los núme
   assert.equal(criterio(132, 5).razon.es, 'acaba en 2, y no en 0 ni en 5');
   assert.equal(criterio(130, 10).razon.en, 'it ends in 0');
   assert.equal(criterio(135, 10).razon.es, 'acaba en 5, y no en 0');
-  assert.equal(criterio(539, 11).razon.es, 'las cifras de lugar impar suman 5 + 9 = 14 y las de lugar par suman 3; la diferencia es 14 − 3 = 11, que es múltiplo de 11');
-  assert.equal(criterio(286, 11).razon.es, 'las cifras de lugar impar suman 2 + 6 = 8 y las de lugar par suman 8; la diferencia es 8 − 8 = 0, que es múltiplo de 11');
-  assert.equal(criterio(7, 11).razon.en, 'the digits in odd places add up to 7 and the digits in even places add up to 0; the difference is 7 − 0 = 7, which is not a multiple of 11');
+  // Tarea 287: con una sola cifra en un lado, «la de lugar par es 3» (no «suman 3»).
+  assert.equal(criterio(539, 11).razon.es, 'las cifras de lugar impar suman 5 + 9 = 14 y la de lugar par es 3; la diferencia es 14 − 3 = 11, que es múltiplo de 11');
+  assert.equal(criterio(286, 11).razon.es, 'las cifras de lugar impar suman 2 + 6 = 8 y la de lugar par es 8; la diferencia es 8 − 8 = 0, que es múltiplo de 11');
+  assert.equal(criterio(286, 11).razon.en, 'the digits in odd places add up to 2 + 6 = 8 and the digit in an even place is 8; the difference is 8 − 8 = 0, which is a multiple of 11');
+  assert.equal(criterio(4235, 11).razon.es, 'las cifras de lugar impar suman 4 + 3 = 7 y las de lugar par suman 2 + 5 = 7; la diferencia es 7 − 7 = 0, que es múltiplo de 11');
+  assert.equal(criterio(66, 11).razon.es, 'la cifra de lugar impar es 6 y la de lugar par es 6; la diferencia es 6 − 6 = 0, que es múltiplo de 11');
+  assert.equal(criterio(7, 11).razon.en, 'the digit in an odd place is 7 and there are none in even places; the difference is 7 − 0 = 7, which is not a multiple of 11');
   assert.throws(() => criterio(12, 7));
 });
 

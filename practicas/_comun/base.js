@@ -37,7 +37,7 @@ import {
   leerNube, escribirNube, subirFusionado, fusionarProgreso, canonico,
   idDocumentoPractica, idDocumentoTarea, claveProgresoTarea, coleccionEspacio,
 } from './nube.js';
-import { pegarSignos } from './piezas.js';
+import { pegarSignos, vigilarEuros } from './piezas.js';
 import { datosFallo, registrarFallo, enviarPendientes } from './registro.js';
 import { crearRng } from './rng.js';
 import { TAREAS, tareaPorId } from './tareas.js';
@@ -305,6 +305,20 @@ export async function declaracionDe(ficha) {
 
 // --- La aplicación --------------------------------------------------------------
 
+/**
+ * Tarea 287: la base ya pone «✓ ¡Bien!» / «✓ Correct!» delante del feedback de un acierto; si el feedback de la
+ * práctica empieza por «Correcto:», «¡Correcto!», «¡Bien!», «Correct:» o «Correct!», salía dos veces («Correct!
+ * Correct: …»). Se quita (también detrás de etiquetas de apertura) y lo que sigue empieza en mayúscula.
+ */
+const CORRECTO_DELANTE = /^(\s*(?:<[a-z][^>]*>\s*)*)(?:¡Correcto!|¡Bien!|Correcto[:.]|Correct[!:.])\s*/i;
+export function sinCorrectoDelante(html) {
+  if (typeof html !== 'string') return html;
+  const m = CORRECTO_DELANTE.exec(html);
+  if (!m) return html;
+  const resto = html.slice(m[0].length);
+  return m[1] + resto.charAt(0).toLocaleUpperCase('es') + resto.slice(1);
+}
+
 /** Arranca una práctica. Ver el contrato en `../plantilla/practica.js`. */
 export function arrancar(practica) {
   if (soloDeclarar) {
@@ -322,6 +336,8 @@ export function arrancar(practica) {
       <main id="app" class="app"></main>`);
     app = document.querySelector('#app');
   }
+  // Tarea 287: espacio duro delante de cada «€» de la página (lo pinte la base o la práctica).
+  vigilarEuros(document.body);
 
   let ficha;
   try {
@@ -1048,7 +1064,7 @@ export function arrancar(practica) {
       const tarjeta = (i, texto) => {
         const racha = cambio.extra ? `<p class="racha">${t(i).racha_extra(RACHA, cambio.ganados - 1)}</p>` : '';
         const sumados = suma ? `<p class="racha">${t(i).suma_puntos(suma)}</p>` : '';
-        return `<div class="feedback feedback--bien"><strong>✓ ${t(i).bien}</strong> ${texto}${sumados}${racha}</div>`;
+        return `<div class="feedback feedback--bien"><strong>✓ ${t(i).bien}</strong> ${sinCorrectoDelante(texto)}${sumados}${racha}</div>`;
       };
       // `espera: 'boton'`: también el acierto espera a «Siguiente», para que se lea la razón
       // (donde se puede acertar al azar o por la razón equivocada).

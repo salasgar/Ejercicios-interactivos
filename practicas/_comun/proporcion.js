@@ -1379,6 +1379,8 @@ export function dentroDeCota(ctx, datos) {
     if (spec.lista && !spec.lista.some(v => aValor(v).equals(c.valor))) return false;
   }
   if ((ctx.tipo === 'directa' || ctx.tipo === 'inversa') && datos.a.valor.equals(datos.c.valor)) return false;
+  // Tarea 287: `razonBA` acota b : a (los huevos por persona de la tortilla: ni 12 para 3 ni 2 para 12).
+  if (ctx.razonBA && !entre(datos.b.valor.dividir(datos.a.valor), ctx.razonBA)) return false;
   if (ctx.distintos && ctx.distintos.some(([x, y]) => datos[x].valor.equals(datos[y].valor))) return false;
   return true;
 }
@@ -1416,12 +1418,26 @@ function textoDato(ctx, clave, c, idioma) {
   return aTexto(c, idioma);
 }
 
+/**
+ * Tarea 287: con un dato que vale 1, el verbo en singular: «1 kg de fresas cuesta», «¿Cuánto cuesta 1 kg?»,
+ * «1 kg of strawberries costs», «How much does 1 kg cost?». Sobre la plantilla, antes de poner los datos (así vale
+ * también para las plantillas propias de una práctica que pasen por `enunciado`).
+ */
+export function concordar(plantilla, datos) {
+  const uno = k => datos[k]?.valor?.equals?.(UNO) === true;
+  return plantilla
+    .replace(/\{(\w+)\}( de [^{}.,;?]+?)? cuestan\b/g, (m, k, de = '') => (uno(k) ? `{${k}}${de} cuesta` : m))
+    .replace(/(¿Cuánto) cuestan (\{(\w+)\})/g, (m, q, dato, k) => (uno(k) ? `${q} cuesta ${dato}` : m))
+    .replace(/(?<!\bdo )\{(\w+)\}( of [^{}.,;?]+?)? cost\b/g, (m, k, of = '') => (uno(k) ? `{${k}}${of} costs` : m))
+    .replace(/How much do (\{(\w+)\}) cost\b/g, (m, dato, k) => (uno(k) ? `How much does ${dato} cost` : m));
+}
+
 /** El enunciado del contexto con sus datos, en el idioma pedido; `pregunta` elige el texto si hay varios. */
 export function enunciado(ctx, datos, idioma = 'es', pregunta = null) {
   const plantillas = ctx[idioma];
   const p = typeof plantillas === 'string' ? plantillas : plantillas[pregunta ?? ctx.pregunta ?? Object.keys(plantillas)[0]];
   if (!p) throw new ErrorProporcion('pregunta', `El contexto ${ctx.id} no tiene la pregunta ${pregunta}`);
-  return p.replace(/\{(\w+)\}/g, (_, k) => {
+  return concordar(p, datos).replace(/\{(\w+)\}/g, (_, k) => {
     const n = /^n(\d)$/.exec(k);
     if (n) return datos.nombres[Number(n[1]) - 1];
     if (!datos[k]) throw new ErrorProporcion('dato', `Falta el dato ${k} en ${ctx.id}`);
@@ -1465,7 +1481,9 @@ export const CONTEXTOS = Object.freeze([
     a: { unidad: null, etiqueta: PERSONAS, rango: [2, 12, 1] }, b: { unidad: null, etiqueta: ET('huevo', 'huevos', 'egg', 'eggs'), rango: [2, 12, 1] },
     c: { unidad: null, etiqueta: PERSONAS, rango: [2, 12, 1] }, d: { unidad: null, etiqueta: ET('huevo', 'huevos', 'egg', 'eggs'), cota: [1, 12] },
   }, 'Una tortilla para {a} lleva {b}. ¿Cuántos huevos lleva una tortilla para {c}?',
-  'An omelette for {a} needs {b}. How many eggs does an omelette for {c} need? (omelette = tortilla)'),
+  'An omelette for {a} needs {b}. How many eggs does an omelette for {c} need? (omelette = tortilla)',
+  // Tarea 287: de 1 a 2 huevos por persona, y no uno justo por persona (79 % de los ítems saldrían «N para N»).
+  { razonBA: [1, 2], distintos: [['a', 'b']] }),
   directa('consumo-coche', 'nuevo', {
     a: { unidad: 'km', rango: [100, 1000, 50], cifras: 0 }, k: { unidad: 'L/100 km', rango: ['4', '9', '0,5'] },
     c: { unidad: 'km', rango: [100, 1000, 50], cifras: 0 }, b: { unidad: 'L', cota: [4, 90] }, d: { unidad: 'L', cota: [4, 90] },

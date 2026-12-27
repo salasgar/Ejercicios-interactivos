@@ -2092,7 +2092,9 @@ export const CONTEXTOS = Object.freeze([
     'a-ha': 'A park covers {superficie}. How many hectares is that?',
   }),
   // ── Pitágoras (U8-3A-02, U8-3A-03) ──
-  P_('escalera', 'm', { c: [2, 6], menor: ['0,5', 2] }, { c: 'largo', menor: 'pie', mayor: 'altura' }, {
+  // Tarea 287: lo alto, al menos 2,5 veces el pie (unos 68°; más tumbada, resbala). Con las ternas del acta solo
+  // quedan tres (2,5, 5 y 7,5 m; con 6 m como mucho serían dos y el generador pide tres).
+  P_('escalera', 'm', { c: [2, 8], menor: ['0,5', '2,5'], razonMax: ['2', '5'] }, { c: 'largo', menor: 'pie', mayor: 'altura' }, {
     altura: 'Una escalera de mano de {largo} está apoyada en una pared. El pie de la escalera está a {pie} de la pared. ¿A qué altura de la pared llega?',
     largo: 'Una escalera de mano apoyada en una pared llega a {altura} de altura, y su pie está a {pie} de la pared. ¿Cuánto mide la escalera?',
     pie: 'Una escalera de mano de {largo} está apoyada en una pared y llega a {altura} de altura. ¿A qué distancia de la pared está su pie?',
