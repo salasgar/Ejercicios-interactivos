@@ -40,3 +40,13 @@ nunca `--autostash`); foto del momento. Si paras: `hechos/fallos/287--<sid>.md` 
 
 ## Prohibido
 Nombres de alumnos en ningún sitio: el repositorio es público. `git add .`, `-A`, `commit -a`, `stash`, `--autostash`, `reset --hard`. Cambiar `disponible`.
+
+## Trampas conocidas
+- (s-20261227T121839-9e4f189d) Entre el número y la unidad (`1 kg`) la app ya pone un espacio duro: una búsqueda con espacio normal en un test no encuentra nada y da el test por bueno. Usar `\s`.
+- Las plantillas en inglés tienen «How much do {c} cost?»: una regla general «{k} cost → costs» lo convierte en «How much do 1 kg costs?». La general no actúa detrás de «do».
+- Un fichero de test nuevo no entra con `git commit -- ruta` (no está en el índice): `git add ruta && git commit -- rutas`.
+- La cota de la tortilla sola (1-2 huevos por persona) deja un 79 % de «N huevos para N personas»: cuenta siempre el espacio entero de casos, no solo los extremos.
+
+## Duración real
+≈ 23 min de reloj (abierto 12:18Z, cerrada 12:41Z del 27-12); estimada 90 min.
+
