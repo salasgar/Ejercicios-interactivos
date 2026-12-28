@@ -3,7 +3,7 @@
 // cadenas, y ★ la última cifra de una potencia.
 
 import { arrancar } from '../_comun/base.js';
-import { elecciones, pasos } from '../_comun/piezas.js';
+import { elecciones, pasos, campoNumero } from '../_comun/piezas.js';
 import {
   TX, simbolo, pot, cuentaDe, cadena, lineaJunta, cuentaPotencias, explicaJuntar, explicaPotencias, explicaUltima,
 } from './textos.js';
@@ -156,36 +156,29 @@ function montarPotencias(contenedor, item, api) {
   const x = TX.potencia;
   const terminos = item.terminos, ops = item.operadores, base = item.base;
   const esPotencia = item.tipo === 'potencia';
-  const t0 = terminos[0];
 
+  // El exponente se escribe en un campo (tarea 290; antes, con + y −, hasta 36 toques seguidos).
   contenedor.innerHTML = `
     <p class="instruccion">${tt(esPotencia ? x.instruccion_potencia : x.instruccion_cadena)}</p>
     <div class="cadena" id="cadena"></div>
-    <div class="centro" id="paso"></div>
-    <p class="aviso-prop aviso-prop--mal" id="aviso" aria-live="polite"></p>
+    <div class="centro"><span class="potencia-escrita"><span class="potencia-escrita__base">${base}</span><span class="potencia-escrita__exp" id="exp"></span></span></div>
     <button type="button" class="comprobar" id="comprobar">${tt(x.comprobar)}</button>`;
   contenedor.querySelector('#cadena').innerHTML = `<span class="parte">${terminos.map((t, i) => (i ? `${simbolo(ops[i - 1], idioma)} ${pot(t)}` : pot(t))).join(' ')} =</span>`;
-  const control = pasos(contenedor.querySelector('#paso'), {
-    valor: 0, min: 0, max: 36, nombre: tt(x.exponente),
-    pinta: v => `${base}<sup>${v === 0 ? '□' : v}</sup>`,
-  });
+  const boton = contenedor.querySelector('#comprobar');
+  const campo = campoNumero(contenedor.querySelector('#exp'), { nombre: tt(x.exponente), cifras: 2, idioma, boton, alEnviar: comprobar });
+  boton.addEventListener('click', () => comprobar(campo.valor()));
 
-  contenedor.querySelector('#comprobar').addEventListener('click', ev => {
-    if (api.respondido()) return;
-    const mio = control.valor();
-    // □ no es una respuesta (la solución es siempre 2 o más): se avisa y no cuenta como fallo.
-    const aviso = contenedor.querySelector('#aviso');
-    if (mio === 0) { aviso.textContent = tt(x.sin_exponente); return; }
-    aviso.textContent = '';
-    control.bloquear();
-    ev.target.hidden = true;
+  function comprobar(mio) {
+    if (api.respondido() || mio === null) return;
+    campo.bloquear();
+    boton.hidden = true;
     const bueno = item.solucion;
     const html = textos => {
       const cuenta = cuentaPotencias(item, textos, mio);
-      return mio !== bueno ? `${textos.tt(x.tu_respuesta)} ${base}<sup>${mio || '□'}</sup> ${textos.tt(x.no_da)} ${cuenta}` : cuenta;
+      return mio !== bueno ? `${textos.tt(x.tu_respuesta)} ${base}<sup>${mio}</sup> ${textos.tt(x.no_da)} ${cuenta}` : cuenta;
     };
     api.responder({ acierto: mio === bueno, html, espera: 2400 });
-  });
+  }
 }
 
 // ─── Ejercicio 3: ★ la última cifra ─────────────────────────────────────────────

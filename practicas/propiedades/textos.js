@@ -61,20 +61,19 @@ export const TX = {
   },
   potencia: {
     nombre: { es: 'Potencia de potencia y cadenas', en: 'Power of a power and chains' },
-    detalle: { es: 'Multiplica exponentes, suma o resta: elige el exponente final', en: 'Multiply, add or subtract: choose the final exponent' },
+    detalle: { es: 'Multiplica exponentes, suma o resta: escribe el exponente final', en: 'Multiply, add or subtract: write the final exponent' },
     introduccion: {
       es: `<h2>Cómo se hace</h2>
-        <p>Escribe todo como <strong>una sola potencia</strong> eligiendo el exponente con <strong>+</strong> y <strong>−</strong>.</p>
+        <p>Escribe todo como <strong>una sola potencia</strong>: escribe su <strong>exponente</strong> en el cuadro.</p>
         <p><strong>(2<sup>3</sup>)<sup>2</sup> = 2<sup>3 · 2</sup> = 2<sup>6</sup></strong>: en una potencia de una potencia se <strong>multiplican</strong> los exponentes.</p>
         <p>En una cadena, primero resuelve cada paréntesis y después suma o resta los exponentes de izquierda a derecha: <strong>5<sup>4</sup> · 5<sup>2</sup> : 5<sup>3</sup> = 5<sup>4 + 2 − 3</sup> = 5<sup>3</sup></strong>.</p>`,
       en: `<h2>How it works</h2>
-        <p>Write everything as <strong>one single power</strong> by choosing the exponent with <strong>+</strong> and <strong>−</strong>.</p>
+        <p>Write everything as <strong>one single power</strong>: write its <strong>exponent</strong> in the box.</p>
         <p><strong>(2<sup>3</sup>)<sup>2</sup> = 2<sup>3 · 2</sup> = 2<sup>6</sup></strong>: in a power of a power you <strong>multiply</strong> the exponents.</p>
         <p>In a chain, first work out each bracket, then add or subtract the exponents from left to right: <strong>5<sup>4</sup> · 5<sup>2</sup> : 5<sup>3</sup> = 5<sup>4 + 2 − 3</sup> = 5<sup>3</sup></strong>.</p>`,
     },
     instruccion_potencia: { es: 'Escribe como una sola potencia.', en: 'Write it as a single power.' },
     instruccion_cadena: { es: 'Escribe como una sola potencia.', en: 'Write it as a single power.' },
-    sin_exponente: { es: 'Primero pon el exponente con + y −.', en: 'First set the exponent with + and −.' },
     exponente: { es: 'Exponente', en: 'Exponent' },
     comprobar: { es: 'Comprobar', en: 'Check' },
     potencia_cuenta: {

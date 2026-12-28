@@ -224,6 +224,24 @@ test('el exponente sin poner (□, valor 0) nunca es la respuesta: por eso se av
   }
   for (const idioma of ['es', 'en']) {
     assert.ok(TX.juntar.sin_exponente[idioma].length > 10);
-    assert.ok(TX.potencia.sin_exponente[idioma].length > 10);
+  }
+});
+
+// Tarea 290: en el ej. 2 el exponente se escribe en un campo (antes, con + y −, hasta 36 toques).
+test('ej. 2: el exponente se escribe en un campoNumero, sin el contador + y −, y los textos ya no hablan de + y −', async () => {
+  const { readFileSync } = await import('node:fs');
+  const practica = readFileSync(new URL('../practicas/propiedades/practica.js', import.meta.url), 'utf8');
+  const ej2 = practica.slice(practica.indexOf('function montarPotencias'), practica.indexOf('// ─── Ejercicio 3'));
+  assert.match(ej2, /campoNumero\(/);
+  assert.doesNotMatch(ej2, /pasos\(/);
+  for (const idioma of ['es', 'en']) {
+    for (const t of [TX.potencia.introduccion[idioma], TX.potencia.detalle[idioma]]) assert.doesNotMatch(t, /\+<\/strong> (y|and)|con \+ y|with \+ and|elige el exponente|choose the final exponent/, t);
+  }
+  assert.equal(TX.potencia.sin_exponente, undefined);
+  // Las soluciones caben en el campo (2 cifras) y son 2 o más.
+  const rng = crearRng(290);
+  for (let i = 0; i < 2000; i++) {
+    const item = generarPotencias(rng, { aciertos: i % 14 });
+    assert.ok(Number.isInteger(item.solucion) && item.solucion >= 2 && item.solucion <= 99, `${item.solucion}`);
   }
 });
