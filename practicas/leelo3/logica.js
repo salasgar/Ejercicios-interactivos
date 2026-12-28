@@ -43,6 +43,14 @@ export const ERRORES_LECTURA = {
 /** Nombre {es, en} de cualquier error de la práctica. */
 export const nombreDe = id => (ERRORES_TIPICOS[id] ?? ERRORES_LECTURA[id])?.nombre;
 export const ESTA_DEFINIDO = id => Boolean(nombreDe(id));
+/**
+ * El nombre de un error dicho al alumno, en segunda persona: «Has leído…» / «You read…» (como `errorEnSegunda`
+ * de `_comun/cerillas.js`). Igual en toda la familia «Léelo en inglés» (tarea 289 de PU2).
+ */
+export const enSegunda = id => {
+  const { es, en } = nombreDe(id);
+  return { es: es.replace(/^Ha /, 'Has ').replace(/^Se ha /, 'Te has '), en: `You ${en.charAt(0).toLowerCase()}${en.slice(1)}` };
+};
 
 // ─── Utilidades ──────────────────────────────────────────────────────────────────────
 
@@ -67,7 +75,7 @@ const significa = (texto, otro) => lastima(`«${texto}» es ${otro}.`, `“${tex
 const seLee = (otro, texto) => lastima(`${otro} se lee «${texto}».`, `${otro} is read “${texto}”.`);
 const noIngles = texto => lastima(`«${texto}» no se dice así en inglés.`, `“${texto}” is not said like that in English.`);
 const conError = (error, cuenta) => {
-  const n = nombreDe(error);
+  const n = enSegunda(error);
   const minus = s => s.charAt(0).toLowerCase() + s.slice(1);
   return lastima(`${cuenta}: ${minus(n.es)}.`, `${cuenta}: ${minus(n.en)}.`);
 };

@@ -41,7 +41,7 @@ export const ERRORES_LEELO = {
   'vocabulario-confundido': { nombre: par('Ha tomado un término por la traducción de otro', 'Mixed up a term with the translation of another one') },
   'confunde-contrarios': { nombre: par('Ha confundido dos palabras contrarias (numerator y denominator, left y right…)', 'Mixed up two opposite words (numerator and denominator, left and right…)') },
   'confunde-parecidas': { nombre: par('Ha confundido dos palabras que se parecen (expression y equation, coefficient y constant term…)', 'Mixed up two words that look alike (expression and equation, coefficient and constant term…)') },
-  'producto-como-suma': { nombre: par('Ha leído un producto como una suma (2x como «dos más x»)', 'Read a product as a sum (2x as “two plus x”)') },
+  'producto-como-suma': { nombre: par('Ha leído un producto como una suma', 'Read a product as a sum') },
   'producto-como-division': { nombre: par('Ha leído un producto como una división', 'Read a product as a division') },
   'producto-como-resta': { nombre: par('Ha leído un producto como una resta', 'Read a product as a subtraction') },
   'division-como-producto': { nombre: par('Ha leído una división como un producto', 'Read a division as a product') },
@@ -50,8 +50,8 @@ export const ERRORES_LEELO = {
   'signo-cambiado': { nombre: par('Ha cambiado «más» por «menos» (o al revés)', 'Swapped “plus” and “minus”') },
   'signo-perdido': { nombre: par('Se ha dejado el «menos» de delante', 'Left out the “minus” at the front') },
   'numeros-cambiados': { nombre: par('Ha cambiado de sitio los dos números', 'Swapped the two numbers') },
-  'suma-de-terminos': { nombre: par('Ha juntado los dos números en uno (3x + 2 no es 5x)', 'Put the two numbers together (3x + 2 is not 5x)') },
-  'resta-al-reves': { nombre: par('Ha restado al revés (3x − 2 no es 2 − 3x)', 'Subtracted the wrong way round (3x − 2 is not 2 − 3x)') },
+  'suma-de-terminos': { nombre: par('Ha juntado los dos números en uno', 'Put the two numbers together') },
+  'resta-al-reves': { nombre: par('Ha restado al revés', 'Subtracted the wrong way round') },
   'otro-numero': { nombre: par('Ha leído otro número', 'Read a different number') },
   'consigna-confundida': { nombre: par('Ha entendido otra tarea distinta de la que pide la consigna', 'Understood a different task from the one the instruction asks for') },
   'operacion-contraria': { nombre: par('Ha entendido la operación contraria (sumar en vez de restar, multiplicar en vez de dividir)', 'Understood the opposite operation (add instead of subtract, multiply instead of divide)') },
@@ -61,6 +61,14 @@ export const ERRORES_LEELO = {
 };
 export const nombreDe = id => ERRORES_LEELO[id]?.nombre;
 export const ESTA_DEFINIDO = id => Boolean(nombreDe(id));
+/**
+ * El nombre de un error dicho al alumno, en segunda persona: «Has leído…» / «You read…» (como `errorEnSegunda`
+ * de `_comun/cerillas.js`). Igual en toda la familia «Léelo en inglés» (tarea 289 de PU2).
+ */
+export const enSegunda = id => {
+  const { es, en } = nombreDe(id);
+  return { es: es.replace(/^Ha /, 'Has ').replace(/^Se ha /, 'Te has '), en: `You ${en.charAt(0).toLowerCase()}${en.slice(1)}` };
+};
 
 // ─── Casos reservados ─────────────────────────────────────────────────────────────────────
 
@@ -303,8 +311,8 @@ function itemLectura(rng, { plantilla, instruccion, objeto, idioma }) {
     .filter(f => !objeto.esLecturaValida(f.crudo, idioma) && !objeto.lecturasValidas(idioma).includes(f.crudo))
     .map(f => ({
       texto: f.texto, error: f.error,
-      por_que: par(`«${f.texto}» es ${aTextoDe(f.expr)}, no ${aTextoDe(objeto)}: ${minus(nombreDe(f.error).es)}.`,
-        `“${f.texto}” is ${aTextoDe(f.expr)}, not ${aTextoDe(objeto)}: ${minus(nombreDe(f.error).en)}.`),
+      por_que: par(`«${f.texto}» es ${aTextoDe(f.expr)}, no ${aTextoDe(objeto)}: ${minus(enSegunda(f.error).es)}.`,
+        `“${f.texto}” is ${aTextoDe(f.expr)}, not ${aTextoDe(objeto)}: ${minus(enSegunda(f.error).en)}.`),
     }));
   return armar(rng, {
     plantilla, instruccion, notacion: `<div class="operacion">${objeto.aHtml()}</div>`,
@@ -317,8 +325,8 @@ function itemEscritura(rng, { plantilla, objeto, idioma }) {
   const lectura = lee(objeto, idioma);
   const falsas = distintas(objeto, variantesDe(objeto, rng)).map(({ expr, error }) => ({
     texto: aTextoDe(expr), html: expr.aHtml(), error,
-    por_que: par(`${aTextoDe(expr)} se lee «${lee(expr, idioma)}», no «${lectura}»: ${minus(nombreDe(error).es)}.`,
-      `${aTextoDe(expr)} is read “${lee(expr, idioma)}”, not “${lectura}”: ${minus(nombreDe(error).en)}.`),
+    por_que: par(`${aTextoDe(expr)} se lee «${lee(expr, idioma)}», no «${lectura}»: ${minus(enSegunda(error).es)}.`,
+      `${aTextoDe(expr)} is read “${lee(expr, idioma)}”, not “${lectura}”: ${minus(enSegunda(error).en)}.`),
   }));
   return armar(rng, {
     plantilla, instruccion: plantilla, notacion: frase(lectura, idioma),

@@ -72,6 +72,14 @@ export const ERRORES_LEELO = {
 /** Nombre {es, en} de cualquier error de la práctica. */
 export const nombreDe = id => (ERRORES_TIPICOS[id] ?? ERRORES_LEELO[id])?.nombre;
 export const ESTA_DEFINIDO = id => Boolean(nombreDe(id));
+/**
+ * El nombre de un error dicho al alumno, en segunda persona: «Has leído…» / «You read…» (como `errorEnSegunda`
+ * de `_comun/cerillas.js`). Igual en toda la familia «Léelo en inglés» (tarea 289 de PU2).
+ */
+export const enSegunda = id => {
+  const { es, en } = nombreDe(id);
+  return { es: es.replace(/^Ha /, 'Has ').replace(/^Se ha /, 'Te has '), en: `You ${en.charAt(0).toLowerCase()}${en.slice(1)}` };
+};
 const minus = s => s.charAt(0).toLowerCase() + s.slice(1);
 
 // ─── Casos reservados: la hoja de la unidad (en claro) y el examen semanal (por huella) ─────
@@ -271,7 +279,7 @@ export function generarPalabra(rng, sesion) {
 
 const falsaLectura = (d, v, texto, error) => ({
   texto, valor: v, error,
-  por_que: par(`«${texto}» es ${num(v, 'es')}, no ${num(d, 'es')}: ${minus(nombreDe(error).es)}.`, `“${texto}” is ${num(v, 'en')}, not ${num(d, 'en')}: ${minus(nombreDe(error).en)}.`),
+  por_que: par(`«${texto}» es ${num(v, 'es')}, no ${num(d, 'es')}: ${minus(enSegunda(error).es)}.`, `“${texto}” is ${num(v, 'en')}, not ${num(d, 'en')}: ${minus(enSegunda(error).en)}.`),
 });
 
 /** Los decimales equivocados de los errores típicos de lectura y escritura (todos de valor distinto del bueno). */
@@ -342,7 +350,7 @@ function leerDineroItem(rng, sesion) {
     const v = aDinero(eur2, cts2);
     falsas.push({
       texto, valor: v, error,
-      por_que: par(`«${texto}» es ${dinero(v, 'es')}, no ${dinero(d, 'es')}: ${minus(nombreDe(error).es)}.`, `“${texto}” is ${dinero(v, 'en')}, not ${dinero(d, 'en')}: ${minus(nombreDe(error).en)}.`),
+      por_que: par(`«${texto}» es ${dinero(v, 'es')}, no ${dinero(d, 'es')}: ${minus(enSegunda(error).es)}.`, `“${texto}” is ${dinero(v, 'en')}, not ${dinero(d, 'en')}: ${minus(enSegunda(error).en)}.`),
     });
   };
   if (eur > 0) poner(cts, eur, 'euros-y-centimos-cambiados');                      // seventy-five euros three
@@ -410,7 +418,7 @@ function leerEnEspanolItem(rng, sesion) {
     if (esLecturaValida(d, texto, 'es')) continue;
     falsas.push({
       texto, error,
-      por_que: par(`Eso es ${num(v, 'es')}, no ${num(d, 'es')}: ${minus(nombreDe(error).es)}.`, `That is ${num(v, 'en')}, not ${num(d, 'en')}: ${minus(nombreDe(error).en)}.`),
+      por_que: par(`Eso es ${num(v, 'es')}, no ${num(d, 'es')}: ${minus(enSegunda(error).es)}.`, `That is ${num(v, 'en')}, not ${num(d, 'en')}: ${minus(enSegunda(error).en)}.`),
     });
   }
   return armar(rng, {
@@ -474,7 +482,7 @@ function leerCuentaItem(op, sesion) {
     for (const { v, error } of resultados) {
       falsas.push({
         texto: lee(a, op, b, v), error,
-        por_que: par(`El resultado es ${num(c, 'es')}, no ${num(v, 'es')}: ${minus(nombreDe(error).es)}.`, `The answer is ${num(c, 'en')}, not ${num(v, 'en')}: ${minus(nombreDe(error).en)}.`),
+        por_que: par(`El resultado es ${num(c, 'es')}, no ${num(v, 'es')}: ${minus(enSegunda(error).es)}.`, `The answer is ${num(c, 'en')}, not ${num(v, 'en')}: ${minus(enSegunda(error).en)}.`),
       });
     }
     for (const [cual, x] of [['primer', a], ['segundo', b]]) {
@@ -483,7 +491,7 @@ function leerCuentaItem(op, sesion) {
       falsas.push({
         texto: cual === 'primer' ? lee(v, op, b, c) : lee(a, op, v, c),
         error: 'coma-mal-colocada',
-        por_que: par(`El ${cual} número es ${num(x, 'es')}, no ${num(v, 'es')}: ${minus(nombreDe('coma-mal-colocada').es)}.`, `The ${cual === 'primer' ? 'first' : 'second'} number is ${num(x, 'en')}, not ${num(v, 'en')}: ${minus(nombreDe('coma-mal-colocada').en)}.`),
+        por_que: par(`El ${cual} número es ${num(x, 'es')}, no ${num(v, 'es')}: ${minus(enSegunda('coma-mal-colocada').es)}.`, `The ${cual === 'primer' ? 'first' : 'second'} number is ${num(x, 'en')}, not ${num(v, 'en')}: ${minus(enSegunda('coma-mal-colocada').en)}.`),
       });
     }
     return armar(rng, {

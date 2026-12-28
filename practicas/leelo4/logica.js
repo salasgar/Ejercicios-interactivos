@@ -59,6 +59,15 @@ export const ERRORES_LECTURA = {
 /** Nombre {es, en} de cualquier error de la práctica. */
 export const nombreDe = id => (ERRORES_TIPICOS[id] ?? ERRORES_LECTURA[id])?.nombre;
 export const ESTA_DEFINIDO = id => Boolean(nombreDe(id));
+/**
+ * El nombre de un error dicho al alumno, en segunda persona: «Has leído…» / «You read…» (como `errorEnSegunda`
+ * de `_comun/cerillas.js`). Igual en toda la familia «Léelo en inglés» (tarea 289 de PU2).
+ */
+export const enSegunda = id => {
+  const { es, en } = nombreDe(id);
+  return { es: es.replace(/^Ha /, 'Has ').replace(/^Se ha /, 'Te has '), en: `You ${en.charAt(0).toLowerCase()}${en.slice(1)}` };
+};
+const minus = s => s.charAt(0).toLowerCase() + s.slice(1);
 
 // ─── Utilidades ──────────────────────────────────────────────────────────────────────────
 
@@ -220,6 +229,28 @@ export function corregirEmparejar(item, pares) {
   return { aciertos, fallos };
 }
 
+/**
+ * Al emparejar dos contrarios, el porqué con SUS palabras, en segunda persona: «Has confundido dos palabras
+ * contrarias: «numerator» y «denominator».» El nombre del error trae una lista fija de ejemplos que no son los
+ * del ítem: aquí no va (tarea 289 de PU2). `null` si no hay ningún par de contrarios entre los fallos.
+ */
+export function porQueContrarios(fallos) {
+  const vistos = new Set();
+  const pares = [];
+  for (const f of fallos) {
+    if (f.error !== 'confunde-contrarios') continue;
+    const clave = [f.en, f.puesto].sort().join('|');
+    if (vistos.has(clave)) continue;
+    vistos.add(clave);
+    pares.push([terminoDe(f.en).en, terminoDe(f.puesto).en]);
+  }
+  if (!pares.length) return null;
+  const { es, en } = enSegunda('confunde-contrarios');
+  const sinEjemplos = t => t.replace(/ \(.*\)$/, '');
+  return par(`${sinEjemplos(es)}: ${pares.map(([a, b]) => `«${a}» y «${b}»`).join('; ')}.`,
+    `${sinEjemplos(en)}: ${pares.map(([a, b]) => `“${a}” and “${b}”`).join('; ')}.`);
+}
+
 export const claveEmparejar = item => `${item.plantilla}|${[...item.en].sort().join(',')}|${item.es.join(',')}`;
 
 // ─── Ejercicio 2 · La lectura ────────────────────────────────────────────────────────────
@@ -346,8 +377,8 @@ function leerCuentaItem(op, sesion) {
     for (const { id, r: mala } of resultadosMalos(op, a, b, r)) {
       falsas.push({
         texto: leerCuenta(a, op, b, mala, est), error: id,
-        por_que: par(`En la cuenta el resultado es ${H(r)}, no ${H(mala)}: ${nombreDe(id).es.charAt(0).toLowerCase()}${nombreDe(id).es.slice(1)}.`,
-          `In the calculation the result is ${H(r)}, not ${H(mala)}: ${nombreDe(id).en.charAt(0).toLowerCase()}${nombreDe(id).en.slice(1)}.`),
+        por_que: par(`En la cuenta el resultado es ${H(r)}, no ${H(mala)}: ${minus(enSegunda(id).es)}.`,
+          `In the calculation the result is ${H(r)}, not ${H(mala)}: ${minus(enSegunda(id).en)}.`),
       });
     }
     for (const [cual, f] of [['primera', a], ['segunda', b]]) {
@@ -399,8 +430,8 @@ function leerPotenciaItem(rng) {
     vistos.add(mala.clave());
     falsas.push({
       texto: dice(f, palabra, mala), error: id,
-      por_que: par(`El resultado es ${H(r)}, no ${H(mala)}: ${nombreDe(id).es.charAt(0).toLowerCase()}${nombreDe(id).es.slice(1)}.`,
-        `The result is ${H(r)}, not ${H(mala)}: ${nombreDe(id).en.charAt(0).toLowerCase()}${nombreDe(id).en.slice(1)}.`),
+      por_que: par(`El resultado es ${H(r)}, no ${H(mala)}: ${minus(enSegunda(id).es)}.`,
+        `The result is ${H(r)}, not ${H(mala)}: ${minus(enSegunda(id).en)}.`),
     });
   }
   const inv = alReves(f);
@@ -433,7 +464,9 @@ const DEN_COMUNES = [2, 3, 4, 5, 6, 8, 10];
 
 /** Cotas de realismo de cada contexto (se escriben en la ENTREGA y las comprueba el test). */
 export const COTAS = {
-  dinero: { min: 20, max: 600 },        // dinero de un alumno, enteros (la cota general de la unidad es 2000)
+  // Dinero de un alumno, enteros, y lo que gasta de él: el tope de un gasto es 250 €, como el `gastoMax` de
+  // `fraccion-de` (con 600 € salían 6/10 de 430 € = 258 €; tarea 289 de PU2).
+  dinero: { min: 20, max: 300, gastoMax: 250 },
   pegatinas: { min: 12, max: 60 },
   trozos: { min: 4, max: 12 },          // una pizza o una tarta tiene de 3 a 15 trozos
   partes: { min: 3, max: 12 },          // partes iguales de un rectángulo
@@ -453,7 +486,8 @@ function fraccionDeCantidad(rng, { min, max }) {
 
 function queda(rng) {
   const [N] = DOS_NOMBRES(rng);
-  const { f, m } = fraccionDeCantidad(rng, COTAS.dinero);
+  let f, m;
+  do ({ f, m } = fraccionDeCantidad(rng, COTAS.dinero)); while (f.de(m) > COTAS.dinero.gastoMax);
   const gastado = f.de(m), resto = m - gastado;
   const sol = par(`«Left» es «que queda»: ${euros(m)} − ${euros(gastado)} = ${euros(resto)}.`, `“Left” means “what remains”: ${euros(m)} − ${euros(gastado)} = ${euros(resto)}.`);
   return armar(rng, {

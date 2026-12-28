@@ -10,7 +10,7 @@ import { TX, explicaEmparejar, explicaElegir, explicaDictado } from './textos.js
 import {
   generarEmparejar, generarLectura, generarQuePide, generarDictado,
   terminoDe, corregirEmparejar, claveEmparejar, claveItem,
-  corregirDictado, cuentaDelItem, textoEscrito, leerCampo, nombreDe, PAREJAS_POR_ITEM,
+  corregirDictado, cuentaDelItem, textoEscrito, leerCampo, enSegunda, porQueContrarios, PAREJAS_POR_ITEM,
 } from './logica.js';
 
 // ─── Ejercicio 1 · Emparejar ─────────────────────────────────────────────────────────────
@@ -102,7 +102,8 @@ function montarEmparejar(contenedor, item, api) {
       espera: 2600,
       html: ({ tt, idioma, esc: e }) => {
         const lista = item.en.map(id => `<li><strong lang="en">${e(terminoDe(id).en)}</strong> = <span lang="es">${e(terminoDe(id).es)}</span></li>`).join('');
-        const contrarios = fallos.some(f => f.error === 'confunde-contrarios') ? `${nombreDe('confunde-contrarios')[idioma]}. ` : '';
+        const porQue = porQueContrarios(fallos);
+        const contrarios = porQue ? `${e(porQue[idioma])} ` : '';
         return `${aciertos < PAREJAS_POR_ITEM ? `${contrarios}` : ''}${tt(TX.emparejar.correctas)}<ul class="lista-pares">${lista}</ul>`;
       },
     });
@@ -214,7 +215,7 @@ function montarDictado(contenedor, item, api) {
       error: error ?? undefined,
       respuesta: textoEscrito(escrito),
       espera: 2200,
-      html: ({ tt, idioma }) => `${tt(TX.dictado.correcta)} <span class="cuenta">${cuentaDelItem(item)}</span>.${acierto ? '' : ` ${nombreDe(error)[idioma]}.`}`,
+      html: ({ tt, idioma }) => `${tt(TX.dictado.correcta)} <span class="cuenta">${cuentaDelItem(item)}</span>.${acierto ? '' : ` ${enSegunda(error)[idioma]}.`}`,
     });
   }
   boton.addEventListener('click', comprobar);
