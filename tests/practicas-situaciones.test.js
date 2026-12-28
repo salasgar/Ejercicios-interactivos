@@ -5,12 +5,13 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { crearRng } from '../practicas/_comun/rng.js';
 import { errorValido } from '../practicas/_comun/registro.js';
 import { ERRORES_TIPICOS, fmt } from '../practicas/_comun/enteros.js';
 import {
   CONTEXTOS, IDS, PASOS, ERRORES_PROPIOS, enCota, generarEntero, generarSituacion, generarPaso,
-  opcionBuena, cuentaPaso, terminosPaso, frasesPaso, esCorrectoPaso, errorDePaso, vistaPaso,
+  opcionBuena, cuentaPaso, terminosPaso, frasesPaso, pidePaso, corregirPaso, errorDePaso, vistaPaso,
 } from '../practicas/situaciones/logica.js';
 import { TX, FRASES, FRASES_RESULTADO, ENUNCIADO_PASO, BOTON_SALTO, NOMBRE_CONTEXTO, frase, fraseResultado } from '../practicas/situaciones/textos.js';
 
@@ -219,12 +220,30 @@ test('ejercicio 3: dos frases, la del resultado y la del signo contrario, que no
   }
 });
 
-test('ejercicio 3: esCorrectoPaso exige el resultado y la frase de ese signo', () => {
-  const item = { ctx: 'temperatura', s: -3, dir: 1, m: 5, r: 2, invertir: false };
-  assert.ok(esCorrectoPaso(item, 2, 2));
-  assert.ok(!esCorrectoPaso(item, 2, -2));
-  assert.ok(!esCorrectoPaso(item, -2, 2));
-  assert.ok(!esCorrectoPaso(item, 8, 2));
+test('ejercicio 3: una sola pregunta por ítem (tarea 290): el resultado o la frase, más o menos a medias', () => {
+  const items = generar(generarPaso, 290);
+  const resultado = items.filter(it => it.pide === 'resultado').length;
+  assert.ok(items.every(it => ['resultado', 'frase'].includes(it.pide)));
+  assert.ok(resultado > items.length * 0.35 && resultado < items.length * 0.65, `${resultado} de ${items.length}`);
+  // Uno guardado de antes (sin «pide») pide el resultado.
+  const { pide: _, ...antiguo } = items[0];
+  assert.equal(pidePaso(antiguo), 'resultado');
+  // La pantalla monta un campo o dos frases, nunca las dos cosas.
+  const montar = readFileSync(new URL('../practicas/situaciones/practica.js', import.meta.url), 'utf8');
+  const paso = montar.slice(montar.indexOf('function montarPaso'), montar.indexOf('// ─── La práctica'));
+  assert.doesNotMatch(paso, /listo\(\) = \(\) => campo\.valor\(\) !== null && elegida/);
+  assert.match(paso, /if \(pide === 'frase'\)[\s\S]*return;[\s\S]*campoEntero/);
+});
+
+test('ejercicio 3: corregirPaso mira solo lo que se pide', () => {
+  const base = { ctx: 'temperatura', s: -3, dir: 1, m: 5, r: 2, invertir: false };
+  const r = { ...base, pide: 'resultado' }, f = { ...base, pide: 'frase' };
+  assert.deepEqual(corregirPaso(r, 2), { acierto: true, error: null });
+  assert.deepEqual(corregirPaso(r, -2), { acierto: false, error: errorDePaso(r, -2) });
+  assert.deepEqual(corregirPaso(r, 8), { acierto: false, error: 'suma-valores-absolutos' });
+  assert.deepEqual(corregirPaso(f, 2), { acierto: true, error: null });
+  assert.deepEqual(corregirPaso(f, -2), { acierto: false, error: 'signo-cambiado' });
+  assert.deepEqual(corregirPaso(base, 2), { acierto: true, error: null });
 });
 
 test('ejercicio 3: errorDePaso reconoce los errores típicos de la unidad con los números del ítem', () => {

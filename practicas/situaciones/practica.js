@@ -3,7 +3,7 @@
 //   1. ¿Qué entero es?     una situación → el alumno escribe el entero      (U3-1C-01)
 //   2. ¿Qué situación es?  un entero y un tema → elige entre tres frases    (U3-1C-01)
 //   3. Un paso             sube/baja, ingresa/saca: salto en el termómetro o
-//                          la recta, resultado y frase                      (U3-1C-16)
+//                          la recta; el resultado o la frase                (U3-1C-16)
 // La lógica (generadores, cotas, errores) está en `logica.js`; las frases, en `textos.js`.
 
 import { arrancar } from '../_comun/base.js';
@@ -11,8 +11,8 @@ import { elecciones } from '../_comun/piezas.js';
 import { fmt, campoEntero } from '../_comun/enteros.js';
 import { crearRecta } from '../_comun/recta-enteros.js';
 import {
-  generarEntero, generarSituacion, generarPaso, opcionBuena, frasesPaso, esCorrectoPaso,
-  errorDePaso, terminosPaso, vistaPaso,
+  generarEntero, generarSituacion, generarPaso, opcionBuena, frasesPaso, pidePaso, corregirPaso,
+  terminosPaso, vistaPaso,
 } from './logica.js';
 import { TX, frase, fraseResultado, ENUNCIADO_PASO, BOTON_SALTO, NO_SE_HACERLO, explicaEntero, explicaSituacion, explicaPaso } from './textos.js';
 
@@ -85,22 +85,21 @@ function montarSituacion(contenedor, item, api) {
 }
 
 // ─── Ejercicio 3: un paso ──────────────────────────────────────────────────────
+// Una sola pregunta por ítem (tarea 290): el resultado (un entero) o la frase (una de dos), según `pide`.
 
 const enunciadoPaso = (item, { idioma, tt }) => `
-  <p class="instruccion">${tt(TX.paso.instruccion)}</p>
+  <p class="instruccion">${tt(TX.paso.instruccion[pidePaso(item)])}</p>
   <p class="instruccion instruccion--enunciado">${ENUNCIADO_PASO[item.ctx][idioma](item)}</p>`;
 
 function montarPaso(contenedor, item, api) {
   const { tt, idioma } = api;
   const vista = vistaPaso(item);
+  const pide = pidePaso(item);
   contenedor.innerHTML = `
     ${enunciadoPaso(item, api)}
     <div id="recta"></div>
     <button type="button" class="secundario boton-salto" id="salto">${BOTON_SALTO[item.ctx][idioma](item)}</button>
-    <div id="campo"></div>
-    <p class="instruccion">${tt(TX.paso.frase_pregunta)}</p>
-    <div id="frases"></div>
-    <button type="button" class="comprobar" id="comprobar" disabled>${api.t.comprobar}</button>`;
+    <div id="respuesta"></div>`;
 
   // La recta o el termómetro: arranca en el valor de partida; el botón enseña el salto.
   const recta = crearRecta(contenedor.querySelector('#recta'), {
@@ -120,59 +119,59 @@ function montarPaso(contenedor, item, api) {
     recta.saltar({ desde: item.s, hasta: item.r, etiqueta, animar });
   };
   botonSalto.addEventListener('click', () => saltar());
+  const caja = contenedor.querySelector('#respuesta');
 
-  // El resultado (un entero) y la frase (una de dos).
-  const boton = contenedor.querySelector('#comprobar');
-  const campo = campoEntero(contenedor.querySelector('#campo'), { nombre: tt(TX.paso.nombre_campo), alEnviar: () => comprobar() });
-  let elegida = null;
-  const listo = () => campo.valor() !== null && elegida !== null;
-  const actualizar = () => { boton.disabled = !listo(); };
-  campo.elemento.addEventListener('input', actualizar);
-  contenedor.querySelector('.campo-entero__signo').addEventListener('click', actualizar);
-  const frases = frasesPaso(item);
-  const caja = contenedor.querySelector('#frases');
-  caja.className = 'elecciones elecciones--frases';
-  caja.innerHTML = frases.map((f, i) => `<button type="button" class="eleccion" data-i="${i}">${fraseResultado(item.ctx, f.v, idioma)}</button>`).join('');
-  const botonesFrase = [...caja.querySelectorAll('.eleccion')];
-  botonesFrase.forEach((b, i) => b.addEventListener('click', () => {
-    if (api.respondido()) return;
-    elegida = i;
-    botonesFrase.forEach((x, j) => x.classList.toggle('eleccion--elegida', j === i));
-    actualizar();
-  }));
-  boton.addEventListener('click', () => comprobar());
-
-  function comprobar() {
-    if (api.respondido() || !listo()) return;
-    const valor = campo.valor();
-    const vFrase = frases[elegida].v;
-    const acierto = esCorrectoPaso(item, valor, vFrase);
-    campo.bloquear();
+  function corregir(valor) {
     recta.bloquear();
-    boton.hidden = true;
-    // Los cuatro estados: la elegida buena, la elegida mala, la buena que no se eligió.
-    botonesFrase.forEach((b, i) => {
-      b.disabled = true;
-      b.classList.remove('eleccion--elegida');
-      if (frases[i].error === null) b.classList.add('eleccion--correcta');
-      else if (i === elegida) b.classList.add('eleccion--mal');
-    });
     saltar();
-    if (acierto) return api.responder({ acierto: true, html: ({ tt }) => `${tt(TX.paso.bien)(item)}`, espera: 1800 });
+    const { acierto, error } = corregirPaso(item, valor);
+    const cuenta = ({ tt }) => tt(TX.paso.bien)(item);
+    if (acierto) {
+      return api.responder({
+        acierto: true,
+        html: ({ tt }) => (pide === 'frase' ? `${cuenta({ tt })} ${tt(TX.paso.frase_bien)(item, item.ctx)}` : cuenta({ tt })),
+        espera: 1800,
+      });
+    }
     const [a, b] = terminosPaso(item);
-    const errorNumero = valor === item.r ? null : errorDePaso(item, valor);
-    const error = errorNumero ?? 'signo-cambiado';
     api.responder({
       acierto: false,
       error,
-      respuesta: `${fmt(valor)}; ${fmt(vFrase)}`,
+      respuesta: fmt(valor),
       html: ({ tt }) => {
-        const cuenta = tt(TX.paso.bien)(item);
-        const explicacion = errorNumero ? tt(TX.paso.fallo[errorNumero])(item, a, b) : tt(TX.paso.frase_mal)(item, item.ctx);
-        return `${cuenta} ${explicacion}`.trim();
+        const explicacion = pide === 'frase' ? tt(TX.paso.frase_mal)(item, item.ctx) : tt(TX.paso.fallo[error])(item, a, b);
+        return `${cuenta({ tt })} ${explicacion}`.trim();
       },
       espera: 2800,
     });
+  }
+
+  if (pide === 'frase') {
+    // La frase: dos botones, la del resultado y la del signo contrario; tocar uno responde.
+    const frases = frasesPaso(item);
+    const botones = elecciones(caja, {
+      clase: 'elecciones elecciones--frases',
+      opciones: frases.map((f, i) => ({ valor: i, html: fraseResultado(item.ctx, f.v, idioma) })),
+      alElegir(i) {
+        if (api.respondido()) return;
+        botones.marcar([frases.findIndex(f => f.error === null)], i);
+        corregir(frases[i].v);
+      },
+    });
+    return;
+  }
+
+  // El resultado: un entero escrito.
+  caja.innerHTML = `<div id="campo"></div><button type="button" class="comprobar" id="comprobar">${api.t.comprobar}</button>`;
+  const boton = caja.querySelector('#comprobar');
+  const campo = campoEntero(caja.querySelector('#campo'), { nombre: tt(TX.paso.nombre_campo), boton, alEnviar: comprobar });
+  boton.addEventListener('click', () => comprobar(campo.valor()));
+
+  function comprobar(valor) {
+    if (api.respondido() || valor === null) return;
+    campo.bloquear();
+    boton.hidden = true;
+    corregir(valor);
   }
 }
 

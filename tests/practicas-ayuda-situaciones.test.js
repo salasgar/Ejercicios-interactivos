@@ -47,17 +47,22 @@ test('situaciones · ejercicio 2: la explicación lleva la frase buena, y solo e
   }
 });
 
-test('situaciones · ejercicio 3: la explicación lleva la cuenta, el resultado y la frase', () => {
+test('situaciones · ejercicio 3: la explicación lleva la cuenta y lo que pide el ítem (el resultado o la frase)', () => {
   for (const idioma of IDIOMAS) {
     for (const item of generar(L.generarPaso, 3)) {
       const html = plano(X.explicaPaso(item, ctx(idioma)));
-      assert.ok(L.esCorrectoPaso(item, item.r, item.r));
+      assert.ok(L.corregirPaso(item, item.r).acierto);
       assert.ok(html.includes(`${L.cuentaPaso(item)} = ${fmt(item.r)}`), 'la cuenta');
-      assert.ok(html.includes(`${fmt(item.r)}, `), 'el resultado');
       const buena = L.frasesPaso(item).find(f => f.error === null);
       assert.equal(buena.v, item.r);
       const dicha = X.fraseResultado(item.ctx, buena.v, idioma);
-      assert.ok(html.endsWith(idioma === 'es' ? `con la frase «${dicha}».` : `with the sentence “${dicha}”.`), 'la frase del resultado, al final');
+      // Tarea 290: con el resultado no se habla de frases; con la frase, la frase buena al final.
+      if (L.pidePaso(item) === 'resultado') {
+        assert.ok(html.endsWith(idioma === 'es' ? `La respuesta es ${fmt(item.r)}.` : `The answer is ${fmt(item.r)}.`), 'el resultado, al final');
+        assert.doesNotMatch(html, /frase|sentence/);
+      } else {
+        assert.ok(html.endsWith(idioma === 'es' ? `es la frase «${dicha}».` : `is the sentence “${dicha}”.`), 'la frase del resultado, al final');
+      }
       // Revisión 192: el verbo es el del enunciado (en la temperatura y el ascensor no se ingresa ni se saca)
       // y, si se empieza en negativo, se dice por qué.
       if (item.ctx !== 'saldo') assert.doesNotMatch(html, /ingres|sacar|deposit|withdraw/);

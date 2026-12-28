@@ -106,7 +106,8 @@ const signo = v => Math.sign(v);
  * Ítem: { ctx, s, dir, m, r, invertir }. `s` es el valor de partida, `dir` +1 (sube, ingresa)
  * o −1 (baja, saca), `m` cuánto, `r = s + dir · m` el resultado. El resultado no es 0 y ni
  * `r` ni `−r` se salen de la cota (la frase equivocada, «Debes 40 €» o «40 grados bajo
- * cero», también tiene que poder darse). `invertir`: el orden de las dos frases.
+ * cero», también tiene que poder darse). `invertir`: el orden de las dos frases. `pide` (tarea 290,
+ * una sola pregunta por ítem): 'resultado' (escribir el entero) o 'frase' (elegir la frase), al azar.
  */
 export function generarPaso(rng) {
   for (let intento = 0; intento < 1000; intento++) {
@@ -118,10 +119,13 @@ export function generarPaso(rng) {
     const m = magnitud(rng, p.m, p.paso);
     const r = s + dir * m;
     if (!enCota(ctx, s) || !enCota(ctx, r) || !enCota(ctx, -r) || signo(r) !== objetivo) continue;
-    return { ctx, s, dir, m, r, invertir: rng.azar() < 0.5 };
+    return { ctx, s, dir, m, r, invertir: rng.azar() < 0.5, pide: rng.azar() < 0.5 ? 'resultado' : 'frase' };
   }
   throw new Error('generarPaso: no encuentro un ítem');
 }
+
+/** Qué pregunta un ítem del ejercicio 3 (uno guardado de antes de la tarea 290 no lleva `pide`: el resultado). */
+export const pidePaso = item => (item.pide === 'frase' ? 'frase' : 'resultado');
 
 /** Los dos términos con su signo, para los errores típicos: −3 + 5 → [−3, 5]; 2 − 7 → [2, −7]. */
 export const terminosPaso = item => [item.s, item.dir * item.m];
@@ -138,8 +142,15 @@ export function frasesPaso(item) {
   return item.invertir ? lista.reverse() : lista;
 }
 
-/** Correcto: el entero y la frase del signo que toca. `signoFrase` es el valor v de la frase elegida. */
-export const esCorrectoPaso = (item, valor, vFrase) => valor === item.r && vFrase === item.r;
+/**
+ * Corrige la única respuesta del ítem (tarea 290): el entero escrito si pide el resultado, o el valor
+ * de la frase elegida si pide la frase. Da { acierto, error }; la frase equivocada es siempre la del
+ * signo contrario.
+ */
+export function corregirPaso(item, respuesta) {
+  if (respuesta === item.r) return { acierto: true, error: null };
+  return { acierto: false, error: pidePaso(item) === 'frase' ? 'signo-cambiado' : errorDePaso(item, respuesta) };
+}
 
 /** Qué error típico explica un resultado equivocado (o 'otro-error'). */
 export function errorDePaso(item, valor) {

@@ -6,7 +6,7 @@
 // inglés. Los sótanos, siempre «el segundo sótano» en español y «basement 2» en inglés.
 
 import { fmt } from '../_comun/enteros.js';
-import { cuentaPaso } from './logica.js';
+import { cuentaPaso, pidePaso } from './logica.js';
 
 const ORDINAL = ['', 'primer', 'segundo', 'tercer', 'cuarto', 'quinto'];
 const grados = k => ({ es: `${k} ${k === 1 ? 'grado' : 'grados'}`, en: `${k} ${k === 1 ? 'degree' : 'degrees'}` });
@@ -175,14 +175,17 @@ export const TX = {
     detalle: { es: 'Un problema de un paso, con la recta o el termómetro', en: 'A one-step problem, with the number line or the thermometer' },
     introduccion: {
       es: `<h2>Cómo se hace</h2>
-        <p>Lees el problema, tocas el botón para ver el <strong>salto</strong> y escribes el <strong>resultado</strong>. Después eliges la frase que lo dice bien.</p>
+        <p>Lees el problema y tocas el botón para ver el <strong>salto</strong>. Unas veces escribes el <strong>resultado</strong> y otras eliges la <strong>frase</strong> que lo dice bien.</p>
         <p>Por ejemplo: hace 3 grados bajo cero y la temperatura sube 5 grados: <strong>−3 + 5 = 2</strong>, y la frase es <strong>«Ahora hace 2 grados»</strong>.</p>`,
       en: `<h2>How it works</h2>
-        <p>You read the problem, tap the button to see the <strong>jump</strong> and write the <strong>result</strong>. Then you choose the sentence that says it right.</p>
+        <p>You read the problem and tap the button to see the <strong>jump</strong>. Sometimes you write the <strong>result</strong>, and sometimes you choose the <strong>sentence</strong> that says it right.</p>
         <p>For example: it is 3 degrees below zero and the temperature rises 5 degrees: <strong>−3 + 5 = 2</strong>, and the sentence is <strong>“Now it is 2 degrees”</strong>.</p>`,
     },
-    instruccion: { es: 'Mira el salto, escribe el resultado y elige la frase.', en: 'Look at the jump, write the result and choose the sentence.' },
-    frase_pregunta: { es: '¿Qué frase dice el resultado?', en: 'Which sentence says the result?' },
+    // Una sola pregunta por ítem (tarea 290): el resultado o la frase, según `pide`.
+    instruccion: {
+      resultado: { es: 'Mira el salto y escribe el resultado.', en: 'Look at the jump and write the result.' },
+      frase: { es: 'Mira el salto y elige la frase que dice el resultado.', en: 'Look at the jump and choose the sentence that says the result.' },
+    },
     nombre_campo: { es: 'Resultado', en: 'Result' },
     recta: { es: 'Recta numérica', en: 'Number line' },
     termometro: { es: 'Termómetro', en: 'Thermometer' },
@@ -215,6 +218,10 @@ export const TX = {
         es: () => '',
         en: () => '',
       },
+    },
+    frase_bien: {
+      es: (it, ctx) => `Se dice «${fraseResultado(ctx, it.r, 'es')}».`,
+      en: (it, ctx) => `We say “${fraseResultado(ctx, it.r, 'en')}”.`,
     },
     frase_mal: {
       es: (it, ctx) => `El resultado es ${fmt(it.r)}, y se dice «${fraseResultado(ctx, it.r, 'es')}».`,
@@ -296,13 +303,15 @@ export function explicaPaso(item, { idioma, tt }) {
     ? tt({ es: ` («${INICIO_NEGATIVO[item.ctx].es}» es negativo)`, en: ` (“${INICIO_NEGATIVO[item.ctx].en}” is negative)` })
     : '';
   const paso1 = tt({ es: `Se empieza en ${fmt(item.s)}${porque}; ${sentido}:`, en: `Start at ${fmt(item.s)}${porque}; ${sentido}:` });
+  const cuenta = `${paso1} <span class="cuenta">${cuentaPaso(item)} = ${fmt(item.r)}</span>.`;
+  // El ítem pide una sola cosa (tarea 290): el resultado o la frase.
+  if (pidePaso(item) === 'resultado') {
+    return `${pasos([cuenta])} ${tt({ es: `La respuesta es ${fmt(item.r)}.`, en: `The answer is ${fmt(item.r)}.` })}`;
+  }
   const paso2 = tt({ es: 'Después se elige la frase que dice ese resultado, con su signo.', en: 'Then choose the sentence that says that result, with its sign.' });
   const resp = tt({
-    es: `La respuesta es ${fmt(item.r)}, con la frase «${fraseResultado(item.ctx, item.r, 'es')}».`,
-    en: `The answer is ${fmt(item.r)}, with the sentence “${fraseResultado(item.ctx, item.r, 'en')}”.`,
+    es: `La respuesta es la frase «${fraseResultado(item.ctx, item.r, 'es')}».`,
+    en: `The answer is the sentence “${fraseResultado(item.ctx, item.r, 'en')}”.`,
   });
-  return `${pasos([
-    `${paso1} <span class="cuenta">${cuentaPaso(item)} = ${fmt(item.r)}</span>.`,
-    paso2,
-  ])} ${resp}`;
+  return `${pasos([cuenta, paso2])} ${resp}`;
 }
