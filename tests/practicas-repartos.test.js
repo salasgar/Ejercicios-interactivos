@@ -9,7 +9,7 @@ import {
   CONTEXTOS, RAZONES, INGREDIENTES, generarCuenta, claveCuenta, erroresDeCuenta, generarReparte, claveReparte, erroresDeReparte,
   generarEstaBien, claveEstaBien, errorDeEstaBien, generarCaza, claveCaza, repartoMalo, dineroCelda, esReservado, ERRORES4_POR_LINEA,
 } from '../practicas/repartos/logica.js';
-import { TX, enunciadoReparto, quePaso, lineasCaza, explicaCuenta, explicaReparte, explicaEstaBien, explicaCaza, repartoDado, nombreErrorEstaBien, NOMBRE_ERROR } from '../practicas/repartos/textos.js';
+import { TX, enunciadoReparto, quePaso, lineasCaza, explicaCuenta, explicaReparte, explicaEstaBien, explicaCaza, repartoDado, nombreErrorEstaBien, NOMBRE_ERROR, NOMBRE_ERROR_AJENO } from '../practicas/repartos/textos.js';
 
 const N = 3000;
 const lote = (generar, semilla) => { const rng = crearRng(semilla); return Array.from({ length: N }, () => generar(rng)); };
@@ -216,6 +216,22 @@ test('el enunciado dice la razón y proporcional a qué, en los dos idiomas', ()
     assert.ok(it.ctx === 'refresco' ? /for every/.test(en) : /in proportion to/.test(en));
   }
   assert.equal(RAZONES.length, 18);
+});
+
+test('ej. 3: el reparto es ajeno: el encabezado del fallo no se lo atribuye al alumno (tarea 290)', () => {
+  const vistos = new Set();
+  for (const it of lote(generarEstaBien, 290).slice(0, 1500)) {
+    const nombre = nombreErrorEstaBien(it);
+    vistos.add(it.error ?? 'bien');
+    assert.doesNotMatch(nombre.es, /^(Has|Te has)\b/, nombre.es);
+    assert.doesNotMatch(nombre.en, /^You\b/, nombre.en);
+    if (it.error) assert.ok(NOMBRE_ERROR_AJENO[it.error], it.error);
+  }
+  // Salen todos los errores del ejercicio y el reparto bien hecho.
+  for (const e of ['partes-multiplicadas', 'partes-iguales', 'dividir-entre-cada-termino', 'intercambiadas', 'razonar-sumando', 'bien']) assert.ok(vistos.has(e), e);
+  assert.equal(NOMBRE_ERROR_AJENO['razonar-sumando'].es, 'Ese reparto se ha hecho sumando en vez de multiplicar');
+  // Los ejercicios 1 y 2, donde el alumno sí reparte, siguen en segunda persona.
+  assert.match(NOMBRE_ERROR['razonar-sumando'].es, /^Has repartido/);
 });
 
 test('ej. 3: el feedback de un fallo nombra lo que pasa con el reparto (revisión del 23-12-2026)', () => {

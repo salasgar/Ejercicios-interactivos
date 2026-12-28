@@ -80,8 +80,20 @@ export const NOMBRE_ERROR = {
   'otra-respuesta': { es: 'Ese número no sale de ningún camino habitual', en: 'That number does not come from any usual method' },
   've-un-error-donde-no-lo-hay': { es: 'Este reparto está bien hecho: no tiene ningún error', en: 'This sharing is correct: there is no mistake' },
 };
+/**
+ * Los errores de un reparto ajeno (ejercicio 3): el alumno no ha repartido, solo juzga un reparto ya hecho, así
+ * que no se le atribuyen («Has repartido sumando…»): se dice cómo se ha hecho ese reparto (tarea 290).
+ */
+export const NOMBRE_ERROR_AJENO = {
+  'partes-multiplicadas': { es: 'Ese reparto se ha hecho multiplicando las partes', en: 'That sharing was done by multiplying the parts' },
+  'partes-iguales': { es: 'Ese reparto se ha hecho a partes iguales', en: 'That sharing was done in equal parts' },
+  'dividir-entre-cada-termino': { es: 'Ese reparto se ha hecho dividiendo el total entre cada número de la razón', en: 'That sharing was done by dividing the total by each number of the ratio' },
+  intercambiadas: { es: 'En ese reparto, las partes están al revés', en: 'In that sharing, the parts are the wrong way round' },
+  'razonar-sumando': { es: 'Ese reparto se ha hecho sumando en vez de multiplicar', en: 'That sharing was done by adding instead of multiplying' },
+  've-un-error-donde-no-lo-hay': NOMBRE_ERROR['ve-un-error-donde-no-lo-hay'],
+};
 /** El nombre que encabeza el feedback de un fallo del ejercicio 3: el error del reparto que se enseña o, si estaba bien, que no lo tiene. */
-export const nombreErrorEstaBien = it => NOMBRE_ERROR[it.error ?? 've-un-error-donde-no-lo-hay'] ?? NOMBRE_ERROR['otra-respuesta'];
+export const nombreErrorEstaBien = it => NOMBRE_ERROR_AJENO[it.error ?? 've-un-error-donde-no-lo-hay'] ?? NOMBRE_ERROR['otra-respuesta'];
 
 /** Una frase para el error reconocido, con los números del ítem. */
 export function quePaso(id, it, i) {
