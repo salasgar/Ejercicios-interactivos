@@ -100,6 +100,9 @@ export const esRedondeoReservado = (d, c) => REDONDEO_HOJA.has(clave(d)) || HUEL
 
 export const CASOS_COMPARAR = ['trampa', 'normal', 'iguales', 'ceros', 'negativo'];
 
+/** En los ítems «ceros», la parte de los que llevan la misma cifra (2,05 y 2,5) en vez de dos al azar. */
+export const MISMA_CIFRA_CEROS = 0.85;
+
 /**
  * Ítem: { a, b, caso }. 40 % «trampa» (misma parte entera, uno con más cifras, y comparar por cifras daría
  * la respuesta mala), 18 % normal, 12 % iguales («=», distinta escritura: 2,5 y 2,50), 10 % cero en medio
@@ -133,9 +136,13 @@ export function generarComparar(rng) {
       const x = k0 === 0 ? decimal(rng.entero(1, 20), 0) : mk(rng.entero(0, 15), sinCeroFinal(rng, k0), k0);
       a = x; b = x.conCifras(Math.min(3, k0 + rng.entero(1, 2)));
     } else {
+      // La trampa del cero de en medio solo está si sin él se escribirían igual (2,05 y 2,5): casi siempre
+      // la misma cifra (tarea 290); antes salían al azar y en 8 de cada 9 no había trampa (7,02 y 7,8).
       const e = rng.entero(0, 15);
-      a = decimal(e * 100 + rng.entero(1, 9), 2);   // e,0d
-      b = decimal(e * 10 + rng.entero(1, 9), 1);    // e,t
+      const d = rng.entero(1, 9);
+      const t = rng.azar() < MISMA_CIFRA_CEROS ? d : rng.entero(1, 9);
+      a = decimal(e * 100 + d, 2);   // e,0d
+      b = decimal(e * 10 + t, 1);    // e,t
     }
     if (rng.azar() < 0.5) [a, b] = [b, a];
     if (esParejaReservada(P(a), P(b))) continue;

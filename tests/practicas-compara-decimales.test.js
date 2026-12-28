@@ -59,6 +59,22 @@ test('mayor: reparto de los casos, ceros finales solo en los iguales y siempre u
   }
 });
 
+test('mayor: en los ítems «ceros», casi siempre la misma cifra (2,05 y 2,5), que es donde está la trampa (tarea 290)', () => {
+  const ceros = generarN(generarComparar, 290).filter(it => it.caso === 'ceros');
+  assert.ok(ceros.length > 200, `${ceros.length}`);
+  const conTrampa = ceros.filter(it => {
+    const [x, y] = it.a.k === 2 ? [it.a, it.b] : [it.b, it.a];
+    return x.m % 10 === y.m % 10;
+  }).length;
+  const parte = conTrampa / ceros.length;
+  assert.ok(parte > 0.8 && parte < 0.95, `misma cifra en ${conTrampa} de ${ceros.length}`);
+  // Y en esos, elegir «=» es el error con nombre del cero de en medio.
+  for (const it of ceros) {
+    const [x, y] = it.a.k === 2 ? [it.a, it.b] : [it.b, it.a];
+    if (x.m % 10 === y.m % 10) assert.equal(errorComparar(it, '='), 'cero-en-medio-sin-valor');
+  }
+});
+
 test('mayor: cada símbolo malo se explica con un error con nombre', () => {
   const vistos = new Set();
   for (const item of generarN(generarComparar, 2)) {
