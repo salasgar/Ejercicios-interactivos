@@ -87,6 +87,21 @@ test('ejercicio 3: hay trampas y, entre las normales, ninguna respuesta pasa del
   assert.ok(si <= 0.7 && no <= 0.7, `si = ${si}, no = ${no}`);
 });
 
+test('ejercicio 3: la trampa sale de cientos de números, todos múltiplos de 4 y de 6 y no de 24 (tarea 294)', () => {
+  // Antes eran cinco (12, 36, 60, 84, 108) y se repetían enseguida.
+  assert.ok(NUMEROS_TRAMPA.length >= 400, `solo ${NUMEROS_TRAMPA.length} números trampa`);
+  assert.equal(new Set(NUMEROS_TRAMPA).size, NUMEROS_TRAMPA.length);
+  for (const n of NUMEROS_TRAMPA) {
+    assert.ok(n >= 10 && n <= 9999, `${n} fuera del rango del ejercicio`);
+    assert.ok(divideA(4, n) && divideA(6, n) && !divideA(24, n), `${n} no cumple la trampa`);
+  }
+  // Todos los que la cumplen hasta 9999 (comprobado por fuerza bruta, no por la fórmula).
+  const todos = Array.from({ length: 9999 }, (_, i) => i + 1).filter(n => divideA(4, n) && divideA(6, n) && !divideA(24, n));
+  assert.deepEqual([...NUMEROS_TRAMPA].sort((a, b) => a - b), todos);
+  const salen = new Set(generarN(generarSinoOTrampa, N, 3).filter(it => it.tipo === 'trampa').map(it => it.n));
+  assert.ok(salen.size > 200, `en ${N} ítems solo salen ${salen.size} números trampa distintos`);
+});
+
 test('primosDe: los primos de cada divisor compuesto', () => {
   assert.deepEqual(primosDe(6), [2, 3]);
   assert.deepEqual(primosDe(15), [3, 5]);

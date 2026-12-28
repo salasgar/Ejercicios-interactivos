@@ -69,8 +69,12 @@ export function razonesSemaforo(item, idioma) {
 // --- Ejercicio 3: criterios compuestos y la trampa del 4 y el 6 -----------------
 
 export const DIVISORES_COMPUESTOS = [6, 15, 22, 30, 33];
-/** Múltiplos de 12 que no lo son de 24: la trampa de U2-1C-09. */
-export const NUMEROS_TRAMPA = [12, 36, 60, 84, 108];
+/**
+ * Múltiplos de 12 que no lo son de 24 (12 por un impar), hasta 9999 como el resto del ejercicio: la trampa
+ * de U2-1C-09. Revisión de la línea F (tarea 294): eran cinco escritos a mano (12, 36, 60, 84, 108) y se
+ * repetían enseguida; ahora son 417, generados, y el test comprueba la trampa en cada uno.
+ */
+export const NUMEROS_TRAMPA = Array.from({ length: Math.floor((9999 / 12 + 1) / 2) }, (_, i) => 12 * (2 * i + 1));
 
 function nMultiploDe(rng, d) {
   return d * rng.entero(2, Math.floor(9999 / d));
