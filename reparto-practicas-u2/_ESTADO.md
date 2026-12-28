@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-28T18:52Z por s-20261228T185136-4284e491 al reclamar la 294 (cuatro arreglos sueltos de la revisión): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-28T18:45Z por s-20261228T183223-231fcd92 al cerrar la 288 (LISTA, commit 63717fc6; npm test 3773/3773): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-28T18:33Z por s-20261228T183223-231fcd92 al reclamar la 288 («Sum» solo para las sumas): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -33,8 +35,6 @@ Actualizado 2026-12-23T22:25Z por s-20261223T220326-e3cb1407 al cerrar la 276 (L
 Actualizado 2026-12-23T22:06Z por s-20261223T213302-d07bc6cb al cerrar la 286 (revisión de la app, U8: 8 prácticas arregladas en 11 commits, 2 revisadas, errores8 anotada; npm test 3465/3465): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-23T22:05Z por s-20261223T220326-e3cb1407 al reclamar la 276 (publicación del paquete 6 de la U8; desbloqueada: el examen 6, U8:31, LISTO desde el 21-12): **retoque de su fila**, no regeneración completa (la 286 trabaja en el mismo árbol).
-
-Actualizado 2026-12-23T21:33Z por s-20261223T213302-d07bc6cb al reclamar la 286 (revisión de la app, U8): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -427,12 +427,12 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 291 | Tres ejercicios nuevos de la U6: cuántas soluciones, cerillas y dos clases de cosas | tareas/tarea-291-ejercicios-nuevos-u6.md | ninguna | 150 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/291-ejercicios-nuevos-u6/ | LISTA | terminada 23:36Z (26-dic) · commit a3bbb4e |
 | 292 | Dos ítems nuevos de la U7: el reparto al revés y el total desde el complementario | tareas/tarea-292-items-nuevos-u7.md | 290 | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/292-items-nuevos-u7/ | PENDIENTE | — |
 | 293 | Dos ejercicios nuevos de la U8: ¿se puede construir el triángulo?, y ¿llega?, ¿cabe? | tareas/tarea-293-ejercicios-nuevos-u8.md | 277, 287 | 120 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/293-ejercicios-nuevos-u8/ | PENDIENTE | — |
-| 294 | Cuatro arreglos sueltos de la revisión: `semaforo`, `jerarquia-enteros` y `razones` | tareas/tarea-294-arreglos-sueltos-revision.md | 288 | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/294-arreglos-sueltos-revision/ | PENDIENTE | — |
+| 294 | Cuatro arreglos sueltos de la revisión: `semaforo`, `jerarquia-enteros` y `razones` | tareas/tarea-294-arreglos-sueltos-revision.md | 288 | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/294-arreglos-sueltos-revision/ | EN CURSO | s-20261228T185136-4284e491 · caduca 21:51:36Z (28-dic) |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-28 18:45Z**: BLOQUEADA 1 (277) · LISTA 288 · PENDIENTE 5 (289, 290, 292, 293, 294).
+**Foto a 2026-12-28 18:52Z**: BLOQUEADA 1 (277) · EN CURSO 1 (294) · LISTA 288 · PENDIENTE 4 (289, 290, 292, 293).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
