@@ -35,3 +35,7 @@ nunca `--autostash`); foto del momento. Si paras: `hechos/fallos/289--<sid>.md` 
 
 ## Prohibido
 Nombres de alumnos en ningún sitio: el repositorio es público. `git add .`, `-A`, `commit -a`, `stash`, `--autostash`, `reset --hard`. Cambiar `disponible`.
+
+## Trampas conocidas
+- (s-20261228T194111-9ca087b3) Los nombres de error de `_comun` (`ERRORES_TIPICOS`) no se tocan: la segunda persona se pone al pintar, con `enSegunda` de cada `logica.js`, no en el catálogo.
+- (s-20261228T194111-9ca087b3) En Chrome, el emparejar de `leelo4` solo saca un par de contrarios en algunos ítems: hacen falta unos 40 intentos (`CASOS=leelo4:1 INTENTOS=40 BUSCA='contrari|opposite'` con el script de clics). Y el primer caso de cada pasada lo corta el servidor local al arrancar (`ERR_CONNECTION_RESET`): pon uno de calentamiento delante.
