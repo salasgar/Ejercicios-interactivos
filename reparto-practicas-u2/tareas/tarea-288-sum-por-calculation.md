@@ -33,3 +33,10 @@ nunca `--autostash`); foto del momento. Si paras: `hechos/fallos/288--<sid>.md` 
 
 ## Prohibido
 Nombres de alumnos en ningún sitio: el repositorio es público. `git add .`, `-A`, `commit -a`, `stash`, `--autostash`, `reset --hard`. Cambiar `disponible`.
+
+## Trampas conocidas
+- (s-20261228T183223-231fcd92) La lista de quince prácticas salió de contar «sum» a secas: nueve solo tenían sumas de verdad
+  («the sum of the digits», «square of a sum»…). Lo que manda es el español: «cuenta» → no es «sum»; «suma» → sí.
+- En Chrome, los clics al azar no sacan corrección en los ejercicios de tocar signos (`parentesis-enteros` 1): pulsar
+  «No lo sé» (`#no-lo-se`) pinta la explicación entera en todos. Y `pkill -f` con el nombre de un guion mata también a sus
+  variantes («…-288.mjs» casó con «…-288-nolose.mjs»): matar por PID.
