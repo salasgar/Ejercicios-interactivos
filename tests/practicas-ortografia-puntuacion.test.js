@@ -15,7 +15,7 @@ import { CATALOGO } from '../practicas/_comun/catalogo.js';
 import {
   MAYUSCULAS, REGLAS_MAYUSCULAS, PUNTO_COMA, DOS_PUNTOS, CORREOS, ASUNTO_CUERPO, BANCO_CORREOS, MOTIVOS, ABREVIATURAS,
   esAsuntoCuerpo, piezasMayusculas, buenasMayusculas, explicacionMayusculas, idErrorMayusculas,
-  generarMayusculas, generarPuntoComa, generarDosPuntos, generarCorreos, explicacionElegir, idErrorElegir,
+  generarMayusculas, generarPuntoComa, generarDosPuntos, generarCorreos, explicacionElegir, idErrorElegir, ayudaElegir, faltasDeChat,
 } from '../practicas/ortografia-puntuacion/logica.js';
 import { TX } from '../practicas/ortografia-puntuacion/textos.js';
 
@@ -417,4 +417,28 @@ test('puntuación: el catálogo declara 4 ejercicios y la práctica pone sus cua
 
 test('puntuación: la etiqueta de nivel sale para los tres niveles', () => {
   for (const n of NIVELES) assert.match(etiquetaNivel(n), new RegExp(`Nivel ${n}`));
+});
+
+// Tarea 290 (hallazgo 2 de la 192): las malas con abreviaturas del chat fallan también en la mayúscula y los signos,
+// y alguna en una tilde; el motivo lo dice con las de esa mala.
+test('ej. 4: el motivo de una mala con abreviaturas del chat dice también lo demás que le falta', () => {
+  let conTilde = 0;
+  for (const item of CORREOS.filter(c => c.malas.some(([, id]) => id === 'abreviatura-de-chat'))) {
+    item.malas.forEach(([texto, id], k) => {
+      if (id !== 'abreviatura-de-chat') return;
+      const faltan = faltasDeChat(texto, item.bien);
+      // Todas van sin mayúscula y sin signos (si alguna nueva no, que el motivo no lo diga).
+      assert.equal(faltan.includes('la mayúscula'), /^\p{Ll}/u.test(texto), texto);
+      assert.equal(faltan.includes('los signos'), !/[¿?¡!.,]/.test(texto), texto);
+      if (faltan.some(f => f.startsWith('la tilde'))) conTilde++;
+      const plano = h => h.replace(/<[^>]+>/g, '');
+      const explicacion = plano(explicacionElegir(item, k + 1));
+      assert.match(explicacion, /abreviaturas del chat .*, y faltan la mayúscula(, | y )los signos/, explicacion);
+      assert.match(plano(ayudaElegir(item)), /y faltan la mayúscula(, | y )los signos/);
+    });
+  }
+  assert.equal(conTilde, 2, '«estás» y «sé»');
+  assert.deepEqual(faltasDeChat('hola q tal estas', 'Hola. ¿Qué tal estás?'), ['la mayúscula', 'los signos', 'la tilde de «estás»']);
+  // «q» por «qué» es la abreviatura, no una tilde que falta.
+  assert.deepEqual(faltasDeChat('x q no hay clase hoy', '¿Por qué no hay clase hoy?'), ['la mayúscula', 'los signos']);
 });

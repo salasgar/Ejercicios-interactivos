@@ -456,9 +456,36 @@ export function explicacionElegir(item, k) {
       : `«${esc(item.texto)}» es lo que le cuentas o le preguntas al profesor: va en el <b>cuerpo</b>. El asunto es un título corto.`;
   }
   const bien = `Bien escrita: <b>${html(item.bien)}</b>`;
-  if (Number(k) > 0) return `${bien}<br>En la que has elegido, ${esc(MOTIVOS[item.malas[k - 1][1]])}.`;
-  const [m1, m2] = item.malas.map(([, id]) => esc(MOTIVOS[id]));
+  const motivo = ([texto, id]) => esc(id === ABREV ? motivoChat(texto, item.bien) : MOTIVOS[id]);
+  if (Number(k) > 0) return `${bien}<br>En la que has elegido, ${motivo(item.malas[k - 1])}.`;
+  const [m1, m2] = item.malas.map(motivo);
   return `${bien}<br>${m1 === m2 ? `En las otras dos, ${m1}.` : `En una de las otras, ${m1}; en la otra, ${m2}.`}`;
+}
+
+/**
+ * Lo que le falta, además de las palabras enteras, a una mala con abreviaturas del chat (ej. 4, nivel 1): todas van
+ * sin mayúscula y sin signos, y alguna sin tilde («hola q tal estas»). Tarea 290 (hallazgo 2 de la 192): antes el
+ * motivo solo nombraba las abreviaturas. Las palabras abreviadas no cuentan como tilde que falta («q» por «qué»).
+ */
+export function faltasDeChat(texto, bien) {
+  const faltan = [];
+  if (/^[¿¡]?\p{Lu}/u.test(bien) && /^\p{Ll}/u.test(texto)) faltan.push('la mayúscula');
+  const signos = t => (t.match(/[¿?¡!.,:;]/g) ?? []).length;
+  if (signos(texto) < signos(bien)) faltan.push('los signos');
+  const malas = texto.split(/\s+/).flatMap(p => (ABREVIATURAS[p.toLowerCase()] ? ABREVIATURAS[p.toLowerCase()].split(' ').map(() => null) : [limpia(p)]));
+  const buenas = bien.split(/\s+/).map(limpia).filter(Boolean);
+  if (malas.length === buenas.length) {
+    const sinTilde = buenas.filter((p, i) => malas[i] !== null && p.toLowerCase() !== malas[i].toLowerCase()
+      && sinAcentos(p.toLowerCase()) === malas[i].toLowerCase()).map(p => `«${p.toLowerCase()}»`);
+    if (sinTilde.length) faltan.push(`${sinTilde.length > 1 ? 'las tildes de' : 'la tilde de'} ${enLista(sinTilde)}`);
+  }
+  return faltan;
+}
+
+/** El motivo de una mala con abreviaturas del chat, con lo demás que le falta: «…, y faltan la mayúscula y los signos». */
+function motivoChat(texto, bien) {
+  const faltan = faltasDeChat(texto, bien);
+  return faltan.length ? `${MOTIVOS[ABREV]}, y ${faltan.length > 1 || faltan[0] === 'los signos' ? 'faltan' : 'falta'} ${enLista(faltan)}` : MOTIVOS[ABREV];
 }
 
 /** La ayuda de «No lo sé» de «¿cuál está bien escrita?»: la explicación y la respuesta, explícita al final. */
@@ -470,6 +497,7 @@ export function explicacionElegir(item, k) {
 // para las dos y no repetido palabra por palabra; y en los correos sin tildes, la tarjeta nombra las
 // palabras de ese correo que las llevan, en vez de la lista fija «qué, cuándo, explicación…».
 function motivoAyuda(texto, id, bien) {
+  if (id === ABREV) return motivoChat(texto, bien);
   if (id !== TILDE) return MOTIVOS[id];
   const malas = texto.split(/\s+/);
   const buenas = bien.split(/\s+/);
