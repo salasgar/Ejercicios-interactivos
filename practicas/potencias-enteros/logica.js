@@ -37,8 +37,8 @@ export const producto = item => item.factores.reduce((p, f) => p * f, 1) || 0;
 /** Posiciones de los factores negativos. */
 export const posicionesNegativas = item => item.factores.flatMap((f, i) => (f < 0 ? [i] : []));
 
-/** La expresión del ítem: (−2) · 3 · (−1) · (−5). */
-export const expresionProducto = item => item.factores.map(fmtPar).join(' · ');
+/** La expresión del ítem: −2 · 3 · (−1) · (−5). El primer factor negativo, sin paréntesis (tarea 290). */
+export const expresionProducto = item => item.factores.map((f, i) => (i === 0 ? fmt(f) : fmtPar(f))).join(' · ');
 
 /** Los factores en valor absoluto: 2 · 3 · 1 · 5. */
 export const absolutosProducto = item => item.factores.map(Math.abs).join(' · ');

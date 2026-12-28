@@ -267,7 +267,16 @@ test('el menos que se ve es U+2212 en todos los textos generados con números', 
   assert.ok(TX.ej4.los_dos.es(7, 49).includes('−7'));
   assert.ok(TX.ej4.negativa_no_existe.es(49).includes('√(−49)'));
   assert.equal(fmt(-3), '−3');
-  assert.ok(expresionProducto({ factores: [-2, 3, -1] }).startsWith('(−2)'));
+  // Tarea 290: el primer factor negativo, sin paréntesis; los demás, con ellos.
+  assert.equal(expresionProducto({ factores: [-2, 3, -1] }), '−2 · 3 · (−1)');
+  assert.equal(expresionProducto({ factores: [-1, -4, 3, 2] }), '−1 · (−4) · 3 · 2');
+  assert.equal(expresionProducto({ factores: [4, -5, 0] }), '4 · (−5) · 0');
+  for (const item of Array.from({ length: 2000 }, ((rng) => () => generarProducto(rng))(crearRng(290)))) {
+    const e = expresionProducto(item);
+    assert.ok(!e.startsWith('('), e);
+    assert.doesNotMatch(e, /· −/, e);
+    assert.equal(evaluar(e), producto(item), e);
+  }
 });
 
 test('los textos de la práctica existen en español e inglés y las clases del catálogo coinciden', () => {
@@ -293,6 +302,6 @@ test('ej. 1: el feedback sin negativos no repite la cuenta; con negativos, la de
     assert.match(con, /2 · 2 · 4 = 16/, con);
     assert.match(con, /2 · \(−2\) · 4 = −16/, con);
     const cero = plano(feedbackProducto({ factores: [-1, 0, -5] }, 2, ctx));
-    assert.match(cero, /\(−1\) · 0 · \(−5\) = 0/, cero);
+    assert.match(cero, /(^|[^(])−1 · 0 · \(−5\) = 0/, cero); // tarea 290: el primero, sin paréntesis
   }
 });
