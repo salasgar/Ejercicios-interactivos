@@ -76,6 +76,15 @@ export const CONTEXTOS_SENCILLA = Object.freeze({
 const IDS_SENCILLA = Object.keys(CONTEXTOS_SENCILLA);
 export const MAX_TERMINO_SENCILLA = 300;
 
+/** El mayor primo que divide a n (1 si n es 1). */
+export const mayorPrimo = n => { let m = 1; for (let p = 2; p * p <= n; p++) while (n % p === 0) { m = p; n /= p; } return n > 1 ? n : m; };
+/**
+ * Los factores comunes (el m.c.d.) de «la razón más sencilla», de 2 a 50 y sin primos mayores que 11, para que
+ * se puedan sacar con los criterios del curso (revisión de la línea F, tarea 294: con 31 o 47, «93 mL de zumo y
+ * 217 mL de agua», no hay manera en 1.º).
+ */
+export const FACTORES_SENCILLA = Object.freeze(Array.from({ length: 49 }, (_, i) => i + 2).filter(k => mayorPrimo(k) <= 11));
+
 function crearEquivalentes(rng) {
   return rng.azar() < 0.5 ? generarElegir(rng) : generarSencilla(rng);
 }
@@ -102,7 +111,7 @@ function generarElegir(rng) {
 function generarSencilla(rng) {
   for (let i = 0; i < 5000; i++) {
     const [p, q] = rng.elegir(PAREJAS);
-    const k = rng.entero(2, 50);
+    const k = rng.elegir(FACTORES_SENCILLA);
     const ctx = rng.elegir(IDS_SENCILLA);
     const c = CONTEXTOS_SENCILLA[ctx];
     const a = p * k, b = q * k;
@@ -145,7 +154,7 @@ function crearProporcion(rng) {
     const k1 = rng.entero(1, maxK), k2 = rng.entero(1, maxK);
     if (k1 === k2) continue;
     let [a, b, c, d] = [p * k1, q * k1, p * k2, q * k2];
-    let error = null;
+    let error = null, desviado = null;
     if (!si) {
       if (rng.azar() < 0.5) {
         const m = rng.entero(1, 6);
@@ -156,6 +165,7 @@ function crearProporcion(rng) {
         const delta = rng.azar() < 0.5 ? 1 : -1;
         const cual = rng.entero(0, 3);
         const t = [a, b, c, d];
+        desviado = { cual, antes: t[cual] };
         t[cual] += delta;
         [a, b, c, d] = t;
         error = 'termino-desviado';
@@ -163,8 +173,13 @@ function crearProporcion(rng) {
       if (a < 1 || b < 1 || c < 1 || d < 1 || Math.max(a, b, c, d) > MAX_TERMINO_PROPORCION) continue;
       if (iguales(a, b, c, d) || iguales(a, b, d, c)) continue;
     }
-    if (rng.azar() < 0.5) [a, b, c, d] = [c, d, a, b];
-    const it = { a, b, c, d, si, error };
+    if (rng.azar() < 0.5) {
+      [a, b, c, d] = [c, d, a, b];
+      if (desviado) desviado = { ...desviado, cual: (desviado.cual + 2) % 4 };
+    }
+    // `desviado` (solo con «termino-desviado»): qué término se cambió (0-3: a, b, c, d) y lo que valía, para que el
+    // feedback diga cuál es (revisión de la línea F, tarea 294).
+    const it = desviado ? { a, b, c, d, si, error, desviado } : { a, b, c, d, si, error };
     if (si && hacenFaltaCuentas(it) !== dificil) continue;
     return it;
   }

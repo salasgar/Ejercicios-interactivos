@@ -280,7 +280,16 @@ export function feedbackProporcion(it, error, idioma) {
       const m = Math.abs(it.c - it.a);
       return dos(`A ${fr(Math.min(it.a, it.c), Math.min(it.b, it.d))} se le ha sumado ${m} arriba y abajo, y sumar no mantiene la razón.`, `${m} was added to the top and the bottom of ${fr(Math.min(it.a, it.c), Math.min(it.b, it.d))}, and adding does not keep the ratio.`, idioma);
     },
-    'termino-desviado': () => dos('Un solo término cambia en 1 y la razón ya no es la misma: hay que calcular.', 'One term changes by 1 and the ratio is no longer the same: you have to calculate.', idioma),
+    'termino-desviado': () => {
+      // Qué término no encaja y con cuál sí habría proporción (revisión de la línea F, tarea 294: antes no decía cuál).
+      const { cual, antes } = it.desviado;
+      const t = [it.a, it.b, it.c, it.d];
+      const bien = t.map((v, i) => (i === cual ? antes : v));
+      const donde = dos(`${cual % 2 ? 'abajo' : 'arriba'} en la ${cual < 2 ? 'primera' : 'segunda'} razón`, `${cual % 2 ? 'the bottom' : 'the top'} of the ${cual < 2 ? 'first' : 'second'} ratio`, idioma);
+      const igualdad = cuenta(`${fr(bien[0], bien[1])} = ${fr(bien[2], bien[3])}`);
+      return dos(`Casi forman proporción: con un ${antes} en lugar del ${t[cual]} (${donde}) sí la formarían, ${igualdad}. Pero basta un término distinto para que la razón cambie: hay que calcular.`,
+        `They nearly form a proportion: with ${antes} instead of ${t[cual]} (${donde}) they would, ${igualdad}. But one different term is enough to change the ratio: you have to calculate.`, idioma);
+    },
   }[error];
   return `${aparte ? `${aparte()} ` : ''}${cuentas}. ${final}`;
 }

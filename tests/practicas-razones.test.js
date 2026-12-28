@@ -147,6 +147,23 @@ test('ejercicio 2: (a) una sola equivalente por valor; (b) solo vale la irreduci
   assert.equal(CONTEXTOS_SENCILLA.azucar.maxRazon, 2);
 });
 
+test('ejercicio 2 (b): el m.c.d. se saca con los criterios del curso, sin primos mayores que 11 (tarea 294)', () => {
+  // Antes llegaba a 31 o 47 («93 mL de zumo y 217 mL de agua»). Contado sobre 20 000 ítems.
+  const mayorPrimo = n => { let m = 1; for (let p = 2; n > 1; p++) while (n % p === 0) { m = p; n /= p; } return m; };
+  const escribir = lote(generarEquivalentes, 2941, 20000).filter(i => i.tipo === 'escribir');
+  assert.ok(escribir.length > 9000);
+  const porContexto = new Map();
+  for (const it of escribir) {
+    const a = it.p * it.k, b = it.q * it.k;
+    assert.ok(mayorPrimo(mcd(a, b)) <= 11, `${a} y ${b}: m.c.d. ${mcd(a, b)}`);
+    assert.ok(mayorPrimo(a) <= 11 && mayorPrimo(b) <= 11, `${a} y ${b}`);
+    porContexto.set(it.ctx, (porContexto.get(it.ctx) ?? new Set()).add(it.k));
+  }
+  // Ningún contexto se queda con uno o dos factores: sigue habiendo variedad.
+  for (const [ctx, ks] of porContexto) assert.ok(ks.size >= 4, `${ctx}: solo ${[...ks]}`);
+  assert.ok(new Set(escribir.map(i => i.k)).size >= 25);
+});
+
 test('ejercicio 2: textos y feedback en los dos idiomas, con los números', () => {
   for (const it of lote(generarEquivalentes, 2124, 800)) for (const idioma of IDIOMAS) {
     const enun = enunciadoEquivalentes(it, { idioma });
@@ -198,6 +215,29 @@ test('ejercicio 3: el feedback lleva las dos cuentas con los productos cruzados'
     assert.ok(f.includes(`${it.a} · ${it.d} = ${it.a * it.d}`), f);
     assert.ok(f.includes(`${it.b} · ${it.c} = ${it.b * it.c}`), f);
   }
+});
+
+test('ejercicio 3: con un término desviado, el feedback dice cuál, dónde está y con qué número habría proporción (tarea 294)', () => {
+  const desviados = lote(generarProporcion, 2942, 4000).filter(it => it.error === 'termino-desviado');
+  assert.ok(desviados.length > 400);
+  for (const it of desviados) {
+    const t = [it.a, it.b, it.c, it.d];
+    const { cual, antes } = it.desviado;
+    assert.equal(Math.abs(t[cual] - antes), 1, 'cambiado en 1');
+    const bien = t.map((v, i) => (i === cual ? antes : v));
+    assert.equal(bien[0] * bien[3], bien[1] * bien[2], `con ${antes} en lugar de ${t[cual]} sí es proporción`);
+    for (const idioma of IDIOMAS) {
+      const f = plano(feedbackProporcion(it, 'termino-desviado', idioma));
+      sinRestos(f, claveProporcion(it));
+      const donde = idioma === 'es'
+        ? `${cual % 2 ? 'abajo' : 'arriba'} en la ${cual < 2 ? 'primera' : 'segunda'} razón`
+        : `${cual % 2 ? 'the bottom' : 'the top'} of the ${cual < 2 ? 'first' : 'second'} ratio`;
+      assert.ok(f.includes(idioma === 'es' ? `con un ${antes} en lugar del ${t[cual]} (${donde})` : `with ${antes} instead of ${t[cual]} (${donde})`), f);
+      assert.ok(f.includes(`${it.a} · ${it.d} = ${it.a * it.d}`), f);
+    }
+  }
+  // Los «sí» y los de sumar el mismo número no llevan el dato.
+  for (const it of lote(generarProporcion, 2943, 500)) if (it.error !== 'termino-desviado') assert.equal(it.desviado, undefined);
 });
 
 test('ejercicio 4: la solución es natural, cuadra en cruz, la x va arriba o abajo y se calcula con los productos cruzados', () => {
