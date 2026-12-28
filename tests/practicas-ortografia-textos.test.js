@@ -446,3 +446,10 @@ test('ortografia-textos: ninguna explicación de la puntuación dice «dos punto
   const { PUNTUA, explicacionPuntua } = await import('../practicas/ortografia-textos/logica.js');
   for (const it of PUNTUA) assert.doesNotMatch(explicacionPuntua(it), /van dos puntos/, it.texto);
 });
+
+// Tarea 290: «olvidarse de»: «No te olvides del carné» (antes, «No te olvides el carné», que la norma no prefiere).
+test('ej. 4: el mensaje del carné dice «No te olvides del carné»', () => {
+  const textos = MENSAJES.map(m => plano(mensajeBien(m)));
+  assert.ok(textos.some(t => t.includes('No te olvides del carné.')));
+  assert.ok(!textos.some(t => /olvides el\b/.test(t)), 'ningún «olvides el»');
+});
