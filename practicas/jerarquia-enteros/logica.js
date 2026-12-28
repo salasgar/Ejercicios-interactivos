@@ -310,7 +310,18 @@ export function opcionesDePaso(arbol, paso, original = null) {
   const [signo, ...otras] = [resto.find(x => x.error === 'signo-cambiado'), ...resto.filter(x => x.error !== 'signo-cambiado')];
   rng.barajar(otras).forEach(meter);
   meter(signo);
-  return { correcta, falsas: falsas.slice(0, 3) };
+  return { correcta, falsas: falsas.slice(0, 3).map(x => (x.valor === -correcta && menosDelante(arbol, paso) ? { ...x, error: 'menos-en-la-base' } : x)) };
+}
+
+/**
+ * ¿Es el paso la potencia de un −b² (el menos delante, fuera de la base)? Quien elige −25 en «5²» de «−5² + 2» ha
+ * metido el menos en la potencia: su error es `menos-en-la-base`, no «una base positiva da un resultado positivo»
+ * (revisión de la línea F, tarea 294). Solo cambia el nombre del error: valores y orden de las opciones, los mismos.
+ */
+function menosDelante(arbol, paso) {
+  if (paso.tipo !== 'pot') return false;
+  const ruta = paso.ruta.split('.');
+  return ruta.at(-1) === 'arg' && nodoEn(arbol, ruta.slice(0, -1).join('.'))?.tipo === 'neg';
 }
 
 /** Todas las opciones, ordenadas de menor a mayor: [{ valor, error }] con error null en la buena. */

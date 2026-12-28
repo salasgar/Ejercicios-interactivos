@@ -211,6 +211,35 @@ test('opciones de un paso: las trampas del final salen en el último paso (jerar
   }
 });
 
+test('opciones de un paso: en la potencia de −b², quien mete el menos (−b²) lo hace por menos-en-la-base (tarea 294)', () => {
+  // Antes: «Una base positiva da siempre un resultado positivo», que es verdad pero no es su error.
+  const casos = [
+    ['−5² + 2', '5²', -25, 'menos-en-la-base'],
+    ['−2³ − 4', '2³', -8, 'menos-en-la-base'],
+    ['3 + (−5)²', '(−5)²', -25, 'potencia-par-negativa'],
+    ['−4 + 3²', '3²', -9, 'potencia-positiva-negativa'],
+  ];
+  for (const [texto, operacion, valor, error] of casos) {
+    const arbol = analizar(texto);
+    const paso = pasosPosibles(arbol).find(p => p.operacion === operacion);
+    for (const original of [null, arbol]) {
+      const f = opcionesDePaso(arbol, paso, original).falsas.find(y => y.valor === valor);
+      assert.equal(f?.error, error, `${texto}, ${operacion}: ${JSON.stringify(f)}`);
+    }
+  }
+  let vistos = 0;
+  for (const texto of textosDe(generarN(generarMezcla, 1500)).filter(s => s.startsWith('−') && /^−\d[²³]/.test(s))) {
+    const arbol = analizar(texto);
+    for (const paso of pasosPosibles(arbol).filter(p => p.tipo === 'pot')) {
+      for (const f of opcionesDePaso(arbol, paso, arbol).falsas) {
+        if (f.valor === -paso.valor) { vistos++; assert.equal(f.error, 'menos-en-la-base', texto); }
+        assert.notEqual(f.error, 'potencia-positiva-negativa', texto);
+      }
+    }
+  }
+  assert.ok(vistos > 20, `solo ${vistos} potencias con el menos delante`);
+});
+
 test('opciones de un paso: son deterministas (mismo paso, mismas opciones)', () => {
   for (const texto of textosDe(generarN(generarCombinada, 200))) {
     for (const { arbol, paso } of recorrer(texto)) {
