@@ -74,12 +74,15 @@ export function errorDeDivide(item, r) {
 
 // ─── Ejercicio 3: el factor que falta ──────────────────────────────────────────
 
-/** `□ · (−4) = 20` o `(−3) · □ = −21`. Factores de 2 a 10 en valor absoluto. */
+/**
+ * `□ · (−4) = 20` o `−3 · □ = −21`. Factores de 2 a 10 en valor absoluto. El primer factor negativo va
+ * sin paréntesis, como en el ej. 1 (tarea 290).
+ */
 export function generarFalta(rng) {
   const k = conSigno(rng, 2, 10), x = conSigno(rng, 2, 10);
   const p = k * x;
   const hueco = rng.azar() < 0.5 ? 'izq' : 'der';
-  const texto = hueco === 'izq' ? `□ · ${fmtPar(k)} = ${fmt(p)}` : `${fmtPar(k)} · □ = ${fmt(p)}`;
+  const texto = hueco === 'izq' ? `□ · ${fmtPar(k)} = ${fmt(p)}` : `${fmt(k)} · □ = ${fmt(p)}`;
   return { tipo: 'falta', k, p, hueco, valor: x, texto };
 }
 

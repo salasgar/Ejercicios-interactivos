@@ -84,6 +84,26 @@ test('ejercicio 3: el factor que falta da el producto; factores de 2 a 10', () =
   assert.equal(huecos.size, 2);
 });
 
+test('ejercicio 3: el primer factor negativo va sin paréntesis y el segundo con ellos, en el ítem, el feedback y la ayuda (tarea 290)', async () => {
+  const { explicaFalta } = await import('../practicas/signos-producto/textos.js');
+  const plano = h => h.replace(/<[^>]+>/g, '');
+  let negativoPrimero = 0;
+  for (const item of generarN(generarFalta, 290)) {
+    if (item.hueco === 'der' && item.k < 0) { negativoPrimero++; assert.ok(item.texto.startsWith(`${fmt(item.k)} · □`), item.texto); }
+    if (item.hueco === 'izq' && item.k < 0) assert.ok(item.texto.startsWith(`□ · (${fmt(item.k)})`), item.texto);
+    assert.ok(!item.texto.startsWith('('), item.texto);
+    for (const idioma of IDIOMAS) {
+      for (const html of [feedbackFalta(item, ctx(idioma), true), feedbackFalta(item, ctx(idioma), false), explicaFalta(item, ctx(idioma))]) {
+        const texto = plano(html);
+        // Ningún producto empieza por un paréntesis, y un negativo detrás de «·» siempre lo lleva.
+        assert.doesNotMatch(texto, /(^|[:.] )\(−\d+\) ·/, texto);
+        assert.doesNotMatch(texto, /· −/, texto);
+      }
+    }
+  }
+  assert.ok(negativoPrimero > 200, `${negativoPrimero}`);
+});
+
 test('ejercicio 4: reparto equilibrado de suma, resta y producto; ningún producto sin paréntesis en el negativo', () => {
   const cuenta = { suma: 0, resta: 0, producto: 0 };
   for (const item of generarN(generarSumaOProducto)) {

@@ -112,9 +112,12 @@ export function feedbackDivide(item, { tt }, acierto) {
   return acierto ? `${buena}.` : `${mismos(tt, item.a, item.b)}: ${buena}.`;
 }
 
+/** Ejercicio 3: el producto con el factor que faltaba; el primero, sin paréntesis (tarea 290). */
+const llenoFalta = item => (item.hueco === 'izq' ? `${fmt(item.valor)} · ${fmtPar(item.k)}` : `${fmt(item.k)} · ${fmtPar(item.valor)}`);
+
 /** Ejercicio 3: la comprobación con el número que falta. */
 export function feedbackFalta(item, { tt }, acierto) {
-  const lleno = item.hueco === 'izq' ? `${fmtPar(item.valor)} · ${fmtPar(item.k)}` : `${fmtPar(item.k)} · ${fmtPar(item.valor)}`;
+  const lleno = llenoFalta(item);
   const buena = cuenta(`${lleno} = ${fmt(item.p)}`);
   return acierto
     ? `${buena}.`
@@ -191,7 +194,7 @@ export function explicaDivide(item, { tt }) {
 
 /** Ejercicio 3: el factor que falta, dividiendo el producto entre el otro factor. */
 export function explicaFalta(item, { tt }) {
-  const lleno = item.hueco === 'izq' ? `${fmtPar(item.valor)} · ${fmtPar(item.k)}` : `${fmtPar(item.k)} · ${fmtPar(item.valor)}`;
+  const lleno = llenoFalta(item);
   return `${pasos([
     `${tt({ es: 'El factor que falta es el producto dividido entre el otro factor', en: 'The missing factor is the product divided by the other factor' })}: ${cuenta(`${fmt(item.p)} : ${fmtPar(item.k)} = ${fmt(item.valor)}`)}.`,
     `${tt({ es: 'Se comprueba', en: 'Check' })}: ${cuenta(`${lleno} = ${fmt(item.p)}`)}.`,
