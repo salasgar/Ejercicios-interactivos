@@ -35,3 +35,16 @@
 .cf-fila--falta { border: 2px dashed var(--correcto); }
 .cf-fila:disabled { cursor: default; opacity: 1; }
 .cf-tipos .eleccion { text-align: left; }
+
+/* En el móvil, las líneas largas del ej. 3, con la letra algo menor para que el «=» no se quede solo en
+   su renglón (tarea 290; qué línea es larga lo dice `claseLargo` de logica.js). */
+@media (max-width: 420px) {
+  .cf-fila .operacion.cf-larga { font-size: 1.35rem; }
+  .cf-fila .operacion.cf-muy-larga { font-size: 1.2rem; }
+}
+/* Los móviles más estrechos (320 px): un escalón más, para todas las líneas. */
+@media (max-width: 340px) {
+  .cf-fila .operacion { font-size: 1.25rem; }
+  .cf-fila .operacion.cf-larga { font-size: 1.1rem; }
+  .cf-fila .operacion.cf-muy-larga { font-size: 1rem; }
+}

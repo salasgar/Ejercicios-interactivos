@@ -13,7 +13,7 @@ import { elecciones } from '../_comun/piezas.js';
 import { html as htmlExp, htmlFraccion, leerFraccion, aplicarPaso, pasoCanonico, valorLiteral, nodoEn, aTextoExpresion, analizar } from '../_comun/fracciones.js';
 import {
   generarPrimero, generarPasos, generarError, arbolDe, clasificarToque, primerosPasos, rutasPrimeras,
-  opcionesDePaso, opcionesOrdenadas,
+  opcionesDePaso, opcionesOrdenadas, claseLargo,
 } from './logica.js';
 import { TX, pistaDe, explicaPrimero, explicaPasosAyuda, explicaErrorAyuda } from './textos.js';
 
@@ -194,10 +194,10 @@ function montarError(contenedor, item, api) {
   contenedor.innerHTML = `
     <p class="instruccion" id="orden">${tt(TX.ej3.pregunta)}</p>
     <div class="cf-lineas">
-      <div class="cf-fila cf-fila--inicial"><span class="cf-fila__n"></span><div class="operacion">${lineaHtml(analizar(item.lineas[0]))}</div></div>
+      <div class="cf-fila cf-fila--inicial"><span class="cf-fila__n"></span><div class="operacion ${claseLargo(item.lineas[0])}">${lineaHtml(analizar(item.lineas[0]))}</div></div>
       ${item.lineas.slice(1).map((l, i) => `
         <button type="button" class="cf-fila" data-n="${i + 1}"><span class="cf-fila__n">${i + 1}</span>
-          <span class="operacion">= ${lineaHtml(analizar(l))}</span></button>`).join('')}
+          <span class="operacion ${claseLargo(l)}">= ${lineaHtml(analizar(l))}</span></button>`).join('')}
     </div>
     <div class="cf-pregunta" hidden></div>`;
   const orden = contenedor.querySelector('#orden');

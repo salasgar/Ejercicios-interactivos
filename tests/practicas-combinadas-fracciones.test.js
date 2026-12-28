@@ -329,3 +329,30 @@ test('valida rechaza lo fuera de cota (final, pasos o dividir entre 0) y lo que 
   assert.equal(valida('1/2 : (1/2 − 1/2)'), false);           // entre 0
   assert.equal(MAX_DEN_FINAL, 36);
 });
+
+// ─── Tarea 290: en el móvil, las líneas largas del ej. 3 con la letra algo menor ────────────────
+
+test('ej. 3: cada línea larga lleva su clase de tamaño, y estilos.css solo la achica en el móvil', async () => {
+  const { claseLargo, LARGO_LINEA, generarError: gen } = await import('../practicas/combinadas-fracciones/logica.js');
+  const { readFileSync } = await import('node:fs');
+  const rng = crearRng(2900);
+  const vistas = { '': 0, 'cf-larga': 0, 'cf-muy-larga': 0 };
+  for (let n = 0; n < 600; n++) {
+    for (const l of gen(rng).lineas) {
+      const c = claseLargo(l), largo = [...l].length;
+      vistas[c]++;
+      assert.equal(c, largo >= LARGO_LINEA.muyLarga ? 'cf-muy-larga' : largo >= LARGO_LINEA.larga ? 'cf-larga' : '', l);
+    }
+  }
+  // Las tres clases salen (medido a 375 px el 28-12: con la letra normal se partían las de 18 caracteres o más).
+  for (const [c, k] of Object.entries(vistas)) assert.ok(k > 20, `${c || 'normal'}: ${k}`);
+  const css = readFileSync(new URL('../practicas/combinadas-fracciones/estilos.css', import.meta.url), 'utf8');
+  const movil = css.slice(css.indexOf('@media (max-width: 420px)'));
+  assert.ok(css.includes('@media (max-width: 420px)'), 'la regla del móvil');
+  assert.match(movil, /\.cf-fila \.operacion\.cf-larga \{ font-size: [\d.]+rem; \}/);
+  assert.match(movil, /\.cf-fila \.operacion\.cf-muy-larga \{ font-size: [\d.]+rem; \}/);
+  // Fuera de los @media, ninguna regla cambia el tamaño de esas líneas (en pantallas anchas, igual que antes).
+  assert.doesNotMatch(css.slice(0, css.indexOf('@media')), /cf-larga|cf-muy-larga/);
+  const practica = readFileSync(new URL('../practicas/combinadas-fracciones/practica.js', import.meta.url), 'utf8');
+  assert.equal(practica.match(/class="operacion \$\{claseLargo\(/g)?.length, 2, 'la línea de partida y las numeradas');
+});

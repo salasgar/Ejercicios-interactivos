@@ -473,3 +473,19 @@ export function diagnosticar(item) {
 }
 
 export { ERRORES_TIPICOS };
+
+// ─── Ejercicio 3: el tamaño de cada línea en el móvil (tarea 290) ─────────────────
+
+/** Desde cuántos caracteres una línea del ej. 3 es larga o muy larga (medido a 375 px: ver `claseLargo`). */
+export const LARGO_LINEA = { larga: 15, muyLarga: 22 };
+
+/**
+ * La clase de tamaño de una línea del ej. 3: '' , 'cf-larga' o 'cf-muy-larga'. Con la letra normal, a
+ * 375 px se partían 54 de 990 líneas (9 con el «=» solo en su renglón), todas de 18 caracteres o más;
+ * `estilos.css` les baja la letra por debajo de 420 px, y en pantallas anchas no cambia nada.
+ */
+export function claseLargo(texto) {
+  const n = [...texto].length;
+  if (n >= LARGO_LINEA.muyLarga) return 'cf-muy-larga';
+  return n >= LARGO_LINEA.larga ? 'cf-larga' : '';
+}
