@@ -81,7 +81,7 @@ export const TX = {
   },
   producto: {
     boton: { cuadra: { es: 'Cuadra', en: 'It checks out' }, noCuadra: { es: 'No cuadra', en: "It doesn't check out" } },
-    instruccionDos: { es: 'Comprueba si cuadra:', en: 'Check whether it works out:' },
+    instruccionDos: { es: 'Haz la multiplicación y comprueba si cuadra:', en: 'Do the multiplication and check whether it works out:' },
     instruccionTres: { es: '¿Vale la comprobación del producto con tres números?', en: 'Does the product check work with three numbers?' },
     feedbackCuadra: {
       es: (a, b, g, m) => `${g} · ${m} = ${g * m} = ${a} · ${b} ✓`,

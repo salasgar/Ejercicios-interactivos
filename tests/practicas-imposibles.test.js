@@ -315,3 +315,26 @@ test('ejercicio 3: el feedback de un acierto dice la cuenta del ítem, sin un se
     }
   }
 });
+
+// Tarea 290: con dos números, la comprobación la hace el alumno.
+test('ejercicio 2: con dos números, «m.c.d. · m.c.m.» sale sin el resultado y el producto de los datos, hecho; con tres, las dos hechas', async () => {
+  const { lineasProducto } = await import('../practicas/imposibles/logica.js');
+  const practica = (await import('node:fs')).readFileSync(new URL('../practicas/imposibles/practica.js', import.meta.url), 'utf8');
+  assert.match(practica, /lineasProducto\(item, idioma\)/, 'la pantalla usa lineasProducto');
+  const rng = crearRng(290);
+  for (let i = 0; i < 3000; i++) {
+    const item = generarProducto(rng);
+    for (const idioma of ['es', 'en']) {
+      const [base, comprobacion] = lineasProducto(item, idioma);
+      const nombres = idioma === 'es' ? 'm.c.d. · m.c.m.' : 'GCD · LCM';
+      if (item.tipo === 'producto') {
+        assert.equal(base, `${item.a} · ${item.b} = ${item.a * item.b}`);
+        assert.equal(comprobacion, `${nombres} = ${item.g} · ${item.m}`);
+        assert.ok(!comprobacion.includes(String(item.g * item.m)) || String(item.m).includes(String(item.g * item.m)), comprobacion);
+      } else {
+        assert.equal(base, `${item.a} · ${item.b} · ${item.c} = ${item.a * item.b * item.c}`);
+        assert.equal(comprobacion, `${nombres} = ${item.g} · ${item.m} = ${item.g * item.m}`);
+      }
+    }
+  }
+});

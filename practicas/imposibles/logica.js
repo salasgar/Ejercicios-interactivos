@@ -166,6 +166,19 @@ export function feedbackPuede(item, idioma) {
   return previo + F.menor[idioma](item.propuesto, Math.max(item.a, item.b));
 }
 
+/**
+ * Las dos líneas del ej. 2. Con dos números (tarea 290), el producto de los datos va hecho y
+ * «m.c.d. · m.c.m.» sin el resultado: la multiplicación la hace el alumno, que es la comprobación. Con tres
+ * números las dos van hechas: ahí se pregunta si la comprobación vale, y la desigualdad lo enseña.
+ */
+export function lineasProducto(item, idioma) {
+  const nombres = idioma === 'es' ? 'm.c.d. · m.c.m.' : 'GCD · LCM';
+  if (item.tipo === 'tres') {
+    return [`${item.a} · ${item.b} · ${item.c} = ${item.a * item.b * item.c}`, `${nombres} = ${item.g} · ${item.m} = ${item.g * item.m}`];
+  }
+  return [`${item.a} · ${item.b} = ${item.a * item.b}`, `${nombres} = ${item.g} · ${item.m}`];
+}
+
 /** El feedback de la comprobación del producto. */
 export function feedbackProducto(item, idioma) {
   const P = TX.producto;

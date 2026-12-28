@@ -10,7 +10,7 @@ import { elecciones } from '../_comun/piezas.js';
 import { TX, BANCO_NOMBRAR } from './textos.js';
 import {
   generarPuede, generarProducto, generarNombrar, valorExpr,
-  feedbackPuede, feedbackProducto, explicaPuede, explicaProducto, explicaNombrar, feedbackNombrar, textoExpr,
+  feedbackPuede, feedbackProducto, explicaPuede, explicaProducto, explicaNombrar, feedbackNombrar, textoExpr, lineasProducto,
 } from './logica.js';
 
 // ─── Ejercicio 1: ¿Puede ser? ───────────────────────────────────────────────
@@ -55,15 +55,13 @@ function montarPuede(contenedor, item, api) {
 // ─── Ejercicio 2: la comprobación del producto ─────────────────────────────
 
 const enunciadoProducto = (item, { tt, esc, idioma }) => {
-  const tres = item.tipo === 'tres';
-  const nombres = idioma === 'es' ? 'm.c.d. · m.c.m.' : 'GCD · LCM';
-  const instruccion = tres ? TX.producto.instruccionTres : TX.producto.instruccionDos;
-  const base = tres ? `${item.a} · ${item.b} · ${item.c} = ${item.a * item.b * item.c}` : `${item.a} · ${item.b} = ${item.a * item.b}`;
+  const instruccion = item.tipo === 'tres' ? TX.producto.instruccionTres : TX.producto.instruccionDos;
+  const [base, comprobacion] = lineasProducto(item, idioma);
   return `
     <p class="instruccion">${esc(tt(instruccion)).replace(/con tres números|with three numbers/, '<strong>$&</strong>')}</p>
     <div class="operacion">${base}</div>
     <div class="flecha" aria-hidden="true">↓</div>
-    <div class="operacion">${nombres} = ${item.g} · ${item.m} = ${item.g * item.m}</div>`;
+    <div class="operacion">${comprobacion}</div>`;
 };
 
 function montarProducto(contenedor, item, api) {
