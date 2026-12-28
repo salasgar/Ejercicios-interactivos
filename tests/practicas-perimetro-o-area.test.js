@@ -141,3 +141,13 @@ test('perimetro-o-area · ej. 2: el feedback en inglés no lleva palabras en esp
     }
   }
 });
+
+// Tarea 290: en el ej. 3 el campo no dice qué se pide (antes, «Perímetro» o «Área» le daban la respuesta a medias).
+test('perimetro-o-area · ej. 3: el rótulo del campo es neutro, «Resultado», y no cambia con lo que se pide', async () => {
+  const { readFileSync } = await import('node:fs');
+  const practica = readFileSync(new URL('../practicas/perimetro-o-area/practica.js', import.meta.url), 'utf8');
+  const ej3 = practica.slice(practica.indexOf('function montarCalcula'), practica.indexOf('arrancar({'));
+  assert.match(ej3, /const nombre = TX\.calcula\.campo;/);
+  assert.doesNotMatch(ej3, /'Perímetro'|'Área'|'Perimeter'|'Area'/);
+  assert.deepEqual(X.TX.calcula.campo, { es: 'Resultado', en: 'Result' });
+});

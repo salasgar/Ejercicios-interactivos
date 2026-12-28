@@ -79,7 +79,9 @@ function montarCalcula(contenedor, item, api) {
   const { tt, idioma } = api;
   const pide = item.pregunta;
   const unidades = [item.u, `${item.u}²`];
-  const nombre = { perimetro: { es: 'Perímetro', en: 'Perimeter' }, area: { es: 'Área', en: 'Area' } }[pide];
+  // Rótulo neutro (tarea 290): si dijera «Perímetro» o «Área», le diría al alumno qué se pide, y eso lo tiene que
+  // decidir él leyendo el enunciado, como en el ej. 2.
+  const nombre = TX.calcula.campo;
   let elegida = null;
   contenedor.innerHTML = `${enunciadoCalculaHtml(item, api)}
     <div class="fila-campo">
