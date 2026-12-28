@@ -32,7 +32,7 @@ export const SUJETOS = [
   ['El libro que me regalaste por mi cumpleaños', 'me ha encantado.', 3],
   ['Todos los alumnos de 1.º A', 'van a la excursión.', 1],
   ['El perro de mis vecinos del tercero', 'ladra toda la noche.', 3],
-  ['Lo que más me gusta de las Matemáticas', 'son los problemas.', 3],
+  ['Lo que más me gusta de las Matemáticas', 'es resolver problemas.', 3], // tarea 290: antes «son los problemas» (concordancia dudosa)
   ['Ir en bici al instituto', 'es más rápido que ir andando.', 2],
   ['Los ejercicios que no terminéis en clase', 'son para casa.', 2],
   ['La profesora de Inglés que tuvimos el año pasado', 'se ha ido a otro instituto.', 3],

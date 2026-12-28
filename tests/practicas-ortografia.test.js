@@ -547,3 +547,13 @@ test('ortografía, signos: al acertar, cada mala con su fallo y sin «A las otra
     for (const [mala, motivo] of s.malas) assert.ok(html.includes(`En <i>${mala}</i>, ${motivo}.`), html);
   });
 });
+
+// Tarea 290: la frase del sujeto «Lo que más me gusta…» sin la duda de concordancia («…son los problemas»).
+test('ej. 11: «Lo que más me gusta de las Matemáticas es resolver problemas», en la misma posición del banco', () => {
+  assert.deepEqual(SUJETOS[6].slice(0, 2), ['Lo que más me gusta de las Matemáticas', 'es resolver problemas.']);
+  assert.ok(!SUJETOS.some(([s, r]) => /son los problemas/.test(`${s} ${r}`)));
+  const [[buena], [mala, error]] = frasesSujeto({ tipo: 'sujeto', i: 6 });
+  assert.equal(buena, 'Lo que más me gusta de las Matemáticas es resolver problemas.');
+  assert.equal(mala, 'Lo que más me gusta de las Matemáticas, es resolver problemas.');
+  assert.equal(error, 'coma-sujeto');
+});
