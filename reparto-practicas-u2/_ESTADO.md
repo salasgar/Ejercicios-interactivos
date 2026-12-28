@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-28T19:41Z por s-20261228T194111-9ca087b3 al reclamar la 289 (el porqué de los «Léelo en inglés»): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-28T19:08Z por s-20261228T185136-4284e491 al cerrar la 294 (LISTA: commits f5f73e19, 368610c4 y 34d34b83; npm test 3777/3777): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-28T18:52Z por s-20261228T185136-4284e491 al reclamar la 294 (cuatro arreglos sueltos de la revisión): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -33,8 +35,6 @@ Actualizado 2026-12-26T20:08Z por s-20261226T200806-9434c669 (alta de 287 a 293)
 Actualizado 2026-12-26T01:52:39Z por s-20261226T014747-5634a255 al cerrar la 268 reabierta (reserva de la hoja 6 y el examen 6 y introducción 7 × 3; commit 95f003a4; npm test 3474/3474; sin publicar): solo esta línea, sin regenerar la tabla.
 
 Actualizado 2026-12-23T22:25Z por s-20261223T220326-e3cb1407 al cerrar la 276 (LISTA sin publicar: cuenta-ejes REABIERTA, con la reserva calculada y probada; lo re-cerrado de los paquetes 1-5, sin publicador; docs 63591d33 y 7b2f68ef; npm test 3465/3465): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-23T22:06Z por s-20261223T213302-d07bc6cb al cerrar la 286 (revisión de la app, U8: 8 prácticas arregladas en 11 commits, 2 revisadas, errores8 anotada; npm test 3465/3465): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -422,7 +422,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 286 | Revisar los ejercicios de la unidad 8 (línea F de la mejora, repartida) | tareas/tarea-286-revision-app-u8.md | ninguna | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/286-revision-app-u8/ | LISTA | terminada 22:06Z (23-dic) · commit 4018c59 |
 | 287 | Arreglos en la base común de la app | tareas/tarea-287-arreglos-de-la-base-comun.md | sin cambios git: practicas/_comun/* | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/287-arreglos-de-la-base-comun/ | LISTA | terminada 12:41Z (27-dic) · commit 1fe4ebe |
 | 288 | «Sum» solo para las sumas, en las quince prácticas en inglés | tareas/tarea-288-sum-por-calculation.md | 287 | 60 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/288-sum-por-calculation/ | LISTA | terminada 18:45Z (28-dic) · commit 63717fc |
-| 289 | El porqué de los «Léelo en inglés», igual en toda la familia | tareas/tarea-289-porque-de-los-leelo.md | 288 | 60 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/289-porque-de-los-leelo/ | PENDIENTE | — |
+| 289 | El porqué de los «Léelo en inglés», igual en toda la familia | tareas/tarea-289-porque-de-los-leelo.md | 288 | 60 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/289-porque-de-los-leelo/ | EN CURSO | s-20261228T194111-9ca087b3 · caduca 21:41:11Z (28-dic) |
 | 290 | Cambios de diseño aprobados en doce ejercicios | tareas/tarea-290-cambios-de-diseno-aprobados.md | 289 | 150 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/290-cambios-de-diseno-aprobados/ | PENDIENTE | — |
 | 291 | Tres ejercicios nuevos de la U6: cuántas soluciones, cerillas y dos clases de cosas | tareas/tarea-291-ejercicios-nuevos-u6.md | ninguna | 150 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/291-ejercicios-nuevos-u6/ | LISTA | terminada 23:36Z (26-dic) · commit a3bbb4e |
 | 292 | Dos ítems nuevos de la U7: el reparto al revés y el total desde el complementario | tareas/tarea-292-items-nuevos-u7.md | 290 | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/292-items-nuevos-u7/ | PENDIENTE | — |
@@ -432,7 +432,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-28 19:08Z**: BLOQUEADA 1 (277) · LISTA 289 · PENDIENTE 4 (289, 290, 292, 293).
+**Foto a 2026-12-28 19:41Z**: BLOQUEADA 1 (277) · EN CURSO 1 (289) · LISTA 289 · PENDIENTE 3 (290, 292, 293).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
