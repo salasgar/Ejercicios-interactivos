@@ -166,10 +166,10 @@ escribe la tarea que la publica (227-231), al revisarla; hasta entonces, su ENTR
 | 1 | `regla-de-tres` | 86 | 214 | ¿Cuánto cuesta 1? · ¿Qué planteamiento? · Resuelve y contesta · ¿Tiene sentido? | los nueve contextos directos de `proporcion.js`, cada uno con su cota; resultado exacto (dinero al céntimo) |
 | 2 | `inversa` | 87 | 215 | ¿Es inversa? · Completa la tabla · Problemas · Caza el error | obreros 2-12 y 2-60 días; grifos 2-6 y 1-24 h (un depósito); caballos 2-12 y 5-60 días; amigos 2-8 y 1,50-60 € cada uno (total 12-120 €); coche 30-120 km/h y 1-10 h (60-900 km); todos al mismo ritmo, dicho en el enunciado; en «Caza el error», también problemas directos (fruta 0,80-3,50 € el kilo, 1-8 kg; receta para 2-12 personas, ≤ 1000 g) |
 | 2 | `directa-o-inversa` | 88 | 216 | Clasifica la situación (banco de 32) · Clasifica la tabla · ¿Qué planteamiento? | en el ej. 1, cada situación con una sola casilla defendible y un par de casos que lo demuestra; en el ej. 3, los contextos de `proporcion.js` con su cota (fruta, pintores, grifos, máquinas, recetas, consumo, pienso, gasolinera); dinero con dos decimales |
-| 2 | `repartos` | 89 | 217 | Cuenta las partes · Reparte · ¿Está bien repartido? · Caza el error | entre 2 personas, en una razón de términos 1-5; paga 4-12 € la hora (total 12-108 €); refresco 50-400 mL la parte (total 0,5-2 L; el sirope y el café, siempre la parte pequeña); cromos 4-8 por sobre (total 12-108); todo reparto exacto (al céntimo) |
+| 2 | `repartos` | 89 | 217 | Cuenta las partes · Reparte (y el reparto al revés, 292) · ¿Está bien repartido? · Caza el error | entre 2 personas, en una razón de términos 1-5; paga 4-12 € la hora (total 12-108 €); refresco 50-400 mL la parte (total 0,5-2 L; el sirope y el café, siempre la parte pequeña); cromos 4-8 por sobre (total 12-108); todo reparto exacto (al céntimo) |
 | 3 | `tres-escrituras` | 90 | 218 | Los porcentajes fáciles · Escríbelo de otra forma · Une las tres · Ordena | porcentajes enteros de 1 a 99 (uno de cada tres, de una cifra); en «Une las tres» y «Ordena», los de denominador sencillo (`AMIGAS`); los fáciles, 50, 25, 10, 20, 75 y 1 % |
 | 3 | `tanto-por-ciento` | 91 | 219 | De cabeza · Con el decimal · ¿Qué operación? · Problemas | cantidades de 20 a 1000 que dan la parte natural; problemas de `proporcion.js` (clase 20-30, encuesta 200-1200, club 100-2000, tiros 10-50, test 10-50 preguntas, ahorros), con el porcentaje del 5 al 95 % y personas enteras |
-| 3 | `que-porcentaje` | 92 | 220 | ¿Qué porcentaje es? · ¿De cuánto? · ¿Cuál de los tres es? · Problemas | totales de 10 a 500 (los tres primeros ítems, fáciles); los contextos de `tanto-por-ciento`, con el porcentaje del 5 al 90 %; nunca un descuento ni un aumento |
+| 3 | `que-porcentaje` | 92 | 220 | ¿Qué porcentaje es? · ¿De cuánto? (y desde los que no, 292) · ¿Cuál de los tres es? · Problemas | totales de 10 a 500 (los tres primeros ítems, fáciles); los contextos de `tanto-por-ciento`, con el porcentaje del 5 al 90 %; nunca un descuento ni un aumento |
 | 3 | `descuentos` | 93 | 221 | En dos pasos · En un paso · El IVA · ¿Qué piden? · Caza el error | descuentos 10-70 % (los del acta), subidas de cuotas 5-20 %, el IVA real de cada producto (4, 10 o 21 %); precios de la tabla de la U5 (ropa, móvil 80-1200 €, bici 100-600 €, libro, fruta, cine, menú, tren); todo exacto al céntimo |
 | 4 | `escalas` | 94 | 222 | Del plano a la realidad · De la realidad al plano · ¿Qué escala es? · ¿Qué escala le va? | plano de 0,5 a 30 cm (en mm enteros, de 5 en 5); planos 1 : 50, 1 : 100 y 1 : 200 (paredes y pasillos de 2-10 m, cocina 2-6 m); mapas de 1 : 25 000 a 1 : 1 000 000 (pueblos 1-60 km, ciudades 20-300 km, ruta 1-25 km); maquetas 1 : 18, 1 : 24 y 1 : 43 (coche 3,5-5 m) y 1 : 87 (vagón 15-27 m); en «¿Qué escala le va?», el dibujo bueno de 5 a 30 cm y los otros por debajo de 1 cm o por encima de 60 cm; nunca una escala sobre un área |
 | 4 | `unidades` | 95 | 223 | Longitud · Masa y capacidad · Horas y minutos · Complejo e incomplejo · ¿Qué unidad? | 1-3 saltos de la escalera, dato con 0-2 decimales, resultado de 0,01 a 9999 con tres decimales como mucho; la tonelada y las no nucleares (dam, hm, dag, hg, daL, hL); horas en cuartos, medias y tres cuartos (acta, punto o); la parte pequeña de una forma compleja, menor que un salto; en «¿Qué unidad?», un banco de 24 casos con su intervalo creíble y las falsas fuera de lo/5 a 5·hi; sin superficie ni volumen (acta, punto n) |
@@ -260,7 +260,7 @@ tienen práctica.
 | U7-2A-03 | 2 | sí | Resolver problemas de inversa con tiempo en horas y minutos | `inversa` |
 | U7-2A-04 | 2 | no | Resolver problemas de inversa con un cambio de unidad encadenado (semanas y días) | — |
 | U7-2A-05 | 2 | no | Resolver problemas de repartos directamente proporcionales a lo que puso cada uno o a lo que trabajó | `repartos` |
-| U7-2A-06 | 2 | no | Resolver un reparto al revés: conocida la parte de uno, hallar la de los otros y el total | — |
+| U7-2A-06 | 2 | no | Resolver un reparto al revés: conocida la parte de uno, hallar la de los otros y el total | `repartos` 2 (desde el tercer acierto, uno de cada tres) |
 | U7-2B-01 | 2 | no | Usar en inglés el vocabulario de la inversa y de los repartos: inversely proportional, the more… th… | `leelo7` |
 | U7-2C-01 | 2 | sí | Reconocer si dos magnitudes son inversamente proporcionales: al doble, la mitad, y el producto es s… | `inversa` |
 | U7-2C-02 | 2 | sí | Clasificar pares de magnitudes en directamente proporcionales, inversamente proporcionales o no pro… | `directa-o-inversa` |
@@ -269,7 +269,7 @@ tienen práctica.
 | U7-2C-05 | 2 | no | Comprobar un reparto: las partes suman el total y están en la razón pedida | `repartos` |
 | U7-3A-01 | 3 | sí | Resolver problemas de porcentaje de una cantidad con la parte y el resto | `tanto-por-ciento` |
 | U7-3A-02 | 3 | sí | Resolver problemas de hallar el total conocidos la parte y el porcentaje | `que-porcentaje` |
-| U7-3A-03 | 3 | no | Hallar el total desde el porcentaje complementario («los que no…») | — |
+| U7-3A-03 | 3 | no | Hallar el total desde el porcentaje complementario («los que no…») | `que-porcentaje` 2 (desde el tercer acierto, uno de cada tres) |
 | U7-3A-04 | 3 | no | Resolver problemas de qué porcentaje es una cantidad de otra | `que-porcentaje` |
 | U7-3A-05 | 3 | sí | Resolver problemas de rebajas y subidas en dos pasos: calcular el porcentaje y restarlo o sumarlo | `descuentos`, `errores7` |
 | U7-3A-06 | 3 | no | Hallar el precio original conocido el precio rebajado o subido | — |
@@ -351,8 +351,8 @@ que la ficha las nombre del todo, y dónde encajan sin cambiar el número de eje
 - **U7-2A-04** (la inversa con semanas y días), **U7-4A-04** (un cambio de unidad que no es de la
   unidad 5 dentro de un problema) y **U7-5A-05** (problemas de varios pasos): nivel 3, del papel (punto t:
   los problemas de varios pasos son del papel).
-- **U7-2A-06** (el reparto al revés): reto; cabría en `repartos` 2 como ítem difícil.
-- **U7-3A-03** (el total desde el complementario, «los que no…»): cabría en `que-porcentaje` 2.
+- **U7-2A-06** (el reparto al revés) y **U7-3A-03** (el total desde el complementario, «los que no…»): ya tienen
+  práctica, como ítem difícil del ejercicio 2 de `repartos` y de `que-porcentaje` (tarea 292, 28-12-2026).
 - **U7-3A-06** (el precio antes de la rebaja) y **U7-3C-12** (el porcentaje de la rebaja conocidos los dos
   precios): punto k del acta; si entran, en `descuentos` (propuesta en la ENTREGA de la 221), no como
   práctica nueva. `proporcion.js` no los trae hasta el acta.
