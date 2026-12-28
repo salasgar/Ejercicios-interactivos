@@ -19,7 +19,7 @@ export const TX = {
   detalles: {
     unsigno: { es: 'Dos signos seguidos se convierten en uno', en: 'Two signs in a row become one' },
     negativo: { es: 'Sumar un negativo es restar; restar un negativo es sumar', en: 'Adding a negative is subtracting; subtracting a negative is adding' },
-    quita: { es: 'Reescribe la cuenta sin paréntesis o calcúlala', en: 'Rewrite the sum without brackets or work it out' },
+    quita: { es: 'Reescribe la cuenta sin paréntesis o calcúlala', en: 'Rewrite the calculation without brackets or work it out' },
     bien: { es: 'Los dos signos no van seguidos sin paréntesis', en: 'Two signs never go together without brackets' },
   },
   introduccion: {
@@ -41,7 +41,7 @@ export const TX = {
       en: `<h2>How it works</h2>
         <p><strong>Adding</strong> a negative number is <strong>subtracting</strong>: 9 + (−6) = 9 − 6 = 3.</p>
         <p><strong>Subtracting</strong> a negative number is <strong>adding</strong>: 9 − (−6) = 9 + 6 = 15.</p>
-        <p>Think about what the sum becomes and write the result.</p>`,
+        <p>Think about what the calculation becomes and write the result.</p>`,
     },
     quita: {
       es: `<h2>Cómo se hace</h2>
@@ -61,7 +61,7 @@ export const TX = {
       en: `<h2>How it works</h2>
         <p>Two signs <strong>never</strong> go together without brackets. The second sign goes with its number, inside brackets.</p>
         <p>Written correctly: <strong>8 + (−5)</strong>. Not written correctly: 8 + −5.</p>
-        <p>You do not work anything out here: you just choose the sum that is written correctly.</p>`,
+        <p>You do not work anything out here: you just choose the calculation that is written correctly.</p>`,
     },
   },
   enunciado: {
@@ -70,7 +70,7 @@ export const TX = {
     negativo: { es: 'Calcula.', en: 'Work it out.' },
     quita: { es: 'Elige el signo de cada número al quitar el paréntesis.', en: 'Choose the sign of each number when you remove the brackets.' },
     quita_valor: { es: 'Calcula.', en: 'Work it out.' },
-    bien: { es: '¿Cuál de estas cuentas está bien escrita?', en: 'Which of these sums is written correctly?' },
+    bien: { es: '¿Cuál de estas cuentas está bien escrita?', en: 'Which of these calculations is written correctly?' },
   },
   resultado: { es: 'Resultado', en: 'Result' },
   signo_de: { es: 'Signo del número', en: 'Sign of the number' },
@@ -109,7 +109,7 @@ export function feedbackNegativo(item, { tt }) {
 /** Ejercicio 2, reescritura bien y resultado mal (o todo bien). */
 export function feedbackValorNegativo(item, { tt }, acierto) {
   const buena = cuenta(`${item.texto} = ${item.reescrita} = ${fmt(item.valor)}`);
-  return acierto ? `${buena}.` : `${tt({ es: 'Está bien la reescritura; la cuenta es', en: 'The rewriting is right; the sum is' })} ${buena}.`;
+  return acierto ? `${buena}.` : `${tt({ es: 'Está bien la reescritura; la cuenta es', en: 'The rewriting is right; the calculation is' })} ${buena}.`;
 }
 
 /** Ejercicio 3, signos mal elegidos: se señala el primer término mal reescrito. */
@@ -123,7 +123,7 @@ export function feedbackQuita(item, { tt }, signosAlumno, indice) {
   const razon = indice === 0
     ? tt({ es: `un solo signo: ${ver(t.interno)}`, en: `just one sign: ${ver(t.interno)}` })
     : mismosOdistintos(tt, t.op, t.interno);
-  return `${tt({ es: 'Mira', en: 'Look at' })} ${cuenta(`${trozo} → ${queda_}`)} (${razon}). ${tt({ es: 'La cuenta buena', en: 'The right sum' })}: ${buena}.`;
+  return `${tt({ es: 'Mira', en: 'Look at' })} ${cuenta(`${trozo} → ${queda_}`)} (${razon}). ${tt({ es: 'La cuenta buena', en: 'The right calculation' })}: ${buena}.`;
 }
 
 /**
@@ -137,7 +137,7 @@ export function feedbackValorQuita(item, { tt }, acierto, error = null) {
   const aviso = mal > 0
     ? `${tt({ es: 'Mira', en: 'Look at' })} ${cuenta(`${ver(item.terminos[mal].op)} (${ver(item.terminos[mal].interno)}${item.terminos[mal].mag}) → ${ver(item.terminos[mal].signo)} ${item.terminos[mal].mag}`)} (${mismosOdistintos(tt, item.terminos[mal].op, item.terminos[mal].interno)}). `
     : '';
-  return `${aviso}${tt({ es: 'Sin paréntesis, la cuenta es', en: 'Without brackets, the sum is' })} ${buena}.`;
+  return `${aviso}${tt({ es: 'Sin paréntesis, la cuenta es', en: 'Without brackets, the calculation is' })} ${buena}.`;
 }
 
 /** Ejercicio 4. */

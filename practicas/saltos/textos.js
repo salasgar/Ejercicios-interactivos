@@ -11,7 +11,7 @@ import {
 export const NOMBRES = [
   { nombre: { es: 'Salta en la recta', en: 'Jump on the number line' }, detalle: { es: 'Parte del primer número, salta y toca dónde llegas', en: 'Start at the first number, jump and tap where you land' } },
   { nombre: { es: '¿Qué signo tendrá?', en: 'Which sign will it have?' }, detalle: { es: 'Decide si saldrá positivo o negativo antes de calcular', en: 'Decide if it will be positive or negative before you work it out' } },
-  { nombre: { es: 'De izquierda a derecha', en: 'From left to right' }, detalle: { es: 'Cuentas de tres o cuatro números, paso a paso', en: 'Sums with three or four numbers, step by step' } },
+  { nombre: { es: 'De izquierda a derecha', en: 'From left to right' }, detalle: { es: 'Cuentas de tres o cuatro números, paso a paso', en: 'Calculations with three or four numbers, step by step' } },
   { nombre: { es: 'Varios términos', en: 'Several terms' }, detalle: { es: 'Reparte positivos y negativos y súmalos aparte', en: 'Sort the positives and the negatives and add them separately' } },
   { nombre: { es: 'Varios movimientos', en: 'Several moves' }, detalle: { es: 'Problemas de buzos, ascensores, dinero y temperatura', en: 'Problems about divers, lifts, money and temperature' } },
 ];
@@ -168,21 +168,21 @@ const ES = {
 const EN = {
   intro: [
     `<h2>How it works</h2>
-      <p>You have a sum like <strong>3 − 7</strong>. You start at <strong>3</strong> and <strong>go down 7</strong>: you pass 0 and land on <strong>−4</strong>.</p>
+      <p>You have a calculation like <strong>3 − 7</strong>. You start at <strong>3</strong> and <strong>go down 7</strong>: you pass 0 and land on <strong>−4</strong>.</p>
       <p>Tap the mark where you land on the number line and press “Check”. If you are not sure, count the jumps: <strong>+</strong> goes up and <strong>−</strong> goes down.</p>`,
     `<h2>How it works</h2>
       <p>Before you work it out, think: will the answer be positive or negative? For example, in <strong>−17 + 12</strong> the number that weighs more is −17 (17 is greater than 12) and it is negative: the answer will be <strong>negative</strong>.</p>
       <p>Think of the sign first and then work it out: <strong>−17 + 12 = −5</strong>.</p>`,
     `<h2>How it works</h2>
-      <p>In a sum with several numbers you work <strong>from left to right</strong>: <strong>2 − 4 + 3</strong> is first 2 − 4 = −2, and then −2 + 3 = <strong>1</strong>.</p>
-      <p>Sometimes the sum comes in words (“I am at −3, I go up 8 and I go down 2”): then you choose how it is written, <strong>−3 + 8 − 2</strong>.</p>`,
+      <p>In a calculation with several numbers you work <strong>from left to right</strong>: <strong>2 − 4 + 3</strong> is first 2 − 4 = −2, and then −2 + 3 = <strong>1</strong>.</p>
+      <p>Sometimes the calculation comes in words (“I am at −3, I go up 8 and I go down 2”): then you choose how it is written, <strong>−3 + 8 − 2</strong>.</p>`,
     `<h2>How it works</h2>
       <p>In <strong>−6 + 5 − 4 + 8 − 9</strong>, each number keeps the sign in front of it. Sort the numbers: the positive ones (5 and 8) on one side and the negative ones (−6, −4 and −9) on the other.</p>
       <p>Positives: 5 + 8 = 13. Negatives: −6 − 4 − 9 = −19. And now <strong>13 − 19 = −6</strong>.</p>
       <p>If a number and its opposite appear (like 7 and −7), they make 0: you can cross them out.</p>`,
     `<h2>How it works</h2>
-      <p>A diver is at level −12 m (0 is the surface), goes up 5 m and goes down 8 m. The sum is <strong>−12 + 5 − 8</strong>: going up is +, going down is −. The answer is <strong>−15</strong>: the diver is 15 m below the surface.</p>
-      <p>Each problem asks for one of two things: the sum or the answer sentence (to choose it, work out the sum).</p>`,
+      <p>A diver is at level −12 m (0 is the surface), goes up 5 m and goes down 8 m. The calculation is <strong>−12 + 5 − 8</strong>: going up is +, going down is −. The answer is <strong>−15</strong>: the diver is 15 m below the surface.</p>
+      <p>Each problem asks for one of two things: the calculation or the answer sentence (to choose it, work out the calculation).</p>`,
   ],
   salto: {
     orden: ([x, y]) => `<p class="instruccion">You start at <strong>${fmt(x)}</strong> and go ${y < 0 ? 'down' : 'up'} <strong>${abs(y)}</strong>. Tap where you land on the number line.</p>`,
@@ -202,11 +202,11 @@ const EN = {
   cadena: {
     ordenNumeros: '<p class="instruccion">Work it out from left to right.</p>',
     ordenPalabras: item => `<p class="instruccion instruccion--enunciado">You are at <strong>${fmt(item.terminos[0])}</strong> on the number line. ${mayuscula(lista(item.terminos.slice(1).map(t => `you go ${t > 0 ? 'up' : 'down'} ${abs(t)}`), 'and'))}.</p>`,
-    escribe: '<p class="instruccion">Choose the sum that matches.</p>',
+    escribe: '<p class="instruccion">Choose the calculation that matches.</p>',
     pasos: terminos => pasosIzquierdaADerecha(terminos).map(p => c(`${p.cuenta} = ${fmt(p.valor)}`)).join('; '),
     derecha: (terminos, mal) => `With ${c(textoDe(terminos))} you went from right to left and got ${fmt(mal)}. You have to go from left to right.`,
     verbos: verbos.en,
-    cuentaBuena: terminos => `The sum is ${c(textoDe(terminos))}.`,
+    cuentaBuena: terminos => `The calculation is ${c(textoDe(terminos))}.`,
   },
   agrupa: {
     orden: terminos => `<p class="instruccion">Work it out. Each number keeps the sign in front of it: add the positives, add the negatives and put the two answers together.</p><div class="operacion">${textoDe(terminos)} = □</div>`,
@@ -220,11 +220,11 @@ const EN = {
   },
   problema: {
     enunciado: item => `<p class="instruccion instruccion--enunciado">${enunciadoProblema('en', item)}</p>`,
-    cuenta: '<p class="instruccion">Choose the sum that matches.</p>',
-    frase: '<p class="instruccion">Choose the answer sentence (work out the sum to know it).</p>',
+    cuenta: '<p class="instruccion">Choose the calculation that matches.</p>',
+    frase: '<p class="instruccion">Choose the answer sentence (work out the calculation to know it).</p>',
     fin: (contexto, v) => CONTEXTO.en[contexto].fin(v),
     verbos: verbos.en,
-    cuentaBuena: terminos => `The sum is ${c(`${textoDe(terminos)} = ${fmt(valorDe(terminos))}`)}.`,
+    cuentaBuena: terminos => `The calculation is ${c(`${textoDe(terminos)} = ${fmt(valorDe(terminos))}`)}.`,
   },
   cuentaCon: terminos => `${textoDe(terminos)} = □`,
   elige: 'Choose',

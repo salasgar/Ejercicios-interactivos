@@ -367,7 +367,7 @@ export const TX = {
 
   pasos: {
     nombre: { es: 'Distinto denominador, paso a paso', en: 'Different denominators, step by step' },
-    detalle: { es: 'Con el m.c.m.: equivalentes, cuenta y simplificar', en: 'With the LCM: equivalents, sum and simplify' },
+    detalle: { es: 'Con el m.c.m.: equivalentes, cuenta y simplificar', en: 'With the LCM: equivalents, calculation and simplification' },
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Con distinto denominador, primero hace falta un <strong>denominador común</strong>: el <strong>m.c.m.</strong> de los denominadores. Son tres pasos:</p>

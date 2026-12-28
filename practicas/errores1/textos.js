@@ -76,7 +76,7 @@ export const TX = {
     hay: { es: 'Un procedimiento de un alumno: ¿está bien o no?', en: 'A student\'s work: is it right or not?' },
     linea: { es: 'El mismo cálculo hecho por varios alumnos: toca el error de cada columna mala', en: 'The same calculation done by several students: tap the mistake in each wrong column' },
     nombre: { es: 'Este procedimiento tiene un error: ¿cuál es?', en: 'This work has a mistake: which one is it?' },
-    pasos: { es: 'Las cuentas están bien: ¿está hecho paso a paso?', en: 'The sums are right: is it done step by step?' },
+    pasos: { es: 'Las cuentas están bien: ¿está hecho paso a paso?', en: 'The calculations are right: is it done step by step?' },
   },
   instruccion: {
     hay: { es: 'Mira el procedimiento. ¿Está bien o hay un error?', en: 'Look at the work. Is it right or is there a mistake?' },
@@ -86,7 +86,7 @@ export const TX = {
   },
   introduccion_pasos: {
     es: '<p>Aquí <strong>no hay cuentas mal hechas</strong>: todas las igualdades son verdaderas. Lo que tienes que ver es si el alumno ha ido <strong>paso a paso</strong> o se ha saltado algún paso.</p><p>En un paso caben varias operaciones si son <strong>independientes</strong> (ninguna necesita el resultado de otra). Se salta un paso cuando, en la misma línea, se hace una operación con el resultado de otra operación que todavía no está escrito.</p>',
-    en: '<p>Here <strong>no sum is wrong</strong>: every equality is true. You only have to see if the student worked <strong>step by step</strong> or skipped a step.</p><p>A step can have several operations if they are <strong>independent</strong> (none of them needs the result of another one). A step is skipped when, in one line, an operation uses the result of another operation that is not written yet.</p>',
+    en: '<p>Here <strong>no calculation is wrong</strong>: every equality is true. You only have to see if the student worked <strong>step by step</strong> or skipped a step.</p><p>A step can have several operations if they are <strong>independent</strong> (none of them needs the result of another one). A step is skipped when, in one line, an operation uses the result of another operation that is not written yet.</p>',
   },
   // JL, 16-12: «sí» es lo bien hecho (paso a paso) y «no», lo que se salta un paso (antes era al revés).
   si: { es: 'Sí, está paso a paso', en: 'Yes, it is step by step' },

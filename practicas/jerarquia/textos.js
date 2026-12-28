@@ -48,12 +48,12 @@ export const TX = {
       <p>La <strong>raya de fracción</strong> y la <strong>raíz</strong> agrupan sin paréntesis. Al escribir la cuenta en una línea hay que ponerlos.</p>
       <p>Toca un grupo para ponerle o quitarle el paréntesis, y pulsa Comprobar.</p>`,
     en: `<h2>Hidden brackets</h2>
-      <p>The <strong>fraction line</strong> and the <strong>root</strong> group things without brackets. When you write the sum on one line you need to add them.</p>
+      <p>The <strong>fraction line</strong> and the <strong>root</strong> group things without brackets. When you write the calculation on one line you need to add them.</p>
       <p>Tap a group to add or remove its brackets, then press Check.</p>`,
   },
 
   instruccion: { es: 'Toca una operación que <strong>ya se pueda hacer</strong>.', en: 'Tap an operation you <strong>can already do</strong>.' },
-  cuenta_dice: { es: 'La cuenta queda así:', en: 'The sum now reads:' },
+  cuenta_dice: { es: 'La cuenta queda así:', en: 'The calculation now reads:' },
   has_fallado: { es: 'No era esa. La app hace el paso correcto y sigues.', en: 'That was not it. The app does the right step and you carry on.' },
 
   motivo: {

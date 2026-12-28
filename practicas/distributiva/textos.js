@@ -84,7 +84,7 @@ export const TX = {
     },
     incompleta: {
       es: expr => `Lo que has escrito, ${expr}, no es una cuenta completa.`,
-      en: expr => `What you wrote, ${expr}, is not a complete sum.`,
+      en: expr => `What you wrote, ${expr}, is not a complete calculation.`,
     },
     correcta: { es: 'Lo correcto es', en: 'The right answer is' },
   },

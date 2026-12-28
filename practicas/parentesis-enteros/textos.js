@@ -21,7 +21,7 @@ export const TX = {
           <p>Con un <strong>−</strong> delante, <strong>cambian todos</strong> los signos de dentro: <strong>7 − (4 − 9) = 7 − 4 + 9</strong>.</p>
           <p>Toca el signo de un número para cambiarlo.</p>`,
         en: `<h2>How it works</h2>
-          <p>You have to write the sum <strong>without brackets</strong>. What changes depends on the sign <strong>in front of</strong> the brackets:</p>
+          <p>You have to write the expression <strong>without brackets</strong>. What changes depends on the sign <strong>in front of</strong> the brackets:</p>
           <p>With a <strong>+</strong> in front, the signs inside <strong>stay the same</strong>: <strong>7 + (4 − 9) = 7 + 4 − 9</strong>.</p>
           <p>With a <strong>−</strong> in front, <strong>every</strong> sign inside <strong>changes</strong>: <strong>7 − (4 − 9) = 7 − 4 + 9</strong>.</p>
           <p>Tap the sign of a number to change it.</p>`,
@@ -54,7 +54,7 @@ export const TX = {
         en: `<h2>How it works</h2>
           <p>Look at where the power is. <strong>2 − (4 + 2)<sup>2</sup></strong> is 2 − 6<sup>2</sup> = 2 − 36 = −34: the exponent belongs to <strong>the whole brackets</strong>.</p>
           <p><strong>2 − (4 + 2<sup>2</sup>)</strong> is 2 − (4 + 4) = 2 − 8 = −6: the exponent belongs <strong>only to the 2</strong>.</p>
-          <p>Work out each sum and write its answer.</p>`,
+          <p>Work out each expression and write its answer.</p>`,
       },
     },
     {
@@ -87,7 +87,7 @@ export const TX = {
 
   // ─── 1 ───
   quita: {
-    instruccion: { es: 'Escribe la cuenta sin paréntesis. Toca el signo de los números de dentro para cambiarlo.', en: 'Write the sum without brackets. Tap the sign of the numbers inside to change it.' },
+    instruccion: { es: 'Escribe la cuenta sin paréntesis. Toca el signo de los números de dentro para cambiarlo.', en: 'Write the expression without brackets. Tap the sign of the numbers inside to change it.' },
     fichas: { es: 'Sin paréntesis', en: 'Without brackets' },
     cambiar: { es: 'Cambiar el signo de', en: 'Change the sign of' },
     razon_mas: {
@@ -105,7 +105,7 @@ export const TX = {
       'signos-a-medias': { es: 'Faltan signos por cambiar: con un − delante cambian todos los de dentro.', en: 'Some signs are not changed: with a − in front, every sign inside changes.' },
     },
     tuya: { es: 'Lo que has escrito', en: 'What you wrote' },
-    original: { es: 'la cuenta original', en: 'the original sum' },
+    original: { es: 'la cuenta original', en: 'the original expression' },
     vale: { es: 'vale', en: 'is worth' },
     bien: { es: 'Bien escrita', en: 'Written correctly' },
   },
@@ -130,10 +130,10 @@ export const TX = {
 
   // ─── 3 ───
   potencia: {
-    instruccion_pareja: { es: 'Calcula las dos cuentas. Fíjate en dónde está el exponente.', en: 'Work out both sums. Look at where the exponent is.' },
+    instruccion_pareja: { es: 'Calcula las dos cuentas. Fíjate en dónde está el exponente.', en: 'Work out both expressions. Look at where the exponent is.' },
     instruccion_sola: { es: 'Calcula. Haz primero lo de dentro del paréntesis.', en: 'Work it out. Do the inside of the brackets first.' },
-    cuenta_a: { es: 'Cuenta A', en: 'Sum A' },
-    cuenta_b: { es: 'Cuenta B', en: 'Sum B' },
+    cuenta_a: { es: 'Cuenta A', en: 'Expression A' },
+    cuenta_b: { es: 'Cuenta B', en: 'Expression B' },
     resultado: { es: 'Resultado', en: 'Answer' },
     // meta de la pareja: { c, a, b, n, o, s }
     nota_par_pot: {
@@ -145,7 +145,7 @@ export const TX = {
       en: ({ a, b, n }) => `In A, the exponent ${n} affects the whole brackets, with its sign: (−${a} · ${b})<sup>${n}</sup>. In B, it only affects ${b}: −${a} · ${b}<sup>${n}</sup> is −${a} times ${b}<sup>${n}</sup>.`,
     },
     error: {
-      'confunde-las-dos': { es: 'Has dado el resultado de la otra cuenta: no son iguales.', en: 'You gave the answer of the other sum: they are not the same.' },
+      'confunde-las-dos': { es: 'Has dado el resultado de la otra cuenta: no son iguales.', en: 'You gave the answer of the other expression: they are not the same.' },
       'ignora-el-parentesis': { es: 'Parece que no has tenido en cuenta el paréntesis.', en: 'It looks like you ignored the brackets.' },
       'sin-jerarquia': { es: 'Parece que has sumado o restado antes de multiplicar o elevar.', en: 'It looks like you added or subtracted before multiplying or raising to a power.' },
       'derecha-a-izquierda': { es: 'Parece que has operado de derecha a izquierda.', en: 'It looks like you worked from right to left.' },
@@ -158,7 +158,7 @@ export const TX = {
   corchetes: {
     toca: { es: 'Toca el paréntesis o los corchetes que se calculan primero.', en: 'Tap the brackets that are worked out first.' },
     cuanto: { es: '¿Cuánto vale?', en: 'What is it worth?' },
-    final: { es: 'Ya no quedan paréntesis. ¿Cuánto vale la cuenta?', en: 'No brackets left. What is the sum worth?' },
+    final: { es: 'Ya no quedan paréntesis. ¿Cuánto vale la cuenta?', en: 'No brackets left. What is it worth?' },
     primero_dentro: { es: 'Ese tiene otro dentro: empieza por el de más adentro.', en: 'That one has another inside: start with the innermost.' },
     valor_de: { es: 'Valor', en: 'Value' },
     historial: { es: 'Hasta ahora', en: 'So far' },
@@ -174,13 +174,13 @@ export const TX = {
 
   // ─── 5 ───
   colocar: {
-    instruccion: { es: 'Pon un par de paréntesis para que la cuenta dé el resultado.', en: 'Put one pair of brackets so that the sum gives the answer.' },
+    instruccion: { es: 'Pon un par de paréntesis para que la cuenta dé el resultado.', en: 'Put one pair of brackets so that the expression gives the answer.' },
     hueco_abre: { es: 'Abrir paréntesis antes de', en: 'Open bracket before' },
     hueco_cierra: { es: 'Cerrar paréntesis después de', en: 'Close bracket after' },
     borrar: { es: 'Borrar', en: 'Clear' },
     falta: { es: 'Pon un «(» y un «)».', en: 'Put a «(» and a «)».' },
     orden: { es: 'El «(» tiene que ir antes que el «)», con dos números o más dentro.', en: 'The «(» has to come before the «)», with two numbers or more inside.' },
-    todo: { es: 'Los paréntesis no pueden rodear toda la cuenta: no cambiarían nada.', en: 'The brackets cannot go around the whole sum: they would change nothing.' },
+    todo: { es: 'Los paréntesis no pueden rodear toda la cuenta: no cambiarían nada.', en: 'The brackets cannot go around the whole expression: they would change nothing.' },
     tu_colocacion: { es: 'Tu colocación', en: 'Your brackets' },
     da: { es: 'da', en: 'gives' },
     no: { es: 'no', en: 'not' },

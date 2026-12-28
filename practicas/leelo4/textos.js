@@ -100,7 +100,7 @@ export const TX = {
     },
     {
       nombre: { es: 'La lectura', en: 'Reading fractions' },
-      detalle: { es: 'Leer fracciones y cuentas con fracciones en inglés', en: 'Read fractions and sums with fractions in English' },
+      detalle: { es: 'Leer fracciones y cuentas con fracciones en inglés', en: 'Read fractions and calculations with fractions in English' },
       introduccion: {
         es: `<h3>Cómo se leen las fracciones</h3>
           <p>${H(3, 5)} se lee <strong>three fifths</strong>: el numerador con un número normal y el denominador con un <strong>ordinal</strong> (fifth = quinto), en plural si el numerador no es 1.</p>
