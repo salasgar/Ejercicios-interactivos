@@ -90,7 +90,7 @@ export const feedbackPorcentaje = (item, { escrito, error }, idioma) =>
 
 // ─── Ejercicio 2: ¿de cuánto? ──────────────────────────────────────────────────
 
-export const enunciadoTotal = (item, idioma) => (idioma === 'es'
+export const enunciadoTotal = (item, idioma) => (item.comp ? enunciadoComplementario(item, idioma) : idioma === 'es'
   ? `El ${pc(item.p, idioma)} de una cantidad es ${n(item.parte, idioma)}. ¿Cuál es la cantidad?`
   : `${pc(item.p, idioma)} of an amount is ${n(item.parte, idioma)}. What is the amount?`);
 
@@ -151,12 +151,73 @@ export function metodoTabla(pide, P, A, T, idioma, f = x => n(x, idioma)) {
 const otraForma = (otra, idioma) => `${idioma === 'es' ? 'Otra forma:' : 'Another way:'} ${otra.join(idioma === 'es' ? ' y ' : ' and ')}.`;
 
 export function explicaTotal(item, idioma) {
+  if (item.comp) return explicaComplementario(item, idioma);
   const { P, A, T } = trioDe(item);
   const m = metodoTabla('total', P, A, T, idioma);
   return `${m.regla}${lista(m.pasos)}${otraForma(m.otra, idioma)} ${respuesta(n(T, idioma), idioma)}`;
 }
-export const feedbackTotal = (item, { escrito, error }, idioma) =>
-  limpio(`${dijo(escrito, idioma)} ${conFallo(item, error, idioma, explicaTotal)}`);
+export const feedbackTotal = (item, { escrito, error }, idioma) => (item.comp
+  ? limpio(`${dijo(escrito, idioma)} ${falloComplementario(item, error, idioma)}${explicaComplementario(item, idioma)}`)
+  : limpio(`${dijo(escrito, idioma)} ${conFallo(item, error, idioma, explicaTotal)}`));
+
+// ─── Ejercicio 2, ítem difícil: el total desde el complementario (tarea 292) ───
+
+/** Lo que hacen o no hacen los de cada contexto, en las dos frases del enunciado y en las explicaciones. */
+const COMP = {
+  clase: {
+    es: { no: 'no va al instituto andando', noUno: 'no va andando', si: 'van andando', noVerbo: 'no van andando', abre: 'En una clase,', pregunta: '¿Cuántos alumnos hay en la clase?' },
+    en: { no: 'do not walk to school', noUno: 'do not walk', si: 'walk', noVerbo: 'do not walk', abre: 'In a class,', pregunta: 'How many pupils are there in the class?' },
+  },
+  encuesta: {
+    es: { no: 'dice que no viene a clase en autobús', noUno: 'no viene en autobús', si: 'vienen en autobús', noVerbo: 'no vienen en autobús', abre: 'En una encuesta en un instituto,', pregunta: '¿A cuántos alumnos se ha preguntado?' },
+    en: { no: 'say they do not come to school by bus', noUno: 'do not come by bus', si: 'come by bus', noVerbo: 'do not come by bus', abre: 'In a survey at a school,', pregunta: 'How many pupils were asked?' },
+  },
+};
+const ALUMNOS = { es: 'alumnos', en: 'pupils' };
+/** Lo que va tras el campo del ejercicio 2: nada, o «alumnos» en el del complementario. */
+export const unidadTotal = (item, idioma) => (item.comp ? ALUMNOS[idioma] : '');
+
+export function enunciadoComplementario(item, idioma) {
+  const w = COMP[item.comp.ctx][idioma], q = pc(item.comp.q, idioma), A = n(item.parte, idioma);
+  return idioma === 'es'
+    ? `${w.abre} el ${q} de los alumnos ${w.no}, y los que sí ${w.si} son ${A}. ${w.pregunta}`
+    : `${w.abre} ${q} of the pupils ${w.no}, and ${A} pupils ${w.si}. ${w.pregunta}`;
+}
+
+/** Del porcentaje de los que no al de los que sí y, de ahí, el total con la tabla (y el camino corto). */
+export function explicaComplementario(item, idioma) {
+  const { P, A, T } = trioDe(item), w = COMP[item.comp.ctx][idioma], q = item.comp.q;
+  const resta = cuentaHtml(`${pc(100, idioma)} ${MENOS} ${pc(q, idioma)} = ${pc(P, idioma)}`);
+  const sies = idioma === 'es'
+    ? `Si el ${pc(q, idioma)} ${w.noUno}, los que sí ${w.si} son el ${resta}. Y el ${pc(P, idioma)} son ${n(A, idioma)} alumnos.`
+    : `If ${pc(q, idioma)} ${w.noUno}, the ones who ${w.si} are ${resta}. And ${pc(P, idioma)} is ${n(A, idioma)} pupils.`;
+  const m = metodoTabla('total', P, A, T, idioma);
+  return `${sies} ${m.regla}${lista(m.pasos)}${otraForma(m.otra, idioma)} ${respuesta(`${n(T, idioma)} ${ALUMNOS[idioma]}`, idioma)}`;
+}
+
+/** Lo que ha pasado con cada error del complementario, con los números del ítem (y un espacio detrás), o ''. */
+function falloComplementario(item, error, idioma) {
+  const w = COMP[item.comp.ctx][idioma], q = item.comp.q, es = idioma === 'es';
+  const A = n(item.parte, idioma), Q = pc(q, idioma), deA = fraccion(item.parte * q, 100);
+  const f = {
+    'complementario-olvidado': es
+      ? `Has tomado ${A} como el ${Q}, pero el ${Q} son los que ${w.noVerbo}; ${A} son los que sí.`
+      : `You took ${A} as ${Q}, but ${Q} are the ones who ${w.noVerbo}; ${A} are the ones who do.`,
+    'porcentaje-de-los-que-si': es
+      ? `Has calculado el ${Q} de ${A}, pero ${A} no es el total: son los que sí ${w.si}.`
+      : `You found ${Q} of ${A}, but ${A} is not the total: it is the ones who ${w.si}.`,
+    'sumar-su-porcentaje': es
+      ? `Has sumado a ${A} su ${Q} (${n(deA, idioma)}), pero el ${Q} es del total, no de ${A}.`
+      : `You added ${Q} of ${A} (${n(deA, idioma)}) to ${A}, but the ${Q} is of the total, not of ${A}.`,
+    'sumar-el-porcentaje': es
+      ? `Has sumado ${A} + ${q} = ${n(item.parte + q, idioma)}: el ${Q} no son ${q} alumnos.`
+      : `You added ${A} + ${q} = ${n(item.parte + q, idioma)}: ${Q} is not ${q} pupils.`,
+    'dar-los-que-no': es
+      ? `${n(item.N - item.parte, idioma)} son los que ${w.noVerbo}, y se pide el total.`
+      : `${n(item.N - item.parte, idioma)} are the ones who ${w.noVerbo}, and the question asks for the total.`,
+  }[error];
+  return f ? `${f} ` : '';
+}
 
 // ─── Ejercicio 3: ¿cuál de los tres problemas es? ──────────────────────────────
 
@@ -247,11 +308,13 @@ export const TX = {
         <p>Aquí te dan <strong>la parte</strong> y el porcentaje, y te piden <strong>el total</strong> (el 100 %).</p>
         <p>Por ejemplo, el 20 % de una cantidad es 30. Se hace la tabla Porcentaje → Cantidad: <strong>100 % → x</strong> y <strong>20 % → 30</strong>. Se multiplica en cruz: <strong>20 · x = 100 · 30 = 3000</strong> y <strong>x = 3000 : 20 = 150</strong>.</p>
         <p>Otra forma, más corta: si el 20 % son 30, el 10 % son 15 y <strong>el 100 % son 150</strong>.</p>
+        <p>A veces te dan <strong>los que no</strong>: si el 25 % de una clase no va andando, los que sí van andando son el <strong>75 %</strong> (100 % − 25 %). Con ese 75 % se busca el total igual.</p>
         <p>Puedes llegar por el camino que prefieras: solo se mira el resultado.</p>`,
       en: `<h2>How it works</h2>
         <p>Here you are given <strong>the part</strong> and the percentage, and you are asked for <strong>the total</strong> (100%).</p>
         <p>For example, 20% of an amount is 30. Make the table Percentage → Amount: <strong>100% → x</strong> and <strong>20% → 30</strong>. Multiply across: <strong>20 · x = 100 · 30 = 3000</strong> and <strong>x = 3000 : 20 = 150</strong>.</p>
         <p>Another way, shorter: if 20% is 30, then 10% is 15 and <strong>100% is 150</strong>.</p>
+        <p>Sometimes you are given <strong>the ones who do not</strong>: if 25% of a class do not walk to school, the ones who walk are <strong>75%</strong> (100% − 25%). With that 75% you find the total in the same way.</p>
         <p>You can use any method you like: only the result is checked.</p>`,
     },
   },

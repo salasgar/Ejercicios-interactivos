@@ -8,8 +8,9 @@ import { NOMBRES } from '../practicas/_comun/proporcion.js';
 import {
   CONTEXTOS, RAZONES, INGREDIENTES, generarCuenta, claveCuenta, erroresDeCuenta, generarReparte, claveReparte, erroresDeReparte,
   generarEstaBien, claveEstaBien, errorDeEstaBien, generarCaza, claveCaza, repartoMalo, dineroCelda, esReservado, ERRORES4_POR_LINEA,
+  generarReves, errorDeReves, CONTEXTOS_REVES,
 } from '../practicas/repartos/logica.js';
-import { TX, enunciadoReparto, quePaso, lineasCaza, explicaCuenta, explicaReparte, explicaEstaBien, explicaCaza, repartoDado, nombreErrorEstaBien, NOMBRE_ERROR, NOMBRE_ERROR_AJENO } from '../practicas/repartos/textos.js';
+import { TX, enunciadoReparto, quePaso, lineasCaza, explicaCuenta, explicaReparte, explicaEstaBien, explicaCaza, repartoDado, nombreErrorEstaBien, NOMBRE_ERROR, NOMBRE_ERROR_AJENO, enunciadoReves, preguntaReves, etiquetaReves, fv } from '../practicas/repartos/textos.js';
 
 const N = 3000;
 const lote = (generar, semilla) => { const rng = crearRng(semilla); return Array.from({ length: N }, () => generar(rng)); };
@@ -243,5 +244,110 @@ test('ej. 3: el feedback de un fallo nombra lo que pasa con el reparto (revisió
       assert.notEqual(nombre, NOMBRE_ERROR['otra-respuesta'], `${it.tipo} / ${opinion}`);
       if (it.tipo === 'bien') assert.match(nombre.es, /está bien hecho/);
     }
+  }
+});
+
+// ─── Tarea 292: el reparto al revés (U7-2A-06) como ítem difícil del ej. 2 ─────────────────────────────────
+
+const sesion = aciertos => ({ aciertos, fallos: 0, puntos: 0, vidas: 5, anterior: null, idioma: 'es' });
+/** Las cuentas del ítem al revés, hechas aquí aparte de la práctica: [partes del dado, del otro, lo dado, lo pedido]. */
+const reves = it => {
+  const kd = it.reves.dado === 0 ? it.a : it.b, ko = it.reves.dado === 0 ? it.b : it.a;
+  return { kd, ko, dado: kd * it.u, otro: ko * it.u, pedido: it.reves.pide === 'otro' ? ko * it.u : it.T };
+};
+
+test('ej. 2, reparto al revés (tarea 292): desde el tercer acierto, uno de cada tres; solo entre dos personas', () => {
+  const rng = crearRng(292);
+  for (let i = 0; i < 1500; i++) assert.equal(generarReparte(rng, sesion(i % 3)).reves, undefined, 'antes del tercer acierto, ninguno');
+  for (let i = 0; i < 300; i++) assert.equal(generarReparte(rng).reves, undefined, 'sin sesión, ninguno');
+  const lote = Array.from({ length: N }, (_, i) => generarReparte(rng, sesion(3 + (i % 10))));
+  const rv = lote.filter(it => it.reves), vistos = new Set();
+  assert.ok(Math.abs(rv.length - N / 3) < N * 0.05, `${rv.length} de ${N}`);
+  for (const it of rv) {
+    compruebaReparto(it);
+    assert.ok(['paga', 'cromos'].includes(it.ctx), it.ctx);
+    vistos.add(`${it.ctx}|${it.reves.pide}|${it.reves.dado}`);
+  }
+  assert.equal(vistos.size, 8, [...vistos].join(' '));
+  assert.deepEqual([...CONTEXTOS_REVES], ['paga', 'cromos']);
+  assert.ok(variedad(rv, claveReparte) <= 0.1);
+});
+
+test('ej. 2, reparto al revés: todas las ternas posibles, contadas aparte, caben en las cotas del ejercicio', () => {
+  // Razón a < b de 1 a 5 con 1 como único divisor común; paga de 4 a 12 € la hora (de 50 en 50 céntimos), cromos de
+  // 4 a 8 por sobre; total de 12 a 108 (€ o cromos). Lo dado (lo de uno) y lo pedido, creíbles en todas.
+  const pares = [];
+  for (let a = 1; a <= 5; a++) for (let b = a + 1; b <= 5; b++) if (mcd(a, b) === 1) pares.push([a, b]);
+  const cuenta = { paga: 0, cromos: 0 };
+  for (const ctx of ['paga', 'cromos']) for (const [a, b] of pares) for (const u of CONTEXTOS[ctx].us) {
+    const T = u * (a + b), escala = ctx === 'paga' ? 100 : 1;
+    if (T < 12 * escala || T > 108 * escala) continue;
+    cuenta[ctx]++;
+    for (const k of [a, b]) assert.ok(k * u >= 4 * escala && k * u <= 60 * escala, `${ctx} ${a}:${b} u=${u}`);
+  }
+  assert.deepEqual(cuenta, { paga: 153, cromos: 45 });
+});
+
+test('ej. 2, reparto al revés: la respuesta buena se acepta y los errores de la nota se nombran por su valor', () => {
+  // El ejemplo de la nota: en 3 : 5, al segundo le tocan 40 (cromos de 8 en 8).
+  const base = { ctx: 'cromos', a: 3, b: 5, u: 8, T: 64, duenos: ['Nora', 'Iker'] };
+  const otro = { ...base, reves: { dado: 1, pide: 'otro' } }, total = { ...base, reves: { dado: 1, pide: 'total' } };
+  const casos = [[otro, '24', null], [otro, '15', 'repartir-lo-dado'], [otro, '38', 'sumar-la-diferencia'], [otro, '40', 'partes-iguales'],
+    [otro, '64', 'dar-el-total'], [otro, '8', 'quedarse-en-una-parte'], [otro, '25', 'otra-respuesta'],
+    [total, '64', null], [total, '55', 'repartir-lo-dado'], [total, '78', 'sumar-la-diferencia'], [total, '80', 'partes-iguales'],
+    [total, '24', 'dar-lo-del-otro'], [total, '8', 'quedarse-en-una-parte'], [total, '65', 'otra-respuesta']];
+  for (const [it, txt, error] of casos) assert.equal(errorDeReves(it, txt, 'es'), error, `${it.reves.pide}: ${txt}`);
+  // En la paga, la diferencia de partes se suma en euros: 2 partes menos que 40,00 € son «38,00 €».
+  const paga = { ctx: 'paga', a: 3, b: 5, u: 800, T: 6400, duenos: ['Nora', 'Iker'], reves: { dado: 1, pide: 'otro' } };
+  assert.equal(errorDeReves(paga, '38', 'es'), 'sumar-la-diferencia');
+  assert.equal(errorDeReves(paga, '24,00 €', 'es'), null);
+  assert.equal(errorDeReves(paga, '€24.00', 'en'), null);
+  // Fuerza bruta: lo pedido, tecleado con o sin unidad y en los dos idiomas, siempre se acepta; lo dado nunca.
+  const rng = crearRng(2924);
+  for (let i = 0; i < N; i++) {
+    const it = generarReves(rng), { dado, pedido } = reves(it);
+    for (const idioma of ['es', 'en']) assert.equal(errorDeReves(it, teclea(it.ctx, pedido, idioma), idioma), null, JSON.stringify(it));
+    if (it.ctx === 'paga') assert.equal(errorDeReves(it, `${teclea('paga', pedido)} €`, 'es'), null);
+    assert.notEqual(errorDeReves(it, teclea(it.ctx, dado), 'es'), null, 'lo dado no es la respuesta');
+    assert.notEqual(errorDeReves(it, teclea(it.ctx, pedido + 1), 'es'), null);
+  }
+});
+
+test('ej. 2, reparto al revés: el enunciado da la razón y lo de uno, nunca el total; una sola pregunta', () => {
+  const rng = crearRng(2925), lineas = h => h.split(/<\/p>|<\/li>|<br>/).map(sinHtml);
+  const razonYDivision = l => /(razón|ratio) \d+ : \d+/.test(l) && /\S : \S+ =/.test(l);
+  for (let i = 0; i < 1000; i++) {
+    const it = generarReves(rng), { kd, dado, otro } = reves(it);
+    for (const idioma of ['es', 'en']) {
+      const e = enunciadoReves(it, idioma), p = preguntaReves(it, idioma), F = v => fv(it.ctx, v, idioma), x = explicaReparte(it, { idioma });
+      assert.ok(e.includes(`${it.a} : ${it.b}`) && e.includes(it.ctx === 'paga' ? F(dado) : `${dado} `), e);
+      const esta = v => new RegExp(`(?<![\\d,.])${F(v).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\d,.])`).test(e.replace(/\d+ (h|sobres?|packs?)\b|\d+\s:\s\d+/g, ''));
+      assert.ok(!esta(it.T) && !esta(otro), `da lo que se pide: ${e}`);
+      assert.equal((p.match(/\?/g) ?? []).length, 1, p);
+      assert.ok(!LIMPIO.test(sinHtml(e + p + x)), sinHtml(e + p + x));
+      for (const l of lineas(x)) assert.ok(!razonYDivision(l), l);
+      if (kd > 1) assert.ok(sinHtml(x).includes(`${F(dado)} : ${kd} = ${F(it.u)}`), sinHtml(x));
+      assert.ok(sinHtml(x).endsWith(`${fv(it.ctx, reves(it).pedido, idioma, { cromos: true })}.`), sinHtml(x));
+      assert.ok(etiquetaReves(it, idioma).length > 0);
+      for (const id of ['repartir-lo-dado', 'sumar-la-diferencia', 'partes-iguales', 'dar-el-total', 'dar-lo-del-otro', 'quedarse-en-una-parte']) {
+        const q = quePaso(id, it, idioma);
+        assert.ok(NOMBRE_ERROR[id] && /\d/.test(q) && !LIMPIO.test(q), `${id}: ${q}`);
+      }
+    }
+  }
+});
+
+test('«e» ante el sonido i: «Nora e Iker», nunca «Nora y Iker» (tarea 292)', () => {
+  const it = (B, extra = {}) => ({ ctx: 'paga', a: 2, b: 3, u: 1000, T: 5000, duenos: ['Nora', B], ...extra });
+  assert.match(enunciadoReparto(it('Iker'), 'es'), /^Nora e Iker /);
+  assert.match(enunciadoReparto(it('Irene'), 'es'), /^Nora e Irene /);
+  assert.match(enunciadoReparto(it('Hugo'), 'es'), /^Nora y Hugo /);
+  assert.match(enunciadoReparto(it('Iker'), 'en'), /^Nora and Iker /);
+  assert.match(enunciadoReves(it('Iker', { reves: { dado: 0, pide: 'otro' } }), 'es'), /^Nora e Iker /);
+  assert.match(enunciadoReparto({ ...it('Irene'), ctx: 'cromos', u: 5, T: 25 }, 'es'), /^Nora e Irene /);
+  for (const B of NOMBRES) for (const idioma of ['es']) {
+    const e = enunciadoReparto(it(B), idioma);
+    assert.doesNotMatch(e, /\by [IÍ]/, e);
+    assert.doesNotMatch(e, /\be [^IÍ]/, e);
   }
 });

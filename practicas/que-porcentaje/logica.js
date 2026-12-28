@@ -1,6 +1,7 @@
 // «¿Qué porcentaje? ¿De cuánto?» (PU2, tarea 220), unidad 7: la lógica de los cuatro ejercicios.
 //   1. ¿Qué porcentaje es?     12 de 80: la parte entre el total, pasada a porcentaje        (U7-3A-02, 3C-06)
 //   2. ¿De cuánto?             el 20 % de una cantidad es 30: ¿cuál es la cantidad?           (U7-3A-04, 3C-07)
+//                              y, desde el tercer acierto, el total desde los que no          (U7-3A-03)
 //   3. ¿Cuál de los tres es?   piden la parte, el porcentaje o el total; sin calcular        (U7-3A-07)
 //   4. Problemas               un paso con contexto: porcentaje, total o parte, con su unidad (U7-3A-02, 3A-04, 3C-06, 3C-07)
 // Los datos se generan al revés: p entero (1-99) y total múltiplo de 100 : m.c.d.(p, 100), así la parte es natural.
@@ -20,7 +21,10 @@ const enRango = (paso, min, max) => { const r = []; for (let n = Math.ceil(min /
 /** Huella del caso: p y total por valor (la pregunta no entra: el mismo trío es el mismo caso). */
 export function huellasDe(it) {
   const T = it.total !== undefined ? val(it.total) : fraccion(it.N);
-  return [huellaCaso('porcentaje-de', [fraccion(it.p, 100), T])];
+  const huellas = [huellaCaso('porcentaje-de', [fraccion(it.p, 100), T])];
+  // El del complementario, también con el porcentaje que se ve (el de los que no).
+  if (it.comp) huellas.push(huellaCaso('porcentaje-de', [fraccion(it.comp.q, 100), T]));
+  return huellas;
 }
 export const esReservado = it => huellasDe(it).some(h => HUELLAS_RESERVADAS.has(h));
 const sinReservados = crear => (rng, sesion) => {
@@ -56,7 +60,35 @@ function generarTrio(rng, sesion, n) {
   throw new Error('generarTrio: sin datos');
 }
 export const generarPorcentaje = sinReservados((rng, sesion) => generarTrio(rng, sesion, 1));
-export const generarTotal = sinReservados((rng, sesion) => generarTrio(rng, sesion, 2));
+/** Desde el tercer acierto de la sesión, uno de cada tres ítems es el del complementario (tarea 292). */
+export const generarTotal = sinReservados((rng, sesion) =>
+  ((sesion?.aciertos ?? 0) >= 3 && rng.azar() < 1 / 3 ? generarComplementario(rng) : generarTrio(rng, sesion, 2)));
+
+// ─── Ejercicio 2, ítem difícil: el total desde el complementario (U7-3A-03; tarea 292) ─────────
+// «En una clase, el 20 % no va andando, y sí van andando 16. ¿Cuántos alumnos hay?». El ítem guarda el trío de los
+// que sí (p = 100 − q, la parte y el total N), así que la tabla y el camino corto valen igual, y en `comp` el
+// contexto y el porcentaje q de los que no, que es el que dice el enunciado.
+/** Cotas: la clase, de 20 a 30 alumnos, y la encuesta, de 200 a 1200 de 50 en 50 (las del banco común); q, de 5 en 5
+ * entre el 5 y el 90 % (la de los contextos). Primero el total y luego un q que le vaya: al revés, 18 de las 39
+ * parejas de la clase serían de una clase de 20. Cota propia de la encuesta: los que no vienen en autobús, el 20 %
+ * como poco (que vengan en autobús 1140 de 1200 no es creíble). */
+export const COMPLEMENTARIO = Object.freeze({ clase: Object.freeze([20, 30, 1]), encuesta: Object.freeze([200, 1200, 50]) });
+export const Q_COMPLEMENTARIO = Object.freeze(enRango(5, 5, 90));
+export const Q_MIN_COMPLEMENTARIO = Object.freeze({ clase: 5, encuesta: 20 });
+/** Los q que dejan personas enteras en un total T (con la cota del contexto, si se da). */
+export const qsDe = (T, ctx = null) => Q_COMPLEMENTARIO.filter(q => (q * T) % 100 === 0 && q >= (Q_MIN_COMPLEMENTARIO[ctx] ?? 5));
+export const TOTALES_COMPLEMENTARIO = Object.freeze(Object.fromEntries(Object.entries(COMPLEMENTARIO)
+  .map(([ctx, [min, max, paso]]) => [ctx, Object.freeze(enRango(paso, min, max).filter(T => qsDe(T, ctx).length > 0))])));
+
+/** Un ítem del complementario que no sea del papel (se repite aquí, sin volver a echar a suertes si toca este ítem). */
+export function generarComplementario(rng) {
+  for (let i = 0; i < 200; i++) {
+    const ctx = rng.elegir(Object.keys(COMPLEMENTARIO)), N = rng.elegir(TOTALES_COMPLEMENTARIO[ctx]), q = rng.elegir(qsDe(N, ctx));
+    const it = { n: 2, p: 100 - q, N, parte: N - (q * N) / 100, comp: { ctx, q } };
+    if (!esReservado(it)) return it;
+  }
+  throw new Error('que-porcentaje: todo reservado');
+}
 
 /** Lo que teclea el alumno: con unidad '%', el número suelto es un porcentaje; null si no se entiende. */
 export const leerCampo = (texto, idioma, unidad = null) => deTexto(texto, unidad ? { unidad, idioma } : { magnitud: 'numero', idioma });
@@ -94,6 +126,23 @@ export const erroresParte = (P, A, T) => sinRepetir([
   ['dar-el-resto', T.restar(A)],
 ], A);
 const ERRORES = { porcentaje: erroresPorcentaje, total: erroresTotal, parte: erroresParte };
+
+/**
+ * Los errores con nombre del complementario (q = el porcentaje de los que no, A = los que sí, T = el total): tomar a
+ * los que sí como el q %, calcular el q % de los que sí o sumárselo, sumar q a los que sí y dar los que no.
+ */
+export function erroresComplementario(it) {
+  const q = fraccion(it.comp.q), A = fraccion(it.parte), T = fraccion(it.N), deA = A.multiplicar(q).dividir(100);
+  return sinRepetir([
+    ['complementario-olvidado', A.multiplicar(100).dividir(q)],
+    ['porcentaje-de-los-que-si', deA],
+    ['sumar-su-porcentaje', A.sumar(deA)],
+    ['sumar-el-porcentaje', A.sumar(q)],
+    ['dar-los-que-no', T.restar(A)],
+  ], T);
+}
+export const errorComplementario = (it, escrito) =>
+  erroresComplementario(it).find(e => mismoValor(escrito, cantidad(e.valor, null)))?.error ?? 'otro';
 
 /** El nombre del error de lo escrito (una Cantidad), o 'otro'. `unidad` es la de la respuesta ('%', '€', null…). */
 export function errorDe(pregunta, P, A, T, escrito, unidad = null) {

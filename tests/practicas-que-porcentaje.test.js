@@ -27,7 +27,9 @@ for (const [nombre, def, s, errores] of [['ej. 1', ej1, 11, L.erroresPorcentaje]
       assert.ok(Number.isInteger(it.p) && it.p >= 1 && it.p <= 99, `p=${it.p}`);
       assert.ok(Number.isInteger(it.parte) && it.parte >= 1 && it.parte < it.N, `${it.parte} de ${it.N}`);
       assert.ok(cumple(it), `${it.parte}·100 ≠ ${it.p}·${it.N}`);
-      assert.ok(it.N >= 10 && it.N <= 500);
+      // El del complementario (tarea 292) lleva las cotas de su contexto: la clase, de 20 a 30; la encuesta, hasta 1200.
+      if (it.comp) assert.ok(L.TOTALES_COMPLEMENTARIO[it.comp.ctx].includes(it.N), `${it.comp.ctx}: ${it.N}`);
+      else assert.ok(it.N >= 10 && it.N <= 500);
       const { P, A, T } = L.trioDe(it);
       const bien = nombre === 'ej. 1' ? P : T;
       for (const e of errores(P, A, T)) {
@@ -139,4 +141,99 @@ test('ej. 3: la solución en inglés no lleva comillas españolas (revisión del
     assert.doesNotMatch(X.explicaTipo(it, 'en'), /[«»]/);
     assert.match(X.explicaTipo(it, 'es'), /«/);
   }
+});
+
+// ─── Tarea 292: el total desde el complementario («los que no…», U7-3A-03) en el ej. 2 ───────────────
+
+const sesion = aciertos => ({ aciertos, fallos: 0, puntos: 0, vidas: 5, anterior: null, idioma: 'es' });
+
+test('ej. 2, complementario (tarea 292): desde el tercer acierto, uno de cada tres; cotas de la clase y de la encuesta', () => {
+  const rng = crearRng(292);
+  for (let i = 0; i < 1500; i++) assert.equal(ej2.generar(rng, sesion(i % 3)).comp, undefined, 'antes del tercer acierto, ninguno');
+  const lote = Array.from({ length: N }, () => ej2.generar(rng, sesion(3 + (N % 7))));
+  const comp = lote.filter(it => it.comp), porTotal = new Map();
+  assert.ok(Math.abs(comp.length - N / 3) < N * 0.05, `${comp.length} de ${N}`);
+  for (const it of comp) {
+    const { ctx, q } = it.comp, [min, max, paso] = { clase: [20, 30, 1], encuesta: [200, 1200, 50] }[ctx];
+    assert.ok(it.N >= min && it.N <= max && it.N % paso === 0, `${ctx}: ${it.N}`);
+    assert.ok(q >= (ctx === 'encuesta' ? 20 : 5) && q <= 90 && q % 5 === 0, `${ctx}: q=${q}`);
+    assert.equal(it.p, 100 - q);
+    assert.equal(BigInt(it.N - it.parte) * 100n, BigInt(q) * BigInt(it.N), 'los que no, enteros');
+    assert.ok(it.parte >= 1 && it.parte < it.N);
+    if (ctx === 'clase') porTotal.set(it.N, (porTotal.get(it.N) ?? 0) + 1);
+  }
+  // Primero el total y luego el porcentaje: la clase de 20 no se come a las demás (al revés serían 18 de 39).
+  const clase = [...porTotal.values()].reduce((x, y) => x + y, 0);
+  // Quitados los casos del papel, a la clase de 22 y a la de 25 no les queda ninguna pareja: salen las otras cinco.
+  assert.deepEqual([...porTotal.keys()].sort((x, y) => x - y), [20, 24, 26, 28, 30]);
+  assert.ok(porTotal.get(20) < clase * 0.25, `${porTotal.get(20)} de ${clase} con 20 alumnos`);
+  assert.ok(comp.some(it => it.comp.ctx === 'clase') && comp.some(it => it.comp.ctx === 'encuesta'));
+});
+
+test('ej. 2, complementario: todas las parejas posibles, contadas aparte, son las de la nota (39 en la clase y 288 en la encuesta)', () => {
+  const cuenta = (min, max, paso, qMin = 5) => {
+    let n = 0;
+    for (let T = min; T <= max; T += paso) for (let q = qMin; q <= 90; q += 5) if ((q * T) % 100 === 0) n++;
+    return n;
+  };
+  assert.equal(cuenta(20, 30, 1), 39);
+  assert.equal(cuenta(200, 1200, 50), 288);
+  assert.equal(L.TOTALES_COMPLEMENTARIO.clase.reduce((s, T) => s + L.qsDe(T).length, 0), 39);
+  assert.equal(L.TOTALES_COMPLEMENTARIO.encuesta.reduce((s, T) => s + L.qsDe(T).length, 0), 288);
+  // Con la cota propia de la encuesta (los que no vienen en autobús, del 20 % arriba) quedan menos, contadas igual.
+  assert.equal(L.TOTALES_COMPLEMENTARIO.encuesta.reduce((s, T) => s + L.qsDe(T, 'encuesta').length, 0), cuenta(200, 1200, 50, 20));
+});
+
+test('ej. 2, complementario: el enunciado da el porcentaje de los que no y los que sí, nunca el total', () => {
+  const rng = crearRng(2921);
+  for (let i = 0; i < 600; i++) {
+    const it = L.generarComplementario(rng);
+    for (const idioma of ['es', 'en']) {
+      const t = X.enunciadoTotal(it, idioma).replace(/ /g, ' ');
+      assert.ok(t.includes(idioma === 'es' ? `el ${it.comp.q} %` : `${it.comp.q}%`), t);
+      assert.match(t, idioma === 'es' ? / no / : / not /, t);
+      assert.ok(t.includes(` ${it.parte}`), t);
+      const sinPorcentaje = t.replace(idioma === 'es' ? `el ${it.comp.q} %` : `${it.comp.q}%`, '');
+      assert.ok(!new RegExp(`(?<![\\d,.])${it.N}(?![\\d,.])`).test(sinPorcentaje), `da el total: ${t}`);
+      assert.doesNotMatch(t, /undefined|NaN|×/);
+    }
+    assert.equal(X.unidadTotal(it, 'es'), 'alumnos');
+  }
+  assert.equal(X.unidadTotal({ n: 2, p: 20, N: 150, parte: 30 }, 'es'), '');
+});
+
+test('ej. 2, complementario: los errores de la nota se nombran por su valor (el 20 % no va andando; van andando 16)', () => {
+  const it = { n: 2, p: 80, N: 20, parte: 16, comp: { ctx: 'clase', q: 20 } };
+  const lee = s => L.leerCampo(s, 'es');
+  assert.equal(L.errorComplementario(it, lee('80')), 'complementario-olvidado');   // 16 como si fuera el 20 %
+  assert.equal(L.errorComplementario(it, lee('3,2')), 'porcentaje-de-los-que-si'); // el 20 % de 16
+  assert.equal(L.errorComplementario(it, lee('19,2')), 'sumar-su-porcentaje');     // 16 + su 20 %
+  assert.equal(L.errorComplementario(it, lee('36')), 'sumar-el-porcentaje');       // 16 + 20
+  assert.equal(L.errorComplementario(it, lee('4')), 'dar-los-que-no');
+  assert.equal(L.errorComplementario(it, lee('21')), 'otro');
+  const fb = X.feedbackTotal(it, { escrito: '80', error: 'complementario-olvidado' }, 'es');
+  assert.match(fb, /Has tomado 16 como el 20.%/);
+  assert.match(fb, /100.% − 20.% = 80.%/);
+  // Fuerza bruta: ningún error con nombre da el total, y todos son decimales exactos.
+  const rng = crearRng(2922);
+  for (let i = 0; i < N; i++) {
+    const c = L.generarComplementario(rng);
+    for (const e of L.erroresComplementario(c)) {
+      assert.ok(!e.valor.equals(fraccion(c.N)), `${e.error} da el total`);
+      assert.ok(L.decimalExacto(e.valor), e.error);
+      assert.ok(e.error.length <= 40, e.error);
+    }
+  }
+});
+
+test('ej. 2, complementario: los casos del papel tampoco salen con el porcentaje de los que no', () => {
+  const rng = crearRng(2923);
+  for (let i = 0; i < N; i++) {
+    const it = ej2.generar(rng, sesion(5));
+    assert.ok(!L.esReservado(it), JSON.stringify(it));
+    if (it.comp) assert.equal(L.huellasDe(it).length, 2);
+  }
+  // El ejemplo de la introducción (el 25 % no; el 75 % sí) no da ningún total: no es un caso.
+  assert.match(ej2.introduccion.es, /los que no/);
+  assert.match(ej2.introduccion.en, /do not/);
 });

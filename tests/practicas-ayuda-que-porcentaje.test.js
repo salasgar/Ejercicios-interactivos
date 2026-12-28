@@ -46,7 +46,9 @@ test('que-porcentaje · ej. 2: la explicación acaba con el total y sus cuentas 
     const html = ej2.explicacion(it, textosDe(idioma));
     sana(html, `ej2 ${idioma}`, idioma);
     assert.match(plano(html), fin(idioma));
-    assert.ok(plano(html).endsWith(`${numeroATexto(L.trioDe(it).T, idioma)}.`), plano(html));
+    // El del complementario (tarea 292) acaba con su unidad: «La respuesta es: 20 alumnos.».
+    const unidad = it.comp ? ` ${idioma === 'es' ? 'alumnos' : 'pupils'}` : '';
+    assert.ok(plano(html).endsWith(`${numeroATexto(L.trioDe(it).T, idioma)}${unidad}.`), plano(html));
     assert.doesNotMatch(plano(html), /\d[.,]\d+ ·|· \d[.,]\d+ =/, plano(html));
   }
 });

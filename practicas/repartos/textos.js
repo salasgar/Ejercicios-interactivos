@@ -2,7 +2,7 @@
 // («a : b») y una división no van en el mismo párrafo; sin porcentajes ni fracciones; coma en español y punto en
 // inglés; cada explicación habla de LOS NÚMEROS DE ESE ÍTEM. Los nombres de los dueños son inventados.
 
-import { dinero, nombresDe, cadaDe } from './logica.js';
+import { dinero, nombresDe, cadaDe, cuentasReves } from './logica.js';
 import { errorEnLinea, LO_CORRECTO, reglaEnNegrita } from '../_comun/procedimiento.js';
 
 const NBSP = ' ';
@@ -11,6 +11,8 @@ const bi = f => ({ es: (...a) => f('es', ...a), en: (...a) => f('en', ...a) });
 const c = s => `<span class="cuenta">${s}</span>`;
 export const razon = (a, b) => `${a}${NBSP}:${NBSP}${b}`;
 export const NO_SE_HACERLO = { es: 'No sé hacerlo', en: 'I don’t know how' };
+/** «y» o «e» ante la palabra que sigue (en español, «e» ante el sonido i: «Nora e Iker», «Nora e Irene»). */
+export const yE = (siguiente, i) => (i !== 'es' ? 'and' : /^h?[ií](?![aeiouáéó])/i.test(siguiente) ? 'e' : 'y');
 
 // ─── Números con su unidad ───────────────────────────────────────────────────────────────────────
 
@@ -51,12 +53,12 @@ export function enunciadoReparto(it, i) {
   const { ctx, a, b, T } = it, A = dueno(it, 0, i), B = dueno(it, 1, i), r = razon(a, b);
   if (ctx === 'paga') {
     return t(i,
-      `${A} y ${B} han cobrado ${dinero(T, 'es')} por un trabajo y se lo reparten en proporción a las horas que ha trabajado cada uno: ${A}, ${a} h; ${B}, ${b} h. Es decir, en la razón ${r}.`,
+      `${A} ${yE(B, i)} ${B} han cobrado ${dinero(T, 'es')} por un trabajo y se lo reparten en proporción a las horas que ha trabajado cada uno: ${A}, ${a} h; ${B}, ${b} h. Es decir, en la razón ${r}.`,
       `${A} and ${B} earned ${dinero(T, 'en')} for a job and share it in proportion to the hours each one worked: ${A}, ${a} h; ${B}, ${b} h. That is, in the ratio ${r}.`);
   }
   if (ctx === 'cromos') {
     return t(i,
-      `${A} y ${B} se reparten ${T} cromos en proporción a los sobres que ha puesto cada uno: ${A}, ${a} ${sobres(a, i)}; ${B}, ${b} ${sobres(b, i)}. Es decir, en la razón ${r}.`,
+      `${A} ${yE(B, i)} ${B} se reparten ${T} cromos en proporción a los sobres que ha puesto cada uno: ${A}, ${a} ${sobres(a, i)}; ${B}, ${b} ${sobres(b, i)}. Es decir, en la razón ${r}.`,
       `${A} and ${B} share ${T} cards in proportion to the packs each one put in: ${A}, ${a} ${sobres(a, i)}; ${B}, ${b} ${sobres(b, i)}. That is, in the ratio ${r}.`);
   }
   return t(i,
@@ -78,6 +80,11 @@ export const NOMBRE_ERROR = {
   'razonar-sumando': { es: 'Has repartido sumando en vez de multiplicar', en: 'You added instead of multiplying' },
   'sumar-en-vez-de-multiplicar': { es: 'Has sumado en vez de multiplicar', en: 'You added instead of multiplying' },
   'otra-respuesta': { es: 'Ese número no sale de ningún camino habitual', en: 'That number does not come from any usual method' },
+  // El reparto al revés (tarea 292).
+  'repartir-lo-dado': { es: 'Has repartido lo de uno como si fuera el total', en: 'You shared one person’s amount as if it were the total' },
+  'sumar-la-diferencia': { es: 'Has sumado o restado la diferencia de partes', en: 'You added or took away the difference in parts' },
+  'dar-el-total': { es: 'Has calculado el total', en: 'You worked out the total' },
+  'dar-lo-del-otro': { es: 'Has calculado solo lo del otro', en: 'You worked out only the other one’s share' },
   've-un-error-donde-no-lo-hay': { es: 'Este reparto está bien hecho: no tiene ningún error', en: 'This sharing is correct: there is no mistake' },
 };
 /**
@@ -97,6 +104,7 @@ export const nombreErrorEstaBien = it => NOMBRE_ERROR_AJENO[it.error ?? 've-un-e
 
 /** Una frase para el error reconocido, con los números del ítem. */
 export function quePaso(id, it, i) {
+  if (it.reves) return quePasoReves(id, it, i);
   const { ctx, a, b, u, T } = it, S = a + b;
   switch (id) {
     case 'partes-multiplicadas':
@@ -106,7 +114,7 @@ export function quePaso(id, it, i) {
       return t(i, `No son 2 partes: cada uno tiene las suyas. Hay ${c(`${a} + ${b} = ${S}`)} partes.`,
         `There are not 2 parts: each one has their own. There are ${c(`${a} + ${b} = ${S}`)} parts.`);
     case 'partes-iguales':
-      return t(i, `No se reparte a partes iguales: ${lleva(it, 0, i)} y ${sujeto(it, 1, i)} ${b}. El total se divide entre ${S}, no entre 2.`,
+      return t(i, `No se reparte a partes iguales: ${lleva(it, 0, i)} ${yE(sujeto(it, 1, i), i)} ${sujeto(it, 1, i)} ${b}. El total se divide entre ${S}, no entre 2.`,
         `It is not shared equally: ${lleva(it, 0, i)} and ${sujeto(it, 1, i)} ${b}. The total is divided by ${S}, not by 2.`);
     case 'dividir-entre-dos':
       return t(i, `El total se divide entre todas las partes (${S}), no entre 2.`, `The total is divided by all the parts (${S}), not by 2.`);
@@ -155,9 +163,100 @@ export function explicaCuenta(it, { idioma = 'es' } = {}) {
 }
 export function explicaReparte(it, { idioma = 'es' } = {}) {
   const i = idioma;
+  if (it.reves) return explicaReves(it, i);
   return parrafos([...pasosBien(it, i),
     t(i, `Respuesta: ${cap(dueno(it, 0, i))}, ${fv(it.ctx, it.a * it.u, i, { cromos: true })}; ${cap(dueno(it, 1, i))}, ${fv(it.ctx, it.b * it.u, i, { cromos: true })}.`,
       `Answer: ${cap(dueno(it, 0, i))}, ${fv(it.ctx, it.a * it.u, i, { cromos: true })}; ${cap(dueno(it, 1, i))}, ${fv(it.ctx, it.b * it.u, i, { cromos: true })}.`)]);
+}
+
+// ─── Ejercicio 2, ítem difícil: el reparto al revés (tarea 292) ───────────────────────────────────
+// Se da lo que le ha tocado a uno y se pide lo del otro o lo que hay entre los dos. Solo paga y cromos.
+
+/** Índices [del que se da, del otro]. */
+const indicesReves = it => (it.reves.dado === 0 ? [0, 1] : [1, 0]);
+/** «A Iker» / «Iker». */
+const aNombre = (n, i) => (i === 'es' ? `a ${n}` : n);
+/** Una cantidad con su unidad para las frases: «40,00 €», «40 cromos». */
+const conUnidad = (it, v, i) => fv(it.ctx, v, i, { cromos: true });
+
+/** El enunciado del reparto al revés: la razón y lo que le ha tocado a uno, sin el total. */
+export function enunciadoReves(it, i) {
+  const { ctx, a, b } = it, A = dueno(it, 0, i), B = dueno(it, 1, i), r = razon(a, b);
+  const [d] = indicesReves(it), D = dueno(it, d, i), { dado } = cuentasReves(it);
+  if (ctx === 'paga') {
+    return t(i,
+      `${A} ${yE(B, i)} ${B} han hecho un trabajo y se reparten lo que han cobrado en proporción a las horas que ha trabajado cada uno: ${A}, ${a} h; ${B}, ${b} h. Es decir, en la razón ${r}. A ${D} le han tocado ${dinero(dado, 'es')}.`,
+      `${A} and ${B} did a job and share what they earned in proportion to the hours each one worked: ${A}, ${a} h; ${B}, ${b} h. That is, in the ratio ${r}. ${D} got ${dinero(dado, 'en')}.`);
+  }
+  return t(i,
+    `${A} ${yE(B, i)} ${B} se reparten unos cromos en proporción a los sobres que ha puesto cada uno: ${A}, ${a} ${sobres(a, i)}; ${B}, ${b} ${sobres(b, i)}. Es decir, en la razón ${r}. A ${D} le han tocado ${dado} cromos.`,
+    `${A} and ${B} share some cards in proportion to the packs each one put in: ${A}, ${a} ${sobres(a, i)}; ${B}, ${b} ${sobres(b, i)}. That is, in the ratio ${r}. ${D} got ${dado} cards.`);
+}
+
+/** La pregunta del reparto al revés (una sola: lo del otro o lo que hay entre los dos). */
+export function preguntaReves(it, i) {
+  const O = dueno(it, indicesReves(it)[1], i), paga = it.ctx === 'paga';
+  if (it.reves.pide === 'otro') {
+    return paga ? t(i, `¿Cuánto le ha tocado a ${O}?`, `How much did ${O} get?`)
+      : t(i, `¿Cuántos cromos le han tocado a ${O}?`, `How many cards did ${O} get?`);
+  }
+  return paga ? t(i, '¿Cuánto han cobrado entre los dos?', 'How much did they earn altogether? (altogether = entre los dos)')
+    : t(i, '¿Cuántos cromos se reparten entre los dos?', 'How many cards do they share altogether? (altogether = entre los dos)');
+}
+
+/** La etiqueta del campo: el nombre del otro o «Entre los dos». */
+export const etiquetaReves = (it, i) => (it.reves.pide === 'otro' ? cap(dueno(it, indicesReves(it)[1], i)) : t(i, 'Entre los dos', 'Altogether'));
+
+/** Una frase para el error del reparto al revés, con los números del ítem. */
+function quePasoReves(id, it, i) {
+  const { kd, ko, S, dado, otro } = cuentasReves(it), [d, o] = indicesReves(it), D = dueno(it, d, i), O = dueno(it, o, i);
+  const U = v => conUnidad(it, v, i), uno = it.ctx === 'paga' ? U(100) : U(1);
+  const tocaA = (k, n) => (i === 'es' ? `a ${n} le ${k === 1 ? 'toca' : 'tocan'} ${k} ${partes(k, i)}` : `${n} gets ${k} ${partes(k, i)}`);
+  switch (id) {
+    case 'repartir-lo-dado':
+      return t(i, `${U(dado)} no es el total: es lo que le ha tocado a ${D} (${kd} ${partes(kd, i)}).`,
+        `${U(dado)} is not the total: it is ${D}’s share (${kd} ${partes(kd, i)}).`);
+    case 'sumar-la-diferencia': {
+      const dif = Math.abs(ko - kd), mas = ko > kd;
+      return t(i, `${O} tiene ${dif} ${partes(dif, i)} ${mas ? 'más' : 'menos'} que ${D}, y cada parte vale ${U(it.u)}, no ${uno}.`,
+        `${O} has ${dif} ${dif === 1 ? 'part' : 'parts'} ${mas ? 'more' : 'fewer'} than ${D}, and each part is worth ${U(it.u)}, not ${uno}.`);
+    }
+    case 'partes-iguales':
+      return t(i, `No les toca lo mismo: ${tocaA(ko, O)} y ${tocaA(kd, D)}.`,
+        `They do not get the same: ${tocaA(ko, O)} and ${tocaA(kd, D)}.`);
+    case 'dar-el-total':
+      return t(i, `${U(it.T)} es lo que hay entre los dos; se pide lo de ${O}.`, `${U(it.T)} is what they have altogether; the question asks for ${O}’s share.`);
+    case 'dar-lo-del-otro':
+      return t(i, `${U(otro)} es lo de ${O}; falta sumarle lo de ${D}, ${U(dado)}.`, `${U(otro)} is ${O}’s share; you still have to add ${D}’s, ${U(dado)}.`);
+    case 'quedarse-en-una-parte':
+      return it.reves.pide === 'otro'
+        ? t(i, `${U(it.u)} es lo que vale UNA parte; ${tocaA(ko, O)}.`, `${U(it.u)} is what ONE part is worth; ${tocaA(ko, O)}.`)
+        : t(i, `${U(it.u)} es lo que vale UNA parte; entre los dos hay ${S} partes.`, `${U(it.u)} is what ONE part is worth; altogether there are ${S} parts.`);
+    default:
+      return t(i, 'Repasa lo que vale una parte.', 'Check what one part is worth.');
+  }
+}
+
+/** La solución del reparto al revés: lo que vale una parte desde lo dado y, de ahí, lo pedido. */
+export function explicaReves(it, i) {
+  const { a, b, u, T, ctx } = it, { kd, ko, S, dado, otro } = cuentasReves(it), [d, o] = indicesReves(it);
+  const F = v => fv(ctx, v, i), U = v => conUnidad(it, v, i), D = cap(dueno(it, d, i)), O = cap(dueno(it, o, i));
+  const ps = [
+    t(i, `${cap(aNombre(D, i))} le ${kd === 1 ? 'toca' : 'tocan'} ${kd} ${partes(kd, i)}, que son ${U(dado)}.`,
+      `${D} gets ${kd} ${partes(kd, i)}, which is ${U(dado)}.`),
+    kd === 1 ? t(i, `Así que una parte vale ${U(u)}.`, `So one part is worth ${U(u)}.`)
+      : t(i, `Una parte: ${c(`${F(dado)} : ${kd} = ${F(u)}`)}.`, `One part: ${c(`${F(dado)} : ${kd} = ${F(u)}`)}.`),
+  ];
+  if (it.reves.pide === 'otro') {
+    ps.push(t(i, `${O}: ${c(`${ko} · ${F(u)} = ${F(otro)}`)}.`, `${O}: ${c(`${ko} · ${F(u)} = ${F(otro)}`)}.`));
+    ps.push(t(i, `Respuesta: ${O}, ${U(otro)}.`, `Answer: ${O}, ${U(otro)}.`));
+  } else {
+    ps.push(t(i, `Partes en total: ${c(`${a} + ${b} = ${S}`)}. Entre los dos: ${c(`${S} · ${F(u)} = ${F(T)}`)}.`,
+      `Parts in total: ${c(`${a} + ${b} = ${S}`)}. Altogether: ${c(`${S} · ${F(u)} = ${F(T)}`)}.`));
+    ps.push(t(i, `Comprobación: ${c(`${F(a * u)} + ${F(b * u)} = ${F(T)}`)}.`, `Check: ${c(`${F(a * u)} + ${F(b * u)} = ${F(T)}`)}.`));
+    ps.push(t(i, `Respuesta: entre los dos, ${U(T)}.`, `Answer: altogether, ${U(T)}.`));
+  }
+  return parrafos(ps);
 }
 
 /** El reparto que se enseña en el ejercicio 3 y en el 4. */
@@ -274,10 +373,14 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Primero, lo que vale una parte; después, cada uno recibe <strong>tantas partes como le tocan</strong>: se multiplica.</p>
-        <p>Ejemplo con 60 € en la razón 2 : 3: una parte vale 12 €. Uno recibe ${c('2 · 12 = 24')} € y el otro ${c('3 · 12 = 36')} €. Comprueba: ${c('24 + 36 = 60')}.</p>`,
+        <p>Ejemplo con 60 € en la razón 2 : 3: una parte vale 12 €. Uno recibe ${c('2 · 12 = 24')} € y el otro ${c('3 · 12 = 36')} €. Comprueba: ${c('24 + 36 = 60')}.</p>
+        <p>A veces te dicen <strong>lo que le ha tocado a uno</strong> y te piden lo del otro o el total. Ese dinero no es el total: son <strong>sus partes</strong>.</p>
+        <p>Si al que tiene 3 partes le han tocado 36 €, una parte vale ${c('36 : 3 = 12')} €. Con eso se calcula lo demás.</p>`,
       en: `<h2>How it works</h2>
         <p>First, what one part is worth; then each one gets <strong>as many parts as they are due</strong>: you multiply.</p>
-        <p>Example with €60 in the ratio 2 : 3: one part is worth €12. One gets ${c('2 · €12 = €24')} and the other ${c('3 · €12 = €36')}. Check: ${c('€24 + €36 = €60')}.</p>`,
+        <p>Example with €60 in the ratio 2 : 3: one part is worth €12. One gets ${c('2 · €12 = €24')} and the other ${c('3 · €12 = €36')}. Check: ${c('€24 + €36 = €60')}.</p>
+        <p>Sometimes you are told <strong>what one person got</strong> and asked for the other one’s share or the total. That money is not the total: it is <strong>their parts</strong>.</p>
+        <p>If the one with 3 parts got €36, one part is worth ${c('€36 : 3 = €12')}. From there you work out the rest.</p>`,
     },
     instruccion: ej('Escribe lo que le toca a cada uno.', 'Write what each one gets.'),
     solucion: bi((i, it) => explicaReparte(it, { idioma: i })),

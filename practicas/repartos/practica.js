@@ -6,11 +6,11 @@ import { elecciones } from '../_comun/piezas.js';
 import { aTexto } from '../_comun/proporcion.js';
 import {
   generarCuenta, claveCuenta, erroresDeCuenta, generarReparte, claveReparte, erroresDeReparte, sumaEscrita,
-  generarEstaBien, claveEstaBien, errorDeEstaBien, generarCaza, claveCaza, leerNumero, nombresDe, CONTEXTOS,
+  generarEstaBien, claveEstaBien, errorDeEstaBien, generarCaza, claveCaza, leerNumero, nombresDe, CONTEXTOS, errorDeReves,
 } from './logica.js';
 import {
   TX, NO_SE_HACERLO, NOMBRE_ERROR, nombreErrorEstaBien, quePaso, enunciadoReparto, repartoDado, lineasCaza, etiquetaUnidad, fv,
-  explicaCuenta, explicaReparte, explicaEstaBien, explicaCaza,
+  explicaCuenta, explicaReparte, explicaEstaBien, explicaCaza, enunciadoReves, preguntaReves, etiquetaReves,
 } from './textos.js';
 
 const campo = (id, nombre) =>
@@ -87,9 +87,25 @@ function montar1(contenedor, item, api) {
 
 // ─── Ejercicio 2 ─────────────────────────────────────────────────────────────────────────────────
 
-const enunciado2 = (item, { idioma, tt }) => `<p class="instruccion">${enunciadoReparto(item, idioma)}</p><p class="instruccion">${tt(TX.ej2.instruccion)}</p>`;
+const enunciado2 = (item, { idioma, tt }) => (item.reves
+  ? `<p class="instruccion">${enunciadoReves(item, idioma)}</p><p class="instruccion">${preguntaReves(item, idioma)}</p>`
+  : `<p class="instruccion">${enunciadoReparto(item, idioma)}</p><p class="instruccion">${tt(TX.ej2.instruccion)}</p>`);
+
+/** El reparto al revés (tarea 292): un solo campo, lo del otro o lo que hay entre los dos. */
+function montarReves(contenedor, item, api) {
+  const { idioma } = api;
+  montarCampos(contenedor, item, api, {
+    enun: enunciado2(item, api), solucion: TX.ej2.solucion,
+    filas: [{ etiqueta: etiquetaReves(item, idioma), unidad: etiquetaUnidad(item.ctx, idioma), unidadLeer: unidadLeer(item.ctx) }],
+    corregir: ([texto]) => {
+      const error = errorDeReves(item, texto, idioma);
+      return { errores: [error], error, respuesta: texto.trim() };
+    },
+  });
+}
 
 function montar2(contenedor, item, api) {
+  if (item.reves) return montarReves(contenedor, item, api);
   const { idioma } = api, nombres = nombresDe(item)[idioma], u = unidadLeer(item.ctx);
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   montarCampos(contenedor, item, api, {
@@ -159,7 +175,7 @@ function montar4(contenedor, item, api) {
 // ─── La práctica ─────────────────────────────────────────────────────────────────────────────────
 
 const ejercicio = (tx, generar, clave, montar, enunciado, explicacion, noLoSe) => ({
-  nombre: tx.nombre, detalle: tx.detalle, introduccion: tx.introduccion, generar: rng => generar(rng), clave, montar, enunciado,
+  nombre: tx.nombre, detalle: tx.detalle, introduccion: tx.introduccion, generar: (rng, sesion) => generar(rng, sesion), clave, montar, enunciado,
   explicacion, ...(noLoSe ? { noLoSe: NO_SE_HACERLO } : {}),
 });
 

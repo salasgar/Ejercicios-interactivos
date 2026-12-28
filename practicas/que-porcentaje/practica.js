@@ -1,6 +1,6 @@
 // «¿Qué porcentaje? ¿De cuánto?» (PU2, tarea 220). Cuatro ejercicios de la unidad 7:
 //   1. ¿Qué porcentaje es?  12 de 80: parte entre total, a porcentaje          (U7-3A-02, 3C-06)
-//   2. ¿De cuánto?          el 20 % es 30: ¿cuál es el total?                  (U7-3A-04, 3C-07)
+//   2. ¿De cuánto?          el 20 % es 30: ¿cuál es el total? Y desde los que no (U7-3A-04, 3C-07, 3A-03)
 //   3. ¿Cuál de los tres?   piden la parte, el porcentaje o el total; no se calcula  (U7-3A-07)
 //   4. Problemas            con contexto: el porcentaje, el total o la parte   (U7-3A-02, 3A-04, 3C-06, 3C-07)
 // La lógica está en `logica.js`; las frases y las explicaciones, en `textos.js`.
@@ -10,12 +10,12 @@ import { elecciones } from '../_comun/piezas.js';
 import { aTexto } from '../_comun/proporcion.js';
 import {
   generarPorcentaje, generarTotal, generarTipo, generarProblema, leerCampo, errorDe, trioDe,
-  errorProblema, aciertaProblema, unidadLectura, unidadDeCampo, PREGUNTAS,
+  errorProblema, aciertaProblema, unidadLectura, unidadDeCampo, PREGUNTAS, errorComplementario,
 } from './logica.js';
 import {
   TX, PIDEN, enunciadoPorcentaje, enunciadoTotal, enunciadoTipo, enunciadoProblema,
   explicaPorcentaje, feedbackPorcentaje, explicaTotal, feedbackTotal, explicaTipo, feedbackTipo,
-  explicaProblema, feedbackProblema,
+  explicaProblema, feedbackProblema, unidadTotal,
 } from './textos.js';
 
 const campoTexto = (id, nombre) => `<input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" class="campo-numero" id="${id}" aria-label="${nombre}" style="--cifras:6">`;
@@ -59,7 +59,7 @@ const leerProblema = (item, texto, idioma) => leerCampo(texto, idioma, unidadLec
 const comprobarTrio = (pregunta, unidad, explica, feedback, buena) => (item, v, api) => {
   const { P, A, T } = trioDe(item);
   if (v.valor.equals(buena(P, A, T))) return api.responder({ acierto: true, html: ({ idioma }) => explica(item, idioma) });
-  const e = errorDe(pregunta, P, A, T, v, unidad);
+  const e = item.comp ? errorComplementario(item, v) : errorDe(pregunta, P, A, T, v, unidad);
   api.responder({
     acierto: false,
     error: e,
@@ -126,9 +126,9 @@ arrancar({
       detalle: TX.total.detalle,
       introduccion: TX.total.introduccion,
       generar: generarTotal,
-      clave: item => `${item.p}:${item.N}`,
+      clave: item => `${item.p}:${item.N}${item.comp ? `:${item.comp.ctx}` : ''}`,
       montar: montarCampo({
-        enunciado: enunciadoSimple(enunciadoTotal), leer: leerNumero,
+        enunciado: enunciadoSimple(enunciadoTotal), unidadTexto: unidadTotal, leer: leerNumero,
         comprobar: comprobarTrio('total', null, explicaTotal, feedbackTotal, (P, A, T) => T),
       }),
       enunciado: enunciadoSimple(enunciadoTotal),

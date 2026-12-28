@@ -1,5 +1,6 @@
 // Práctica «Repartos proporcionales» (unidad 7, sesión 7; PU2, tarea 217): puro, sin DOM.
-// Ejercicios: 1 cuenta las partes, 2 reparte, 3 ¿está bien repartido?, 4 caza el error.
+// Ejercicios: 1 cuenta las partes, 2 reparte (y, como ítem difícil, el reparto al revés), 3 ¿está bien repartido?,
+// 4 caza el error.
 // Aritmética entera: dinero en céntimos, mL y unidades. Una parte `u` se elige primero y T = u · (a + b), así
 // que el reparto bueno siempre es exacto. Los repartos con error se descartan (null) si no salen exactos.
 // Razón siempre a : b irreducible, a ≠ b, entre dos personas o dos ingredientes. Producto con «·», división con «:» (la razón y una división nunca van en la misma línea).
@@ -119,8 +120,10 @@ export const errorDeCuenta = (it, tp, tv, idioma) => erroresDeCuenta(it, tp, tv,
 
 // ─── Ejercicio 2: reparte ────────────────────────────────────────────────────────────────────────
 
-export const generarReparte = rng => generarReparto(rng);
-export const claveReparte = it => `${it.ctx}|${it.a}:${it.b}`;
+/** Desde el tercer acierto de la sesión, uno de cada tres ítems es el reparto al revés (tarea 292). */
+export const generarReparte = (rng, sesion = null) =>
+  ((sesion?.aciertos ?? 0) >= 3 && rng.azar() < 1 / 3 ? generarReves(rng) : generarReparto(rng));
+export const claveReparte = it => `${it.ctx}|${it.a}:${it.b}${it.reves ? `|${it.reves.pide}${it.reves.dado}` : ''}`;
 
 /** Errores de cada campo [A, B]; null si está bien. */
 export function erroresDeReparte(it, textoA, textoB, idioma = 'es') {
@@ -138,6 +141,41 @@ export function sumaEscrita(it, ta, tb, idioma) {
   const un = unidadDe(it.ctx), lA = leerNumero(ta, un, idioma), lB = leerNumero(tb, un, idioma);
   if (!valida(lA) || !valida(lB)) return null;
   try { return cantidad(lA.valor.sumar(lB.valor).simplificar(), un); } catch (e) { return null; }
+}
+
+// ─── Ejercicio 2, ítem difícil: el reparto al revés (U7-2A-06; tarea 292) ─────────────────────────
+// Se da lo que le ha tocado a uno (`dado`: 0, el primero; 1, el segundo) y se pide lo del otro o el total (`pide`).
+// Solo entre dos personas (la paga y los cromos), con las cotas del ejercicio: 153 ternas (razón, parte) de paga y
+// 45 de cromos, menos las reservadas.
+
+export const CONTEXTOS_REVES = Object.freeze(['paga', 'cromos']);
+export const PIDE_REVES = Object.freeze(['otro', 'total']);
+
+export function generarReves(rng) {
+  const it = generarReparto(rng, rng.elegir(CONTEXTOS_REVES));
+  return { ...it, reves: { dado: rng.entero(0, 1), pide: rng.elegir(PIDE_REVES) } };
+}
+
+/** Las cuentas del ítem al revés: partes del que se da (kd) y del otro (ko), lo dado, lo del otro y lo pedido. */
+export function cuentasReves(it) {
+  const { a, b, u, T } = it, kd = it.reves.dado === 0 ? a : b, ko = it.reves.dado === 0 ? b : a;
+  const dado = kd * u, otro = ko * u;
+  return { kd, ko, S: a + b, dado, otro, pedido: it.reves.pide === 'otro' ? otro : T };
+}
+
+/** Error del ítem al revés: null si está bien, el error con nombre o 'otra-respuesta'. */
+export function errorDeReves(it, texto, idioma = 'es') {
+  const { kd, ko, S, dado, otro, pedido } = cuentasReves(it), leido = leerNumero(texto, unidadDe(it.ctx), idioma);
+  // Lo dado se reparte otra vez en la razón, como si fuera el total; o se suma (o resta) la diferencia de los términos
+  // en unidades («en 3 : 5, si a uno le tocan 40, al otro 38»).
+  const reparte = (dado * ko) % S === 0 ? (dado * ko) / S : null;
+  const d = (it.ctx === 'paga' ? 100 : 1) * Math.abs(ko - kd), sumando = ko > kd ? dado + d : dado - d;
+  const cand = it.reves.pide === 'otro'
+    ? [['repartir-lo-dado', reparte], ['sumar-la-diferencia', sumando], ['partes-iguales', dado], ['dar-el-total', it.T],
+      ['quedarse-en-una-parte', it.u]]
+    : [['repartir-lo-dado', reparte === null ? null : dado + reparte], ['sumar-la-diferencia', dado + sumando],
+      ['partes-iguales', 2 * dado], ['dar-lo-del-otro', otro], ['quedarse-en-una-parte', it.u]];
+  return clasificar(it.ctx, leido, pedido, cand.filter(([, v]) => v === null || v > 0));
 }
 
 // ─── Reparto con error (ejercicios 3 y 4) ────────────────────────────────────────────────────────
