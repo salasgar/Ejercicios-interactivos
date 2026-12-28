@@ -32,5 +32,15 @@ El porqué de cada punto está en «Esperan tu sí» de `~/Library/Mobile Docume
 Todo subido; `ENTREGA.md` y marcador `ENTREGA.md.ok-<sid>`; `hechos/terminadas/292--<sid>.md` con la duración real; `CERRADA`; tablón; un commit con rutas explícitas y `git push origin main` (si se rechaza, `git pull --rebase origin main`,
 nunca `--autostash`); foto del momento. Si paras: `hechos/fallos/292--<sid>.md` con `parada por: …` y `ABANDONADA`.
 
+## Trampas conocidas
+- (s-20261228T212112-f95da2f1) Un ítem difícil que sale «desde el tercer acierto, uno de cada tres» no puede pasar por
+  el `sinReservados` de fuera si muchos de sus casos están reservados: cada reintento vuelve a echar la moneda y la
+  proporción baja (del 33 % al 28 % en `que-porcentaje`). Se repite dentro de su propio generador.
+- Quitados los casos del papel, la clase de 22 y la de 25 se quedan sin ninguna pareja del complementario.
+- En Chrome, los ítems nuevos solo salen tras tres aciertos: el script tiene que acertar leyendo el enunciado
+  (`hechos/notas/s-20261228T212112-f95da2f1-clics-292.mjs`); «€22.00.» lleva el punto final de la frase.
+- `registro.js` y `docs/practicas-unidad7.md` no están en «Ficheros que toca», pero el test de destrezas exige que
+  coincidan con las prácticas: se ponen al día los dos (como la 291).
+
 ## Prohibido
 Nombres de alumnos en ningún sitio: el repositorio es público. `git add .`, `-A`, `commit -a`, `stash`, `--autostash`, `reset --hard`. Cambiar `disponible`.

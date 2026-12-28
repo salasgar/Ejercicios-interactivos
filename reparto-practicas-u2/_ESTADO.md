@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-28T21:50Z por s-20261228T212112-f95da2f1 al cerrar la 292 (LISTA, commits 54b3b577 y 12df1faa; npm test 3808/3808): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-28T21:21Z por s-20261228T212112-f95da2f1 al reclamar la 292 (dos ítems nuevos de la U7): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-28T21:02Z por s-20261228T202231-12e4887d al cerrar la 290 (LISTA, doce commits, ae47734c a 4221a644; npm test 3798/3798): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -33,8 +35,6 @@ Actualizado 2026-12-28T18:33Z por s-20261228T183223-231fcd92 al reclamar la 288 
 Actualizado 2026-12-27T12:41Z por s-20261227T121839-9e4f189d al cerrar la 287 (LISTA: seis arreglos de la base común, commit 1fe4ebe0; npm test 3769/3769): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-27T12:19Z por s-20261227T121839-9e4f189d al reclamar la 287 (arreglos en la base común): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-26T23:36Z por s-20261226T230718-3c9e6a42 al cerrar la 291 (LISTA: cuatro ejercicios nuevos de la U6, commit a3bbb4e1; npm test 3761/3761): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -425,14 +425,14 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 289 | El porqué de los «Léelo en inglés», igual en toda la familia | tareas/tarea-289-porque-de-los-leelo.md | 288 | 60 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/289-porque-de-los-leelo/ | LISTA | terminada 20:12Z (28-dic) · commit c3461e4 |
 | 290 | Cambios de diseño aprobados en doce ejercicios | tareas/tarea-290-cambios-de-diseno-aprobados.md | 289 | 150 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/290-cambios-de-diseno-aprobados/ | LISTA | terminada 21:02Z (28-dic) · commit ae47734 |
 | 291 | Tres ejercicios nuevos de la U6: cuántas soluciones, cerillas y dos clases de cosas | tareas/tarea-291-ejercicios-nuevos-u6.md | ninguna | 150 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/291-ejercicios-nuevos-u6/ | LISTA | terminada 23:36Z (26-dic) · commit a3bbb4e |
-| 292 | Dos ítems nuevos de la U7: el reparto al revés y el total desde el complementario | tareas/tarea-292-items-nuevos-u7.md | 290 | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/292-items-nuevos-u7/ | EN CURSO | s-20261228T212112-f95da2f1 · caduca 00:21:12Z (29-dic) |
+| 292 | Dos ítems nuevos de la U7: el reparto al revés y el total desde el complementario | tareas/tarea-292-items-nuevos-u7.md | 290 | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/292-items-nuevos-u7/ | LISTA | terminada 21:49Z (28-dic) · commit 54b3b57 |
 | 293 | Dos ejercicios nuevos de la U8: ¿se puede construir el triángulo?, y ¿llega?, ¿cabe? | tareas/tarea-293-ejercicios-nuevos-u8.md | 277, 287 | 120 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/293-ejercicios-nuevos-u8/ | PENDIENTE | — |
 | 294 | Cuatro arreglos sueltos de la revisión: `semaforo`, `jerarquia-enteros` y `razones` | tareas/tarea-294-arreglos-sueltos-revision.md | 288 | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/294-arreglos-sueltos-revision/ | LISTA | terminada 19:08Z (28-dic) · commit f5f73e1 |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-28 21:21Z**: BLOQUEADA 1 (277) · EN CURSO 1 (292) · LISTA 291 · PENDIENTE 1 (293).
+**Foto a 2026-12-28 21:50Z**: BLOQUEADA 1 (277) · LISTA 292 · PENDIENTE 1 (293).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -466,12 +466,13 @@ Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las ficha
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (546), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (547), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 292 · 2026-12-28 21:49 · s-20261228T212112-f95da2f1 · 54b3b577 (repartos y que-porcentaje, con sus test… · — · abierto 21:21:12Z, terminada 2026-12-28T21:49:55Z…
 LISTA · tarea 290 · 2026-12-28 21:02 · s-20261228T202231-12e4887d · ae47734c (situaciones), b974f6ca (combinadas-frac… · — · abierto 20:22:31Z, terminada 2026-12-28T21:02:49Z…
 LISTA · tarea 289 · 2026-12-28 20:12 · s-20261228T194111-9ca087b3 · c3461e4d (código y test) · — · abierto 19:41:11Z, terminada 2026-12-28T20:12:24Z…
 LISTA · tarea 294 · 2026-12-28 19:08 · s-20261228T185136-4284e491 · f5f73e19 (semaforo), 368610c4 (jerarquia-enteros)… · — · abierto 18:51:36Z, terminada 2026-12-28T19:08:56Z…
