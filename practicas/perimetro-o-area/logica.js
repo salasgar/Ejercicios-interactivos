@@ -82,9 +82,11 @@ export const claveDe = it => `${it.ctx}:${it.pregunta ?? 'dos'}:${Math.max(it.b,
 export const huellaDe = it => huellaCaso('rectangulo', { base: it.b, altura: it.h });
 export const esReservado = it => CASOS_HOJA.some(([b, h]) => (b === it.b && h === it.h) || (b === it.h && h === it.b)) || HUELLAS_EXAMEN.has(huellaDe(it));
 
+/** El contexto se sortea una vez y solo se reintentan sus datos: si se volviera a sortear al dar con un caso reservado, los
+ *  contextos con más casos apartados cederían su peso a los otros (la pista de baloncesto pasaba del 10 % en el ej. 2). */
 function generarRectangulo(rng, ids, pregunta) {
+  const ctx = contexto(rng.elegir(ids));
   for (let i = 0; i < 500; i++) {
-    const ctx = contexto(rng.elegir(ids));
     const d = generarDatos(ctx, rng);
     const it = { ctx: ctx.id, b: num(d.base), h: num(d.altura), u: d.base.unidad, cuadrado: Boolean(ctx.cuadrado) };
     if (pregunta) it.pregunta = pregunta;

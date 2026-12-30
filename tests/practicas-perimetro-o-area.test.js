@@ -86,6 +86,13 @@ test('perimetro-o-area · variedad: ítems distintos y contextos repartidos', ()
   assert.ok(new Set(items(ej2, 7).map(i => i.ctx)).size >= 6);
 });
 
+test('perimetro-o-area · ej. 2: ningún ítem pasa del 10 % aunque la reserva aparte muchos casos de un contexto (tarea 295)', () => {
+  const rng = crearRng(1701), cuenta = new Map(), n = 20000;
+  for (let i = 0; i < n; i++) { const k = L.claveDe(L.generarElige(rng)); cuenta.set(k, (cuenta.get(k) ?? 0) + 1); }
+  assert.ok(Math.max(...cuenta.values()) / n <= 0.09, `${Math.max(...cuenta.values())} de ${n}`);
+  assert.equal(L.esReservado({ b: 100, h: 100 }), true);   // el cuadrado de 1 m² de la hoja 2
+});
+
 test('perimetro-o-area · la figura sale de geometria.js y su alt no da la respuesta', () => {
   for (const it of items(ej2, 8).slice(0, 300)) for (const idioma of ['es', 'en']) {
     const f = X.figuraDe(it, idioma);
