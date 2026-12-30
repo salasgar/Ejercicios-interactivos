@@ -54,6 +54,8 @@ export function mensajeDeError(e) {
 const CODIGO_SECRETO = /^[A-HJ-NP-Z2-9]{4}(?:[A-HJ-NP-Z2-9]{4})?$/;
 /** Número de lista más alto que aceptan las reglas (el código de resultado de la tarea lo admite). */
 const MAX_N = 1023;
+/** Cursos que admiten las reglas en `practicas-alumnos` (`marcaCursoValida`, firestore.rules). */
+const cursoValido = c => Number.isInteger(c) && c >= 1 && c <= 4;
 /** Subcolecciones del espacio que el panel lee; `progreso` es sinónimo de `progreso-libre`. */
 const LECTURAS_ESPACIO = { 'progreso': 'progreso-libre', 'progreso-libre': 'progreso-libre', 'progreso-tareas': 'progreso-tareas', 'asignaciones': 'asignaciones', 'fallos': 'fallos' };
 /** Campo de tiempo (milisegundos) de cada subcolección: los fallos usan `t`. */
@@ -148,7 +150,7 @@ export function crearAccesoPanel({ Fs, db, auth, esAdmin }) {
 
   // --- Códigos de los alumnos (B.2) ---
 
-  /** Códigos del profesor, [{ id: código, profesor, n, alta }] por número de lista. */
+  /** Códigos del profesor, [{ id: código, profesor, n, alta, curso?, pendientes? }] por número de lista. */
   async function listarMisCodigos() {
     const q = Fs.query(col('practicas-alumnos'), Fs.where('profesor', '==', miUid()));
     const snap = await Fs.getDocs(q);
@@ -159,8 +161,11 @@ export function crearAccesoPanel({ Fs, db, auth, esAdmin }) {
    * Crea códigos nuevos, uno por transacción para que ninguno pise un código que
    * ya existe (ni el de otro profesor ni uno propio). Devuelve
    * `{ creados: [código], chocan: [código] }`: los que chocan los vuelve a generar el panel.
+   * `curso` (reparto P2E, tarea 06; docs/diseno-curso-2eso.md, §2): el de los alumnos nuevos.
+   * Con 1 (o sin él) el documento es el de siempre, sin el campo.
    */
-  async function crearCodigos(lista) {
+  async function crearCodigos(lista, { curso = 1 } = {}) {
+    if (!cursoValido(curso)) throw new Error(`Curso no válido: ${curso}`);
     const uid = miUid();
     const creados = [];
     const chocan = [];
@@ -170,7 +175,7 @@ export function crearAccesoPanel({ Fs, db, auth, esAdmin }) {
       const ref = docRef('practicas-alumnos', codigo);
       const libre = await Fs.runTransaction(db, async t => {
         if ((await t.get(ref)).exists()) return false;
-        t.set(ref, { profesor: uid, n, alta: ahora() });
+        t.set(ref, { profesor: uid, n, alta: ahora(), ...(curso > 1 && { curso }) });
         return true;
       });
       (libre ? creados : chocan).push(codigo);
@@ -182,6 +187,23 @@ export function crearAccesoPanel({ Fs, db, auth, esAdmin }) {
   async function cambiarNumero(codigo, n) {
     if (!Number.isInteger(n) || n < 1 || n > MAX_N) throw new Error(`Número de lista no válido: ${n}`);
     await Fs.updateDoc(docRef('practicas-alumnos', codigo), { n });
+  }
+
+  /**
+   * El curso y los pendientes de un código propio (reparto P2E, tarea 06; diseño, §2 y §5).
+   * Sin el campo es 1.º y sin pendientes: volver a 1.º, o desmarcar los pendientes, quita el
+   * campo (`deleteField`), para que el documento quede como el de siempre. Los pendientes son
+   * cursos menores que el suyo; los demás no se guardan. Devuelve lo guardado, `{ curso, pendientes }`.
+   * Hasta que se publiquen las reglas del §8, la nube responde «permiso denegado».
+   */
+  async function cambiarMarcaCurso(codigo, { curso = 1, pendientes = [] } = {}) {
+    if (!cursoValido(curso)) throw new Error(`Curso no válido: ${curso}`);
+    const suyos = [...new Set((pendientes ?? []).filter(c => Number.isInteger(c) && c >= 1 && c < curso))].sort((a, b) => a - b);
+    await Fs.updateDoc(docRef('practicas-alumnos', codigo), {
+      curso: curso > 1 ? curso : Fs.deleteField(),
+      pendientes: suyos.length ? suyos : Fs.deleteField(),
+    });
+    return { curso, pendientes: suyos };
   }
 
   /** Borra un código propio. */
@@ -250,7 +272,7 @@ export function crearAccesoPanel({ Fs, db, auth, esAdmin }) {
   return {
     estadoProfesor, pedirAlta, listarSolicitudes, listarProfesores, darDeAlta, darDeBaja, borrarSolicitud,
     crearEspacio, leerLectores, guardarLectores,
-    listarMisCodigos, crearCodigos, cambiarNumero, borrarCodigo,
+    listarMisCodigos, crearCodigos, cambiarNumero, cambiarMarcaCurso, borrarCodigo,
     leerConfig, guardarConfig, leerNombresCifrados, guardarNombresCifrados,
     leerDesde, guardarAsignacion,
   };

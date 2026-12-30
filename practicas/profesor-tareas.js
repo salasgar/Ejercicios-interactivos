@@ -10,9 +10,12 @@
 //   uid, esAdmin, datos (`leerConfig`, `guardarConfig(json)`, …), config() la
 //   configuración de ahora { unidades: [{ n, desde }], tareas: [...] },
 //   cambiarConfig(config) avisa al panel de una configuración nueva ya guardada,
-//   alumnos(), resultados(), alCargar(fn), recargar().
+//   alumnos(), resultados(), alCargar(fn), recargar(),
+//   vista() la vista del panel (reparto P2E, tarea 06; `profesor-vista.js`), o null sin vistas:
+//   entonces el editor es el de siempre, con las unidades de 1.º.
 
-import { CATALOGO, ID_PLANTILLA, UNIDADES, unidadesCon, ejerciciosVisibles } from './_comun/catalogo.js';
+import { CATALOGO, ID_PLANTILLA, UNIDADES, unidadesCon, ejerciciosVisibles, cursoDeUnidad, cursoDePractica, UNIDAD_PENDIENTES_1 } from './_comun/catalogo.js';
+import { unidadesDeVista } from './_comun/cursos.js';
 import { configAJSON, configPlantilla, erroresConfig, fechaISO, MAX_ESTRELLA, MAX_ELEGIR, MAX_RETO, MAX_ID_TAREA, breveDeTarea, topeBreve, minimoBreve } from './_comun/tareas.js';
 
 // --- Lógica pura ------------------------------------------------------------------------
@@ -92,19 +95,28 @@ export function cargarPlantilla(config) {
   return { config: { ...config, tareas: [...config.tareas, ...nuevas] }, sustituye: false };
 }
 
-/** Las tareas agrupadas por unidad, en el orden de `UNIDADES`; las unidades sin tareas salen vacías. */
-export function tareasPorUnidad(config) {
-  return UNIDADES.map(u => ({ unidad: u, tareas: config.tareas.filter(t => t.unidad === u.n) }));
+/**
+ * Las tareas agrupadas por unidad; las unidades sin tareas salen vacías. Sin vista, las de `UNIDADES`
+ * en su orden, como siempre; con vista (P2E, tarea 06), las de la vista: en la de 2.º, las nueve de
+ * 2.º por `numero`; en la de pendientes, la 20.
+ */
+export function tareasPorUnidad(config, vista = null) {
+  return (vista ? unidadesDeVista(vista) : UNIDADES).map(u => ({ unidad: u, tareas: config.tareas.filter(t => t.unidad === u.n) }));
 }
+
+/** ¿Puede ir una práctica en una tarea de esa unidad? Las de su curso o de uno anterior (`erroresTareas`); la plantilla, no. */
+const cabeEnUnidad = (p, unidad) => cursoDePractica(p) !== null && cursoDePractica(p) <= cursoDeUnidad(unidad);
 
 /**
  * Las prácticas disponibles que se pueden poner en una tarea de esa unidad: las suyas y, detrás, las
  * transversales de otras unidades (la ortografía, un ★ en cada tarea semanal), en el orden del catálogo.
+ * La unidad de pendientes (la 20) no tiene prácticas propias: sus ejercicios, de cualquier unidad de 1.º,
+ * se añaden uno a uno (`retosDeOtraUnidad`).
  */
 export function practicasDeUnidad(unidad) {
-  if (unidad === null) return [];
+  if (unidad === null || unidad === UNIDAD_PENDIENTES_1.n) return [];
   const disponibles = CATALOGO.filter(p => p.disponible);
-  return [...disponibles.filter(p => p.unidad === unidad), ...disponibles.filter(p => p.transversal && p.unidad !== unidad)];
+  return [...disponibles.filter(p => p.unidad === unidad), ...disponibles.filter(p => p.transversal && p.unidad !== unidad && cabeEnUnidad(p, unidad))];
 }
 
 /** Los ejercicios de `practicasDeUnidad`: [{ slug, n, practica }] (sin la plantilla ni las no disponibles, ni los `ocultos`). */
@@ -136,14 +148,37 @@ export function ejerciciosDelFormulario(tarea) {
 /**
  * Lo que se puede añadir como reto de OTRA unidad (tarea 205: este curso, el reto de la U2 «Tabla de
  * propiedades» va en una tarea de la U3): los ejercicios de las prácticas publicadas que no salen ya en
- * el formulario, en el orden del catálogo.
+ * el formulario, en el orden del catálogo. Solo de su curso o de uno anterior (P2E, tarea 06): una tarea
+ * de 2.º puede llevar un repaso de 1.º; una de 1.º o de pendientes, nada de 2.º.
  */
 export function retosDeOtraUnidad(tarea) {
   const ya = new Set(ejerciciosDelFormulario(tarea).map(e => `${e.slug}/${e.n}`));
-  return CATALOGO.filter(p => p.disponible && p.id !== ID_PLANTILLA)
+  return CATALOGO.filter(p => p.disponible && p.id !== ID_PLANTILLA && cabeEnUnidad(p, tarea.unidad))
     .flatMap(p => ejerciciosVisibles(p).map(n => ({ slug: p.slug, n, practica: p })))
     .filter(e => !ya.has(`${e.slug}/${e.n}`));
 }
+
+/** ¿Se ofrece «Cargar la plantilla del curso»? Solo hay la de 1.º (`TAREAS`): sin vista o en la de 1.º. */
+export const hayPlantilla = vista => !vista || (vista.curso === 1 && !vista.pendientes);
+
+/**
+ * Cómo se nombra una unidad en el editor. Las de 1.º, como siempre («Unidad 3 · …»); las de 2.º, con
+ * su `numero` y el curso, para no confundirlas con las de 1.º; la de pendientes, por su título.
+ */
+export function nombreUnidad(u) {
+  if (u.pendientes) return u.titulo.es;
+  return u.curso === 2 ? `2.º · Unidad ${u.numero} · ${u.titulo.es}` : `Unidad ${u.n} · ${u.titulo.es}`;
+}
+
+/** «la unidad 3», «la unidad 1 de 2.º», «Matemáticas de 1.º pendientes» (botón y título del formulario). */
+export function laUnidad(n) {
+  if (n === UNIDAD_PENDIENTES_1.n) return `«${UNIDAD_PENDIENTES_1.titulo.es}»`;
+  const u = unidadesCon([], cursoDeUnidad(n)).find(x => x.n === n);
+  return cursoDeUnidad(n) === 1 || !u ? `la unidad ${n}` : `la unidad ${u.numero} de 2.º`;
+}
+
+/** «(unidad 4)» o, si la práctica es de otro curso que la tarea, «(1.º, unidad 4)»; «U4» / «1.º U4» en el desplegable. */
+const deOtroCurso = (practica, tarea) => cursoDePractica(practica) !== cursoDeUnidad(tarea.unidad) ? `${cursoDePractica(practica)}.º, ` : '';
 
 /** El enlace «probar» de un ejercicio: abre ese ejercicio en modo de prueba (sin código, sin guardar nada). Relativo a `practicas/`. */
 export function enlaceProbar(practica, n) {
@@ -255,20 +290,23 @@ export function montar(contenedor, contexto) {
 
   function pintarLista() {
     const c = config();
-    const fechas = unidadesCon(c.unidades);
-    const grupos = tareasPorUnidad(c).map(({ unidad, tareas }) => `
+    const vista = contexto.vista?.() ?? null;
+    const fechas = vista?.pendientes ? [] : unidadesCon(c.unidades, vista?.curso ?? 1);
+    const grupos = tareasPorUnidad(c, vista).map(({ unidad, tareas }) => `
       <div class="editor-unidad">
-        <h3>Unidad ${unidad.n} · ${esc(unidad.titulo.es)}</h3>
-        <label class="pequeno">Empieza el <input type="date" data-unidad="${unidad.n}" value="${fechas.find(u => u.n === unidad.n).desde}"></label>
+        <h3>${esc(nombreUnidad(unidad))}</h3>
+        ${unidad.pendientes ? '<p class="pequeno">Tareas para los alumnos de 2.º con las Matemáticas de 1.º pendientes, con ejercicios de cualquier unidad de 1.º. No tienen fecha de unidad: cada tarea lleva las suyas.</p>'
+          : `<label class="pequeno">Empieza el <input type="date" data-unidad="${unidad.n}" value="${fechas.find(u => u.n === unidad.n).desde ?? ''}"></label>`}
         ${tareas.length ? `<ul class="editor-lista">${tareas.map(t => `
           <li><strong>Tarea ${t.id} · ${esc(t.titulo.es)}</strong>${estaBloqueada(t, hoy()) ? ' 🔒' : ''}<br><span class="pequeno">${esc(resumenTarea(t))}</span>
             <span class="botonera"><button type="button" class="secundario" data-editar="${t.id}">Editar</button> <button type="button" class="secundario" data-duplicar="${t.id}">Duplicar</button></span></li>`).join('')}</ul>`
           : '<p class="pequeno">Sin tareas.</p>'}
-        <button type="button" class="secundario" data-nueva="${unidad.n}">Nueva tarea en la unidad ${unidad.n}</button>
+        <button type="button" class="secundario" data-nueva="${unidad.n}">Nueva tarea en ${esc(laUnidad(unidad.n))}</button>
       </div>`).join('');
     contenedor.innerHTML = `
       ${grupos}
-      <p class="botonera"><button type="button" class="secundario" id="editor-plantilla">Cargar la plantilla del curso</button></p>
+      <p class="botonera"><button type="button" class="secundario" id="editor-plantilla"${hayPlantilla(vista) ? '' : ' disabled'}>Cargar la plantilla del curso</button></p>
+      ${hayPlantilla(vista) ? '' : `<p class="pequeno">${vista.pendientes ? 'Las tareas de pendientes no tienen plantilla: créalas aquí.' : '2.º aún no tiene plantilla de tareas: llegará cuando esté decidida su temporización.'}</p>`}
       <p class="pequeno" id="editor-mensaje" role="status">${esc(mensaje)}</p>`;
     contenedor.querySelectorAll('[data-unidad]').forEach(el => el.addEventListener('change', async () => {
       const nueva = ponerFechaUnidad(config(), Number(el.dataset.unidad), el.value);
@@ -310,6 +348,8 @@ export function montar(contenedor, contexto) {
     const original = editando.original ?? tarea;
     const bloqueada = !nueva && estaBloqueada(original, hoy());
     const ejercicios = ejerciciosDelFormulario(tarea);
+    // La unidad de pendientes no tiene ejercicios propios: lo que se añade entra como ★ (luego se cambia en su fila).
+    const sinPropios = tarea.unidad === UNIDAD_PENDIENTES_1.n;
     const esta = lista => (slug, n) => (lista ?? []).some(([s, k]) => s === slug && k === n);
     const tipoDe = (slug, n) => esta(tarea.estrella)(slug, n) ? 'estrella' : esta(tarea.elegir)(slug, n) ? 'elegir' : esta(tarea.reto)(slug, n) ? 'reto' : '';
     // En una tarea que ya ha empezado, los ★ y los de elegir no se tocan; el reto sí (no viaja en el código).
@@ -319,14 +359,14 @@ export function montar(contenedor, contexto) {
     const filas = ejercicios.map(e => {
       const tipo = tipoDe(e.slug, e.n);
       return `
-      <tr><td>${esc(e.practica.nombre.es)}${e.otraUnidad ? ` <span class="pequeno">(${e.practica.unidad ? `unidad ${e.practica.unidad}` : 'otra sección'})</span>` : ''}${e.oculto ? ' <span class="pequeno">(retirado: ya no se ofrece)</span>' : ''}</td><td>${e.n}. ${esc(nombreDe(e.slug, e.n))} <a class="pequeno" href="${esc(enlaceProbar(e.practica, e.n))}" target="_blank" rel="noopener">probar · <i>try it</i></a></td>
+      <tr><td>${esc(e.practica.nombre.es)}${e.otraUnidad ? ` <span class="pequeno">(${e.practica.unidad ? `${deOtroCurso(e.practica, tarea)}unidad ${e.practica.unidad}` : 'otra sección'})</span>` : ''}${e.oculto ? ' <span class="pequeno">(retirado: ya no se ofrece)</span>' : ''}</td><td>${e.n}. ${esc(nombreDe(e.slug, e.n))} <a class="pequeno" href="${esc(enlaceProbar(e.practica, e.n))}" target="_blank" rel="noopener">probar · <i>try it</i></a></td>
         <td><select data-ej="${e.slug}/${e.n}" ${bloqueada && (tipo === 'estrella' || tipo === 'elegir') ? 'disabled' : ''}>
           ${opciones(tipo).map(([v, r]) => `<option value="${v}" ${tipo === v ? 'selected' : ''}>${r}</option>`).join('')}
         </select></td>
         <td class="num"><input type="checkbox" data-breve="${e.slug}/${e.n}" aria-label="En la versión breve"${esta(tarea.breve)(e.slug, e.n) ? ' checked' : ''}></td></tr>`;
     }).join('');
     contenedor.innerHTML = `
-      <h3>${nueva ? 'Tarea nueva' : `Tarea ${tarea.id}`} · unidad ${tarea.unidad}</h3>
+      <h3>${nueva ? 'Tarea nueva' : `Tarea ${tarea.id}`} · ${cursoDeUnidad(tarea.unidad) === 1 && tarea.unidad !== UNIDAD_PENDIENTES_1.n ? `unidad ${tarea.unidad}` : esc(laUnidad(tarea.unidad))}</h3>
       ${bloqueada ? '<p class="aviso">🔒 Esta tarea ya ha empezado: puedes cambiar el título, las fechas y el reto, pero no los ★ ni los de elegir. Para cambiarlos, duplícala.</p>' : ''}
       <label>Título (español) <input type="text" id="f-es" value="${esc(tarea.titulo.es)}"></label>
       <label>Title (English) <input type="text" id="f-en" value="${esc(tarea.titulo.en)}"></label>
@@ -337,8 +377,8 @@ export function montar(contenedor, contexto) {
       <p class="pequeno" id="f-breve"></p>
       <p class="pequeno">Hasta ${MAX_ESTRELLA} obligatorios, ${MAX_ELEGIR} a elegir y ${MAX_RETO} de reto. Salen en el orden del catálogo. El <strong>reto</strong> es opcional para el alumno: no hace falta para cumplir la tarea y lo que gane en él se suma encima de los 100 (cada punto del reto vale como un punto de un ejercicio de la tarea), así que la nota puede pasar de 100. No va en el código de resultado: se ve por la nube.</p>
       <label>Cuántos de los «a elegir» hay que terminar <input type="number" id="f-nelegir" min="0" max="${MAX_ELEGIR}" value="${tarea.nElegir}" ${bloqueada ? 'disabled' : ''}></label>
-      ${retosDeOtraUnidad(tarea).length ? `<label>Añadir como reto un ejercicio de otra unidad <select id="f-otro"><option value="">—</option>${retosDeOtraUnidad(tarea).map(e => `<option value="${e.slug}/${e.n}">${e.practica.unidad ? `U${e.practica.unidad}` : '·'} · ${esc(e.practica.nombre.es)} · ejercicio ${e.n}</option>`).join('')}</select></label>
-      <p class="botonera"><button type="button" class="secundario" id="f-otro-anadir">Añadir como reto</button></p>` : ''}
+      ${retosDeOtraUnidad(tarea).length ? `<label>${sinPropios ? 'Añadir un ejercicio de 1.º' : 'Añadir como reto un ejercicio de otra unidad'} <select id="f-otro"><option value="">—</option>${retosDeOtraUnidad(tarea).map(e => `<option value="${e.slug}/${e.n}">${e.practica.unidad ? `${deOtroCurso(e.practica, tarea).replace(', ', ' ')}U${e.practica.unidad}` : '·'} · ${esc(e.practica.nombre.es)} · ejercicio ${e.n}</option>`).join('')}</select></label>
+      <p class="botonera"><button type="button" class="secundario" id="f-otro-anadir">${sinPropios ? 'Añadir (★ obligatorio)' : 'Añadir como reto'}</button></p>` : ''}
       <ul class="pequeno" id="f-avisos"></ul>
       <p class="botonera"><button type="button" id="f-guardar">Guardar</button> <button type="button" class="secundario" id="f-cancelar">Cancelar</button></p>`;
     const leerFormulario = () => {
@@ -366,7 +406,7 @@ export function montar(contenedor, contexto) {
       const [slug, n] = [valor.split('/')[0], Number(valor.split('/')[1])];
       // Lo tecleado hasta ahora se conserva: se lee el formulario, se añade el reto y se vuelve a pintar.
       const t = leerFormulario();
-      editando = { ...editando, tarea: { ...t, reto: [...(t.reto ?? []), [slug, n]] } };
+      editando = { ...editando, tarea: sinPropios && !bloqueada ? { ...t, estrella: [...t.estrella, [slug, n]] } : { ...t, reto: [...(t.reto ?? []), [slug, n]] } };
       await cargarNombres(t.unidad, [CATALOGO.find(p => p.slug === slug)]);
       pintar();
     });

@@ -49,3 +49,30 @@ test('calcularHoy: una tarea sin seg da medianas null y nadie lento', () => {
   assert.equal(hoy.tiempos.tarea.mediana, null);
   assert.deepEqual(hoy.tiempos.lentos, []);
 });
+
+// Vistas del panel (reparto P2E, tarea 06): «Hoy» con la vista elige la vigente entre sus tareas y
+// cuenta solo a sus alumnos; sin vista, lo de siempre.
+test('calcularHoy por vista: la tarea vigente y los alumnos son los de la vista', async () => {
+  const { vistaPorId } = await import('../practicas/_comun/cursos.js');
+  const lista = alumnos(4);
+  const codigos = [
+    { id: lista[0].codigo, n: 1 },
+    { id: lista[1].codigo, n: 2, curso: 2 },
+    { id: lista[2].codigo, n: 3, curso: 2, pendientes: [1] },
+    { id: lista[3].codigo, n: 4 },
+  ];
+  const de2 = { ...TAREA, id: 78, unidad: 21, hasta: '2026-12-16' };
+  const dePendientes = { ...TAREA, id: 79, unidad: 20, hasta: '2026-12-18' };
+  const tareas = [TAREA, de2, dePendientes];
+  const documentos = documentosDe(lista, () => 120);
+  const hoy = vista => calcularHoy({ tareas, alumnos: lista, documentos, ahora: AHORA, vista: vista && vistaPorId(vista), codigos });
+  assert.equal(hoy(null).tarea.id, 78, 'sin vista, entre todas: la de plazo abierto más próximo');
+  assert.equal(hoy(null).resumen.total, 4);
+  assert.equal(hoy('1').tarea.id, 77);
+  assert.equal(hoy('1').resumen.total, 2);
+  assert.equal(hoy('2').tarea.id, 78);
+  assert.equal(hoy('2').resumen.total, 2);
+  assert.equal(hoy('p1').tarea.id, 79);
+  assert.equal(hoy('p1').resumen.total, 1);
+  assert.equal(calcularHoy({ tareas: [TAREA], alumnos: lista, documentos, ahora: AHORA, vista: vistaPorId('2'), codigos }).motivoVacio, 'tareas');
+});

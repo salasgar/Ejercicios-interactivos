@@ -39,6 +39,11 @@
 //              doble de la mediana de la tarea. Solo hay datos desde el 9-12-2026 (TIEMPOS_DESDE).
 //              Con --json, en `resumen.tiempos` (segundos). No lee nada más de Firestore.
 //   --json     además del informe, el resumen completo en JSON (última línea)
+//   --vista    1, 2 o p1 (reparto P2E, tarea 06; docs/diseno-curso-2eso.md, §9): 1.º ESO, 2.º ESO o
+//              los pendientes de 1.º. Por defecto 1, que hoy es todo: la tarea vigente se elige entre las
+//              tareas de la vista (con dos cursos hay dos vigentes). Con --codigos y un CSV de «Mis alumnos»
+//              que traiga la columna «Curso» (el panel la pone con 2.º activo o en ?previa=2), solo cuentan
+//              los alumnos de la vista; sin esa columna, todos los del CSV. `--tarea N` no se filtra.
 //   --cache    lee a través de la caché local (herramientas/cache-lecturas.mjs, fuera del
 //              repo, en ~/.claude/cache/firestore-practicas/): la primera vez todo; después
 //              solo lo cambiado (menos 2 días de margen); nada si la última lectura es de
@@ -59,6 +64,7 @@ import { TAREAS, tareaPorId, PUNTOS_POR_EJERCICIO, estadoTarea, estadoPlazo, dia
 import { idDocumentoPractica, idDocumentoTarea, leerConfig, leerAsignacionRest, coleccionEspacio, motivoDeFallo } from '../practicas/_comun/nube.js';
 import { firebaseConfig } from '../src/config.js';
 import { diaDe, fechaDeDia, TOPE_SEG } from '../practicas/_comun/contador.js';
+import { VISTAS, alumnoEnVista, tareaEnVista } from '../practicas/_comun/cursos.js';
 
 // --- Umbrales de las alertas (se pueden ajustar) --------------------------------
 
@@ -488,14 +494,28 @@ export function listaDeCodigos(codigos) {
 /**
  * La lista de códigos de un CSV de «Mis alumnos» (número, nombre, código, enlace): solo
  * se leen el número y el código, no los nombres. Acepta `,` o `;` y comillas.
+ * Con `vista` (P2E, tarea 06) y un CSV con la columna «Curso» (y «Pendiente de 1.º»), solo los
+ * alumnos de esa vista; sin la columna, todos.
  */
-export function leerCsvCodigos(texto) {
+export function leerCsvCodigos(texto, { vista = null } = {}) {
   const lista = [];
   const deCodigo = c => c.replace(/-/g, '').toUpperCase();
   const es8 = c => /^[A-HJ-NP-Z2-9]{8}$/.test(c);
   const es4u8 = c => /^[A-HJ-NP-Z2-9]{4}(?:[A-HJ-NP-Z2-9]{4})?$/.test(c);
+  let colCurso = -1;
+  let colPendiente = -1;
   for (const linea of String(texto ?? '').split(/\r?\n/)) {
     const campos = camposCsv(linea);
+    if (colCurso < 0 && campos.includes('Curso')) {
+      colCurso = campos.indexOf('Curso');
+      colPendiente = campos.indexOf('Pendiente de 1.º');
+      continue;
+    }
+    if (vista && colCurso >= 0) {
+      const curso = Number.parseInt(campos[colCurso], 10) || 1;
+      const pendiente = colPendiente >= 0 && /^s[ií]$/i.test(campos[colPendiente] ?? '');
+      if (!alumnoEnVista({ curso, ...(pendiente && { pendientes: [1] }) }, vista)) continue;
+    }
     const numero = Number(campos[0]);
     // De 8 o de 4 (tarea 72: los de Juan Luis son los de siempre). Uno de 4 solo se
     // toma de la columna «Código» o del enlace (?c=…): un nombre como «Juan» también
@@ -693,13 +713,22 @@ export function leerIdsTareas(texto) {
   return [...new Set(ids)];
 }
 
+/** La vista de `--vista` (P2E, tarea 06): '1' (por defecto), '2' o 'p1'; null si no es ninguna. */
+export const vistaDeArgumento = (texto = '1') => VISTAS.find(v => v.id === String(texto)) ?? null;
+
+/** Las tareas de la vista; sin vista, todas. */
+export const tareasDeLaVista = (tareas, vista) => (vista ? tareas.filter(t => tareaEnVista(t, vista)) : tareas);
+
 /**
  * Los informes de varias tareas con una sola lectura de los documentos (tarea 210):
- * [{ tarea, motivo, resumen, texto }], en el orden pedido. `ids` null: la vigente.
+ * [{ tarea, motivo, resumen, texto }], en el orden pedido. `ids` null: la vigente, entre las
+ * tareas de `vista` (P2E, tarea 06; sin vista, entre todas). Los `ids` pedidos no se filtran.
  * Lanza si un id no es de una tarea del espacio.
  */
-export function informesDeTareas({ tareas, ids = null, docs, asignaciones, listaFija = [], horas = 24, grupos = [], ahora = Date.now(), fuente = null, tiempos = false }) {
-  const elegidas = ids === null ? [tareaVigente(fechaMadrid(ahora), tareas)] : ids.map(id => ({ tarea: tareaPorId(id, tareas), motivo: null, id }));
+export function informesDeTareas({ tareas, ids = null, docs, asignaciones, listaFija = [], horas = 24, grupos = [], ahora = Date.now(), fuente = null, tiempos = false, vista = null }) {
+  const deVista = tareasDeLaVista(tareas, vista);
+  if (ids === null && !deVista.length) throw new Error(`Ese espacio no tiene ninguna tarea${vista ? ` de la vista «${vista.nombre.es}»` : ''}`);
+  const elegidas = ids === null ? [tareaVigente(fechaMadrid(ahora), deVista)] : ids.map(id => ({ tarea: tareaPorId(id, tareas), motivo: null, id }));
   const falta = elegidas.find(e => !e.tarea);
   if (falta) throw new Error(falta.id === undefined ? 'Ese espacio no tiene ninguna tarea' : `Ese espacio no tiene la tarea ${falta.id}`);
   const listaCompleta = listaFija.length > 0;
@@ -727,6 +756,8 @@ async function mainEspacio(uid) {
   if (!email || !clave) { console.error('Faltan LECTOR_EMAIL y LECTOR_CLAVE (variables de entorno) para --espacio'); process.exit(2); }
   const horas = Number(argumento('horas', 24));
   const grupos = leerGrupos(argumento('grupos', ''));
+  const vista = vistaDeArgumento(argumento('vista', '1'));
+  if (!vista) { console.error(`--vista: «${argumento('vista', '')}» no es 1, 2 ni p1`); process.exit(2); }
   const ahora = Date.now();
   const lectura = await leerConfig(uid);
   if (lectura.estado !== 'ok') {
@@ -749,11 +780,11 @@ async function mainEspacio(uid) {
   const asignaciones = asignacionesAMapa(crudos.asignaciones);
   const csv = argumento('codigos', null);
   // `node:fs` solo se pide aquí: este módulo también lo importa el navegador (pestaña «Hoy»).
-  const listaCsv = csv ? leerCsvCodigos((await import('node:fs')).readFileSync(csv, 'utf8')) : [];
+  const listaCsv = csv ? leerCsvCodigos((await import('node:fs')).readFileSync(csv, 'utf8'), { vista }) : [];
   // `--alumnos N` (sin CSV): los códigos de siempre 1..N, los del espacio de Juan Luis (tarea 70).
   const alumnos = Number(argumento('alumnos', 0));
   const listaFija = listaCsv.length ? listaCsv : alumnos > 0 ? listaDeSiempre(alumnos) : [];
-  const informes = informesDeTareas({ tareas, ids, docs, asignaciones, listaFija, horas, grupos, ahora, tiempos: process.argv.includes('--tiempos'),
+  const informes = informesDeTareas({ tareas, ids, docs, asignaciones, listaFija, horas, grupos, ahora, vista, tiempos: process.argv.includes('--tiempos'),
     fuente: `practicas-espacios/${uid}/progreso-tareas y progreso-libre (cuenta lectora)` });
   console.log(informes.map(i => i.texto).join('\n\n---\n\n'));
   if (process.argv.includes('--json')) {
@@ -765,7 +796,7 @@ async function mainEspacio(uid) {
 }
 
 const USO = 'Uso: node herramientas/informe-actividad.mjs --espacio <uid> [--alumnos 51 | --codigos <CSV>] [--grupos "1.º A:1-29,…"]\n'
-  + '       [--tarea N | --tareas 1,2,3] [--horas 24] [--tiempos] [--json] [--cache | --leer-todo]\n'
+  + '       [--tarea N | --tareas 1,2,3] [--vista 1|2|p1] [--horas 24] [--tiempos] [--json] [--cache | --leer-todo]\n'
   + '(con LECTOR_EMAIL y LECTOR_CLAVE de la cuenta lectora en el entorno). Desde la tarea 71 no hay modo sin --espacio.';
 
 async function main() {

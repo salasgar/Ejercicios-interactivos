@@ -102,6 +102,47 @@ test('tareasPorUnidad sigue el orden de UNIDADES y deja vacías las que no tiene
   assert.deepEqual(g.map(x => x.tareas.length), [1, 1, 0, 0, 0, 0, 0, 0]);
 });
 
+// --- Vistas del panel (reparto P2E, tarea 06; docs/diseno-curso-2eso.md, §9) ---
+
+test('tareasPorUnidad sin vista (o con null) es la de siempre; con la de 2.º, las nueve en orden de numero; con p1, la 20', async () => {
+  const { vistaPorId } = await import('../practicas/_comun/cursos.js');
+  const { UNIDADES_2 } = await import('../practicas/_comun/catalogo.js');
+  const c = { ...vacia(), tareas: [bien({ id: 1, unidad: 2 }), bien({ id: 2, unidad: 22 }), bien({ id: 3, unidad: 20 }), bien({ id: 4, unidad: 21 })] };
+  assert.deepEqual(tareasPorUnidad(c, null), tareasPorUnidad(c));
+  assert.deepEqual(tareasPorUnidad(c, vistaPorId('1')).map(x => x.unidad.n), UNIDADES.map(u => u.n));
+  const dos = tareasPorUnidad(c, vistaPorId('2'));
+  assert.deepEqual(dos.map(x => x.unidad.n), [...UNIDADES_2].sort((a, b) => a.numero - b.numero).map(u => u.n));
+  assert.equal(dos.length, 9);
+  assert.deepEqual(dos.find(x => x.unidad.n === 21).tareas.map(t => t.id), [4]);
+  assert.deepEqual(dos.find(x => x.unidad.n === 22).tareas.map(t => t.id), [2]);
+  const p1 = tareasPorUnidad(c, vistaPorId('p1'));
+  assert.deepEqual(p1.map(x => [x.unidad.n, x.tareas.map(t => t.id)]), [[20, [3]]]);
+});
+
+test('ejercicios por curso: la 20 sin propios y solo con 1.º para añadir; las unidades de 1.º, como siempre', async () => {
+  const { practicasDeUnidad, retosDeOtraUnidad, hayPlantilla, nombreUnidad, laUnidad } = await import('../practicas/profesor-tareas.js');
+  const { vistaPorId } = await import('../practicas/_comun/cursos.js');
+  const { cursoDePractica, UNIDAD_PENDIENTES_1, UNIDADES_2 } = await import('../practicas/_comun/catalogo.js');
+  assert.deepEqual(practicasDeUnidad(20), []);
+  const deUnaPendiente = retosDeOtraUnidad({ ...bien({ unidad: 20 }), estrella: [], elegir: [], nElegir: 0 });
+  assert.ok(deUnaPendiente.length > 0 && deUnaPendiente.every(e => cursoDePractica(e.practica) === 1));
+  // Las de 1.º: lo mismo que antes del cambio (las suyas y las transversales; aún no hay ninguna práctica de 2.º).
+  for (const u of UNIDADES) {
+    const disponibles = CATALOGO.filter(p => p.disponible);
+    const antes = [...disponibles.filter(p => p.unidad === u.n), ...disponibles.filter(p => p.transversal && p.unidad !== u.n)];
+    assert.deepEqual(practicasDeUnidad(u.n).map(p => p.slug), antes.map(p => p.slug), `unidad ${u.n}`);
+  }
+  assert.equal(hayPlantilla(null), true);
+  assert.equal(hayPlantilla(vistaPorId('1')), true);
+  assert.equal(hayPlantilla(vistaPorId('2')), false);
+  assert.equal(hayPlantilla(vistaPorId('p1')), false);
+  assert.equal(nombreUnidad(UNIDADES[2]), `Unidad 3 · ${UNIDADES[2].titulo.es}`, 'las de 1.º, como siempre');
+  assert.match(nombreUnidad(UNIDADES_2.find(u => u.n === 21)), /^2\.º · Unidad 1 · /);
+  assert.equal(nombreUnidad(UNIDAD_PENDIENTES_1), UNIDAD_PENDIENTES_1.titulo.es);
+  assert.equal(laUnidad(4), 'la unidad 4');
+  assert.equal(laUnidad(22), 'la unidad 2 de 2.º');
+});
+
 test('ejerciciosDeUnidad: las prácticas disponibles de esa unidad y, detrás, las transversales; sin la plantilla', () => {
   const transversales = CATALOGO.filter(p => p.transversal && p.disponible);
   assert.ok(transversales.some(p => p.slug === 'ortografia'));

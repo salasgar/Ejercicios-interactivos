@@ -68,6 +68,16 @@
         <div id="lectores"></div>
       </section>
 
+      <!-- La vista (reparto P2E, tarea 06): solo con 2.º encendido o con ?previa=2. -->
+      <section class="tarjeta" id="seccion-vista" hidden>
+        <div class="aviso" id="aviso-previa" hidden><strong>2.º en preparación: los alumnos no lo ven.</strong> Puedes preparar tareas de 2.º y de pendientes y marcar el curso de cada alumno; nada de eso les llega hasta que se active 2.º.</div>
+        <div class="selector">
+          <label for="vista-curso">Vista:</label>
+          <select id="vista-curso"></select>
+        </div>
+        <p class="pequeno">Los resultados, «Hoy», las tareas, «Asignar tareas», los fallos y sus CSV son los de los alumnos y las tareas de este curso. «Pendientes de 1.º»: los alumnos de 2.º con las Matemáticas de 1.º pendientes y sus tareas. «Mis alumnos» es una sola lista, con todos.</p>
+      </section>
+
       <section class="tarjeta">
         <h2>1. Mis alumnos</h2>
         <div class="aviso">Los nombres solo suben a la nube <strong>cifrados con tu contraseña</strong>: nadie más puede leerlos, ni siquiera el administrador. En este ordenador se guardan sin cifrar, como siempre.</div>
@@ -93,6 +103,24 @@
           <button type="button" id="generar-codigos" disabled>Generar códigos</button>
         </div>
         <p class="pequeno" id="estado-codigos"></p>
+        <!-- Curso de cada alumno (P2E, tarea 06): solo con 2.º encendido o con ?previa=2. -->
+        <div id="caja-curso" hidden>
+          <div class="selector">
+            <label for="curso-nuevos">Curso de los alumnos nuevos:</label>
+            <select id="curso-nuevos"><option value="1">1.º</option><option value="2">2.º</option></select>
+          </div>
+          <div class="selector">
+            <label for="curso-bloque">Poner en</label>
+            <select id="curso-bloque"><option value="2">2.º</option><option value="1">1.º</option></select>
+            <label for="curso-desde">a los alumnos del n.º</label>
+            <input type="number" id="curso-desde" min="1" max="1023" style="width: 5rem">
+            <label for="curso-hasta">al</label>
+            <input type="number" id="curso-hasta" min="1" max="1023" style="width: 5rem">
+            <button type="button" class="secundario" id="curso-bloque-poner">Cambiar</button>
+          </div>
+          <p class="pequeno">El curso y «Pendiente de 1.º» de cada alumno se cambian también en su fila, abajo, y se guardan al momento. Un alumno pendiente de 1.º sale en la vista de 2.º y en la de pendientes.</p>
+          <p class="pequeno" id="estado-curso" role="status"></p>
+        </div>
         <h3>Guardar la lista en la nube, cifrada</h3>
         <p class="pequeno">Para abrir la lista en otro ordenador. La contraseña tiene que tener al menos 10 caracteres y ser distinta de la de Google. <strong>Nadie puede recuperarla</strong>: si la olvidas, vuelve a pegar la lista y ponle otra (los códigos no se pierden: van por número de línea).</p>
         <div class="contrasenas">

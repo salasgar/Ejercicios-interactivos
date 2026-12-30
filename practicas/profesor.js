@@ -27,6 +27,10 @@ import { cifrar, descifrar, errorContrasena, ContrasenaIncorrecta } from './_com
 import * as editorTareas from './profesor-tareas.js';
 import * as panelHoy from './profesor-hoy.js';
 import * as lectores from './profesor-lectores.js';
+import {
+  hayVistas, esPrevia, vistaElegida, opcionesDeVista, filtroDeAlumnos, nombresDeVista, datosDeVista, tareasDeVista, practicasEnVista,
+  columnasCurso, notaPendiente, marcaNueva, mismaMarca, cambioEnBloque, errorDeCurso,
+} from './profesor-vista.js';
 
 const $ = id => document.getElementById(id);
 const URL_PORTADA = new URL('./', location.href).href;
@@ -72,16 +76,40 @@ const espacio = {
   leerCodigo: texto => leerCodigoTareaEspacio(texto, espacio.config.tareas),
 };
 
-const nombres = () => espacio.nombres();
+// --- La vista: 1.º, 2.º o pendientes de 1.º (reparto P2E, tarea 06; `profesor-vista.js`) ---
+//
+// Sin vistas (2.º apagado y sin `?previa=2`) la vista es null y nada se filtra: el panel de siempre.
+// Con ellas, lo que se pinta (resultados, retrasos, «Qué falla más», «Asignar tareas», «Hoy», los
+// fallos, las tareas y sus CSV) es de los alumnos y las tareas de la vista. «Mis alumnos» es una
+// sola lista, con todos. Las búsquedas internas (`tareaDe`, `leerCodigo`) siguen con todo.
+
+const CON_VISTAS = hayVistas({ search: location.search });
+const PREVIA = esPrevia(location.search);
+let idVista = '1';
+const claveVista = uid => `practicas.profesor.${uid}.vista`;
+const vistaActual = () => vistaElegida(idVista, CON_VISTAS);
+/** ¿Es de la vista el alumno n.º `indice + 1`? */
+const enVista = () => filtroDeAlumnos(espacio.codigos, vistaActual());
+/** El documento del código del alumno n.º `indice + 1` (o null). */
+const documentoDe = indice => espacio.codigos.find(c => c.id === espacio.codigoDe(indice)) ?? null;
+
+/** La lista de nombres de la vista: los de fuera, en blanco (sin vista, la de siempre). */
+const nombres = () => nombresDeVista(espacio.nombres(), enVista());
+/** Todas las tareas del profesor (para buscar una por su id y leer códigos). */
 const tareasDe = () => espacio.tareas();
+/** Las tareas que se enseñan: las de la vista. */
+const tareasVista = () => tareasDeVista(espacio.tareas(), vistaActual());
 const tareaDe = id => tareaPorId(id, tareasDe());
+/** Lo leído de la nube, de los alumnos de la vista. */
+const nube = () => datosDeVista(espacio.nube, enVista());
+const nubeTareas = () => datosDeVista(espacio.nubeTareas, enVista());
 /** Cómo se enseña un código: los de 8, en dos grupos (`K7QM-P3XA`), como los teclea el alumno; los de 4, tal cual. */
 const verCodigo = codigo => (codigo ? mostrarCodigoSecreto(codigo) : codigo);
 /** El código del alumno n.º `indice + 1` tal como se enseña ('' si aún no tiene). */
 const codigoVisible = indice => verCodigo(espacio.codigoDe(indice)) ?? '';
 
 /** Lo que `juntarTareas` necesita además de los códigos: documentos de las tareas v2, asignaciones y hoy. */
-const opcionesTareas = () => ({ deNubeTareas: espacio.nubeTareas, asignaciones: espacio.asignaciones, hoyDia: diaDe(new Date()) });
+const opcionesTareas = () => ({ deNubeTareas: nubeTareas(), asignaciones: datosDeVista(espacio.asignaciones, enVista()), hoyDia: diaDe(new Date()) });
 
 /** Escribe un aviso de estado de las vistas. */
 function ponerEstado(id, texto) {
@@ -155,17 +183,18 @@ const copiarEnlaceTarea = lista => async ev => {
  */
 function pegados() {
   const leidos = extraerCodigosResultado($('pegados').value).map(texto => ({ texto, dato: espacio.leerCodigo(texto) }));
+  const deVista = enVista();
   return {
-    validos: leidos.filter(l => l.dato?.tipo === 'practica').map(l => l.dato),
-    deTareas: leidos.filter(l => l.dato?.tipo === 'tarea').map(l => l.dato),
+    validos: leidos.filter(l => l.dato?.tipo === 'practica' && deVista(l.dato.indice)).map(l => l.dato),
+    deTareas: leidos.filter(l => l.dato?.tipo === 'tarea' && deVista(l.dato.indice)).map(l => l.dato),
     invalidos: leidos.filter(l => !l.dato).map(l => l.texto),
   };
 }
 
-/** Las prácticas que salen en el panel: las publicadas y cualquiera de la que haya datos. */
+/** Las prácticas que salen en el panel: las publicadas y cualquiera de la que haya datos; con vista, las suyas. */
 function practicasVisibles(validos) {
-  const conDatos = new Set([...validos, ...espacio.nube].map(d => d.practica));
-  return CATALOGO.filter(p => conDatos.has(p.id) || (p.disponible && p.id !== ID_PLANTILLA));
+  const conDatos = new Set([...validos, ...nube()].map(d => d.practica));
+  return practicasEnVista(CATALOGO.filter(p => conDatos.has(p.id) || (p.disponible && p.id !== ID_PLANTILLA)), vistaActual(), tareasDe());
 }
 
 function pintarSelector(practicas) {
@@ -174,7 +203,7 @@ function pintarSelector(practicas) {
     + `<option value="${TAREAS_SEMANA}">Tareas de la semana</option>`
     + `<option value="${RETRASOS}">Retrasos en las tareas</option>`
     + `<option value="${FALLOS}">Qué falla más · todas las prácticas</option>`
-    + tareasDe().map(t => `<option value="${FALLOS_TAREA}${t.id}">Qué falla más · tarea ${t.id}</option>`).join('')
+    + tareasVista().map(t => `<option value="${FALLOS_TAREA}${t.id}">Qué falla más · tarea ${t.id}</option>`).join('')
     + practicas.map(p => `<option value="${p.id}">${esc(p.nombre.es)}</option>`).join('');
   $('vista').value = [...$('vista').options].some(o => o.value === elegida) ? elegida : RESUMEN;
 }
@@ -193,7 +222,7 @@ function celda(e) {
 }
 
 function htmlPractica(practica, validos) {
-  const filas = juntarResultados(nombres(), validos.filter(d => d.practica === practica.id), espacio.nube.filter(d => d.practica === practica.id), practica.nEjercicios);
+  const filas = juntarResultados(nombres(), validos.filter(d => d.practica === practica.id), nube().filter(d => d.practica === practica.id), practica.nEjercicios);
   if (!filas.length) return '<p class="vacio">Todavía no hay nada: escribe la lista de alumnos, pega códigos o carga la nube.</p>';
   const numeros = Array.from({ length: practica.nEjercicios }, (_, i) => i + 1);
   return `
@@ -211,7 +240,7 @@ function htmlPractica(practica, validos) {
 }
 
 function csvPractica(practica, validos) {
-  const filas = juntarResultados(nombres(), validos.filter(d => d.practica === practica.id), espacio.nube.filter(d => d.practica === practica.id), practica.nEjercicios);
+  const filas = juntarResultados(nombres(), validos.filter(d => d.practica === practica.id), nube().filter(d => d.practica === practica.id), practica.nEjercicios);
   const numeros = Array.from({ length: practica.nEjercicios }, (_, i) => i + 1);
   const cab = ['N.º', 'Alumno', 'Código', ...numeros.flatMap(n => [`Ej${n} hecho`, `Ej${n} fallos`]), 'Hechos', 'Terminó el', 'Fuente'];
   return [cab, ...filas.map(f => [
@@ -228,7 +257,7 @@ function celdaResumen(p) {
 }
 
 function htmlResumen(practicas, validos) {
-  const filas = juntarResumen(nombres(), validos, espacio.nube, practicas);
+  const filas = juntarResumen(nombres(), validos, nube(), practicas);
   if (!filas.length) return '<p class="vacio">Todavía no hay nada: escribe la lista de alumnos, pega códigos o carga la nube.</p>';
   return `
     <table>
@@ -244,7 +273,7 @@ function htmlResumen(practicas, validos) {
 }
 
 function csvResumen(practicas, validos) {
-  const filas = juntarResumen(nombres(), validos, espacio.nube, practicas);
+  const filas = juntarResumen(nombres(), validos, nube(), practicas);
   const cab = ['N.º', 'Alumno', 'Código', ...practicas.map(p => `${p.nombre.es} (de ${p.nEjercicios})`), 'Prácticas completas'];
   return [cab, ...filas.map(f => [f.indice + 1, f.nombre, codigoVisible(f.indice), ...f.practicas.map(p => p.hechos), f.completas])];
 }
@@ -284,9 +313,9 @@ function cabeceraTarea(t, hoyDia) {
 
 function htmlTareas(validos, deTareas) {
   const { hoyDia } = opcionesTareas();
-  const tareas = tareasDe();
+  const tareas = tareasVista();
   if (!tareas.length) return '<p class="vacio">Aún no tienes tareas (se crean en «Tareas», arriba).</p>';
-  const filas = juntarTareas(nombres(), deTareas, validos, espacio.nube, tareas, opcionesTareas());
+  const filas = juntarTareas(nombres(), deTareas, validos, nube(), tareas, opcionesTareas());
   if (!filas.length) return '<p class="vacio">Todavía no hay nada: escribe la lista de alumnos, pega códigos o carga la nube.</p>';
   return `
     <table>
@@ -295,7 +324,7 @@ function htmlTareas(validos, deTareas) {
         const c = cumplidasDe(f, tareas, hoyDia);
         return `
         <tr>
-          <td class="num">${f.indice + 1}</td><td>${esc(f.nombre || '(no está en la lista)')}</td><td><code>${codigoVisible(f.indice)}</code></td>
+          <td class="num">${f.indice + 1}</td><td>${esc(f.nombre || '(no está en la lista)')}${esc(notaPendiente(documentoDe(f.indice), vistaActual()))}</td><td><code>${codigoVisible(f.indice)}</code></td>
           ${f.tareas.map(celdaTarea).join('')}
           <td class="num ${c.debidas && c.entregadas === c.debidas ? 'celda--ok' : ''}">${c.entregadas} de ${c.debidas}</td>
           <td class="num">${c.repaso}</td>
@@ -307,8 +336,8 @@ function htmlTareas(validos, deTareas) {
 }
 
 function csvTareas(validos, deTareas) {
-  const tareas = tareasDe();
-  const filas = juntarTareas(nombres(), deTareas, validos, espacio.nube, tareas, opcionesTareas());
+  const tareas = tareasVista();
+  const filas = juntarTareas(nombres(), deTareas, validos, nube(), tareas, opcionesTareas());
   // Una tarea con reto lleva dos columnas más detrás de sus puntos (que ya son la nota con el extra): las de las demás no cambian.
   const conReto = t => Boolean(t.reto?.length);
   const cab = ['N.º', 'Alumno', 'Código', ...tareas.flatMap(t => [`T${t.id} estado`, `T${t.id} puntos (de ${10 * (t.estrella.length + t.nElegir)})`, ...(conReto(t) ? [`T${t.id} base (de 100)`, `T${t.id} extra del reto`] : []), `T${t.id} ★ (de ${t.estrella.length})`, `T${t.id} a elegir (de ${t.nElegir})`, `T${t.id} fallos`, `T${t.id} día`, `T${t.id} fuente`, `T${t.id} plazo`, `T${t.id} fecha de entrega`, `T${t.id} días de retraso`, `T${t.id} entrega`])];
@@ -325,9 +354,9 @@ function csvTareas(validos, deTareas) {
 /** Los retrasos de los alumnos de la lista (o de todos, si la lista está vacía). */
 function datosRetrasos(validos, deTareas) {
   const hoyDia = opcionesTareas().hoyDia;
-  let filas = juntarTareas(nombres(), deTareas, validos, espacio.nube, tareasDe(), opcionesTareas());
+  let filas = juntarTareas(nombres(), deTareas, validos, nube(), tareasVista(), opcionesTareas());
   if (nombres().some(Boolean)) filas = filas.filter(f => f.nombre);
-  return calcularRetrasos(filas, tareasDe(), hoyDia);
+  return calcularRetrasos(filas, tareasVista(), hoyDia);
 }
 
 const mediaTexto = x => (x ? decimal(x) : '—');
@@ -366,8 +395,8 @@ function csvRetrasos(validos, deTareas) {
   const cab = ['N.º', 'Alumno', 'Código', 'Tareas con plazo', 'A tiempo', 'Con retraso', 'Sin entregar', 'Pendientes', 'Días de retraso (total)', 'Media de días (tareas con retraso)', 'Máximo de días'];
   const alumnos = r.alumnos.map(a => [a.indice + 1, a.nombre, codigoVisible(a.indice), a.conPlazo, a.aTiempo, a.conRetraso, a.sinEntregar, a.pendientes, a.dias, a.media ? decimal(a.media) : '', a.maximo || '']);
   // Una fila por alumno y tarea, con las fechas, para decidir el criterio con calma (días lectivos, por ejemplo).
-  const filas = juntarTareas(nombres(), deTareas, validos, espacio.nube, tareasDe(), opcionesTareas()).filter(f => !nombres().some(Boolean) || f.nombre);
-  const publicadas = new Set(tareasDe().filter(t => tareaPublicada(t, hoyDia)).map(t => t.id));
+  const filas = juntarTareas(nombres(), deTareas, validos, nube(), tareasVista(), opcionesTareas()).filter(f => !nombres().some(Boolean) || f.nombre);
+  const publicadas = new Set(tareasVista().filter(t => tareaPublicada(t, hoyDia)).map(t => t.id));
   const detalle = filas.flatMap(f => f.tareas.filter(c => c.conPlazo && publicadas.has(c.id)).map(c => [f.indice + 1, f.nombre, codigoVisible(f.indice), `T${c.id}`, plazoCsv(c), fechaCsv(c.diaEntrega), c.diasRetraso, c.entrega]));
   return [
     cab, ...alumnos,
@@ -418,7 +447,7 @@ function filasFallos(vista, practicas, validos) {
   const tarea = vista === FALLOS ? null : tareaDe(Number(vista.slice(FALLOS_TAREA.length)));
   const propia = tarea && !tarea.progresoPorPractica;
   const deCodigos = propia ? [] : validos;
-  const deNube = propia ? espacio.nubeTareas.filter(d => d.tarea === tarea.id) : espacio.nube;
+  const deNube = propia ? nubeTareas().filter(d => d.tarea === tarea.id) : nube();
   return juntarFallos(nombres(), deCodigos, deNube, ejercicios).map(f => {
     const practica = practicaPorId(f.practica);
     return { ...f, practica, nombre: nombresEjercicio.get(`${practica.slug}/${f.n}`) ?? '', marca: marcas.get(`${f.practica}/${f.n}`) };
@@ -528,6 +557,13 @@ function filtroTareaRegistro() {
   return { tarea: tarea.id, ejercicios: tarea.progresoPorPractica ? [...tarea.estrella, ...tarea.elegir, ...(tarea.reto ?? [])] : undefined };
 }
 
+/** Los fallos leídos de los alumnos de la vista (sin vista, todos). */
+function registroVista() {
+  if (!vistaActual()) return espacio.registro;
+  const deVista = enVista();
+  return espacio.registro.filter(f => deVista(espacio.indiceDe(f.alumno)));
+}
+
 function filtrosRegistro() {
   const lista = nombres();
   const deLista = new Set(lista.map((n, i) => (n ? espacio.codigoDe(i) : null)).filter(Boolean));
@@ -544,8 +580,8 @@ function filtrosRegistro() {
 
 function pintarSelectoresRegistro() {
   const conservar = (id, html) => { const v = $(id).value; $(id).innerHTML = html; if ([...$(id).options].some(o => o.value === v)) $(id).value = v; };
-  const registro = espacio.registro;
-  conservar('fallos-tarea', '<option value="">Todas</option><option value="ninguna">Sin tarea (práctica libre)</option>' + tareasDe().map(t => `<option value="${t.id}">Tarea ${t.id}</option>`).join(''));
+  const registro = registroVista();
+  conservar('fallos-tarea', '<option value="">Todas</option><option value="ninguna">Sin tarea (práctica libre)</option>' + tareasVista().map(t => `<option value="${t.id}">Tarea ${t.id}</option>`).join(''));
   const slugs = [...new Set(registro.map(f => f.practica))].sort((a, b) => nombrePractica(a).localeCompare(nombrePractica(b)));
   conservar('fallos-practica', '<option value="">Todas</option>' + slugs.map(s => `<option value="${esc(s)}">${esc(nombrePractica(s))}</option>`).join(''));
   const codigos = [...new Set(registro.map(f => f.alumno))].sort((a, b) => (espacio.indiceDe(a) ?? 9999) - (espacio.indiceDe(b) ?? 9999));
@@ -553,7 +589,7 @@ function pintarSelectoresRegistro() {
 }
 
 function pintarRegistro() {
-  const registro = espacio.registro;
+  const registro = registroVista();
   if (!registro.length) { $('tabla-fallos').innerHTML = ''; return; }
   pedirNombres([...new Set(registro.map(f => f.practica))].map(practicaPorSlug).filter(Boolean));
   const r = agruparFallos(registro, filtrosRegistro());
@@ -588,7 +624,7 @@ function pintarRegistro() {
 }
 
 function csvRegistro() {
-  const filas = filtrarFallos(espacio.registro, filtrosRegistro());
+  const filas = filtrarFallos(registroVista(), filtrosRegistro());
   const cab = ['Fecha', 'N.º', 'Alumno', 'Código', 'Práctica', 'Ej.', 'Ejercicio', 'Destrezas de la práctica', 'Error', 'Respuesta', 'Ítem', 'Explicación que vio', 'Idioma', 'Repitiendo un ejercicio ya terminado', 'Tarea'];
   return [cab, ...filas.map(x => {
     const i = espacio.indiceDe(x.alumno);
@@ -617,7 +653,7 @@ const marcasAsignar = new Map();   // 'indice|tarea' → bool: lo marcado a mano
 const marcasBreve = new Map();     // indice → bool: «Versión breve» cambiada a mano y aún sin guardar
 const textosPlazos = new Map();    // indice → texto de «Plazos propios» cambiado a mano y aún sin guardar
 
-const asignablesAhora = () => tareasDe().filter(t => t.asignada);
+const asignablesAhora = () => tareasVista().filter(t => t.asignada);
 const guardadaDe = indice => espacio.asignaciones.find(a => a.indice === indice) ?? null;
 const guardadas = indice => guardadaDe(indice)?.tareas ?? [];
 const marcada = (indice, id) => (marcasAsignar.has(`${indice}|${id}`) ? marcasAsignar.get(`${indice}|${id}`) : guardadas(indice).includes(id));
@@ -826,7 +862,36 @@ const contexto = {
   resultados: () => ({ nube: espacio.nube, nubeTareas: espacio.nubeTareas, asignaciones: espacio.asignaciones, registro: espacio.registro, documentos: espacio.documentos }),
   alCargar: fn => { alCargar.push(fn); },
   recargar: () => cargarEspacio(),
+  // P2E, tarea 06: la vista del panel (null sin vistas) y los documentos de los códigos (curso y pendientes).
+  vista: () => vistaActual(),
+  codigos: () => espacio.codigos,
 };
+
+/** Repinta lo del editor y de «Hoy» (se apuntan con `alCargar`), sin que un fallo suyo rompa el panel. */
+function avisarModulos() {
+  for (const fn of alCargar) { try { fn(); } catch { /* lo de la 67 o la 68 no rompe el panel */ } }
+}
+
+// --- El selector de vista (P2E, tarea 06) ---
+
+/** Enseña el selector (solo con vistas), con el aviso de la vista previa. */
+function pintarSelectorVista() {
+  $('seccion-vista').hidden = !CON_VISTAS;
+  if (!CON_VISTAS) return;
+  $('aviso-previa').hidden = !PREVIA;
+  const sel = $('vista-curso');
+  if (!sel.options.length) sel.innerHTML = opcionesDeVista().map(v => `<option value="${v.id}">${esc(v.nombre)}</option>`).join('');
+  sel.value = vistaActual().id;
+}
+
+function cambiarVista() {
+  idVista = $('vista-curso').value;
+  if (espacio.uid) escribirLocal(claveVista(espacio.uid), idVista);
+  pintarSelectorVista();
+  pintarTareasEspacio();
+  repintarVistas();
+  avisarModulos();
+}
 
 async function montarEspacio(usuario, esAdmin) {
   const uid = usuario.uid;
@@ -834,6 +899,8 @@ async function montarEspacio(usuario, esAdmin) {
   mostrar({ enEspacio: true });
   $('seccion-profesores').hidden = !esAdmin;
   $('lista-espacio').value = leerLocal(claveListaEspacio(uid)) ?? '';
+  idVista = leerLocal(claveVista(uid)) ?? '1';
+  pintarSelectorVista();
   marcasAsignar.clear();
   marcasBreve.clear();
   textosPlazos.clear();
@@ -914,7 +981,7 @@ async function cambiarLongitud() {
 }
 
 function pintarTareasEspacio() {
-  pintarTablaTareas(espacio.config.tareas, 'destino-espacio', 'tabla-tareas-espacio',
+  pintarTablaTareas(tareasVista(), 'destino-espacio', 'tabla-tareas-espacio',
     `<p class="vacio">${espacio.configIlegible ? 'Tus tareas guardadas en la nube no se entienden (¿JSON dañado?).' : 'Aún no tienes tareas.'}</p>`);
   pintarMisAlumnos();
 }
@@ -930,11 +997,65 @@ function pintarMisAlumnos() {
   $('longitud-codigos').value = String(longitudDeCodigos(espacio.config));
   $('longitud-codigos').disabled = !espacio.configLeida || espacio.configIlegible;
   const enlace = codigo => enlaceDe(codigo, 'destino-espacio', 'idioma-espacio');
+  // Con vistas (P2E, tarea 06): el curso de los nuevos, el cambio en bloque y las columnas Curso y Pendiente de 1.º.
+  $('caja-curso').hidden = !CON_VISTAS;
+  const documento = codigo => espacio.codigos.find(c => c.id === codigo) ?? null;
+  const columnas = f => {
+    if (!CON_VISTAS) return '';
+    if (!f.codigo) return '<td></td><td></td>';
+    const { curso, pendiente } = columnasCurso(documento(f.codigo));
+    return `<td><select data-curso="${f.codigo}" aria-label="Curso del n.º ${f.n}">${[1, 2].map(c => `<option value="${c}"${c === curso ? ' selected' : ''}>${c}.º</option>`).join('')}</select></td>`
+      + `<td class="num">${curso > 1 ? `<input type="checkbox" data-pendiente="${f.codigo}" aria-label="Pendiente de 1.º, n.º ${f.n}"${pendiente ? ' checked' : ''}>` : ''}</td>`;
+  };
   $('tabla-espacio').innerHTML = filas.length ? `
     <table>
-      <thead><tr><th class="num">N.º</th><th>Alumno</th><th>Código</th><th>Enlace directo</th></tr></thead>
-      <tbody>${filas.map(f => `<tr><td class="num">${f.n}</td><td>${esc(f.nombre || '(no está en la lista)')}</td><td>${f.codigo ? `<code>${mostrarCodigoSecreto(f.codigo)}</code>` : '<span class="celda--no">sin código</span>'}</td><td>${f.codigo ? enlace(f.codigo) : ''}</td></tr>`).join('')}</tbody>
+      <thead><tr><th class="num">N.º</th><th>Alumno</th><th>Código</th>${CON_VISTAS ? '<th>Curso</th><th>Pendiente de 1.º</th>' : ''}<th>Enlace directo</th></tr></thead>
+      <tbody>${filas.map(f => `<tr><td class="num">${f.n}</td><td>${esc(f.nombre || '(no está en la lista)')}</td><td>${f.codigo ? `<code>${mostrarCodigoSecreto(f.codigo)}</code>` : '<span class="celda--no">sin código</span>'}</td>${columnas(f)}<td>${f.codigo ? enlace(f.codigo) : ''}</td></tr>`).join('')}</tbody>
     </table>` : '';
+}
+
+/** Guarda en la nube la marca de curso de unos códigos (`[{ codigo, marca }]`) y la pone en `espacio.codigos`. */
+async function guardarMarcas(cambios) {
+  const estado = $('estado-curso');
+  estado.textContent = 'Guardando…';
+  let hechos = 0;
+  try {
+    for (const { codigo, marca } of cambios) {
+      await panelDatos().cambiarMarcaCurso(codigo, marca);
+      espacio.codigos = espacio.codigos.map(c => {
+        if (c.id !== codigo) return c;
+        const { curso: _c, pendientes: _p, ...resto } = c;
+        return { ...resto, ...(marca.curso > 1 && { curso: marca.curso }), ...(marca.pendientes.length && { pendientes: marca.pendientes }) };
+      });
+      hechos++;
+    }
+    estado.textContent = hechos ? `Guardado el curso de ${hechos === 1 ? 'un alumno' : `${hechos} alumnos`} (${new Date().toLocaleTimeString('es')}).` : 'No había nada que cambiar.';
+  } catch (e) {
+    estado.textContent = `${hechos ? `Guardados ${hechos}; los demás no. ` : ''}${errorDeCurso(e) ?? `No se ha podido guardar el curso: ${await mensajeDeError(e)}`}`;
+  }
+  pintarMisAlumnos();
+  repintarVistas();
+  avisarModulos();
+}
+
+/** Un cambio en las columnas Curso o Pendiente de 1.º de «Mis alumnos»: se guarda al momento. */
+function cambiarCursoDeFila(ev) {
+  const { curso, pendiente } = ev.target.dataset ?? {};
+  const codigo = curso ?? pendiente;
+  if (!codigo) return;
+  const documento = espacio.codigos.find(c => c.id === codigo) ?? null;
+  const marca = curso ? marcaNueva(documento, { curso: Number(ev.target.value) }) : marcaNueva(documento, { pendiente: ev.target.checked });
+  if (mismaMarca(documento, marca)) return;
+  guardarMarcas([{ codigo, marca }]);
+}
+
+/** «Poner en 2.º a los alumnos del n.º A al B». */
+function cambiarCursoEnBloque() {
+  const { cambios, error } = cambioEnBloque(espacio.codigos, {
+    curso: Number($('curso-bloque').value), desde: Number($('curso-desde').value), hasta: Number($('curso-hasta').value),
+  });
+  if (error) { $('estado-curso').textContent = error; return; }
+  guardarMarcas(cambios);
 }
 
 /** «Generar códigos»: uno al azar para cada línea sin código; si alguno ya existe en la nube (de otro profesor), otro. */
@@ -949,10 +1070,12 @@ async function generarCodigos() {
       if (!faltan.length) break;
       const longitud = longitudDeCodigos(espacio.config);
       const lista = repartirCodigos(faltan, espacio.codigos.map(c => c.id), () => codigoSecreto(longitud));
-      const { creados: hechos } = await panelDatos().crearCodigos(lista);
+      // El curso de los nuevos (P2E, tarea 06): solo con vistas; sin ellas, 1.º, el documento de siempre.
+      const curso = CON_VISTAS ? Number($('curso-nuevos').value) || 1 : 1;
+      const { creados: hechos } = await panelDatos().crearCodigos(lista, { curso });
       const si = new Set(hechos);
       const ahora = Date.now();
-      ponerCodigos([...espacio.codigos, ...lista.filter(x => si.has(x.codigo)).map(x => ({ id: x.codigo, profesor: espacio.uid, n: x.n, alta: ahora }))]);
+      ponerCodigos([...espacio.codigos, ...lista.filter(x => si.has(x.codigo)).map(x => ({ id: x.codigo, profesor: espacio.uid, n: x.n, alta: ahora, ...(curso > 1 && { curso }) }))]);
       creados += hechos.length;
     }
     const quedan = faltanCodigos(espacio.nombres(), espacio.codigos).length;
@@ -960,7 +1083,8 @@ async function generarCodigos() {
       + (quedan ? ` Quedan ${quedan} sin código: vuelve a pulsar.` : '')
       + (listaSinSubir() ? ' Guarda también la lista cifrada (abajo), para tener los nombres en otro ordenador.' : '');
   } catch (e) {
-    estado.textContent = `No se han podido generar: ${await mensajeDeError(e)}`;
+    const curso = CON_VISTAS && Number($('curso-nuevos').value) > 1;
+    estado.textContent = `No se han podido generar: ${(curso && errorDeCurso(e)) || await mensajeDeError(e)}`;
   }
   pintarMisAlumnos();
 }
@@ -968,7 +1092,13 @@ async function generarCodigos() {
 const filasConCodigo = () => filasMisAlumnos(espacio.nombres(), espacio.codigos).filter(f => f.codigo);
 
 function csvEspacio() {
-  return [['N.º', 'Alumno', 'Código', 'Enlace'], ...filasConCodigo().map(f => [f.n, f.nombre, mostrarCodigoSecreto(f.codigo), enlaceDe(f.codigo, 'destino-espacio', 'idioma-espacio')])];
+  // Con vistas, dos columnas más al final (el informe diario lee solo el número y el código: no le estorban).
+  const curso = f => {
+    const { curso: c, pendiente } = columnasCurso(espacio.codigos.find(x => x.id === f.codigo) ?? null);
+    return [`${c}.º`, pendiente ? 'sí' : ''];
+  };
+  return [['N.º', 'Alumno', 'Código', 'Enlace', ...(CON_VISTAS ? ['Curso', 'Pendiente de 1.º'] : [])],
+    ...filasConCodigo().map(f => [f.n, f.nombre, mostrarCodigoSecreto(f.codigo), enlaceDe(f.codigo, 'destino-espacio', 'idioma-espacio'), ...(CON_VISTAS ? curso(f) : [])])];
 }
 
 /** Tarjetas para recortar (nombre, código y enlace corto): CSS de impresión, sin bibliotecas ni QR. */
@@ -1224,7 +1354,7 @@ async function cargarEspacio({ todo = false } = {}) {
     const textos = await Promise.all(fallidas.map(async ([sub, e]) => ` No se ha podido leer «${sub}»: ${await mensajeDeError(e)}`));
     ponerEstado('estado-nube', `Cargados ${espacio.nube.length} registros de práctica y ${espacio.nubeTareas.length} de tareas, de ${new Set([...espacio.nube, ...espacio.nubeTareas].map(d => d.indice)).size} alumnos, y las asignaciones de ${espacio.asignaciones.length}. De la nube se han pedido ${nuevos} documentos (lo cambiado desde la última lectura y, por si el reloj de algún alumno va atrasado, lo de los dos días anteriores); lo demás estaba en este navegador (${new Date().toLocaleTimeString('es')}).` + textos.join(''));
     repintarVistas();
-    for (const fn of alCargar) { try { fn(); } catch { /* lo de la 67 o la 68 no rompe el panel */ } }
+    avisarModulos();
   })().catch(async e => {
     ponerEstado('estado-nube', `No se ha podido cargar: ${await mensajeDeError(e)}`);
   }).finally(() => { cargando = null; });
@@ -1288,6 +1418,9 @@ $('idioma-espacio').addEventListener('change', pintarMisAlumnos);
 $('csv-espacio').addEventListener('click', () => descargar('codigos-alumnos.csv', csvEspacio()));
 $('tarjetas-espacio').addEventListener('click', imprimirTarjetas);
 $('tabla-tareas-espacio').addEventListener('click', copiarEnlaceTarea(() => espacio.config.tareas));
+$('tabla-espacio').addEventListener('change', cambiarCursoDeFila);
+$('curso-bloque-poner').addEventListener('click', cambiarCursoEnBloque);
+$('vista-curso').addEventListener('change', cambiarVista);
 $('releer-todo').addEventListener('click', () => cargarEspacio({ todo: true }));
 $('profesores-recargar').addEventListener('click', pintarProfesores);
 for (const id of ['tabla-solicitudes', 'tabla-profesores']) $(id).addEventListener('click', accionProfesor);

@@ -13,6 +13,7 @@ import {
   tiemposDeTarea, minutos, TIEMPOS_DESDE,
 } from '../herramientas/informe-actividad.mjs';
 import { PUNTOS_TAREA } from './_comun/tareas.js';
+import { filtroDeAlumnos, alumnosDeVista, tareasDeVista } from './profesor-vista.js';
 
 export const HORAS = [24, 48, 72];
 
@@ -22,9 +23,14 @@ export const HORAS = [24, 48, 72];
  *   alumnos      [{ n, nombre, codigo }] de «Mis alumnos»; sin código no cuentan
  *   documentos   los crudos del panel: { 'progreso-libre', 'progreso-tareas', asignaciones }
  *   tareaId      la tarea elegida; sin ella, la obligatoria vigente por fecha
+ *   vista        la del panel (P2E, tarea 06; `profesor-vista.js`), con `codigos` (los documentos de
+ *                `listarMisCodigos`): solo sus tareas y sus alumnos, y la vigente, la de sus tareas.
+ *                Sin vista (null), todo, como siempre.
  * Devuelve `{ motivoVacio }` si no hay tareas o códigos con los que calcular, o `{ tarea, motivo, resumen, horas, ahora }`.
  */
-export function calcularHoy({ tareas, alumnos, documentos, tareaId = null, horas = 24, ahora = Date.now() }) {
+export function calcularHoy({ tareas: todas, alumnos: todos, documentos, tareaId = null, horas = 24, ahora = Date.now(), vista = null, codigos = [] }) {
+  const tareas = tareasDeVista(todas ?? [], vista);
+  const alumnos = alumnosDeVista(todos ?? [], filtroDeAlumnos(codigos, vista));
   if (!tareas?.length) return { motivoVacio: 'tareas' };
   // Sin los alumnos de prueba (n.º ≥ 1000, p. ej. AJJN): no cuentan en nada, ni en «sin alumnos».
   const lista = sinAlumnosDePrueba((alumnos ?? []).filter(a => a.codigo).map(a => ({ numero: a.n, codigo: a.codigo })));
@@ -168,13 +174,15 @@ export function montar(contenedor, contexto) {
   contenedor.replaceChildren(cabecera, cuerpo);
 
   function repintar() {
-    const tareas = contexto.config()?.tareas ?? [];
+    const vista = contexto.vista?.() ?? null;
+    const tareas = tareasDeVista(contexto.config()?.tareas ?? [], vista);
     selTarea.replaceChildren(new Option('La vigente (automática)', ''), ...tareas.map(t => new Option(t.titulo?.es ?? `Tarea ${t.id}`, String(t.id))));
     selTarea.value = tareaId !== null && tareas.some(t => t.id === tareaId) ? String(tareaId) : '';
     if (selTarea.value === '') tareaId = null;
     cabecera.hidden = !tareas.length;
     const hoy = calcularHoy({
       tareas, alumnos: contexto.alumnos(), documentos: contexto.resultados().documentos, tareaId, horas,
+      vista, codigos: contexto.codigos?.() ?? [],
     });
     cuerpo.replaceChildren();
     pintar(cuerpo, hoy);
