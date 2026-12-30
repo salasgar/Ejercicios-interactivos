@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-30T18:09:45Z por s-20261230T173524-879d8786 (P2E T03, al cerrar la 03)
+Regenerado: 2026-12-30T21:09:17Z por s-20261230T210837-4a57a89e (P2E T05, al reclamar la 05)
 
 ## Antes de hacer nada
 
@@ -45,7 +45,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 02 | Diseño técnico: el curso en la app y los pendientes de 1.º | ninguna | 60 min | ALTO | — | LISTA (s-20261230T150447-bb7f53fa, 2026-12-30T15:14:54Z) |
 | 03 | Implementar el curso y los pendientes de 1.º | 02 LISTA | 120 min | ALTO | — | LISTA (s-20261230T173524-879d8786, 2026-12-30T18:09:23Z) |
 | 04 | Revisar los tipos de 2.º de septiembre | 01 LISTA | 60 min | MEDIO | — | LISTA (s-20261230T172643-b431b937, 2026-12-30T17:32:44Z) |
-| 05 | Plan de las prácticas de 2.º y alta de sus fichas | 01, 02, 04 LISTAS | 90 min | ALTO | — | PENDIENTE |
+| 05 | Plan de las prácticas de 2.º y alta de sus fichas | 01, 02, 04 LISTAS | 90 min | ALTO | — | EN CURSO (s-20261230T210837-4a57a89e, desde 2026-12-30T21:08:37Z, caduca 2026-12-31T00:08:37Z) |
 
 Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 5.5, esfuerzo Medio (tabla de `proyecto.md`).
 
