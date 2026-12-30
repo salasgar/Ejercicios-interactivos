@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-30T21:23:48Z por s-20261230T210837-4a57a89e (P2E T05, al cerrar la 05)
+Regenerado: 2026-12-30T21:29:56Z por s-20261230T212914-36d47589 (P2E T06, al reclamar la 06)
 
 ## Antes de hacer nada
 
@@ -46,7 +46,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 03 | Implementar el curso y los pendientes de 1.º | 02 LISTA | 120 min | ALTO | — | LISTA (s-20261230T173524-879d8786, 2026-12-30T18:09:23Z) |
 | 04 | Revisar los tipos de 2.º de septiembre | 01 LISTA | 60 min | MEDIO | — | LISTA (s-20261230T172643-b431b937, 2026-12-30T17:32:44Z) |
 | 05 | Plan de las prácticas de 2.º y alta de sus fichas | 01, 02, 04 LISTAS | 90 min | ALTO | — | LISTA (s-20261230T210837-4a57a89e, 2026-12-30T21:23:48Z) |
-| 06 | Bloque B del curso: el panel y el informe por vista | 03 | 120 min | ALTO | — | LIBRE |
+| 06 | Bloque B del curso: el panel y el informe por vista | 03 | 120 min | ALTO | — | EN CURSO (s-20261230T212914-36d47589, desde 2026-12-30T21:29:56Z) |
 | 07 | Base de las prácticas de 2.º: catálogo, destrezas, esqueletos y test de cobertura | 01, 03, 05 | 90 min | MEDIO | — | PENDIENTE |
 | 08 | Pieza común de 2.º: `practicas/_comun/polinomios.js` (monomios, polinomios y ecuaciones exactas) | 05 | 120 min | ALTO | — | PENDIENTE |
 | 09 | Pieza común de 2.º: `practicas/_comun/graficas.js` (el plano cartesiano y las gráficas en SVG) | 05 | 120 min | ALTO | — | PENDIENTE |
