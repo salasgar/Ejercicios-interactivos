@@ -3,6 +3,7 @@
 //   2. Por sus propiedades     una descripción y cuatro nombres
 //   3. ¿Verdadero o falso?     una frase de inclusión
 //   4. ¿Qué nombres le valen?  marcar todos los nombres que valen
+//   5. ¿Se puede construir?    tres tiras: triángulo, plano o no se cierra (U8-4C-09; tarea 293)
 // La lógica está en `logica.js`; las frases y las explicaciones, en `textos.js`.
 
 import { arrancar } from '../_comun/base.js';
@@ -10,10 +11,12 @@ import { elecciones } from '../_comun/piezas.js';
 import {
   CLASES, CASILLAS, generarMarcas, claveMarcas, errorDeNombre, generarPropiedades, clavePropiedades, generarVF, claveVF,
   verdaderaVF, errorVF, generarSeleccion, claveSeleccion, valen, errorSeleccion,
+  CASOS_TRIO, generarTrio, claveTrio, buenaTrio, errorTrio,
 } from './logica.js';
 import {
   TX, INTRO, nombreDe, enunciadoMarcas, explicaMarcas, feedbackMarcas, enunciadoPropiedades, explicaPropiedades,
   feedbackPropiedades, enunciadoVF, explicaVF, feedbackVF, enunciadoSeleccion, explicaSeleccion, feedbackSeleccion,
+  enunciadoTrio, explicaTrio, feedbackTrio,
 } from './textos.js';
 
 const mayus = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -92,6 +95,21 @@ function montarSeleccion(contenedor, item, api) {
   });
 }
 
+function montarTrio(contenedor, item, api) {
+  contenedor.innerHTML = enunciadoTrio(item, api.idioma);
+  const botones = elecciones(contenedor, {
+    opciones: CASOS_TRIO.map(c => ({ valor: c, html: api.tt(TX.trio[c]) })),
+    alElegir(c) {
+      if (api.respondido()) return;
+      const buena = buenaTrio(item);
+      botones.marcar([buena], c);
+      if (c === buena) return api.responder({ acierto: true, espera: 'boton', html: ({ idioma }) => explicaTrio(item, idioma) });
+      const error = errorTrio(item, c);
+      api.responder({ acierto: false, espera: 'boton', error, respuesta: TX.trio[c].es, html: ({ idioma }) => feedbackTrio(item, c, error, idioma) });
+    },
+  });
+}
+
 arrancar({
   slug: 'nombre-mas-preciso',
   ejercicios: [
@@ -118,6 +136,12 @@ arrancar({
       generar: generarSeleccion, clave: claveSeleccion,
       montar: montarSeleccion, enunciado: (item, { idioma }) => enunciadoSeleccion(item, idioma),
       explicacion: (item, { idioma }) => explicaSeleccion(item, idioma),
+    },
+    {
+      nombre: TX.trio.nombre, detalle: TX.trio.detalle, introduccion: INTRO.trio,
+      generar: generarTrio, clave: claveTrio,
+      montar: montarTrio, enunciado: (item, { idioma }) => enunciadoTrio(item, idioma),
+      explicacion: (item, { idioma }) => explicaTrio(item, idioma),
     },
   ],
 });

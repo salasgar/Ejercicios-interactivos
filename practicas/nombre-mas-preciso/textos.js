@@ -2,8 +2,8 @@
 // Las figuras son de `geometria.js` (nunca un SVG escrito aquí). Las preguntas de elegir nombre piden siempre
 // «el nombre más preciso» / «the most precise name».
 
-import { paralelogramo, NOMBRES_CUADRILATERO } from '../_comun/geometria.js';
-import { CLASES, CASILLAS, PROPS, ORDEN_PROPS, fraseDe, valen, errorDeNombre } from './logica.js';
+import { paralelogramo, trianguloLados, medidaTexto, NOMBRES_CUADRILATERO, NOMBRES_TRIANGULO } from '../_comun/geometria.js';
+import { CLASES, CASILLAS, PROPS, ORDEN_PROPS, fraseDe, valen, errorDeNombre, buenaTrio, claseTrio } from './logica.js';
 
 const lista = items => `<ol class="pasos-ayuda">${items.map(l => `<li>${l}</li>`).join('')}</ol>`;
 const respuesta = (texto, idioma) => `${idioma === 'es' ? 'La respuesta es' : 'The answer is'}: ${texto}.`;
@@ -45,6 +45,13 @@ export const TX = {
     nombre: { es: '¿Qué nombres le valen?', en: 'Which names fit?' },
     detalle: { es: 'Marca todos los nombres que valen para la figura', en: 'Mark every name that fits the shape' },
     grupo: { es: 'Nombres', en: 'Names' },
+  },
+  trio: {
+    nombre: { es: '¿Se puede construir?', en: 'Can you make it?' },
+    detalle: { es: 'Tres tiras: decide si forman un triángulo, si se quedan planas o si no se cierran', en: 'Three strips: decide whether they make a triangle, lie flat or do not meet' },
+    si: { es: 'Sí, sale un triángulo', en: 'Yes, it makes a triangle' },
+    plano: { es: 'No: se queda plano', en: 'No: it lies flat (plano)' },
+    'no-cierra': { es: 'No: no se cierra', en: 'No: the ends do not meet' },
   },
 };
 
@@ -216,6 +223,65 @@ export function feedbackSeleccion(it, marcados, idioma) {
   return `${partes.join('; ')}. ${explicaSeleccion(it, idioma)}`.replace(/^./, ch => ch.toUpperCase());
 }
 
+// ─── Ejercicio 5: ¿Se puede construir? ─────────────────────────────────────────
+
+const cm = (n, idioma) => medidaTexto(n, 'cm', idioma);
+const lista3 = (l, idioma) => `${cm(l[0], idioma)}, ${cm(l[1], idioma)} ${idioma === 'es' ? 'y' : 'and'} ${cm(l[2], idioma)}`;
+export const enunciadoTrio = (it, idioma) => `<p class="instruccion instruccion--enunciado">${idioma === 'es'
+  ? `Tienes tres tiras de cartulina de ${lista3(it.l, 'es')} y las unes por las puntas. ¿Sale un triángulo?`
+  : `You have three card strips (tiras) of ${lista3(it.l, 'en')} and you join them at their ends. Do you get a triangle?`}</p>`;
+
+/** La respuesta, como se escribe detrás de «La respuesta es:». */
+const RESPUESTA_TRIO = {
+  si: { es: 'sí, sale un triángulo', en: 'yes, it makes a triangle' },
+  plano: { es: 'no, se queda plano', en: 'no, it lies flat' },
+  'no-cierra': { es: 'no, no se cierra', en: 'no, the ends do not meet' },
+};
+const POR_SUS_LADOS = {
+  equilatero: { es: 'los tres lados iguales', en: 'all three sides are equal' },
+  isosceles: { es: 'dos lados iguales', en: 'two sides are equal' },
+  escaleno: { es: 'los tres lados distintos', en: 'all three sides are different' },
+};
+/** Los pasos: el lado mayor, la suma de los otros dos y qué pasa (con «sí», también cómo es por sus lados). */
+export function pasosTrio(it, idioma) {
+  const es = idioma === 'es';
+  const [a, b, c] = [...it.l].sort((x, y) => x - y);
+  const s = a + b;
+  const caso = buenaTrio(it);
+  const pasos = [
+    es ? `El lado más largo mide ${cm(c, 'es')}.` : `The longest side is ${cm(c, 'en')}.`,
+    es ? `Los otros dos suman ${dato(`${a} + ${b} = ${s}`)}.` : `The other two add up to ${dato(`${a} + ${b} = ${s}`)}.`,
+  ];
+  if (caso === 'si') {
+    const k = claseTrio(it.l);
+    pasos.push(es ? `${s} es más que ${c}: los dos lados cortos se levantan y se juntan por encima del largo. Sí hay triángulo, y es ${NOMBRES_TRIANGULO[k].es} porque tiene ${POR_SUS_LADOS[k].es}.`
+      : `${s} is more than ${c}: the two short sides rise and meet above the long one. There is a triangle, and it is ${NOMBRES_TRIANGULO[k].en} because ${POR_SUS_LADOS[k].en}.`);
+  } else if (caso === 'plano') {
+    pasos.push(es ? `${s} es justo lo mismo que ${c}: los dos lados cortos, tumbados sobre el largo, lo cubren sin levantarse. Se queda plano: no hay triángulo.`
+      : `${s} is exactly the same as ${c}: the two short sides lie on the long one and cover it without rising. It stays flat: there is no triangle.`);
+  } else {
+    pasos.push(es ? `${s} es menos que ${c}: los dos lados cortos no llegan a juntarse. No se cierra: no hay triángulo.`
+      : `${s} is less than ${c}: the two short sides cannot meet. The ends do not meet: there is no triangle.`);
+  }
+  return pasos;
+}
+export const explicaTrio = (it, idioma) => `${lista(pasosTrio(it, idioma))}${respuesta(RESPUESTA_TRIO[buenaTrio(it)][idioma], idioma)}`;
+const MOTIVO_TRIO = {
+  'comprobar-con-el-largo': {
+    es: 'si sumas el lado más largo con otro, siempre sale más que el tercero, así que esa suma no comprueba nada. Hay que sumar los dos lados cortos y compararlos con el largo.',
+    en: 'if you add the longest side to another one, you always get more than the third side, so that sum checks nothing. Add the two short sides and compare them with the longest one.',
+  },
+  'igual-cuenta-como-triangulo': {
+    es: 'si los dos lados cortos suman justo lo mismo que el largo, se quedan tumbados encima de él, sin levantarse, y no hay triángulo.',
+    en: 'if the two short sides add up to exactly the longest one, they lie flat on top of it without rising, and there is no triangle.',
+  },
+};
+export function feedbackTrio(it, elegido, error, idioma) {
+  const es = idioma === 'es';
+  const motivo = MOTIVO_TRIO[error]?.[idioma] ?? (es ? 'mira qué pasa con la suma de los dos lados cortos.' : 'look at what happens with the sum of the two short sides.');
+  return `${es ? `Has elegido «${TX.trio[elegido].es}»: ` : `You picked “${TX.trio[elegido].en}”: `}${motivo} ${explicaTrio(it, idioma)}`;
+}
+
 // ─── Introducciones ────────────────────────────────────────────────────────────
 
 export const EJEMPLO = { clase: 'rombo', m: { D: 9, d: 5 }, giro: 0, reflejo: false };
@@ -235,6 +301,10 @@ const intro = (clave, es, en) => ({
   es: `<h2>Cómo se hace</h2>${figuraHtml(EJEMPLO, 'es')}${es}${MARCAS.es}${PRECISO.es}`,
   en: `<h2>How it works</h2>${figuraHtml(EJEMPLO, 'en')}${en}${MARCAS.en}${PRECISO.en}`,
 });
+
+/** Los ejemplos de la introducción del ej. 5 (ninguno es un trío del papel: lo comprueba el test). */
+export const EJEMPLOS_TRIO = Object.freeze({ si: [4, 6, 8], plano: [4, 7, 11], 'no-cierra': [3, 4, 10] });
+const figuraTrio = idioma => `<div class="figura-geo">${trianguloLados({ a: 8, b: 6, c: 4, idioma, anchoMax: 260 }).svg}</div>`;
 export const INTRO = {
   marcas: intro('marcas',
     `<p>Esta figura tiene los cuatro lados iguales (rayitas) y ningún ángulo recto: es un <strong>rombo</strong>.</p>`,
@@ -248,6 +318,22 @@ export const INTRO = {
   seleccion: intro('seleccion',
     `<p>Marca todos los nombres que valen. Para este rombo: <strong>paralelogramo</strong> y <strong>rombo</strong>.</p>`,
     `<p>Mark every name that fits. For this rhombus: <strong>parallelogram</strong> and <strong>rhombus</strong>.</p>`),
+  trio: {
+    es: `<h2>Cómo se hace</h2>
+      <p>Busca el <strong>lado más largo</strong> y suma los <strong>otros dos</strong>.</p>
+      <p>Si la suma es <strong>mayor</strong> que el lado largo, sí hay triángulo: con 4 cm, 6 cm y 8 cm, ${dato('4 + 6 = 10')}, más que 8.</p>
+      ${figuraTrio('es')}
+      <p>Si la suma es <strong>igual</strong>, los dos lados cortos se quedan tumbados sobre el largo: con 4 cm, 7 cm y 11 cm, ${dato('4 + 7 = 11')}, se queda <strong>plano</strong>.</p>
+      <p>Si la suma es <strong>menor</strong>, no llegan a juntarse: con 3 cm, 4 cm y 10 cm, ${dato('3 + 4 = 7')}, menos que 10: <strong>no se cierra</strong>.</p>
+      <p>Ojo: sumar el lado largo con otro no sirve, porque siempre sale más que el tercero.</p>`,
+    en: `<h2>How it works</h2>
+      <p>Find the <strong>longest side</strong> and add the <strong>other two</strong>.</p>
+      <p>If the sum is <strong>more</strong> than the longest side, there is a triangle: with 4 cm, 6 cm and 8 cm, ${dato('4 + 6 = 10')}, more than 8.</p>
+      ${figuraTrio('en')}
+      <p>If the sum is <strong>the same</strong>, the two short sides lie flat on the long one: with 4 cm, 7 cm and 11 cm, ${dato('4 + 7 = 11')}, it is <strong>flat</strong> (plano).</p>
+      <p>If the sum is <strong>less</strong>, they cannot meet: with 3 cm, 4 cm and 10 cm, ${dato('3 + 4 = 7')}, less than 10: <strong>the ends do not meet</strong>.</p>
+      <p>Careful: adding the longest side to another one does not help, because it always gives more than the third side.</p>`,
+  },
 };
 
 export { errorDeNombre, CLASES, CASILLAS, ORDEN_PROPS };

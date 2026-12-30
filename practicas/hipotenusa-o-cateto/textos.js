@@ -6,6 +6,7 @@ import { numeroATexto } from '../_comun/proporcion.js';
 import {
   NINGUNO, figuraSenala, planteaSuma, datosSuma, figuraSuma,
   ctxPlantea, datosPlantea, figuraPlantea, ladosConocidos, pideHipotenusa, valorX,
+  UNIDAD_LLEGA, deDec, buenaLlega, figuraLlega,
 } from './logica.js';
 
 const lista = items => `<ol class="pasos-ayuda">${items.map(l => `<li>${l}</li>`).join('')}</ol>`;
@@ -34,6 +35,20 @@ export const TX = {
     nombre: { es: 'Elige el planteamiento', en: 'Pick the set-up' },
     detalle: { es: 'Una situación con su triángulo: elige la ecuación de Pitágoras que la resuelve', en: 'A situation with its triangle: pick the Pythagoras equation that solves it' },
     instruccion: { es: '¿Cuál es el planteamiento? (la x es lo que piden)', en: 'Which is the set-up? (x is what you are asked for)' },
+  },
+  llega: {
+    nombre: { es: '¿Llega? ¿Cabe?', en: 'Does it reach? Does it fit?' },
+    detalle: { es: 'Calcula con Pitágoras y decide si la escalera llega o si la varilla cabe', en: 'Use Pythagoras to decide whether the ladder reaches or the stick fits' },
+    escalera: {
+      sobra: { es: 'Sí, y pasa de la ventana', en: 'Yes, it goes past it' },
+      justo: { es: 'Llega justo', en: 'It just reaches' },
+      no: { es: 'No llega', en: 'No, it does not reach' },
+    },
+    caja: {
+      sobra: { es: 'Sí, y sobra sitio', en: 'Yes, with space to spare' },
+      justo: { es: 'Cabe justo', en: 'It just fits' },
+      no: { es: 'No cabe', en: 'No, it does not fit' },
+    },
   },
 };
 
@@ -163,6 +178,89 @@ export function feedbackPlantea(it, error, idioma) {
   return `${motivo} ${explicaPlantea(it, idioma)}`;
 }
 
+// ─── Ejercicio 4: ¿llega?, ¿cabe? ──────────────────────────────────────────────
+
+const medidaLlega = (it, t, idioma) => medidaTexto(deDec(t), UNIDAD_LLEGA[it.ctx], idioma);
+export function enunciadoLlega(it, idioma) {
+  const m = t => medidaLlega(it, t, idioma);
+  const [a, b, c] = it.t;
+  if (it.ctx === 'escalera') {
+    return idioma === 'es'
+      ? `Una escalera de mano de ${m(c)} está apoyada en una pared, con el pie a ${m(a)} de la pared. En la pared hay una ventana a ${m(it.objetivo)} del suelo. ¿Llega la escalera hasta la ventana?`
+      : `A ${m(c)} ladder (escalera) leans against a wall, with its foot ${m(a)} from the wall. There is a window in the wall ${m(it.objetivo)} above the ground. Does the ladder reach the window?`;
+  }
+  return idioma === 'es'
+    ? `Una caja tiene el fondo rectangular, de ${m(a)} por ${m(b)}. ¿Cabe una varilla de ${m(it.objetivo)} tumbada en el fondo de la caja?`
+    : `A box has a rectangular bottom of ${m(a)} by ${m(b)}. Does a ${m(it.objetivo)} stick (varilla) fit lying flat on the bottom of the box?`;
+}
+export const figuraLlegaHtml = (it, idioma) => figura(figuraLlega(it, idioma));
+
+/** Las líneas de la cuenta: planteamiento, números, x² y x (la x es la altura o la diagonal). */
+export function cuentaLlega(it, idioma) {
+  const [a, b, c] = it.t.map(deDec);
+  const t = f => n2t(f, idioma);
+  const esc = it.ctx === 'escalera';
+  const x = esc ? b : c;
+  return {
+    plantea: esc ? `x² = ${t(c)}² − ${t(a)}²` : `x² = ${t(a)}² + ${t(b)}²`,
+    cuadrados: esc ? `x² = ${t(cuadrado(c))} − ${t(cuadrado(a))}` : `x² = ${t(cuadrado(a))} + ${t(cuadrado(b))}`,
+    valor: `x² = ${t(cuadrado(x))}`,
+    raiz: `x = ${t(x)}`,
+    x,
+  };
+}
+
+const minus = s => `${s.charAt(0).toLowerCase()}${s.slice(1)}`;
+export function explicaLlega(it, idioma) {
+  const es = idioma === 'es';
+  const c = cuentaLlega(it, idioma);
+  const m = t => medidaLlega(it, t, idioma);
+  const r = buenaLlega(it);
+  const alcance = m(it.ctx === 'escalera' ? it.t[1] : it.t[2]), otra = m(it.objetivo);
+  const dif = m(Math.abs((it.ctx === 'escalera' ? it.t[1] : it.t[2]) - it.objetivo));
+  const primero = it.ctx === 'escalera'
+    ? (es ? `La escalera, la pared y el suelo forman un triángulo rectángulo. La escalera (${m(it.t[2])}) es la hipotenusa; la altura a la que llega, x, es un cateto: se resta.`
+      : `The ladder, the wall and the ground make a right-angled triangle. The ladder (${m(it.t[2])}) is the hypotenuse; the height it reaches, x, is a leg: you subtract.`)
+    : (es ? 'Lo más largo que cabe tumbado en el fondo va de una esquina a la contraria: la diagonal, x. Es la hipotenusa de un triángulo rectángulo con los lados del fondo como catetos: se suman los cuadrados.'
+      : 'The longest thing that fits flat on the bottom goes from one corner to the opposite one: the diagonal, x. It is the hypotenuse of a right-angled triangle whose legs are the sides of the bottom: you add the squares.');
+  const ultimo = it.ctx === 'escalera'
+    ? {
+      sobra: es ? `La escalera llega a ${alcance} y la ventana está a ${otra}: llega y pasa de la ventana (sobran ${dif}).` : `The ladder reaches ${alcance} and the window is at ${otra}: it reaches and goes past it (${dif} to spare).`,
+      justo: es ? `La escalera llega a ${alcance}, justo la altura de la ventana: llega justo.` : `The ladder reaches ${alcance}, exactly the height of the window: it just reaches.`,
+      no: es ? `La escalera llega a ${alcance} y la ventana está a ${otra}: no llega (faltan ${dif}).` : `The ladder reaches ${alcance} and the window is at ${otra}: it does not reach (${dif} short).`,
+    }[r]
+    : {
+      sobra: es ? `La diagonal mide ${alcance} y la varilla, ${otra}: cabe y sobra sitio (${dif}).` : `The diagonal is ${alcance} and the stick is ${otra}: it fits with space to spare (${dif}).`,
+      justo: es ? `La diagonal mide ${alcance}, justo lo que la varilla: cabe justo.` : `The diagonal is ${alcance}, exactly the length of the stick: it just fits.`,
+      no: es ? `La diagonal mide ${alcance} y la varilla, ${otra}: no cabe (sobran ${dif} de varilla).` : `The diagonal is ${alcance} and the stick is ${otra}: it does not fit (${dif} too long).`,
+    }[r];
+  return `${figuraLlegaHtml(it, idioma)}${lista([
+    primero,
+    `${es ? 'Planteamiento' : 'Set-up'}: ${cuenta(c.plantea)}`,
+    `${cuenta(c.cuadrados)}`,
+    `${cuenta(c.valor)}, ${es ? 'luego' : 'so'} ${cuenta(c.raiz)}`,
+    ultimo,
+  ])}${respuesta(minus(TX.llega[it.ctx][r][idioma]), idioma)}`;
+}
+
+export function feedbackLlega(it, elegida, error, idioma) {
+  const es = idioma === 'es';
+  const m = t => medidaLlega(it, t, idioma);
+  const motivo = {
+    'comparar-con-la-escalera': es ? `la escalera mide ${m(it.t[2])}, pero está inclinada: llega a menos altura de lo que mide. Hay que calcular a qué altura llega.`
+      : `the ladder is ${m(it.t[2])} long, but it leans: it reaches less height than its length. You have to work out how high it reaches.`,
+    'sumar-los-cuadrados': es ? 'has sumado los cuadrados, pero la escalera es la hipotenusa, el lado mayor: la altura es un cateto y se resta.'
+      : 'you added the squares, but the ladder is the hypotenuse, the longest side: the height is a leg, so you subtract.',
+    'restar-sin-cuadrados': es ? 'has restado las longitudes sin elevarlas al cuadrado: Pitágoras relaciona los cuadrados de los lados.'
+      : 'you subtracted the lengths without squaring them: Pythagoras relates the squares of the sides.',
+    'comparar-con-el-lado-largo': es ? `el lado largo del fondo mide ${m(it.t[1])}, pero la varilla puede ir en diagonal, de una esquina a la contraria, y la diagonal es más larga.`
+      : `the long side of the bottom is ${m(it.t[1])}, but the stick can go diagonally, from one corner to the opposite one, and the diagonal is longer.`,
+    'sumar-los-lados': es ? 'has sumado los dos lados del fondo, pero la varilla va en línea recta por la diagonal: se suman los cuadrados de los lados.'
+      : 'you added the two sides of the bottom, but the stick goes in a straight line along the diagonal: you add the squares of the sides.',
+  }[error] ?? (es ? 'compara bien las dos medidas.' : 'compare the two lengths carefully.');
+  return `${es ? `Has elegido «${TX.llega[it.ctx][elegida].es}»: ` : `You picked “${TX.llega[it.ctx][elegida].en}”: `}${motivo} ${explicaLlega(it, idioma)}`;
+}
+
 // ─── Introducciones (con un ejemplo resuelto y su figura) ──────────────────────
 
 const EJ_SENALA = { tipo: 'rect', pos: 'recto', giro: 0, reflejo: false, t: [30, 40, 50], letras: ['m', 'n', 'p'] };
@@ -170,6 +268,9 @@ const EJ_NO = { tipo: 'no', pos: 'no', giro: 0, reflejo: false, t: [60, 80, 110]
 const EJ_SUMA = { pregunta: 'c', t: { a: 60, b: 80, c: 100 }, giro: 0, reflejo: false };
 const EJ_SUMA_CATETO = { pregunta: 'a', t: { a: 60, b: 80, c: 100 }, giro: 0, reflejo: false };
 const EJ_PLANTEA = { ctx: 'escalera', pregunta: 'altura', d: { largo: 50, pie: 30, altura: 40 }, orden: [0, 1, 2, 3], reflejo: false };
+/** Los ejemplos de la introducción del ej. 4 (el test comprueba que no son casos del papel). */
+export const EJ_LLEGA = Object.freeze({ ctx: 'escalera', t: [14, 48, 50], objetivo: 50 });
+export const EJ_CABE = Object.freeze({ ctx: 'caja', t: [300, 400, 500], objetivo: 450 });
 
 export const INTRO = {
   senala: {
@@ -213,5 +314,23 @@ export const INTRO = {
       ${figuraPlanteaHtml(EJ_PLANTEA, 'en')}
       <p>x is a leg (the 5 m ladder is the hypotenuse): ${cuenta(cuentaPlantea(EJ_PLANTEA, 'en').plantea)}.</p>
       <p>Here you only have to pick the set-up, without solving it.</p>`,
+  },
+  llega: {
+    es: `<h2>Cómo se hace</h2>
+      <p>Aquí el número no es la respuesta: hay que <strong>calcularlo con Pitágoras</strong> y después <strong>compararlo</strong>.</p>
+      <p>${enunciadoLlega(EJ_LLEGA, 'es')}</p>
+      ${figuraLlegaHtml(EJ_LLEGA, 'es')}
+      <p>La escalera es la hipotenusa: ${cuenta(cuentaLlega(EJ_LLEGA, 'es').plantea)}, así que llega a 4,8 m. <strong>No llega</strong>, aunque mida 5 m: inclinada, llega a menos altura.</p>
+      <p>${enunciadoLlega(EJ_CABE, 'es')}</p>
+      ${figuraLlegaHtml(EJ_CABE, 'es')}
+      <p>Tumbada, lo más largo que cabe es la <strong>diagonal</strong>: ${cuenta(cuentaLlega(EJ_CABE, 'es').plantea)}, así que mide 50 cm. <strong>Cabe y sobra sitio</strong>, aunque la varilla sea más larga que los lados.</p>`,
+    en: `<h2>How it works</h2>
+      <p>Here the number is not the answer: <strong>work it out with Pythagoras</strong> and then <strong>compare</strong> it.</p>
+      <p>${enunciadoLlega(EJ_LLEGA, 'en')}</p>
+      ${figuraLlegaHtml(EJ_LLEGA, 'en')}
+      <p>The ladder is the hypotenuse: ${cuenta(cuentaLlega(EJ_LLEGA, 'en').plantea)}, so it reaches 4.8 m. <strong>It does not reach</strong>, even though it is 5 m long: leaning, it reaches less height.</p>
+      <p>${enunciadoLlega(EJ_CABE, 'en')}</p>
+      ${figuraLlegaHtml(EJ_CABE, 'en')}
+      <p>Lying flat, the longest thing that fits is the <strong>diagonal</strong>: ${cuenta(cuentaLlega(EJ_CABE, 'en').plantea)}, so it is 50 cm. <strong>It fits with space to spare</strong>, even though the stick is longer than the sides.</p>`,
   },
 };

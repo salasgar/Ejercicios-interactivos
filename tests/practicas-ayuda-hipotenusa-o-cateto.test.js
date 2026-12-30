@@ -16,7 +16,7 @@ const textosDe = idioma => ({ idioma, t: T[idioma], tt: o => o[idioma], esc: x =
 const blanco = x => x.replace(/[\s  ]+/g, ' ').trim();
 const plano = html => blanco(html.replace(/<[^>]+>/g, ' '));
 const practica = await declaracionDe(CATALOGO.find(f => f.slug === 'hipotenusa-o-cateto'));
-const [ej1, ej2, ej3] = practica.ejercicios;
+const [ej1, ej2, ej3, ej4] = practica.ejercicios;
 const items = (def, semilla) => {
   const rng = crearRng(semilla);
   return Array.from({ length: N }, (_, i) => def.generar(rng, { aciertos: i % 10, fallos: 0, puntos: 0, vidas: 5, anterior: null, idioma: IDIOMAS[i % 2] }));
@@ -69,5 +69,24 @@ test('hipotenusa-o-cateto · ej. 3: la explicación hace toda la cuenta y acaba 
 });
 
 test('hipotenusa-o-cateto · todos los ejercicios explican y ninguno declara «sinAyuda»', () => {
-  for (const e of [ej1, ej2, ej3]) { assert.equal(typeof e.explicacion, 'function'); assert.equal(e.sinAyuda, undefined); }
+  for (const e of [ej1, ej2, ej3, ej4]) { assert.equal(typeof e.explicacion, 'function'); assert.equal(e.sinAyuda, undefined); }
+});
+
+test('hipotenusa-o-cateto · ej. 4: la explicación hace toda la cuenta, compara y acaba con la respuesta del botón', () => {
+  for (const idioma of IDIOMAS) for (const it of items(ej4, 34)) {
+    const html = ej4.explicacion(it, textosDe(idioma));
+    assert.match(html, /<svg/);
+    const p = plano(html);
+    sana(p, `ej4 ${idioma}`);
+    const c = X.cuentaLlega(it, idioma);
+    for (const parte of [c.plantea, c.cuadrados, c.valor, c.raiz]) assert.ok(p.includes(blanco(parte)), `${parte} en ${p}`);
+    const r = L.buenaLlega(it);
+    const boton = X.TX.llega[it.ctx][r][idioma];
+    assert.ok(p.endsWith(`${idioma === 'es' ? 'La respuesta es' : 'The answer is'}: ${boton.charAt(0).toLowerCase()}${boton.slice(1)}.`), p);
+    for (const e of L.RESULTADOS) if (e !== r) {
+      const f = X.feedbackLlega(it, e, L.errorLlega(it, e), idioma);
+      sana(f, `fb4 ${idioma}`);
+      assert.ok(plano(f).includes(X.TX.llega[it.ctx][e][idioma]), plano(f));
+    }
+  }
 });

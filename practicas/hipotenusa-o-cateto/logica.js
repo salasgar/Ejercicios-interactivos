@@ -2,12 +2,13 @@
 //   1. Señala la hipotenusa   un triángulo con sus lados rotulados con letras: cuál es la hipotenusa (o «no tiene»)  (U8-3C-01)
 //   2. ¿Se suma o se resta?   un triángulo rectángulo con una incógnita: ¿se suman o se restan los cuadrados?       (U8-3A-03)
 //   3. Elige el planteamiento una situación con su triángulo: cuál es la ecuación de Pitágoras que la resuelve      (U8-3A-03)
+//   4. ¿Llega? ¿Cabe?         una escalera y una ventana, o una caja y una varilla: sobra, justo o no               (U8-3A-02)
 // Solo ternas del acta; nunca se calcula una raíz que no sea exacta. Los datos, en décimas enteras (JSON plano);
 // las comprobaciones, con Fraccion. Las figuras salen de `geometria.js`.
 
 import {
   TERNAS, contexto, dentroDeCota, generarDatos, trianguloLados, trianguloRectangulo, planteamientoPitagoras,
-  ERRORES_TIPICOS, normalizarCaso, huella,
+  ERRORES_TIPICOS, normalizarCaso, huella, ternasDe, rectangulo,
 } from '../_comun/geometria.js';
 import { fraccion } from '../_comun/fracciones.js';
 import { cantidad } from '../_comun/proporcion.js';
@@ -254,4 +255,93 @@ export function figuraPlantea(it, idioma) {
   return trianguloRectangulo({
     a: deDec(it.d[L.h]), b: deDec(it.d[L.v]), c: deDec(it.d[hip]), incognita, unidad: ctx.unidad, idioma, alt, reflejo: it.reflejo, anchoMax: 300,
   });
+}
+
+// ─── Ejercicio 4: ¿llega?, ¿cabe? (tarea 293, idea D8.7) ───────────────────────
+
+/**
+ * Pitágoras para decidir: se calcula un lado y se compara con otra medida. Dos contextos:
+ *   escalera  la de `geometria.js` (lo alto, al menos 2,5 veces el pie): ¿llega a una ventana? Lo que se calcula es la altura.
+ *   caja      el fondo de una caja, de una terna del acta con lados enteros de 12 a 80 cm: ¿cabe una varilla tumbada?
+ *             Lo que se calcula es la diagonal.
+ * La otra medida es la de lo calculado (justo), un poco menos (sobra) o un poco más (no): de 0,1 a 0,5 m en la ventana, de
+ * 1 a 10 cm en la varilla. Un tercio de cada. Y siempre hace falta Pitágoras: la ventana nunca está más alta que lo que mide
+ * la escalera, y la varilla que cabe es siempre más larga que el lado largo del fondo (si no, se contesta sin calcular).
+ * Ítem: { ctx, t: [cateto, cateto, hipotenusa] en décimas (escalera: [pie, altura, largo] en m; caja: [lado corto, lado largo,
+ * diagonal] en cm), objetivo: la ventana o la varilla, en décimas }.
+ */
+export const CTX_LLEGA = Object.freeze(['escalera', 'caja']);
+export const UNIDAD_LLEGA = Object.freeze({ escalera: 'm', caja: 'cm' });
+export const RESULTADOS = Object.freeze(['sobra', 'justo', 'no']);
+/** Las escaleras son pocas (dos libres): van en el 40 % de los ítems, para que ninguno pase del 10 %. */
+export const PROPORCION_ESCALERA = 0.4;
+export const COTA_CAJA = Object.freeze({ lado: [12, 80] });
+/** Cuánto se separa la otra medida de lo calculado, en décimas: [mín, máx, paso]. */
+export const HOLGURA = Object.freeze({ escalera: [1, 5, 1], caja: [10, 100, 10] });
+/** La holgura más grande que hace falta calcular para contestar: la ventana, hasta lo que mide la escalera; la varilla que cabe, más larga que el lado largo. */
+export function holguraMax(ctx, t, resultado) {
+  const max = HOLGURA[ctx][1];
+  if (ctx === 'escalera' && resultado === 'no') return Math.min(max, t[2] - t[1]);
+  if (ctx === 'caja' && resultado === 'sobra') return Math.min(max, t[2] - t[1] - HOLGURA.caja[2]);
+  return max;
+}
+
+const ESCALERAS = Object.freeze(ternasDe(contexto('escalera')).map(([a, b, c]) => Object.freeze([dec(a), dec(b), dec(c)])));
+export const CAJAS = Object.freeze(TERNAS
+  .filter(([a, b]) => a.esEntera() && b.esEntera() && a.num >= COTA_CAJA.lado[0] && b.num <= COTA_CAJA.lado[1])
+  .map(([a, b, c]) => Object.freeze([dec(a), dec(b), dec(c)])));
+/** Las escaleras y cajas que no son casos del papel (lo que se sabe: el largo y el pie, o los dos lados del fondo). */
+export const escalerasLibres = () => ESCALERAS.filter(t => !esReservado(t, 'escalera', 1));
+export const cajasLibres = () => CAJAS.filter(t => !esReservado(t, 'caja', 2));
+
+/** Lo que se calcula: la altura a la que llega la escalera o la diagonal del fondo (en décimas). */
+export const alcanceLlega = it => (it.ctx === 'escalera' ? it.t[1] : it.t[2]);
+const veredicto = (alcance2, objetivo) => (objetivo * objetivo < alcance2 ? 'sobra' : objetivo * objetivo === alcance2 ? 'justo' : 'no');
+export const buenaLlega = it => veredicto(alcanceLlega(it) ** 2, it.objetivo);
+
+export function generarLlega(rng) {
+  const ctx = rng.azar() < PROPORCION_ESCALERA ? 'escalera' : 'caja';
+  const resultado = rng.elegir(RESULTADOS);
+  const t = rng.elegir(ctx === 'escalera' ? escalerasLibres() : cajasLibres());
+  if (!t) throw new Error(`hipotenusa-o-cateto: sin ${ctx} libre`);
+  const [min, , paso] = HOLGURA[ctx];
+  const d = paso * rng.entero(min / paso, Math.floor(holguraMax(ctx, t, resultado) / paso));
+  const alcance = ctx === 'escalera' ? t[1] : t[2];
+  return { ctx, t: [...t], objetivo: resultado === 'justo' ? alcance : resultado === 'sobra' ? alcance - d : alcance + d };
+}
+export const claveLlega = it => `${it.ctx}:${it.t.join('-')}:${it.objetivo}`;
+
+/**
+ * Las cuentas equivocadas con nombre, como cuadrados (en décimas²) para comparar con la otra medida sin raíces. El error de
+ * una respuesta es el de la primera cuenta que la da; si ninguna, `elegida-por-buena`.
+ */
+export const CUENTAS_MAL = Object.freeze({
+  escalera: [
+    ['comparar-con-la-escalera', ([, , c]) => c * c],
+    ['sumar-los-cuadrados', ([a, , c]) => c * c + a * a],
+    ['restar-sin-cuadrados', ([a, , c]) => (c - a) ** 2],
+  ],
+  caja: [
+    ['comparar-con-el-lado-largo', ([, b]) => b * b],
+    ['sumar-los-lados', ([a, b]) => (a + b) ** 2],
+  ],
+});
+export function errorLlega(it, elegida) {
+  const buena = buenaLlega(it);
+  if (elegida === buena) return null;
+  const m = CUENTAS_MAL[it.ctx].find(([, f]) => veredicto(f(it.t), it.objetivo) === elegida);
+  return m ? m[0] : `${elegida}-por-${buena}`;
+}
+
+/** La figura de la explicación: el triángulo de la escalera, con la altura como x, o el fondo con su diagonal. */
+export function figuraLlega(it, idioma) {
+  const [a, b, c] = it.t.map(deDec);
+  if (it.ctx === 'escalera') {
+    const alt = {
+      es: 'Triángulo rectángulo: la escalera, la pared y el suelo, con la altura de la pared marcada con una x.',
+      en: 'A right-angled triangle: the ladder, the wall and the ground, with the height on the wall marked x.',
+    };
+    return trianguloRectangulo({ a, b, c, incognita: 'b', unidad: 'm', idioma, alt, anchoMax: 260 });
+  }
+  return rectangulo({ base: b, altura: a, diagonal: true, rotulos: { base: true, altura: true }, unidad: 'cm', idioma, anchoMax: 300 });
 }

@@ -2,6 +2,7 @@
 //   1. Señala la hipotenusa     un triángulo con letras: cuál es la hipotenusa, o «no tiene»
 //   2. ¿Se suma o se resta?     un triángulo rectángulo con una x: se suman o se restan los cuadrados
 //   3. Elige el planteamiento   una situación con su triángulo: la ecuación de Pitágoras que la resuelve
+//   4. ¿Llega? ¿Cabe?           una escalera y una ventana, o una caja y una varilla (U8-3A-02; tarea 293)
 // La lógica está en `logica.js`; las frases y las explicaciones, en `textos.js`.
 
 import { arrancar } from '../_comun/base.js';
@@ -10,11 +11,13 @@ import {
   NINGUNO, generarSenala, claveSenala, buenaSenala, opcionesSenala, errorSenala,
   OPERACIONES, generarSuma, claveSuma, buenaSuma, errorSuma,
   generarPlantea, clavePlantea, opcionesPlantea,
+  RESULTADOS, generarLlega, claveLlega, buenaLlega, errorLlega,
 } from './logica.js';
 import {
   TX, INTRO, figuraSenalaHtml, explicaSenala, feedbackSenala,
   enunciadoSuma, figuraSumaHtml, explicaSuma, feedbackSuma,
   enunciadoPlantea, figuraPlanteaHtml, explicaPlantea, feedbackPlantea,
+  enunciadoLlega, explicaLlega, feedbackLlega,
 } from './textos.js';
 
 const parrafo = html => `<p class="instruccion instruccion--enunciado">${html}</p>`;
@@ -82,6 +85,25 @@ function montarPlantea(contenedor, it, api) {
   });
 }
 
+// ─── Ejercicio 4 ───────────────────────────────────────────────────────────────
+
+const enunciadoLlegaHtml = (it, { idioma }) => parrafo(enunciadoLlega(it, idioma));
+
+function montarLlega(contenedor, it, api) {
+  contenedor.innerHTML = enunciadoLlegaHtml(it, api);
+  const botones = elecciones(contenedor, {
+    opciones: RESULTADOS.map(r => ({ valor: r, html: api.tt(TX.llega[it.ctx][r]) })),
+    alElegir(r) {
+      if (api.respondido()) return;
+      const buena = buenaLlega(it);
+      botones.marcar([buena], r);
+      if (r === buena) return api.responder({ acierto: true, espera: 'boton', html: ({ idioma }) => explicaLlega(it, idioma) });
+      const error = errorLlega(it, r);
+      api.responder({ acierto: false, espera: 'boton', error, respuesta: TX.llega[it.ctx][r].es, html: ({ idioma }) => feedbackLlega(it, r, error, idioma) });
+    },
+  });
+}
+
 arrancar({
   slug: 'hipotenusa-o-cateto',
   ejercicios: [
@@ -102,6 +124,12 @@ arrancar({
       generar: generarPlantea, clave: clavePlantea,
       montar: montarPlantea, enunciado: enunciadoPlanteaHtml,
       explicacion: (it, { idioma }) => `${figuraPlanteaHtml(it, idioma)}${explicaPlantea(it, idioma)}`,
+    },
+    {
+      nombre: TX.llega.nombre, detalle: TX.llega.detalle, introduccion: INTRO.llega,
+      generar: generarLlega, clave: claveLlega,
+      montar: montarLlega, enunciado: enunciadoLlegaHtml,
+      explicacion: (it, { idioma }) => explicaLlega(it, idioma),
     },
   ],
 });

@@ -228,10 +228,10 @@ Una fila por práctica, en el orden de los paquetes de la portada. Los ejercicio
 | 104 | `angulo-que-falta` | 4: dos rectas que se cortan, en el triángulo, en línea recta, entre paralelas | 1 | **publicada** el 30-12 por la 295 (reserva completada: exámenes 2 y 6, cuestionarios, hoja 3 y finales A) |
 | 105 | `unidades-superficie` | 4: ¿por cuánto se multiplica?, cambia de unidad (m², dm², cm²), la hectárea, ¿cuál es mayor? | 2 | **publicada** el 30-12 por la 295 (reserva completada: examen 3, cuestionario 2 y las cadenas enteras de los finales A) |
 | 106 | `perimetro-o-area` | 3: ¿qué te piden?, elige la respuesta, calcula lo que piden (el perímetro o el área, uno por ítem) | 2 | **publicada** el 30-12 por la 295 (reserva completada: exámenes 3, 5 y 6, cuestionarios y hojas 2, 5 y 6; el contexto se sortea una vez, para que la pista no pase del 10 %) |
-| 107 | `hipotenusa-o-cateto` | 3: señala la hipotenusa, ¿se suma o se resta?, elige el planteamiento | 3 | reabierta por la 273 (reserva de Pitágoras; una mayúscula tras los dos puntos); cerrada otra vez el 21-12 (reserva por la opción A de Juan Luis), falta revisarla y publicarla |
+| 107 | `hipotenusa-o-cateto` | 4: señala la hipotenusa, ¿se suma o se resta?, elige el planteamiento, ¿llega? ¿cabe? (el 4, de la tarea 293) | 3 | reabierta por la 273 (reserva de Pitágoras; una mayúscula tras los dos puntos); cerrada otra vez el 21-12 (reserva por la opción A de Juan Luis); el 30-12, la 293 le añade el ejercicio 4; falta revisarla y publicarla (296) |
 | 108 | `pitagoras-figura` | 4: la hipotenusa, un cateto, la diagonal del rectángulo, mezclados | 3 | reabierta por la 273 (reserva de Pitágoras; «10,000» en inglés; «tablero» fuera de la cota del acta); cerrada otra vez el 16-12 (reserva por la opción A de Juan Luis), falta revisarla y publicarla |
 | 109 | `nombra-poligono` | 3: ¿cómo se llama?, ¿cuántos lados tiene?, elige el polígono (de 3 a 10 lados; regulares, irregulares y cóncavos) | 4 | reabierta por la 274 («a octagon» en inglés; feedback del ej. 1 sin artículo); sin reserva (cotejo: 0 por la forma); cerrada otra vez el 16-12, falta revisarla y publicarla |
-| 110 | `nombre-mas-preciso` | 4: por sus marcas, por sus propiedades, ¿verdadero o falso?, ¿qué nombres le valen? | 4 | reabierta por la 274 (feedback falso del romboide; formas del papel, con la reserva calculada; ejemplo de la introducción; «Paralelogramo» partido a 375 px); cerrada otra vez el 16-12, falta revisarla y publicarla |
+| 110 | `nombre-mas-preciso` | 5: por sus marcas, por sus propiedades, ¿verdadero o falso?, ¿qué nombres le valen?, ¿se puede construir? (el 5, de la tarea 293) | 4 | reabierta por la 274 (feedback falso del romboide; formas del papel, con la reserva calculada; ejemplo de la introducción; «Paralelogramo» partido a 375 px); cerrada otra vez el 16-12; el 30-12, la 293 le añade el ejercicio 5; falta revisarla y publicarla (296) |
 | 111 | `elementos-circunferencia` | 3: ¿qué es lo resaltado?, ¿circunferencia o círculo?, elige en la figura | 5 | reabierta por la 275 (el arco del ej. 3 se elige por el botón; casos del examen 5, con la reserva calculada; radio y diámetro por encima del 10 %; dos palabras partidas a 375 px; «round square»); cerrada otra vez el 21-12, falta revisarla y publicarla |
 | 112 | `que-movimiento` | 3: ¿qué movimiento es?, elige la imagen, descríbelo | 5 | reabierta por la 275 (giros fuera de un vértice; medidas falsas y «·» en el ej. 2; «un cuadro» falso; casos del final B, con la reserva calculada; campos del 3a sin rótulo); cerrada otra vez el 21-12, falta revisarla y publicarla |
 | 113 | `cuenta-ejes` | 3: ¿cuántos ejes tiene?, ¿es un eje de simetría?, ¿cuáles tienen eje? (cuadriláteros, triángulos, regulares, el círculo y letras de palo) | 6 | reabierta por la 276 (casos de la hoja 6 y del examen 6, con la reserva calculada y probada; el ejemplo de la introducción es un caso del examen 6) |
@@ -244,7 +244,7 @@ Una fila por destreza de `inventario-unidad8.tsv` (88; **aprobado por Juan Luis 
 firma F0 del 2026-12-07**, acta `inventario-unidad8-revision.md`), con las prácticas que la trabajan según la ficha de
 cada tarea (258-270). «—» quiere decir que ninguna práctica la trabaja de forma expresa.
 `practicas/_comun/registro.js` (`DESTREZAS`) tiene que coincidir con esta tabla: lo comprueba
-`tests/practicas-registro.test.js`. De las 41 nucleares, 19 tienen práctica; las otras 22 son del papel por el punto r
+`tests/practicas-registro.test.js`. De las 41 nucleares, 20 tienen práctica (U8-3A-02 desde la tarea 293); las otras 21 son del papel por el punto r
 del acta (abajo).
 
 | Destreza | Sem. | Nuclear | Qué es | Prácticas |
@@ -294,7 +294,7 @@ del acta (abajo).
 | U8-3C-09 | 3 | no | Hallar la altura de un triángulo con dos lados iguales con el teorema de Pitágoras | — |
 | U8-3C-10 | 3 | no | Usar el teorema de Pitágoras en un trapecio rectángulo (lado oblicuo o altura) | — |
 | U8-3A-01 | 3 | sí | Hallar el área y el perímetro de una figura usando antes el teorema de Pitágoras | — |
-| U8-3A-02 | 3 | sí | Resolver problemas del teorema de Pitágoras con contexto (escaleras, rampas, distancias en línea re… | — |
+| U8-3A-02 | 3 | sí | Resolver problemas del teorema de Pitágoras con contexto (escaleras, rampas, distancias en línea re… | `hipotenusa-o-cateto` |
 | U8-3A-03 | 3 | no | Elegir si en un problema se busca la hipotenusa o un cateto antes de calcular | `hipotenusa-o-cateto` |
 | U8-3A-04 | 3 | sí | Hallar el área y el perímetro de una figura en cuadrícula con un lado oblicuo | — |
 | U8-3B-01 | 3 | no | Usar en inglés el vocabulario del teorema de Pitágoras y leer la fórmula | `leelo8` |
@@ -306,7 +306,7 @@ del acta (abajo).
 | U8-4C-06 | 4 | sí | Clasificar triángulos por sus lados: equilátero, isósceles y escaleno | — |
 | U8-4C-07 | 4 | sí | Clasificar triángulos por sus ángulos: acutángulo, rectángulo y obtusángulo | — |
 | U8-4C-08 | 4 | no | Decidir qué combinaciones de las dos clasificaciones de triángulos pueden existir | — |
-| U8-4C-09 | 4 | no | Comprobar si existe un triángulo con tres lados dados (desigualdad triangular) | — |
+| U8-4C-09 | 4 | no | Comprobar si existe un triángulo con tres lados dados (desigualdad triangular) | `nombre-mas-preciso` |
 | U8-4C-11 | 4 | sí | Clasificar cuadriláteros por sus lados paralelos: paralelogramos, trapecios y trapezoides | — |
 | U8-4C-12 | 4 | sí | Distinguir los paralelogramos (cuadrado, rectángulo, rombo, romboide) y dar el nombre más preciso | `nombre-mas-preciso` |
 | U8-4C-13 | 4 | no | Conocer las propiedades de las diagonales de los paralelogramos | — |
@@ -352,6 +352,12 @@ Las fichas 258-270 citan sus destrezas por id; estas son las que la tabla les as
 - `angulo-que-falta`: **U8-1C-13** (las paralelas) en el ejercicio 4 es propuesta de la coordinadora (el acta no lo
   decidió); si Juan Luis lo quita, sale de la fila.
 - `que-movimiento`: **U8-5C-12** (describir el movimiento) en el ejercicio 3, también propuesta.
+- Tarea 293 (30-12, ideas D8.7 y D8.9 de `comun/IDEAS-DE-LA-WEB.md`, con el sí de Juan Luis del 26-12): **U8-3A-02**
+  (problemas de Pitágoras con contexto) en `hipotenusa-o-cateto` 4, «¿Llega? ¿Cabe?» (una escalera y una ventana, o una
+  caja y una varilla: se calcula con Pitágoras y se decide si sobra, si es justo o si no llega o no cabe), y **U8-4C-09**
+  (desigualdad triangular) en `nombre-mas-preciso` 5, «¿Se puede construir?» (tres tiras de 2 a 15 cm: triángulo, plano o
+  no se cierra). U8-4C-06 (por sus lados) no se añade: con «sí», la explicación dice si es equilátero, isósceles o escaleno,
+  pero no se pregunta (regla 10, una sola pregunta por respuesta). Cotas y errores, en `salidas/293-ejercicios-nuevos-u8/`.
 
 ### Destrezas de la unidad 8 sin práctica
 
@@ -366,9 +372,8 @@ eligió por su nombre las once prácticas, y estas no están entre ellas):
 - **U8-2C-08**, **U8-2C-10**, **U8-2C-11** (áreas del rombo, del trapecio y del círculo, con su fórmula), **U8-2C-12**
   (figuras compuestas), **U8-2C-13** (área y perímetro en cuadrícula) y **U8-2A-01** (problemas de áreas con precio):
   papel (compuestas y cuadrícula grande, punto r). `geometria.js` ya trae `rombo`, `area` y los contextos con precio.
-- **U8-3A-01** (área y perímetro con Pitágoras antes), **U8-3A-02** (problemas de Pitágoras con contexto) y
-  **U8-3A-04** (cuadrícula con un lado oblicuo): varios pasos, papel. **U8-3A-02** cabría en `hipotenusa-o-cateto` 3
-  (que ya usa los contextos de Pitágoras), como ítem que además se calcula.
+- **U8-3A-01** (área y perímetro con Pitágoras antes) y **U8-3A-04** (cuadrícula con un lado oblicuo): varios pasos, papel.
+  (**U8-3A-02** tiene práctica desde la tarea 293: `hipotenusa-o-cateto` 4.)
 - **U8-4C-03** (cóncavos y convexos, regulares e irregulares): `nombra-poligono` dibuja los tres tipos; cabría como
   pregunta en su ejercicio 1.
 - **U8-4C-06** y **U8-4C-07** (clasificar triángulos por lados y por ángulos) y **U8-4C-11** (paralelogramos,
@@ -380,7 +385,7 @@ eligió por su nombre las once prácticas, y estas no están entre ellas):
 
 **No nucleares sin práctica**: U8-1C-01, U8-1C-02, U8-1C-03, U8-1C-05, U8-1C-12, U8-1A-03, U8-2C-01, U8-2C-04, U8-2C-06,
 U8-2C-09, U8-2A-02, U8-3C-03, U8-3C-04, U8-3C-05, U8-3C-08, U8-3C-09, U8-3C-10, U8-4C-02, U8-4C-04, U8-4C-05, U8-4C-08,
-U8-4C-09, U8-4C-13, U8-4A-02, U8-5C-03, U8-5C-07, U8-5C-08, U8-5C-10, U8-5A-01, U8-6C-02, U8-6C-05, U8-6C-06, U8-6C-07 y
+U8-4C-13, U8-4A-02, U8-5C-03, U8-5C-07, U8-5C-08, U8-5C-10, U8-5A-01, U8-6C-02, U8-6C-05, U8-6C-06, U8-6C-07 y
 U8-6A-01. Las que cabrían sin cambiar el número de ejercicios: **U8-2A-02** (superficies grandes en hectáreas) en
 `unidades-superficie` 3, con los contextos `finca-ha` y `parque-m2`; **U8-3C-03** (Pitágoras con decimales de una terna)
 ya sale en `pitagoras-figura` 4 (las ternas por 0,1 y 0,5); **U8-5C-02** (radio y diámetro) en

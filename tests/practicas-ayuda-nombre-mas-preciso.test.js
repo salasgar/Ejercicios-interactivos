@@ -16,7 +16,7 @@ const textosDe = idioma => ({ idioma, t: T[idioma], tt: o => o[idioma], esc: x =
 const blanco = x => x.replace(/[\s  ]+/g, ' ').trim();
 const plano = html => blanco(html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' '));
 const practica = await declaracionDe(CATALOGO.find(f => f.slug === 'nombre-mas-preciso'));
-const [ej1, ej2, ej3, ej4] = practica.ejercicios;
+const [ej1, ej2, ej3, ej4, ej5] = practica.ejercicios;
 const items = (def, semilla) => {
   const rng = crearRng(semilla);
   return Array.from({ length: N }, (_, i) => def.generar(rng, { aciertos: i % 10, fallos: 0, puntos: 0, vidas: 5, anterior: null, idioma: IDIOMAS[i % 2] }));
@@ -63,5 +63,24 @@ test('nombre-mas-preciso · ej. 4: la explicación lista los cuatro nombres y ac
     assert.equal((html.match(/<li>/g) ?? []).length, 4);
     sana(X.feedbackSeleccion(it, ['paralelogramo'], idioma), `fb4 ${idioma}`);
     sana(X.feedbackSeleccion(it, [...L.CASILLAS], idioma), `fb4b ${idioma}`);
+  }
+});
+
+test('nombre-mas-preciso · ej. 5: la explicación hace la suma de los dos cortos y acaba con la respuesta; los fallos nombran lo elegido', () => {
+  const RESP = { es: { si: 'sí, sale un triángulo', plano: 'no, se queda plano', 'no-cierra': 'no, no se cierra' }, en: { si: 'yes, it makes a triangle', plano: 'no, it lies flat', 'no-cierra': 'no, the ends do not meet' } };
+  for (const idioma of IDIOMAS) for (const it of items(ej5, 24).slice(0, 400)) {
+    const html = ej5.explicacion(it, textosDe(idioma));
+    sana(html, `ej5 ${idioma}`);
+    const [a, b, c] = [...it.l].sort((x, y) => x - y);
+    assert.ok(plano(html).includes(`${a} + ${b} = ${a + b}`), plano(html));
+    assert.equal(plano(html).match(fin(idioma))[1], RESP[idioma][L.buenaTrio(it)]);
+    if (L.buenaTrio(it) === 'si') assert.match(plano(html), idioma === 'es' ? /equilátero|isósceles|escaleno/ : /equilateral|isosceles|scalene/);
+    for (const e of L.CASOS_TRIO) if (e !== L.buenaTrio(it)) {
+      const f = X.feedbackTrio(it, e, L.errorTrio(it, e), idioma);
+      sana(f, `fb5 ${idioma}`);
+      assert.ok(plano(f).includes(X.TX.trio[e][idioma]), plano(f));
+      assert.match(plano(f), fin(idioma));
+    }
+    assert.equal(c, Math.max(...it.l));
   }
 });

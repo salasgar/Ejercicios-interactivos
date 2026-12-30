@@ -3,12 +3,13 @@
 //   2. Por sus propiedades    una descripción completa (lados y ángulos) y las mismas cuatro casillas
 //   3. ¿Verdadero o falso?    frases de inclusión de un banco, con la definición inclusiva
 //   4. ¿Qué nombres le valen? una figura y cuatro casillas para marcar todas las que valgan
+//   5. ¿Se puede construir?   tres tiras de 2 a 15 cm: triángulo, plano o no se cierra (U8-4C-09; tarea 293, idea D8.9)
 // Definición inclusiva (acta, punto l): el cuadrado es rectángulo y rombo, y los cuatro son paralelogramos. Por eso
 // toda pregunta de elegir un nombre pide «el nombre más preciso». Se clasifica por las marcas, nunca por la posición.
 // Los ítems son JSON plano; la figura la dibuja `geometria.js` desde `{ clase, m, giro, reflejo }`.
 
-import { verticesDe, huellaCaso, nombresQueValen, ERRORES_TIPICOS } from '../_comun/geometria.js';
-import { CASOS_HOJA, HUELLAS_EXAMEN } from './reserva.js';
+import { verticesDe, huellaCaso, nombresQueValen, claseTrianguloPorLados, ERRORES_TIPICOS } from '../_comun/geometria.js';
+import { CASOS_HOJA, HUELLAS_EXAMEN, TRIOS_HOJA, HUELLAS_TRIOS_EXAMEN } from './reserva.js';
 
 export const CLASES = Object.freeze(['cuadrado', 'rectangulo', 'rombo', 'romboide']);
 export const CASILLAS = Object.freeze(['paralelogramo', 'rectangulo', 'rombo', 'cuadrado']);
@@ -174,4 +175,54 @@ export function errorSeleccion(clase, marcados) {
     if (e && mismoConjunto(marcados, e)) return id;
   }
   return 'nombre-de-menos';
+}
+
+// ─── Ejercicio 5: ¿Se puede construir? (tarea 293, idea D8.9) ──────────────────
+
+/** Las tiras miden de 2 a 15 cm, en centímetros enteros (560 tríos: 357 triángulos, 42 planos y 161 que no se cierran). */
+export const LADO_MIN = 2, LADO_MAX = 15;
+/** Las tres respuestas, en el orden de los botones. Cada una sale un tercio de las veces (al azar, las planas serían 1 de 13). */
+export const CASOS_TRIO = Object.freeze(['si', 'plano', 'no-cierra']);
+const ordenados = l => [...l].sort((x, y) => x - y);
+/** Lo que pasa con tres tiras: el lado mayor frente a la suma de los otros dos. */
+export function casoTrio(l) {
+  const [a, b, c] = ordenados(l);
+  return a + b > c ? 'si' : a + b === c ? 'plano' : 'no-cierra';
+}
+export const claseTrio = l => claseTrianguloPorLados(...l);
+
+/** Los tríos del papel no salen: la hoja 4 en claro; el examen y el cuestionario de la semana 4, por huella. */
+export const huellaTrio = l => huellaCaso('lados', ordenados(l));
+export const trioReservado = l => {
+  const k = ordenados(l).join('-');
+  return TRIOS_HOJA.some(t => ordenados(t).join('-') === k) || HUELLAS_TRIOS_EXAMEN.has(huellaTrio(l));
+};
+
+/** Todos los tríos (a ≤ b ≤ c) de cada caso. */
+export const TRIOS = Object.freeze((() => {
+  const out = Object.fromEntries(CASOS_TRIO.map(k => [k, []]));
+  for (let a = LADO_MIN; a <= LADO_MAX; a++) for (let b = a; b <= LADO_MAX; b++) for (let c = b; c <= LADO_MAX; c++) out[casoTrio([a, b, c])].push(Object.freeze([a, b, c]));
+  return out;
+})());
+
+/** Ítem: { l: [x, y, z] }, las tres longitudes en cm en el orden en que se leen (el lado mayor no va siempre al final). */
+export function generarTrio(rng) {
+  const caso = rng.elegir(CASOS_TRIO);
+  for (let i = 0; i < 500; i++) {
+    const t = rng.elegir(TRIOS[caso]);
+    if (!trioReservado(t)) return { l: rng.barajar([...t]) };
+  }
+  throw new Error('nombre-mas-preciso: sin tríos libres');
+}
+export const claveTrio = it => ordenados(it.l).join('-');
+export const buenaTrio = it => casoTrio(it.l);
+/**
+ * El nombre del error. Decir «sí» cuando no se cierra es comprobar con el lado largo («6 + 11 > 4, así que sí»: el
+ * largo más otro siempre pasa del tercero); con las planas, creer que la suma igual ya basta. Lo demás, `elegido-por-bueno`.
+ */
+export function errorTrio(it, elegido) {
+  const buena = buenaTrio(it);
+  if (elegido === buena) return null;
+  if (elegido === 'si') return buena === 'plano' ? 'igual-cuenta-como-triangulo' : 'comprobar-con-el-largo';
+  return `${elegido}-por-${buena}`;
 }
