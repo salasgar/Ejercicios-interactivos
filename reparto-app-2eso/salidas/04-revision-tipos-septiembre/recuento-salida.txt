@@ -1,0 +1,115 @@
+
+=== potencias (curso 1; subtipos 0; items sin items) — 57 ms
+  ejercicios 3000/3000; enunciados distintos 346; claves de pregunta 2
+  errores en tabla 21; nunca mostrados: —
+  poco frecuentes (<15 en 3000): —
+  opciones con feedback genérico: 870; ejercicios con alguna: 807 (27 %); por forma: calcula=807/2016
+  textos de opción repetidos en una pregunta: —
+  opciones con el MISMO VALOR (fracciones/decimales/enteros): 46
+     una_sola_potencia: 2^{6} | 2^{16} | 2^{8} | 4^{4}
+     una_sola_potencia: 2^{5} | 2^{9} | 4^{3} | 2^{6}
+     una_sola_potencia: 2^{9} | 4^{3} | 2^{5} | 2^{6}
+     una_sola_potencia: 8^{16} | 64^{16} | 64^{8} | 8^{8}
+     una_sola_potencia: 9^{8} | 81^{8} | 81^{16} | 9^{16}
+  opciones con el MISMO CONJUNTO de soluciones: 0
+  rango de números que aparecen en las opciones: -729 … 9765625
+
+=== operaciones_racionales (curso 2; subtipos 0; items sin items) — 55 ms
+  ejercicios 3000/3000; enunciados distintos 1162; claves de pregunta 3
+  errores en tabla 9; nunca mostrados: —
+  poco frecuentes (<15 en 3000): —
+  opciones con feedback genérico: 1167; ejercicios con alguna: 1167 (39 %); por forma: a_fraccion=555/1007, calcula=612/994
+  textos de opción repetidos en una pregunta: —
+  opciones con el MISMO VALOR (fracciones/decimales/enteros): 0
+  opciones con el MISMO CONJUNTO de soluciones: 0
+  rango de números que aparecen en las opciones: -4.78 … 1000
+
+=== proporcionalidad (curso 1; subtipos 7; items 8) — 60 ms
+  ejercicios 3000/3000; enunciados distintos 2382; claves de pregunta 20
+  errores en tabla 20; nunca mostrados: —
+  poco frecuentes (<15 en 3000): —
+  opciones con feedback genérico: 0; ejercicios con alguna: 0 (0 %); por forma: —
+  textos de opción repetidos en una pregunta: —
+  opciones con el MISMO VALOR (fracciones/decimales/enteros): 0
+  opciones con el MISMO CONJUNTO de soluciones: 0
+  rango de números que aparecen en las opciones: 0.1 … 25000000
+
+=== porcentajes (curso 1; subtipos 11; items 12) — 76 ms
+  ejercicios 3000/3000; enunciados distintos 2697; claves de pregunta 34
+  errores en tabla 28; nunca mostrados: —
+  poco frecuentes (<15 en 3000): calcula_el_porcentaje_de_la_parte=6
+  opciones con feedback genérico: 0; ejercicios con alguna: 0 (0 %); por forma: —
+  textos de opción repetidos en una pregunta: —
+  opciones con el MISMO VALOR (fracciones/decimales/enteros): 0
+  opciones con el MISMO CONJUNTO de soluciones: 0
+  rango de números que aparecen en las opciones: 0.01 … 460600
+
+=== ecuaciones_primer_grado (curso 1; subtipos 10; items 10) — 88 ms
+  ejercicios 3000/3000; enunciados distintos 2667; claves de pregunta 1
+  errores en tabla 18; nunca mostrados: —
+  poco frecuentes (<15 en 3000): olvida_dividir_al_final=2
+  opciones con feedback genérico: 0; ejercicios con alguna: 0 (0 %); por forma: —
+  textos de opción repetidos en una pregunta: —
+  opciones con el MISMO VALOR (fracciones/decimales/enteros): 0
+  opciones con el MISMO CONJUNTO de soluciones: 0
+  rango de números que aparecen en las opciones: -1680 … 4104
+
+=== polinomios (curso 2; subtipos 0; items sin items) — 79 ms
+  ejercicios 3000/3000; enunciados distintos 2908; claves de pregunta 4
+  errores en tabla 7; nunca mostrados: —
+  poco frecuentes (<15 en 3000): —
+  opciones con feedback genérico: 1394; ejercicios con alguna: 1274 (42 %); por forma: suma=732/732, resta=542/542
+  textos de opción repetidos en una pregunta: —
+  opciones con el MISMO VALOR (fracciones/decimales/enteros): 0
+  opciones con el MISMO CONJUNTO de soluciones: 0
+  rango de números que aparecen en las opciones: -167 … 177
+
+=== ecuaciones_segundo_grado (curso 2; subtipos 0; items sin items) — 56 ms
+  ejercicios 3000/3000; enunciados distintos 274; claves de pregunta 1
+  errores en tabla 9; nunca mostrados: —
+  poco frecuentes (<15 en 3000): —
+  opciones con feedback genérico: 0; ejercicios con alguna: 0 (0 %); por forma: —
+  textos de opción repetidos en una pregunta: —
+  opciones con el MISMO VALOR (fracciones/decimales/enteros): 0
+  opciones con el MISMO CONJUNTO de soluciones: 11
+     resuelve: 1, -2 | -2, 1 | 1 | -1, 2
+     resuelve: -2, 1 | -1, 2 | 1 | 1, -2
+     resuelve: -2, 1 | 1 | -1, 2 | 1, -2
+     resuelve: 1 | -2, 1 | 1, -2 | -1, 2
+     resuelve: 1, -2 | -2, 1 | -1, 2 | 1
+     resuelve: -1, 2 | 1, -2 | -2, 1 | 1
+     resuelve: 1, -2 | -1, 2 | -2, 1 | 1
+     resuelve: 1 | -2, 1 | -1, 2 | 1, -2
+  rango de números que aparecen en las opciones: -72 … 81
+
+=== sistemas_ecuaciones (curso 2; subtipos 0; items sin items) — 47 ms
+  ejercicios 3000/3000; enunciados distintos 2970; claves de pregunta 1
+  errores en tabla 3; nunca mostrados: —
+  poco frecuentes (<15 en 3000): —
+  opciones con feedback genérico: 0; ejercicios con alguna: 0 (0 %); por forma: —
+  textos de opción repetidos en una pregunta: —
+  opciones con el MISMO VALOR (fracciones/decimales/enteros): 0
+  opciones con el MISMO CONJUNTO de soluciones: 0
+  rango de números que aparecen en las opciones: -8 … 8
+
+=== estadistica (curso 2; subtipos 0; items sin items) — 45 ms
+  ejercicios 3000/3000; enunciados distintos 1678; claves de pregunta 18
+  errores en tabla 17; nunca mostrados: —
+  poco frecuentes (<15 en 3000): —
+  opciones con feedback genérico: 0; ejercicios con alguna: 0 (0 %); por forma: —
+  textos de opción repetidos en una pregunta: —
+  opciones con el MISMO VALOR (fracciones/decimales/enteros): 2
+     frecuencia_relativa: \frac{25}{5} | \frac{20}{25} | 5 | \frac{5}{25}
+     frecuencia_relativa: 5 | \frac{20}{25} | \frac{5}{25} | \frac{25}{5}
+  opciones con el MISMO CONJUNTO de soluciones: 0
+  rango de números que aparecen en las opciones: -39 … 72
+
+=== teorema_pitagoras (curso 1; subtipos 10; items 5) — 54 ms
+  ejercicios 3000/3000; enunciados distintos 158; claves de pregunta 12
+  errores en tabla 5; nunca mostrados: —
+  poco frecuentes (<15 en 3000): —
+  opciones con feedback genérico: 0; ejercicios con alguna: 0 (0 %); por forma: —
+  textos de opción repetidos en una pregunta: —
+  opciones con el MISMO VALOR (fracciones/decimales/enteros): 0
+  opciones con el MISMO CONJUNTO de soluciones: 0
+  rango de números que aparecen en las opciones: 0 … 9216
