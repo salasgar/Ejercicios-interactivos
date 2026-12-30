@@ -89,6 +89,16 @@ test('restar de 90° o de 360° cuando x mide lo mismo que el dato: el feedback 
   }
 });
 
+test('reserva (tarea 295, 30-12): con todo el papel de la U8 y nada de ella sale', async () => {
+  const { HUELLAS_EXAMEN, CASOS_HOJA } = await import('../practicas/angulo-que-falta/reserva.js');
+  const { huellaDe } = await import('../practicas/angulo-que-falta/logica.js');
+  assert.equal(CASOS_HOJA.size, 16);
+  assert.equal(HUELLAS_EXAMEN.size, 67);
+  for (const [tipo, semilla] of [['cruce', 81], ['triangulo', 82], ['llano', 83], ['paralelas', 84]]) {
+    for (const it of lote(tipo, semilla)) assert.ok(!HUELLAS_EXAMEN.has(huellaDe(it)) && !CASOS_HOJA.has(huellaDe(it)), tipo);
+  }
+});
+
 test('«otro-valor» en inglés: «where x and the given angle are» (revisión de la app, 23-12)', () => {
   const it = lote('cruce', 53)[0];
   const t = plano(feedback(it, 'otro-valor', 2, 'en'));
