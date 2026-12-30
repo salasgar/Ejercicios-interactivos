@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-30T09:22:06Z al montar el reparto (s-20261230T092206-26265b87; `hechos/` vacío)
+Regenerado: 2026-12-30T14:25:05Z por s-20261230T142423-48d8674b (P2E T01, al reclamar la 01)
 
 ## Antes de hacer nada
 
@@ -41,7 +41,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 
 | N.º | Tarea | Precondición | Duración | Banda | Encadenable con | Estado |
 |---|---|---|---|---|---|---|
-| 01 | Inventario de destrezas de 2.º, por tema, con requisitos y test | ninguna | 90 min | ALTO | — | PENDIENTE |
+| 01 | Inventario de destrezas de 2.º, por tema, con requisitos y test | ninguna | 90 min | ALTO | — | EN CURSO (s-20261230T142423-48d8674b, caduca 17:24Z) |
 | 02 | Diseño técnico: el curso en la app y los pendientes de 1.º | ninguna | 60 min | ALTO | — | PENDIENTE |
 | 03 | Implementar el curso y los pendientes de 1.º | 02 LISTA | 120 min | ALTO | — | BLOQUEADA (espera a la 02) |
 | 04 | Revisar los tipos de 2.º de septiembre | 01 LISTA | 60 min | MEDIO | — | BLOQUEADA (espera a la 01) |
