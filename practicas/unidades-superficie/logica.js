@@ -58,7 +58,20 @@ export const HUELLAS_EXAMEN = new Set([
   'jrj7is', 'k0gmrg', 'kb3sp2', 'kfx0v', 'kul2pm', 'm5gnb8', 'nbkbtk', 'nvdupk', 'ofgmcc', 'p34bka', 'p454g1',
   'p9wpfg', 'pq71o8', 'q2962o', 'r9dbju', 'rl596y', 's3b1j2', 's9hz44', 'stfyb6', 'to7rxy', 'u137md', 'u18skl',
   'uyf7nr', 'uyku5q', 'vq8e5i', 'vrlzng', 'vw45y6', 'wbapfz', 'wt832o', 'xi325x', 'xn9x3g', 'xwsbn3', 'y8z5w',
-  'yd8j84', 'ydp9d2', 'yhhfsc', 'yygfdc', 'z5srja', 'z7tqtk'
+  'yd8j84', 'ydp9d2', 'yhhfsc', 'yygfdc', 'z5srja', 'z7tqtk',
+  // Tarea 295 (30-12-2026): el examen 3, el cuestionario 2 y las cadenas enteras de los finales del bloque A (también el
+  // salto de dos escalones), cotejados con todo el papel de la U8; las hojas 3-6 y el final B no traen cambios de unidad.
+  '1049hpy', '105x2nn', '10hidxl', '10ixsjm', '11xy51u', '12l64bm', '13dsb4r', '15gvg8b', '17ecg86', '17nvond',
+  '17z65o4', '1ar4d5y', '1ax5jsj', '1bcess7', '1c5hpif', '1d2619w', '1e80fn6', '1ez72pc', '1f99954', '1fbhmzk',
+  '1hhlewo', '1hl41j8', '1iq42qr', '1iq5yfn', '1jptfty', '1kc50p2', '1khp382', '1kkbja2', '1ktt65p', '1lgrame',
+  '1lmhlgo', '1m614m8', '1n9op9a', '1nns27o', '1nqoqkc', '1nt1frq', '1nv95y9', '1os57dl', '1pbqrpk', '1rqby1m',
+  '1s2d95w', '1t0mk5u', '1tn54xo', '1v3fu08', '1xjl8kv', '1xw493e', '2bl0au', '35qd2i', '387vye', '3xkspu',
+  '424ams', '54jhpa', '5y9ieq', '6okgyu', '6zep5', '75fwba', '7edrkk', '7yn6qs', '7zre22', '90lqtx',
+  '9r6blr', '9w9fqa', '9yvimu', 'b0voxm', 'b9u1oh', 'chknk', 'cw96u5', 'dy0yo7', 'eot4k4', 'fz7q3q',
+  'gyzqxh', 'hn8478', 'hnl2u6', 'hq0c6j', 'hxmua5', 'ib1z9w', 'ibr92q', 'ifyanb', 'iime9v', 'imbj1g',
+  'iqjv6u', 'ji98l5', 'jo2cul', 'lic5tq', 'lpeqxe', 'm0jpi8', 'mnnq9j', 'mqepuh', 'njy02e', 'o30nzp',
+  'o8akxw', 'p6yaec', 'qb0ae', 'qcipoc', 'qwwbwm', 'r2cuzf', 'rl7umq', 'so2exd', 'sx57n8', 't0wapw',
+  'uwtrry', 'xgg6mp', 'ylp2jy', 'yy911j', 'za8jsd', 'zvxzj7',
 ]);
 
 const cantidadesDe = it => (it.tipo === 'comparar' ? [EN(it.izq.x, it.izq.u), EN(it.der.x, it.der.u)] : [EN(it.x, it.de)]);

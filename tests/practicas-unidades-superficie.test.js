@@ -272,6 +272,13 @@ test('los casos de la hoja no salen nunca, ni con otra escritura del mismo valor
   }
 });
 
+test('reserva (tarea 295, 30-12): con todo el papel de la U8, y ningún ítem de los cuatro ejercicios cae en ella', () => {
+  assert.equal(HUELLAS_EXAMEN.size, 301);
+  for (const [gen, semilla] of [[generarRazon, 91], [generarCambioUnidad, 92], [generarHectarea, 93], [generarComparar, 94]]) {
+    for (const it of lote(gen, semilla)) assert.ok(!HUELLAS_EXAMEN.has(huella(claveExamen(it))));
+  }
+});
+
 test('el mecanismo de la huella de examen funciona (con un caso inventado, solo durante el test)', () => {
   const antes = HUELLAS_EXAMEN.size;
   assert.ok(antes > 0, 'la reserva real de los casos de examen está puesta');
