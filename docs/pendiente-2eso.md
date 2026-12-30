@@ -1,5 +1,11 @@
 # Pendiente para cuando Juan Luis dé clase en 2.º ESO
 
+> **Desde el 30-12-2026 esto está en marcha** en dos repartos del lanzador, de prioridad baja: **P2E**
+> (`reparto-app-2eso/`: inventario de destrezas sin semana, el curso en la app y los pendientes de 1.º, revisión de los
+> tipos de septiembre y plan de prácticas) y **SEG** (`mat/2º ESO/apuntes-2eso-bilingue/reparto-2eso/`: infografías y
+> hojas). El punto 1 de abajo quedó decidido: prácticas por unidad como en 1.º, en esta misma app con un campo de curso.
+> La cobertura la manda el Decreto 235/2022 (`mat/2º ESO/apuntes-2eso-bilingue/comun/saberes-2eso-decreto.md`).
+
 Anotado el 16-12-2026 a petición suya. En el curso 2026-2027 solo da 1.º ESO, y la parte de 2.º
 de la app se quedó a medias en septiembre. Antes de empezar, leer también
 [decisiones-motor.md](decisiones-motor.md).
