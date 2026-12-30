@@ -1,0 +1,2940 @@
+{
+ "cat": [
+  {
+   "id": 117,
+   "slug": "2e-combinadas-enteros",
+   "unidad": 21,
+   "es": "Combinadas con enteros",
+   "en": "Mixed calculations with integers",
+   "n": 4,
+   "ficha": 13
+  },
+  {
+   "id": 118,
+   "slug": "2e-potencias",
+   "unidad": 21,
+   "es": "Potencias y sus propiedades",
+   "en": "Powers and their laws",
+   "n": 4,
+   "ficha": 14
+  },
+  {
+   "id": 119,
+   "slug": "2e-raices",
+   "unidad": 21,
+   "es": "Raíces cuadradas",
+   "en": "Square roots",
+   "n": 5,
+   "ficha": 15
+  },
+  {
+   "id": 120,
+   "slug": "2e-fracciones-signo",
+   "unidad": 22,
+   "es": "Operaciones con fracciones",
+   "en": "Operations with fractions",
+   "n": 4,
+   "ficha": 16
+  },
+  {
+   "id": 121,
+   "slug": "2e-combinadas-fracciones",
+   "unidad": 22,
+   "es": "Combinadas y potencias de fracciones",
+   "en": "Mixed calculations and powers of fractions",
+   "n": 4,
+   "ficha": 17
+  },
+  {
+   "id": 122,
+   "slug": "2e-decimales",
+   "unidad": 22,
+   "es": "Operaciones con decimales",
+   "en": "Operations with decimals",
+   "n": 4,
+   "ficha": 18
+  },
+  {
+   "id": 123,
+   "slug": "2e-recta-y-orden",
+   "unidad": 22,
+   "es": "Ordenar y situar en la recta",
+   "en": "Ordering and the number line",
+   "n": 4,
+   "ficha": 19
+  },
+  {
+   "id": 124,
+   "slug": "2e-problemas-fracciones",
+   "unidad": 22,
+   "es": "Problemas con fracciones y decimales",
+   "en": "Problems with fractions and decimals",
+   "n": 3,
+   "ficha": 20
+  },
+  {
+   "id": 125,
+   "slug": "2e-magnitudes",
+   "unidad": 23,
+   "es": "¿Directa, inversa o ninguna?",
+   "en": "Direct, inverse or neither?",
+   "n": 3,
+   "ficha": 21
+  },
+  {
+   "id": 126,
+   "slug": "2e-proporcionalidad",
+   "unidad": 23,
+   "es": "Problemas de proporcionalidad",
+   "en": "Proportion problems",
+   "n": 4,
+   "ficha": 22
+  },
+  {
+   "id": 127,
+   "slug": "2e-porcentajes",
+   "unidad": 23,
+   "es": "Porcentajes",
+   "en": "Percentages",
+   "n": 4,
+   "ficha": 23
+  },
+  {
+   "id": 128,
+   "slug": "2e-variaciones",
+   "unidad": 23,
+   "es": "Aumentos y disminuciones",
+   "en": "Percentage increase and decrease",
+   "n": 4,
+   "ficha": 24
+  },
+  {
+   "id": 129,
+   "slug": "2e-lenguaje-algebraico",
+   "unidad": 24,
+   "es": "Lenguaje algebraico",
+   "en": "Algebraic language",
+   "n": 4,
+   "ficha": 25
+  },
+  {
+   "id": 130,
+   "slug": "2e-identidades-notables",
+   "unidad": 24,
+   "es": "Identidades notables",
+   "en": "Special products",
+   "n": 3,
+   "ficha": 26
+  },
+  {
+   "id": 131,
+   "slug": "2e-ecuaciones",
+   "unidad": 24,
+   "es": "Ecuaciones de primer grado",
+   "en": "Linear equations",
+   "n": 4,
+   "ficha": 27
+  },
+  {
+   "id": 132,
+   "slug": "2e-problemas-ecuaciones",
+   "unidad": 24,
+   "es": "Problemas con ecuaciones",
+   "en": "Problems with equations",
+   "n": 4,
+   "ficha": 28
+  },
+  {
+   "id": 133,
+   "slug": "2e-segundo-grado",
+   "unidad": 24,
+   "es": "Ecuaciones de segundo grado",
+   "en": "Quadratic equations",
+   "n": 4,
+   "ficha": 29
+  },
+  {
+   "id": 134,
+   "slug": "2e-dos-incognitas",
+   "unidad": 25,
+   "es": "Ecuaciones con dos incógnitas",
+   "en": "Equations in two unknowns",
+   "n": 3,
+   "ficha": 30
+  },
+  {
+   "id": 135,
+   "slug": "2e-metodos-sistemas",
+   "unidad": 25,
+   "es": "Métodos de resolución",
+   "en": "Solving methods",
+   "n": 5,
+   "ficha": 31
+  },
+  {
+   "id": 136,
+   "slug": "2e-sistema-grafico",
+   "unidad": 25,
+   "es": "Sistemas gráficos",
+   "en": "Solving systems graphically",
+   "n": 3,
+   "ficha": 32
+  },
+  {
+   "id": 137,
+   "slug": "2e-problemas-sistemas",
+   "unidad": 25,
+   "es": "Problemas con sistemas",
+   "en": "Problems with systems",
+   "n": 3,
+   "ficha": 33
+  },
+  {
+   "id": 138,
+   "slug": "2e-coordenadas",
+   "unidad": 26,
+   "es": "Coordenadas y funciones",
+   "en": "Coordinates and functions",
+   "n": 4,
+   "ficha": 34
+  },
+  {
+   "id": 139,
+   "slug": "2e-lee-la-grafica",
+   "unidad": 26,
+   "es": "Lee la gráfica",
+   "en": "Read the graph",
+   "n": 4,
+   "ficha": 35
+  },
+  {
+   "id": 140,
+   "slug": "2e-crecimiento",
+   "unidad": 26,
+   "es": "Crecimiento, máximos y mínimos",
+   "en": "Increasing, maximum and minimum",
+   "n": 4,
+   "ficha": 36
+  },
+  {
+   "id": 141,
+   "slug": "2e-funcion-lineal",
+   "unidad": 26,
+   "es": "Función lineal y afín",
+   "en": "Linear functions",
+   "n": 4,
+   "ficha": 37
+  },
+  {
+   "id": 142,
+   "slug": "2e-rectas-y-modelos",
+   "unidad": 26,
+   "es": "Rectas y modelos",
+   "en": "Lines and models",
+   "n": 3,
+   "ficha": 38
+  },
+  {
+   "id": 143,
+   "slug": "2e-pitagoras",
+   "unidad": 27,
+   "es": "Teorema de Pitágoras",
+   "en": "Pythagoras' theorem",
+   "n": 4,
+   "ficha": 39
+  },
+  {
+   "id": 144,
+   "slug": "2e-areas",
+   "unidad": 27,
+   "es": "Áreas y perímetros",
+   "en": "Area and perimeter",
+   "n": 4,
+   "ficha": 40
+  },
+  {
+   "id": 145,
+   "slug": "2e-semejanza",
+   "unidad": 27,
+   "es": "Semejanza y Tales",
+   "en": "Similarity and Thales",
+   "n": 5,
+   "ficha": 41
+  },
+  {
+   "id": 146,
+   "slug": "2e-poliedros",
+   "unidad": 28,
+   "es": "Poliedros y cuerpos",
+   "en": "Polyhedra and solids",
+   "n": 4,
+   "ficha": 42
+  },
+  {
+   "id": 147,
+   "slug": "2e-areas-cuerpos",
+   "unidad": 28,
+   "es": "Áreas de cuerpos",
+   "en": "Surface area",
+   "n": 5,
+   "ficha": 43
+  },
+  {
+   "id": 148,
+   "slug": "2e-volumenes",
+   "unidad": 28,
+   "es": "Volúmenes",
+   "en": "Volume",
+   "n": 5,
+   "ficha": 44
+  },
+  {
+   "id": 149,
+   "slug": "2e-capacidad",
+   "unidad": 28,
+   "es": "Volumen y capacidad",
+   "en": "Volume and capacity",
+   "n": 4,
+   "ficha": 45
+  },
+  {
+   "id": 150,
+   "slug": "2e-poblacion-y-variables",
+   "unidad": 29,
+   "es": "Población, muestra y variables",
+   "en": "Population, sample and variables",
+   "n": 3,
+   "ficha": 46
+  },
+  {
+   "id": 151,
+   "slug": "2e-frecuencias",
+   "unidad": 29,
+   "es": "Tablas de frecuencias",
+   "en": "Frequency tables",
+   "n": 4,
+   "ficha": 47
+  },
+  {
+   "id": 152,
+   "slug": "2e-graficos",
+   "unidad": 29,
+   "es": "Gráficos estadísticos",
+   "en": "Statistical charts",
+   "n": 5,
+   "ficha": 48
+  },
+  {
+   "id": 153,
+   "slug": "2e-centralizacion",
+   "unidad": 29,
+   "es": "Media, mediana y moda",
+   "en": "Mean, median and mode",
+   "n": 4,
+   "ficha": 49
+  },
+  {
+   "id": 154,
+   "slug": "2e-analiza-los-datos",
+   "unidad": 29,
+   "es": "Analiza los datos",
+   "en": "Analyse the data",
+   "n": 4,
+   "ficha": 50
+  },
+  {
+   "id": 155,
+   "slug": "2e-exponente-negativo",
+   "unidad": 21,
+   "es": "Exponente cero y negativo",
+   "en": "Zero and negative indices",
+   "n": 3,
+   "ficha": 51
+  },
+  {
+   "id": 156,
+   "slug": "2e-notacion-cientifica",
+   "unidad": 21,
+   "es": "Notación científica",
+   "en": "Standard form",
+   "n": 5,
+   "ficha": 52
+  },
+  {
+   "id": 157,
+   "slug": "2e-decimales-periodicos",
+   "unidad": 22,
+   "es": "Decimales periódicos",
+   "en": "Recurring decimals",
+   "n": 4,
+   "ficha": 53
+  },
+  {
+   "id": 158,
+   "slug": "2e-aproximacion",
+   "unidad": 22,
+   "es": "Redondeo y error",
+   "en": "Rounding and error",
+   "n": 4,
+   "ficha": 54
+  },
+  {
+   "id": 159,
+   "slug": "2e-repartos-y-escalas",
+   "unidad": 23,
+   "es": "Repartos, escalas y velocidad",
+   "en": "Sharing, scales and speed",
+   "n": 4,
+   "ficha": 55
+  },
+  {
+   "id": 160,
+   "slug": "2e-compras-y-facturas",
+   "unidad": 23,
+   "es": "Compras, divisas y facturas",
+   "en": "Shopping, currency and bills",
+   "n": 4,
+   "ficha": 56
+  },
+  {
+   "id": 161,
+   "slug": "2e-monomios",
+   "unidad": 24,
+   "es": "Valor numérico y monomios",
+   "en": "Substitution and monomials",
+   "n": 4,
+   "ficha": 57
+  },
+  {
+   "id": 162,
+   "slug": "2e-polinomios",
+   "unidad": 24,
+   "es": "Polinomios",
+   "en": "Polynomials",
+   "n": 5,
+   "ficha": 58
+  },
+  {
+   "id": 163,
+   "slug": "2e-segundo-grado-problemas",
+   "unidad": 24,
+   "es": "Más segundo grado",
+   "en": "More quadratics",
+   "n": 3,
+   "ficha": 59
+  },
+  {
+   "id": 164,
+   "slug": "2e-algoritmos-y-patrones",
+   "unidad": 24,
+   "es": "Patrones y algoritmos",
+   "en": "Patterns and algorithms",
+   "n": 4,
+   "ficha": 60
+  },
+  {
+   "id": 165,
+   "slug": "2e-parabolas",
+   "unidad": 26,
+   "es": "Parábolas",
+   "en": "Parabolas",
+   "n": 4,
+   "ficha": 61
+  },
+  {
+   "id": 166,
+   "slug": "2e-angulos-y-triangulos",
+   "unidad": 27,
+   "es": "Ángulos de polígonos y triángulos",
+   "en": "Polygon angles and triangles",
+   "n": 3,
+   "ficha": 62
+  },
+  {
+   "id": 167,
+   "slug": "2e-medir-y-localizar",
+   "unidad": 27,
+   "es": "Medir y localizar",
+   "en": "Measure and locate",
+   "n": 5,
+   "ficha": 63
+  },
+  {
+   "id": 168,
+   "slug": "2e-movimientos",
+   "unidad": 27,
+   "es": "Movimientos en el plano",
+   "en": "Transformations",
+   "n": 5,
+   "ficha": 64
+  },
+  {
+   "id": 169,
+   "slug": "2e-desarrollos-y-vistas",
+   "unidad": 28,
+   "es": "Desarrollos y vistas",
+   "en": "Nets and views",
+   "n": 3,
+   "ficha": 65
+  },
+  {
+   "id": 170,
+   "slug": "2e-leelo-ent",
+   "unidad": 21,
+   "es": "Léelo en inglés",
+   "en": "Say it in English",
+   "n": 4,
+   "ficha": 66
+  },
+  {
+   "id": 171,
+   "slug": "2e-errores-ent",
+   "unidad": 21,
+   "es": "Caza el error",
+   "en": "Spot the mistake",
+   "n": 4,
+   "ficha": 66
+  },
+  {
+   "id": 172,
+   "slug": "2e-leelo-frd",
+   "unidad": 22,
+   "es": "Léelo en inglés",
+   "en": "Say it in English",
+   "n": 4,
+   "ficha": 67
+  },
+  {
+   "id": 173,
+   "slug": "2e-errores-frd",
+   "unidad": 22,
+   "es": "Caza el error",
+   "en": "Spot the mistake",
+   "n": 4,
+   "ficha": 67
+  },
+  {
+   "id": 174,
+   "slug": "2e-leelo-pro",
+   "unidad": 23,
+   "es": "Léelo en inglés",
+   "en": "Say it in English",
+   "n": 4,
+   "ficha": 68
+  },
+  {
+   "id": 175,
+   "slug": "2e-errores-pro",
+   "unidad": 23,
+   "es": "Caza el error",
+   "en": "Spot the mistake",
+   "n": 4,
+   "ficha": 68
+  },
+  {
+   "id": 176,
+   "slug": "2e-leelo-alg",
+   "unidad": 24,
+   "es": "Léelo en inglés",
+   "en": "Say it in English",
+   "n": 4,
+   "ficha": 69
+  },
+  {
+   "id": 177,
+   "slug": "2e-errores-alg",
+   "unidad": 24,
+   "es": "Caza el error",
+   "en": "Spot the mistake",
+   "n": 4,
+   "ficha": 69
+  },
+  {
+   "id": 178,
+   "slug": "2e-leelo-sis",
+   "unidad": 25,
+   "es": "Léelo en inglés",
+   "en": "Say it in English",
+   "n": 4,
+   "ficha": 70
+  },
+  {
+   "id": 179,
+   "slug": "2e-errores-sis",
+   "unidad": 25,
+   "es": "Caza el error",
+   "en": "Spot the mistake",
+   "n": 4,
+   "ficha": 70
+  },
+  {
+   "id": 180,
+   "slug": "2e-leelo-fun",
+   "unidad": 26,
+   "es": "Léelo en inglés",
+   "en": "Say it in English",
+   "n": 4,
+   "ficha": 71
+  },
+  {
+   "id": 181,
+   "slug": "2e-errores-fun",
+   "unidad": 26,
+   "es": "Caza el error",
+   "en": "Spot the mistake",
+   "n": 4,
+   "ficha": 71
+  },
+  {
+   "id": 182,
+   "slug": "2e-leelo-geo",
+   "unidad": 27,
+   "es": "Léelo en inglés",
+   "en": "Say it in English",
+   "n": 4,
+   "ficha": 72
+  },
+  {
+   "id": 183,
+   "slug": "2e-errores-geo",
+   "unidad": 27,
+   "es": "Caza el error",
+   "en": "Spot the mistake",
+   "n": 4,
+   "ficha": 72
+  },
+  {
+   "id": 184,
+   "slug": "2e-leelo-cue",
+   "unidad": 28,
+   "es": "Léelo en inglés",
+   "en": "Say it in English",
+   "n": 4,
+   "ficha": 73
+  },
+  {
+   "id": 185,
+   "slug": "2e-errores-cue",
+   "unidad": 28,
+   "es": "Caza el error",
+   "en": "Spot the mistake",
+   "n": 4,
+   "ficha": 73
+  },
+  {
+   "id": 186,
+   "slug": "2e-leelo-est",
+   "unidad": 29,
+   "es": "Léelo en inglés",
+   "en": "Say it in English",
+   "n": 4,
+   "ficha": 74
+  },
+  {
+   "id": 187,
+   "slug": "2e-errores-est",
+   "unidad": 29,
+   "es": "Caza el error",
+   "en": "Spot the mistake",
+   "n": 4,
+   "ficha": 74
+  }
+ ],
+ "ejs": {
+  "2e-combinadas-enteros": [
+   [
+    1,
+    "Corchetes, de dentro afuera",
+    "Brackets, from the inside out",
+    "2E-ENT-04"
+   ],
+   [
+    2,
+    "Con potencias y raíces",
+    "With powers and square roots",
+    "2E-ENT-21"
+   ],
+   [
+    3,
+    "Problemas con signo",
+    "Problems with signs",
+    "2E-ENT-25"
+   ],
+   [
+    4,
+    "Cálculo mental",
+    "Mental maths",
+    "2E-ENT-23"
+   ]
+  ],
+  "2e-potencias": [
+   [
+    1,
+    "(−a)ⁿ y −aⁿ",
+    "(−a)ⁿ and −aⁿ",
+    "2E-ENT-06"
+   ],
+   [
+    2,
+    "Producto y cociente de la misma base",
+    "Multiplying and dividing powers",
+    "2E-ENT-07"
+   ],
+   [
+    3,
+    "Potencia de potencia y mismo exponente",
+    "Power of a power and same index",
+    "2E-ENT-08"
+   ],
+   [
+    4,
+    "A una sola potencia",
+    "As a single power",
+    "2E-ENT-09"
+   ]
+  ],
+  "2e-raices": [
+   [
+    1,
+    "Raíz exacta y x² = a",
+    "Exact roots and x² = a",
+    "2E-ENT-17"
+   ],
+   [
+    2,
+    "Operaciones inversas",
+    "Inverse operations",
+    "2E-ENT-18"
+   ],
+   [
+    3,
+    "Entre dos enteros",
+    "Between two whole numbers",
+    "2E-ENT-19"
+   ],
+   [
+    4,
+    "Raíz de un producto",
+    "Root of a product",
+    "2E-ENT-20"
+   ],
+   [
+    5,
+    "La raíz en un contexto",
+    "Roots in context",
+    "2E-ENT-24"
+   ]
+  ],
+  "2e-exponente-negativo": [
+   [
+    1,
+    "a⁰ = 1",
+    "a⁰ = 1",
+    "2E-ENT-10"
+   ],
+   [
+    2,
+    "a⁻ⁿ = 1/aⁿ",
+    "a⁻ⁿ = 1/aⁿ",
+    "2E-ENT-11"
+   ],
+   [
+    3,
+    "Propiedades con negativos",
+    "Laws with negative indices",
+    "2E-ENT-12"
+   ]
+  ],
+  "2e-notacion-cientifica": [
+   [
+    1,
+    "Números grandes",
+    "Large numbers",
+    "2E-ENT-13"
+   ],
+   [
+    2,
+    "Números pequeños",
+    "Small numbers",
+    "2E-ENT-14"
+   ],
+   [
+    3,
+    "Ordena",
+    "Put them in order",
+    "2E-ENT-15"
+   ],
+   [
+    4,
+    "Multiplica y divide",
+    "Multiply and divide",
+    "2E-ENT-16"
+   ],
+   [
+    5,
+    "La pantalla de la calculadora",
+    "The calculator display",
+    "2E-ENT-22"
+   ]
+  ],
+  "2e-fracciones-signo": [
+   [
+    1,
+    "Sumar y restar",
+    "Adding and subtracting",
+    "2E-FRD-05"
+   ],
+   [
+    2,
+    "Multiplicar y dividir",
+    "Multiplying and dividing",
+    "2E-FRD-06"
+   ],
+   [
+    3,
+    "Calcula mejor",
+    "Work it out the smart way",
+    "2E-FRD-30"
+   ],
+   [
+    4,
+    "El número que falta",
+    "The missing number",
+    "2E-FRD-26"
+   ]
+  ],
+  "2e-combinadas-fracciones": [
+   [
+    1,
+    "Potencia de una fracción",
+    "Power of a fraction",
+    "2E-FRD-07"
+   ],
+   [
+    2,
+    "Propiedades con fracciones",
+    "Laws of indices with fractions",
+    "2E-FRD-08"
+   ],
+   [
+    3,
+    "Combinada con un paréntesis",
+    "Mixed calculation with brackets",
+    "2E-FRD-09"
+   ],
+   [
+    4,
+    "Combinada larga",
+    "Long mixed calculation",
+    "2E-FRD-10"
+   ]
+  ],
+  "2e-decimales": [
+   [
+    1,
+    "Dividir entre un decimal",
+    "Dividing by a decimal",
+    "2E-FRD-12"
+   ],
+   [
+    2,
+    "Combinada con decimales",
+    "Mixed calculation with decimals",
+    "2E-FRD-13"
+   ],
+   [
+    3,
+    "¿Más o menos?",
+    "Bigger or smaller?",
+    "2E-FRD-24"
+   ],
+   [
+    4,
+    "Cálculo mental",
+    "Mental maths",
+    "2E-FRD-25"
+   ]
+  ],
+  "2e-recta-y-orden": [
+   [
+    1,
+    "Compara fracciones",
+    "Compare fractions",
+    "2E-FRD-02"
+   ],
+   [
+    2,
+    "En la recta",
+    "On the number line",
+    "2E-FRD-03"
+   ],
+   [
+    3,
+    "Ordena e intercala decimales",
+    "Order and insert decimals",
+    "2E-FRD-04"
+   ],
+   [
+    4,
+    "Fracciones, decimales y porcentajes",
+    "Fractions, decimals and percentages",
+    "2E-FRD-18"
+   ]
+  ],
+  "2e-problemas-fracciones": [
+   [
+    1,
+    "Fracción de, de una fracción y del resto",
+    "Fraction of, of a fraction and of the rest",
+    "2E-FRD-27"
+   ],
+   [
+    2,
+    "El total a partir de una parte",
+    "The whole from a part",
+    "2E-FRD-28"
+   ],
+   [
+    3,
+    "Varios pasos con decimales",
+    "Multi-step problems with decimals",
+    "2E-FRD-29"
+   ]
+  ],
+  "2e-decimales-periodicos": [
+   [
+    1,
+    "¿Exacto o periódico?",
+    "Terminating or recurring?",
+    "2E-FRD-14"
+   ],
+   [
+    2,
+    "Notación y partes",
+    "Notation and parts",
+    "2E-FRD-15"
+   ],
+   [
+    3,
+    "Fracción generatriz",
+    "Fraction from a recurring decimal",
+    "2E-FRD-17"
+   ],
+   [
+    4,
+    "¿Qué forma conviene?",
+    "Which form is best?",
+    "2E-FRD-19"
+   ]
+  ],
+  "2e-aproximacion": [
+   [
+    1,
+    "Redondea y trunca",
+    "Round and truncate",
+    "2E-FRD-20"
+   ],
+   [
+    2,
+    "Error absoluto y relativo",
+    "Absolute and relative error",
+    "2E-FRD-21"
+   ],
+   [
+    3,
+    "¿Con qué precisión?",
+    "How precise?",
+    "2E-FRD-22"
+   ],
+   [
+    4,
+    "Estima",
+    "Estimate",
+    "2E-FRD-23"
+   ]
+  ],
+  "2e-magnitudes": [
+   [
+    1,
+    "El término que falta",
+    "The missing term",
+    "2E-PRO-02"
+   ],
+   [
+    2,
+    "¿Qué relación es?",
+    "What kind of relationship?",
+    "2E-PRO-03"
+   ],
+   [
+    3,
+    "Completa la tabla",
+    "Complete the table",
+    "2E-PRO-04"
+   ]
+  ],
+  "2e-proporcionalidad": [
+   [
+    1,
+    "Directa",
+    "Direct proportion",
+    "2E-PRO-05"
+   ],
+   [
+    2,
+    "Inversa",
+    "Inverse proportion",
+    "2E-PRO-06"
+   ],
+   [
+    3,
+    "Compuesta",
+    "Compound proportion",
+    "2E-PRO-07"
+   ],
+   [
+    4,
+    "¿Qué método?",
+    "Which method?",
+    "2E-PRO-24"
+   ]
+  ],
+  "2e-porcentajes": [
+   [
+    1,
+    "Porcentaje, fracción y decimal",
+    "Percentage, fraction and decimal",
+    "2E-PRO-13"
+   ],
+   [
+    2,
+    "Más de 100, menos de 1",
+    "Over 100, under 1",
+    "2E-PRO-14"
+   ],
+   [
+    3,
+    "El tanto por ciento de una cantidad",
+    "Percentage of an amount",
+    "2E-PRO-15"
+   ],
+   [
+    4,
+    "¿Qué porcentaje? ¿Cuál es el total?",
+    "What percentage? What is the whole?",
+    "2E-PRO-16"
+   ]
+  ],
+  "2e-variaciones": [
+   [
+    1,
+    "En un paso, con el índice",
+    "In one step, with the multiplier",
+    "2E-PRO-17"
+   ],
+   [
+    2,
+    "La cantidad inicial",
+    "The original amount",
+    "2E-PRO-18"
+   ],
+   [
+    3,
+    "El porcentaje de variación",
+    "The percentage change",
+    "2E-PRO-19"
+   ],
+   [
+    4,
+    "Encadenados",
+    "Successive changes",
+    "2E-PRO-20"
+   ]
+  ],
+  "2e-repartos-y-escalas": [
+   [
+    1,
+    "Reparto directo",
+    "Sharing in a ratio",
+    "2E-PRO-08"
+   ],
+   [
+    2,
+    "Reparto inverso",
+    "Inverse sharing",
+    "2E-PRO-09"
+   ],
+   [
+    3,
+    "Escalas",
+    "Scales",
+    "2E-PRO-10"
+   ],
+   [
+    4,
+    "Velocidad, distancia y tiempo",
+    "Speed, distance and time",
+    "2E-PRO-12"
+   ]
+  ],
+  "2e-compras-y-facturas": [
+   [
+    1,
+    "Cambio de moneda",
+    "Currency exchange",
+    "2E-PRO-11"
+   ],
+   [
+    2,
+    "IVA",
+    "VAT",
+    "2E-PRO-21"
+   ],
+   [
+    3,
+    "La factura",
+    "The bill",
+    "2E-PRO-22"
+   ],
+   [
+    4,
+    "¿Qué oferta sale mejor?",
+    "Which is the best deal?",
+    "2E-PRO-23"
+   ]
+  ],
+  "2e-lenguaje-algebraico": [
+   [
+    1,
+    "Traduce",
+    "Translate",
+    "2E-ALG-01"
+   ],
+   [
+    2,
+    "Expresa con letras",
+    "Write it with letters",
+    "2E-ALG-02"
+   ],
+   [
+    3,
+    "¿Para qué es la letra?",
+    "What is the letter for?",
+    "2E-ALG-03"
+   ],
+   [
+    4,
+    "La fórmula de la relación",
+    "The formula",
+    "2E-ALG-32"
+   ]
+  ],
+  "2e-identidades-notables": [
+   [
+    1,
+    "Cuadrado de una suma o de una diferencia",
+    "Square of a sum or a difference",
+    "2E-ALG-13"
+   ],
+   [
+    2,
+    "Suma por diferencia",
+    "Difference of two squares",
+    "2E-ALG-14"
+   ],
+   [
+    3,
+    "Al revés",
+    "The other way round",
+    "2E-ALG-15"
+   ]
+  ],
+  "2e-ecuaciones": [
+   [
+    1,
+    "Con paréntesis",
+    "With brackets",
+    "2E-ALG-18"
+   ],
+   [
+    2,
+    "Con denominadores",
+    "With fractions",
+    "2E-ALG-19"
+   ],
+   [
+    3,
+    "¿Sin solución o infinitas?",
+    "No solution or infinitely many?",
+    "2E-ALG-20"
+   ],
+   [
+    4,
+    "Paréntesis y denominadores",
+    "Brackets and fractions together",
+    "2E-ALG-21"
+   ]
+  ],
+  "2e-problemas-ecuaciones": [
+   [
+    1,
+    "Plantea y resuelve",
+    "Set up and solve",
+    "2E-ALG-22"
+   ],
+   [
+    2,
+    "Fracciones del total o del resto",
+    "Fractions of the whole or of the rest",
+    "2E-ALG-23"
+   ],
+   [
+    3,
+    "¿Vale la solución?",
+    "Does the solution make sense?",
+    "2E-ALG-24"
+   ],
+   [
+    4,
+    "El mismo problema",
+    "The same problem",
+    "2E-ALG-36"
+   ]
+  ],
+  "2e-segundo-grado": [
+   [
+    1,
+    "a, b y c",
+    "a, b and c",
+    "2E-ALG-25"
+   ],
+   [
+    2,
+    "ax² + c = 0",
+    "ax² + c = 0",
+    "2E-ALG-26"
+   ],
+   [
+    3,
+    "ax² + bx = 0",
+    "ax² + bx = 0",
+    "2E-ALG-27"
+   ],
+   [
+    4,
+    "Con la fórmula",
+    "Using the formula",
+    "2E-ALG-28"
+   ]
+  ],
+  "2e-monomios": [
+   [
+    1,
+    "Valor numérico",
+    "Substitution",
+    "2E-ALG-04"
+   ],
+   [
+    2,
+    "Coeficiente, parte literal y grado",
+    "Coefficient, letters and degree",
+    "2E-ALG-05"
+   ],
+   [
+    3,
+    "Suma monomios semejantes",
+    "Add like terms",
+    "2E-ALG-06"
+   ],
+   [
+    4,
+    "Multiplica y divide monomios",
+    "Multiply and divide monomials",
+    "2E-ALG-07"
+   ]
+  ],
+  "2e-polinomios": [
+   [
+    1,
+    "Reconoce y ordena",
+    "Recognise and order",
+    "2E-ALG-08"
+   ],
+   [
+    2,
+    "Suma y resta",
+    "Add and subtract",
+    "2E-ALG-09"
+   ],
+   [
+    3,
+    "Monomio por polinomio",
+    "Monomial times polynomial",
+    "2E-ALG-10"
+   ],
+   [
+    4,
+    "Polinomio por polinomio",
+    "Polynomial times polynomial",
+    "2E-ALG-11"
+   ],
+   [
+    5,
+    "Saca factor común",
+    "Take out a common factor",
+    "2E-ALG-12"
+   ]
+  ],
+  "2e-segundo-grado-problemas": [
+   [
+    1,
+    "¿Cuántas soluciones?",
+    "How many solutions?",
+    "2E-ALG-29"
+   ],
+   [
+    2,
+    "Prepara antes",
+    "Tidy it up first",
+    "2E-ALG-30"
+   ],
+   [
+    3,
+    "Problemas",
+    "Problems",
+    "2E-ALG-31"
+   ]
+  ],
+  "2e-algoritmos-y-patrones": [
+   [
+    1,
+    "El término general",
+    "The nth term",
+    "2E-ALG-33"
+   ],
+   [
+    2,
+    "Sigue el algoritmo",
+    "Follow the algorithm",
+    "2E-ALG-34"
+   ],
+   [
+    3,
+    "Cámbialo",
+    "Change it",
+    "2E-ALG-35"
+   ],
+   [
+    4,
+    "Por tanteo",
+    "Trial and improvement",
+    "2E-ALG-37"
+   ]
+  ],
+  "2e-dos-incognitas": [
+   [
+    1,
+    "Soluciones de una ecuación",
+    "Solutions of an equation",
+    "2E-SIS-01"
+   ],
+   [
+    2,
+    "¿Cuál es solución del sistema?",
+    "Which pair solves the system?",
+    "2E-SIS-02"
+   ],
+   [
+    3,
+    "Despeja",
+    "Make y the subject",
+    "2E-SIS-03"
+   ]
+  ],
+  "2e-metodos-sistemas": [
+   [
+    1,
+    "Sustitución",
+    "Substitution",
+    "2E-SIS-04"
+   ],
+   [
+    2,
+    "Igualación",
+    "Equating",
+    "2E-SIS-05"
+   ],
+   [
+    3,
+    "Reducción",
+    "Elimination",
+    "2E-SIS-06"
+   ],
+   [
+    4,
+    "¿Qué método?",
+    "Which method?",
+    "2E-SIS-07"
+   ],
+   [
+    5,
+    "Prepara antes",
+    "Tidy it up first",
+    "2E-SIS-08"
+   ]
+  ],
+  "2e-sistema-grafico": [
+   [
+    1,
+    "Tabla y recta",
+    "Table and line",
+    "2E-SIS-09"
+   ],
+   [
+    2,
+    "El punto de corte",
+    "The intersection",
+    "2E-SIS-10"
+   ],
+   [
+    3,
+    "¿Cuántas soluciones?",
+    "How many solutions?",
+    "2E-SIS-11"
+   ]
+  ],
+  "2e-problemas-sistemas": [
+   [
+    1,
+    "Plantea el sistema",
+    "Set up the system",
+    "2E-SIS-12"
+   ],
+   [
+    2,
+    "Resuelve el problema",
+    "Solve the problem",
+    "2E-SIS-13"
+   ],
+   [
+    3,
+    "¿Qué dice la solución?",
+    "What does the solution mean?",
+    "2E-SIS-14"
+   ]
+  ],
+  "2e-coordenadas": [
+   [
+    1,
+    "Puntos en los cuatro cuadrantes",
+    "Points in the four quadrants",
+    "2E-FUN-01"
+   ],
+   [
+    2,
+    "¿Es una función?",
+    "Is it a function?",
+    "2E-FUN-02"
+   ],
+   [
+    3,
+    "Variables y unidades",
+    "Variables and units",
+    "2E-FUN-03"
+   ],
+   [
+    4,
+    "Tabla de valores",
+    "Table of values",
+    "2E-FUN-12"
+   ]
+  ],
+  "2e-lee-la-grafica": [
+   [
+    1,
+    "Valores",
+    "Values",
+    "2E-FUN-04"
+   ],
+   [
+    2,
+    "Dominio y recorrido",
+    "Domain and range",
+    "2E-FUN-05"
+   ],
+   [
+    3,
+    "¿Continua o discontinua?",
+    "Continuous or not?",
+    "2E-FUN-06"
+   ],
+   [
+    4,
+    "Cortes con los ejes",
+    "Where it crosses the axes",
+    "2E-FUN-09"
+   ]
+  ],
+  "2e-crecimiento": [
+   [
+    1,
+    "Crece y decrece",
+    "Increasing and decreasing",
+    "2E-FUN-07"
+   ],
+   [
+    2,
+    "Máximos y mínimos",
+    "Maximum and minimum",
+    "2E-FUN-08"
+   ],
+   [
+    3,
+    "¿Qué gráfica es?",
+    "Which graph?",
+    "2E-FUN-10"
+   ],
+   [
+    4,
+    "Conclusiones",
+    "Conclusions",
+    "2E-FUN-11"
+   ]
+  ],
+  "2e-funcion-lineal": [
+   [
+    1,
+    "Proporcionalidad directa",
+    "Direct proportion",
+    "2E-FUN-13"
+   ],
+   [
+    2,
+    "La pendiente",
+    "The gradient",
+    "2E-FUN-14"
+   ],
+   [
+    3,
+    "Ordenada en el origen",
+    "The y-intercept",
+    "2E-FUN-15"
+   ],
+   [
+    4,
+    "Constante, directa o afín",
+    "Constant, direct or linear",
+    "2E-FUN-17"
+   ]
+  ],
+  "2e-rectas-y-modelos": [
+   [
+    1,
+    "La expresión de la recta",
+    "The equation of a line",
+    "2E-FUN-16"
+   ],
+   [
+    2,
+    "Modeliza y predice",
+    "Model and predict",
+    "2E-FUN-18"
+   ],
+   [
+    3,
+    "¿La misma función?",
+    "The same function?",
+    "2E-FUN-23"
+   ]
+  ],
+  "2e-parabolas": [
+   [
+    1,
+    "Tabla y gráfica",
+    "Table and graph",
+    "2E-FUN-19"
+   ],
+   [
+    2,
+    "Vértice y eje",
+    "Vertex and axis",
+    "2E-FUN-20"
+   ],
+   [
+    3,
+    "¿Qué tipo de función?",
+    "What kind of function?",
+    "2E-FUN-21"
+   ],
+   [
+    4,
+    "¿Lineal o cuadrática?",
+    "Linear or quadratic?",
+    "2E-FUN-22"
+   ]
+  ],
+  "2e-pitagoras": [
+   [
+    1,
+    "¿Es rectángulo?",
+    "Is it right-angled?",
+    "2E-GEO-07"
+   ],
+   [
+    2,
+    "Hipotenusa o cateto",
+    "Hypotenuse or leg",
+    "2E-GEO-08"
+   ],
+   [
+    3,
+    "Dentro de la figura",
+    "Inside a shape",
+    "2E-GEO-09"
+   ],
+   [
+    4,
+    "En un contexto",
+    "In context",
+    "2E-GEO-10"
+   ]
+  ],
+  "2e-areas": [
+   [
+    1,
+    "Triángulos y cuadriláteros",
+    "Triangles and quadrilaterals",
+    "2E-GEO-11"
+   ],
+   [
+    2,
+    "Polígono regular",
+    "Regular polygon",
+    "2E-GEO-12"
+   ],
+   [
+    3,
+    "Círculo, arco, sector y corona",
+    "Circle, arc, sector and annulus",
+    "2E-GEO-13"
+   ],
+   [
+    4,
+    "Figura compuesta",
+    "Compound shape",
+    "2E-GEO-14"
+   ]
+  ],
+  "2e-semejanza": [
+   [
+    1,
+    "¿Semejantes? La razón",
+    "Similar? The scale factor",
+    "2E-GEO-19"
+   ],
+   [
+    2,
+    "El lado que falta",
+    "The missing side",
+    "2E-GEO-20"
+   ],
+   [
+    3,
+    "Tales",
+    "Thales",
+    "2E-GEO-21"
+   ],
+   [
+    4,
+    "Sombras, planos y maquetas",
+    "Shadows, plans and models",
+    "2E-GEO-22"
+   ],
+   [
+    5,
+    "Perímetros y áreas",
+    "Perimeters and areas",
+    "2E-GEO-23"
+   ]
+  ],
+  "2e-angulos-y-triangulos": [
+   [
+    1,
+    "Ángulos de un polígono",
+    "Angles in a polygon",
+    "2E-GEO-03"
+   ],
+   [
+    2,
+    "¿Se puede construir?",
+    "Can it be built?",
+    "2E-GEO-05"
+   ],
+   [
+    3,
+    "¿Qué datos lo determinan?",
+    "Which data fix the triangle?",
+    "2E-GEO-06"
+   ]
+  ],
+  "2e-medir-y-localizar": [
+   [
+    1,
+    "Unidades de longitud y superficie",
+    "Units of length and area",
+    "2E-GEO-15"
+   ],
+   [
+    2,
+    "¿Qué se mide y en qué?",
+    "What is measured, and in what?",
+    "2E-GEO-16"
+   ],
+   [
+    3,
+    "Conjeturas",
+    "Conjectures",
+    "2E-GEO-17"
+   ],
+   [
+    4,
+    "¿Con qué precisión?",
+    "How precise?",
+    "2E-GEO-18"
+   ],
+   [
+    5,
+    "En el plano o el mapa",
+    "On the plan or map",
+    "2E-GEO-29"
+   ]
+  ],
+  "2e-movimientos": [
+   [
+    1,
+    "Traslación",
+    "Translation",
+    "2E-GEO-24"
+   ],
+   [
+    2,
+    "Simetría",
+    "Reflection",
+    "2E-GEO-25"
+   ],
+   [
+    3,
+    "Giro",
+    "Rotation",
+    "2E-GEO-26"
+   ],
+   [
+    4,
+    "¿Qué movimiento?",
+    "Which transformation?",
+    "2E-GEO-27"
+   ],
+   [
+    5,
+    "Ejes y orden de giro",
+    "Lines of symmetry and order of rotation",
+    "2E-GEO-28"
+   ]
+  ],
+  "2e-poliedros": [
+   [
+    1,
+    "Caras, aristas y vértices",
+    "Faces, edges and vertices",
+    "2E-CUE-01"
+   ],
+   [
+    2,
+    "Clasifica el cuerpo",
+    "Classify the solid",
+    "2E-CUE-02"
+   ],
+   [
+    3,
+    "Euler",
+    "Euler's formula",
+    "2E-CUE-03"
+   ],
+   [
+    4,
+    "Poliedros regulares",
+    "Regular polyhedra",
+    "2E-CUE-04"
+   ]
+  ],
+  "2e-areas-cuerpos": [
+   [
+    1,
+    "Prisma recto",
+    "Right prism",
+    "2E-CUE-08"
+   ],
+   [
+    2,
+    "Cilindro",
+    "Cylinder",
+    "2E-CUE-09"
+   ],
+   [
+    3,
+    "Pirámide",
+    "Pyramid",
+    "2E-CUE-10"
+   ],
+   [
+    4,
+    "Cono y esfera",
+    "Cone and sphere",
+    "2E-CUE-11"
+   ],
+   [
+    5,
+    "Pitágoras en el espacio",
+    "Pythagoras in 3D",
+    "2E-CUE-12"
+   ]
+  ],
+  "2e-volumenes": [
+   [
+    1,
+    "Prisma",
+    "Prism",
+    "2E-CUE-14"
+   ],
+   [
+    2,
+    "Cilindro",
+    "Cylinder",
+    "2E-CUE-15"
+   ],
+   [
+    3,
+    "Pirámide y cono",
+    "Pyramid and cone",
+    "2E-CUE-16"
+   ],
+   [
+    4,
+    "Esfera",
+    "Sphere",
+    "2E-CUE-17"
+   ],
+   [
+    5,
+    "Compuesto o hueco",
+    "Compound or hollow",
+    "2E-CUE-18"
+   ]
+  ],
+  "2e-capacidad": [
+   [
+    1,
+    "Unidades",
+    "Units",
+    "2E-CUE-13"
+   ],
+   [
+    2,
+    "Problemas de capacidad",
+    "Capacity problems",
+    "2E-CUE-19"
+   ],
+   [
+    3,
+    "¿Qué se mide?",
+    "What is being measured?",
+    "2E-CUE-20"
+   ],
+   [
+    4,
+    "¿Es creíble?",
+    "Is it realistic?",
+    "2E-CUE-21"
+   ]
+  ],
+  "2e-desarrollos-y-vistas": [
+   [
+    1,
+    "Cuerpos de revolución",
+    "Solids of revolution",
+    "2E-CUE-05"
+   ],
+   [
+    2,
+    "¿Cierra el desarrollo?",
+    "Does the net fold up?",
+    "2E-CUE-06"
+   ],
+   [
+    3,
+    "Vistas",
+    "Views",
+    "2E-CUE-07"
+   ]
+  ],
+  "2e-poblacion-y-variables": [
+   [
+    1,
+    "Población, muestra, individuo y variable",
+    "Population, sample, individual and variable",
+    "2E-EST-01"
+   ],
+   [
+    2,
+    "¿Qué tipo de variable?",
+    "What type of variable?",
+    "2E-EST-02"
+   ],
+   [
+    3,
+    "Recogida y sesgo",
+    "Collecting data and bias",
+    "2E-EST-03"
+   ]
+  ],
+  "2e-frecuencias": [
+   [
+    1,
+    "Recuento",
+    "Tally",
+    "2E-EST-04"
+   ],
+   [
+    2,
+    "Acumuladas",
+    "Cumulative frequency",
+    "2E-EST-05"
+   ],
+   [
+    3,
+    "Intervalos y marca de clase",
+    "Class intervals and midpoint",
+    "2E-EST-06"
+   ],
+   [
+    4,
+    "La tabla con huecos",
+    "Fill the gaps",
+    "2E-EST-07"
+   ]
+  ],
+  "2e-graficos": [
+   [
+    1,
+    "Barras, polígono y sectores",
+    "Bar charts, line graphs and pie charts",
+    "2E-EST-08"
+   ],
+   [
+    2,
+    "El ángulo del sector",
+    "The angle of a sector",
+    "2E-EST-09"
+   ],
+   [
+    3,
+    "Histograma",
+    "Histogram",
+    "2E-EST-10"
+   ],
+   [
+    4,
+    "¿Qué gráfico?",
+    "Which chart?",
+    "2E-EST-11"
+   ],
+   [
+    5,
+    "Gráfico engañoso",
+    "Misleading chart",
+    "2E-EST-12"
+   ]
+  ],
+  "2e-centralizacion": [
+   [
+    1,
+    "Media",
+    "Mean",
+    "2E-EST-13"
+   ],
+   [
+    2,
+    "Moda y mediana",
+    "Mode and median",
+    "2E-EST-14"
+   ],
+   [
+    3,
+    "En una tabla",
+    "From a table",
+    "2E-EST-15"
+   ],
+   [
+    4,
+    "Cuartiles",
+    "Quartiles",
+    "2E-EST-16"
+   ]
+  ],
+  "2e-analiza-los-datos": [
+   [
+    1,
+    "El dato que falta",
+    "The missing value",
+    "2E-EST-17"
+   ],
+   [
+    2,
+    "¿Qué medida representa mejor?",
+    "Which average is best?",
+    "2E-EST-18"
+   ],
+   [
+    3,
+    "Con hoja de cálculo",
+    "With a spreadsheet",
+    "2E-EST-19"
+   ],
+   [
+    4,
+    "Conclusiones",
+    "Conclusions",
+    "2E-EST-20"
+   ]
+  ],
+  "2e-leelo-ent": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-ENT-26"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-ENT-26"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-ENT-26"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-ENT-26"
+   ]
+  ],
+  "2e-errores-ent": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-ENT-27"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-ENT-27"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-ENT-27"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-ENT-27"
+   ]
+  ],
+  "2e-leelo-frd": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-FRD-31"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-FRD-31"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-FRD-31"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-FRD-31"
+   ]
+  ],
+  "2e-errores-frd": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-FRD-32"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-FRD-32"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-FRD-32"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-FRD-32"
+   ]
+  ],
+  "2e-leelo-pro": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-PRO-25"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-PRO-25"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-PRO-25"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-PRO-25"
+   ]
+  ],
+  "2e-errores-pro": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-PRO-26"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-PRO-26"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-PRO-26"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-PRO-26"
+   ]
+  ],
+  "2e-leelo-alg": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-ALG-38"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-ALG-38"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-ALG-38"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-ALG-38"
+   ]
+  ],
+  "2e-errores-alg": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-ALG-39"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-ALG-39"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-ALG-39"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-ALG-39"
+   ]
+  ],
+  "2e-leelo-sis": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-SIS-15"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-SIS-15"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-SIS-15"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-SIS-15"
+   ]
+  ],
+  "2e-errores-sis": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-SIS-16"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-SIS-16"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-SIS-16"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-SIS-16"
+   ]
+  ],
+  "2e-leelo-fun": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-FUN-24"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-FUN-24"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-FUN-24"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-FUN-24"
+   ]
+  ],
+  "2e-errores-fun": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-FUN-25"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-FUN-25"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-FUN-25"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-FUN-25"
+   ]
+  ],
+  "2e-leelo-geo": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-GEO-30"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-GEO-30"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-GEO-30"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-GEO-30"
+   ]
+  ],
+  "2e-errores-geo": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-GEO-31"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-GEO-31"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-GEO-31"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-GEO-31"
+   ]
+  ],
+  "2e-leelo-cue": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-CUE-22"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-CUE-22"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-CUE-22"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-CUE-22"
+   ]
+  ],
+  "2e-errores-cue": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-CUE-23"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-CUE-23"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-CUE-23"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-CUE-23"
+   ]
+  ],
+  "2e-leelo-est": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-EST-21"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-EST-21"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-EST-21"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-EST-21"
+   ]
+  ],
+  "2e-errores-est": [
+   [
+    1,
+    "Ejercicio 1",
+    "Exercise 1",
+    "2E-EST-22"
+   ],
+   [
+    2,
+    "Ejercicio 2",
+    "Exercise 2",
+    "2E-EST-22"
+   ],
+   [
+    3,
+    "Ejercicio 3",
+    "Exercise 3",
+    "2E-EST-22"
+   ],
+   [
+    4,
+    "Ejercicio 4",
+    "Exercise 4",
+    "2E-EST-22"
+   ]
+  ]
+ },
+ "des": {
+  "2e-combinadas-enteros": [
+   "2E-ENT-04",
+   "2E-ENT-21",
+   "2E-ENT-23",
+   "2E-ENT-25"
+  ],
+  "2e-potencias": [
+   "2E-ENT-06",
+   "2E-ENT-07",
+   "2E-ENT-08",
+   "2E-ENT-09"
+  ],
+  "2e-raices": [
+   "2E-ENT-17",
+   "2E-ENT-18",
+   "2E-ENT-19",
+   "2E-ENT-20",
+   "2E-ENT-24"
+  ],
+  "2e-fracciones-signo": [
+   "2E-FRD-05",
+   "2E-FRD-06",
+   "2E-FRD-26",
+   "2E-FRD-30"
+  ],
+  "2e-combinadas-fracciones": [
+   "2E-FRD-07",
+   "2E-FRD-08",
+   "2E-FRD-09",
+   "2E-FRD-10"
+  ],
+  "2e-decimales": [
+   "2E-FRD-12",
+   "2E-FRD-13",
+   "2E-FRD-24",
+   "2E-FRD-25"
+  ],
+  "2e-recta-y-orden": [
+   "2E-FRD-02",
+   "2E-FRD-03",
+   "2E-FRD-04",
+   "2E-FRD-18"
+  ],
+  "2e-problemas-fracciones": [
+   "2E-FRD-27",
+   "2E-FRD-28",
+   "2E-FRD-29"
+  ],
+  "2e-magnitudes": [
+   "2E-PRO-02",
+   "2E-PRO-03",
+   "2E-PRO-04"
+  ],
+  "2e-proporcionalidad": [
+   "2E-PRO-05",
+   "2E-PRO-06",
+   "2E-PRO-07",
+   "2E-PRO-24"
+  ],
+  "2e-porcentajes": [
+   "2E-PRO-13",
+   "2E-PRO-14",
+   "2E-PRO-15",
+   "2E-PRO-16"
+  ],
+  "2e-variaciones": [
+   "2E-PRO-17",
+   "2E-PRO-18",
+   "2E-PRO-19",
+   "2E-PRO-20"
+  ],
+  "2e-lenguaje-algebraico": [
+   "2E-ALG-01",
+   "2E-ALG-02",
+   "2E-ALG-03",
+   "2E-ALG-32"
+  ],
+  "2e-identidades-notables": [
+   "2E-ALG-13",
+   "2E-ALG-14",
+   "2E-ALG-15"
+  ],
+  "2e-ecuaciones": [
+   "2E-ALG-18",
+   "2E-ALG-19",
+   "2E-ALG-20",
+   "2E-ALG-21"
+  ],
+  "2e-problemas-ecuaciones": [
+   "2E-ALG-22",
+   "2E-ALG-23",
+   "2E-ALG-24",
+   "2E-ALG-36"
+  ],
+  "2e-segundo-grado": [
+   "2E-ALG-25",
+   "2E-ALG-26",
+   "2E-ALG-27",
+   "2E-ALG-28"
+  ],
+  "2e-dos-incognitas": [
+   "2E-SIS-01",
+   "2E-SIS-02",
+   "2E-SIS-03"
+  ],
+  "2e-metodos-sistemas": [
+   "2E-SIS-04",
+   "2E-SIS-05",
+   "2E-SIS-06",
+   "2E-SIS-07",
+   "2E-SIS-08"
+  ],
+  "2e-sistema-grafico": [
+   "2E-SIS-09",
+   "2E-SIS-10",
+   "2E-SIS-11"
+  ],
+  "2e-problemas-sistemas": [
+   "2E-SIS-12",
+   "2E-SIS-13",
+   "2E-SIS-14"
+  ],
+  "2e-coordenadas": [
+   "2E-FUN-01",
+   "2E-FUN-02",
+   "2E-FUN-03",
+   "2E-FUN-12"
+  ],
+  "2e-lee-la-grafica": [
+   "2E-FUN-04",
+   "2E-FUN-05",
+   "2E-FUN-06",
+   "2E-FUN-09"
+  ],
+  "2e-crecimiento": [
+   "2E-FUN-07",
+   "2E-FUN-08",
+   "2E-FUN-10",
+   "2E-FUN-11"
+  ],
+  "2e-funcion-lineal": [
+   "2E-FUN-13",
+   "2E-FUN-14",
+   "2E-FUN-15",
+   "2E-FUN-17"
+  ],
+  "2e-rectas-y-modelos": [
+   "2E-FUN-16",
+   "2E-FUN-18",
+   "2E-FUN-23"
+  ],
+  "2e-pitagoras": [
+   "2E-GEO-07",
+   "2E-GEO-08",
+   "2E-GEO-09",
+   "2E-GEO-10"
+  ],
+  "2e-areas": [
+   "2E-GEO-11",
+   "2E-GEO-12",
+   "2E-GEO-13",
+   "2E-GEO-14"
+  ],
+  "2e-semejanza": [
+   "2E-GEO-19",
+   "2E-GEO-20",
+   "2E-GEO-21",
+   "2E-GEO-22",
+   "2E-GEO-23"
+  ],
+  "2e-poliedros": [
+   "2E-CUE-01",
+   "2E-CUE-02",
+   "2E-CUE-03",
+   "2E-CUE-04"
+  ],
+  "2e-areas-cuerpos": [
+   "2E-CUE-08",
+   "2E-CUE-09",
+   "2E-CUE-10",
+   "2E-CUE-11",
+   "2E-CUE-12"
+  ],
+  "2e-volumenes": [
+   "2E-CUE-14",
+   "2E-CUE-15",
+   "2E-CUE-16",
+   "2E-CUE-17",
+   "2E-CUE-18"
+  ],
+  "2e-capacidad": [
+   "2E-CUE-13",
+   "2E-CUE-19",
+   "2E-CUE-20",
+   "2E-CUE-21"
+  ],
+  "2e-poblacion-y-variables": [
+   "2E-EST-01",
+   "2E-EST-02",
+   "2E-EST-03"
+  ],
+  "2e-frecuencias": [
+   "2E-EST-04",
+   "2E-EST-05",
+   "2E-EST-06",
+   "2E-EST-07"
+  ],
+  "2e-graficos": [
+   "2E-EST-08",
+   "2E-EST-09",
+   "2E-EST-10",
+   "2E-EST-11",
+   "2E-EST-12"
+  ],
+  "2e-centralizacion": [
+   "2E-EST-13",
+   "2E-EST-14",
+   "2E-EST-15",
+   "2E-EST-16"
+  ],
+  "2e-analiza-los-datos": [
+   "2E-EST-17",
+   "2E-EST-18",
+   "2E-EST-19",
+   "2E-EST-20"
+  ],
+  "2e-exponente-negativo": [
+   "2E-ENT-10",
+   "2E-ENT-11",
+   "2E-ENT-12"
+  ],
+  "2e-notacion-cientifica": [
+   "2E-ENT-13",
+   "2E-ENT-14",
+   "2E-ENT-15",
+   "2E-ENT-16",
+   "2E-ENT-22"
+  ],
+  "2e-decimales-periodicos": [
+   "2E-FRD-14",
+   "2E-FRD-15",
+   "2E-FRD-17",
+   "2E-FRD-19"
+  ],
+  "2e-aproximacion": [
+   "2E-FRD-20",
+   "2E-FRD-21",
+   "2E-FRD-22",
+   "2E-FRD-23"
+  ],
+  "2e-repartos-y-escalas": [
+   "2E-PRO-08",
+   "2E-PRO-09",
+   "2E-PRO-10",
+   "2E-PRO-12"
+  ],
+  "2e-compras-y-facturas": [
+   "2E-PRO-11",
+   "2E-PRO-21",
+   "2E-PRO-22",
+   "2E-PRO-23"
+  ],
+  "2e-monomios": [
+   "2E-ALG-04",
+   "2E-ALG-05",
+   "2E-ALG-06",
+   "2E-ALG-07"
+  ],
+  "2e-polinomios": [
+   "2E-ALG-08",
+   "2E-ALG-09",
+   "2E-ALG-10",
+   "2E-ALG-11",
+   "2E-ALG-12"
+  ],
+  "2e-segundo-grado-problemas": [
+   "2E-ALG-29",
+   "2E-ALG-30",
+   "2E-ALG-31"
+  ],
+  "2e-algoritmos-y-patrones": [
+   "2E-ALG-33",
+   "2E-ALG-34",
+   "2E-ALG-35",
+   "2E-ALG-37"
+  ],
+  "2e-parabolas": [
+   "2E-FUN-19",
+   "2E-FUN-20",
+   "2E-FUN-21",
+   "2E-FUN-22"
+  ],
+  "2e-angulos-y-triangulos": [
+   "2E-GEO-03",
+   "2E-GEO-05",
+   "2E-GEO-06"
+  ],
+  "2e-medir-y-localizar": [
+   "2E-GEO-15",
+   "2E-GEO-16",
+   "2E-GEO-17",
+   "2E-GEO-18",
+   "2E-GEO-29"
+  ],
+  "2e-movimientos": [
+   "2E-GEO-24",
+   "2E-GEO-25",
+   "2E-GEO-26",
+   "2E-GEO-27",
+   "2E-GEO-28"
+  ],
+  "2e-desarrollos-y-vistas": [
+   "2E-CUE-05",
+   "2E-CUE-06",
+   "2E-CUE-07"
+  ],
+  "2e-leelo-ent": [
+   "2E-ENT-26"
+  ],
+  "2e-errores-ent": [
+   "2E-ENT-27"
+  ],
+  "2e-leelo-frd": [
+   "2E-FRD-31"
+  ],
+  "2e-errores-frd": [
+   "2E-FRD-32"
+  ],
+  "2e-leelo-pro": [
+   "2E-PRO-25"
+  ],
+  "2e-errores-pro": [
+   "2E-PRO-26"
+  ],
+  "2e-leelo-alg": [
+   "2E-ALG-38"
+  ],
+  "2e-errores-alg": [
+   "2E-ALG-39"
+  ],
+  "2e-leelo-sis": [
+   "2E-SIS-15"
+  ],
+  "2e-errores-sis": [
+   "2E-SIS-16"
+  ],
+  "2e-leelo-fun": [
+   "2E-FUN-24"
+  ],
+  "2e-errores-fun": [
+   "2E-FUN-25"
+  ],
+  "2e-leelo-geo": [
+   "2E-GEO-30"
+  ],
+  "2e-errores-geo": [
+   "2E-GEO-31"
+  ],
+  "2e-leelo-cue": [
+   "2E-CUE-22"
+  ],
+  "2e-errores-cue": [
+   "2E-CUE-23"
+  ],
+  "2e-leelo-est": [
+   "2E-EST-21"
+  ],
+  "2e-errores-est": [
+   "2E-EST-22"
+  ]
+ },
+ "repaso": [
+  [
+   "2E-ENT-01",
+   [
+    "jerarquia",
+    "parentesis"
+   ]
+  ],
+  [
+   "2E-ENT-02",
+   [
+    "venn",
+    "factorizaciones"
+   ]
+  ],
+  [
+   "2E-ENT-03",
+   [
+    "clasificador",
+    "reloj",
+    "baldosas"
+   ]
+  ],
+  [
+   "2E-ENT-05",
+   [
+    "dos-signos",
+    "signos-producto"
+   ]
+  ],
+  [
+   "2E-FRD-01",
+   [
+    "simplifica",
+    "equivalentes"
+   ]
+  ],
+  [
+   "2E-FRD-11",
+   [
+    "suma-resta-decimales",
+    "multiplica-divide-decimales"
+   ]
+  ],
+  [
+   "2E-FRD-16",
+   [
+    "fraccion-decimal"
+   ]
+  ],
+  [
+   "2E-PRO-01",
+   [
+    "razones"
+   ]
+  ],
+  [
+   "2E-ALG-16",
+   [
+    "es-solucion"
+   ]
+  ],
+  [
+   "2E-ALG-17",
+   [
+    "resuelve",
+    "transposicion"
+   ]
+  ],
+  [
+   "2E-GEO-01",
+   [
+    "clasifica-angulo"
+   ]
+  ],
+  [
+   "2E-GEO-02",
+   [
+    "angulo-que-falta"
+   ]
+  ],
+  [
+   "2E-GEO-04",
+   [
+    "nombre-mas-preciso",
+    "nombra-poligono"
+   ]
+  ]
+ ]
+}
