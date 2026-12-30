@@ -187,15 +187,15 @@ export const INTRO = {
       <p>You do not have to calculate anything: just choose.</p>`,
   },
   elige: {
-    es: `<h2>Cómo se hace</h2><p>Un jardín rectangular mide 12 m por 8 m.</p>${introCalculo('es')}
-      <p>Si piden la valla para rodearlo, la respuesta es <strong>40 m</strong>; si piden el césped para cubrirlo, <strong>96 m²</strong>. Fíjate también en la unidad: <strong>40 m²</strong> y <strong>96 m</strong> no valen.</p>`,
-    en: `<h2>How it works</h2><p>A rectangular garden is 12 m by 8 m.</p>${introCalculo('en')}
-      <p>If you are asked for the fence to go round it, the answer is <strong>40 m</strong>; if you are asked for the lawn to cover it, <strong>96 m²</strong>. Look at the unit too: <strong>40 m²</strong> and <strong>96 m</strong> are wrong.</p>`,
+    es: `<h2>Cómo se hace</h2><p>Un jardín rectangular mide 12&nbsp;m por 8&nbsp;m.</p>${introCalculo('es')}
+      <p>Si piden la valla para rodearlo, la respuesta es <strong>40&nbsp;m</strong>; si piden el césped para cubrirlo, <strong>96&nbsp;m²</strong>. Fíjate también en la unidad: <strong>40&nbsp;m²</strong> y <strong>96&nbsp;m</strong> no valen.</p>`,
+    en: `<h2>How it works</h2><p>A rectangular garden is 12&nbsp;m by 8&nbsp;m.</p>${introCalculo('en')}
+      <p>If you are asked for the fence to go round it, the answer is <strong>40&nbsp;m</strong>; if you are asked for the lawn to cover it, <strong>96&nbsp;m²</strong>. Look at the unit too: <strong>40&nbsp;m²</strong> and <strong>96&nbsp;m</strong> are wrong.</p>`,
   },
   calcula: {
-    es: `<h2>Cómo se hace</h2><p>Un jardín rectangular mide 12 m por 8 m. Cada vez piden una sola cosa: el perímetro o el área.</p>${introCalculo('es')}
+    es: `<h2>Cómo se hace</h2><p>Un jardín rectangular mide 12&nbsp;m por 8&nbsp;m. Cada vez piden una sola cosa: el perímetro o el área.</p>${introCalculo('es')}
       <p>Escribe el número y elige su unidad con los botones <strong>m</strong> y <strong>m²</strong>.</p>`,
-    en: `<h2>How it works</h2><p>A rectangular garden is 12 m by 8 m. Each time you are asked for just one thing: the perimeter or the area.</p>${introCalculo('en')}
+    en: `<h2>How it works</h2><p>A rectangular garden is 12&nbsp;m by 8&nbsp;m. Each time you are asked for just one thing: the perimeter or the area.</p>${introCalculo('en')}
       <p>Write the number and choose its unit with the <strong>m</strong> and <strong>m²</strong> buttons.</p>`,
   },
 };

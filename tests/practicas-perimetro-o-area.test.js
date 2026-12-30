@@ -86,6 +86,13 @@ test('perimetro-o-area · variedad: ítems distintos y contextos repartidos', ()
   assert.ok(new Set(items(ej2, 7).map(i => i.ctx)).size >= 6);
 });
 
+test('perimetro-o-area · introducciones: el número y su unidad no se separan (a 375 px salía «8» al final de una línea y «m.» en la siguiente; tarea 295)', () => {
+  for (const clave of ['elige', 'calcula']) for (const idioma of ['es', 'en']) {
+    const t = X.INTRO[clave][idioma].replace(/<[^>]+>/g, '');
+    assert.doesNotMatch(t, /\d (?:m|cm)²?(?![a-z])/, `${clave} ${idioma}`);
+  }
+});
+
 test('perimetro-o-area · ej. 2: ningún ítem pasa del 10 % aunque la reserva aparte muchos casos de un contexto (tarea 295)', () => {
   const rng = crearRng(1701), cuenta = new Map(), n = 20000;
   for (let i = 0; i < n; i++) { const k = L.claveDe(L.generarElige(rng)); cuenta.set(k, (cuenta.get(k) ?? 0) + 1); }
