@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-30T17:32:44Z por s-20261230T172643-b431b937 (P2E T04, al cerrar la 04)
+Regenerado: 2026-12-30T17:36:06Z por s-20261230T173524-879d8786 (P2E T03, al reclamar la 03)
 
 ## Antes de hacer nada
 
@@ -43,7 +43,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 |---|---|---|---|---|---|---|
 | 01 | Inventario de destrezas de 2.º, por tema, con requisitos y test | ninguna | 90 min | ALTO | — | LISTA (s-20261230T142423-48d8674b, 2026-12-30T14:41:15Z) |
 | 02 | Diseño técnico: el curso en la app y los pendientes de 1.º | ninguna | 60 min | ALTO | — | LISTA (s-20261230T150447-bb7f53fa, 2026-12-30T15:14:54Z) |
-| 03 | Implementar el curso y los pendientes de 1.º | 02 LISTA | 120 min | ALTO | — | PENDIENTE |
+| 03 | Implementar el curso y los pendientes de 1.º | 02 LISTA | 120 min | ALTO | — | EN CURSO (s-20261230T173524-879d8786, desde 2026-12-30T17:35:24Z, caduca 2026-12-30T21:35:24Z) |
 | 04 | Revisar los tipos de 2.º de septiembre | 01 LISTA | 60 min | MEDIO | — | LISTA (s-20261230T172643-b431b937, 2026-12-30T17:32:44Z) |
 | 05 | Plan de las prácticas de 2.º y alta de sus fichas | 01, 02, 04 LISTAS | 90 min | ALTO | — | PENDIENTE |
 
