@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-30T22:09:07Z por s-20261230T215859-be6df9ec (P2E T07, al cerrar la 07; 13-24, 26-31 etc. con su pieza siguen esperando las 08-12)
+Regenerado: 2026-12-30T22:30:00Z por s-20261230T222834-3f69f8d7 (P2E T08, al reclamar la 08; solo su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -48,7 +48,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 05 | Plan de las prácticas de 2.º y alta de sus fichas | 01, 02, 04 LISTAS | 90 min | ALTO | — | LISTA (s-20261230T210837-4a57a89e, 2026-12-30T21:23:48Z) |
 | 06 | Bloque B del curso: el panel y el informe por vista | 03 | 120 min | ALTO | — | LISTA (s-20261230T212914-36d47589, 2026-12-30T21:48:55Z) |
 | 07 | Base de las prácticas de 2.º: catálogo, destrezas, esqueletos y test de cobertura | 01, 03, 05 | 90 min | MEDIO | — | LISTA (s-20261230T215859-be6df9ec, 2026-12-30T22:09:07Z) |
-| 08 | Pieza común de 2.º: `practicas/_comun/polinomios.js` (monomios, polinomios y ecuaciones exactas) | 05 | 120 min | ALTO | — | LIBRE |
+| 08 | Pieza común de 2.º: `practicas/_comun/polinomios.js` (monomios, polinomios y ecuaciones exactas) | 05 | 120 min | ALTO | — | EN CURSO (s-20261230T222834-3f69f8d7, desde 2026-12-30T22:28:34Z) |
 | 09 | Pieza común de 2.º: `practicas/_comun/graficas.js` (el plano cartesiano y las gráficas en SVG) | 05 | 120 min | ALTO | — | LIBRE |
 | 10 | Pieza común de 2.º: `practicas/_comun/geometria2.js` (la geometría plana de 2.º sobre geometria.js de 1.º) | 05 | 120 min | ALTO | — | LIBRE |
 | 11 | Pieza común de 2.º: `practicas/_comun/cuerpos.js` (los cuerpos geométricos en SVG, sus desarrollos, vistas, áreas y volúmenes) | 05 | 120 min | ALTO | — | LIBRE |
