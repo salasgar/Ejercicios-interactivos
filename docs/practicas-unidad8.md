@@ -23,7 +23,13 @@ Son trece mini-aplicaciones para 1.º ESO bilingüe sobre la unidad 8, **Geometr
   distractores, cada uno con `null` cuando no sirve), la huella FNV-1a del caso normalizado por valor y por figura, y
   **el banco de contextos con la cota del acta**. La API está en su cabecera y en la ENTREGA de la tarea 257.
 
-**Publicadas** (a 2026-12-23): ninguna. La tarea 271 revisó el paquete 1 (`clasifica-angulo`, `angulo-que-falta` y `leelo8`)
+**Publicadas** (a 2026-12-30): `clasifica-angulo`, `angulo-que-falta`, `unidades-superficie`, `perimetro-o-area` y `leelo8`
+(paquetes 1 y 2 y la de toda la unidad), por la tarea 295: revisadas otra vez enteras (barridos de 20 000 ítems por ejercicio,
+clics a 375 y 1200 px en los dos idiomas, capturas miradas) y cotejadas con **todo** el papel de la U8 (hojas 1-6, exámenes 1-6 con
+sus cuestionarios y versiones, finales A y B), con las listas de reserva completadas en cada una; arreglos pequeños en su propio
+commit (`salidas/295-publicar-u8-paquetes-1-2/ENTREGA.md`). Siguen sin publicar las de los paquetes 3-6 (tareas 296 y 297).
+
+Historia hasta el 23-12. La tarea 271 revisó el paquete 1 (`clasifica-angulo`, `angulo-que-falta` y `leelo8`)
 y reabrió las tres (`reparto-practicas-u2/hechos/reabiertas/258--…`, `259--…` y `270--…`; cerradas el 10-12, falta volver a
 revisarlas y publicarlas). La tarea 272 revisó el paquete 2 (`unidades-superficie` y `perimetro-o-area`) y reabrió las dos
 (`…/260--s-20261214T120024-95ef1add-revision.md` y `261--…`): sacaban casos del papel y les faltaba una lista de reserva que
@@ -216,12 +222,12 @@ unidad 8:
 Una fila por práctica, en el orden de los paquetes de la portada. Los ejercicios y las cotas de cada una están en su ENTREGA
 (`reparto-practicas-u2/salidas/NN-<slug>/`) y los escribe aquí la tarea que la publique (271-276).
 
-| id | Práctica | Ejercicios | Paquete | Estado (23-12-2026) |
+| id | Práctica | Ejercicios | Paquete | Estado (30-12-2026) |
 |---|---|---|---|---|
-| 103 | `clasifica-angulo` | 3: por su medida, en la figura, ¿cuál es…? | 1 | reabierta por la 271 (rótulos del ej. 3, inglés, un caso de la hoja); cerrada otra vez el 10-12, falta revisarla y publicarla |
-| 104 | `angulo-que-falta` | 4: dos rectas que se cortan, en el triángulo, en línea recta, entre paralelas | 1 | reabierta por la 271 (falta su `estilos.css`; dos frases de feedback); cerrada otra vez el 10-12, falta revisarla y publicarla |
-| 105 | `unidades-superficie` | 4: ¿por cuánto se multiplica?, cambia de unidad (m², dm², cm²), la hectárea, ¿cuál es mayor? | 2 | reabierta por la 272 (casos del examen 2 y del final A, «10,000» en inglés, un feedback del ej. 4); cerrada otra vez el 14-12, falta revisarla y publicarla |
-| 106 | `perimetro-o-area` | 3: ¿qué te piden?, elige la respuesta, calcula las dos | 2 | reabierta por la 272 (casos del papel, regla 10 en el ej. 3, «(m)» con figuras en cm); cerrada otra vez el 14-12, falta revisarla y publicarla |
+| 103 | `clasifica-angulo` | 3: por su medida, en la figura, ¿cuál es…? | 1 | **publicada** el 30-12 por la 295 (reserva completada con los finales A) |
+| 104 | `angulo-que-falta` | 4: dos rectas que se cortan, en el triángulo, en línea recta, entre paralelas | 1 | **publicada** el 30-12 por la 295 (reserva completada: exámenes 2 y 6, cuestionarios, hoja 3 y finales A) |
+| 105 | `unidades-superficie` | 4: ¿por cuánto se multiplica?, cambia de unidad (m², dm², cm²), la hectárea, ¿cuál es mayor? | 2 | **publicada** el 30-12 por la 295 (reserva completada: examen 3, cuestionario 2 y las cadenas enteras de los finales A) |
+| 106 | `perimetro-o-area` | 3: ¿qué te piden?, elige la respuesta, calcula lo que piden (el perímetro o el área, uno por ítem) | 2 | **publicada** el 30-12 por la 295 (reserva completada: exámenes 3, 5 y 6, cuestionarios y hojas 2, 5 y 6; el contexto se sortea una vez, para que la pista no pase del 10 %) |
 | 107 | `hipotenusa-o-cateto` | 3: señala la hipotenusa, ¿se suma o se resta?, elige el planteamiento | 3 | reabierta por la 273 (reserva de Pitágoras; una mayúscula tras los dos puntos); cerrada otra vez el 21-12 (reserva por la opción A de Juan Luis), falta revisarla y publicarla |
 | 108 | `pitagoras-figura` | 4: la hipotenusa, un cateto, la diagonal del rectángulo, mezclados | 3 | reabierta por la 273 (reserva de Pitágoras; «10,000» en inglés; «tablero» fuera de la cota del acta); cerrada otra vez el 16-12 (reserva por la opción A de Juan Luis), falta revisarla y publicarla |
 | 109 | `nombra-poligono` | 3: ¿cómo se llama?, ¿cuántos lados tiene?, elige el polígono (de 3 a 10 lados; regulares, irregulares y cóncavos) | 4 | reabierta por la 274 («a octagon» en inglés; feedback del ej. 1 sin artículo); sin reserva (cotejo: 0 por la forma); cerrada otra vez el 16-12, falta revisarla y publicarla |
@@ -230,7 +236,7 @@ Una fila por práctica, en el orden de los paquetes de la portada. Los ejercicio
 | 112 | `que-movimiento` | 3: ¿qué movimiento es?, elige la imagen, descríbelo | 5 | reabierta por la 275 (giros fuera de un vértice; medidas falsas y «·» en el ej. 2; «un cuadro» falso; casos del final B, con la reserva calculada; campos del 3a sin rótulo); cerrada otra vez el 21-12, falta revisarla y publicarla |
 | 113 | `cuenta-ejes` | 3: ¿cuántos ejes tiene?, ¿es un eje de simetría?, ¿cuáles tienen eje? (cuadriláteros, triángulos, regulares, el círculo y letras de palo) | 6 | reabierta por la 276 (casos de la hoja 6 y del examen 6, con la reserva calculada y probada; el ejemplo de la introducción es un caso del examen 6) |
 | 114 | `errores8` | 3: ¿dónde está el error? (en columnas), ¿qué error es?, corrígelo | toda la unidad (se publica con el 3) | reabierta por la 273 (no filtra por fecha en la app; figura de Pitágoras contra el enunciado; reserva); cerrada otra vez el 21-12, falta revisarla y publicarla |
-| 115 | `leelo8` | 4: la palabra, léelo, la consigna, completa | toda la unidad | reabierta por la 271 (inclusiones en «La palabra», casos del papel en «Completa»); cerrada otra vez el 10-12, falta revisarla (con el cotejo final contra todo el papel) y publicarla |
+| 115 | `leelo8` | 4: la palabra, léelo, la consigna, completa | toda la unidad | **publicada** el 30-12 por la 295, con el cotejo final contra todo el papel (se apartan los casos con datos de las consignas y de «Completa»; las definiciones sin datos son contenido) y «10 000 m²» con espacio fino |
 
 ## 7. Qué práctica cubre qué destreza de la unidad 8
 
