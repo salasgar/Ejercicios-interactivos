@@ -35,3 +35,9 @@ nunca `--autostash`); foto del momento. Si paras: `hechos/fallos/293--<sid>.md` 
 
 ## Prohibido
 Nombres de alumnos en ningún sitio: el repositorio es público. `git add .`, `-A`, `commit -a`, `stash`, `--autostash`, `reset --hard`. Cambiar `disponible`.
+
+## Trampas conocidas
+- (s-20261230T165448-4475e65a) Las cotas de la nota D8.7 (7 escaleras, 25 cajas) usaban ternas que no son del acta (12-35-37, 9-40-41) y diagonales que el acta no admite: con el acta y la escalera de la 287 quedan 2 escaleras libres (la de 2,5 m es del papel) y 7 cajas. Manda el acta.
+- (ídem) `trianguloLados` no dibuja un triángulo con un ángulo a menos de 5° de 90° (5-6-8 tiene 87°): los ejemplos fijos con figura, comprobados.
+- (ídem) Un test que busque «NaN» sin distinguir mayúsculas en un HTML con SVG falla por «dominant-baseline»: mirar el texto sin las figuras.
+- (ídem) `tests/practicas-comun.test.js` fija el número de ejercicios de cada práctica y el total de la U8: un ejercicio nuevo lo cambia.

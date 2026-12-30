@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-30T17:19Z por s-20261230T165448-4475e65a al cerrar la 293 (LISTA, commit b61b7ad0; npm test 3835/3835): **regeneración completa** con `hechos/notas/s-20261230T091356-1df0b22e-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-30T16:55Z por s-20261230T165448-4475e65a al reclamar la 293 (dos ejercicios nuevos de la U8): **regeneración completa** con `hechos/notas/s-20261230T091356-1df0b22e-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-30T10:40Z por s-20261230T092521-d129ef70 al cerrar la 295 (LISTA: las cinco publicadas, commits f6cefc4e a de0fec25; npm test 3814/3814): **regeneración completa** con `hechos/notas/s-20261230T091356-1df0b22e-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
@@ -33,8 +35,6 @@ Actualizado 2026-12-28T20:23Z por s-20261228T202231-12e4887d al reclamar la 290 
 Actualizado 2026-12-28T20:12Z por s-20261228T194111-9ca087b3 al cerrar la 289 (LISTA, commit c3461e4d; npm test 3787/3787): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-28T19:41Z por s-20261228T194111-9ca087b3 al reclamar la 289 (el porqué de los «Léelo en inglés»): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-28T19:08Z por s-20261228T185136-4284e491 al cerrar la 294 (LISTA: commits f5f73e19, 368610c4 y 34d34b83; npm test 3777/3777): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -426,16 +426,16 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 290 | Cambios de diseño aprobados en doce ejercicios | tareas/tarea-290-cambios-de-diseno-aprobados.md | 289 | 150 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/290-cambios-de-diseno-aprobados/ | LISTA | terminada 21:02Z (28-dic) · commit ae47734 |
 | 291 | Tres ejercicios nuevos de la U6: cuántas soluciones, cerillas y dos clases de cosas | tareas/tarea-291-ejercicios-nuevos-u6.md | ninguna | 150 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/291-ejercicios-nuevos-u6/ | LISTA | terminada 23:36Z (26-dic) · commit a3bbb4e |
 | 292 | Dos ítems nuevos de la U7: el reparto al revés y el total desde el complementario | tareas/tarea-292-items-nuevos-u7.md | 290 | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/292-items-nuevos-u7/ | LISTA | terminada 21:49Z (28-dic) · commit 54b3b57 |
-| 293 | Dos ejercicios nuevos de la U8: ¿se puede construir el triángulo?, y ¿llega?, ¿cabe? | tareas/tarea-293-ejercicios-nuevos-u8.md | 287 y 295 LISTAS | 120 min | ALTO (Opus 5.5, esfuerzo Alto) | 296 | salidas/293-ejercicios-nuevos-u8/ | EN CURSO | s-20261230T165448-4475e65a · caduca 20:54:48Z (30-dic) |
+| 293 | Dos ejercicios nuevos de la U8: ¿se puede construir el triángulo?, y ¿llega?, ¿cabe? | tareas/tarea-293-ejercicios-nuevos-u8.md | 287 y 295 LISTAS | 120 min | ALTO (Opus 5.5, esfuerzo Alto) | 296 | salidas/293-ejercicios-nuevos-u8/ | LISTA | terminada 17:19Z (30-dic) · commit b61b7ad |
 | 294 | Cuatro arreglos sueltos de la revisión: `semaforo`, `jerarquia-enteros` y `razones` | tareas/tarea-294-arreglos-sueltos-revision.md | 288 | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/294-arreglos-sueltos-revision/ | LISTA | terminada 19:08Z (28-dic) · commit f5f73e1 |
 | 295 | Volver a revisar y publicar las prácticas de los paquetes 1 y 2 de la unidad 8 (`clasifica-angulo`, `angulo-que-falta`, `leelo8`, `unidades-superficie`, `perimetro-o-area`) | tareas/tarea-295-publicar-u8-paquetes-1-2.md | 287 y 290 LISTAS (cambiaron la base y `perimetro-o-area`) · no en paralelo con nada que toque `catalogo.js` o `docs/practicas-unidad8.md` · Disparo: automático | 2 h | ALTO | 293 | reparto-practicas-u2/salidas/295-publicar-u8-paquetes-1-2/ | LISTA | terminada 10:39Z (30-dic) · commit f6cefc4 |
-| 296 | Volver a revisar y publicar las prácticas de los paquetes 3 y 4 de la unidad 8 (`hipotenusa-o-cateto`, `pitagoras-figura`, `errores8`, `nombra-poligono`, `nombre-mas-preciso`) | tareas/tarea-296-publicar-u8-paquetes-3-4.md | 295 LISTA (comparten `catalogo.js` y `docs/practicas-unidad8.md`) · 293 LISTA (añade ejercicios a `hipotenusa-o-cateto` y `nombre-mas-preciso`: se revisan ya c… | 2 h | ALTO | 297 | reparto-practicas-u2/salidas/296-publicar-u8-paquetes-3-4/ | BLOQUEADA | espera a 293 |
+| 296 | Volver a revisar y publicar las prácticas de los paquetes 3 y 4 de la unidad 8 (`hipotenusa-o-cateto`, `pitagoras-figura`, `errores8`, `nombra-poligono`, `nombre-mas-preciso`) | tareas/tarea-296-publicar-u8-paquetes-3-4.md | 295 LISTA (comparten `catalogo.js` y `docs/practicas-unidad8.md`) · 293 LISTA (añade ejercicios a `hipotenusa-o-cateto` y `nombre-mas-preciso`: se revisan ya c… | 2 h | ALTO | 297 | reparto-practicas-u2/salidas/296-publicar-u8-paquetes-3-4/ | PENDIENTE | — |
 | 297 | Volver a revisar y publicar las prácticas de los paquetes 5 y 6 de la unidad 8 (`elementos-circunferencia`, `que-movimiento`, `cuenta-ejes`) | tareas/tarea-297-publicar-u8-paquetes-5-6.md | 296 LISTA (comparten `catalogo.js` y `docs/practicas-unidad8.md`) · no en paralelo con nada que toque `catalogo.js` o `docs/practicas-unidad8.md` · Disparo: au… | 1 h 30 min | ALTO | 277 (la monta Juan Luis delante del panel) | reparto-practicas-u2/salidas/297-publicar-u8-paquetes-5-6/ | BLOQUEADA | espera a 296 |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-30 16:55Z**: BLOQUEADA 3 (277, 296, 297) · EN CURSO 1 (293) · LISTA 293.
+**Foto a 2026-12-30 17:19Z**: BLOQUEADA 2 (277, 297) · LISTA 294 · PENDIENTE 1 (296).
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -453,23 +453,24 @@ apartado 2): los decide la coordinadora.
 
 Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las fichas que lo cambian («Ficheros que toca»).
 
-- `hipotenusa-o-cateto` (tarea ?, ?): la publica la 296 (BLOQUEADA)
-- `pitagoras-figura` (tarea ?, ?): la publica la 296 (BLOQUEADA)
-- `nombra-poligono` (tarea ?, ?): la publica la 296 (BLOQUEADA)
-- `nombre-mas-preciso` (tarea ?, ?): la publica la 296 (BLOQUEADA)
+- `hipotenusa-o-cateto` (tarea ?, ?): la publica la 296 (PENDIENTE)
+- `pitagoras-figura` (tarea ?, ?): la publica la 296 (PENDIENTE)
+- `nombra-poligono` (tarea ?, ?): la publica la 296 (PENDIENTE)
+- `nombre-mas-preciso` (tarea ?, ?): la publica la 296 (PENDIENTE)
 - `elementos-circunferencia` (tarea ?, ?): la publica la 297 (BLOQUEADA)
 - `que-movimiento` (tarea ?, ?): la publica la 297 (BLOQUEADA)
 - `cuenta-ejes` (tarea ?, ?): la publica la 297 (BLOQUEADA)
-- `errores8` (tarea ?, ?): la publica la 296 (BLOQUEADA)
+- `errores8` (tarea ?, ?): la publica la 296 (PENDIENTE)
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (548), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (549), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 293 · 2026-12-30 17:19 · s-20261230T165448-4475e65a · b61b7ad0 (código, tests, catálogo, registro, docs… · — · abierto 16:54:48Z, terminada 2026-12-30T17:19:26Z…
 LISTA · tarea 295 · 2026-12-30 10:39 · s-20261230T092521-d129ef70 · f6cefc4e, d7aa53bd, 7de09eb6, 60c434b9, d636ac81… · f6cefc4e PU2 295: clasifica-angulo, reserva completada con todo el papel de la… · 1 h 14 min (estimada: 2 h)
 LISTA · tarea 292 · 2026-12-28 21:49 · s-20261228T212112-f95da2f1 · 54b3b577 (repartos y que-porcentaje, con sus test… · — · abierto 21:21:12Z, terminada 2026-12-28T21:49:55Z…
 LISTA · tarea 290 · 2026-12-28 21:02 · s-20261228T202231-12e4887d · ae47734c (situaciones), b974f6ca (combinadas-frac… · — · abierto 20:22:31Z, terminada 2026-12-28T21:02:49Z…
