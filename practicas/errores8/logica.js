@@ -16,12 +16,12 @@
 
 import { cantidad, mismoValor, aTexto, numeroATexto, leerCantidad } from '../_comun/proporcion.js';
 import {
-  exacto, contexto, generarDatos, enunciado as enunciadoCtx, ERRORES_TIPICOS as E, normalizarCaso, huella,
+  exacto, contexto, generarDatos, enunciado as enunciadoCtx, ERRORES_TIPICOS as E, normalizarCaso, huella, huellaCaso,
   trianguloAngulos, angulosQueSeCortan, rectangulo, trianguloBaseAltura, trianguloRectangulo, circulo,
 } from '../_comun/geometria.js';
-import { CASOS_HOJA, HUELLAS_EXAMEN } from './reserva.js';
+import { CASOS_HOJA, HUELLAS_EXAMEN, HUELLAS_OTROS } from './reserva.js';
 
-export { CASOS_HOJA, HUELLAS_EXAMEN };
+export { CASOS_HOJA, HUELLAS_EXAMEN, HUELLAS_OTROS };
 
 // ─── Calendario ────────────────────────────────────────────────────────────────
 
@@ -57,7 +57,9 @@ export const aCantidad = x => cantidad(exacto(String(R2(x.v))), x.u);
 
 /** Opción A de Juan Luis (16-12-2026): en Pitágoras el caso es lo que se sabe más su contexto (`datos.ctx`); la hoja 3 y el examen 3 solo van por huella. */
 export const huellaPit = ({ ctx, ...datos }) => huella(`${normalizarCaso('pitagoras', datos)}|ctx=${ctx}`);
-export const esReservado = (tipo, datos) => tipo === 'pitagoras' && (CASOS_HOJA.has(huellaPit(datos)) || HUELLAS_EXAMEN.has(huellaPit(datos)));
+export const esReservado = (tipo, datos) => (tipo === 'pitagoras'
+  ? CASOS_HOJA.has(huellaPit(datos)) || HUELLAS_EXAMEN.has(huellaPit(datos))
+  : HUELLAS_OTROS.has(huellaCaso(tipo, datos)));
 
 // ─── Tipos y rutas ─────────────────────────────────────────────────────────────
 
@@ -73,7 +75,8 @@ tipo({
   params(rng) {
     for (;;) {
       const A = 5 * rng.entero(5, 19), B = 5 * rng.entero(5, 19);
-      if (180 - A - B >= 20) return { A, B };
+      // Tercer ángulo de 25° como mínimo: con 20° el triángulo es tan estrecho que el rótulo de B se va junto a A (revisión de la 296).
+      if (180 - A - B >= 25) return { A, B };
     }
   },
   caso: p => ['triangulo-angulos', { A: p.A, B: p.B }],
@@ -289,12 +292,14 @@ tipo({
   params(rng) {
     for (;;) {
       const k = rng.entero(0, TRIANGULOS.length - 1), t = TRIANGULOS[k], b = rng.entero(...t.b), h = rng.entero(...t.h);
-      if ((b * h) % 2 === 0 && b !== h) return { k, b, h, u: t.u };
+      // La altura es un lado (triángulo rectángulo, el ángulo recto a la izquierda o a la derecha): con la altura dentro,
+      // su rótulo pisaba el lado del triángulo (revisión de la 296; el dibujo de la base lo pone entre los dos).
+      if ((b * h) % 2 === 0 && b !== h) return { k, b, h, u: t.u, recto: rng.azar() < 0.5 ? 'izq' : 'der' };
     }
   },
   caso: p => ['triangulo-base-altura', { base: p.b, altura: p.h }],
   enunciado: (p, i) => trianguloDe(p)[i](q(p.b, p.u, i), q(p.h, p.u, i)),
-  figura: (p, idioma) => trianguloBaseAltura({ base: p.b, altura: p.h, unidad: p.u, idioma }),
+  figura: (p, idioma) => trianguloBaseAltura({ base: p.b, altura: p.h, pie: 0, reflejo: p.recto === 'der', unidad: p.u, idioma }),
   bien: p => V(p.b * p.h / 2, cuad(p.u)),
   rutas: [
     buena('mitad-al-final', {

@@ -157,6 +157,8 @@ export function explicaCorrige(item, ctx) {
 // ─── Ejercicio 4: elige el resultado (JL, 16-12-2026) ───────────────────────────────────────────────────────
 
 /** El error del ejercicio 4 que no está en `ERRORES_TIPICOS`. */
+/** Comillas del nombre del error: españolas en español, inglesas en inglés (la 286 vio «» en el feedback en inglés). */
+const COMILLAS = { abre: { es: '«', en: '“' }, cierra: { es: '»', en: '”' } };
 const NOMBRES_ELIGE = {
   'pi-por-radio': { es: 'Ha multiplicado π por el radio: la longitud es π por el diámetro', en: 'Multiplied π by the radius: the length is π times the diameter' },
 };
@@ -170,7 +172,7 @@ export const opcionElige = (o, idioma) => cuenta(textoOpcion(o, idioma));
 /** El feedback del ejercicio 4: el resultado, de qué error sale lo elegido (con su regla) y cómo se hace. */
 export function explicacionElige(item, elegido, { tt, idioma }) {
   const op = item.opciones.find(o => o.texto === elegido);
-  const error = op?.error ? `<br>${tt(TX.sale_del_error)} «${nombreElige(op.error, tt)}».${reglaEnNegrita(tt(REGLAS[op.error]))}` : '<br>';
+  const error = op?.error ? `<br>${tt(TX.sale_del_error)} ${tt(COMILLAS.abre)}${nombreElige(op.error, tt)}${tt(COMILLAS.cierra)}.${reglaEnNegrita(tt(REGLAS[op.error]))}` : '<br>';
   return `${cuenta(solucionElige(item, idioma))}${error}${tt(TX.bien_hecho)} ${comoElige(item, idioma)}`;
 }
 

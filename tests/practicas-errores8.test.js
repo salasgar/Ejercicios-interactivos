@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { crearRng } from '../practicas/_comun/rng.js';
-import { ERRORES_TIPICOS as E, TERNAS, exacto } from '../practicas/_comun/geometria.js';
+import { ERRORES_TIPICOS as E, TERNAS, exacto, huellaCaso } from '../practicas/_comun/geometria.js';
 import { mismoValor, cantidad } from '../practicas/_comun/proporcion.js';
 import { trianguloRectangulo } from '../practicas/_comun/geometria.js';
 import * as L from '../practicas/errores8/logica.js';
@@ -175,9 +175,11 @@ test('errores8 · la figura se dibuja y su texto alternativo no da la solución'
 });
 
 test('errores8 · la reserva de Pitágoras es por lo que se sabe y su contexto (opción A)', () => {
-  assert.equal(L.CASOS_HOJA.size, 2);
+  assert.equal(L.CASOS_HOJA.size, 7);
   assert.ok(L.HUELLAS_EXAMEN.size >= 15);
-  assert.equal(L.esReservado('rectangulo', { base: 12, altura: 8 }), false);
+  // Los demás tipos van por HUELLAS_OTROS (296), no por las de Pitágoras.
+  const r = { base: 12, altura: 8 };
+  assert.equal(L.esReservado('rectangulo', r), L.HUELLAS_OTROS.has(huellaCaso('rectangulo', r)));
   const rng = crearRng(5), vistos = { hoja: false, examen: false };
   for (let i = 0; i < 40000; i++) for (const t of ['hipotenusa', 'cateto']) {
     const caso = L.TIPOS[t].caso(L.TIPOS[t].params(rng)), hu = L.huellaPit(caso[1]);
@@ -276,5 +278,53 @@ test('errores8 · ej. 4: el feedback y el «No lo sé» dicen el resultado y có
       assert.ok(explicacionElige(item, malo.texto, ctx).includes(TX8.sale_del_error[idioma]));
       assert.ok(!explicacionElige(item, item.solucion, ctx).includes(TX8.sale_del_error[idioma]));
     }
+  }
+});
+
+test('ej. 4 en inglés: el nombre del error entre comillas inglesas, no españolas (la 286 lo vio; revisión de la 296)', () => {
+  const rng = crearRng(2960);
+  const tt = idioma => o => (o && typeof o === 'object' && idioma in o ? o[idioma] : o);
+  for (let i = 0; i < 300; i++) {
+    const it = L.generarElige(rng, '2027-05-31');
+    for (const o of it.opciones.filter(x => x.error)) {
+      const en = explicacionElige(it, o.texto, { tt: tt('en'), idioma: 'en' });
+      assert.doesNotMatch(en, /[«»]/, en);
+      assert.match(en, /“[^”]+”/);
+      assert.match(explicacionElige(it, o.texto, { tt: tt('es'), idioma: 'es' }), /«[^»]+»/);
+    }
+  }
+});
+
+test('triángulo de ángulos: el tercero mide 25° o más (con 20°, el rótulo de B se iba junto a A; revisión de la 296)', () => {
+  const rng = crearRng(2961);
+  for (let i = 0; i < 3000; i++) { const p = L.TIPOS['triangulo-angulo'].params(rng); assert.ok(180 - p.A - p.B >= 25, JSON.stringify(p)); }
+});
+
+test('área del triángulo: la altura es un lado y su rótulo queda fuera del triángulo (con la altura dentro, pisaba un lado; revisión de la 296)', () => {
+  const rng = crearRng(2962); const lados = new Set();
+  for (let i = 0; i < 500; i++) {
+    const p = L.TIPOS['area-triangulo'].params(rng); lados.add(p.recto);
+    const f = L.TIPOS['area-triangulo'].figura(p, 'es');
+    assert.match(f.alt.es ?? f.alt, /lado perpendicular a la base/);
+    const m = /<path d="M([-\d.]+) ([-\d.]+) L([-\d.]+) ([-\d.]+) L([-\d.]+) ([-\d.]+) Z"/.exec(f.svg);
+    const xs = [m[1], m[3], m[5]].map(Number);
+    const alto = [...f.svg.matchAll(/<text x="([-\d.]+)"[^>]*>([^<]*)<\/text>/g)].find(t => t[2].startsWith(String(p.h).replace('.', ',')));
+    assert.ok(Number(alto[1]) < Math.min(...xs) || Number(alto[1]) > Math.max(...xs), `${JSON.stringify(p)}: el rótulo de la altura en x = ${alto[1]}`);
+    const marca = /<path d="M([-\d.]+) ([-\d.]+) L([-\d.]+) ([-\d.]+) L([-\d.]+) ([-\d.]+)" fill="none" stroke="#111827" stroke-width="1.5"/.exec(f.svg);
+    const ys = [m[2], m[4], m[6]].map(Number);
+    for (const [x, y] of [[marca[1], marca[2]], [marca[3], marca[4]], [marca[5], marca[6]]].map(q => q.map(Number))) {
+      assert.ok(x >= Math.min(...xs) - 0.01 && x <= Math.max(...xs) + 0.01 && y >= Math.min(...ys) - 0.01 && y <= Math.max(...ys) + 0.01, `${JSON.stringify(p)}: la marca del ángulo recto, fuera`);
+    }
+  }
+  assert.deepEqual([...lados].sort(), ['der', 'izq']);
+});
+
+test('reserva de los tipos que no son Pitágoras (cotejo de la 296 con todo el papel): 92 huellas, y el ej. 4 no saca ninguna', () => {
+  assert.equal(L.HUELLAS_OTROS.size, 92);
+  assert.equal(L.HUELLAS_EXAMEN.size, 29);
+  assert.equal(L.CASOS_HOJA.size, 7);
+  for (const fecha of ['2027-05-04', '2027-05-31']) {
+    const rng = crearRng(2963);
+    for (let i = 0; i < 2000; i++) { const it = L.generarElige(rng, fecha); assert.equal(L.esReservado(...L.TIPOS[it.t].caso(it.p)), false, JSON.stringify(it.p)); }
   }
 });
