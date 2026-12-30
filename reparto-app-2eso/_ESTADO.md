@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-30T21:09:17Z por s-20261230T210837-4a57a89e (P2E T05, al reclamar la 05)
+Regenerado: 2026-12-30T21:23:48Z por s-20261230T210837-4a57a89e (P2E T05, al cerrar la 05)
 
 ## Antes de hacer nada
 
@@ -39,13 +39,94 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 
 ## Tareas
 
-| N.º | Tarea | Precondición | Duración | Banda | Encadenable con | Estado |
+| N.º | Tarea | Precondición (Espera) | Duración | Banda | Encadenable con | Estado |
 |---|---|---|---|---|---|---|
 | 01 | Inventario de destrezas de 2.º, por tema, con requisitos y test | ninguna | 90 min | ALTO | — | LISTA (s-20261230T142423-48d8674b, 2026-12-30T14:41:15Z) |
 | 02 | Diseño técnico: el curso en la app y los pendientes de 1.º | ninguna | 60 min | ALTO | — | LISTA (s-20261230T150447-bb7f53fa, 2026-12-30T15:14:54Z) |
 | 03 | Implementar el curso y los pendientes de 1.º | 02 LISTA | 120 min | ALTO | — | LISTA (s-20261230T173524-879d8786, 2026-12-30T18:09:23Z) |
 | 04 | Revisar los tipos de 2.º de septiembre | 01 LISTA | 60 min | MEDIO | — | LISTA (s-20261230T172643-b431b937, 2026-12-30T17:32:44Z) |
-| 05 | Plan de las prácticas de 2.º y alta de sus fichas | 01, 02, 04 LISTAS | 90 min | ALTO | — | EN CURSO (s-20261230T210837-4a57a89e, desde 2026-12-30T21:08:37Z, caduca 2026-12-31T00:08:37Z) |
+| 05 | Plan de las prácticas de 2.º y alta de sus fichas | 01, 02, 04 LISTAS | 90 min | ALTO | — | LISTA (s-20261230T210837-4a57a89e, 2026-12-30T21:23:48Z) |
+| 06 | Bloque B del curso: el panel y el informe por vista | 03 | 120 min | ALTO | — | LIBRE |
+| 07 | Base de las prácticas de 2.º: catálogo, destrezas, esqueletos y test de cobertura | 01, 03, 05 | 90 min | MEDIO | — | PENDIENTE |
+| 08 | Pieza común de 2.º: `practicas/_comun/polinomios.js` (monomios, polinomios y ecuaciones exactas) | 05 | 120 min | ALTO | — | PENDIENTE |
+| 09 | Pieza común de 2.º: `practicas/_comun/graficas.js` (el plano cartesiano y las gráficas en SVG) | 05 | 120 min | ALTO | — | PENDIENTE |
+| 10 | Pieza común de 2.º: `practicas/_comun/geometria2.js` (la geometría plana de 2.º sobre geometria.js de 1.º) | 05 | 120 min | ALTO | — | PENDIENTE |
+| 11 | Pieza común de 2.º: `practicas/_comun/cuerpos.js` (los cuerpos geométricos en SVG, sus desarrollos, vistas, áreas y volúmenes) | 05 | 120 min | ALTO | — | PENDIENTE |
+| 12 | Pieza común de 2.º: `practicas/_comun/estadistica.js` (datos con contexto, tablas de frecuencias, gráficos y medidas) | 05 | 120 min | ALTO | — | PENDIENTE |
+| 13 | Práctica de 2.º «Combinadas con enteros» (`2e-combinadas-enteros`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 14 | Práctica de 2.º «Potencias y sus propiedades» (`2e-potencias`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 15 | Práctica de 2.º «Raíces cuadradas» (`2e-raices`) | 07 | 90 min | MEDIO | — | PENDIENTE |
+| 16 | Práctica de 2.º «Operaciones con fracciones» (`2e-fracciones-signo`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 17 | Práctica de 2.º «Combinadas y potencias de fracciones» (`2e-combinadas-fracciones`) | 07 | 90 min | MEDIO | — | PENDIENTE |
+| 18 | Práctica de 2.º «Operaciones con decimales» (`2e-decimales`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 19 | Práctica de 2.º «Ordenar y situar en la recta» (`2e-recta-y-orden`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 20 | Práctica de 2.º «Problemas con fracciones y decimales» (`2e-problemas-fracciones`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 21 | Práctica de 2.º «¿Directa, inversa o ninguna?» (`2e-magnitudes`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 22 | Práctica de 2.º «Problemas de proporcionalidad» (`2e-proporcionalidad`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 23 | Práctica de 2.º «Porcentajes» (`2e-porcentajes`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 24 | Práctica de 2.º «Aumentos y disminuciones» (`2e-variaciones`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 25 | Práctica de 2.º «Lenguaje algebraico» (`2e-lenguaje-algebraico`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
+| 26 | Práctica de 2.º «Identidades notables» (`2e-identidades-notables`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
+| 27 | Práctica de 2.º «Ecuaciones de primer grado» (`2e-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
+| 28 | Práctica de 2.º «Problemas con ecuaciones» (`2e-problemas-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
+| 29 | Práctica de 2.º «Ecuaciones de segundo grado» (`2e-segundo-grado`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
+| 30 | Práctica de 2.º «Ecuaciones con dos incógnitas» (`2e-dos-incognitas`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
+| 31 | Práctica de 2.º «Métodos de resolución» (`2e-metodos-sistemas`) | 07, 08 | 90 min | MEDIO | — | PENDIENTE |
+| 32 | Práctica de 2.º «Sistemas gráficos» (`2e-sistema-grafico`) | 07, 08, 09 | 60 min | MEDIO | — | PENDIENTE |
+| 33 | Práctica de 2.º «Problemas con sistemas» (`2e-problemas-sistemas`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
+| 34 | Práctica de 2.º «Coordenadas y funciones» (`2e-coordenadas`) | 07, 08, 09 | 60 min | MEDIO | — | PENDIENTE |
+| 35 | Práctica de 2.º «Lee la gráfica» (`2e-lee-la-grafica`) | 07, 09 | 60 min | MEDIO | — | PENDIENTE |
+| 36 | Práctica de 2.º «Crecimiento, máximos y mínimos» (`2e-crecimiento`) | 07, 09 | 60 min | MEDIO | — | PENDIENTE |
+| 37 | Práctica de 2.º «Función lineal y afín» (`2e-funcion-lineal`) | 07, 08, 09 | 60 min | MEDIO | — | PENDIENTE |
+| 38 | Práctica de 2.º «Rectas y modelos» (`2e-rectas-y-modelos`) | 07, 08, 09 | 60 min | MEDIO | — | PENDIENTE |
+| 39 | Práctica de 2.º «Teorema de Pitágoras» (`2e-pitagoras`) | 07, 10 | 90 min | MEDIO | — | PENDIENTE |
+| 40 | Práctica de 2.º «Áreas y perímetros» (`2e-areas`) | 07, 10 | 90 min | MEDIO | — | PENDIENTE |
+| 41 | Práctica de 2.º «Semejanza y Tales» (`2e-semejanza`) | 07, 10 | 90 min | MEDIO | — | PENDIENTE |
+| 42 | Práctica de 2.º «Poliedros y cuerpos» (`2e-poliedros`) | 07, 11 | 60 min | MEDIO | — | PENDIENTE |
+| 43 | Práctica de 2.º «Áreas de cuerpos» (`2e-areas-cuerpos`) | 07, 11 | 90 min | MEDIO | — | PENDIENTE |
+| 44 | Práctica de 2.º «Volúmenes» (`2e-volumenes`) | 07, 11 | 90 min | MEDIO | — | PENDIENTE |
+| 45 | Práctica de 2.º «Volumen y capacidad» (`2e-capacidad`) | 07, 11 | 60 min | MEDIO | — | PENDIENTE |
+| 46 | Práctica de 2.º «Población, muestra y variables» (`2e-poblacion-y-variables`) | 07, 12 | 60 min | MEDIO | — | PENDIENTE |
+| 47 | Práctica de 2.º «Tablas de frecuencias» (`2e-frecuencias`) | 07, 12 | 60 min | MEDIO | — | PENDIENTE |
+| 48 | Práctica de 2.º «Gráficos estadísticos» (`2e-graficos`) | 07, 12 | 90 min | MEDIO | — | PENDIENTE |
+| 49 | Práctica de 2.º «Media, mediana y moda» (`2e-centralizacion`) | 07, 12 | 60 min | MEDIO | — | PENDIENTE |
+| 50 | Práctica de 2.º «Analiza los datos» (`2e-analiza-los-datos`) | 07, 12 | 60 min | MEDIO | — | PENDIENTE |
+| 51 | Práctica de 2.º «Exponente cero y negativo» (`2e-exponente-negativo`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 52 | Práctica de 2.º «Notación científica» (`2e-notacion-cientifica`) | 07 | 90 min | MEDIO | — | PENDIENTE |
+| 53 | Práctica de 2.º «Decimales periódicos» (`2e-decimales-periodicos`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 54 | Práctica de 2.º «Redondeo y error» (`2e-aproximacion`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 55 | Práctica de 2.º «Repartos, escalas y velocidad» (`2e-repartos-y-escalas`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 56 | Práctica de 2.º «Compras, divisas y facturas» (`2e-compras-y-facturas`) | 07 | 60 min | MEDIO | — | PENDIENTE |
+| 57 | Práctica de 2.º «Valor numérico y monomios» (`2e-monomios`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
+| 58 | Práctica de 2.º «Polinomios» (`2e-polinomios`) | 07, 08 | 90 min | MEDIO | — | PENDIENTE |
+| 59 | Práctica de 2.º «Más segundo grado» (`2e-segundo-grado-problemas`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
+| 60 | Práctica de 2.º «Patrones y algoritmos» (`2e-algoritmos-y-patrones`) | 07, 08 | 90 min | MEDIO | — | PENDIENTE |
+| 61 | Práctica de 2.º «Parábolas» (`2e-parabolas`) | 07, 08, 09 | 60 min | MEDIO | — | PENDIENTE |
+| 62 | Práctica de 2.º «Ángulos de polígonos y triángulos» (`2e-angulos-y-triangulos`) | 07, 10 | 60 min | MEDIO | — | PENDIENTE |
+| 63 | Práctica de 2.º «Medir y localizar» (`2e-medir-y-localizar`) | 07, 10 | 90 min | MEDIO | — | PENDIENTE |
+| 64 | Práctica de 2.º «Movimientos en el plano» (`2e-movimientos`) | 07, 09, 10 | 90 min | MEDIO | — | PENDIENTE |
+| 65 | Práctica de 2.º «Desarrollos y vistas» (`2e-desarrollos-y-vistas`) | 07, 11 | 90 min | MEDIO | — | PENDIENTE |
+| 66 | «Léelo en inglés» y «Caza el error» de 2.º, tema ENT (Enteros, potencias y raíces) | 13, 14, 15, 51, 52 | 90 min | MEDIO | — | PENDIENTE |
+| 67 | «Léelo en inglés» y «Caza el error» de 2.º, tema FRD (Fracciones y decimales) | 16, 17, 18, 19, 20, 53, 54 | 90 min | MEDIO | — | PENDIENTE |
+| 68 | «Léelo en inglés» y «Caza el error» de 2.º, tema PRO (Proporcionalidad y porcentajes) | 21, 22, 23, 24, 55, 56 | 90 min | MEDIO | — | PENDIENTE |
+| 69 | «Léelo en inglés» y «Caza el error» de 2.º, tema ALG (Álgebra y ecuaciones) | 25, 26, 27, 28, 29, 57, 58, 59, 60 | 90 min | MEDIO | — | PENDIENTE |
+| 70 | «Léelo en inglés» y «Caza el error» de 2.º, tema SIS (Sistemas de ecuaciones) | 30, 31, 32, 33 | 90 min | MEDIO | — | PENDIENTE |
+| 71 | «Léelo en inglés» y «Caza el error» de 2.º, tema FUN (Funciones) | 34, 35, 36, 37, 38, 61 | 90 min | MEDIO | — | PENDIENTE |
+| 72 | «Léelo en inglés» y «Caza el error» de 2.º, tema GEO (Geometría plana) | 39, 40, 41, 62, 63, 64 | 90 min | MEDIO | — | PENDIENTE |
+| 73 | «Léelo en inglés» y «Caza el error» de 2.º, tema CUE (Cuerpos geométricos) | 42, 43, 44, 45, 65 | 90 min | MEDIO | — | PENDIENTE |
+| 74 | «Léelo en inglés» y «Caza el error» de 2.º, tema EST (Estadística) | 46, 47, 48, 49, 50 | 90 min | MEDIO | — | PENDIENTE |
+| 75 | Revisar las prácticas de 2.º del tema ENT (Enteros, potencias y raíces) | 66 | 90 min | ALTO | — | PENDIENTE |
+| 76 | Revisar las prácticas de 2.º del tema FRD (Fracciones y decimales) | 67 | 90 min | ALTO | — | PENDIENTE |
+| 77 | Revisar las prácticas de 2.º del tema PRO (Proporcionalidad y porcentajes) | 68 | 90 min | ALTO | — | PENDIENTE |
+| 78 | Revisar las prácticas de 2.º del tema ALG (Álgebra y ecuaciones) | 69 | 90 min | ALTO | — | PENDIENTE |
+| 79 | Revisar las prácticas de 2.º del tema SIS (Sistemas de ecuaciones) | 70 | 90 min | ALTO | — | PENDIENTE |
+| 80 | Revisar las prácticas de 2.º del tema FUN (Funciones) | 71 | 90 min | ALTO | — | PENDIENTE |
+| 81 | Revisar las prácticas de 2.º del tema GEO (Geometría plana) | 72 | 90 min | ALTO | — | PENDIENTE |
+| 82 | Revisar las prácticas de 2.º del tema CUE (Cuerpos geométricos) | 73 | 90 min | ALTO | — | PENDIENTE |
+| 83 | Revisar las prácticas de 2.º del tema EST (Estadística) | 74 | 90 min | ALTO | — | PENDIENTE |
+| 84 | Publicar en el catálogo las prácticas de 2.º revisadas (`disponible: true`) | 75, 76, 77, 78, 79, 80, 81, 82, 83 | 45 min | MEDIO | — | PENDIENTE |
+| 85 | Activar 2.º para los alumnos (septiembre de 2027) | 06, 84, firma F1, Juan Luis: reglas de Firestore publicadas | 120 min | ALTO | — | PENDIENTE |
+| 86 | Temporización de 2.º en la app: semanas, fechas de las unidades y plantilla de tareas | 84, Juan Luis: temporización de 2.º decidida | 90 min | MEDIO | — | PENDIENTE |
 
 Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 5.5, esfuerzo Medio (tabla de `proyecto.md`).
 
@@ -55,6 +136,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 02 · s-20261230T150447-bb7f53fa · 2026-12-30T15:14:54Z · 10 min · `docs/diseno-curso-2eso.md` (curso en `practicas-alumnos`, unidades 21-29 y 20, interruptor, reglas sin publicar, ficheros y tests de la 03); una pregunta no bloqueante en `salidas/02-diseno-curso/ENTREGA.md`
 - 04 · s-20261230T172643-b431b937 · 2026-12-30T17:32:44Z · 7 min · `docs/revision-tipos-2eso.md` (10 tipos: 4 tal cual, 6 con cambios; dos fallos de doble respuesta correcta en `ecuaciones_segundo_grado` y `potencias`)
 - 03 · s-20261230T173524-879d8786 · 2026-12-30T18:09:23Z · 34 min · bloque A del diseño (commit 0388743f): curso y pendientes en el código, unidades 20-29, interruptor `CURSOS` (2.º apagado), portada de 2.º con bloque de 1.º y `?curso=2`, reglas escritas **sin publicar**; bloque B (panel e informe) para que la 05 lo dé de alta (`hechos/notas/s-20261230T173524-879d8786.md`)
+- 05 · s-20261230T210837-4a57a89e · 2026-12-30T21:23:48Z · 15 min · `docs/practicas-2eso.md` (71 prácticas, 241/241 ids), fichas 06-86 (81), sección de alta en `proyecto.md`, firma F1 en `autorizaciones.md`; aviso del fallo de `potencias` a PU2
 
 ## Incidencias de coordinación
 

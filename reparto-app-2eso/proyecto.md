@@ -102,3 +102,40 @@ Abreviatura **`P2E`**. Una tarea, `P2E T<NN> (<BANDA>)`; una cadena, `P2E T<NN>+
 
 Todo de prioridad baja y sin plazo (septiembre de 2027). Orden: 01 y 02 (en paralelo: no comparten ficheros), 03 y 04,
 05. Lo que salga de la 05, en el orden que ella fije.
+
+## Alta del 2026-12-30: tareas 06-86
+
+Dada de alta por la tarea 05 (sesión s-20261230T210837-4a57a89e, «P2E T05 (ALTO)»). El plan entero, con la cobertura de
+los 241 ids del inventario, está en `docs/practicas-2eso.md`; su fuente de datos, que escribió las fichas, es
+`salidas/05-plan-practicas/plan.py` (y `fichas.py`). Si cambia el plan, se cambia allí: las fichas ya escritas no se pisan.
+
+**Por qué este corte.** Una práctica por grupo de destrezas de un tema (3-5 ejercicios, cada uno una destreza), como en
+1.º: 53 de contenido y, por tema, «Léelo en inglés» y «Caza el error» (71 en total, ids 117-187 del catálogo). Los 13 ids
+que son repaso puro de 1.º no tienen práctica de 2.º: los practica tal cual una de 1.º, en el bloque de 1.º de la portada.
+Para que las fichas de prácticas vayan en paralelo, **nada común se toca desde ellas**: la 07 da de alta las 71 filas del
+catálogo, sus destrezas, sus descripciones y sus esqueletos de una vez; las cinco piezas comunes nuevas (08-12:
+`polinomios.js`, `graficas.js`, `geometria2.js`, `cuerpos.js`, `estadistica.js`) son ficheros nuevos; las revisiones por
+tema (75-83) no tocan el catálogo y la 84 publica todas a la vez. El bloque B del curso (panel e informe) que dejó la 03
+es la 06.
+
+**Orden.** 06 y 07 primero (y a la vez: no comparten ficheros), con las piezas 08-12. Después las prácticas con contenidos
+esenciales (13-50, por tema en el orden de `UNIDADES_2`), las que no tienen ninguno (51-65), «Léelo» y «Caza el error» de
+cada tema (66-74, cuando estén todas las de su tema), la revisión de cada tema (75-83), la publicación en el catálogo
+(84), la activación con la firma F1 (85, septiembre de 2027, con Juan Luis delante) y la temporización (86, cuando Juan
+Luis la decida con el departamento). ENT, FRD y PRO no esperan pieza: son lo primero que se abre tras la 07.
+
+| Fichas | Qué | Espera | Banda |
+|---|---|---|---|
+| 06 | Bloque B: el panel y el informe por vista | 03 | ALTO |
+| 07 | Base: catálogo, destrezas, esqueletos y test de cobertura | 01, 03, 05 | MEDIO |
+| 08-12 | Piezas comunes | 05 | ALTO |
+| 13-50 | Prácticas con contenidos esenciales | 07 y su pieza | MEDIO |
+| 51-65 | Prácticas sin contenidos esenciales | 07 y su pieza | MEDIO |
+| 66-74 | «Léelo en inglés» y «Caza el error» de cada tema | las de su tema | MEDIO |
+| 75-83 | Revisión de cada tema | su 66-74 | ALTO |
+| 84 | Publicar en el catálogo las revisadas | 75-83 | MEDIO |
+| 85 | Activar 2.º | 06, 84, firma F1, reglas publicadas por Juan Luis | ALTO |
+| 86 | Temporización de 2.º en la app | 84 y la temporización de Juan Luis | MEDIO |
+
+Nombres de sesión: `P2E T<NN> (<BANDA>)`, como hasta ahora. Las fichas 13-74 son de prácticas: quien las abre no
+coordina. La firma F1 está en `autorizaciones.md`, con su línea vacía.
