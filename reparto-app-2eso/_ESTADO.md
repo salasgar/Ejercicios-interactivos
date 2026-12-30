@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-30T23:39:21Z por s-20261230T233841-72b86b36 (P2E T10, al reclamar la 10: su fila y la hora)
+Regenerado: 2026-12-30T23:50:25Z por s-20261230T234843-7a8b9b4a (P2E T11, al reclamar la 11: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -51,7 +51,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 08 | Pieza común de 2.º: `practicas/_comun/polinomios.js` (monomios, polinomios y ecuaciones exactas) | 05 | 120 min | ALTO | — | LISTA (s-20261230T222834-3f69f8d7, 2026-12-30T23:10:53Z) |
 | 09 | Pieza común de 2.º: `practicas/_comun/graficas.js` (el plano cartesiano y las gráficas en SVG) | 05 | 120 min | ALTO | — | LISTA (s-20261230T223932-21ec92a4, 2026-12-30T23:20:59Z) |
 | 10 | Pieza común de 2.º: `practicas/_comun/geometria2.js` (la geometría plana de 2.º sobre geometria.js de 1.º) | 05 | 120 min | ALTO | — | EN CURSO (s-20261230T233841-72b86b36, desde 2026-12-30T23:38:41Z) |
-| 11 | Pieza común de 2.º: `practicas/_comun/cuerpos.js` (los cuerpos geométricos en SVG, sus desarrollos, vistas, áreas y volúmenes) | 05 | 120 min | ALTO | — | LIBRE |
+| 11 | Pieza común de 2.º: `practicas/_comun/cuerpos.js` (los cuerpos geométricos en SVG, sus desarrollos, vistas, áreas y volúmenes) | 05 | 120 min | ALTO | — | EN CURSO (s-20261230T234843-7a8b9b4a, desde 2026-12-30T23:48:43Z) |
 | 12 | Pieza común de 2.º: `practicas/_comun/estadistica.js` (datos con contexto, tablas de frecuencias, gráficos y medidas) | 05 | 120 min | ALTO | — | LIBRE |
 | 13 | Práctica de 2.º «Combinadas con enteros» (`2e-combinadas-enteros`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 14 | Práctica de 2.º «Potencias y sus propiedades» (`2e-potencias`) | 07 | 60 min | MEDIO | — | LIBRE |
