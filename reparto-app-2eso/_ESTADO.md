@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-30T22:40:09Z por s-20261230T223932-21ec92a4 (P2E T09, al reclamar la 09; solo su fila y la hora)
+Regenerado: 2026-12-30T23:10:53Z por s-20261230T222834-3f69f8d7 (P2E T08, al cerrar la 08; con la 09 en curso: su fila, la hora, el registro y las que solo esperaban 07 y 08, que pasan a LIBRES: 25-31, 33 y 57-60)
 
 ## Antes de hacer nada
 
@@ -48,7 +48,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 05 | Plan de las prácticas de 2.º y alta de sus fichas | 01, 02, 04 LISTAS | 90 min | ALTO | — | LISTA (s-20261230T210837-4a57a89e, 2026-12-30T21:23:48Z) |
 | 06 | Bloque B del curso: el panel y el informe por vista | 03 | 120 min | ALTO | — | LISTA (s-20261230T212914-36d47589, 2026-12-30T21:48:55Z) |
 | 07 | Base de las prácticas de 2.º: catálogo, destrezas, esqueletos y test de cobertura | 01, 03, 05 | 90 min | MEDIO | — | LISTA (s-20261230T215859-be6df9ec, 2026-12-30T22:09:07Z) |
-| 08 | Pieza común de 2.º: `practicas/_comun/polinomios.js` (monomios, polinomios y ecuaciones exactas) | 05 | 120 min | ALTO | — | EN CURSO (s-20261230T222834-3f69f8d7, desde 2026-12-30T22:28:34Z) |
+| 08 | Pieza común de 2.º: `practicas/_comun/polinomios.js` (monomios, polinomios y ecuaciones exactas) | 05 | 120 min | ALTO | — | LISTA (s-20261230T222834-3f69f8d7, 2026-12-30T23:10:53Z) |
 | 09 | Pieza común de 2.º: `practicas/_comun/graficas.js` (el plano cartesiano y las gráficas en SVG) | 05 | 120 min | ALTO | — | EN CURSO (s-20261230T223932-21ec92a4, desde 2026-12-30T22:39:32Z) |
 | 10 | Pieza común de 2.º: `practicas/_comun/geometria2.js` (la geometría plana de 2.º sobre geometria.js de 1.º) | 05 | 120 min | ALTO | — | LIBRE |
 | 11 | Pieza común de 2.º: `practicas/_comun/cuerpos.js` (los cuerpos geométricos en SVG, sus desarrollos, vistas, áreas y volúmenes) | 05 | 120 min | ALTO | — | LIBRE |
@@ -65,15 +65,15 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 22 | Práctica de 2.º «Problemas de proporcionalidad» (`2e-proporcionalidad`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 23 | Práctica de 2.º «Porcentajes» (`2e-porcentajes`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 24 | Práctica de 2.º «Aumentos y disminuciones» (`2e-variaciones`) | 07 | 60 min | MEDIO | — | LIBRE |
-| 25 | Práctica de 2.º «Lenguaje algebraico» (`2e-lenguaje-algebraico`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
-| 26 | Práctica de 2.º «Identidades notables» (`2e-identidades-notables`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
-| 27 | Práctica de 2.º «Ecuaciones de primer grado» (`2e-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
-| 28 | Práctica de 2.º «Problemas con ecuaciones» (`2e-problemas-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
-| 29 | Práctica de 2.º «Ecuaciones de segundo grado» (`2e-segundo-grado`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
-| 30 | Práctica de 2.º «Ecuaciones con dos incógnitas» (`2e-dos-incognitas`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
-| 31 | Práctica de 2.º «Métodos de resolución» (`2e-metodos-sistemas`) | 07, 08 | 90 min | MEDIO | — | PENDIENTE |
+| 25 | Práctica de 2.º «Lenguaje algebraico» (`2e-lenguaje-algebraico`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
+| 26 | Práctica de 2.º «Identidades notables» (`2e-identidades-notables`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
+| 27 | Práctica de 2.º «Ecuaciones de primer grado» (`2e-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
+| 28 | Práctica de 2.º «Problemas con ecuaciones» (`2e-problemas-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
+| 29 | Práctica de 2.º «Ecuaciones de segundo grado» (`2e-segundo-grado`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
+| 30 | Práctica de 2.º «Ecuaciones con dos incógnitas» (`2e-dos-incognitas`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
+| 31 | Práctica de 2.º «Métodos de resolución» (`2e-metodos-sistemas`) | 07, 08 | 90 min | MEDIO | — | LIBRE |
 | 32 | Práctica de 2.º «Sistemas gráficos» (`2e-sistema-grafico`) | 07, 08, 09 | 60 min | MEDIO | — | PENDIENTE |
-| 33 | Práctica de 2.º «Problemas con sistemas» (`2e-problemas-sistemas`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
+| 33 | Práctica de 2.º «Problemas con sistemas» (`2e-problemas-sistemas`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 34 | Práctica de 2.º «Coordenadas y funciones» (`2e-coordenadas`) | 07, 08, 09 | 60 min | MEDIO | — | PENDIENTE |
 | 35 | Práctica de 2.º «Lee la gráfica» (`2e-lee-la-grafica`) | 07, 09 | 60 min | MEDIO | — | PENDIENTE |
 | 36 | Práctica de 2.º «Crecimiento, máximos y mínimos» (`2e-crecimiento`) | 07, 09 | 60 min | MEDIO | — | PENDIENTE |
@@ -97,10 +97,10 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 54 | Práctica de 2.º «Redondeo y error» (`2e-aproximacion`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 55 | Práctica de 2.º «Repartos, escalas y velocidad» (`2e-repartos-y-escalas`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 56 | Práctica de 2.º «Compras, divisas y facturas» (`2e-compras-y-facturas`) | 07 | 60 min | MEDIO | — | LIBRE |
-| 57 | Práctica de 2.º «Valor numérico y monomios» (`2e-monomios`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
-| 58 | Práctica de 2.º «Polinomios» (`2e-polinomios`) | 07, 08 | 90 min | MEDIO | — | PENDIENTE |
-| 59 | Práctica de 2.º «Más segundo grado» (`2e-segundo-grado-problemas`) | 07, 08 | 60 min | MEDIO | — | PENDIENTE |
-| 60 | Práctica de 2.º «Patrones y algoritmos» (`2e-algoritmos-y-patrones`) | 07, 08 | 90 min | MEDIO | — | PENDIENTE |
+| 57 | Práctica de 2.º «Valor numérico y monomios» (`2e-monomios`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
+| 58 | Práctica de 2.º «Polinomios» (`2e-polinomios`) | 07, 08 | 90 min | MEDIO | — | LIBRE |
+| 59 | Práctica de 2.º «Más segundo grado» (`2e-segundo-grado-problemas`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
+| 60 | Práctica de 2.º «Patrones y algoritmos» (`2e-algoritmos-y-patrones`) | 07, 08 | 90 min | MEDIO | — | LIBRE |
 | 61 | Práctica de 2.º «Parábolas» (`2e-parabolas`) | 07, 08, 09 | 60 min | MEDIO | — | PENDIENTE |
 | 62 | Práctica de 2.º «Ángulos de polígonos y triángulos» (`2e-angulos-y-triangulos`) | 07, 10 | 60 min | MEDIO | — | PENDIENTE |
 | 63 | Práctica de 2.º «Medir y localizar» (`2e-medir-y-localizar`) | 07, 10 | 90 min | MEDIO | — | PENDIENTE |
@@ -140,6 +140,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 06 · s-20261230T212914-36d47589 · 2026-12-30T21:48:55Z · 20 min · bloque B del diseño (commit 4ab35037): selector de vista solo con 2.º activo o `?previa=2` (sin vistas, el panel de siempre, comprobado en Chrome contra HEAD), curso y pendiente en «Mis alumnos», resultados/«Hoy»/editor/«Asignar»/fallos/CSV por vista, `informe-actividad --vista`; las escrituras de curso esperan a que Juan Luis publique las reglas de la 03
 
 - 07 · s-20261230T215859-be6df9ec · 2026-12-30T22:09:07Z · ~25 min · catálogo 117-187, DESTREZAS, REPASO_1O, 71 esqueletos y test de cobertura; npm test 3964; Chrome sin hacer (ENTREGA.md)
+- 08 · s-20261230T222834-3f69f8d7 · 2026-12-30T23:10:53Z · 42 min · `practicas/_comun/polinomios.js` y su test (commit 45291a97): polinomios exactos, lector, ecuaciones, sistemas, generadores, 43 errores típicos, modelo de áreas y patrón, huella; npm test 3985/3985 sin el test sin comitear de la 09
 
 ## Incidencias de coordinación
 
