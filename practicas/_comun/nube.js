@@ -162,11 +162,25 @@ export function urlConfig(uid, config = firebaseConfig) {
   return urlDocumento(null, null, config, { coleccion: `${COLECCION_ESPACIOS}/${uid}/config`, id: 'tareas' });
 }
 
-/** Lo que dice una fila de búsqueda leída por REST: { profesor, n } o null si no se entiende. */
+/**
+ * Lo que dice una fila de búsqueda leída por REST: { profesor, n } o null si no se entiende.
+ * Con la marca de curso (P2E, tarea 03), además `curso` (entero de 1 a 4) y `pendientes` (lista de
+ * cursos, enteros de 1 a 3), solo si están y valen: un campo que no vale se lee como si no estuviera.
+ */
 export function leerBusquedaRest(json) {
-  const profesor = json?.fields?.profesor?.stringValue;
-  const n = Number(json?.fields?.n?.integerValue);
-  return typeof profesor === 'string' && profesor && Number.isInteger(n) && n >= 1 ? { profesor, n } : null;
+  const campos = json?.fields;
+  const profesor = campos?.profesor?.stringValue;
+  const n = Number(campos?.n?.integerValue);
+  if (!(typeof profesor === 'string' && profesor && Number.isInteger(n) && n >= 1)) return null;
+  const entero = v => (v?.integerValue === undefined ? NaN : Number(v.integerValue));
+  const curso = entero(campos.curso);
+  const lista = campos.pendientes?.arrayValue;
+  const pendientes = lista ? (lista.values ?? []).map(entero) : null;   // lista vacía: Firestore omite «values»
+  return {
+    profesor, n,
+    ...(Number.isInteger(curso) && curso >= 1 && curso <= 4 && { curso }),
+    ...(pendientes && pendientes.length <= 3 && pendientes.every(c => Number.isInteger(c) && c >= 1 && c <= 3) && { pendientes }),
+  };
 }
 
 /** El texto JSON de la configuración leída por REST, o null si no se entiende. */

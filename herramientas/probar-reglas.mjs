@@ -389,6 +389,15 @@ async function main() {
   await comprobar('A lo cambia a 1024', 403, () => escribir(`practicas-alumnos/${cA2}`, { profesor: A.uid, n: 1024, alta: ahora }, A));
   await comprobar('A lo deja en 2', 200, () => escribir(`practicas-alumnos/${cA2}`, { profesor: A.uid, n: 2, alta: ahora }, A));
   await comprobar('A crea con un campo de más', 403, () => escribir(`practicas-alumnos/${cX}`, { profesor: A.uid, n: 3, alta: ahora, nombre: 'x' }, A));
+  // Curso y pendientes (reparto P2E, tarea 03; docs/diseno-curso-2eso.md, §8). Fallan hasta que se publiquen esas reglas.
+  const cC = codigoPrueba();
+  await comprobar('A crea un código de 2.º con 1.º pendiente', 200, () => escribir(`practicas-alumnos/${cC}`, { profesor: A.uid, n: 4, alta: ahora, curso: 2, pendientes: [1] }, A));
+  await comprobar('A borra ese código', 200, () => borrar(`practicas-alumnos/${cC}`, A));
+  await comprobar('A pone su n.º 2 en 2.º con 1.º pendiente', 200, () => escribir(`practicas-alumnos/${cA2}`, { profesor: A.uid, n: 2, alta: ahora, curso: 2, pendientes: [1] }, A));
+  await comprobar('A le pone curso 9', 403, () => escribir(`practicas-alumnos/${cA2}`, { profesor: A.uid, n: 2, alta: ahora, curso: 9 }, A));
+  await comprobar('A crea un código con pendientes [7]', 403, () => escribir(`practicas-alumnos/${cX}`, { profesor: A.uid, n: 3, alta: ahora, curso: 2, pendientes: [7] }, A));
+  await comprobar('B cambia el curso de un código de A', 403, () => escribir(`practicas-alumnos/${cA2}`, { profesor: A.uid, n: 2, alta: ahora, curso: 1 }, B));
+  await comprobar('A lo devuelve a 1.º (sin los campos)', 200, () => escribir(`practicas-alumnos/${cA2}`, { profesor: A.uid, n: 2, alta: ahora }, A));
   await comprobar('sin cuenta: get de un código', 200, () => leer(`practicas-alumnos/${cA1}`, anon),
     r => (r.json?.fields?.n?.integerValue === '1' ? 'n = 1' : { fallo: 'no trae n = 1' }));
   await comprobar('sin cuenta: get de un código que no existe', 404, () => leer(`practicas-alumnos/${cX}`, anon));

@@ -11,8 +11,14 @@
 //
 // En cada unidad, las tareas que ya han llegado a su día (`desde` en
 // `_comun/tareas.js`) con su plazo y lo que lleva el alumno en cada una.
+//
+// Un alumno de 2.º (P2E, tarea 03; docs/diseno-curso-2eso.md, §4) ve las unidades de 2.º y,
+// plegado, un bloque de 1.º con sus prácticas y, si tiene 1.º pendiente, sus tareas de la
+// unidad 20. Con 2.º apagado (`CURSOS`), todos son de 1.º. `?curso=2` sin código es la vista
+// previa de 2.º, con todas sus unidades aunque no tengan fecha.
 
-import { CATALOGO, ID_PLANTILLA, UNIDADES, ejerciciosVisibles } from './_comun/catalogo.js';
+import { CATALOGO, ID_PLANTILLA, SECCIONES, ejerciciosVisibles, unidadesDe } from './_comun/catalogo.js';
+import { bloquePrimero } from './_comun/cursos.js';
 import { leerCodigoSecreto } from './_comun/codigos.js';
 import { leer, escribir, borrar, cerrarSesion, progresoGuardado } from './_comun/base.js';
 import { T, esc } from './_comun/textos.js';
@@ -20,7 +26,7 @@ import { TAREAS, estadoTarea, fechaISO, tareaPara } from './_comun/tareas.js';
 import { diaDe } from './_comun/contador.js';
 import { problemaDe } from './ingenio/logica.js';
 import { PROFESOR_UID } from '../src/config.js';
-import { progresoDeTarea, asignacionGuardada, cargarAsignacion, asignadaAMi, alumnoGuardado, tocaLeerAsignacion, vistaPlazo, seccionesPorUnidad, seccionesPropias, unidadesAbiertas, recordarUnidad, contextoGuardado, identificar } from './vista-tareas.js';
+import { progresoDeTarea, asignacionGuardada, cargarAsignacion, asignadaAMi, alumnoGuardado, tocaLeerAsignacion, vistaPlazo, seccionesPorUnidad, seccionesPropias, numeroDeUnidad, unidadesAbiertas, recordarUnidad, contextoGuardado, identificar } from './vista-tareas.js';
 
 // El orden de la portada no es el del catálogo (que no se puede renumerar):
 // es el de la unidad. Cada bloque es de una unidad (`unidad`); las unidades sin
@@ -374,8 +380,13 @@ let idioma = leer('practicas.idioma') === 'en' ? 'en' : 'es';
 const textoCodigo = enNavegador ? new URLSearchParams(location.search).get('c') ?? leer('practicas.codigo') ?? '' : '';
 let contexto = contextoGuardado(textoCodigo);
 let codigo = contexto?.codigo ?? leerCodigoSecreto(textoCodigo);
+// Vista previa de 2.º: solo sin código (con código manda el suyo). Sin código no se guarda nada.
+const pideCurso2 = enNavegador && new URLSearchParams(location.search).get('curso') === '2';
+/** La marca sin código: 1.º, o 2.º en la vista previa. */
+const marcaSinCodigo = () => (pideCurso2 && !codigo ? { curso: 2, pendientes: [] } : { curso: 1, pendientes: [] });
+let marca = contexto?.marca ?? marcaSinCodigo();
 let tareas = contexto?.tareas ?? TAREAS;
-let unidades = contexto?.unidades ?? UNIDADES;
+let unidades = contexto?.unidades ?? unidadesDe(marca.curso);
 let profesor = contexto?.profesor ?? null;
 let avisoEspacio = null;       // 'no-existe' | 'sin-red' | 'sin-tareas' | null: lo que se dice sobre el espacio del profesor
 if (codigo) escribir('practicas.codigo', codigo);
@@ -383,8 +394,9 @@ if (codigo) escribir('practicas.codigo', codigo);
 /** Pone las tareas, las fechas y el espacio de un alumno (`null`: sin código, lo de siempre). */
 function ponerContexto(c) {
   contexto = c;
+  marca = c?.marca ?? marcaSinCodigo();
   tareas = c?.tareas ?? TAREAS;
-  unidades = c?.unidades ?? UNIDADES;
+  unidades = c?.unidades ?? unidadesDe(marca.curso);
   profesor = c?.profesor ?? null;
   avisoEspacio = null;
 }
@@ -472,6 +484,34 @@ function htmlUnidad(t, seccion, filaPractica) {
       ${practicas ? `<h3 class="portada__bloque portada__bloque--todas">${t.unidad_practicas}</h3>${practicas}` : ''}`;
 }
 
+/**
+ * El bloque de 1.º de un alumno de 2.º (null si es de 1.º): sus tareas de pendientes, si las tiene, y
+ * las prácticas de 1.º por unidad, cada unidad plegada. Sale abierto mientras le quede alguna tarea de
+ * pendientes sin cumplir; si no, como lo dejó el alumno.
+ */
+function htmlPrimero(t, abiertas, filaPractica) {
+  const bloque = bloquePrimero(marca, { hoy: fechaISO(new Date()), tareas });
+  if (!bloque) return '';
+  const porHacer = codigo && bloque.tareas.some(g => {
+    const tarea = tareaPara(g, alumno);
+    return !estadoTarea(tarea, progresoDeTarea(tarea, codigo)).cumplida;
+  });
+  const abierto = porHacer || seccionSaleAbierta('primero', abiertas);
+  const unidadesDePrimero = bloque.unidades.map(({ unidad, practicas }) => `
+      <details class="portada__primero" data-unidad-primero="${unidad.n}">
+        <summary style="cursor:pointer;padding:.45rem 0"><h3 class="portada__subbloque" style="display:inline">${t.unidad_titulo(unidad.n, unidad.titulo[idioma])}</h3></summary>
+        <ul class="lista">${practicas.map(filaPractica).join('')}</ul>
+      </details>`).join('');
+  const repaso = SECCIONES.filter(s => bloque.repaso.some(p => p.seccion === s.id)).map(s => `
+      <h3 class="portada__bloque">${s.titulo[idioma]}</h3>
+      <ul class="lista">${bloque.repaso.filter(p => p.seccion === s.id).map(filaPractica).join('')}</ul>`).join('');
+  return `<details class="portada__unidad" data-seccion="primero"${abierto ? ' open' : ''}>
+          <summary><h2 class="portada__titulo-unidad">${bloque.titulo[idioma]}</h2></summary>
+          ${htmlTareas(t, bloque.tareas, false)}
+          ${unidadesDePrimero ? `<h3 class="portada__bloque portada__bloque--todas">${t.unidad_practicas}</h3>${unidadesDePrimero}` : ''}
+          ${repaso}</details>`;
+}
+
 function pintar() {
   const t = T[idioma];
   document.documentElement.lang = idioma;
@@ -493,22 +533,26 @@ function pintar() {
   };
   // Todas las unidades se pliegan. La actual sale siempre abierta; las anteriores, plegadas salvo las que abrió el alumno (se recuerda).
   const abiertas = unidadesAbiertas();
-  const porUnidad = seccionesPorUnidad(fechaISO(new Date()), { tareas, unidades });
+  const previa = marca.curso === 2 && !codigo;
+  const porUnidad = seccionesPorUnidad(fechaISO(new Date()), { tareas, unidades, previa });
   const deUnidades = porUnidad.map(s => {
-    const titulo = t.unidad_titulo(s.unidad.n, s.unidad.titulo[idioma]);
+    const titulo = t.unidad_titulo(numeroDeUnidad(s.unidad), s.unidad.titulo[idioma]);
     return `<details class="portada__unidad" data-unidad="${s.unidad.n}" data-actual="${Boolean(s.actual)}"${unidadSaleAbierta(s, abiertas) ? ' open' : ''}>
           <summary><h2 class="portada__titulo-unidad">${titulo}</h2></summary>${htmlUnidad(t, s, fila)}</details>`;
   });
-  const propias = seccionesPropias().map(({ seccion, practicas }) => `<details class="portada__unidad" data-seccion="${seccion.id}"${seccionSaleAbierta(seccion.id, abiertas) ? ' open' : ''}>
+  const propias = seccionesPropias({ curso: marca.curso }).map(({ seccion, practicas }) => `<details class="portada__unidad" data-seccion="${seccion.id}"${seccionSaleAbierta(seccion.id, abiertas) ? ' open' : ''}>
           <summary><h2 class="portada__titulo-unidad">${seccion.titulo[idioma]}</h2></summary>
           <ul class="lista">${practicas.map(fila).join('')}</ul></details>`);
   // El problema de ingenio, lo primero: es una sola tarjeta, y debajo de la unidad actual no se vería.
   // Las secciones propias, debajo de la unidad actual y encima de las anteriores (arriba del todo si la actual no sale).
+  // El bloque de 1.º de un alumno de 2.º, detrás de las secciones propias.
   const hayActual = Boolean(porUnidad[0]?.actual);
-  const secciones = [htmlIngenio(t, abiertas), ...deUnidades.slice(0, hayActual ? 1 : 0), ...propias, ...deUnidades.slice(hayActual ? 1 : 0)].join('');
+  const primero = htmlPrimero(t, abiertas, fila);
+  const secciones = [htmlIngenio(t, abiertas), ...deUnidades.slice(0, hayActual ? 1 : 0), ...propias, primero, ...deUnidades.slice(hayActual ? 1 : 0)].join('');
   const frase = { 'no-existe': t.entrada_no_existe, 'sin-red': t.espacio_sin_red, 'sin-tareas': t.espacio_sin_tareas }[avisoEspacio];
   app.innerHTML = `
     <section>
+      ${previa ? `<div class="aviso">${t.portada_previa_2}</div>` : ''}
       ${frase ? `<div class="aviso ${avisoEspacio === 'sin-tareas' ? '' : 'aviso--error'}">${frase}</div>` : ''}
       <p>${t.portada_ayuda}${codigo ? ` <span class="portada__codigo">${t.portada_codigo(codigo)}</span>
         <button type="button" class="discreto" id="cerrar-sesion">${t.cambiar_codigo}</button>` : ''}</p>

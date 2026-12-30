@@ -142,19 +142,30 @@ service cloud.firestore {
     // número de lista. get, cualquiera con el código; listar, cada profesor
     // solo lo suyo (consulta con profesor == su uid). Crear sobre un código que
     // ya existe es una modificación: nadie se queda el código de otro.
+    //
+    // Curso y pendientes del alumno (reparto P2E, tarea 03; docs/diseno-curso-2eso.md, §2 y §8).
+    // Opcionales: sin `curso`, 1.º; sin `pendientes`, ninguno. Los códigos de hoy no los llevan.
+    function marcaCursoValida(d) {
+      return (!('curso' in d) || (d.curso is int && d.curso >= 1 && d.curso <= 4))
+        && (!('pendientes' in d) || (d.pendientes is list && d.pendientes.size() <= 3
+              && d.pendientes.hasOnly([1, 2, 3])));
+    }
+
     match /practicas-alumnos/{codigo} {
       allow get: if codigoSecreto(codigo);
       allow list: if profesorActivo() && resource.data.profesor == request.auth.uid;
       allow create: if profesorActivo() && codigoSecreto(codigo)
-        && request.resource.data.keys().hasOnly(['profesor', 'n', 'alta'])
+        && request.resource.data.keys().hasOnly(['profesor', 'n', 'alta', 'curso', 'pendientes'])
         && request.resource.data.profesor == request.auth.uid
         && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 1023
-        && request.resource.data.alta is int;
+        && request.resource.data.alta is int
+        && marcaCursoValida(request.resource.data);
       allow update: if profesorActivo() && resource.data.profesor == request.auth.uid
-        && request.resource.data.keys().hasOnly(['profesor', 'n', 'alta'])
+        && request.resource.data.keys().hasOnly(['profesor', 'n', 'alta', 'curso', 'pendientes'])
         && request.resource.data.profesor == request.auth.uid
         && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 1023
-        && request.resource.data.alta is int;
+        && request.resource.data.alta is int
+        && marcaCursoValida(request.resource.data);
       allow delete: if profesorActivo() && resource.data.profesor == request.auth.uid;
     }
 

@@ -66,7 +66,7 @@
 // viernes 16-10 (Juan Luis la publicó en Classroom ese día, con plazo hasta el
 // jueves 22-10); las demás siguen en sus lunes.
 
-import { practicaPorSlug, UNIDADES } from './catalogo.js';
+import { practicaPorSlug, TODAS_LAS_UNIDADES, UNIDAD_PENDIENTES_1, UNIDADES, cursoDePractica, cursoDeUnidad } from './catalogo.js';
 import { diaDe } from './contador.js';
 
 export const TAREAS = [
@@ -459,7 +459,7 @@ function erroresBreve(t, nombre) {
  * Lo que está mal en una lista de tareas, en frases (vacía si todo está bien).
  * Lo usa el test; sirve también para comprobar a mano un cambio en este fichero.
  */
-export function erroresTareas(tareas = TAREAS, { tareaUnoAntigua = true } = {}) {
+export function erroresTareas(tareas = TAREAS, { tareaUnoAntigua = true, buscarPractica = practicaPorSlug } = {}) {
   const errores = [];
   const ids = new Set();
   for (const t of tareas) {
@@ -469,7 +469,9 @@ export function erroresTareas(tareas = TAREAS, { tareaUnoAntigua = true } = {}) 
     ids.add(t.id);
     if (typeof t.titulo?.es !== 'string' || typeof t.titulo?.en !== 'string') errores.push(`${nombre}: falta «titulo» como { es, en }`);
     if (t.desde !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(t.desde)) errores.push(`${nombre}: «desde» tiene que ser 'AAAA-MM-DD'`);
-    if (!UNIDADES.some(u => u.n === t.unidad)) errores.push(`${nombre}: «unidad» tiene que ser una de ${UNIDADES.map(u => u.n).join(', ')}`);
+    // Las de 1.º (`UNIDADES`), la 20 (pendientes de 1.º) y las de 2.º (P2E, tarea 03).
+    const unidadValida = TODAS_LAS_UNIDADES.some(u => u.n === t.unidad);
+    if (!unidadValida) errores.push(`${nombre}: «unidad» tiene que ser una de ${TODAS_LAS_UNIDADES.map(u => u.n).join(', ')}`);
     if (t.hasta !== undefined) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(t.hasta)) errores.push(`${nombre}: «hasta» tiene que ser 'AAAA-MM-DD'`);
       else if (t.desde !== undefined && /^\d{4}-\d{2}-\d{2}$/.test(t.desde) && t.hasta < t.desde) errores.push(`${nombre}: «hasta» no puede ser anterior a «desde»`);
@@ -498,9 +500,13 @@ export function erroresTareas(tareas = TAREAS, { tareaUnoAntigua = true } = {}) 
     const vistos = new Set();
     for (const par of [...t.estrella, ...t.elegir, ...(t.reto ?? [])]) {
       const [slug, n] = Array.isArray(par) ? par : [];
-      const practica = practicaPorSlug(slug);
+      const practica = buscarPractica(slug);   // (se inyecta en los tests: aún no hay prácticas de 2.º)
       if (!practica) errores.push(`${nombre}: «${slug}» no está en el catálogo`);
       else if (!Number.isInteger(n) || n < 1 || n > practica.nEjercicios) errores.push(`${nombre}: ${slug} no tiene ejercicio ${n} (tiene ${practica.nEjercicios})`);
+      // Una tarea lleva prácticas de su curso o de uno anterior; la de pendientes de 1.º, solo de 1.º.
+      else if (unidadValida && cursoDePractica(practica) > cursoDeUnidad(t.unidad)) {
+        errores.push(`${nombre}: ${slug} es de ${cursoDePractica(practica)}.º y la tarea, de ${t.unidad === UNIDAD_PENDIENTES_1.n ? 'pendientes de 1.º' : `${cursoDeUnidad(t.unidad)}.º`}`);
+      }
       if (vistos.has(`${slug}/${n}`)) errores.push(`${nombre}: ${slug}/${n} está repetido`);
       vistos.add(`${slug}/${n}`);
     }
@@ -563,8 +569,10 @@ export function erroresConfig(config) {
   }
   const errores = [];
   const vistas = new Set();
+  // Llevan fecha las unidades de cada curso; la de pendientes de 1.º, no (sus tareas tienen las suyas).
+  const conFecha = TODAS_LAS_UNIDADES.filter(c => c.n !== UNIDAD_PENDIENTES_1.n);
   for (const u of config.unidades) {
-    if (!UNIDADES.some(c => c.n === u?.n)) errores.push(`unidad ${u?.n}: no es una de ${UNIDADES.map(c => c.n).join(', ')}`);
+    if (!conFecha.some(c => c.n === u?.n)) errores.push(`unidad ${u?.n}: no es una de ${conFecha.map(c => c.n).join(', ')}`);
     else if (vistas.has(u.n)) errores.push(`unidad ${u.n}: repetida`);
     else if (!fechaValida(u.desde)) errores.push(`unidad ${u.n}: «desde» tiene que ser una fecha 'AAAA-MM-DD'`);
     vistas.add(u?.n);

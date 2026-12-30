@@ -9,12 +9,13 @@
 //  - quien no está asignado a una tarea `asignada` la ve como un repaso más, sin
 //    ninguna marca de que otros la tienen obligatoria.
 
-import { CATALOGO, ID_PLANTILLA, SECCIONES, UNIDADES, unidadActual, unidadesCon } from './_comun/catalogo.js';
+import { CATALOGO, ID_PLANTILLA, SECCIONES, UNIDADES, cursoDePractica, cursoDeUnidad, unidadActual, unidadesCon } from './_comun/catalogo.js';
 import { leer, escribir, progresoGuardado } from './_comun/base.js';
 import { leerAsignacion, coleccionEspacio } from './_comun/nube.js';
 import { configDeJSON, diaDeFecha, estadoPlazo, tareasPublicadas } from './_comun/tareas.js';
 import { leerCodigoSecreto, MAX_ALUMNOS } from './_comun/codigos.js';
-import { claveEspacio, resolverCodigo } from './_comun/espacio.js';
+import { claveEspacio, marcaGuardable, resolverCodigo } from './_comun/espacio.js';
+import { marcaDelAlumno, seccionesDelCurso } from './_comun/cursos.js';
 
 /** Qué `tareaId` se pasa a la base para leer el progreso: null en la tarea 1 (práctica), el id en las v2. */
 export const ambitoDeTarea = tarea => (tarea.progresoPorPractica ? null : tarea.id);
@@ -106,13 +107,16 @@ export function tocaLeerAsignacion(codigo, { asignada = false, ahora = Date.now(
  *   tareas    las tareas de su profesor;
  *   unidades  las unidades con las fechas de su profesor;
  *   sinConfig el espacio no ha podido dar las tareas (se sigue sin ellas);
+ *   marca     { curso, pendientes } con que se pinta (P2E, tarea 03: `marcaDelAlumno`; con 2.º
+ *             apagado, siempre 1.º sin pendientes), y `unidades` son las de ese curso;
  * o { error: 'no-valido' | 'no-existe' | 'sin-red' }.
  */
 function contextoDeResuelto(codigo, r) {
+  const marca = marcaDelAlumno(r);
   return {
     codigo, indice: Number.isInteger(r.n) && r.n >= 0 && r.n < MAX_ALUMNOS ? r.n : null,
-    profesor: r.profesor, tareas: r.config.tareas, unidades: unidadesCon(r.config.unidades),
-    sinConfig: Boolean(r.sinConfig), desdeCache: Boolean(r.desdeCache),
+    profesor: r.profesor, tareas: r.config.tareas, unidades: unidadesCon(r.config.unidades, marca.curso),
+    sinConfig: Boolean(r.sinConfig), desdeCache: Boolean(r.desdeCache), marca,
   };
 }
 
@@ -123,7 +127,7 @@ export function contextoGuardado(texto, leerClave = leer) {
   try {
     const dato = JSON.parse(leerClave(claveEspacio(codigo)));
     const config = configDeJSON(dato?.json);
-    return typeof dato?.profesor === 'string' && Number.isInteger(dato?.n) && config ? contextoDeResuelto(codigo, { profesor: dato.profesor, n: dato.n, config, desdeCache: true }) : null;
+    return typeof dato?.profesor === 'string' && Number.isInteger(dato?.n) && config ? contextoDeResuelto(codigo, { profesor: dato.profesor, n: dato.n, ...marcaGuardable(dato), config, desdeCache: true }) : null;
   } catch { return null; }
 }
 
@@ -166,37 +170,53 @@ export function ejercicioFueraDePlazo(tarea, ej, tipo) {
   return tipo !== 'repaso' && Boolean(tarea.hasta) && Boolean(ej?.terminado) && (ej.dia ?? 0) > diaDeFecha(tarea.hasta);
 }
 
+/**
+ * ¿Es la práctica de otro curso que la tarea? (Una tarea de 2.º con un ejercicio de 1.º para repasar:
+ * el nombre lleva «· de 1.º» en vez de «· repaso U4»; P2E, tarea 03.) La tarea de pendientes es de 1.º.
+ */
+// Una `transversal` (la ortografía) no es de ningún curso en concreto: nunca lleva la etiqueta.
+export const esDeOtroCurso = (ficha, tarea) => !ficha?.transversal && cursoDePractica(ficha) !== null && cursoDePractica(ficha) !== cursoDeUnidad(tarea.unidad);
+
 /** Cuando la práctica es de otra unidad que la tarea, el nombre lleva «· repaso U1». */
 // Una práctica `transversal` (la de ortografía) no es de ninguna unidad en concreto: nunca es «repaso».
 export const esRepasoDeOtraUnidad = (ficha, tarea) => Boolean(ficha?.unidad) && !ficha.transversal && ficha.unidad !== tarea.unidad;
 
 // --- Portada por unidades -------------------------------------------------------------
 
+/** El número que se enseña de una unidad y su orden en la portada: `numero` en las de 2.º, `n` en las de 1.º. */
+export const numeroDeUnidad = u => u.numero ?? u.n;
+
 /**
  * Las secciones de la portada el día `hoy`: la unidad actual primero y las
  * anteriores después (de la más reciente a la más antigua). No salen las
  * unidades que aún no han llegado ni las que no tienen nada publicado.
+ * Una unidad sin fecha (`desde: null`, las de 2.º sin temporización) no sale, salvo
+ * con `previa` (vista previa de 2.º sin código), que las da todas por llegadas.
  */
-export function seccionesPorUnidad(hoy, { catalogo = CATALOGO, tareas, unidades = UNIDADES } = {}) {
-  const actual = unidadActual(hoy, unidades);
+export function seccionesPorUnidad(hoy, { catalogo = CATALOGO, tareas, unidades = UNIDADES, previa = false } = {}) {
+  const llegables = unidades.filter(u => u.desde || previa).map(u => (u.desde ? u : { ...u, desde: '' }))
+    .sort((a, b) => numeroDeUnidad(a) - numeroDeUnidad(b));
+  if (!llegables.length) return [];
+  const actual = numeroDeUnidad(llegables.find(u => u.n === unidadActual(hoy, llegables)));
   // Las de una sección propia (la ortografía) no salen en la de su unidad: tienen la suya (`seccionesPropias`).
   const publicadas = catalogo.filter(p => p.disponible && p.id !== ID_PLANTILLA && p.unidad && !p.seccion);
-  const secciones = unidades.filter(u => u.n <= actual).map(u => ({
+  const secciones = llegables.filter(u => numeroDeUnidad(u) <= actual).map(u => ({
     unidad: u,
-    actual: u.n === actual,
+    actual: numeroDeUnidad(u) === actual,
     tareas: tareasPublicadas(hoy, tareas, u.n),
     practicas: publicadas.filter(p => p.unidad === u.n),
   })).filter(s => s.tareas.length || s.practicas.length);
-  return [...secciones.filter(s => s.actual), ...secciones.filter(s => !s.actual).sort((a, b) => b.unidad.n - a.unidad.n)];
+  return [...secciones.filter(s => s.actual), ...secciones.filter(s => !s.actual).sort((a, b) => numeroDeUnidad(b.unidad) - numeroDeUnidad(a.unidad))];
 }
 
 /**
  * Las secciones de la portada que no son una unidad (`SECCIONES` del catálogo), con sus
  * prácticas publicadas en el orden del catálogo. No dependen del día: una sección sale en
- * cuanto tiene algo publicado, y si no tiene nada, no sale.
+ * cuanto tiene algo publicado, y si no tiene nada, no sale. Solo las del curso `curso`
+ * (P2E, tarea 03: un alumno de 2.º tiene «Repaso de todo» dentro de su bloque de 1.º).
  */
-export function seccionesPropias({ catalogo = CATALOGO, secciones = SECCIONES } = {}) {
-  return secciones
+export function seccionesPropias({ catalogo = CATALOGO, secciones = SECCIONES, curso = 1 } = {}) {
+  return seccionesDelCurso(curso, secciones)
     .map(s => ({ seccion: s, practicas: catalogo.filter(p => p.disponible && p.id !== ID_PLANTILLA && p.seccion === s.id) }))
     .filter(s => s.practicas.length);
 }

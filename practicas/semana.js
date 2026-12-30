@@ -14,7 +14,7 @@
 // escribe su código la primera vez (o ya lo tiene recordado de otra práctica).
 // El panel da también el enlace de cada alumno, con `&c=<código>`.
 
-import { practicaPorSlug } from './_comun/catalogo.js';
+import { cursoDePractica, practicaPorSlug } from './_comun/catalogo.js';
 import { codigoTarea, formatoDeCodigo } from './_comun/codigos.js';
 import { leer, escribir, borrar, cerrarSesion, claveIdiomaFijo, modoIdioma, sincronizarGuardado, declaracionDe, URL_PORTADA } from './_comun/base.js';
 import { T, esc } from './_comun/textos.js';
@@ -22,7 +22,7 @@ import { TAREAS, tareaPorId, tareasPublicadas, estadoTarea, enlaceEjercicio, fec
 import { leerConfig } from './_comun/nube.js';
 import { PROFESOR_UID } from '../src/config.js';
 import { diaDe, OBJETIVO } from './_comun/contador.js';
-import { ambitoDeTarea, progresoDeTarea, asignacionGuardada, cargarAsignacion, asignadaAMi, vistaPlazo, ejercicioFueraDePlazo, esRepasoDeOtraUnidad, identificar, alumnoGuardado, tocaLeerAsignacion } from './vista-tareas.js';
+import { ambitoDeTarea, progresoDeTarea, asignacionGuardada, cargarAsignacion, asignadaAMi, vistaPlazo, ejercicioFueraDePlazo, esRepasoDeOtraUnidad, esDeOtroCurso, identificar, alumnoGuardado, tocaLeerAsignacion } from './vista-tareas.js';
 
 const app = document.querySelector('#app');
 const params = new URLSearchParams(location.search);
@@ -189,7 +189,7 @@ function filaEjercicio(e, estrella, num, tipo, reto = false) {
   return `
     <li class="lista__item tarea-item ${e.terminado ? 'tarea-item--hecho' : ''}">
       <div>
-        <div class="tarea-item__practica">${esc(ficha.nombre[idioma])}${esRepasoDeOtraUnidad(ficha, tarea) ? ` ${t.repaso_de_unidad(ficha.unidad)}` : ''}</div>
+        <div class="tarea-item__practica">${esc(ficha.nombre[idioma])}${esDeOtroCurso(ficha, tarea) ? ` ${t.repaso_de_curso(cursoDePractica(ficha))}` : esRepasoDeOtraUnidad(ficha, tarea) ? ` ${t.repaso_de_unidad(ficha.unidad)}` : ''}</div>
         <h3>${estrella ? '★ ' : ''}${t.ejercicio(num)} · <span data-nombre="${e.slug}/${e.n}">${nombre ? esc(nombre[idioma]) : t.semana_cargando_nombre}</span></h3>
         ${etiqueta}
       </div>

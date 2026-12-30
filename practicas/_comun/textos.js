@@ -87,6 +87,7 @@ export const T = {
     portada_hechos: (n, total) => `${n} de ${total} ejercicios`,
     portada_abrir: 'Abrir',
     portada_vacia: 'Todavía no hay prácticas publicadas.',
+    portada_previa_2: 'Vista previa de 2.º: los alumnos aún no la ven.',
     portada_tareas: 'Tareas de la semana',
     portada_practicas: 'Todas las prácticas',
     ingenio_titulo: 'Problema de ingenio de la semana',
@@ -135,6 +136,7 @@ export const T = {
     unidad_tareas: 'Tareas',
     unidad_practicas: 'Prácticas',
     repaso_de_unidad: n => `· repaso U${n}`,
+    repaso_de_curso: c => `· de ${c}.º`,
   },
   en: {
     cargando: 'Loading…',
@@ -219,6 +221,7 @@ export const T = {
     portada_hechos: (n, total) => `${n} of ${total} exercises`,
     portada_abrir: 'Open',
     portada_vacia: 'There are no practices yet.',
+    portada_previa_2: '2.º ESO preview: students cannot see it yet.',
     portada_tareas: 'Weekly tasks',
     portada_practicas: 'All the practices',
     ingenio_titulo: 'Brain teaser of the week',
@@ -266,6 +269,7 @@ export const T = {
     unidad_tareas: 'Tasks',
     unidad_practicas: 'Practices',
     repaso_de_unidad: n => `· U${n} review`,
+    repaso_de_curso: c => `· from ${c}.º ESO`,
   },
 };
 

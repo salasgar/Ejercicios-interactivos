@@ -223,10 +223,12 @@ export const UNIDADES = [
  * de la unidad actual, plegadas: el alumno llega a sus ejercicios por la tarea semanal, y la
  * sección es para practicar por su cuenta. El `id` no se cambia (los navegadores lo guardan para
  * recordar si el alumno la dejó abierta); el título, «Ortografía y gramática» desde el 2026-12-01.
+ * `cursos`: los cursos que la ven en su portada (P2E, tarea 03). «Repaso de todo» repasa 1.º: un alumno
+ * de 2.º la tiene dentro de su bloque de 1.º (`_comun/cursos.js`), no suelta.
  */
 export const SECCIONES = [
-  { id: 'repaso', titulo: { es: 'Repaso de todo', en: 'Review of everything' } },
-  { id: 'ortografia', titulo: { es: 'Ortografía y gramática', en: 'Spanish spelling and grammar' } },
+  { id: 'repaso', cursos: [1], titulo: { es: 'Repaso de todo', en: 'Review of everything' } },
+  { id: 'ortografia', cursos: [1, 2], titulo: { es: 'Ortografía y gramática', en: 'Spanish spelling and grammar' } },
 ];
 
 /** La unidad actual el día `hoy` ('AAAA-MM-DD'): la última cuyo `desde` ya ha llegado (o la primera, antes de empezar el curso). */
@@ -237,15 +239,78 @@ export function unidadActual(hoy, unidades = UNIDADES) {
 
 /**
  * Las unidades con las fechas de un profesor: los títulos comunes de `UNIDADES`
- * y el `desde` de `fechas` ([{ n, desde }], lo que guarda su configuración).
- * Una unidad sin fecha suya conserva la del curso.
+ * (o de las del curso `curso`, ver `unidadesDe`) y el `desde` de `fechas` ([{ n, desde }],
+ * lo que guarda su configuración). Una unidad sin fecha suya conserva la del curso.
  */
-export function unidadesCon(fechas = []) {
-  return UNIDADES.map(u => {
+export function unidadesCon(fechas = [], curso = 1) {
+  return unidadesDe(curso).map(u => {
     const suya = fechas.find(f => f?.n === u.n);
     return { ...u, desde: suya?.desde ?? u.desde };
   });
 }
+
+// --- Cursos: 1.º y 2.º en la misma app (reparto P2E, tarea 03; docs/diseno-curso-2eso.md) ----------
+//
+// El número de una unidad dice su curso: del 1 al 19, 1.º (hoy, 1-8 en `UNIDADES`, que no cambia);
+// el 20, las tareas de los alumnos de 2.º con las Matemáticas de 1.º pendientes; del 21 al 29, los
+// nueve temas de 2.º, con `n` fijo por tema. En general, la unidad `n` es del curso `Math.ceil(n / 20)`.
+// Ni las tareas ni las prácticas llevan un campo de curso: lo dice su unidad.
+
+/**
+ * Los cursos de la app. `activo` es el interruptor: con el de 2.º apagado, todo alumno es de 1.º
+ * aunque su código diga otra cosa (`marcaDelAlumno`, en `cursos.js`), y el panel no enseña nada
+ * de 2.º sin `?previa=2`. Encenderlo es una tarea propia, con la firma de Juan Luis (un test lo vigila).
+ */
+export const CURSOS = [
+  { n: 1, nombre: { es: '1.º ESO', en: '1.º ESO' }, activo: true },
+  { n: 2, nombre: { es: '2.º ESO', en: '2.º ESO' }, activo: false },
+];
+
+/** Las tareas de los alumnos de 2.º con 1.º pendiente: es una unidad sin prácticas propias, solo para sus tareas. */
+export const UNIDAD_PENDIENTES_1 = {
+  n: 20, curso: 1, pendientes: true,
+  titulo: { es: 'Matemáticas de 1.º pendientes', en: 'Pending maths from 1.º ESO' },
+};
+
+/**
+ * Los nueve temas de 2.º. `n` no cambia nunca (lo citan las tareas y el catálogo); `numero` es el
+ * número que se enseña y el orden de la portada, y `desde`, la fecha de comienzo. Los dos son
+ * provisionales hasta que haya temporización de 2.º: entonces se cambian aquí y nada más. Una unidad
+ * con `desde: null` no sale en la portada (salvo en la vista previa) mientras el profesor no le
+ * ponga fecha. Los títulos en inglés son las carpetas del reparto SEG; los españoles, los de
+ * `docs/inventario-2eso.md`.
+ */
+export const UNIDADES_2 = [
+  { n: 21, curso: 2, tema: 'ENT', numero: 1, desde: null, titulo: { es: 'Enteros, potencias y raíces', en: 'Integers, powers and roots' } },
+  { n: 22, curso: 2, tema: 'FRD', numero: 2, desde: null, titulo: { es: 'Fracciones y decimales', en: 'Fractions and decimals' } },
+  { n: 23, curso: 2, tema: 'PRO', numero: 3, desde: null, titulo: { es: 'Proporcionalidad y porcentajes', en: 'Proportionality and percentages' } },
+  { n: 24, curso: 2, tema: 'ALG', numero: 4, desde: null, titulo: { es: 'Álgebra y ecuaciones', en: 'Algebra and equations' } },
+  { n: 25, curso: 2, tema: 'SIS', numero: 5, desde: null, titulo: { es: 'Sistemas de ecuaciones', en: 'Systems of equations' } },
+  { n: 26, curso: 2, tema: 'FUN', numero: 6, desde: null, titulo: { es: 'Funciones', en: 'Functions' } },
+  { n: 27, curso: 2, tema: 'GEO', numero: 7, desde: null, titulo: { es: 'Geometría plana', en: 'Plane geometry' } },
+  { n: 28, curso: 2, tema: 'CUE', numero: 8, desde: null, titulo: { es: 'Cuerpos geométricos', en: 'Solid shapes' } },
+  { n: 29, curso: 2, tema: 'EST', numero: 9, desde: null, titulo: { es: 'Estadística', en: 'Statistics' } },
+];
+
+/** Todas las unidades a las que puede apuntar una tarea. */
+export const TODAS_LAS_UNIDADES = [...UNIDADES, UNIDAD_PENDIENTES_1, ...UNIDADES_2];
+
+export const unidadPorN = n => TODAS_LAS_UNIDADES.find(u => u.n === n) ?? null;
+
+/** El curso de la unidad `n` (sin unidad conocida, 1). */
+export const cursoDeUnidad = n => (Number.isInteger(n) && n >= 1 ? Math.ceil(n / 20) : 1);
+
+/** Las unidades de un curso, en el orden de la portada: 1 → `UNIDADES` (el mismo array); 2 → `UNIDADES_2` por `numero`. */
+export function unidadesDe(curso) {
+  if (curso === 1) return UNIDADES;
+  return UNIDADES_2.filter(u => u.curso === curso).sort((a, b) => a.numero - b.numero);
+}
+
+/** El curso de una práctica del catálogo: el de su unidad (la plantilla, sin unidad, null). */
+export const cursoDePractica = p => (p?.unidad ? cursoDeUnidad(p.unidad) : null);
+
+/** ¿Está encendido el curso `n`? (`cursos` se inyecta en los tests.) */
+export const cursoActivo = (n, cursos = CURSOS) => Boolean(cursos.find(c => c.n === n)?.activo);
 
 export function practicaPorSlug(slug) {
   return CATALOGO.find(p => p.slug === slug) ?? null;

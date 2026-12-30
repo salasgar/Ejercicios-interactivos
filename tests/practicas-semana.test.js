@@ -1020,7 +1020,8 @@ test('portada.js y semana.js: aceptan códigos de 4 y de 8, mantienen los enlace
   assert.match(semana, /await identificar\(texto\)/);
   assert.match(semana, /tareaPorId\(idTarea, tareas\)/);
   assert.match(semana, /cargarAsignacion\(suyo, \{ profesor \}\)/);
-  assert.match(portada, /seccionesPorUnidad\(fechaISO\(new Date\(\)\), \{ tareas, unidades \}\)/);
+  // (P2E, tarea 03: con `previa`, la vista previa de 2.º sin código.)
+  assert.match(portada, /seccionesPorUnidad\(fechaISO\(new Date\(\)\), \{ tareas, unidades(, previa)? \}\)/);
   assert.match(portada, /cargarAsignacion\(suyo, \{ profesor \}\)/);
   // Los enlaces de siempre siguen valiendo: t=<id> y c=<código>.
   assert.match(semana, /params\.get\('c'\) \?\? leer\('practicas\.codigo'\)/);

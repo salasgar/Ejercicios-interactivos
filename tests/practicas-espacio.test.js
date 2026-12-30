@@ -487,3 +487,48 @@ test('resolverCodigo: una copia vieja o corrupta del navegador no vale, y ningun
     assert.ok(Array.isArray(r.config?.tareas), `config.tareas con ${fetch === sinRed ? 'copia' : 'red'}`);
   }
 });
+
+// --- Curso y pendientes en el código (reparto P2E, tarea 03; docs/diseno-curso-2eso.md, §2) -------
+
+const entero = n => ({ integerValue: String(n) });
+const filaConMarca = (curso, pendientes) => ({ fields: {
+  ...filaBusqueda.fields,
+  ...(curso !== undefined && { curso }),
+  ...(pendientes !== undefined && { pendientes }),
+} });
+
+test('leerBusquedaRest: curso y pendientes si están y valen; un código de hoy, como siempre', () => {
+  assert.deepEqual(leerBusquedaRest(filaBusqueda), { profesor: UID, n: 14 }, 'sin los campos, ni rastro de ellos');
+  assert.deepEqual(leerBusquedaRest(filaConMarca(entero(2), { arrayValue: { values: [entero(1)] } })), { profesor: UID, n: 14, curso: 2, pendientes: [1] });
+  assert.deepEqual(leerBusquedaRest(filaConMarca(entero(2), { arrayValue: {} })), { profesor: UID, n: 14, curso: 2, pendientes: [] }, 'lista vacía');
+  // Valores que no valen: se leen como si no estuvieran (el código sigue entrando).
+  assert.deepEqual(leerBusquedaRest(filaConMarca(entero(9))), { profesor: UID, n: 14 });
+  assert.deepEqual(leerBusquedaRest(filaConMarca({ stringValue: '2' })), { profesor: UID, n: 14 });
+  assert.deepEqual(leerBusquedaRest(filaConMarca(entero(2), { stringValue: 'x' })), { profesor: UID, n: 14, curso: 2 });
+  assert.deepEqual(leerBusquedaRest(filaConMarca(entero(2), { arrayValue: { values: [entero(7)] } })), { profesor: UID, n: 14, curso: 2 });
+});
+
+test('resolverCodigo: la marca de curso llega con el código y se guarda en la copia del navegador (ida y vuelta)', async () => {
+  const conMarca = () => fetchFalso({
+    [`practicas-alumnos/${CODIGO}`]: { json: filaConMarca(entero(2), { arrayValue: { values: [entero(1)] } }) },
+    [`practicas-espacios/${UID}/config/tareas`]: { json: { fields: { json: { stringValue: configAJSON(CONFIG_PROFESOR) } } } },
+  });
+  const almacen = almacenFalso();
+  const r = await resolverCodigo(CODIGO, { fetch: conMarca(), almacen, config: CONFIG });
+  assert.deepEqual(r, { modo: 'nuevo', profesor: UID, n: 14, curso: 2, pendientes: [1], config: CONFIG_PROFESOR, desdeCache: false });
+  assert.deepEqual(JSON.parse(almacen.datos.get(claveEspacio(CODIGO))).curso, 2);
+  // Sin red: la copia, con su marca.
+  const copia = await resolverCodigo(CODIGO, { fetch: fetchFalso({ [CODIGO]: new Error('sin red') }), almacen, config: CONFIG });
+  assert.deepEqual([copia.curso, copia.pendientes, copia.desdeCache], [2, [1], true]);
+  // Le quitan la marca en la nube: la copia deja de tenerla.
+  await resolverCodigo(CODIGO, { fetch: nubeBuena(), almacen, config: CONFIG });
+  const sinMarca = JSON.parse(almacen.datos.get(claveEspacio(CODIGO)));
+  assert.equal('curso' in sinMarca || 'pendientes' in sinMarca, false);
+});
+
+test('resolverCodigo: un código de hoy (sin curso) da lo de siempre y su copia no gana campos', async () => {
+  const almacen = almacenFalso();
+  const r = await resolverCodigo(CODIGO, { fetch: nubeBuena(), almacen, config: CONFIG });
+  assert.deepEqual(r, { modo: 'nuevo', profesor: UID, n: 14, config: CONFIG_PROFESOR, desdeCache: false });
+  assert.deepEqual(Object.keys(JSON.parse(almacen.datos.get(claveEspacio(CODIGO)))), ['profesor', 'n', 'json']);
+});
