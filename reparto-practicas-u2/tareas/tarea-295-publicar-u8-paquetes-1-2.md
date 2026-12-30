@@ -146,6 +146,18 @@ publica y comitea las que pasen, y cierra con `hechos/fallos/295--<sid>.md` y `A
 - (U8, tarea 276) El script de clics de la 275 (`/tmp/s275/clics.mjs`) apunta «TIEMPO …» en cada orden pasados 15 s aunque haya contestado (el temporizador del `Promise.race` no se cancela): son falsos; los errores de verdad empiezan por `EXC`, `error` o `DIÁLOGO`. El barrido de textos de 60 000 ítems en dos idiomas, con sus SVG, tarda unos 10 min: en segundo plano.
 - (U8, tarea 276) **Una publicación que llega al final de la cadena no puede con lo re-cerrado**: trece prácticas no caben en 1 h 15 min, y el mismo día otra tarea (la 286) las estaba cambiando. Lo re-cerrado necesita su propia tarea (ENTREGA de la 276, «Propuestas»).
 
+- (U8, tarea 295, 30-12) **Las reservas de las publicaciones anteriores solo cubrían el papel que existía entonces** (la 259, el examen 1;
+  la 272, el examen 2 y el final A; nadie, los cuestionarios): con todo el papel salieron cientos de casos por ejercicio. Los
+  cuestionarios tienen su TSV (`cuestionario-semanaN-casos.tsv`) y cuentan como examen. Las versiones de dislexia son subconjunto del TSV.
+- (U8, tarea 295) Al extraer casos del `.tex`, **quita antes las `\opcion{…}`**: los distractores llevan números y salen como casos falsos.
+  En las hojas espaciadas y breves el troceo por `\ejer` no funciona (toda la hoja es un trozo): mira las líneas.
+- (U8, tarea 295) Un generador que **vuelve a sortear el contexto** cuando da con un caso reservado reparte el peso de los contextos con
+  muchos casos apartados entre los demás: en `perimetro-o-area` la pista de baloncesto pasó del 10 %. Sortea el contexto una vez.
+- (U8, tarea 295) El script de clics necesita pulsar **`#empezar`** (la pantalla de introducción) antes de ver el ítem; con la fecha del
+  navegador fijada, la semilla es la misma en cada carga (salen los mismos primeros ítems: no es un fallo de la práctica). Tras cambiar un
+  fichero de la copia, **perfil de Chrome nuevo**: la caché sirve el viejo.
+- (U8, tarea 295) El espacio normal entre un número y su unidad parte «8 / m» a 375 px; solo se ve en la captura.
+
 ## Prohibido (propio de esta tarea)
 
 - Escribir un caso de examen en claro (en la ENTREGA, en un test, en un comentario, en una nota).
