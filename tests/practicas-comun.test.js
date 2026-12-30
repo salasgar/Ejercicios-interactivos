@@ -79,6 +79,25 @@ test('catálogo: los ids y los slugs fijados por el reparto, sin repetir', () =>
     [107, 'hipotenusa-o-cateto', 4], [108, 'pitagoras-figura', 4], [109, 'nombra-poligono', 3], [110, 'nombre-mas-preciso', 5],
     [111, 'elementos-circunferencia', 3], [112, 'que-movimiento', 3], [113, 'cuenta-ejes', 3], [114, 'errores8', 4], [115, 'leelo8', 4],
     [116, 'repaso', 8],   // repaso de todo: el ejercicio n, tras el examen final de la unidad n
+    // Prácticas de 2.º (reparto P2E, ficha 07).
+    [117, '2e-combinadas-enteros', 4], [118, '2e-potencias', 4], [119, '2e-raices', 5], [120, '2e-fracciones-signo', 4],
+    [121, '2e-combinadas-fracciones', 4], [122, '2e-decimales', 4], [123, '2e-recta-y-orden', 4], [124, '2e-problemas-fracciones', 3],
+    [125, '2e-magnitudes', 3], [126, '2e-proporcionalidad', 4], [127, '2e-porcentajes', 4], [128, '2e-variaciones', 4],
+    [129, '2e-lenguaje-algebraico', 4], [130, '2e-identidades-notables', 3], [131, '2e-ecuaciones', 4], [132, '2e-problemas-ecuaciones', 4],
+    [133, '2e-segundo-grado', 4], [134, '2e-dos-incognitas', 3], [135, '2e-metodos-sistemas', 5], [136, '2e-sistema-grafico', 3],
+    [137, '2e-problemas-sistemas', 3], [138, '2e-coordenadas', 4], [139, '2e-lee-la-grafica', 4], [140, '2e-crecimiento', 4],
+    [141, '2e-funcion-lineal', 4], [142, '2e-rectas-y-modelos', 3], [143, '2e-pitagoras', 4], [144, '2e-areas', 4],
+    [145, '2e-semejanza', 5], [146, '2e-poliedros', 4], [147, '2e-areas-cuerpos', 5], [148, '2e-volumenes', 5],
+    [149, '2e-capacidad', 4], [150, '2e-poblacion-y-variables', 3], [151, '2e-frecuencias', 4], [152, '2e-graficos', 5],
+    [153, '2e-centralizacion', 4], [154, '2e-analiza-los-datos', 4], [155, '2e-exponente-negativo', 3], [156, '2e-notacion-cientifica', 5],
+    [157, '2e-decimales-periodicos', 4], [158, '2e-aproximacion', 4], [159, '2e-repartos-y-escalas', 4], [160, '2e-compras-y-facturas', 4],
+    [161, '2e-monomios', 4], [162, '2e-polinomios', 5], [163, '2e-segundo-grado-problemas', 3], [164, '2e-algoritmos-y-patrones', 4],
+    [165, '2e-parabolas', 4], [166, '2e-angulos-y-triangulos', 3], [167, '2e-medir-y-localizar', 5], [168, '2e-movimientos', 5],
+    [169, '2e-desarrollos-y-vistas', 3], [170, '2e-leelo-ent', 4], [171, '2e-errores-ent', 4], [172, '2e-leelo-frd', 4],
+    [173, '2e-errores-frd', 4], [174, '2e-leelo-pro', 4], [175, '2e-errores-pro', 4], [176, '2e-leelo-alg', 4],
+    [177, '2e-errores-alg', 4], [178, '2e-leelo-sis', 4], [179, '2e-errores-sis', 4], [180, '2e-leelo-fun', 4],
+    [181, '2e-errores-fun', 4], [182, '2e-leelo-geo', 4], [183, '2e-errores-geo', 4], [184, '2e-leelo-cue', 4],
+    [185, '2e-errores-cue', 4], [186, '2e-leelo-est', 4], [187, '2e-errores-est', 4],
     [31, 'plantilla', 2],
   ]);
   const u3 = CATALOGO.filter(p => p.id >= 33 && p.id <= 44);

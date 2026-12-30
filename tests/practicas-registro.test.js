@@ -165,7 +165,8 @@ test('destrezas: la tabla de registro.js es la del §7 de docs/practicas-unidad2
     }
   }
   assert.deepEqual(filas, { 2: 78, 3: 81, 4: 73, 5: 54, 6: 78, 7: 83, 8: 88 }, 'una fila por destreza de cada inventario');
-  assert.deepEqual(DESTREZAS, deDocs);
+  // Las de 2.º (`2e-`) las cubre tests/practicas-2eso-cobertura.test.js.
+  assert.deepEqual(Object.fromEntries(Object.entries(DESTREZAS).filter(([slug]) => !slug.startsWith('2e-'))), deDocs);
   for (const slug of Object.keys(DESTREZAS)) assert.ok(practicaPorSlug(slug), slug);
 });
 
