@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-30T14:25:05Z por s-20261230T142423-48d8674b (P2E T01, al reclamar la 01)
+Regenerado: 2026-12-30T14:41:23Z por s-20261230T142423-48d8674b (P2E T01, al cerrar la 01)
 
 ## Antes de hacer nada
 
@@ -41,17 +41,17 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 
 | N.º | Tarea | Precondición | Duración | Banda | Encadenable con | Estado |
 |---|---|---|---|---|---|---|
-| 01 | Inventario de destrezas de 2.º, por tema, con requisitos y test | ninguna | 90 min | ALTO | — | EN CURSO (s-20261230T142423-48d8674b, caduca 17:24Z) |
+| 01 | Inventario de destrezas de 2.º, por tema, con requisitos y test | ninguna | 90 min | ALTO | — | LISTA (s-20261230T142423-48d8674b, 2026-12-30T14:41:15Z) |
 | 02 | Diseño técnico: el curso en la app y los pendientes de 1.º | ninguna | 60 min | ALTO | — | PENDIENTE |
 | 03 | Implementar el curso y los pendientes de 1.º | 02 LISTA | 120 min | ALTO | — | BLOQUEADA (espera a la 02) |
-| 04 | Revisar los tipos de 2.º de septiembre | 01 LISTA | 60 min | MEDIO | — | BLOQUEADA (espera a la 01) |
-| 05 | Plan de las prácticas de 2.º y alta de sus fichas | 01, 02, 04 LISTAS | 90 min | ALTO | — | BLOQUEADA |
+| 04 | Revisar los tipos de 2.º de septiembre | 01 LISTA | 60 min | MEDIO | — | PENDIENTE |
+| 05 | Plan de las prácticas de 2.º y alta de sus fichas | 01, 02, 04 LISTAS | 90 min | ALTO | — | BLOQUEADA (espera a la 02 y la 04) |
 
 Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 5.5, esfuerzo Medio (tabla de `proyecto.md`).
 
 ## Registro de finalizaciones
 
-(ninguna)
+- 01 · s-20261230T142423-48d8674b · 2026-12-30T14:41:15Z · 17 min · `docs/inventario-2eso.tsv` (241 destrezas), `.md`, test; dos preguntas no bloqueantes en `salidas/01-inventario-destrezas/ENTREGA.md`
 
 ## Incidencias de coordinación
 
