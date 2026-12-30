@@ -143,3 +143,12 @@ test('ejercicio 1: la frase no habla de un dibujo que no se ve (revisión de la 
     for (const idioma of IDIOMAS) assert.doesNotMatch(plano(X.enunciadoMedida(it, idioma)), /dibuj|drew|drawn|picture/, plano(X.enunciadoMedida(it, idioma)));
   }
 });
+
+test('reserva (tarea 295, 30-12): el caso de los finales del bloque A también está apartado y no sale', async () => {
+  const { HUELLAS_EXAMEN } = await import('../practicas/clasifica-angulo/reserva.js');
+  const { huellaCaso } = await import('../practicas/_comun/geometria.js');
+  assert.equal(HUELLAS_EXAMEN.size, 3);   // dos del examen 1 y uno de los finales A
+  for (const def of [ej1, ej2, ej3]) for (const it of items(def, 71)) {
+    for (const g of it.angulos ? it.angulos.map(a => a.g) : [it.g]) assert.ok(!HUELLAS_EXAMEN.has(huellaCaso('angulo', { grados: g })), String(g));
+  }
+});
