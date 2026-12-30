@@ -321,17 +321,17 @@ export const INTRO = {
   trio: {
     es: `<h2>Cómo se hace</h2>
       <p>Busca el <strong>lado más largo</strong> y suma los <strong>otros dos</strong>.</p>
-      <p>Si la suma es <strong>mayor</strong> que el lado largo, sí hay triángulo: con 4 cm, 6 cm y 8 cm, ${dato('4 + 6 = 10')}, más que 8.</p>
+      <p>Si la suma es <strong>mayor</strong> que el lado largo, sí hay triángulo: con 4&nbsp;cm, 6&nbsp;cm y 8&nbsp;cm, ${dato('4 + 6 = 10')}, más que 8.</p>
       ${figuraTrio('es')}
-      <p>Si la suma es <strong>igual</strong>, los dos lados cortos se quedan tumbados sobre el largo: con 4 cm, 7 cm y 11 cm, ${dato('4 + 7 = 11')}, se queda <strong>plano</strong>.</p>
-      <p>Si la suma es <strong>menor</strong>, no llegan a juntarse: con 3 cm, 4 cm y 10 cm, ${dato('3 + 4 = 7')}, menos que 10: <strong>no se cierra</strong>.</p>
+      <p>Si la suma es <strong>igual</strong>, los dos lados cortos se quedan tumbados sobre el largo: con 4&nbsp;cm, 7&nbsp;cm y 11&nbsp;cm, ${dato('4 + 7 = 11')}, se queda <strong>plano</strong>.</p>
+      <p>Si la suma es <strong>menor</strong>, no llegan a juntarse: con 3&nbsp;cm, 4&nbsp;cm y 10&nbsp;cm, ${dato('3 + 4 = 7')}, menos que 10: <strong>no se cierra</strong>.</p>
       <p>Ojo: sumar el lado largo con otro no sirve, porque siempre sale más que el tercero.</p>`,
     en: `<h2>How it works</h2>
       <p>Find the <strong>longest side</strong> and add the <strong>other two</strong>.</p>
-      <p>If the sum is <strong>more</strong> than the longest side, there is a triangle: with 4 cm, 6 cm and 8 cm, ${dato('4 + 6 = 10')}, more than 8.</p>
+      <p>If the sum is <strong>more</strong> than the longest side, there is a triangle: with 4&nbsp;cm, 6&nbsp;cm and 8&nbsp;cm, ${dato('4 + 6 = 10')}, more than 8.</p>
       ${figuraTrio('en')}
-      <p>If the sum is <strong>the same</strong>, the two short sides lie flat on the long one: with 4 cm, 7 cm and 11 cm, ${dato('4 + 7 = 11')}, it is <strong>flat</strong> (plano).</p>
-      <p>If the sum is <strong>less</strong>, they cannot meet: with 3 cm, 4 cm and 10 cm, ${dato('3 + 4 = 7')}, less than 10: <strong>the ends do not meet</strong>.</p>
+      <p>If the sum is <strong>the same</strong>, the two short sides lie flat on the long one: with 4&nbsp;cm, 7&nbsp;cm and 11&nbsp;cm, ${dato('4 + 7 = 11')}, it is <strong>flat</strong> (plano).</p>
+      <p>If the sum is <strong>less</strong>, they cannot meet: with 3&nbsp;cm, 4&nbsp;cm and 10&nbsp;cm, ${dato('3 + 4 = 7')}, less than 10: <strong>the ends do not meet</strong>.</p>
       <p>Careful: adding the longest side to another one does not help, because it always gives more than the third side.</p>`,
   },
 };

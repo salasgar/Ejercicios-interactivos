@@ -10,7 +10,9 @@ export const CASOS_HOJA = [
   { tipo: 'rombo', D: 6, d: 3 }, { tipo: 'rombo', D: 8, d: 4 }, { tipo: 'rombo', D: 10, d: 5 }, { tipo: 'rombo', D: 12, d: 6 },
   { tipo: 'romboide', base: 6, altura: 4, desp: 2 },
 ];
-export const HUELLAS_EXAMEN = new Set(['jvb7d', '105py4x', '10yvb35', 'ndybq3', '1hm0m1v', 'i80ciz', '14bo64n', '1f8n5un', '1jl5ecb']);
+// Ampliada por la 296 (30-12-2026) con las formas de los exámenes 5 y 6 y sus cuestionarios (cerrados después de la 274) y
+// con las que la 274 no vio del examen 4: comparadas por las coordenadas de la figura (misma clase, razón de lados ±0,02, ángulo ±0,6°).
+export const HUELLAS_EXAMEN = new Set(['jvb7d', '105py4x', '10yvb35', 'ndybq3', '1hm0m1v', 'i80ciz', '14bo64n', '1f8n5un', '1jl5ecb', '1op21wf', '1f7v4u1', '178xfw1', 'nxyc2l', '1qmhccd', 'vsockh']);
 
 // Ejercicio 5, «¿Se puede construir?» (tarea 293): tríos de longitudes de 2 a 15 cm del papel de la unidad 8. Se buscaron
 // en todas las hojas, los exámenes y cuestionarios semanales y los finales (la desigualdad triangular solo está en la hoja 4

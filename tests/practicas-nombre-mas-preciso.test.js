@@ -290,3 +290,11 @@ test('nombre-mas-preciso · ej. 5: los ejemplos de la introducción son uno de c
     }
   }
 });
+
+test('introducción del ej. 5: el número y su unidad con espacio duro (a 375 px se partían; revisión de la 296)', () => {
+  for (const idioma of ['es', 'en']) assert.doesNotMatch(X.INTRO.trio[idioma].replace(/<svg[\s\S]*?<\/svg>/g, ''), /\d (?:cm|m)\b/);
+});
+
+test('reserva: con las formas de los exámenes 5 y 6 y sus cuestionarios, y las que faltaban del examen 4 (cotejo de la 296)', () => {
+  assert.equal(HUELLAS_EXAMEN.size, 15);
+});
