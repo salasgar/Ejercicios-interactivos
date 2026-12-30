@@ -12,6 +12,8 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-30T16:55Z por s-20261230T165448-4475e65a al reclamar la 293 (dos ejercicios nuevos de la U8): **regeneración completa** con `hechos/notas/s-20261230T091356-1df0b22e-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-30T10:40Z por s-20261230T092521-d129ef70 al cerrar la 295 (LISTA: las cinco publicadas, commits f6cefc4e a de0fec25; npm test 3814/3814): **regeneración completa** con `hechos/notas/s-20261230T091356-1df0b22e-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-30T10:40Z por s-20261230T092521-d129ef70 al cerrar la 295 (LISTA: las cinco publicadas, commits f6cefc4e a de0fec25; npm test 3814/3814): **retoque** de las filas 293 (pasa a PENDIENTE), 295 y 296 (hay otras sesiones en el árbol).
@@ -33,8 +35,6 @@ Actualizado 2026-12-28T20:12Z por s-20261228T194111-9ca087b3 al cerrar la 289 (L
 Actualizado 2026-12-28T19:41Z por s-20261228T194111-9ca087b3 al reclamar la 289 (el porqué de los «Léelo en inglés»): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-28T19:08Z por s-20261228T185136-4284e491 al cerrar la 294 (LISTA: commits f5f73e19, 368610c4 y 34d34b83; npm test 3777/3777): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-28T18:52Z por s-20261228T185136-4284e491 al reclamar la 294 (cuatro arreglos sueltos de la revisión): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -426,7 +426,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 290 | Cambios de diseño aprobados en doce ejercicios | tareas/tarea-290-cambios-de-diseno-aprobados.md | 289 | 150 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/290-cambios-de-diseno-aprobados/ | LISTA | terminada 21:02Z (28-dic) · commit ae47734 |
 | 291 | Tres ejercicios nuevos de la U6: cuántas soluciones, cerillas y dos clases de cosas | tareas/tarea-291-ejercicios-nuevos-u6.md | ninguna | 150 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/291-ejercicios-nuevos-u6/ | LISTA | terminada 23:36Z (26-dic) · commit a3bbb4e |
 | 292 | Dos ítems nuevos de la U7: el reparto al revés y el total desde el complementario | tareas/tarea-292-items-nuevos-u7.md | 290 | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/292-items-nuevos-u7/ | LISTA | terminada 21:49Z (28-dic) · commit 54b3b57 |
-| 293 | Dos ejercicios nuevos de la U8: ¿se puede construir el triángulo?, y ¿llega?, ¿cabe? | tareas/tarea-293-ejercicios-nuevos-u8.md | 287 y 295 LISTAS | 120 min | ALTO (Opus 5.5, esfuerzo Alto) | 296 | salidas/293-ejercicios-nuevos-u8/ | PENDIENTE | — |
+| 293 | Dos ejercicios nuevos de la U8: ¿se puede construir el triángulo?, y ¿llega?, ¿cabe? | tareas/tarea-293-ejercicios-nuevos-u8.md | 287 y 295 LISTAS | 120 min | ALTO (Opus 5.5, esfuerzo Alto) | 296 | salidas/293-ejercicios-nuevos-u8/ | EN CURSO | s-20261230T165448-4475e65a · caduca 20:54:48Z (30-dic) |
 | 294 | Cuatro arreglos sueltos de la revisión: `semaforo`, `jerarquia-enteros` y `razones` | tareas/tarea-294-arreglos-sueltos-revision.md | 288 | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/294-arreglos-sueltos-revision/ | LISTA | terminada 19:08Z (28-dic) · commit f5f73e1 |
 | 295 | Volver a revisar y publicar las prácticas de los paquetes 1 y 2 de la unidad 8 (`clasifica-angulo`, `angulo-que-falta`, `leelo8`, `unidades-superficie`, `perimetro-o-area`) | tareas/tarea-295-publicar-u8-paquetes-1-2.md | 287 y 290 LISTAS (cambiaron la base y `perimetro-o-area`) · no en paralelo con nada que toque `catalogo.js` o `docs/practicas-unidad8.md` · Disparo: automático | 2 h | ALTO | 293 | reparto-practicas-u2/salidas/295-publicar-u8-paquetes-1-2/ | LISTA | terminada 10:39Z (30-dic) · commit f6cefc4 |
 | 296 | Volver a revisar y publicar las prácticas de los paquetes 3 y 4 de la unidad 8 (`hipotenusa-o-cateto`, `pitagoras-figura`, `errores8`, `nombra-poligono`, `nombre-mas-preciso`) | tareas/tarea-296-publicar-u8-paquetes-3-4.md | 295 LISTA (comparten `catalogo.js` y `docs/practicas-unidad8.md`) · 293 LISTA (añade ejercicios a `hipotenusa-o-cateto` y `nombre-mas-preciso`: se revisan ya c… | 2 h | ALTO | 297 | reparto-practicas-u2/salidas/296-publicar-u8-paquetes-3-4/ | BLOQUEADA | espera a 293 |
@@ -435,7 +435,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-30 10:40Z**: BLOQUEADA 3 (277, 296, 297) · LISTA 293 · PENDIENTE 1 (293).
+**Foto a 2026-12-30 16:55Z**: BLOQUEADA 3 (277, 296, 297) · EN CURSO 1 (293) · LISTA 293.
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
