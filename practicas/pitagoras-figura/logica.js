@@ -75,7 +75,10 @@ export function generarDiagonal(rng, mezcla = false, ctx = null) {
 /** Un lado del rectángulo del que se conocen la diagonal y el otro lado (solo en «Mezclados»). */
 export function generarLado(rng) {
   const [p, q, c] = rng.elegir(rng.azar() < 1 / 3 ? FIGURA_DECIMALES : FIGURA_ENTERAS.filter(t => cabe('figura', t[0], t[1])));
-  const [a, b] = rng.azar() < 0.5 ? [p, q] : [q, p];
+  // Un rectángulo estrecho (el lado corto, menos de la mitad del largo) va siempre tumbado: de pie, el rótulo de la
+  // diagonal caía encima del lado largo (revisión de la 296).
+  const tumbado = rng.azar() >= 0.5 || Math.min(p, q) * 2 < Math.max(p, q);
+  const [a, b] = tumbado ? [Math.max(p, q), Math.min(p, q)] : [Math.min(p, q), Math.max(p, q)];
   return { tipo: 'lado', ctx: 'figura', a, b, c, pide: rng.elegir(['a', 'b']), unidad: 'cm', mezcla: true };
 }
 

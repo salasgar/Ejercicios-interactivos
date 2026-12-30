@@ -180,3 +180,26 @@ test('pitagoras-figura · index.html carga su estilos.css (no lo cargaba: revisi
   const html = readFileSync(new URL('../practicas/pitagoras-figura/index.html', import.meta.url), 'utf8');
   assert.match(html, /<link rel="stylesheet" href="\.\/estilos\.css">/);
 });
+
+test('«lado»: un rectángulo estrecho va siempre tumbado (de pie, el rótulo de la diagonal pisaba el lado largo; revisión de la 296)', async () => {
+  const { generarLado } = await import('../practicas/pitagoras-figura/logica.js');
+  const rng = crearRng(296);
+  let estrechos = 0, dePie = 0;
+  for (let i = 0; i < 3000; i++) {
+    const it = generarLado(rng);
+    if (Math.min(it.a, it.b) * 2 < Math.max(it.a, it.b)) { estrechos++; assert.ok(it.a > it.b, `${it.a} × ${it.b} de pie`); } else if (it.a < it.b) dePie++;
+  }
+  assert.ok(estrechos > 300 && dePie > 300, `${estrechos} estrechos, ${dePie} anchos de pie`);
+});
+
+test('introducciones: el número y su unidad con espacio duro (a 375 px se partían; revisión de la 296)', async () => {
+  const { TX } = await import('../practicas/pitagoras-figura/textos.js');
+  for (const idioma of ['es', 'en']) for (const k of ['hipotenusa', 'cateto', 'diagonal', 'mezcla']) {
+    const sinCuentas = TX[k].introduccion[idioma].replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<span class="cuenta">[\s\S]*?<\/span>/g, '');
+    assert.doesNotMatch(sinCuentas, /\d (?:cm|m)\b/, `${k} ${idioma}`);
+  }
+});
+
+test('reserva: con los 8 casos de repaso del cateto del examen 4 y su cuestionario (cotejo de la 296)', () => {
+  assert.equal(HUELLAS_EXAMEN.size, 22);
+});

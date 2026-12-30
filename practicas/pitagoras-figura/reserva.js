@@ -6,4 +6,6 @@
 
 export const CASOS_HOJA = new Set(['11btv1p', '14gitqg', '1bx18pw', '1dx54o8', 'gx1d1l', 'wbgiak']);
 
-export const HUELLAS_EXAMEN = new Set(['13hoir3', '16p6ekt', '18bo62z', '1hiyhon', '1orjroz', '1vc8jqh', '1yucdpa', '9awwf7', 'cj71wi', 'ita3nm', 'qtjh5g', 's78g6q', 'sv51oy', 'x9gszs']);
+// Ampliada por la 296 (30-12-2026) con los 8 casos de repaso del cateto del examen 4 y de su cuestionario (U8-3C-06: el
+// triángulo suelto, se conocen un cateto y la hipotenusa): no estaban porque la reserva se hizo antes de cerrar ese examen.
+export const HUELLAS_EXAMEN = new Set(['13hoir3', '16p6ekt', '18bo62z', '1bnqile', '1cu5a6b', '1e43x5r', '1hiyhon', '1orjroz', '1oxid1o', '1vc8jqh', '1yucdpa', '9awwf7', 'cj71wi', 'ita3nm', 'j0jb1a', 'ka8k3y', 'ldycf6', 'nck0oj', 'qtjh5g', 's78g6q', 'sv51oy', 'x9gszs']);

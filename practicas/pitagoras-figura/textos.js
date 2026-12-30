@@ -40,10 +40,10 @@ export const TX = {
     introduccion: {
       es: intro('Cómo se hace',
         `<p>En un triángulo rectángulo, la <strong>hipotenusa</strong> es el lado que está enfrente del ángulo recto (el cuadradito). Los otros dos son los <strong>catetos</strong>. Siempre pasa que ${cuenta('cateto² + cateto² = hipotenusa²')}.</p>
-        <p>Catetos de 6 cm y 8 cm: ${cuenta('x² = 6² + 8² = 36 + 64 = 100')}. ¿Qué número al cuadrado da 100? El 10, porque ${cuenta('10 · 10 = 100')}. La hipotenusa mide ${cuenta('10 cm')}.</p>`, tri({ a: 8, b: 6, c: 10, incognita: 'c' }, 'es')),
+        <p>Catetos de 6&nbsp;cm y 8&nbsp;cm: ${cuenta('x² = 6² + 8² = 36 + 64 = 100')}. ¿Qué número al cuadrado da 100? El 10, porque ${cuenta('10 · 10 = 100')}. La hipotenusa mide ${cuenta('10 cm')}.</p>`, tri({ a: 8, b: 6, c: 10, incognita: 'c' }, 'es')),
       en: intro('How it works',
         `<p>In a right-angled triangle, the <strong>hypotenuse</strong> is the side opposite the right angle (the little square). The other two sides are the <strong>legs</strong>. It is always true that ${cuenta('leg² + leg² = hypotenuse²')}.</p>
-        <p>Legs of 6 cm and 8 cm: ${cuenta('x² = 6² + 8² = 36 + 64 = 100')}. Which number squared gives 100? It is 10, because ${cuenta('10 · 10 = 100')}. The hypotenuse is ${cuenta('10 cm')} long.</p>`, tri({ a: 8, b: 6, c: 10, incognita: 'c' }, 'en')),
+        <p>Legs of 6&nbsp;cm and 8&nbsp;cm: ${cuenta('x² = 6² + 8² = 36 + 64 = 100')}. Which number squared gives 100? It is 10, because ${cuenta('10 · 10 = 100')}. The hypotenuse is ${cuenta('10 cm')} long.</p>`, tri({ a: 8, b: 6, c: 10, incognita: 'c' }, 'en')),
     },
   },
   cateto: {
@@ -52,10 +52,10 @@ export const TX = {
     introduccion: {
       es: intro('Cómo se hace',
         `<p>Si te dan la hipotenusa y un cateto, buscas el otro <strong>restando</strong>: ${cuenta('x² = hipotenusa² − cateto²')}. Un cateto siempre es más corto que la hipotenusa.</p>
-        <p>Hipotenusa de 13 cm y un cateto de 5 cm: ${cuenta('x² = 13² − 5² = 169 − 25 = 144')}. ¿Qué número al cuadrado da 144? El 12, porque ${cuenta('12 · 12 = 144')}. El cateto mide ${cuenta('12 cm')}.</p>`, tri({ a: 12, b: 5, c: 13, incognita: 'a' }, 'es')),
+        <p>Hipotenusa de 13&nbsp;cm y un cateto de 5&nbsp;cm: ${cuenta('x² = 13² − 5² = 169 − 25 = 144')}. ¿Qué número al cuadrado da 144? El 12, porque ${cuenta('12 · 12 = 144')}. El cateto mide ${cuenta('12 cm')}.</p>`, tri({ a: 12, b: 5, c: 13, incognita: 'a' }, 'es')),
       en: intro('How it works',
         `<p>If you are given the hypotenuse and one leg, you find the other leg by <strong>subtracting</strong>: ${cuenta('x² = hypotenuse² − leg²')}. A leg is always shorter than the hypotenuse.</p>
-        <p>Hypotenuse of 13 cm and a leg of 5 cm: ${cuenta('x² = 13² − 5² = 169 − 25 = 144')}. Which number squared gives 144? It is 12, because ${cuenta('12 · 12 = 144')}. The leg is ${cuenta('12 cm')} long.</p>`, tri({ a: 12, b: 5, c: 13, incognita: 'a' }, 'en')),
+        <p>Hypotenuse of 13&nbsp;cm and a leg of 5&nbsp;cm: ${cuenta('x² = 13² − 5² = 169 − 25 = 144')}. Which number squared gives 144? It is 12, because ${cuenta('12 · 12 = 144')}. The leg is ${cuenta('12 cm')} long.</p>`, tri({ a: 12, b: 5, c: 13, incognita: 'a' }, 'en')),
     },
   },
   diagonal: {
@@ -64,10 +64,10 @@ export const TX = {
     introduccion: {
       es: intro('Cómo se hace',
         `<p>La <strong>diagonal</strong> de un rectángulo (la línea a trazos) corta el rectángulo en dos triángulos rectángulos. Los lados del rectángulo son los <strong>catetos</strong> y la diagonal es la <strong>hipotenusa</strong>.</p>
-        <p>Un rectángulo de 80 cm por 60 cm: ${cuenta('x² = 80² + 60² = 6400 + 3600 = 10 000.')} ¿Qué número al cuadrado da 10 000? El 100, porque ${cuenta('100 · 100 = 10 000')}. La diagonal mide ${cuenta('100 cm')}.</p>`, rec('es')),
+        <p>Un rectángulo de 80&nbsp;cm por 60&nbsp;cm: ${cuenta('x² = 80² + 60² = 6400 + 3600 = 10 000.')} ¿Qué número al cuadrado da 10 000? El 100, porque ${cuenta('100 · 100 = 10 000')}. La diagonal mide ${cuenta('100 cm')}.</p>`, rec('es')),
       en: intro('How it works',
         `<p>The <strong>diagonal</strong> of a rectangle (the dashed line) cuts the rectangle into two right-angled triangles. The sides of the rectangle are the <strong>legs</strong> and the diagonal is the <strong>hypotenuse</strong>.</p>
-        <p>A rectangle of 80 cm by 60 cm: ${cuenta('x² = 80² + 60² = 6400 + 3600 = 10 000.')} Which number squared gives 10 000? It is 100, because ${cuenta('100 · 100 = 10 000')}. The diagonal is ${cuenta('100 cm')} long.</p>`, rec('en')),
+        <p>A rectangle of 80&nbsp;cm by 60&nbsp;cm: ${cuenta('x² = 80² + 60² = 6400 + 3600 = 10 000.')} Which number squared gives 10 000? It is 100, because ${cuenta('100 · 100 = 10 000')}. The diagonal is ${cuenta('100 cm')} long.</p>`, rec('en')),
     },
   },
   mezcla: {
@@ -76,10 +76,10 @@ export const TX = {
     introduccion: {
       es: intro('Cómo se hace',
         `<p>Primero mira dónde está la <strong>x</strong>: si está enfrente del cuadradito (o es la diagonal de un rectángulo), es la <strong>hipotenusa</strong> y se <strong>suma</strong>; si no, es un <strong>cateto</strong> y se <strong>resta</strong>.</p>
-        <p>Catetos de 1,5 cm y 2 cm: ${cuenta('x² = 1,5² + 2² = 2,25 + 4 = 6,25')}. ¿Qué número al cuadrado da 6,25? El 2,5, porque ${cuenta('2,5 · 2,5 = 6,25')}. La hipotenusa mide ${cuenta('2,5 cm')}.</p>`, tri({ a: 2, b: 1.5, c: 2.5, incognita: 'c' }, 'es')),
+        <p>Catetos de 1,5&nbsp;cm y 2&nbsp;cm: ${cuenta('x² = 1,5² + 2² = 2,25 + 4 = 6,25')}. ¿Qué número al cuadrado da 6,25? El 2,5, porque ${cuenta('2,5 · 2,5 = 6,25')}. La hipotenusa mide ${cuenta('2,5 cm')}.</p>`, tri({ a: 2, b: 1.5, c: 2.5, incognita: 'c' }, 'es')),
       en: intro('How it works',
         `<p>First look at where <strong>x</strong> is: if it is opposite the little square (or it is the diagonal of a rectangle), it is the <strong>hypotenuse</strong> and you <strong>add</strong>; if not, it is a <strong>leg</strong> and you <strong>subtract</strong>.</p>
-        <p>Legs of 1.5 cm and 2 cm: ${cuenta('x² = 1.5² + 2² = 2.25 + 4 = 6.25')}. Which number squared gives 6.25? It is 2.5, because ${cuenta('2.5 · 2.5 = 6.25')}. The hypotenuse is ${cuenta('2.5 cm')} long.</p>`, tri({ a: 2, b: 1.5, c: 2.5, incognita: 'c' }, 'en')),
+        <p>Legs of 1.5&nbsp;cm and 2&nbsp;cm: ${cuenta('x² = 1.5² + 2² = 2.25 + 4 = 6.25')}. Which number squared gives 6.25? It is 2.5, because ${cuenta('2.5 · 2.5 = 6.25')}. The hypotenuse is ${cuenta('2.5 cm')} long.</p>`, tri({ a: 2, b: 1.5, c: 2.5, incognita: 'c' }, 'en')),
     },
   },
   campo: { es: 'Medida del lado x', en: 'Length of side x' },
