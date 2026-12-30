@@ -1,9 +1,10 @@
 # Tarea 277 · Montar en el panel de la app las seis tareas semanales de la unidad 8, con Juan Luis delante (Claude en Chrome)
 
 Actualizado: 2026-12-07 (alta de la coordinadora del reparto de la unidad 8, s-20261207T110100-8460df8b, el día de la firma F0 y **con el acta de la 02 de la U8 delante**, a partir de la ficha 232 de la unidad 7, con sus trampas)
-Precondición: **271 LISTA** para la primera tarea (y 272-276 para las siguientes: las propuestas dependen de qué prácticas quedan publicadas; se puede montar por paquetes y volver) · **Juan Luis delante**, con Chrome abierto, la extensión de Claude conectada y su sesión de Google iniciada en el panel · Disparo: MANUAL (sesión atendida) · **Plazo: mié 21-4 para la primera tarea (la tarea 50 del reparto de la U8 programa Classroom con estas tareas; la primera sale el lun 26-4 a las 8:00); después, por paquetes: jue 29-4 (la del mar 4-5), jue 6-5 (la del 10-5), jue 13-5 (la del 17-5), jue 20-5 (la del 24-5) y jue 27-5 (la del 31-5)**
-Espera: 271
-Duración esperada: 1 h (tiempo de sesión, no de persona) · Banda de modelo: ALTO · Encadenable con: la publicación que acabe de cerrar (271-276), en la misma sesión, si Juan Luis está delante
+Actualizado: 2026-12-30 (coordinadora s-20261230T091356-1df0b22e, con el sí de Juan Luis). **Manda sobre el cuerpo de la ficha**: la 271-276 cerraron sin publicar ninguna de las trece prácticas, y el editor del panel solo enseña las publicadas. Las publican la **295** (paquetes 1-2 y `leelo8`), la **296** (3-4 y `errores8`) y la **297** (5-6), y **las propuestas que valen son las de sus ENTREGA**, no las de la 271-276 (la 297 trae la tabla con las seis). La idea es montar las seis en una sola sesión; si el mié 21-4 faltara la 296 o la 297, se montan las que haya y se vuelve.
+Precondición: 295, 296 y 297 LISTAS · **Juan Luis delante**, con Chrome abierto, la extensión de Claude conectada y su sesión de Google iniciada en el panel · Disparo: MANUAL (sesión atendida) · **Plazo: mié 21-4 para la primera tarea (la tarea 50 del reparto de la U8 programa Classroom con estas tareas; la primera sale el lun 26-4 a las 8:00); después, por paquetes: jue 29-4 (la del mar 4-5), jue 6-5 (la del 10-5), jue 13-5 (la del 17-5), jue 20-5 (la del 24-5) y jue 27-5 (la del 31-5)**
+Espera: 295, 296, 297
+Duración esperada: 1 h (tiempo de sesión, no de persona) · Banda de modelo: ALTO · Encadenable con: —
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/277-tareas-u8-panel/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
 Ficheros que toca (ninguna otra tarea en paralelo los toca): — (ninguno: solo su carpeta de salida; las tareas se crean en el panel, en Firestore, a través del editor)
 
@@ -57,22 +58,22 @@ Cualquier pausa cuenta como operación larga: tras un turno terminado o un «Con
 
 ## Objetivo
 
-Calcada de la 116 (U3), la 121 (U4), la 132 (U5), la 160 (U6) y la 232 (U7, 2-12): con Juan Luis delante y Claude en Chrome, crear en el editor de tareas del panel **las seis tareas semanales de la U8** que proponen las ENTREGA de la 271-276, y dejar sus ids en la ENTREGA para la **tarea 50 del reparto de la U8** (Classroom; firma F16 de aquel reparto). Una por paquete (acta de la 02 de la U8, «Prácticas de la app por paquete», punto 9), con salida el lunes a las 8:00 —**la del paquete 2, el martes 4-5: el lunes 3-5 es festivo**— y entrega el jueves a las 23:59; 100 puntos cada una.
+Calcada de la 116 (U3), la 121 (U4), la 132 (U5), la 160 (U6) y la 232 (U7, 2-12): con Juan Luis delante y Claude en Chrome, crear en el editor de tareas del panel **las seis tareas semanales de la U8** que proponen las ENTREGA de la 295, la 296 y la 297, y dejar sus ids en la ENTREGA para la **tarea 50 del reparto de la U8** (Classroom; firma F16 de aquel reparto). Una por paquete (acta de la 02 de la U8, «Prácticas de la app por paquete», punto 9), con salida el lunes a las 8:00 —**la del paquete 2, el martes 4-5: el lunes 3-5 es festivo**— y entrega el jueves a las 23:59; 100 puntos cada una.
 
 | Tarea semanal | `desde` → `hasta` | Propuesta en | Prácticas del paquete | Nombre (propuesta) |
 |---|---|---|---|---|
-| 1 | lun 26-4 → jue 29-4 (`2027-04-26` → `2027-04-29`) | 271 | `clasifica-angulo`, `angulo-que-falta`, `leelo8` | «U8 · 1» |
-| 2 | mar 4-5 → jue 6-5 (`2027-05-04` → `2027-05-06`) | 272 | `unidades-superficie`, `perimetro-o-area` | «U8 · 2» |
-| 3 | lun 10-5 → jue 13-5 (`2027-05-10` → `2027-05-13`) | 273 | `hipotenusa-o-cateto`, `pitagoras-figura`, `errores8` | «U8 · 3» |
-| 4 | lun 17-5 → jue 20-5 (`2027-05-17` → `2027-05-20`) | 274 | `nombra-poligono`, `nombre-mas-preciso` | «U8 · 4» |
-| 5 | lun 24-5 → jue 27-5 (`2027-05-24` → `2027-05-27`) | 275 | `elementos-circunferencia`, `que-movimiento` | «U8 · 5» |
-| 6 | lun 31-5 → jue 3-6 (`2027-05-31` → `2027-06-03`) | 276 | `cuenta-ejes` | «U8 · 6» |
+| 1 | lun 26-4 → jue 29-4 (`2027-04-26` → `2027-04-29`) | 295 | `clasifica-angulo`, `angulo-que-falta`, `leelo8` | «U8 · 1» |
+| 2 | mar 4-5 → jue 6-5 (`2027-05-04` → `2027-05-06`) | 295 | `unidades-superficie`, `perimetro-o-area` | «U8 · 2» |
+| 3 | lun 10-5 → jue 13-5 (`2027-05-10` → `2027-05-13`) | 296 | `hipotenusa-o-cateto`, `pitagoras-figura`, `errores8` | «U8 · 3» |
+| 4 | lun 17-5 → jue 20-5 (`2027-05-17` → `2027-05-20`) | 296 | `nombra-poligono`, `nombre-mas-preciso` | «U8 · 4» |
+| 5 | lun 24-5 → jue 27-5 (`2027-05-24` → `2027-05-27`) | 297 | `elementos-circunferencia`, `que-movimiento` | «U8 · 5» |
+| 6 | lun 31-5 → jue 3-6 (`2027-05-31` → `2027-06-03`) | 297 | `cuenta-ejes` | «U8 · 6» |
 
 **Cómo se llaman las seis lo decide Juan Luis aquí**, antes de guardar la primera (el acta no se lo preguntó): la propuesta («U8 · 1» a «U8 · 6», con el título que traiga cada ENTREGA detrás) hace que cuadren con los paquetes del papel. Lo que decida vale para las seis y se escribe en la ENTREGA (lo lee la tarea 50 de la U8). Cada tarea lleva los ★ y los «a elegir» de su propuesta (el plan A, o el que toque según lo publicado ese día) y **su ★ de ortografía, el que diga esa ENTREGA**; si allí es una propuesta marcada como tal, **se le pregunta a Juan Luis al montar la tarea** y lo que diga se anota. El campo `reto` se deja vacío salvo que él pida uno.
 
 ## Siguiente paso
 
-Lee `salidas/232-tareas-u7-panel/ENTREGA.md` (el precedente más reciente: cómo se montaron varias de una vez y cómo es la tabla para Classroom) y `salidas/160-tareas-u6-panel/ENTREGA.md`; y las propuestas de la 271-276 que estén cerradas. Comprueba en `catalogo.js` de `origin/main` que las prácticas de la propuesta están con `disponible: true` y con `curl` que GitHub Pages ya las sirve. Si Juan Luis no está delante con el panel abierto, no reclames.
+Lee `salidas/232-tareas-u7-panel/ENTREGA.md` (el precedente más reciente: cómo se montaron varias de una vez y cómo es la tabla para Classroom) y `salidas/160-tareas-u6-panel/ENTREGA.md`; y las propuestas de la 295, la 296 y la 297. Comprueba en `catalogo.js` de `origin/main` que las prácticas de la propuesta están con `disponible: true` y con `curl` que GitHub Pages ya las sirve. Si Juan Luis no está delante con el panel abierto, no reclames.
 
 ## Qué hay que hacer
 
@@ -83,7 +84,7 @@ Lee `salidas/232-tareas-u7-panel/ENTREGA.md` (el precedente más reciente: cómo
 
 ## Datos de entrada
 
-- `salidas/271-…` a `276-…/ENTREGA.md` (propuestas, con su ★ de ortografía); `salidas/196-publicar-ortografia-4/ENTREGA.md` y `comun/CALENDARIO-CURSO-2026-27.md` de los apuntes (de dónde salen esos ★); `salidas/232-…`, `160-…`, `132-…`, `121-…` y `116-…` (precedentes); `docs/practicas-guia-profesor.md`.
+- `salidas/295-…`, `296-…` y `297-…/ENTREGA.md` (propuestas, con su ★ de ortografía; las de la 271-276, solo como historia); `salidas/196-publicar-ortografia-4/ENTREGA.md` y `comun/CALENDARIO-CURSO-2026-27.md` de los apuntes (de dónde salen esos ★); `salidas/232-…`, `160-…`, `132-…`, `121-…` y `116-…` (precedentes); `docs/practicas-guia-profesor.md`.
 
 ## Cómo saber que ha terminado
 
@@ -91,6 +92,7 @@ Las seis tareas en el panel con los campos de su propuesta, leídas de vuelta, c
 
 ## Trampas conocidas
 
+- (30-12) **LISTA no quiere decir publicada**: la 271-276 estaban LISTAS y las trece prácticas, con `disponible: false`. Antes de reclamar, mira `catalogo.js` de `origin/main`, y que ningún ejercicio de la propuesta esté en `ocultos`.
 - Claude en Chrome necesita la pestaña activa y visible; el editor de tareas del panel es el de la tarea 67: si falla, reabierta de la 67 y plan B (él teclea, la sesión dicta).
 - (U4, 121) Se puede montar solo el paquete 1 y volver: dilo en la ENTREGA y deja la tarea A MEDIAS con su nota; cada vuelta, reclamo nuevo.
 - (U6, 160, 18-11) La extensión de Chrome puede caerse a mitad de un formulario; al reconectarse, la pestaña se recarga y el formulario se pierde. Antes de rellenarlo otra vez, mira en la lista de la unidad qué tareas hay guardadas, para no duplicar ninguna. Rellenar y guardar con un solo `javascript_tool` sobre los controles del propio editor (`[data-nueva]`, `#f-es`, `select[data-ej="slug/n"]`, `#f-nelegir`, `#f-guardar`) es rápido. Solo se pulsa «Guardar» si `#f-avisos` está vacío y salen las marcas esperadas.

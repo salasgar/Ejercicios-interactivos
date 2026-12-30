@@ -1,13 +1,14 @@
 # Tarea 293 · Dos ejercicios nuevos de la U8: ¿se puede construir el triángulo?, y ¿llega?, ¿cabe?
 
 Actualizado: 2026-12-26 (alta de s-20261226T200806-9434c669, por el «Te doy el sí a todas las propuestas» de Juan Luis del 26-12-2026)
-Precondición: 277, 287 · Disparo: automático
-Espera: 277, 287
+Actualizado: 2026-12-30 (coordinadora s-20261230T091356-1df0b22e, con el sí de Juan Luis: ya no espera a la 277, sino a la 295, y va **antes** de publicar las dos prácticas que toca, que es la 296; plazo, del 20-4 al 10-4)
+Precondición: 287 y 295 LISTAS (la 295 comparte `catalogo.js`) · Disparo: automático
+Espera: 287, 295
 Prioridad: baja
-Plazo: 2027-04-20 20:00
-Duración esperada: 120 min (tiempo de sesión) · Banda de modelo: ALTO (Opus 5.5, esfuerzo Alto) · Encadenable con: —
+Plazo: 2027-04-10 20:00
+Duración esperada: 120 min (tiempo de sesión) · Banda de modelo: ALTO (Opus 5.5, esfuerzo Alto) · Encadenable con: 296
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/293-ejercicios-nuevos-u8/` (`ENTREGA.md` y su marcador)
-Ficheros que toca: `nombre-mas-preciso` y `hipotenusa-o-cateto`, con sus tests
+Ficheros que toca: `nombre-mas-preciso` y `hipotenusa-o-cateto`, con sus tests; `practicas/_comun/catalogo.js` (solo `nEjercicios` de esas dos, si cambia) y sus filas de `docs/practicas-unidad8.md` y de `DESTREZAS` en `practicas/_comun/registro.js`
 
 ## Antes de empezar
 Desde la raíz del repositorio, `R=reparto-practicas-u2`. Lee `CLAUDE.md`, `$R/proyecto.md` y `$R/_ESTADO.md`, y lista `$R/hechos/`. `git fetch origin && git status -sb`. **Si lo que vas a tocar tiene cambios sin comitear, es de
@@ -19,7 +20,7 @@ printf 'sesión: %s\ntarea: 293\nabierto: %s\ncaduca: %s\nlatidos:\n' "$sid" "$(
 Con un reclamo vivo más antiguo de la 293, `CEDIDA` en el tuyo y para. Si ganas, tablón al día y sigue hasta cerrar o soltar.
 
 ## Qué hay que hacer
-D8.9 y D8.7 de `~/Library/Mobile Documents/com~apple~CloudDocs/ex Dropbox/mat/1º ESO/apuntes-1eso-bilingue/comun/IDEAS-DE-LA-WEB.md`, «Notas de entrada para la app»: cotas, reparto (un tercio de cada caso) y errores con nombre. Va después de que las tareas de la U8 estén montadas en el panel (277, con Juan Luis).
+D8.9 y D8.7 de `~/Library/Mobile Documents/com~apple~CloudDocs/ex Dropbox/mat/1º ESO/apuntes-1eso-bilingue/comun/IDEAS-DE-LA-WEB.md`, «Notas de entrada para la app»: cotas, reparto (un tercio de cada caso) y errores con nombre. Va **antes** de la 296, que revisa, coteja con el papel y publica estas dos prácticas ya con lo nuevo: deja en la ENTREGA qué ejercicios e ítems son nuevos, sus cotas y sus errores con nombre.
 
 El porqué de cada punto está en «Esperan tu sí» de `~/Library/Mobile Documents/com~apple~CloudDocs/ex Dropbox/mat/1º ESO/apuntes-1eso-bilingue/comun/MEJORA-FIN-DE-SEMANA.md` y en la fila de cada práctica de `~/Library/Mobile Documents/com~apple~CloudDocs/ex Dropbox/mat/1º ESO/apuntes-1eso-bilingue/comun/REVISION-APP.md`.
 

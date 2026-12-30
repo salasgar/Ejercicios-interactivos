@@ -1431,6 +1431,8 @@ aprobadas en el acta.
    (jue 27-5).
 5. **277** con Juan Luis, por paquetes, cuando cada publicación diga qué queda publicado (la primera tarea antes del mié 21-4).
 
+**Desde el 30-12 el orden es otro**: 295 → 293 → 296 → 297 → 277 (ver «Alta del 30-12», al final).
+
 Las tareas de Classroom de cada semana las programa la tarea 50 del reparto de la U8 cuando la 277 las haya montado. Las
 precondiciones que no están en `hechos/` de aquí (la tarea 04, las hojas y los exámenes de la U8, «Juan Luis delante») están en
 el diccionario `EXTERNO` de `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py`: quien vea que una ha cambiado, copia
@@ -1487,3 +1489,21 @@ para toda práctica nueva o reabierta, también las de la U8 que están en march
 a la 281) repasa todas las prácticas, quita las repreguntas de la U3 y la U4, deja una lista de los ejercicios que conservan varios
 pasos por necesidad, hace que la versión breve los evite y propone una ficha por cada una de las demás unidades. La 281 se amplía con
 una nota del 11-12 (un solo alumno desde la tarde del 10-12; la versión breve vale también para las tareas ya vencidas).
+
+## Alta del 30-12: tareas 295-297, publicar por fin la unidad 8 (coordinadora s-20261230T091356-1df0b22e, con el sí de Juan Luis)
+
+El 29-12 Juan Luis abrió la 277 y no se pudo montar nada: la 271-276 estaban LISTAS, pero cada una reabrió sus prácticas, las reabiertas se cerraron después y ninguna
+ficha tenía el encargo de publicarlas. Las trece seguían con `disponible: false`, y el editor del panel solo enseña las publicadas. Orden nuevo, una detrás de otra porque
+comparten `catalogo.js`:
+
+| Tarea | Qué hace | Espera | Plazo |
+|---|---|---|---|
+| **295** (ALTO, 2 h, media) | revisa y publica los paquetes 1-2 y `leelo8`; propuesta de las tareas semanales 1 y 2 | 287, 290 | mié 7-4 |
+| **293** (ALTO, 2 h, baja; ya existía) | los dos ejercicios nuevos, antes de publicar sus prácticas | 287, 295 | sáb 10-4 (era el 20-4) |
+| **296** (ALTO, 2 h, media) | revisa y publica los paquetes 3-4 y `errores8`; tareas 3 y 4 | 293, 295 | mié 14-4 |
+| **297** (ALTO, 1 h 30 min, media) | revisa y publica los paquetes 5-6 y lo que quede; tareas 5 y 6 y la tabla de las seis | 296 | lun 19-4 |
+| **277** (con Juan Luis) | monta las seis en el panel | 295, 296, 297 | mié 21-4 |
+
+Dos reglas nuevas en estas tres fichas, decididas por la coordinadora para que no se repita: **quien publica arregla lo pequeño** en vez de reabrirlo (por eso sus fichas declaran las
+carpetas de las prácticas), y **no hay terminada mientras quede una práctica sin publicar** (el lanzador da por hecha cualquier tarea con terminada, aunque diga «PARCIAL»). Además, las propuestas
+de las tareas semanales 3 y 4 hay que rehacerlas: usaban ejercicios de `errores8` que Juan Luis quitó el 16-12 (hoy ocultos).
