@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-30T23:10:53Z por s-20261230T222834-3f69f8d7 (P2E T08, al cerrar la 08; con la 09 en curso: su fila, la hora, el registro y las que solo esperaban 07 y 08, que pasan a LIBRES: 25-31, 33 y 57-60)
+Regenerado: 2026-12-30T23:20:59Z por s-20261230T223932-21ec92a4 (P2E T09, al cerrar la 09; su fila, la hora, el registro y las que solo esperaban 07, 08 y 09, que pasan a LIBRES: 32, 34-38 y 61; la 64 sigue esperando a la 10)
 
 ## Antes de hacer nada
 
@@ -49,7 +49,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 06 | Bloque B del curso: el panel y el informe por vista | 03 | 120 min | ALTO | — | LISTA (s-20261230T212914-36d47589, 2026-12-30T21:48:55Z) |
 | 07 | Base de las prácticas de 2.º: catálogo, destrezas, esqueletos y test de cobertura | 01, 03, 05 | 90 min | MEDIO | — | LISTA (s-20261230T215859-be6df9ec, 2026-12-30T22:09:07Z) |
 | 08 | Pieza común de 2.º: `practicas/_comun/polinomios.js` (monomios, polinomios y ecuaciones exactas) | 05 | 120 min | ALTO | — | LISTA (s-20261230T222834-3f69f8d7, 2026-12-30T23:10:53Z) |
-| 09 | Pieza común de 2.º: `practicas/_comun/graficas.js` (el plano cartesiano y las gráficas en SVG) | 05 | 120 min | ALTO | — | EN CURSO (s-20261230T223932-21ec92a4, desde 2026-12-30T22:39:32Z) |
+| 09 | Pieza común de 2.º: `practicas/_comun/graficas.js` (el plano cartesiano y las gráficas en SVG) | 05 | 120 min | ALTO | — | LISTA (s-20261230T223932-21ec92a4, 2026-12-30T23:20:59Z) |
 | 10 | Pieza común de 2.º: `practicas/_comun/geometria2.js` (la geometría plana de 2.º sobre geometria.js de 1.º) | 05 | 120 min | ALTO | — | LIBRE |
 | 11 | Pieza común de 2.º: `practicas/_comun/cuerpos.js` (los cuerpos geométricos en SVG, sus desarrollos, vistas, áreas y volúmenes) | 05 | 120 min | ALTO | — | LIBRE |
 | 12 | Pieza común de 2.º: `practicas/_comun/estadistica.js` (datos con contexto, tablas de frecuencias, gráficos y medidas) | 05 | 120 min | ALTO | — | LIBRE |
@@ -72,13 +72,13 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 29 | Práctica de 2.º «Ecuaciones de segundo grado» (`2e-segundo-grado`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 30 | Práctica de 2.º «Ecuaciones con dos incógnitas» (`2e-dos-incognitas`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 31 | Práctica de 2.º «Métodos de resolución» (`2e-metodos-sistemas`) | 07, 08 | 90 min | MEDIO | — | LIBRE |
-| 32 | Práctica de 2.º «Sistemas gráficos» (`2e-sistema-grafico`) | 07, 08, 09 | 60 min | MEDIO | — | PENDIENTE |
+| 32 | Práctica de 2.º «Sistemas gráficos» (`2e-sistema-grafico`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
 | 33 | Práctica de 2.º «Problemas con sistemas» (`2e-problemas-sistemas`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
-| 34 | Práctica de 2.º «Coordenadas y funciones» (`2e-coordenadas`) | 07, 08, 09 | 60 min | MEDIO | — | PENDIENTE |
-| 35 | Práctica de 2.º «Lee la gráfica» (`2e-lee-la-grafica`) | 07, 09 | 60 min | MEDIO | — | PENDIENTE |
-| 36 | Práctica de 2.º «Crecimiento, máximos y mínimos» (`2e-crecimiento`) | 07, 09 | 60 min | MEDIO | — | PENDIENTE |
-| 37 | Práctica de 2.º «Función lineal y afín» (`2e-funcion-lineal`) | 07, 08, 09 | 60 min | MEDIO | — | PENDIENTE |
-| 38 | Práctica de 2.º «Rectas y modelos» (`2e-rectas-y-modelos`) | 07, 08, 09 | 60 min | MEDIO | — | PENDIENTE |
+| 34 | Práctica de 2.º «Coordenadas y funciones» (`2e-coordenadas`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
+| 35 | Práctica de 2.º «Lee la gráfica» (`2e-lee-la-grafica`) | 07, 09 | 60 min | MEDIO | — | LIBRE |
+| 36 | Práctica de 2.º «Crecimiento, máximos y mínimos» (`2e-crecimiento`) | 07, 09 | 60 min | MEDIO | — | LIBRE |
+| 37 | Práctica de 2.º «Función lineal y afín» (`2e-funcion-lineal`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
+| 38 | Práctica de 2.º «Rectas y modelos» (`2e-rectas-y-modelos`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
 | 39 | Práctica de 2.º «Teorema de Pitágoras» (`2e-pitagoras`) | 07, 10 | 90 min | MEDIO | — | PENDIENTE |
 | 40 | Práctica de 2.º «Áreas y perímetros» (`2e-areas`) | 07, 10 | 90 min | MEDIO | — | PENDIENTE |
 | 41 | Práctica de 2.º «Semejanza y Tales» (`2e-semejanza`) | 07, 10 | 90 min | MEDIO | — | PENDIENTE |
@@ -101,7 +101,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 58 | Práctica de 2.º «Polinomios» (`2e-polinomios`) | 07, 08 | 90 min | MEDIO | — | LIBRE |
 | 59 | Práctica de 2.º «Más segundo grado» (`2e-segundo-grado-problemas`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 60 | Práctica de 2.º «Patrones y algoritmos» (`2e-algoritmos-y-patrones`) | 07, 08 | 90 min | MEDIO | — | LIBRE |
-| 61 | Práctica de 2.º «Parábolas» (`2e-parabolas`) | 07, 08, 09 | 60 min | MEDIO | — | PENDIENTE |
+| 61 | Práctica de 2.º «Parábolas» (`2e-parabolas`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
 | 62 | Práctica de 2.º «Ángulos de polígonos y triángulos» (`2e-angulos-y-triangulos`) | 07, 10 | 60 min | MEDIO | — | PENDIENTE |
 | 63 | Práctica de 2.º «Medir y localizar» (`2e-medir-y-localizar`) | 07, 10 | 90 min | MEDIO | — | PENDIENTE |
 | 64 | Práctica de 2.º «Movimientos en el plano» (`2e-movimientos`) | 07, 09, 10 | 90 min | MEDIO | — | PENDIENTE |
@@ -141,6 +141,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 
 - 07 · s-20261230T215859-be6df9ec · 2026-12-30T22:09:07Z · ~25 min · catálogo 117-187, DESTREZAS, REPASO_1O, 71 esqueletos y test de cobertura; npm test 3964; Chrome sin hacer (ENTREGA.md)
 - 08 · s-20261230T222834-3f69f8d7 · 2026-12-30T23:10:53Z · 42 min · `practicas/_comun/polinomios.js` y su test (commit 45291a97): polinomios exactos, lector, ecuaciones, sistemas, generadores, 43 errores típicos, modelo de áreas y patrón, huella; npm test 3985/3985 sin el test sin comitear de la 09
+- 09 · s-20261230T223932-21ec92a4 · 2026-12-30T23:20:59Z · 41 min · `practicas/_comun/graficas.js` y su test (commit 3cf052e0): plano en SVG, lecturas exactas de gráficas a trozos, rectas, parábolas, movimientos con coordenadas, interacción (cursor + confirmar: cuadros < 44 px), 30 errores típicos, 10 contextos con cota; escritura cotejada con polinomios.js; npm test 4003/4003; Chrome a 375 y 1200 px e interactivo
 
 ## Incidencias de coordinación
 

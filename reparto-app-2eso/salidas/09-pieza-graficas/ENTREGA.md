@@ -1,7 +1,7 @@
 # ENTREGA · Tarea 09 · Pieza común de 2.º: `practicas/_comun/graficas.js`
 
 Sesión `s-20261230T223932-21ec92a4` («P2E T09 (ALTO)», Opus 5.5, abierta por el lanzador, sin nadie delante),
-2026-12-30, de 22:39 a 23:35 UTC. `npm test`: **4003/4003, código de salida 0** (`tests/practicas-graficas.test.js`: 18 tests).
+2026-12-30, de 22:39 a 23:21 UTC (41 min). `npm test`: **4003/4003, código de salida 0** (`tests/practicas-graficas.test.js`: 18 tests).
 
 ## Qué se entrega
 
