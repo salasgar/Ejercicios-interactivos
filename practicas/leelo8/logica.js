@@ -46,7 +46,7 @@ export const ERRORES_LEELO = {
   'confunde-contrarios': { nombre: par('Ha confundido dos palabras contrarias (acute y obtuse, clockwise y anticlockwise…)', 'Mixed up two opposite words (acute and obtuse, clockwise and anticlockwise…)') },
   'confunde-parecidas': { nombre: par('Ha confundido dos palabras que se parecen (complementary y supplementary, corresponding y alternate…)', 'Mixed up two words that look alike (complementary and supplementary, corresponding and alternate…)') },
   'figura-otra-clase': { nombre: par('Ha asociado la palabra a una figura de otra clase', 'Matched the word to a shape of another kind') },
-  'cero-de-mas-o-de-menos': { nombre: par('Ha puesto un cero de más o de menos (125 no es 1250)', 'Put one zero too many or too few (125 is not 1,250)') },
+  'cero-de-mas-o-de-menos': { nombre: par('Ha puesto un cero de más o de menos (125 no es 1250)', 'Put one zero too many or too few (125 is not 1250)') },
   'cifras-cambiadas': { nombre: par('Ha cambiado de sitio las cifras (35 no es 53)', 'Swapped the digits (35 is not 53)') },
   'teen-ty': { nombre: par('Ha confundido -teen y -ty (fifteen es 15 y fifty es 50)', 'Mixed up -teen and -ty (fifteen is 15 and fifty is 50)') },
   'otro-numero': { nombre: par('Ha leído otro número', 'Read a different number') },
@@ -69,11 +69,44 @@ export const ESTA_DEFINIDO = id => Boolean(nombreDe(id));
 
 // ─── Casos reservados ─────────────────────────────────────────────────────────────────────
 
-export const HUELLAS_EXAMEN = new Set(['1lglz4e']);
+// Tarea 295 (30-12-2026): cotejo final con todo el papel de la U8 (hojas 1-6 con sus versiones y soluciones, exámenes 1-6
+// con sus cuestionarios y los finales A y B con todas sus versiones). Se apartan los casos con datos: rectángulos de las
+// consignas y de «Completa», complementos y suplementos, radios, triángulos, cambios de m² a cm², lecturas de medidas.
+// Las frases sin ningún dato libre (definiciones: «A square has four lines of symmetry») son contenido y no se apartan.
+export const HUELLAS_EXAMEN = new Set([
+  '1lglz4e',
+  '10apkuy', '10pgimu', '122eent', '12ci7z6', '12nlk0h', '12qp99m', '13gs8q0', '15gtw12', '17og9z6', '1971cbs',
+  '19g1l5a', '19pqrwh', '1a9afef', '1aisq2i', '1bgglg9', '1bj5tzw', '1f6p58s', '1fm243d', '1g6qltq', '1gbjvpy',
+  '1gg5dzh', '1gw5dnx', '1h1bq8s', '1i03av8', '1j1b2bt', '1k9zcl7', '1l2hpuj', '1nq3vv', '1obndw9', '1p4dcxn',
+  '1p6lirh', '1qg13zm', '1qyti8m', '1rn124r', '1s2n48d', '1sev2wr', '1sirrtp', '1sml5im', '1soqr5c', '1t9tn9n',
+  '1u3r3xg', '1ub44tl', '1v4ismq', '1x2fs93', '1x9cstx', '1xeslwq', '29tar5', '3d019e', '43lmci', '56m059',
+  '5n1c5j', '5z1kox', '63h8v4', '69c8w0', '6bd55', '6o74ip', '745g65', '76biis', '9m3niw', 'a24iw6',
+  'adri7y', 'adx7q0', 'atjgtz', 'b2511f', 'btubst', 'c3745j', 'ciw5cu', 'dna58w', 'ds8rnx', 'e3kds6',
+  'filbox', 'fuczwx', 'g68ezi', 'g94r6g', 'gdvctg', 'gqcy2r', 'hjflc8', 'hlecql', 'kdjgyh', 'kh9mmu',
+  'lmmd3w', 'lswx2f', 'mejl29', 'mkf59a', 'mvy25y', 'navob5', 'nd5c2u', 'ocd55m', 'oudr6k', 'p6ghu9',
+  'pik34l', 'pnlyo4', 'pog2co', 'q6yxrq', 'qfga8b', 'qhmmfl', 'qp0o92', 'qzz7wn', 'se9en1', 'sfyvzn',
+  'trtyqo', 'wuxvk6', 'xbiw6j', 'yf4gaq', 'ywbx2h',
+]);
 export const RESERVADOS_HOJA = new Set([
   'completa-perimetro-cuenta:7,12',
   ...[75, 160, 25, 100, 40].map(g => `completa-clase-angulo:${g}`),
   'completa-complementarios:25', 'completa-complementarios:35', 'completa-suplementarios:35',
+  // Tarea 295: de las hojas 1-6 y del banco (en claro; las consignas, en los dos órdenes de sus datos).
+  'completa-isosceles:5,8', 'completa-perimetro-cuenta:5,8', 'completa-perimetro-cuenta:6,8', 'completa-perimetro-cuenta:8,11',
+  'consigna-area-rect:10,15', 'consigna-area-rect:11,8', 'consigna-area-rect:15,10', 'consigna-area-rect:5,8',
+  'consigna-area-rect:6,8', 'consigna-area-rect:8,11', 'consigna-area-rect:8,5', 'consigna-area-rect:8,6',
+  'consigna-area-tri:10,3', 'consigna-area-tri:10,9', 'consigna-area-tri:12,9', 'consigna-area-tri:3,10',
+  'consigna-area-tri:4,9', 'consigna-area-tri:5,8', 'consigna-area-tri:6,9', 'consigna-area-tri:7,8',
+  'consigna-area-tri:8,5', 'consigna-area-tri:8,7', 'consigna-area-tri:9,10', 'consigna-area-tri:9,12',
+  'consigna-area-tri:9,4', 'consigna-area-tri:9,6', 'consigna-baldosas:5,8', 'consigna-baldosas:6,8',
+  'consigna-baldosas:8,5', 'consigna-baldosas:8,6', 'consigna-complemento:25', 'consigna-complemento:35',
+  'consigna-convertir:5', 'consigna-convertir:6', 'consigna-convertir:8', 'consigna-diagonal:12,9',
+  'consigna-diagonal:6,8', 'consigna-diagonal:8,6', 'consigna-diagonal:9,12', 'consigna-dibujar-angulo:125',
+  'consigna-hipotenusa:12,9', 'consigna-hipotenusa:9,12', 'consigna-perimetro-rect:10,15', 'consigna-perimetro-rect:11,8',
+  'consigna-perimetro-rect:15,10', 'consigna-perimetro-rect:5,8', 'consigna-perimetro-rect:6,8', 'consigna-perimetro-rect:8,11',
+  'consigna-perimetro-rect:8,5', 'consigna-perimetro-rect:8,6', 'consigna-valla:10,15', 'consigna-valla:10,16',
+  'consigna-valla:12,18', 'consigna-valla:15,10', 'consigna-valla:16,10', 'consigna-valla:18,12',
+  'consigna-valla:20,30', 'consigna-valla:21,34', 'consigna-valla:30,20', 'consigna-valla:34,21',
 ]);
 export const claveCaso = (tipo, datos) => `${tipo}:${datos.join(',')}`;
 export function esReservado(tipo, datos) {
@@ -164,7 +197,7 @@ export const VOCABULARIO = [
   // Paquete 2
   T1('area', 'el área (cuánta superficie cubre una figura)', 2, 5, 'area', { contrario: 'perimeter' }),
   T1('square metre', 'el metro cuadrado (unidad de superficie)', 2, 5, ['cuadrado', 'm2']),
-  T1('hectare', 'la hectárea (10 000 m²)', 2, 5, 'hectarea'),
+  T1('hectare', `la hectárea (10${FINO}000${NBSP}m²)`, 2, 5, 'hectarea'),
   T1('base', 'la base (el lado sobre el que se apoya una figura)', 2, 5, 'base', { contrario: 'height' }),
   T1('height', 'la altura (la distancia perpendicular a la base)', 2, 5, 'altura', { contrario: 'base' }),
   T1('length', 'la longitud (lo largo de algo)', 2, 5, 'longitud', { contrario: 'width' }),
@@ -693,7 +726,7 @@ export const COMPLETAS = [
     rng => ({ datos: [rng.entero(1, 2)], frase: rng.elegir([`The ${HUECO} of a shape is the amount of surface it covers.`, `We use square metres to measure ${HUECO}.`]), correcta: 'area', falsas: ['perimeter', 'angle', 'vertex'] })),
   P('altura', 2, 5, par('La altura se mide en perpendicular a la base.', 'The height is measured at a right angle to the base.'),
     rng => ({ datos: [rng.entero(1, 2)], frase: `The ${HUECO} of a triangle is measured perpendicular to its base.`, correcta: 'height', falsas: ['perimeter', 'vertex', 'angle'] })),
-  P('hectarea', 2, 5, par('Una hectárea son 10 000 m².', 'A hectare is 10,000 m².'),
+  P('hectarea', 2, 5, par(`Una hectárea son 10${FINO}000${NBSP}m².`, `A hectare is 10${FINO}000${NBSP}m².`),
     rng => ({ datos: [rng.entero(1, 2)], frase: `A large field is measured in ${HUECO}.`, correcta: 'hectares', falsas: ['degrees', 'litres', 'seconds'] })),
   P('rombo', 2, 6, par('El rombo tiene cuatro lados iguales.', 'A rhombus has four equal sides.'),
     rng => ({ datos: [rng.entero(1, 2)], frase: `A ${HUECO} has four equal sides and its opposite sides are parallel.`, correcta: 'rhombus', falsas: ['triangle', 'circle', 'semicircle'] })),

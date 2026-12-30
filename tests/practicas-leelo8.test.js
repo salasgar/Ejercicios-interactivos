@@ -339,3 +339,18 @@ test('completa: la explicación habla de la figura de la frase (revisión de la 
   }
   assert.ok(vistos > 50, `solo ${vistos} ítems`);
 });
+
+test('tarea 295 (30-12): reserva con todo el papel de la U8, y «10 000 m²» con espacio fino y duro en los dos idiomas', () => {
+  assert.equal(HUELLAS_EXAMEN.size, 106);
+  assert.equal(RESERVADOS_HOJA.size, 69);
+  for (const k of ['consigna-dibujar-angulo:125', 'consigna-complemento:35', 'completa-perimetro-cuenta:6,8']) assert.ok(RESERVADOS_HOJA.has(k), k);
+  const textos = [
+    VOCABULARIO.find(v => v.en === 'hectare').es,
+    COMPLETAS.find(c => c.id === 'hectarea').nota.es, COMPLETAS.find(c => c.id === 'hectarea').nota.en,
+    ...Object.values(ERRORES_LEELO).map(e => e.nombre.en),
+  ];
+  for (const t of textos) {
+    assert.doesNotMatch(t, /\d,\d{3}|10 000|000 m²/, t);
+    if (/10.000/.test(t)) assert.match(t, /10 000 m²/, t);
+  }
+});
