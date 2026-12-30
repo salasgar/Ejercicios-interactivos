@@ -22,10 +22,10 @@ const items = (def, semilla, n = N) => {
 const ternaDe = t => esTerna(L.deDec(Math.min(t[0], t[1])), L.deDec(Math.max(t[0], t[1])), L.deDec(t[2]));
 const sinRestos = (txt, donde) => assert.doesNotMatch(txt, /undefined|NaN|\[object|null|×|∠|trapecio|trapezoid/, donde);
 
-test('hipotenusa-o-cateto · la ficha: cuatro ejercicios (el 4, de la tarea 293) y sin publicar', () => {
+test('hipotenusa-o-cateto · la ficha: cuatro ejercicios (el 4, de la tarea 293) y publicada (296)', () => {
   const ficha = CATALOGO.find(f => f.slug === 'hipotenusa-o-cateto');
   assert.equal(ficha.id, 107);
-  assert.equal(ficha.disponible, false);
+  assert.equal(ficha.disponible, true);
   assert.equal(practica.ejercicios.length, 4);
   assert.equal(ficha.nEjercicios, 4);
   assert.deepEqual(practica.ejercicios.slice(0, 3).map(e => e.nombre.es), ['Señala la hipotenusa', '¿Se suma o se resta?', 'Elige el planteamiento']);
