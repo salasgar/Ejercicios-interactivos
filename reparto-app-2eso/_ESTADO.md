@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-30T17:36:06Z por s-20261230T173524-879d8786 (P2E T03, al reclamar la 03)
+Regenerado: 2026-12-30T18:09:45Z por s-20261230T173524-879d8786 (P2E T03, al cerrar la 03)
 
 ## Antes de hacer nada
 
@@ -43,7 +43,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 |---|---|---|---|---|---|---|
 | 01 | Inventario de destrezas de 2.º, por tema, con requisitos y test | ninguna | 90 min | ALTO | — | LISTA (s-20261230T142423-48d8674b, 2026-12-30T14:41:15Z) |
 | 02 | Diseño técnico: el curso en la app y los pendientes de 1.º | ninguna | 60 min | ALTO | — | LISTA (s-20261230T150447-bb7f53fa, 2026-12-30T15:14:54Z) |
-| 03 | Implementar el curso y los pendientes de 1.º | 02 LISTA | 120 min | ALTO | — | EN CURSO (s-20261230T173524-879d8786, desde 2026-12-30T17:35:24Z, caduca 2026-12-30T21:35:24Z) |
+| 03 | Implementar el curso y los pendientes de 1.º | 02 LISTA | 120 min | ALTO | — | LISTA (s-20261230T173524-879d8786, 2026-12-30T18:09:23Z) |
 | 04 | Revisar los tipos de 2.º de septiembre | 01 LISTA | 60 min | MEDIO | — | LISTA (s-20261230T172643-b431b937, 2026-12-30T17:32:44Z) |
 | 05 | Plan de las prácticas de 2.º y alta de sus fichas | 01, 02, 04 LISTAS | 90 min | ALTO | — | PENDIENTE |
 
@@ -54,6 +54,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 01 · s-20261230T142423-48d8674b · 2026-12-30T14:41:15Z · 17 min · `docs/inventario-2eso.tsv` (241 destrezas), `.md`, test; dos preguntas no bloqueantes en `salidas/01-inventario-destrezas/ENTREGA.md`
 - 02 · s-20261230T150447-bb7f53fa · 2026-12-30T15:14:54Z · 10 min · `docs/diseno-curso-2eso.md` (curso en `practicas-alumnos`, unidades 21-29 y 20, interruptor, reglas sin publicar, ficheros y tests de la 03); una pregunta no bloqueante en `salidas/02-diseno-curso/ENTREGA.md`
 - 04 · s-20261230T172643-b431b937 · 2026-12-30T17:32:44Z · 7 min · `docs/revision-tipos-2eso.md` (10 tipos: 4 tal cual, 6 con cambios; dos fallos de doble respuesta correcta en `ecuaciones_segundo_grado` y `potencias`)
+- 03 · s-20261230T173524-879d8786 · 2026-12-30T18:09:23Z · 34 min · bloque A del diseño (commit 0388743f): curso y pendientes en el código, unidades 20-29, interruptor `CURSOS` (2.º apagado), portada de 2.º con bloque de 1.º y `?curso=2`, reglas escritas **sin publicar**; bloque B (panel e informe) para que la 05 lo dé de alta (`hechos/notas/s-20261230T173524-879d8786.md`)
 
 ## Incidencias de coordinación
 
