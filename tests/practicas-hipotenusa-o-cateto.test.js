@@ -246,3 +246,15 @@ test('hipotenusa-o-cateto · ej. 4: los ejemplos de la introducción no son caso
   assert.equal(L.buenaLlega(X.EJ_CABE), 'sobra');
   assert.ok(X.EJ_LLEGA.objetivo <= X.EJ_LLEGA.t[2] && X.EJ_CABE.objetivo > X.EJ_CABE.t[1]);
 });
+
+test('introducciones del ej. 3 y 4: el número y su unidad con espacio duro donde lo escribe la práctica (a 375 px salía «50» y «cm.» en dos líneas; revisión de la 296)', () => {
+  for (const idioma of ['es', 'en']) {
+    assert.match(X.INTRO.llega[idioma], /50&nbsp;cm/);
+    assert.match(X.INTRO.llega[idioma], /4[,.]8&nbsp;m/);
+    assert.match(X.INTRO.plantea[idioma], /5&nbsp;m/);
+  }
+});
+
+test('reserva: con los 8 casos de repaso del cateto del examen 4 y su cuestionario (cotejo de la 296)', () => {
+  assert.equal(HUELLAS_EXAMEN.size, 29);
+});

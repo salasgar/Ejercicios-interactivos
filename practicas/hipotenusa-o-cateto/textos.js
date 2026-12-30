@@ -306,13 +306,13 @@ export const INTRO = {
       <p>Se dibuja el triángulo, se pone la <strong>x</strong> en lo que piden y se plantea Pitágoras: la hipotenusa va sola (o es la que se queda con el cuadrado grande).</p>
       <p>${enunciado(contexto('escalera'), datosPlantea(EJ_PLANTEA), 'es', 'altura')}</p>
       ${figuraPlanteaHtml(EJ_PLANTEA, 'es')}
-      <p>La x es un cateto (la escalera, de 5 m, es la hipotenusa): ${cuenta(cuentaPlantea(EJ_PLANTEA, 'es').plantea)}.</p>
+      <p>La x es un cateto (la escalera, de 5&nbsp;m, es la hipotenusa): ${cuenta(cuentaPlantea(EJ_PLANTEA, 'es').plantea)}.</p>
       <p>Aquí solo hay que elegir el planteamiento, sin resolverlo.</p>`,
     en: `<h2>How it works</h2>
       <p>Draw the triangle, put <strong>x</strong> on what you are asked for and set up Pythagoras: the hypotenuse is the one with the big square.</p>
       <p>${enunciado(contexto('escalera'), datosPlantea(EJ_PLANTEA), 'en', 'altura')}</p>
       ${figuraPlanteaHtml(EJ_PLANTEA, 'en')}
-      <p>x is a leg (the 5 m ladder is the hypotenuse): ${cuenta(cuentaPlantea(EJ_PLANTEA, 'en').plantea)}.</p>
+      <p>x is a leg (the 5&nbsp;m ladder is the hypotenuse): ${cuenta(cuentaPlantea(EJ_PLANTEA, 'en').plantea)}.</p>
       <p>Here you only have to pick the set-up, without solving it.</p>`,
   },
   llega: {
@@ -320,17 +320,17 @@ export const INTRO = {
       <p>Aquí el número no es la respuesta: hay que <strong>calcularlo con Pitágoras</strong> y después <strong>compararlo</strong>.</p>
       <p>${enunciadoLlega(EJ_LLEGA, 'es')}</p>
       ${figuraLlegaHtml(EJ_LLEGA, 'es')}
-      <p>La escalera es la hipotenusa: ${cuenta(cuentaLlega(EJ_LLEGA, 'es').plantea)}, así que llega a 4,8 m. <strong>No llega</strong>, aunque mida 5 m: inclinada, llega a menos altura.</p>
+      <p>La escalera es la hipotenusa: ${cuenta(cuentaLlega(EJ_LLEGA, 'es').plantea)}, así que llega a 4,8&nbsp;m. <strong>No llega</strong>, aunque mida 5&nbsp;m: inclinada, llega a menos altura.</p>
       <p>${enunciadoLlega(EJ_CABE, 'es')}</p>
       ${figuraLlegaHtml(EJ_CABE, 'es')}
-      <p>Tumbada, lo más largo que cabe es la <strong>diagonal</strong>: ${cuenta(cuentaLlega(EJ_CABE, 'es').plantea)}, así que mide 50 cm. <strong>Cabe y sobra sitio</strong>, aunque la varilla sea más larga que los lados.</p>`,
+      <p>Tumbada, lo más largo que cabe es la <strong>diagonal</strong>: ${cuenta(cuentaLlega(EJ_CABE, 'es').plantea)}, así que mide 50&nbsp;cm. <strong>Cabe y sobra sitio</strong>, aunque la varilla sea más larga que los lados.</p>`,
     en: `<h2>How it works</h2>
       <p>Here the number is not the answer: <strong>work it out with Pythagoras</strong> and then <strong>compare</strong> it.</p>
       <p>${enunciadoLlega(EJ_LLEGA, 'en')}</p>
       ${figuraLlegaHtml(EJ_LLEGA, 'en')}
-      <p>The ladder is the hypotenuse: ${cuenta(cuentaLlega(EJ_LLEGA, 'en').plantea)}, so it reaches 4.8 m. <strong>It does not reach</strong>, even though it is 5 m long: leaning, it reaches less height.</p>
+      <p>The ladder is the hypotenuse: ${cuenta(cuentaLlega(EJ_LLEGA, 'en').plantea)}, so it reaches 4.8&nbsp;m. <strong>It does not reach</strong>, even though it is 5&nbsp;m long: leaning, it reaches less height.</p>
       <p>${enunciadoLlega(EJ_CABE, 'en')}</p>
       ${figuraLlegaHtml(EJ_CABE, 'en')}
-      <p>Lying flat, the longest thing that fits is the <strong>diagonal</strong>: ${cuenta(cuentaLlega(EJ_CABE, 'en').plantea)}, so it is 50 cm. <strong>It fits with space to spare</strong>, even though the stick is longer than the sides.</p>`,
+      <p>Lying flat, the longest thing that fits is the <strong>diagonal</strong>: ${cuenta(cuentaLlega(EJ_CABE, 'en').plantea)}, so it is 50&nbsp;cm. <strong>It fits with space to spare</strong>, even though the stick is longer than the sides.</p>`,
   },
 };
