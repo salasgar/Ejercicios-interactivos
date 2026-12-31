@@ -173,8 +173,10 @@ export const tarjetaTres = (it, i, idioma) => dibujar(it.figuras[i], idioma, { g
 export const instruccionTres = (it, idioma) => TX.tres[it.tipo === 'letras' ? `${it.pregunta}_letras` : it.pregunta][idioma];
 export const enunciadoTres = (it, idioma) => `<p class="instruccion instruccion--enunciado">${instruccionTres(it, idioma)}</p>`;
 
-// Las figuras, con su artículo («Has marcado el círculo», «the circle»); todos sus nombres son masculinos.
-const refTres = (f, idioma) => (f.tipo === 'letra' ? f.le : `${idioma === 'es' ? 'el' : 'the'} ${nombreFig(f, idioma)}`);
+// Las figuras, con su artículo («Has marcado el círculo», «the circle»); todos sus nombres son masculinos. Las
+// letras, también («la Q», «the letter Q»), como en la introducción («la A tiene un eje vertical»).
+const refTres = (f, idioma) => (f.tipo === 'letra' ? `${idioma === 'es' ? 'la' : 'the letter'} ${f.le}`
+  : `${idioma === 'es' ? 'el' : 'the'} ${nombreFig(f, idioma)}`);
 const mayuscula = t => t.charAt(0).toUpperCase() + t.slice(1);
 /** Qué ejes tiene cada figura, en la frase que lleva la explicación (según la pregunta). */
 export function cortaEjes(f, pregunta, idioma) {
@@ -193,7 +195,8 @@ export function cortaEjes(f, pregunta, idioma) {
 export function explicaTres(it, idioma) {
   const es = idioma === 'es';
   const buenas = buenasTres(it);
-  const cuadros = it.figuras.map((f, i) => `<div class="tarjeta tarjeta--explica">${dibujar(f, idioma, { giro: it.giros[i], ejes: buenas[i] })}</div>`).join('');
+  // Se dibujan los ejes de toda figura que tenga alguno, también de las que no valen («solo tiene un eje horizontal»).
+  const cuadros = it.figuras.map((f, i) => `<div class="tarjeta tarjeta--explica">${dibujar(f, idioma, { giro: it.giros[i], ejes: numeroEjes(f) !== 0 })}</div>`).join('');
   const pasos = [
     es ? 'Imagina que doblas cada figura por una recta y miras si las dos partes coinciden.' : 'Imagine you fold each shape along a line and see if the two parts match.',
     mayuscula(`${it.figuras.map(f => `${refTres(f, idioma)} ${cortaEjes(f, it.pregunta, idioma)}`).join('; ')}.`),

@@ -169,3 +169,40 @@ test('ejercicio 3: las figuras van con su artículo en el feedback y en la expli
   }
   assert.ok(vistos > 300, `solo ${vistos} ítems de figuras`);
 });
+
+test('ejercicio 3: las letras también van con su artículo («la Q», «the letter Q»; publicación de la U8, 297)', () => {
+  // Antes: «Has marcado Q, pero no tiene ningún eje», «Q no tiene ningún eje; H tiene 2 ejes».
+  const rng = crearRng(297);
+  const plano = h => h.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  let vistos = 0;
+  for (let i = 0; i < 400; i++) {
+    const it = L.generarTres(rng);
+    if (it.tipo !== 'letras') continue;
+    vistos++;
+    for (const idioma of ['es', 'en']) {
+      const t = plano(X.feedbackTres(it, [0, 1, 2, 3], idioma) + ' ' + X.feedbackTres(it, [], idioma));
+      assert.doesNotMatch(t, /(Has marcado|Te has dejado|You marked|You missed) (?!la |the letter )/, `${idioma}: ${t.slice(0, 200)}`);
+      const ex = plano(X.explicaTres(it, idioma));
+      assert.doesNotMatch(ex, /; (?!la |the letter )/, `${idioma}: ${ex}`);
+      assert.match(ex, idioma === 'es' ? /coinciden\. La [A-Z] / : /match\. The letter [A-Z] /, ex);
+    }
+  }
+  assert.ok(vistos > 80, `solo ${vistos} ítems de letras`);
+});
+
+test('ejercicio 3: la explicación dibuja los ejes de toda figura que tenga alguno, también si no vale (297)', () => {
+  // Con «eje vertical», el trapecio isósceles tumbado salía sin ningún eje mientras el texto decía «solo tiene un eje horizontal».
+  const rng = crearRng(2970);
+  let vistos = 0;
+  for (let i = 0; i < 300; i++) {
+    const it = L.generarTres(rng);
+    const tarjetas = X.explicaTres(it, 'es').split('tarjeta--explica').slice(1);
+    assert.equal(tarjetas.length, 4);
+    it.figuras.forEach((f, j) => {
+      const conEjes = tarjetas[j].includes(X.dibujar(f, 'es', { giro: it.giros[j], ejes: true }));
+      assert.equal(conEjes, L.numeroEjes(f) !== 0, `${f.tipo} ${f.le ?? ''}`);
+      if (L.numeroEjes(f) !== 0 && !L.buenasTres(it)[j]) vistos++;
+    });
+  }
+  assert.ok(vistos > 10, `solo ${vistos} figuras con ejes que no valen`);
+});
