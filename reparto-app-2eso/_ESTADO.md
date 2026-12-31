@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-31T00:32:26Z por s-20261230T233841-72b86b36 (P2E T10, al cerrar la 10: su fila, la hora, el registro y las que solo esperaban 07, 09 y 10, que pasan a LIBRES: 39-41 y 62-64; la 11 sigue EN CURSO por otra sesión)
+Regenerado: 2026-12-31T00:47:08Z por s-20261230T234843-7a8b9b4a (P2E T11, al cerrar la 11: su fila, la hora, el registro y las que solo esperaban 07 y 11, que pasan a LIBRES: 42-45 y 65)
 
 ## Antes de hacer nada
 
@@ -51,7 +51,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 08 | Pieza común de 2.º: `practicas/_comun/polinomios.js` (monomios, polinomios y ecuaciones exactas) | 05 | 120 min | ALTO | — | LISTA (s-20261230T222834-3f69f8d7, 2026-12-30T23:10:53Z) |
 | 09 | Pieza común de 2.º: `practicas/_comun/graficas.js` (el plano cartesiano y las gráficas en SVG) | 05 | 120 min | ALTO | — | LISTA (s-20261230T223932-21ec92a4, 2026-12-30T23:20:59Z) |
 | 10 | Pieza común de 2.º: `practicas/_comun/geometria2.js` (la geometría plana de 2.º sobre geometria.js de 1.º) | 05 | 120 min | ALTO | — | LISTA (s-20261230T233841-72b86b36, 2026-12-31T00:32:26Z) |
-| 11 | Pieza común de 2.º: `practicas/_comun/cuerpos.js` (los cuerpos geométricos en SVG, sus desarrollos, vistas, áreas y volúmenes) | 05 | 120 min | ALTO | — | EN CURSO (s-20261230T234843-7a8b9b4a, desde 2026-12-30T23:48:43Z) |
+| 11 | Pieza común de 2.º: `practicas/_comun/cuerpos.js` (los cuerpos geométricos en SVG, sus desarrollos, vistas, áreas y volúmenes) | 05 | 120 min | ALTO | — | LISTA (s-20261230T234843-7a8b9b4a, 2026-12-31T00:46:41Z) |
 | 12 | Pieza común de 2.º: `practicas/_comun/estadistica.js` (datos con contexto, tablas de frecuencias, gráficos y medidas) | 05 | 120 min | ALTO | — | LIBRE |
 | 13 | Práctica de 2.º «Combinadas con enteros» (`2e-combinadas-enteros`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 14 | Práctica de 2.º «Potencias y sus propiedades» (`2e-potencias`) | 07 | 60 min | MEDIO | — | LIBRE |
@@ -82,10 +82,10 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 39 | Práctica de 2.º «Teorema de Pitágoras» (`2e-pitagoras`) | 07, 10 | 90 min | MEDIO | — | LIBRE |
 | 40 | Práctica de 2.º «Áreas y perímetros» (`2e-areas`) | 07, 10 | 90 min | MEDIO | — | LIBRE |
 | 41 | Práctica de 2.º «Semejanza y Tales» (`2e-semejanza`) | 07, 10 | 90 min | MEDIO | — | LIBRE |
-| 42 | Práctica de 2.º «Poliedros y cuerpos» (`2e-poliedros`) | 07, 11 | 60 min | MEDIO | — | PENDIENTE |
-| 43 | Práctica de 2.º «Áreas de cuerpos» (`2e-areas-cuerpos`) | 07, 11 | 90 min | MEDIO | — | PENDIENTE |
-| 44 | Práctica de 2.º «Volúmenes» (`2e-volumenes`) | 07, 11 | 90 min | MEDIO | — | PENDIENTE |
-| 45 | Práctica de 2.º «Volumen y capacidad» (`2e-capacidad`) | 07, 11 | 60 min | MEDIO | — | PENDIENTE |
+| 42 | Práctica de 2.º «Poliedros y cuerpos» (`2e-poliedros`) | 07, 11 | 60 min | MEDIO | — | LIBRE |
+| 43 | Práctica de 2.º «Áreas de cuerpos» (`2e-areas-cuerpos`) | 07, 11 | 90 min | MEDIO | — | LIBRE |
+| 44 | Práctica de 2.º «Volúmenes» (`2e-volumenes`) | 07, 11 | 90 min | MEDIO | — | LIBRE |
+| 45 | Práctica de 2.º «Volumen y capacidad» (`2e-capacidad`) | 07, 11 | 60 min | MEDIO | — | LIBRE |
 | 46 | Práctica de 2.º «Población, muestra y variables» (`2e-poblacion-y-variables`) | 07, 12 | 60 min | MEDIO | — | PENDIENTE |
 | 47 | Práctica de 2.º «Tablas de frecuencias» (`2e-frecuencias`) | 07, 12 | 60 min | MEDIO | — | PENDIENTE |
 | 48 | Práctica de 2.º «Gráficos estadísticos» (`2e-graficos`) | 07, 12 | 90 min | MEDIO | — | PENDIENTE |
@@ -105,7 +105,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 62 | Práctica de 2.º «Ángulos de polígonos y triángulos» (`2e-angulos-y-triangulos`) | 07, 10 | 60 min | MEDIO | — | LIBRE |
 | 63 | Práctica de 2.º «Medir y localizar» (`2e-medir-y-localizar`) | 07, 10 | 90 min | MEDIO | — | LIBRE |
 | 64 | Práctica de 2.º «Movimientos en el plano» (`2e-movimientos`) | 07, 09, 10 | 90 min | MEDIO | — | LIBRE |
-| 65 | Práctica de 2.º «Desarrollos y vistas» (`2e-desarrollos-y-vistas`) | 07, 11 | 90 min | MEDIO | — | PENDIENTE |
+| 65 | Práctica de 2.º «Desarrollos y vistas» (`2e-desarrollos-y-vistas`) | 07, 11 | 90 min | MEDIO | — | LIBRE |
 | 66 | «Léelo en inglés» y «Caza el error» de 2.º, tema ENT (Enteros, potencias y raíces) | 13, 14, 15, 51, 52 | 90 min | MEDIO | — | PENDIENTE |
 | 67 | «Léelo en inglés» y «Caza el error» de 2.º, tema FRD (Fracciones y decimales) | 16, 17, 18, 19, 20, 53, 54 | 90 min | MEDIO | — | PENDIENTE |
 | 68 | «Léelo en inglés» y «Caza el error» de 2.º, tema PRO (Proporcionalidad y porcentajes) | 21, 22, 23, 24, 55, 56 | 90 min | MEDIO | — | PENDIENTE |
@@ -144,6 +144,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 09 · s-20261230T223932-21ec92a4 · 2026-12-30T23:20:59Z · 41 min · `practicas/_comun/graficas.js` y su test (commit 3cf052e0): plano en SVG, lecturas exactas de gráficas a trozos, rectas, parábolas, movimientos con coordenadas, interacción (cursor + confirmar: cuadros < 44 px), 30 errores típicos, 10 contextos con cota; escritura cotejada con polinomios.js; npm test 4003/4003; Chrome a 375 y 1200 px e interactivo
 
 - 10 · s-20261230T233841-72b86b36 · 2026-12-31T00:32:26Z · 54 min · `practicas/_comun/geometria2.js` y su test (commit d1a7a0ed): Pitágoras no exacto (redondeo con enteros, `valorarAproximacion`, `leerRaiz`), 11 figuras de Pitágoras (con `ambiguo` en el doble redondeo), polígonos, congruencia, círculo, 9 plantillas de compuestas, semejanza y Tales, mapa, 47 errores típicos, 27 contextos con cota; npm test 4026/4026; 22 roturas detectadas; Chrome a 375 y 1200 px
+- 11 · s-20261230T234843-7a8b9b4a · 2026-12-31T00:46:41Z · 57 min · `practicas/_comun/cuerpos.js` y su test (commit ca56b79c): cuerpos en perspectiva en SVG (ocultas a trazos, rótulos), policubos, vistas, desarrollos (35 hexominós, 11 cierran; los que no cierran con su defecto), revolución, recuentos, clasificación inclusiva, áreas, volúmenes y Pitágoras en el espacio con pasos, medidas cúbicas y su lector (36π, 3,14 y la tecla π), 54 errores típicos, 18 contextos, llenados y estimaciones con cota; npm test 4048/4048; Chrome a 375 y 1200 px
 
 ## Incidencias de coordinación
 
