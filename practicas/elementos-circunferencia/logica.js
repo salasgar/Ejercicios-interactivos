@@ -153,8 +153,18 @@ export const etiquetas = it => letrasDe(it.elementos).map((l, i) => etiquetaDe(i
 
 const dif = (a, b) => { const d = mod(a - b); return Math.min(d, 360 - d); };
 
-/** Ángulos para los cuatro elementos: ninguna punta a menos de `sep` grados de otra ni dentro del arco. */
-export function repartirAngulos(rng, elementos, distancia) {
+// `circulo` de geometria.js pone la letra O debajo del centro, a la izquierda (dirección [-0,6, -1], unos 239°).
+// Con letras, ningún segmento que sale del centro va por ahí: la tacharía y parecería «Ø».
+export const ANGULO_O = 239;
+export const HUECO_O = 35;
+/** Las direcciones en las que sale del centro el elemento `e` dibujado con el ángulo `a` (ninguna si no pasa por él). */
+export const rayosDelCentro = (e, a) => (e === 'radio' || e === 'senuelo-interior' ? [a] : e === 'diametro' || e === 'senuelo-centro' ? [a, a + 180] : []);
+
+/**
+ * Ángulos para los cuatro elementos: ninguna punta a menos de `sep` grados de otra ni dentro del arco y, con
+ * `libreO`, ningún segmento que salga del centro a menos de HUECO_O grados de la letra O.
+ */
+export function repartirAngulos(rng, elementos, distancia, { libreO = false } = {}) {
   const h = Math.round(Math.acos(distancia) / grados);
   const sep = 26;
   const puntasDe = (e, a) => {
@@ -177,7 +187,8 @@ export function repartirAngulos(rng, elementos, distancia) {
         const juntas = [...puntas, ...nuevas];
         const bien = nuevas.every((p, j) => puntas.every(q => dif(p, q) >= sep) && nuevas.every((q, k) => k <= j || dif(p, q) >= sep))
           && (!arco || nuevas.every(p => !dentro(p, arco)))
-          && (e !== 'arco' || puntas.every(q => !dentro(q, a)));
+          && (e !== 'arco' || puntas.every(q => !dentro(q, a)))
+          && (!libreO || rayosDelCentro(e, a).every(r => dif(r, ANGULO_O) >= HUECO_O));
         if (bien) { ang[e] = a; puntas = juntas; if (e === 'arco') arco = a; puesto = true; }
       }
       if (!puesto) { ok = false; break; }
@@ -185,6 +196,39 @@ export function repartirAngulos(rng, elementos, distancia) {
     if (ok) return ang;
   }
   throw new Error('elementos-circunferencia: sin reparto de ángulos');
+}
+
+// Las letras de los puntos de dentro del círculo (los extremos de los dos señuelos) van junto al punto: si otro
+// segmento pasa cerca, la tacha o parece que el punto está en él. Se mide en el dibujo de `circulo` (radio 2) y con
+// coma flotante, que aquí solo sirve para dibujar: ninguna respuesta depende de ello.
+export const HOLGURA_LETRA = 0.5;
+const R_DIBUJO = 2;
+const enDir = (a, r) => [Math.cos(a * grados) * r, Math.sin(a * grados) * r];
+/** Los segmentos que dibuja `circulo` para cada elemento y los puntos de dentro que llevan letra. */
+export function trazosDe(elementos, angulos, distancia) {
+  return elementos.map(e => {
+    const a = angulos[e];
+    if (e === 'radio') return { e, seg: [[0, 0], enDir(a, R_DIBUJO)], dentro: [] };
+    if (e === 'diametro') return { e, seg: [enDir(a, R_DIBUJO), enDir(a, -R_DIBUJO)], dentro: [] };
+    if (e === 'senuelo-interior') { const P = enDir(a, R_DIBUJO * 0.6); return { e, seg: [[0, 0], P], dentro: [P] }; }
+    if (e === 'senuelo-centro') { const P = enDir(a, R_DIBUJO * 0.75), Q = enDir(a, -R_DIBUJO * 0.45); return { e, seg: [P, Q], dentro: [P, Q] }; }
+    if (e === 'cuerda') {
+      const m = enDir(a, 1), t = [-m[1], m[0]], semi = R_DIBUJO * Math.sqrt(1 - distancia * distancia);
+      const M = [m[0] * R_DIBUJO * distancia, m[1] * R_DIBUJO * distancia];
+      return { e, seg: [[M[0] + t[0] * semi, M[1] + t[1] * semi], [M[0] - t[0] * semi, M[1] - t[1] * semi]], dentro: [] };
+    }
+    return { e, seg: null, dentro: [] };
+  });
+}
+const distanciaASegmento = ([px, py], [[ax, ay], [bx, by]]) => {
+  const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+  const t = l2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2));
+  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+};
+/** ¿Queda cada punto de dentro con letra a HOLGURA_LETRA o más de los segmentos de los demás elementos? */
+export function letrasLibres(elementos, angulos, distancia) {
+  const tr = trazosDe(elementos, angulos, distancia);
+  return tr.every(a => a.dentro.every(P => tr.every(b => b === a || !b.seg || distanciaASegmento(P, b.seg) >= HOLGURA_LETRA)));
 }
 
 /** ¿Cumple el elemento `e` lo que pide la pregunta `q`? (la cuerda de la pregunta no es un diámetro) */
@@ -198,7 +242,11 @@ export function generarElige(rng) {
     const distancia = rng.elegir(DISTANCIAS);
     const caso = `${pregunta}:${[...elementos].sort().join(',')}`;
     if (esReservado(3, caso)) continue;
-    return { pregunta, elementos, distancia, angulos: repartirAngulos(rng, elementos, distancia), buena: elementos.indexOf(pregunta) };
+    // Se repiten solo los ángulos (cambiar de pregunta haría salir menos las que llevan cuerda).
+    for (let j = 0; j < 100; j++) {
+      const angulos = repartirAngulos(rng, elementos, distancia, { libreO: true });
+      if (letrasLibres(elementos, angulos, distancia)) return { pregunta, elementos, distancia, angulos, buena: elementos.indexOf(pregunta) };
+    }
   }
   throw new Error('elementos-circunferencia: sin ítem en el ejercicio 3');
 }

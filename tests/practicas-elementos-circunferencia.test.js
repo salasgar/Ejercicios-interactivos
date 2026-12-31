@@ -159,3 +159,28 @@ test('elementos-circunferencia · el segmento que pasa por el centro no llega po
   const todo = Object.values(X).filter(v => typeof v === 'object').map(v => JSON.stringify(v)).join(' ') + readFileSync(new URL('../practicas/elementos-circunferencia/textos.js', import.meta.url), 'utf8');
   assert.doesNotMatch(todo, /por los dos lados|on both sides/);
 });
+
+test('elementos-circunferencia · ej. 3: ningún segmento que sale del centro tacha la letra O (publicación de la U8, 297)', () => {
+  for (const it of items(ej3, 297)) {
+    for (const e of it.elementos) for (const r of L.rayosDelCentro(e, it.angulos[e])) assert.ok(dif(r, L.ANGULO_O) >= L.HUECO_O, `${e} a ${r}°`);
+  }
+  // La O va donde dice ANGULO_O: el rótulo del centro, abajo a la izquierda (geometria.js, dirección [-0,6, -1]).
+  assert.ok(Math.abs(Math.atan2(-1, -0.6) * 180 / Math.PI + 360 - L.ANGULO_O) < 1);
+});
+
+test('elementos-circunferencia · ej. 3: ningún segmento pasa junto a la letra de un punto de dentro (297)', () => {
+  const its = items(ej3, 2970);
+  for (const it of its) assert.ok(L.letrasLibres(it.elementos, it.angulos, it.distancia), JSON.stringify(it));
+  // Sin el filtro, un 8 % de las figuras tenía una letra tachada: el filtro tiene que poder fallar.
+  const juntos = { elementos: ['senuelo-interior', 'cuerda'], angulos: { 'senuelo-interior': 0, cuerda: 0 }, distancia: 0.6 };
+  assert.equal(L.letrasLibres(juntos.elementos, juntos.angulos, juntos.distancia), false);
+});
+
+test('elementos-circunferencia · ej. 3: el texto alternativo solo nombra el arco si lo hay, y los pasos empiezan con mayúscula (297)', () => {
+  for (const it of items(ej3, 2971).slice(0, 600)) for (const idioma of ['es', 'en']) {
+    const alt = /aria-label="([^"]*)"/.exec(X.figuraElige(it, idioma))[1];
+    assert.equal(/\barco\b|\barc\b/.test(alt), it.elementos.includes('arco'), alt);
+    const paso1 = /<li>([^<]*)/.exec(X.explicaElige(it, idioma))[1];
+    assert.match(paso1, /^[A-ZÁÉÍÓÚ]/, paso1);
+  }
+});

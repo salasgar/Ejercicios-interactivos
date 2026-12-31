@@ -44,7 +44,11 @@ const NO_ES = {
 };
 
 const ALT = { es: 'Circunferencia con una parte resaltada en color y más gruesa.', en: 'A circle with one part highlighted in colour and thicker.' };
-const ALT3 = { es: 'Circunferencia con su centro O y varios segmentos y un arco, cada punto con su letra.', en: 'A circle with its centre O, several segments and an arc, each point with its letter.' };
+// El arco solo se nombra si está dibujado (el ej. 3 no siempre lo lleva).
+const alt3 = elementos => (elementos.includes('arco')
+  ? { es: 'Circunferencia con su centro O, varios segmentos y un arco, cada punto con su letra.', en: 'A circle with its centre O, several segments and an arc, each point with its letter.' }
+  : { es: 'Circunferencia con su centro O y varios segmentos, cada punto con su letra.', en: 'A circle with its centre O and several segments, each point with its letter.' });
+const mayuscula = t => t.charAt(0).toUpperCase() + t.slice(1);
 
 export const figuraHtml = svg => `<div class="figura-geo">${svg}</div>`;
 
@@ -119,7 +123,7 @@ export function feedbackCual(it, elegida, idioma) {
 // ─── Ejercicio 3 ───────────────────────────────────────────────────────────────
 
 export function figuraElige(it, idioma) {
-  return circulo({ elementos: ['centro', ...it.elementos], letras: true, angulos: it.angulos, distanciaCuerda: it.distancia, idioma, alt: ALT3 }).svg;
+  return circulo({ elementos: ['centro', ...it.elementos], letras: true, angulos: it.angulos, distanciaCuerda: it.distancia, idioma, alt: alt3(it.elementos) }).svg;
 }
 export const enunciadoElige = (it, idioma) => `${figuraHtml(figuraElige(it, idioma))}<p class="instruccion instruccion--enunciado">${idioma === 'es'
   ? `¿Cuál de ellos es ${it.pregunta === 'cuerda' ? 'una cuerda' : `un ${nombreDe(it.pregunta, 'es')}`}?`
@@ -130,8 +134,8 @@ export function explicaElige(it, idioma) {
   const etq = etiquetas(it, idioma);
   const q = it.pregunta;
   const pasos = [
-    es ? `${nombreDe(q, 'es')}: ${DEFINICION[q].es}${q === 'cuerda' ? ' (un diámetro también lo es, pero aquí no hay)' : ''}.`
-      : `${nombreDe(q, 'en')}: ${DEFINICION[q].en}.`,
+    es ? `${mayuscula(nombreDe(q, 'es'))}: ${DEFINICION[q].es}${q === 'cuerda' ? ' (un diámetro también lo es, pero aquí no hay)' : ''}.`
+      : `${mayuscula(nombreDe(q, 'en'))}: ${DEFINICION[q].en}.`,
     es ? `Mira cada uno: ${it.elementos.map((e, i) => `${etq[i]} es ${QUE_ES[e].es}`).join('; ')}.`
       : `Check each one: ${it.elementos.map((e, i) => `${etq[i]} is ${QUE_ES[e].en}`).join('; ')}.`,
   ];
