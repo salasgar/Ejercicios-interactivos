@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-31T00:47:08Z por s-20261230T234843-7a8b9b4a (P2E T11, al cerrar la 11: su fila, la hora, el registro y las que solo esperaban 07 y 11, que pasan a LIBRES: 42-45 y 65)
+Regenerado: 2026-12-31T02:04:40Z por s-20261231T020356-bc7087bb (P2E T12, al reclamar la 12: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -52,7 +52,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 09 | Pieza común de 2.º: `practicas/_comun/graficas.js` (el plano cartesiano y las gráficas en SVG) | 05 | 120 min | ALTO | — | LISTA (s-20261230T223932-21ec92a4, 2026-12-30T23:20:59Z) |
 | 10 | Pieza común de 2.º: `practicas/_comun/geometria2.js` (la geometría plana de 2.º sobre geometria.js de 1.º) | 05 | 120 min | ALTO | — | LISTA (s-20261230T233841-72b86b36, 2026-12-31T00:32:26Z) |
 | 11 | Pieza común de 2.º: `practicas/_comun/cuerpos.js` (los cuerpos geométricos en SVG, sus desarrollos, vistas, áreas y volúmenes) | 05 | 120 min | ALTO | — | LISTA (s-20261230T234843-7a8b9b4a, 2026-12-31T00:46:41Z) |
-| 12 | Pieza común de 2.º: `practicas/_comun/estadistica.js` (datos con contexto, tablas de frecuencias, gráficos y medidas) | 05 | 120 min | ALTO | — | LIBRE |
+| 12 | Pieza común de 2.º: `practicas/_comun/estadistica.js` (datos con contexto, tablas de frecuencias, gráficos y medidas) | 05 | 120 min | ALTO | — | EN CURSO (s-20261231T020356-bc7087bb, desde 2026-12-31T02:04:40Z) |
 | 13 | Práctica de 2.º «Combinadas con enteros» (`2e-combinadas-enteros`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 14 | Práctica de 2.º «Potencias y sus propiedades» (`2e-potencias`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 15 | Práctica de 2.º «Raíces cuadradas» (`2e-raices`) | 07 | 90 min | MEDIO | — | LIBRE |
