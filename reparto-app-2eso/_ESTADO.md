@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-30T23:50:25Z por s-20261230T234843-7a8b9b4a (P2E T11, al reclamar la 11: su fila y la hora)
+Regenerado: 2026-12-31T00:32:26Z por s-20261230T233841-72b86b36 (P2E T10, al cerrar la 10: su fila, la hora, el registro y las que solo esperaban 07, 09 y 10, que pasan a LIBRES: 39-41 y 62-64; la 11 sigue EN CURSO por otra sesión)
 
 ## Antes de hacer nada
 
@@ -50,7 +50,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 07 | Base de las prácticas de 2.º: catálogo, destrezas, esqueletos y test de cobertura | 01, 03, 05 | 90 min | MEDIO | — | LISTA (s-20261230T215859-be6df9ec, 2026-12-30T22:09:07Z) |
 | 08 | Pieza común de 2.º: `practicas/_comun/polinomios.js` (monomios, polinomios y ecuaciones exactas) | 05 | 120 min | ALTO | — | LISTA (s-20261230T222834-3f69f8d7, 2026-12-30T23:10:53Z) |
 | 09 | Pieza común de 2.º: `practicas/_comun/graficas.js` (el plano cartesiano y las gráficas en SVG) | 05 | 120 min | ALTO | — | LISTA (s-20261230T223932-21ec92a4, 2026-12-30T23:20:59Z) |
-| 10 | Pieza común de 2.º: `practicas/_comun/geometria2.js` (la geometría plana de 2.º sobre geometria.js de 1.º) | 05 | 120 min | ALTO | — | EN CURSO (s-20261230T233841-72b86b36, desde 2026-12-30T23:38:41Z) |
+| 10 | Pieza común de 2.º: `practicas/_comun/geometria2.js` (la geometría plana de 2.º sobre geometria.js de 1.º) | 05 | 120 min | ALTO | — | LISTA (s-20261230T233841-72b86b36, 2026-12-31T00:32:26Z) |
 | 11 | Pieza común de 2.º: `practicas/_comun/cuerpos.js` (los cuerpos geométricos en SVG, sus desarrollos, vistas, áreas y volúmenes) | 05 | 120 min | ALTO | — | EN CURSO (s-20261230T234843-7a8b9b4a, desde 2026-12-30T23:48:43Z) |
 | 12 | Pieza común de 2.º: `practicas/_comun/estadistica.js` (datos con contexto, tablas de frecuencias, gráficos y medidas) | 05 | 120 min | ALTO | — | LIBRE |
 | 13 | Práctica de 2.º «Combinadas con enteros» (`2e-combinadas-enteros`) | 07 | 60 min | MEDIO | — | LIBRE |
@@ -79,9 +79,9 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 36 | Práctica de 2.º «Crecimiento, máximos y mínimos» (`2e-crecimiento`) | 07, 09 | 60 min | MEDIO | — | LIBRE |
 | 37 | Práctica de 2.º «Función lineal y afín» (`2e-funcion-lineal`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
 | 38 | Práctica de 2.º «Rectas y modelos» (`2e-rectas-y-modelos`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
-| 39 | Práctica de 2.º «Teorema de Pitágoras» (`2e-pitagoras`) | 07, 10 | 90 min | MEDIO | — | PENDIENTE |
-| 40 | Práctica de 2.º «Áreas y perímetros» (`2e-areas`) | 07, 10 | 90 min | MEDIO | — | PENDIENTE |
-| 41 | Práctica de 2.º «Semejanza y Tales» (`2e-semejanza`) | 07, 10 | 90 min | MEDIO | — | PENDIENTE |
+| 39 | Práctica de 2.º «Teorema de Pitágoras» (`2e-pitagoras`) | 07, 10 | 90 min | MEDIO | — | LIBRE |
+| 40 | Práctica de 2.º «Áreas y perímetros» (`2e-areas`) | 07, 10 | 90 min | MEDIO | — | LIBRE |
+| 41 | Práctica de 2.º «Semejanza y Tales» (`2e-semejanza`) | 07, 10 | 90 min | MEDIO | — | LIBRE |
 | 42 | Práctica de 2.º «Poliedros y cuerpos» (`2e-poliedros`) | 07, 11 | 60 min | MEDIO | — | PENDIENTE |
 | 43 | Práctica de 2.º «Áreas de cuerpos» (`2e-areas-cuerpos`) | 07, 11 | 90 min | MEDIO | — | PENDIENTE |
 | 44 | Práctica de 2.º «Volúmenes» (`2e-volumenes`) | 07, 11 | 90 min | MEDIO | — | PENDIENTE |
@@ -102,9 +102,9 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 59 | Práctica de 2.º «Más segundo grado» (`2e-segundo-grado-problemas`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 60 | Práctica de 2.º «Patrones y algoritmos» (`2e-algoritmos-y-patrones`) | 07, 08 | 90 min | MEDIO | — | LIBRE |
 | 61 | Práctica de 2.º «Parábolas» (`2e-parabolas`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
-| 62 | Práctica de 2.º «Ángulos de polígonos y triángulos» (`2e-angulos-y-triangulos`) | 07, 10 | 60 min | MEDIO | — | PENDIENTE |
-| 63 | Práctica de 2.º «Medir y localizar» (`2e-medir-y-localizar`) | 07, 10 | 90 min | MEDIO | — | PENDIENTE |
-| 64 | Práctica de 2.º «Movimientos en el plano» (`2e-movimientos`) | 07, 09, 10 | 90 min | MEDIO | — | PENDIENTE |
+| 62 | Práctica de 2.º «Ángulos de polígonos y triángulos» (`2e-angulos-y-triangulos`) | 07, 10 | 60 min | MEDIO | — | LIBRE |
+| 63 | Práctica de 2.º «Medir y localizar» (`2e-medir-y-localizar`) | 07, 10 | 90 min | MEDIO | — | LIBRE |
+| 64 | Práctica de 2.º «Movimientos en el plano» (`2e-movimientos`) | 07, 09, 10 | 90 min | MEDIO | — | LIBRE |
 | 65 | Práctica de 2.º «Desarrollos y vistas» (`2e-desarrollos-y-vistas`) | 07, 11 | 90 min | MEDIO | — | PENDIENTE |
 | 66 | «Léelo en inglés» y «Caza el error» de 2.º, tema ENT (Enteros, potencias y raíces) | 13, 14, 15, 51, 52 | 90 min | MEDIO | — | PENDIENTE |
 | 67 | «Léelo en inglés» y «Caza el error» de 2.º, tema FRD (Fracciones y decimales) | 16, 17, 18, 19, 20, 53, 54 | 90 min | MEDIO | — | PENDIENTE |
@@ -142,6 +142,8 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 07 · s-20261230T215859-be6df9ec · 2026-12-30T22:09:07Z · ~25 min · catálogo 117-187, DESTREZAS, REPASO_1O, 71 esqueletos y test de cobertura; npm test 3964; Chrome sin hacer (ENTREGA.md)
 - 08 · s-20261230T222834-3f69f8d7 · 2026-12-30T23:10:53Z · 42 min · `practicas/_comun/polinomios.js` y su test (commit 45291a97): polinomios exactos, lector, ecuaciones, sistemas, generadores, 43 errores típicos, modelo de áreas y patrón, huella; npm test 3985/3985 sin el test sin comitear de la 09
 - 09 · s-20261230T223932-21ec92a4 · 2026-12-30T23:20:59Z · 41 min · `practicas/_comun/graficas.js` y su test (commit 3cf052e0): plano en SVG, lecturas exactas de gráficas a trozos, rectas, parábolas, movimientos con coordenadas, interacción (cursor + confirmar: cuadros < 44 px), 30 errores típicos, 10 contextos con cota; escritura cotejada con polinomios.js; npm test 4003/4003; Chrome a 375 y 1200 px e interactivo
+
+- 10 · s-20261230T233841-72b86b36 · 2026-12-31T00:32:26Z · 54 min · `practicas/_comun/geometria2.js` y su test (commit d1a7a0ed): Pitágoras no exacto (redondeo con enteros, `valorarAproximacion`, `leerRaiz`), 11 figuras de Pitágoras (con `ambiguo` en el doble redondeo), polígonos, congruencia, círculo, 9 plantillas de compuestas, semejanza y Tales, mapa, 47 errores típicos, 27 contextos con cota; npm test 4026/4026; 22 roturas detectadas; Chrome a 375 y 1200 px
 
 ## Incidencias de coordinación
 

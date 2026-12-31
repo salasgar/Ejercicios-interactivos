@@ -1,7 +1,7 @@
 # ENTREGA · Tarea 10 · Pieza común de 2.º: `practicas/_comun/geometria2.js`
 
 Sesión `s-20261230T233841-72b86b36` («P2E T10 (ALTO)», Opus 5.5, abierta por el lanzador, sin nadie delante),
-2026-12-30/31, de 23:38 a 00:35 UTC (57 min). `npm test`: **4026/4026, código de salida 0**
+2026-12-30/31, de 23:38 a 00:32 UTC (54 min). Commit de la pieza: `d1a7a0ed`. `npm test`: **4026/4026, código de salida 0**
 (`tests/practicas-geometria2.test.js`: 23 tests).
 
 ## Qué se entrega
