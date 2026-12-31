@@ -12,6 +12,10 @@ Ficha del proyecto —rutas, reglas de contenido, frase de arranque—: `proyect
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
+Actualizado 2026-12-31T03:00Z por s-20261231T012812-007d9ab1 al cerrar la 297 (LISTA: las tres publicadas en b8dad825 y servidas por Pages, con arreglos f4ec39ed, 21189a21 y c17aa1ca; las trece de la U8 publicadas; npm test 4067/4067): **regeneración completa** con `hechos/notas/s-20261230T091356-1df0b22e-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
+Actualizado 2026-12-31T01:28Z por s-20261231T012812-007d9ab1 al reclamar la 297 (publicar los paquetes 5-6 de la U8): **regeneración completa** con `hechos/notas/s-20261230T091356-1df0b22e-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
+
 Actualizado 2026-12-31T01:25Z por s-20261231T011834-17aaaa95 al cerrar la 296 como relevo de s-20261230T204840-10bd76d0 (LISTA: las cinco publicadas en 758e1273 y servidas por Pages; npm test 4048/4048): **regeneración completa** con `hechos/notas/s-20261230T091356-1df0b22e-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-30T20:49Z por s-20261230T204840-10bd76d0 al reclamar la 296 (publicar los paquetes 3-4 de la U8 y `errores8`): **retoque** de la fila 296 y de la foto (hay otras sesiones en el árbol; sin regeneración completa).
@@ -31,10 +35,6 @@ Actualizado 2026-12-30T09:14Z por s-20261230T091356-1df0b22e al dar de alta la 2
 Actualizado 2026-12-28T21:50Z por s-20261228T212112-f95da2f1 al cerrar la 292 (LISTA, commits 54b3b577 y 12df1faa; npm test 3808/3808): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-28T21:21Z por s-20261228T212112-f95da2f1 al reclamar la 292 (dos ítems nuevos de la U7): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-28T21:02Z por s-20261228T202231-12e4887d al cerrar la 290 (LISTA, doce commits, ae47734c a 4221a644; npm test 3798/3798): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
-
-Actualizado 2026-12-28T20:23Z por s-20261228T202231-12e4887d al reclamar la 290 (cambios de diseño aprobados): **regeneración completa** con `hechos/notas/s-20261207T110100-8460df8b-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Las líneas «Actualizado» anteriores están en git y, hasta el 11-11, en `hechos/notas/s-20261111T215225-39c1f4f5-historial-tablon.md` (no derivadas).
 
@@ -410,7 +410,7 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 274 | Revisión a mano (con clics) y publicación de las prácticas del paquete 4 de la unidad 8 (`nombra-poligono`, `nombre-mas-preciso`), con la propuesta de la tarea semanal del lun 17-5 | tareas/tarea-274-publicar-u8-semana4.md | 264 y 265 LISTAS · la hoja 4 y el examen 4 (tareas 11 y 25) LISTOS en el reparto de la U8 (para el cotejo de casos) · no en paralelo con nada que toque `catalo… | 1 h 15 min | ALTO | 275 | reparto-practicas-u2/salidas/274-publicar-u8-semana4/ | LISTA | terminada 00:18Z (16-dic) · commit 7df99da |
 | 275 | Revisión a mano (con clics) y publicación de las prácticas del paquete 5 de la unidad 8 (`elementos-circunferencia`, `que-movimiento`), con la propuesta de la tarea semanal del lun 24-5 | tareas/tarea-275-publicar-u8-semana5.md | 266 y 267 LISTAS · la hoja 5 y el examen 5 (tareas 12 y 28) LISTOS en el reparto de la U8 (para el cotejo de casos) · no en paralelo con nada que toque `catalo… | 1 h 15 min | ALTO | 276 | reparto-practicas-u2/salidas/275-publicar-u8-semana5/ | LISTA | terminada 08:50Z (21-dic) · commit 385f540 |
 | 276 | Revisión a mano (con clics) y publicación de las prácticas del paquete 6 de la unidad 8 (`cuenta-ejes`), con la propuesta de la tarea semanal del lun 31-5 | tareas/tarea-276-publicar-u8-semana6.md | 268 LISTA · la hoja 6 y el examen 6 (tareas 13 y 31) LISTOS en el reparto de la U8 (para el cotejo de casos) y los finales del bloque B (tareas 39-42) · no en… | 1 h 15 min | ALTO | 277 (si Juan Luis está delante) | reparto-practicas-u2/salidas/276-publicar-u8-semana6/ | LISTA | terminada 22:24Z (23-dic) · commit 63591d3 |
-| 277 | Montar en el panel de la app las seis tareas semanales de la unidad 8, con Juan Luis delante (Claude en Chrome) | tareas/tarea-277-tareas-u8-panel.md | 295, 296 y 297 LISTAS · **Juan Luis delante**, con el panel abierto | 1 h | ALTO | — | reparto-practicas-u2/salidas/277-tareas-u8-panel/ | BLOQUEADA | espera a 297; Juan Luis delante, con la 295, la 296 y la 297 LISTAS |
+| 277 | Montar en el panel de la app las seis tareas semanales de la unidad 8, con Juan Luis delante (Claude en Chrome) | tareas/tarea-277-tareas-u8-panel.md | 295, 296 y 297 LISTAS · **Juan Luis delante**, con el panel abierto | 1 h | ALTO | — | reparto-practicas-u2/salidas/277-tareas-u8-panel/ | BLOQUEADA | Juan Luis delante, con la 295, la 296 y la 297 LISTAS |
 | 278 | Generadores de geometría de la app principal (`angulos.js`, `perimetros_areas.js`, `poligonos_triangulos.js`, `teorema_pitagoras.js`) al día con el inventario de la U8 (`items`, distractores = errores típicos, ninguna opción con el mismo valor ni verdadera por inclusión, aritmética exacta, cada contexto con su cota) | tareas/tarea-278-generadores-geometria.md | F0 del reparto de la U8 firmada (lo está desde el 7-12-2026: ids definitivos y acta) · no en paralelo con otra tarea que toque esos cuatro ficheros · Disparo:… | 1 h 30 min | MEDIO | — | reparto-practicas-u2/salidas/278-generadores-geometria/ | LISTA | terminada 08:58Z (10-dic) · commit fe1cb91 |
 | 279 | Medir cuánto tardan los alumnos en cada ejercicio (tiempo activo, guardado con el progreso) y sacarlo en el informe | tareas/tarea-279-tiempo-por-ejercicio.md | ningún reclamo vivo sobre los «Ficheros que toca» (a 8-12 no había ninguno EN CURSO; las 259-270 de la U8 trabajan en sus carpetas y en `catalogo.js`/`registro… | 2 h 30 min | ALTO (toca el núcleo de la app de los alumnos, `base.js` y la fusión de `nube.js`: un error aquí pierde progreso y es caro de detectar) | — | reparto-practicas-u2/salidas/279-tiempo-por-ejercicio/ | LISTA | terminada 00:37Z (9-dic) · commit c84dbfa |
 | 280 | Destrezas de los ejercicios nuevos de la 254 y la 255 en `registro.js` y en los docs de la U4 y la U5 | tareas/tarea-280-destrezas-254-255.md | 254 y 255 LISTAS (lo están desde el 7-12) · ningún reclamo vivo de otra tarea que toque `practicas/_comun/registro.js`, `docs/practicas-unidad4.md` o `docs/pra… | 30 min | MEDIO | — | reparto-practicas-u2/salidas/280-destrezas-254-255/ | LISTA | terminada 08:26Z (10-dic) · commit dd31e0a |
@@ -430,12 +430,12 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 294 | Cuatro arreglos sueltos de la revisión: `semaforo`, `jerarquia-enteros` y `razones` | tareas/tarea-294-arreglos-sueltos-revision.md | 288 | 90 min | ALTO (Opus 5.5, esfuerzo Alto) | — | salidas/294-arreglos-sueltos-revision/ | LISTA | terminada 19:08Z (28-dic) · commit f5f73e1 |
 | 295 | Volver a revisar y publicar las prácticas de los paquetes 1 y 2 de la unidad 8 (`clasifica-angulo`, `angulo-que-falta`, `leelo8`, `unidades-superficie`, `perimetro-o-area`) | tareas/tarea-295-publicar-u8-paquetes-1-2.md | 287 y 290 LISTAS (cambiaron la base y `perimetro-o-area`) · no en paralelo con nada que toque `catalogo.js` o `docs/practicas-unidad8.md` · Disparo: automático | 2 h | ALTO | 293 | reparto-practicas-u2/salidas/295-publicar-u8-paquetes-1-2/ | LISTA | terminada 10:39Z (30-dic) · commit f6cefc4 |
 | 296 | Volver a revisar y publicar las prácticas de los paquetes 3 y 4 de la unidad 8 (`hipotenusa-o-cateto`, `pitagoras-figura`, `errores8`, `nombra-poligono`, `nombre-mas-preciso`) | tareas/tarea-296-publicar-u8-paquetes-3-4.md | 295 LISTA (comparten `catalogo.js` y `docs/practicas-unidad8.md`) · 293 LISTA (añade ejercicios a `hipotenusa-o-cateto` y `nombre-mas-preciso`: se revisan ya c… | 2 h | ALTO | 297 | reparto-practicas-u2/salidas/296-publicar-u8-paquetes-3-4/ | LISTA | terminada 01:25Z (31-dic) |
-| 297 | Volver a revisar y publicar las prácticas de los paquetes 5 y 6 de la unidad 8 (`elementos-circunferencia`, `que-movimiento`, `cuenta-ejes`) | tareas/tarea-297-publicar-u8-paquetes-5-6.md | 296 LISTA (comparten `catalogo.js` y `docs/practicas-unidad8.md`) · no en paralelo con nada que toque `catalogo.js` o `docs/practicas-unidad8.md` · Disparo: au… | 1 h 30 min | ALTO | 277 (la monta Juan Luis delante del panel) | reparto-practicas-u2/salidas/297-publicar-u8-paquetes-5-6/ | PENDIENTE | — |
+| 297 | Volver a revisar y publicar las prácticas de los paquetes 5 y 6 de la unidad 8 (`elementos-circunferencia`, `que-movimiento`, `cuenta-ejes`) | tareas/tarea-297-publicar-u8-paquetes-5-6.md | 296 LISTA (comparten `catalogo.js` y `docs/practicas-unidad8.md`) · no en paralelo con nada que toque `catalogo.js` o `docs/practicas-unidad8.md` · Disparo: au… | 1 h 30 min | ALTO | 277 (la monta Juan Luis delante del panel) | reparto-practicas-u2/salidas/297-publicar-u8-paquetes-5-6/ | LISTA | terminada 02:59Z (31-dic) · commit b8dad82 |
 
 Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
 MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
 
-**Foto a 2026-12-31 01:25Z**: BLOQUEADA 1 (277) · LISTA 295 · PENDIENTE 1 (297).
+**Foto a 2026-12-31 03:00Z**: BLOQUEADA 1 (277) · LISTA 296.
 
 Lo que la 37 deja propuesto (que seis prácticas adopten el campo numérico de la base) serían
 tareas nuevas de banda MEDIO, una por práctica, si Juan Luis las quiere.
@@ -453,9 +453,6 @@ apartado 2): los decide la coordinadora.
 
 Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las fichas que lo cambian («Ficheros que toca»).
 
-- `elementos-circunferencia` (tarea ?, ?): la publica la 297 (PENDIENTE)
-- `que-movimiento` (tarea ?, ?): la publica la 297 (PENDIENTE)
-- `cuenta-ejes` (tarea ?, ?): la publica la 297 (PENDIENTE)
 - `2e-combinadas-enteros` (tarea ?, ?): **sin publicador**
 - `2e-potencias` (tarea ?, ?): **sin publicador**
 - `2e-raices` (tarea ?, ?): **sin publicador**
@@ -530,12 +527,13 @@ Derivado de `disponible: false` en `practicas/_comun/catalogo.js` y de las ficha
 
 ## Registro de finalizaciones
 
-Derivado de `hechos/terminadas/`: una línea por fichero (550), más reciente arriba.
+Derivado de `hechos/terminadas/`: una línea por fichero (551), más reciente arriba.
 Formato: `LISTA · tarea NN · AAAA-MM-DD HH:MM · sid · commit · ficheros · duración real` (lo que diga la terminada).
 
 El registro cuenta terminadas: una tarea REABIERTA sigue teniendo aquí su línea de cuando
 se cerró. Su estado de hoy es el de la tabla.
 
+LISTA · tarea 297 · 2026-12-31 02:59 · s-20261231T012812-007d9ab1 · b8dad825 (publicación: catalogo.js y docs/practic… · - f4ec39ed: practicas/elementos-circunferencia/logica.js (56), practicas/elemen… · de 01:28:12Z a 2026-12-31T02:59:59Z (91 min; esti…
 LISTA · tarea 296 · 2026-12-31 01:25 · s-20261231T011834-17aaaa95 · — · — · de 2026-12-31T01:18:34Z a 2026-12-31T01:25:24Z (e…
 LISTA · tarea 293 · 2026-12-30 17:19 · s-20261230T165448-4475e65a · b61b7ad0 (código, tests, catálogo, registro, docs… · — · abierto 16:54:48Z, terminada 2026-12-30T17:19:26Z…
 LISTA · tarea 295 · 2026-12-30 10:39 · s-20261230T092521-d129ef70 · f6cefc4e, d7aa53bd, 7de09eb6, 60c434b9, d636ac81… · f6cefc4e PU2 295: clasifica-angulo, reserva completada con todo el papel de la… · 1 h 14 min (estimada: 2 h)
