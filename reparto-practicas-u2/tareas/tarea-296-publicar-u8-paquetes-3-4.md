@@ -5,7 +5,7 @@ Precondición: 295 LISTA (comparten `catalogo.js` y `docs/practicas-unidad8.md`)
 Espera: 293, 295
 Prioridad: media
 Plazo: 2027-04-14 20:00
-Duración esperada: 2 h (tiempo de sesión, no de persona) · Banda de modelo: ALTO · Encadenable con: 297
+Duración esperada: 2 h (tiempo de sesión, no de persona; la 296 tardó unas 1 h 15 min con los scripts de la 295 a mano) · Banda de modelo: ALTO · Encadenable con: 297
 Carpeta de salida (dueña exclusiva): `reparto-practicas-u2/salidas/296-publicar-u8-paquetes-3-4/` (solo `ENTREGA.md` y su marcador; el código va en los ficheros de abajo)
 Ficheros que toca (ninguna otra tarea en paralelo los toca): `practicas/_comun/catalogo.js` (solo `disponible` de estas), `docs/practicas-unidad8.md` y, para los arreglos pequeños, las carpetas de `hipotenusa-o-cateto`, `pitagoras-figura`, `errores8`, `nombra-poligono`, `nombre-mas-preciso` en `practicas/` y sus tests `tests/practicas-<slug>.test.js` y `tests/practicas-ayuda-<slug>.test.js`
 
@@ -147,6 +147,16 @@ publica y comitea las que pasen, y cierra con `hechos/fallos/296--<sid>.md` y `A
 - (U8, tarea 276) **La introducción, otra vez**: el ejemplo de `cuenta-ejes` era el caso del examen 6 con su respuesta (ya pasó en la 274). Cotejar los ejemplos fijos con el mismo script que los ítems.
 - (U8, tarea 276) El script de clics de la 275 (`/tmp/s275/clics.mjs`) apunta «TIEMPO …» en cada orden pasados 15 s aunque haya contestado (el temporizador del `Promise.race` no se cancela): son falsos; los errores de verdad empiezan por `EXC`, `error` o `DIÁLOGO`. El barrido de textos de 60 000 ítems en dos idiomas, con sus SVG, tarda unos 10 min: en segundo plano.
 - (U8, tarea 276) **Una publicación que llega al final de la cadena no puede con lo re-cerrado**: trece prácticas no caben en 1 h 15 min, y el mismo día otra tarea (la 286) las estaba cambiando. Lo re-cerrado necesita su propia tarea (ENTREGA de la 276, «Propuestas»).
+- (296) El mismo contexto se llama distinto en cada práctica: en `errores8` el triángulo suelto de Pitágoras es «figura»; en
+  `hipotenusa-o-cateto` y `pitagoras-figura` es «triangulo», y allí «figura» es el rectángulo. Al copiar una reserva por huella de una
+  práctica a otra, se rehace la huella con el contexto de la que la recibe (la 269 no lo hizo y faltaba el 19 % de sus triángulos).
+- (296) Las reservas hechas antes de cerrar un examen se quedan cortas: el examen 4 repasa el cateto, y los exámenes 5 y 6 dibujan
+  cuadriláteros para clasificar. Antes de publicar, mira la fecha de cada TSV contra la de la reserva.
+- (296) «Rótulos que no se pisan» no se ve contando: un detector de cajas de texto contra los trazos del SVG (3000 ítems por
+  ejercicio) encontró tres fallos de la base que las capturas de unos pocos ítems no enseñaban (propuesta 1 de la ENTREGA).
+- (296, relevo) La sesión que publicó (758e1273) y escribió la ENTREGA se paró en «espero a Pages» y su reclamo caducó sin terminada:
+  hizo falta otra sesión solo para comprobar y cerrar. La espera a Pages (8-17 min por publicación) se hace en el mismo turno, con un
+  bucle `until` sobre `gh run list`, no terminando el turno; y antes, un latido con todo lo que falta para cerrar.
 
 ## Prohibido (propio de esta tarea)
 
