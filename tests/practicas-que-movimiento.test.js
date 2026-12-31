@@ -300,3 +300,17 @@ test('que-movimiento · index.html carga su estilos.css (no lo cargaba: revisió
   const html = readFileSync(new URL('../practicas/que-movimiento/index.html', import.meta.url), 'utf8');
   assert.match(html, /<link rel="stylesheet" href="\.\/estilos\.css">/);
 });
+
+test('la pareja del ejercicio B2 del banco de la U8 no sale (giro de 180° del triángulo escaleno; publicación, 297)', () => {
+  // Sin apartarla salía en el 0,4 % de los ítems del ej. 1 y en el 0,6 % de los del 3 (cotejo de la 297, por la pareja
+  // F → F′ normalizada). Las claves de CASOS_HOJA tienen que ser claves que la práctica puede generar.
+  assert.equal(CASOS_HOJA.length, 16);
+  const rng = crearRng(2971);
+  const vistas = new Set();
+  for (let i = 0; i < 60000 && vistas.size < 16; i++) {
+    const it = construir(rng, 'giro', { angulo: 180 });
+    for (const c of CASOS_HOJA) { if (c.clave === it.clave) vistas.add(c.clave); if (c.clave === `b|${it.clave}`) vistas.add(c.clave); }
+  }
+  assert.equal(vistas.size, 16, 'alguna clave apartada no es de las que genera la práctica');
+  for (const it of [...QUE, ...DESC]) assert.ok(!CASOS_HOJA.some(c => c.clave === it.clave), it.clave);
+});
