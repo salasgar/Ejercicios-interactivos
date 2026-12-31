@@ -23,11 +23,11 @@ Son trece mini-aplicaciones para 1.º ESO bilingüe sobre la unidad 8, **Geometr
   distractores, cada uno con `null` cuando no sirve), la huella FNV-1a del caso normalizado por valor y por figura, y
   **el banco de contextos con la cota del acta**. La API está en su cabecera y en la ENTREGA de la tarea 257.
 
-**Publicadas** (a 2026-12-30): `clasifica-angulo`, `angulo-que-falta`, `unidades-superficie`, `perimetro-o-area` y `leelo8` (la 295); `hipotenusa-o-cateto`, `pitagoras-figura`, `nombra-poligono`, `nombre-mas-preciso` y `errores8` (la 296)
+**Publicadas** (a 2026-12-31): **las trece**. `clasifica-angulo`, `angulo-que-falta`, `unidades-superficie`, `perimetro-o-area` y `leelo8` (la 295); `hipotenusa-o-cateto`, `pitagoras-figura`, `nombra-poligono`, `nombre-mas-preciso` y `errores8` (la 296); `elementos-circunferencia`, `que-movimiento` y `cuenta-ejes` (la 297, que cierra la cadena 295-297: revisadas enteras otra vez, cotejadas con todo el papel y con arreglos pequeños en su propio commit; `salidas/297-publicar-u8-paquetes-5-6/ENTREGA.md`, con la tabla de las seis tareas semanales para la 277)
 (paquetes 1 y 2 y la de toda la unidad), por la tarea 295: revisadas otra vez enteras (barridos de 20 000 ítems por ejercicio,
 clics a 375 y 1200 px en los dos idiomas, capturas miradas) y cotejadas con **todo** el papel de la U8 (hojas 1-6, exámenes 1-6 con
 sus cuestionarios y versiones, finales A y B), con las listas de reserva completadas en cada una; arreglos pequeños en su propio
-commit (`salidas/295-publicar-u8-paquetes-1-2/ENTREGA.md`). Siguen sin publicar las de los paquetes 3-6 (tareas 296 y 297).
+commit (`salidas/295-publicar-u8-paquetes-1-2/ENTREGA.md`). Las de los paquetes 3-6, con el mismo método, el 30 y el 31-12 (tareas 296 y 297).
 
 Historia hasta el 23-12. La tarea 271 revisó el paquete 1 (`clasifica-angulo`, `angulo-que-falta` y `leelo8`)
 y reabrió las tres (`reparto-practicas-u2/hechos/reabiertas/258--…`, `259--…` y `270--…`; cerradas el 10-12, falta volver a
@@ -52,6 +52,10 @@ casos de la hoja 6 y del examen 6 (la lista de reserva ya está calculada y prob
 **A 2026-12-23 no hay ninguna práctica de la U8 publicada.** Las reabiertas de los paquetes 1 a 5 ya han cerrado otra vez (las doce,
 entre el 10 y el 21-12), y el 23-12 la tarea 286 (revisión de la app, línea F) revisó once de ellas (todas menos `leelo8`) y cambió ocho; ninguna ficha de
 publicación las vuelve a revisar: falta la tarea de publicación de lo re-cerrado que proponen la 273, la 274, la 275 y la 276.
+
+**Cierre (2026-12-31, tarea 297)**: las trece prácticas de la U8 están publicadas (`disponible: true`); la cadena 295-297 era esa tarea
+de publicación de lo re-cerrado. Lo que queda es montar las seis tareas semanales en el panel con Juan Luis delante (tarea 277), con la tabla de
+las seis de `reparto-practicas-u2/salidas/297-publicar-u8-paquetes-5-6/ENTREGA.md`. La portada sigue sin enseñar la U8 hasta el lun 26-4-2027.
 
 ## 1. Qué ve el alumno
 
@@ -222,7 +226,7 @@ unidad 8:
 Una fila por práctica, en el orden de los paquetes de la portada. Los ejercicios y las cotas de cada una están en su ENTREGA
 (`reparto-practicas-u2/salidas/NN-<slug>/`) y los escribe aquí la tarea que la publique (271-276).
 
-| id | Práctica | Ejercicios | Paquete | Estado (30-12-2026) |
+| id | Práctica | Ejercicios | Paquete | Estado (31-12-2026) |
 |---|---|---|---|---|
 | 103 | `clasifica-angulo` | 3: por su medida, en la figura, ¿cuál es…? | 1 | **publicada** el 30-12 por la 295 (reserva completada con los finales A) |
 | 104 | `angulo-que-falta` | 4: dos rectas que se cortan, en el triángulo, en línea recta, entre paralelas | 1 | **publicada** el 30-12 por la 295 (reserva completada: exámenes 2 y 6, cuestionarios, hoja 3 y finales A) |
@@ -232,9 +236,9 @@ Una fila por práctica, en el orden de los paquetes de la portada. Los ejercicio
 | 108 | `pitagoras-figura` | 4: la hipotenusa, un cateto, la diagonal del rectángulo, mezclados | 3 | reabierta por la 273 y cerrada otra vez el 16-12 (reserva por la opción A); **publicada** el 30-12 por la 296 (el rectángulo estrecho de «lado», tumbado: de pie, el rótulo de la diagonal pisaba un lado; espacio duro en las introducciones; reserva con el examen 4) |
 | 109 | `nombra-poligono` | 3: ¿cómo se llama?, ¿cuántos lados tiene?, elige el polígono (de 3 a 10 lados; regulares, irregulares y cóncavos) | 4 | reabierta por la 274 y cerrada otra vez el 16-12; sin reserva (cotejo: 0 por la forma); **publicada** el 30-12 por la 296, sin cambios |
 | 110 | `nombre-mas-preciso` | 5: por sus marcas, por sus propiedades, ¿verdadero o falso?, ¿qué nombres le valen?, ¿se puede construir? (el 5, de la tarea 293) | 4 | reabierta por la 274 y cerrada otra vez el 16-12; el 30-12, la 293 le añade el ejercicio 5; **publicada** el 30-12 por la 296 (reserva con las formas de los exámenes 5 y 6 y sus cuestionarios y las que faltaban del examen 4) |
-| 111 | `elementos-circunferencia` | 3: ¿qué es lo resaltado?, ¿circunferencia o círculo?, elige en la figura | 5 | reabierta por la 275 (el arco del ej. 3 se elige por el botón; casos del examen 5, con la reserva calculada; radio y diámetro por encima del 10 %; dos palabras partidas a 375 px; «round square»); cerrada otra vez el 21-12, falta revisarla y publicarla |
-| 112 | `que-movimiento` | 3: ¿qué movimiento es?, elige la imagen, descríbelo | 5 | reabierta por la 275 (giros fuera de un vértice; medidas falsas y «·» en el ej. 2; «un cuadro» falso; casos del final B, con la reserva calculada; campos del 3a sin rótulo); cerrada otra vez el 21-12, falta revisarla y publicarla |
-| 113 | `cuenta-ejes` | 3: ¿cuántos ejes tiene?, ¿es un eje de simetría?, ¿cuáles tienen eje? (cuadriláteros, triángulos, regulares, el círculo y letras de palo) | 6 | reabierta por la 276 (casos de la hoja 6 y del examen 6, con la reserva calculada y probada; el ejemplo de la introducción es un caso del examen 6) |
+| 111 | `elementos-circunferencia` | 3: ¿qué es lo resaltado?, ¿circunferencia o círculo?, elige en la figura | 5 | reabierta por la 275 (el arco del ej. 3 se elige por el botón; casos del examen 5, con la reserva calculada; radio y diámetro por encima del 10 %; dos palabras partidas a 375 px; «round square»); cerrada otra vez el 21-12; **publicada** el 31-12 por la 297 (en el ej. 3, ningún segmento que sale del centro tacha la letra O ni pasa junto a la letra de un punto de dentro; el texto alternativo solo nombra el arco si lo hay; los pasos de la explicación, con mayúscula) |
+| 112 | `que-movimiento` | 3: ¿qué movimiento es?, elige la imagen, descríbelo | 5 | reabierta por la 275 (giros fuera de un vértice; medidas falsas y «·» en el ej. 2; «un cuadro» falso; casos del final B, con la reserva calculada; campos del 3a sin rótulo); cerrada otra vez el 21-12; **publicada** el 31-12 por la 297 (reserva completada: el giro de 180° del ejercicio B2 del banco de la U8, en claro; con el examen 6 y su cuestionario, 0) |
+| 113 | `cuenta-ejes` | 3: ¿cuántos ejes tiene?, ¿es un eje de simetría?, ¿cuáles tienen eje? (cuadriláteros, triángulos, regulares, el círculo y letras de palo) | 6 | reabierta por la 276 (casos de la hoja 6 y del examen 6, con la reserva calculada y probada; el ejemplo de la introducción es un caso del examen 6); cerrada otra vez el 26-12 (reserva pegada, rectángulo 7 × 3 en la introducción); **publicada** el 31-12 por la 297 (las letras del ej. 3 con su artículo, «la Q», «the letter Q»; la explicación del ej. 3 dibuja los ejes de toda figura que tenga alguno) |
 | 114 | `errores8` | 4, los tres primeros ocultos desde el 16-12 (decisión de Juan Luis): solo se ve «Elige el resultado» (el problema de un tipo, con su figura, y el resultado bueno con los de sus errores ya dados) | toda la unidad (se publica con el 3) | reabierta por la 273 y cerrada otra vez el 21-12; **publicada** el 30-12 por la 296 (cotejo de todos los tipos con el papel: 92 huellas nuevas y los triángulos sueltos de Pitágoras; comillas inglesas en el feedback en inglés; tercer ángulo de 25° o más; el triángulo del área, rectángulo, para que el rótulo de la altura no pise un lado) |
 | 115 | `leelo8` | 4: la palabra, léelo, la consigna, completa | toda la unidad | **publicada** el 30-12 por la 295, con el cotejo final contra todo el papel (se apartan los casos con datos de las consignas y de «Completa»; las definiciones sin datos son contenido) y «10 000 m²» con espacio fino |
 
