@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T01:26:30Z por s-20261231T233831-5a2ed04b (P2E T13, al cerrar la 13: su fila, la hora y el registro; ninguna otra cambia de estado)
+Regenerado: 2027-01-01T01:31:57Z por s-20270101T011748-cd4be9fe (P2E T14, al cerrar la 14: su fila, la hora y el registro)
 
 ## Antes de hacer nada
 
@@ -54,7 +54,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 11 | Pieza común de 2.º: `practicas/_comun/cuerpos.js` (los cuerpos geométricos en SVG, sus desarrollos, vistas, áreas y volúmenes) | 05 | 120 min | ALTO | — | LISTA (s-20261230T234843-7a8b9b4a, 2026-12-31T00:46:41Z) |
 | 12 | Pieza común de 2.º: `practicas/_comun/estadistica.js` (datos con contexto, tablas de frecuencias, gráficos y medidas) | 05 | 120 min | ALTO | — | LISTA (s-20261231T020356-bc7087bb, 2026-12-31T02:43:10Z) |
 | 13 | Práctica de 2.º «Combinadas con enteros» (`2e-combinadas-enteros`) | 07 | 60 min | MEDIO | — | LISTA (s-20261231T233831-5a2ed04b, 2027-01-01T01:26:30Z) |
-| 14 | Práctica de 2.º «Potencias y sus propiedades» (`2e-potencias`) | 07 | 60 min | MEDIO | — | LIBRE |
+| 14 | Práctica de 2.º «Potencias y sus propiedades» (`2e-potencias`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T011748-cd4be9fe, 2027-01-01T01:31:57Z) |
 | 15 | Práctica de 2.º «Raíces cuadradas» (`2e-raices`) | 07 | 90 min | MEDIO | — | LIBRE |
 | 16 | Práctica de 2.º «Operaciones con fracciones» (`2e-fracciones-signo`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 17 | Práctica de 2.º «Combinadas y potencias de fracciones» (`2e-combinadas-fracciones`) | 07 | 90 min | MEDIO | — | LIBRE |
@@ -147,6 +147,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 11 · s-20261230T234843-7a8b9b4a · 2026-12-31T00:46:41Z · 57 min · `practicas/_comun/cuerpos.js` y su test (commit ca56b79c): cuerpos en perspectiva en SVG (ocultas a trazos, rótulos), policubos, vistas, desarrollos (35 hexominós, 11 cierran; los que no cierran con su defecto), revolución, recuentos, clasificación inclusiva, áreas, volúmenes y Pitágoras en el espacio con pasos, medidas cúbicas y su lector (36π, 3,14 y la tecla π), 54 errores típicos, 18 contextos, llenados y estimaciones con cota; npm test 4048/4048; Chrome a 375 y 1200 px
 - 12 · s-20261231T020356-bc7087bb · 2026-12-31T02:43:10Z · 39 min · `practicas/_comun/estadistica.js` y su test (commit 42b2fefc): tablas exactas (h como Fraccion, acumuladas, intervalos [a, b) con marca), media/moda/mediana/rango con pasos, cuartiles con la regla de la infografía (1 + k(n − 1) : 4, = CUARTIL) y las otras cuatro reglas fuera de los distractores, lector (relativa, %, grados, unidad), barras/polígono/histograma/sectores en SVG con cuadrícula legible y 4 engaños con `defectos`, hoja de cálculo con fórmulas es/en, 42 errores típicos, 18 contextos con cota, 30 variables, 8 estudios, conclusiones con su verdad; npm test 4067/4067; 22 mutaciones detectadas; Chrome a 375 y 1200 px
 - 13 · s-20261231T233831-5a2ed04b · 2027-01-01T01:26:30Z · 107 min · `practicas/2e-combinadas-enteros/` (commit fc26928c): 4 ejercicios (corchetes de dentro afuera, potencias y raíces con piezas tocables, problemas con signo en 4 contextos con cota, cálculo mental), lógica pura, reservados desde el inicio, 2 tests de fuerza bruta; npm test 4081/4081; sin comprobar el flujo interactivo en navegador
+- 14 · s-20270101T011748-cd4be9fe · 2027-01-01T01:31:57Z · 20 min · `practicas/2e-potencias/` (commit 12b73887): 4 ejercicios (signo de la potencia, producto/cociente de igual base, propiedades con base o exponente fijado, combinadas con bases 2, 3 y 5), comparación por valor con BigInt y `otra-forma-equivalente` como fallo (propuesta en la ENTREGA); npm test 4098/4098; Chrome sin comprobar
 
 ## Incidencias de coordinación
 
