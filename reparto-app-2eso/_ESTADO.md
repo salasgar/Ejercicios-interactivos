@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T02:19:24Z por s-20270101T020606-d3ef64ca (P2E T16, al cerrar la 16: su fila, la hora y el registro)
+Regenerado: 2027-01-01T02:45:39Z por s-20270101T022610-26a7fb12 (P2E T17, al cerrar la 17: su fila, la hora y el registro)
 
 ## Antes de hacer nada
 
@@ -57,7 +57,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 14 | Práctica de 2.º «Potencias y sus propiedades» (`2e-potencias`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T011748-cd4be9fe, 2027-01-01T01:31:57Z) |
 | 15 | Práctica de 2.º «Raíces cuadradas» (`2e-raices`) | 07 | 90 min | MEDIO | — | LISTA (s-20270101T014554-4d4a6168, 2027-01-01T01:58:48Z) |
 | 16 | Práctica de 2.º «Operaciones con fracciones» (`2e-fracciones-signo`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T020606-d3ef64ca, 2027-01-01T02:19:24Z) |
-| 17 | Práctica de 2.º «Combinadas y potencias de fracciones» (`2e-combinadas-fracciones`) | 07 | 90 min | MEDIO | — | LIBRE |
+| 17 | Práctica de 2.º «Combinadas y potencias de fracciones» (`2e-combinadas-fracciones`) | 07 | 90 min | MEDIO | — | LISTA (s-20270101T022610-26a7fb12, 2027-01-01T02:45:39Z) |
 | 18 | Práctica de 2.º «Operaciones con decimales» (`2e-decimales`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 19 | Práctica de 2.º «Ordenar y situar en la recta» (`2e-recta-y-orden`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 20 | Práctica de 2.º «Problemas con fracciones y decimales» (`2e-problemas-fracciones`) | 07 | 60 min | MEDIO | — | LIBRE |
@@ -148,6 +148,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 12 · s-20261231T020356-bc7087bb · 2026-12-31T02:43:10Z · 39 min · `practicas/_comun/estadistica.js` y su test (commit 42b2fefc): tablas exactas (h como Fraccion, acumuladas, intervalos [a, b) con marca), media/moda/mediana/rango con pasos, cuartiles con la regla de la infografía (1 + k(n − 1) : 4, = CUARTIL) y las otras cuatro reglas fuera de los distractores, lector (relativa, %, grados, unidad), barras/polígono/histograma/sectores en SVG con cuadrícula legible y 4 engaños con `defectos`, hoja de cálculo con fórmulas es/en, 42 errores típicos, 18 contextos con cota, 30 variables, 8 estudios, conclusiones con su verdad; npm test 4067/4067; 22 mutaciones detectadas; Chrome a 375 y 1200 px
 - 13 · s-20261231T233831-5a2ed04b · 2027-01-01T01:26:30Z · 107 min · `practicas/2e-combinadas-enteros/` (commit fc26928c): 4 ejercicios (corchetes de dentro afuera, potencias y raíces con piezas tocables, problemas con signo en 4 contextos con cota, cálculo mental), lógica pura, reservados desde el inicio, 2 tests de fuerza bruta; npm test 4081/4081; sin comprobar el flujo interactivo en navegador
 - 14 · s-20270101T011748-cd4be9fe · 2027-01-01T01:31:57Z · 20 min · `practicas/2e-potencias/` (commit 12b73887): 4 ejercicios (signo de la potencia, producto/cociente de igual base, propiedades con base o exponente fijado, combinadas con bases 2, 3 y 5), comparación por valor con BigInt y `otra-forma-equivalente` como fallo (propuesta en la ENTREGA); npm test 4098/4098; Chrome sin comprobar
+- 17 · s-20270101T022610-26a7fb12 · 2027-01-01T02:45:39Z · 19 min · `practicas/2e-combinadas-fracciones/` (commit fca37b9e): 4 ejercicios (potencia de una fracción con base y exponente negativos, propiedades con base o exponente fijado, combinada con un paréntesis y combinada larga con potencias y corchetes, estos dos por pasos con opciones también para las potencias); npm test 4146/4146; Chrome sin comprobar
 
 ## Incidencias de coordinación
 
