@@ -238,3 +238,38 @@ test('datos de TX: tres ejercicios con nombre y detalle en los dos idiomas', () 
   for (const e of TX.ejercicios) assert.ok(e.nombre.es && e.nombre.en && e.detalle.es && e.detalle.en);
   for (const k of ['ej1', 'ej2', 'ej3']) assert.ok(TX[k].introduccion.es && TX[k].introduccion.en);
 });
+
+// --- Tarea 79 (revisión del tema SIS) ---------------------------------------------------------------------------------
+
+test('ej. 1 (tarea 79): ningún sistema equivocado lo cumple la solución del problema (tampoco dos ecuaciones proporcionales)', () => {
+  let articulos = 0;
+  for (const it of generarN(L.generar1, 791, 20000)) {
+    for (const o of it.opciones) {
+      if (o.error === null) continue;
+      const [t1, t2] = L.textosSistema(o.eqs);
+      assert.ok(!(cumpleTexto(t1, it.d.x0, it.d.y0) && cumpleTexto(t2, it.d.x0, it.d.y0)), `${t1} & ${t2} con x = ${it.d.x0}, y = ${it.d.y0}`);
+    }
+    if (it.d.ctx === 'articulos') articulos++;
+  }
+  assert.ok(articulos > 1000);
+  // El caso que lo destapó: 2x + 4y = 6 y 4x + 2y = 6 (x = y = 1); cambiar los números de la 2.ª repetía la 1.ª.
+  const mal = L.distractores1([[2, 4, 6], [4, 2, 6]], crearRng(1));
+  assert.ok(mal.every(m => !(L.cumple(m.eqs[0], F(1), F(1)) && L.cumple(m.eqs[1], F(1), F(1)))), JSON.stringify(mal));
+});
+
+test('textos (tarea 79): el artículo concuerda con el género y la explicación dice por qué no vale según el caso', async () => {
+  const { explica1, explica3 } = await import('../practicas/2e-problemas-sistemas/textos.js');
+  for (const it of generarN(L.generar1, 792)) {
+    const t = sinHtml(enunciado1(it, 'es') + explica1(it, ctx('es')));
+    assert.ok(!/\bun (camiseta|gorra|revista)\b/.test(t), t);
+    if (it.d.ctx === 'articulos') assert.match(t, /primera compra/);
+  }
+  assert.ok(!/se pueden vender media/.test(TX.ej3.introduccion.es));
+  for (const it of generarN(L.generar3, 793)) {
+    for (const idioma of ['es', 'en']) {
+      const t = sinHtml(explica3(it, ctx(idioma)));
+      if (it.tipo === 'negativa') assert.ok(!/enteras|whole/.test(t), t);
+      if (it.tipo === 'media') assert.match(t, /enteras|whole units/);
+    }
+  }
+});

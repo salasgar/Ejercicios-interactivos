@@ -257,9 +257,12 @@ const claveSistema = eqs => textosSistema(eqs).join(' & ');
 export function distractores1(eqs, rng) {
   const vistos = new Set([claveSistema(eqs)]);
   const buenos = [];
+  const sol = resolver(eqs);
+  // Tarea 79: tampoco vale un sistema equivocado que la solución del problema cumpla (p. ej. dos ecuaciones proporcionales).
+  const laCumple = c => !!sol && c.eqs.every(e => cumple(e, sol.x, sol.y));
   for (const c of rng.barajar(candidatos1(eqs))) {
     const k = claveSistema(c.eqs);
-    if (vistos.has(k) || equivalentes(c.eqs, eqs) || buenos.some(b => equivalentes(b.eqs, c.eqs) && b.id === c.id)) continue;
+    if (vistos.has(k) || equivalentes(c.eqs, eqs) || laCumple(c) || buenos.some(b => equivalentes(b.eqs, c.eqs) && b.id === c.id)) continue;
     const otro = resolver(c.eqs);
     if (otro && equivalentes(c.eqs, eqs)) continue;
     vistos.add(k);

@@ -11,10 +11,10 @@ const dos = idioma => (idioma === 'en' ? '÷' : ':');
 // --- Contextos: enunciado y significado de x e y -----------------------------------------------------
 
 const PAREJAS = [
-  { es: ['cuaderno', 'cuadernos'], en: ['notebook', 'notebooks'], es2: ['bolígrafo', 'bolígrafos'], en2: ['pen', 'pens'] },
-  { es: ['bocadillo', 'bocadillos'], en: ['sandwich', 'sandwiches'], es2: ['refresco', 'refrescos'], en2: ['soft drink', 'soft drinks'] },
-  { es: ['camiseta', 'camisetas'], en: ['T-shirt', 'T-shirts'], es2: ['gorra', 'gorras'], en2: ['cap', 'caps'] },
-  { es: ['libro', 'libros'], en: ['book', 'books'], es2: ['revista', 'revistas'], en2: ['magazine', 'magazines'] },
+  { es: ['cuaderno', 'cuadernos'], en: ['notebook', 'notebooks'], es2: ['bolígrafo', 'bolígrafos'], en2: ['pen', 'pens'], un: ['un', 'un'] },
+  { es: ['bocadillo', 'bocadillos'], en: ['sandwich', 'sandwiches'], es2: ['refresco', 'refrescos'], en2: ['soft drink', 'soft drinks'], un: ['un', 'un'] },
+  { es: ['camiseta', 'camisetas'], en: ['T-shirt', 'T-shirts'], es2: ['gorra', 'gorras'], en2: ['cap', 'caps'], un: ['una', 'una'] },
+  { es: ['libro', 'libros'], en: ['book', 'books'], es2: ['revista', 'revistas'], en2: ['magazine', 'magazines'], un: ['un', 'una'] },
 ];
 const uds = (n, [s, p]) => `${n} ${n === 1 ? s : p}`;
 const VECES = { 2: P('el doble', 'twice'), 3: P('el triple', 'three times'), 4: P('el cuádruple', 'four times') };
@@ -67,7 +67,7 @@ export function contexto(d) {
       };
       return {
         texto: P(`${f(a1, b1, c1, 'es')}, y ${f(a2, b2, c2, 'es')}. ¿Cuánto cuesta cada artículo?`, `${f(a1, b1, c1, 'en')}, and ${f(a2, b2, c2, 'en')}. How much does each item cost?`),
-        x: P(`el precio de un ${A.es[0]} (en €)`, `the price of a ${A.en[0]} (in €)`), y: P(`el precio de un ${A.es2[0]} (en €)`, `the price of a ${A.en2[0]} (in €)`),
+        x: P(`el precio de ${A.un[0]} ${A.es[0]} (en €)`, `the price of a ${A.en[0]} (in €)`), y: P(`el precio de ${A.un[1]} ${A.es2[0]} (en €)`, `the price of a ${A.en2[0]} (in €)`),
       };
     }
     case 'rectangulo': return {
@@ -148,13 +148,24 @@ function pasosResolver(d, { tt, idioma }) {
 
 const solucionTexto = (d, idioma) => `x = ${fmt(d.x0, idioma)}, y = ${fmt(d.y0, idioma)}`;
 
+/** Qué dice cada ecuación del sistema (tarea 79: con artículos y con el rectángulo la 1.ª no es «las dos cantidades juntas»). */
+const CONDICIONES = {
+  general: [
+    P('Las dos cantidades juntas (el total)', 'The two amounts together (the total)'),
+    P('La otra condición (lo que vale cada una, la diferencia o la relación)', 'The other condition (what each is worth, the difference or the relation)'),
+  ],
+  articulos: [P('Lo que cuesta la primera compra', 'What the first purchase costs'), P('Lo que cuesta la segunda compra', 'What the second purchase costs')],
+  rectangulo: [P('El perímetro: dos veces el largo más dos veces el ancho', 'The perimeter: twice the length plus twice the width'), P('El largo menos el ancho', 'The length minus the width')],
+};
+
 /** Ej. 1: cada condición es una ecuación; se dice cuál es cuál. */
 export function explica1(it, { tt, idioma }) {
   const [e1, e2] = textosSistema(it.d.eqs);
   const c = contexto(it.d);
+  const [r1, r2] = CONDICIONES[it.d.ctx] ?? CONDICIONES.general;
   return `<p>${tt(P('Cada condición del problema es una ecuación con las dos incógnitas:', 'Each condition of the problem is an equation in the two unknowns:'))}</p>${lista([
-    `${tt(P('Las dos cantidades juntas (el total)', 'The two amounts together (the total)'))}: ${cuenta(e1)}`,
-    `${tt(P('La otra condición (lo que vale cada una, la diferencia o la relación)', 'The other condition (what each is worth, the difference or the relation)'))}: ${cuenta(e2)}`,
+    `${tt(r1)}: ${cuenta(e1)}`,
+    `${tt(r2)}: ${cuenta(e2)}`,
   ])}<p>${tt(P(`Con x = ${c.x.es} e y = ${c.y.es}, el sistema es`, `With x = ${c.x.en} and y = ${c.y.en}, the system is`))}:</p>${sistemaHtml(it.d.eqs, idioma)}`;
 }
 
@@ -186,8 +197,9 @@ export function explica3(it, textos) {
   }
   const fin = it.tipo === 'valida'
     ? `<p>${tt(P('La solución es', 'The solution is'))} ${cuenta(solucionTexto(d, idioma))}: ${tt(c.x)} = ${fmt(d.x0, idioma)}, ${tt(c.y)} = ${fmt(d.y0, idioma)}.</p>`
-    : `<p>${tt(P('La solución matemática es', 'The mathematical solution is'))} ${cuenta(solucionTexto(d, idioma))}, ${tt(P(
-      'pero no vale para este problema porque hay que contar unidades enteras y positivas.', 'but it does not fit this problem because we count whole, positive units.'))} <strong>${correcta}</strong>.</p>`;
+    : `<p>${tt(P('La solución matemática es', 'The mathematical solution is'))} ${cuenta(solucionTexto(d, idioma))}, ${tt(it.tipo === 'media'
+      ? P('pero no vale para este problema porque hay que contar unidades enteras.', 'but it does not fit this problem because we count whole units.')
+      : P('pero no vale para este problema porque esa cantidad no puede ser negativa.', 'but it does not fit this problem because that amount cannot be negative.'))} <strong>${correcta}</strong>.</p>`;
   return `${lista(pasosResolver(d, textos))}${fin}`;
 }
 
@@ -226,8 +238,8 @@ export const TX = {
   ej3: {
     introduccion: P(
       `<p>Una solución matemática no siempre vale para el problema: si son <strong>personas, entradas o billetes</strong>, no puede ser decimal ni negativa. Y a veces el sistema <strong>no tiene solución</strong>: al reducir sale algo imposible como 0 = 5.</p>
-        ${ejemplo('Sale x = 4,5 entradas', 'No se pueden vender media entrada', 'No es posible')}`,
-      `<p>A mathematical solution does not always fit the problem: if we count <strong>people, tickets or banknotes</strong>, it cannot be decimal or negative. And sometimes the system <strong>has no solution</strong>: reducing gives something impossible like 0 = 5.</p>
+        ${ejemplo('Sale x = 4,5 entradas', 'No se puede vender media entrada', 'No es posible')}`,
+      `<p>A mathematical solution does not always fit the problem: if we count <strong>people, tickets or banknotes</strong>, it cannot be decimal or negative. And sometimes the system <strong>has no solution</strong>: solving it gives something impossible, like 0 = 5.</p>
         ${ejemplo('We get x = 4.5 tickets', 'You cannot sell half a ticket', 'Not possible')}`,
     ),
   },
