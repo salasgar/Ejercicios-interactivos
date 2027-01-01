@@ -1,1 +1,7 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Decimales periódicos: el arco sobre el periodo, la fracción en una línea y las dos casillas. Lo común, en ../_comun/estilos.css. */
+.periodo { text-decoration: overline; text-decoration-thickness: 2px; text-underline-offset: .2em; padding: 0 .05em; }
+.lectura { text-align: center; margin: 0 auto .9rem; opacity: .8; }
+.frac-linea { font-size: 1.6rem; }
+.casillas-fraccion { display: flex; flex-direction: column; align-items: center; gap: .3rem; margin: 0 auto .9rem; }
+.casillas-fraccion .raya { width: 8rem; border-top: 2px solid currentColor; }
+.casillas-fraccion .campo-numero { margin: 0; }
