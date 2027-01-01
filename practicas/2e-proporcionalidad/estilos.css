@@ -1,1 +1,16 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Problemas de proporcionalidad: solo lo que no está ya en ../_comun/estilos.css. */
+
+.respuesta-unidad { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .4rem 0 1rem; flex-wrap: wrap; }
+.respuesta-unidad input.campo-numero--decimal { margin: 0; --cifras: 7; min-height: 44px; }
+.respuesta-unidad .unidad { font-weight: 700; color: var(--primario-oscuro); }
+.pasos-ayuda { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.pasos-ayuda li { margin-bottom: .3rem; overflow-wrap: anywhere; }
+.proporcion { display: flex; align-items: center; justify-content: center; gap: .8rem; font-size: 1.6rem; margin: .8rem 0 1rem; }
+.prop-frac { display: inline-flex; flex-direction: column; align-items: center; min-width: 3rem; }
+.prop-frac__n { border-bottom: 2px solid currentColor; padding: 0 .4rem .1rem; }
+.prop-frac__d { padding: .1rem .4rem 0; }
+.tabla-prop-caja { overflow-x: auto; margin: .6rem 0; }
+.tabla-prop { border-collapse: collapse; margin: 0 auto; font-size: 1rem; }
+.tabla-prop th, .tabla-prop td { border: 1px solid #94a3b8; padding: .4rem .6rem; text-align: center; min-width: 44px; min-height: 44px; }
+.tabla-prop th { text-align: left; background: #eff6ff; font-weight: 700; max-width: 7.5rem; }
+.tabla-prop td.hueco { background: #fef9c3; font-weight: 700; }
