@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T02:45:39Z por s-20270101T022610-26a7fb12 (P2E T17, al cerrar la 17: su fila, la hora y el registro)
+Regenerado: 2027-01-01T03:29:24Z por s-20270101T025610-d6e64ede (P2E T18, al cerrar la 18: su fila, la hora y el registro)
 
 ## Antes de hacer nada
 
@@ -58,7 +58,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 15 | Práctica de 2.º «Raíces cuadradas» (`2e-raices`) | 07 | 90 min | MEDIO | — | LISTA (s-20270101T014554-4d4a6168, 2027-01-01T01:58:48Z) |
 | 16 | Práctica de 2.º «Operaciones con fracciones» (`2e-fracciones-signo`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T020606-d3ef64ca, 2027-01-01T02:19:24Z) |
 | 17 | Práctica de 2.º «Combinadas y potencias de fracciones» (`2e-combinadas-fracciones`) | 07 | 90 min | MEDIO | — | LISTA (s-20270101T022610-26a7fb12, 2027-01-01T02:45:39Z) |
-| 18 | Práctica de 2.º «Operaciones con decimales» (`2e-decimales`) | 07 | 60 min | MEDIO | — | LIBRE |
+| 18 | Práctica de 2.º «Operaciones con decimales» (`2e-decimales`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T025610-d6e64ede, 2027-01-01T03:29:24Z) |
 | 19 | Práctica de 2.º «Ordenar y situar en la recta» (`2e-recta-y-orden`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T030556-fdf0ae11, 2027-01-01T03:24:33Z) |
 | 20 | Práctica de 2.º «Problemas con fracciones y decimales» (`2e-problemas-fracciones`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 21 | Práctica de 2.º «¿Directa, inversa o ninguna?» (`2e-magnitudes`) | 07 | 60 min | MEDIO | — | LIBRE |
@@ -149,6 +149,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 13 · s-20261231T233831-5a2ed04b · 2027-01-01T01:26:30Z · 107 min · `practicas/2e-combinadas-enteros/` (commit fc26928c): 4 ejercicios (corchetes de dentro afuera, potencias y raíces con piezas tocables, problemas con signo en 4 contextos con cota, cálculo mental), lógica pura, reservados desde el inicio, 2 tests de fuerza bruta; npm test 4081/4081; sin comprobar el flujo interactivo en navegador
 - 14 · s-20270101T011748-cd4be9fe · 2027-01-01T01:31:57Z · 20 min · `practicas/2e-potencias/` (commit 12b73887): 4 ejercicios (signo de la potencia, producto/cociente de igual base, propiedades con base o exponente fijado, combinadas con bases 2, 3 y 5), comparación por valor con BigInt y `otra-forma-equivalente` como fallo (propuesta en la ENTREGA); npm test 4098/4098; Chrome sin comprobar
 - 17 · s-20270101T022610-26a7fb12 · 2027-01-01T02:45:39Z · 19 min · `practicas/2e-combinadas-fracciones/` (commit fca37b9e): 4 ejercicios (potencia de una fracción con base y exponente negativos, propiedades con base o exponente fijado, combinada con un paréntesis y combinada larga con potencias y corchetes, estos dos por pasos con opciones también para las potencias); npm test 4146/4146; Chrome sin comprobar
+- 18 · s-20270101T025610-d6e64ede · 2027-01-01T03:29:24Z · 33 min · `practicas/2e-decimales/` (commit 9b646391): 4 ejercicios (dividir entre un decimal, combinada con decimales paso a paso, ¿más o menos?, cálculo mental con 0,5/0,25/0,2/0,75); npm test 4185/4185; Chrome 375 px hecho, 1200 px sin hacer
 - 19 · s-20270101T030556-fdf0ae11 · 2027-01-01T03:24:33Z · 30 min · `practicas/2e-recta-y-orden/` (commit 3b865eeb): 4 ejercicios (comparar fracciones, situar o leer en la recta, intercalar un decimal, ordenar cuatro cantidades; tocar en vez de arrastrar); npm test 4185/4185; Chrome sin comprobar
 
 ## Incidencias de coordinación
