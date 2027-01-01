@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T14:53:15Z por s-20270101T142537-4208abc2 (P2E T40, al cerrar la 40: su fila y la hora)
+Regenerado: 2027-01-01T15:20:58Z por s-20270101T145833-d33c2370 (P2E T41, al cerrar la 41: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -81,7 +81,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 38 | Práctica de 2.º «Rectas y modelos» (`2e-rectas-y-modelos`) | 07, 08, 09 | 60 min | MEDIO | — | LISTA (s-20270101T141527-c863f39f, 14:44Z) |
 | 39 | Práctica de 2.º «Teorema de Pitágoras» (`2e-pitagoras`) | 07, 10 | 90 min | MEDIO | — | LISTA (s-20270101T130426-a2320abd, 2027-01-01T13:25:56Z) |
 | 40 | Práctica de 2.º «Áreas y perímetros» (`2e-areas`) | 07, 10 | 90 min | MEDIO | — | LISTA (s-20270101T142537-4208abc2, 2027-01-01T14:53:15Z) |
-| 41 | Práctica de 2.º «Semejanza y Tales» (`2e-semejanza`) | 07, 10 | 90 min | MEDIO | — | LIBRE |
+| 41 | Práctica de 2.º «Semejanza y Tales» (`2e-semejanza`) | 07, 10 | 90 min | MEDIO | — | LISTA (s-20270101T145833-d33c2370, 2027-01-01T15:20:58Z) |
 | 42 | Práctica de 2.º «Poliedros y cuerpos» (`2e-poliedros`) | 07, 11 | 60 min | MEDIO | — | LIBRE |
 | 43 | Práctica de 2.º «Áreas de cuerpos» (`2e-areas-cuerpos`) | 07, 11 | 90 min | MEDIO | — | LIBRE |
 | 44 | Práctica de 2.º «Volúmenes» (`2e-volumenes`) | 07, 11 | 90 min | MEDIO | — | LIBRE |
@@ -164,6 +164,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 35 · s-20270101T121554-ea15bf89 · 2027-01-01T12:45:45Z · 70 min · `practicas/2e-lee-la-grafica/` (commit 6e9d36a0): 4 ejercicios (leer un valor, dominio y recorrido, ¿continua o discontinua?, cortes con los ejes), 10 errores con nombre, comprobada en Chrome (375/1200 px, es/en); oculta.
 - 36 · s-20270101T125527-3d901551 · 2027-01-01T13:14:35Z · 35 min · `practicas/2e-crecimiento/` (commit 0a47f541): 4 ejercicios (tramos que crecen o decrecen, máximo o mínimo, asociar gráfica e historia, conclusiones de una carrera), 15 errores con nombre, comprobada en Chrome (375/1200 px, es/en); `npm test` 4530/4530; oculta (ENTREGA.md)
 - 39 · s-20270101T130426-a2320abd · 2027-01-01T13:25:56Z · 21 min · `practicas/2e-pitagoras/` (commit e3938952): 4 ejercicios (¿es rectángulo?, hipotenusa o cateto, Pitágoras en una figura, problemas con contexto), 12 errores con nombre, comprobada en Chrome (375/1200 px, es/en, ej. 1 y 3 jugados); `npm test` 4547/4547; oculta (ENTREGA.md)
+- 41 · s-20270101T145833-d33c2370 · 2027-01-01T15:20:58Z · 23 min · `practicas/2e-semejanza/` (commit 9eb3feb1): 5 ejercicios (razón, lado que falta, Tales, sombras/planos/maquetas, perímetros y áreas), 13 errores con nombre, comprobada en Chrome (375/1200 px, es/en, los cinco ejercicios con una respuesta equivocada); `npm test` 4664/4664
 
 ## Incidencias de coordinación
 
