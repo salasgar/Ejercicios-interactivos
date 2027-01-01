@@ -1,1 +1,26 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Operaciones con decimales: solo lo que no está ya en ../_comun/estilos.css. */
+
+input.campo-numero--decimal { display: block; margin: .4rem auto 1rem; --cifras: 7; }
+.hueco-fd {
+  display: inline-block; min-width: 1.6em; padding: 0 .25em; margin: 0 .15em; text-align: center;
+  border-bottom: 3px solid var(--primario); color: var(--primario-oscuro); font-weight: 700;
+}
+.frac-mini { display: inline-block; font-size: .8em; vertical-align: middle; }
+.frac-mini sup, .frac-mini sub { font-size: 1em; line-height: 1; }
+.cuenta-dec { font-size: 1.15em; overflow-wrap: anywhere; }
+
+/* Las operaciones que se tocan: zona de toque de 44 px o más. */
+.frac-op {
+  display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; padding: 0 .3em; margin: 0 .05em;
+  border-radius: 8px; background: #fff; border: 2px solid var(--primario); box-sizing: border-box;
+  color: var(--primario-oscuro); cursor: pointer; touch-action: manipulation; text-align: center;
+}
+.frac-op--mal { background: var(--error-claro); border-color: var(--error); color: var(--error); text-decoration: line-through; }
+.cf-linea--fin .frac-op { all: unset; }
+
+.cf-historial { margin-bottom: .6rem; }
+.cf-hist { font-size: 1.05rem; color: var(--texto-suave); margin-bottom: .3rem; overflow-wrap: anywhere; }
+.cf-linea { max-width: 100%; }
+.cf-pregunta { margin-top: .8rem; }
+.cf-aviso { min-height: 1.4em; margin: .6rem 0 0; font-size: .95rem; color: var(--error); }
+.cf-cadena { overflow-wrap: anywhere; }
