@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T21:44:32Z por s-20270101T212431-1d5778ac (P2E T65, al cerrar la 65: su fila y la hora)
+Regenerado: 2027-01-01T21:58:59Z por s-20270101T214427-2516242c (P2E T74, al cerrar la 74: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -114,7 +114,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 71 | «Léelo en inglés» y «Caza el error» de 2.º, tema FUN (Funciones) | 34, 35, 36, 37, 38, 61 | 90 min | MEDIO | — | PENDIENTE |
 | 72 | «Léelo en inglés» y «Caza el error» de 2.º, tema GEO (Geometría plana) | 39, 40, 41, 62, 63, 64 | 90 min | MEDIO | — | PENDIENTE |
 | 73 | «Léelo en inglés» y «Caza el error» de 2.º, tema CUE (Cuerpos geométricos) | 42, 43, 44, 45, 65 | 90 min | MEDIO | — | PENDIENTE |
-| 74 | «Léelo en inglés» y «Caza el error» de 2.º, tema EST (Estadística) | 46, 47, 48, 49, 50 | 90 min | MEDIO | — | PENDIENTE |
+| 74 | «Léelo en inglés» y «Caza el error» de 2.º, tema EST (Estadística) | 46, 47, 48, 49, 50 | 90 min | MEDIO | — | LISTA (s-20270101T214427-2516242c, 2027-01-01T21:58:59Z) |
 | 75 | Revisar las prácticas de 2.º del tema ENT (Enteros, potencias y raíces) | 66 | 90 min | ALTO | — | PENDIENTE |
 | 76 | Revisar las prácticas de 2.º del tema FRD (Fracciones y decimales) | 67 | 90 min | ALTO | — | PENDIENTE |
 | 77 | Revisar las prácticas de 2.º del tema PRO (Proporcionalidad y porcentajes) | 68 | 90 min | ALTO | — | PENDIENTE |
