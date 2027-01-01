@@ -1,1 +1,8 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Léelo en inglés (fracciones y decimales): solo lo que no está ya en ../_comun/estilos.css. */
+.ecuacion { text-align: center; font-size: 1.4rem; margin: .4rem 0 .8rem; overflow-wrap: anywhere; }
+.periodo { text-decoration: overline; text-decoration-thickness: 2px; text-underline-offset: .2em; padding: 0 .05em; }
+.pasos-ayuda { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.pasos-ayuda li { margin-bottom: .3rem; overflow-wrap: anywhere; }
+.elecciones--textos { display: grid; gap: .6rem; }
+.elecciones--textos .eleccion { min-height: 44px; text-align: left; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .ecuacion { font-size: 1.2rem; } }
