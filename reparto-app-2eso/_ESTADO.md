@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T23:49:52Z por s-20270101T233614-c6ef5d40 (P2E T71, al cerrar la 71: su fila y la hora)
+Regenerado: 2027-01-01T23:59:44Z por s-20270101T234508-8d948b04 (P2E T72, al cerrar la 72: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -112,7 +112,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 69 | «Léelo en inglés» y «Caza el error» de 2.º, tema ALG (Álgebra y ecuaciones) | 25, 26, 27, 28, 29, 57, 58, 59, 60 | 90 min | MEDIO | — | LISTA (s-20270101T232650-e34882fc, 2027-01-01T23:41:49Z) |
 | 70 | «Léelo en inglés» y «Caza el error» de 2.º, tema SIS (Sistemas de ecuaciones) | 30, 31, 32, 33 | 90 min | MEDIO | — | LISTA (s-20270101T133520-f33201be, 2027-01-01T14:01:42Z) |
 | 71 | «Léelo en inglés» y «Caza el error» de 2.º, tema FUN (Funciones) | 34, 35, 36, 37, 38, 61 | 90 min | MEDIO | — | LISTA (s-20270101T233614-c6ef5d40, 2027-01-01T23:49:52Z) |
-| 72 | «Léelo en inglés» y «Caza el error» de 2.º, tema GEO (Geometría plana) | 39, 40, 41, 62, 63, 64 | 90 min | MEDIO | — | PENDIENTE |
+| 72 | «Léelo en inglés» y «Caza el error» de 2.º, tema GEO (Geometría plana) | 39, 40, 41, 62, 63, 64 | 90 min | MEDIO | — | LISTA (s-20270101T234508-8d948b04, 2027-01-01T23:59:44Z) |
 | 73 | «Léelo en inglés» y «Caza el error» de 2.º, tema CUE (Cuerpos geométricos) | 42, 43, 44, 45, 65 | 90 min | MEDIO | — | PENDIENTE |
 | 74 | «Léelo en inglés» y «Caza el error» de 2.º, tema EST (Estadística) | 46, 47, 48, 49, 50 | 90 min | MEDIO | — | LISTA (s-20270101T214427-2516242c, 2027-01-01T21:58:59Z) |
 | 75 | Revisar las prácticas de 2.º del tema ENT (Enteros, potencias y raíces) | 66 | 90 min | ALTO | — | PENDIENTE |

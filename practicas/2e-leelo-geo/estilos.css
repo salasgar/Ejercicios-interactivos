@@ -1,1 +1,7 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Léelo en inglés (geometría plana): solo lo que no está ya en ../_comun/estilos.css. */
+.figura-plano { margin: .4rem auto .8rem; max-width: 420px; }
+.figura-plano svg { width: 100%; height: auto; }
+.pasos-ayuda { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.pasos-ayuda li { margin-bottom: .3rem; overflow-wrap: anywhere; }
+.elecciones--textos { display: grid; gap: .6rem; }
+.elecciones--textos .eleccion { min-height: 44px; text-align: left; overflow-wrap: anywhere; }
