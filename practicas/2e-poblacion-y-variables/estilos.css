@@ -1,1 +1,6 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Población, muestra y variables: solo lo que no está ya en ../_comun/estilos.css. */
+.instruccion { text-align: center; color: #444; font-size: .95rem; }
+.problema { text-align: center; overflow-wrap: anywhere; }
+.pasos-ayuda { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.pasos-ayuda li { margin-bottom: .3rem; overflow-wrap: anywhere; }
+.eleccion { overflow-wrap: anywhere; min-height: 44px; }
