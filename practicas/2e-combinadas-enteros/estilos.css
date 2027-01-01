@@ -1,1 +1,25 @@
 /* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+
+/* Combinadas con enteros (2.º ESO) */
+.tarjeta.ejercicio { padding-left: .5rem; padding-right: .5rem; }
+.operacion .par-tocable, .operacion .par-tocable--fuera { cursor: pointer; }
+.par-tocable { border-radius: 8px; padding: .1rem .2rem; background: var(--primario-claro); box-shadow: 0 0 0 2px var(--borde) inset; }
+.par-tocable--fuera { background: transparent; }
+.par-tocable--elegido { box-shadow: 0 0 0 3px var(--primario) inset; background: var(--aviso-claro); }
+.par-tocable--bloqueado { cursor: default; background: transparent; box-shadow: none; }
+button.slot { min-height: 44px; min-width: 44px; font: inherit; color: inherit; border: 0; cursor: pointer; }
+button.slot:disabled { cursor: default; }
+.hecho { font-weight: 700; color: var(--primario-oscuro); }
+.raiz { display: inline-flex; align-items: flex-end; }
+.raiz__dentro { border-top: 2px solid currentColor; padding: 0 .12em; margin-left: .05em; }
+.acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: .4rem 0 .8rem; }
+.resolucion {
+  text-align: left; margin: 0 auto .8rem; max-width: 28rem; background: var(--fondo);
+  border-radius: 10px; padding: .6rem .9rem; font-size: 1.1rem; font-variant-numeric: tabular-nums;
+}
+.resolucion:empty { display: none; }
+.resolucion .paso { padding: .12rem 0; margin: 0; background: none; border: 0; border-radius: 0; box-shadow: none; overflow-wrap: anywhere; }
+.pasos-ayuda { text-align: left; margin: .4rem auto; padding-left: 1.4rem; max-width: 26rem; }
+.problema { font-size: 1.15rem; line-height: 1.5; text-align: left; margin: .4rem auto 1rem; max-width: 30rem; }
+.mensaje { min-height: 1.5rem; margin: .5rem 0; font-weight: 600; }
+.mensaje--aviso { color: #92400e; }
