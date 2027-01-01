@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T11:38:02Z por s-20270101T110429-2386e09a (P2E T32, al cerrar la 32: su fila, la hora y el registro)
+Regenerado: 2027-01-01T11:58:54Z por s-20270101T115351-9c5ca6ab (P2E T25, al cerrar la 25: su fila, la hora y el registro)
 
 ## Antes de hacer nada
 
@@ -65,7 +65,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 22 | Práctica de 2.º «Problemas de proporcionalidad» (`2e-proporcionalidad`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T042634-d39e3779, 2027-01-01T04:42:48Z) |
 | 23 | Práctica de 2.º «Porcentajes» (`2e-porcentajes`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T044637-2a5ab2aa, 2027-01-01T05:00:33Z) |
 | 24 | Práctica de 2.º «Aumentos y disminuciones» (`2e-variaciones`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T050633-e51907a8, 2027-01-01T05:18:02Z) |
-| 25 | Práctica de 2.º «Lenguaje algebraico» (`2e-lenguaje-algebraico`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
+| 25 | Práctica de 2.º «Lenguaje algebraico» (`2e-lenguaje-algebraico`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T115351-9c5ca6ab, 2027-01-01T11:58:54Z) |
 | 26 | Práctica de 2.º «Identidades notables» (`2e-identidades-notables`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T054638-f547728b, 2027-01-01T06:00:55Z) |
 | 27 | Práctica de 2.º «Ecuaciones de primer grado» (`2e-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T100646-d072be1b, 2027-01-01T10:15:40Z) |
 | 28 | Práctica de 2.º «Problemas con ecuaciones» (`2e-problemas-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T100207-08ec8931, 2027-01-01T10:20:10Z) |
