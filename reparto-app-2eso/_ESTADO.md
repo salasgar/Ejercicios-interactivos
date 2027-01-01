@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T15:28:11Z por s-20270101T150416-73d77352 (P2E T42, al cerrar la 42: su fila y la hora)
+Regenerado: 2027-01-01T15:56:39Z por s-20270101T153456-852a9539 (P2E T43, al cerrar la 43: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -83,7 +83,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 40 | Práctica de 2.º «Áreas y perímetros» (`2e-areas`) | 07, 10 | 90 min | MEDIO | — | LISTA (s-20270101T142537-4208abc2, 2027-01-01T14:53:15Z) |
 | 41 | Práctica de 2.º «Semejanza y Tales» (`2e-semejanza`) | 07, 10 | 90 min | MEDIO | — | LISTA (s-20270101T145833-d33c2370, 2027-01-01T15:20:58Z) |
 | 42 | Práctica de 2.º «Poliedros y cuerpos» (`2e-poliedros`) | 07, 11 | 60 min | MEDIO | — | LISTA (s-20270101T150416-73d77352, 2027-01-01T15:28:11Z) |
-| 43 | Práctica de 2.º «Áreas de cuerpos» (`2e-areas-cuerpos`) | 07, 11 | 90 min | MEDIO | — | LIBRE |
+| 43 | Práctica de 2.º «Áreas de cuerpos» (`2e-areas-cuerpos`) | 07, 11 | 90 min | MEDIO | — | LISTA (s-20270101T153456-852a9539, 2027-01-01T15:56:39Z) |
 | 44 | Práctica de 2.º «Volúmenes» (`2e-volumenes`) | 07, 11 | 90 min | MEDIO | — | LIBRE |
 | 45 | Práctica de 2.º «Volumen y capacidad» (`2e-capacidad`) | 07, 11 | 60 min | MEDIO | — | LIBRE |
 | 46 | Práctica de 2.º «Población, muestra y variables» (`2e-poblacion-y-variables`) | 07, 12 | 60 min | MEDIO | — | LIBRE |
