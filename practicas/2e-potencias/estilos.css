@@ -1,1 +1,5 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Potencias y sus propiedades: las dos casillas de la potencia (base y exponente). Lo común, en ../_comun/estilos.css. */
+.casillas-potencia { display: flex; justify-content: center; align-items: flex-start; gap: .25rem; margin: 0 auto .9rem; }
+.casillas-potencia .campo-numero { margin: 0; }
+.casillas-potencia .casilla-exp { margin-top: -.35rem; }
+.casillas-potencia .casilla-exp .campo-numero { font-size: .95rem; min-height: 44px; }
