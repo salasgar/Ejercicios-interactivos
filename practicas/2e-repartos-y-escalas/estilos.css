@@ -1,1 +1,5 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Repartos, escalas y velocidad: filas con etiqueta y campo. Lo común, en ../_comun/estilos.css. */
+.fila-campo { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: 0 auto .9rem; }
+.fila-campo .campo-numero { margin: 0; }
+.fila-campo .sufijo, .fila-campo .etiqueta { font-size: 1.1rem; }
+.fila-campo .etiqueta { font-weight: 600; min-width: 4.5rem; text-align: right; }
