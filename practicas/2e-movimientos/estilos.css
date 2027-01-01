@@ -1,1 +1,10 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+.respuesta-algebra { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .4rem 0 .6rem; }
+.campo-algebra { width: min(100%, 12rem); min-height: 44px; font-size: 1.25rem; padding: .3rem .6rem; text-align: center; border: 2px solid var(--primario, #1d4ed8); border-radius: .5rem; }
+.aviso-lectura { min-height: 1.4em; margin: 0 0 .5rem; text-align: center; color: #b00020; font-size: .95rem; }
+.instruccion { text-align: center; color: #444; font-size: .95rem; }
+.figura-plano { margin: .4rem auto .8rem; max-width: 420px; touch-action: none; }
+.figura-plano svg { width: 100%; height: auto; }
+.pasos-ayuda { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.pasos-ayuda li { margin-bottom: .3rem; overflow-wrap: anywhere; }
+.elecciones--tipos { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+.elecciones--tipos .eleccion { min-height: 44px; font-size: 1.05rem; }
