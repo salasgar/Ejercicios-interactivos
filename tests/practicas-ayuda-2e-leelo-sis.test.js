@@ -49,3 +49,15 @@ for (const idioma of ['es', 'en']) {
     }
   });
 }
+
+test('ej. 3 (tarea 79): el glosario traduce al castellano también en inglés y no hay punto doble', () => {
+  const rng = crearRng(7933);
+  for (let i = 0; i < 1500; i++) {
+    const idioma = i % 2 ? 'en' : 'es';
+    const it = L.generar3(rng, { idioma, aciertos: 0, fallos: 0, puntos: 0, vidas: 5, anterior: null });
+    const t = explica3(it, ctx(idioma)).replace(/<[^>]+>/g, '');
+    assert.ok(!/[.?]\.\s*$/.test(t.trim()), t);
+    assert.ok(!/\bsolve = solve\b|\bfind = find\b/.test(t), t);
+    assert.match(t, /solve = resolver/);
+  }
+});

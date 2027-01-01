@@ -60,12 +60,14 @@ export function explica2(it, { tt }) {
 
 export function explica3(it, { tt }) {
   const buena = it.opciones[correctaDe(it)];
+  // Tarea 79: el glosario va siempre del inglés al castellano (en inglés decía «solve = solve») y sin punto doble al final.
+  const fin = /[.?]$/.test(buena.texto) ? '' : '.';
   return `<p>${tt(P('Las consignas usan pocas palabras; conviene conocerlas:', 'Instructions use few words; it is worth knowing them:'))}</p>
     <ul>
-      <li>${en('solve')} = ${tt(P('resolver', 'solve'))}; ${en('by substitution')} = ${tt(P('por sustitución', 'using the substitution method'))}; ${en('by elimination')} = ${tt(P('por reducción', 'using the elimination method'))}; ${en('by equating')} = ${tt(P('por igualación', 'using the equating method'))}; ${en('graphically')} = ${tt(P('dibujando las rectas', 'by drawing the lines'))}</li>
-      <li>${en('find')} = ${tt(P('halla', 'find'))}; ${en('draw')} = ${tt(P('dibuja', 'draw'))}; ${en('complete')} = ${tt(P('completa', 'complete'))}; ${en('check that')} = ${tt(P('comprueba que', 'check that'))}; ${en('make y the subject')} = ${tt(P('despeja la y', 'leave y alone on one side'))}</li>
+      <li>${en('solve')} = resolver; ${en('by substitution')} = por sustitución; ${en('by elimination')} = por reducción; ${en('by equating')} = por igualación; ${en('graphically')} = dibujando las rectas</li>
+      <li>${en('find')} = halla; ${en('draw')} = dibuja; ${en('complete')} = completa; ${en('check that')} = comprueba que; ${en('make y the subject')} = despeja la y</li>
     </ul>
-    <p>${tt(P('La consigna pide', 'The instruction asks you to'))}: ${cuenta(buena.texto)}.</p>`;
+    <p>${tt(P('La consigna pide', 'In Spanish, the instruction says'))}: ${cuenta(buena.texto)}${fin}</p>`;
 }
 
 export function explica4(it, { tt }) {
