@@ -103,7 +103,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 60 | Práctica de 2.º «Patrones y algoritmos» (`2e-algoritmos-y-patrones`) | 07, 08 | 90 min | MEDIO | — | LISTA (s-20270101T201925-ab1ab18b, 2027-01-01T20:33:46Z) |
 | 61 | Práctica de 2.º «Parábolas» (`2e-parabolas`) | 07, 08, 09 | 60 min | MEDIO | — | LISTA (s-20270101T202428-8228f6fc, 2027-01-01T20:37:53Z) |
 | 62 | Práctica de 2.º «Ángulos de polígonos y triángulos» (`2e-angulos-y-triangulos`) | 07, 10 | 60 min | MEDIO | — | LISTA (s-20270101T204427-3bcda698, 2027-01-01T20:54:50Z) |
-| 63 | Práctica de 2.º «Medir y localizar» (`2e-medir-y-localizar`) | 07, 10 | 90 min | MEDIO | — | LIBRE |
+| 63 | Práctica de 2.º «Medir y localizar» (`2e-medir-y-localizar`) | 07, 10 | 90 min | MEDIO | — | LISTA (s-20270101T205544-c9cb8ecf, 2027-01-01T21:14:06Z) |
 | 64 | Práctica de 2.º «Movimientos en el plano» (`2e-movimientos`) | 07, 09, 10 | 90 min | MEDIO | — | LIBRE |
 | 65 | Práctica de 2.º «Desarrollos y vistas» (`2e-desarrollos-y-vistas`) | 07, 11 | 90 min | MEDIO | — | LIBRE |
 | 66 | «Léelo en inglés» y «Caza el error» de 2.º, tema ENT (Enteros, potencias y raíces) | 13, 14, 15, 51, 52 | 90 min | MEDIO | — | PENDIENTE |
