@@ -61,7 +61,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 18 | Práctica de 2.º «Operaciones con decimales» (`2e-decimales`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T025610-d6e64ede, 2027-01-01T03:29:24Z) |
 | 19 | Práctica de 2.º «Ordenar y situar en la recta» (`2e-recta-y-orden`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T030556-fdf0ae11, 2027-01-01T03:24:33Z) |
 | 20 | Práctica de 2.º «Problemas con fracciones y decimales» (`2e-problemas-fracciones`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T033740-7d7371b5, 2027-01-01T03:54:48Z) |
-| 21 | Práctica de 2.º «¿Directa, inversa o ninguna?» (`2e-magnitudes`) | 07 | 60 min | MEDIO | — | LIBRE |
+| 21 | Práctica de 2.º «¿Directa, inversa o ninguna?» (`2e-magnitudes`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T035631-b59322f2, 2027-01-01T04:17:36Z) |
 | 22 | Práctica de 2.º «Problemas de proporcionalidad» (`2e-proporcionalidad`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 23 | Práctica de 2.º «Porcentajes» (`2e-porcentajes`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 24 | Práctica de 2.º «Aumentos y disminuciones» (`2e-variaciones`) | 07 | 60 min | MEDIO | — | LIBRE |
@@ -152,6 +152,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 18 · s-20270101T025610-d6e64ede · 2027-01-01T03:29:24Z · 33 min · `practicas/2e-decimales/` (commit 9b646391): 4 ejercicios (dividir entre un decimal, combinada con decimales paso a paso, ¿más o menos?, cálculo mental con 0,5/0,25/0,2/0,75); npm test 4185/4185; Chrome 375 px hecho, 1200 px sin hacer
 - 19 · s-20270101T030556-fdf0ae11 · 2027-01-01T03:24:33Z · 30 min · `practicas/2e-recta-y-orden/` (commit 3b865eeb): 4 ejercicios (comparar fracciones, situar o leer en la recta, intercalar un decimal, ordenar cuatro cantidades; tocar en vez de arrastrar); npm test 4185/4185; Chrome sin comprobar
 - 20 · s-20270101T033740-7d7371b5 · 2027-01-01T03:54:48Z · 17 min · `practicas/2e-problemas-fracciones/` (commit 25fff6e7): 3 ejercicios (fracción de, de una fracción y del resto; el total a partir de una parte; varios pasos con decimales), barra del reparto en SVG; npm test 4199/4199; Chrome sin comprobar
+- 21 · s-20270101T035631-b59322f2 · 2027-01-01T04:17:36Z · 21 min · `practicas/2e-magnitudes/` (commit 03b69c3d): 3 ejercicios (el término que falta, ¿qué relación es?, completa la tabla); npm test 4213/4213; Chrome sin comprobar (ENTREGA.md)
 
 ## Incidencias de coordinación
 
