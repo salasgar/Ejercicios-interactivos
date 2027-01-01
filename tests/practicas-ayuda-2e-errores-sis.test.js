@@ -57,3 +57,16 @@ for (const idioma of ['es', 'en']) {
     }
   });
 }
+
+test('ej. 2 y 3 (tarea 79): paréntesis solo en los negativos, sin «1·» y sin «y y y»', () => {
+  const rng = crearRng(7934);
+  for (let i = 0; i < 2000; i++) {
+    const it2 = L.generar2(rng), it3 = L.generar3(rng);
+    for (const idioma of ['es', 'en']) {
+      const t = (explica2(it2, ctx(idioma)) + explica3(it3, ctx(idioma))).replace(/<[^>]+>/g, '');
+      assert.ok(!/\((\d+x?)\)/.test(t), t);
+      assert.ok(!/(^|[^\d])1·/.test(t), t);
+      assert.ok(!/\by y y\b/.test(t), t);
+    }
+  }
+});

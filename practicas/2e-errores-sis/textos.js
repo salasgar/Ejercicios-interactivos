@@ -17,6 +17,8 @@ const signado = (t, k) => `${t} ${k < 0 ? MENOS : '+'} ${Math.abs(k)}`;
 // --- Enunciados ----------------------------------------------------------------------------------------------------------
 
 const ec = t => `<p class="ecuacion">${t}</p>`;
+/** Un número (o un término) entre paréntesis solo si es negativo: «5x − (−2x)», pero «2x + 4x». */
+const entreParentesis = (k, t) => (k < 0 ? `(${t})` : t);
 const sistemaHtml = (it, idioma) => `<div class="ecuacion">${[textoEc(it.a1, it.b1, it.c1), textoEc(it.a2, it.b2, it.c2)].map(t => `<div>${t}</div>`).join('')}</div>`;
 
 export const enunciadoDe = {
@@ -48,18 +50,21 @@ export function explica2(it, { tt }) {
   const buena = it.opciones[it.correcta];
   const opPasado = it.s === 1 ? P('Suma', 'Add') : P('Resta', 'Subtract');
   const motivo = it.s === 1
-    ? P(`Las y son ${coef(it.b1, 'y')} y ${coef(it.b2, 'y')}: son opuestas, así que se suman las ecuaciones y la y desaparece.`, `The y terms are ${coef(it.b1, 'y')} and ${coef(it.b2, 'y')}: they are opposite, so add the equations and y disappears.`)
-    : P(`Las y son ${coef(it.b1, 'y')} y ${coef(it.b2, 'y')}: son iguales, así que se restan las ecuaciones y la y desaparece.`, `The y terms are ${coef(it.b1, 'y')} and ${coef(it.b2, 'y')}: they are equal, so subtract the equations and y disappears.`);
+    ? P(`El número de la y es ${num(it.b1)} en la 1.ª ecuación y ${num(it.b2)} en la 2.ª: son opuestos, así que se suman las ecuaciones y la y desaparece.`, `The number in front of y is ${num(it.b1)} in the 1st equation and ${num(it.b2)} in the 2nd: they are opposite, so add the equations and y disappears.`)
+    : P(`El número de la y es ${num(it.b1)} en la 1.ª ecuación y ${num(it.b2)} en la 2.ª: son iguales, así que se restan las ecuaciones y la y desaparece.`, `The number in front of y is ${num(it.b1)} in the 1st equation and ${num(it.b2)} in the 2nd: they are equal, so subtract the equations and y disappears.`);
+  // Tarea 79: antes «Las y son y y y» cuando el número era 1.
   const signo = it.s === 1 ? '+' : MENOS;
   return `${lista([
     tt(motivo),
-    `${tt(P(`${opPasado.es} las x`, `${opPasado.en} the x terms`))}: ${cuenta(`${coef(it.a1, 'x')} ${signo} (${coef(it.a2, 'x')}) = ${coef(buena.A, 'x')}`)}`,
-    `${tt(P('Los totales', 'The totals'))}: ${cuenta(`${num(it.c1)} ${signo} (${num(it.c2)}) = ${num(buena.C)}`)}`,
+    `${tt(P(`${opPasado.es} las x`, `${opPasado.en} the x terms`))}: ${cuenta(`${coef(it.a1, 'x')} ${signo} ${entreParentesis(it.a2, coef(it.a2, 'x'))} = ${coef(buena.A, 'x')}`)}`,
+    `${tt(P('Los totales', 'The totals'))}: ${cuenta(`${num(it.c1)} ${signo} ${entreParentesis(it.c2, num(it.c2))} = ${num(buena.C)}`)}`,
   ])}<p>${tt(P('La ecuación que sale es', 'The equation you get is'))} ${cuenta(textoReduccion(buena))}.</p>`;
 }
 
 export function explica3(it, { tt, idioma }) {
-  const comprueba = (a, b, c) => `${num(a)}·(${num(it.x0)}) ${b < 0 ? MENOS : '+'} ${Math.abs(b)}·(${num(it.y0)}) = ${num(a * it.x0 + b * it.y0)}`;
+  // Tarea 79: «4 − 1·(−5)» y «1·(1) − 4·(6)» → «4·4 + 5», «1 − 4·6»: paréntesis solo en los negativos y sin «1·».
+  const por = (k, v) => (k === 1 ? entreParentesis(v, num(v)) : `${num(k)}·${entreParentesis(v, num(v))}`);
+  const comprueba = (a, b) => `${a === -1 ? `${MENOS}${entreParentesis(it.x0, num(it.x0))}` : por(a, it.x0)} ${b < 0 ? MENOS : '+'} ${por(Math.abs(b), it.y0)} = ${num(a * it.x0 + b * it.y0)}`;
   return `${lista([
     tt(P('La solución del sistema cumple las dos ecuaciones a la vez: se comprueba sustituyendo el par en cada una.', 'The solution of the system satisfies both equations at once: check it by substituting the pair in each one.')),
     `${tt(P('Primera ecuación', 'First equation'))}: ${cuenta(`${comprueba(it.a1, it.b1, it.c1)} ✓`)}`,
