@@ -84,7 +84,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 41 | Práctica de 2.º «Semejanza y Tales» (`2e-semejanza`) | 07, 10 | 90 min | MEDIO | — | LISTA (s-20270101T145833-d33c2370, 2027-01-01T15:20:58Z) |
 | 42 | Práctica de 2.º «Poliedros y cuerpos» (`2e-poliedros`) | 07, 11 | 60 min | MEDIO | — | LISTA (s-20270101T150416-73d77352, 2027-01-01T15:28:11Z) |
 | 43 | Práctica de 2.º «Áreas de cuerpos» (`2e-areas-cuerpos`) | 07, 11 | 90 min | MEDIO | — | LISTA (s-20270101T153456-852a9539, 2027-01-01T15:56:39Z) |
-| 44 | Práctica de 2.º «Volúmenes» (`2e-volumenes`) | 07, 11 | 90 min | MEDIO | — | LIBRE |
+| 44 | Práctica de 2.º «Volúmenes» (`2e-volumenes`) | 07, 11 | 90 min | MEDIO | — | LISTA (s-20270101T154420-c16d78b9, 2027-01-01T16:03:33Z) |
 | 45 | Práctica de 2.º «Volumen y capacidad» (`2e-capacidad`) | 07, 11 | 60 min | MEDIO | — | LIBRE |
 | 46 | Práctica de 2.º «Población, muestra y variables» (`2e-poblacion-y-variables`) | 07, 12 | 60 min | MEDIO | — | LIBRE |
 | 47 | Práctica de 2.º «Tablas de frecuencias» (`2e-frecuencias`) | 07, 12 | 60 min | MEDIO | — | LIBRE |
@@ -166,6 +166,8 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 39 · s-20270101T130426-a2320abd · 2027-01-01T13:25:56Z · 21 min · `practicas/2e-pitagoras/` (commit e3938952): 4 ejercicios (¿es rectángulo?, hipotenusa o cateto, Pitágoras en una figura, problemas con contexto), 12 errores con nombre, comprobada en Chrome (375/1200 px, es/en, ej. 1 y 3 jugados); `npm test` 4547/4547; oculta (ENTREGA.md)
 - 41 · s-20270101T145833-d33c2370 · 2027-01-01T15:20:58Z · 23 min · `practicas/2e-semejanza/` (commit 9eb3feb1): 5 ejercicios (razón, lado que falta, Tales, sombras/planos/maquetas, perímetros y áreas), 13 errores con nombre, comprobada en Chrome (375/1200 px, es/en, los cinco ejercicios con una respuesta equivocada); `npm test` 4664/4664
 - 42 · s-20270101T150416-73d77352 · 2027-01-01T15:28:11Z · 72 min · `practicas/2e-poliedros/` (commit c4359902): 4 ejercicios (caras/aristas/vértices, nombre del cuerpo, Euler, poliedros regulares), 16 errores con nombre, comprobada en Chrome (375/1200 px, es/en, los cuatro ejercicios con un fallo y «No lo sé»); `npm test` 4683/4683
+- 44 · s-20270101T154420-c16d78b9 · 2027-01-01T16:03:39Z · ~20 min · `practicas/2e-volumenes/` y sus dos tests (commit 45387c61): 5 ejercicios de volumen (prisma, cilindro, pirámide y cono, esfera, compuesto o hueco); npm test 4729/4729; Chrome solo arranque
+
 
 ## Incidencias de coordinación
 
