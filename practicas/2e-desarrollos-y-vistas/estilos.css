@@ -1,1 +1,12 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+.instruccion { text-align: center; color: #444; font-size: .95rem; }
+.figura-plano { margin: .4rem auto .8rem; max-width: 420px; }
+.figura-plano svg { width: 100%; height: auto; }
+.pasos-ayuda { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.pasos-ayuda li { margin-bottom: .3rem; overflow-wrap: anywhere; }
+.elecciones--tipos { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+.elecciones--tipos .eleccion { min-height: 44px; font-size: 1.05rem; }
+.elecciones--dibujos { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.elecciones--dibujos .eleccion { min-height: 44px; display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .4rem; }
+.elecciones--dibujos .opc-letra { font-weight: 700; font-size: 1.05rem; }
+.elecciones--dibujos .opc-fig { width: 100%; }
+.elecciones--dibujos svg { width: 100%; height: auto; max-height: 180px; }
