@@ -20,6 +20,8 @@ Actualizado 2026-12-31T01:25Z por s-20261231T011834-17aaaa95 al cerrar la 296 co
 
 Actualizado 2026-12-30T20:49Z por s-20261230T204840-10bd76d0 al reclamar la 296 (publicar los paquetes 3-4 de la U8 y `errores8`): **retoque** de la fila 296 y de la foto (hay otras sesiones en el árbol; sin regeneración completa).
 
+Actualizado 2027-01-01T12:49Z por s-20270101T124749-731d51fa al reclamar la 277 (tareas de la U8 en el panel, con Juan Luis delante): **retoque** de la fila 277 (hay otras sesiones en el árbol). La 296 y la 297 ya constan LISTAS en `hechos/terminadas/`.
+
 Actualizado 2026-12-30T17:19Z por s-20261230T165448-4475e65a al cerrar la 293 (LISTA, commit b61b7ad0; npm test 3835/3835): **regeneración completa** con `hechos/notas/s-20261230T091356-1df0b22e-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
 
 Actualizado 2026-12-30T16:55Z por s-20261230T165448-4475e65a al reclamar la 293 (dos ejercicios nuevos de la U8): **regeneración completa** con `hechos/notas/s-20261230T091356-1df0b22e-regenerar-tablon.py` (relistado `hechos/` tras `git fetch`; todas las filas recalculadas contra `hechos/` y la hora real; banda, duración y «encadenable» de las fichas).
