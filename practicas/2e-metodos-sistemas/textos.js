@@ -36,7 +36,10 @@ export const OPCIONES = Object.fromEntries(OPCIONES4.map(m => [m, NOMBRES_METODO
 // --- Explicaciones -------------------------------------------------------------------------------
 
 const final = (it, tt) => `<p>${tt(P('La solución es', 'The solution is'))} ${cuenta(textoSolucion(it))}.</p>`;
-const despejeFinal = (A, letra, B, idioma, valor) => `${textoTermino(A, letra)} = ${num(B)} → ${letra} = ${num(B)} ${dos(idioma)} ${A.num < 0 || A.den !== 1 ? `(${num(A)})` : num(A)} = ${num(valor)}`;
+// Tarea 79: con la letra ya sola (número 1) no se escribe «x = −5 → x = −5 : 1 = −5».
+const despejeFinal = (A, letra, B, idioma, valor) => (A.num === 1 && A.den === 1
+  ? `${letra} = ${num(B)}`
+  : `${textoTermino(A, letra)} = ${num(B)} → ${letra} = ${num(B)} ${dos(idioma)} ${A.num < 0 || A.den !== 1 ? `(${num(A)})` : num(A)} = ${num(valor)}`);
 
 export function explica1(it, { tt, idioma }) {
   const d = datosSustitucion(it);
@@ -44,7 +47,7 @@ export function explica1(it, { tt, idioma }) {
   const sol = solucionDe(it);
   const sustituida = d.otraEcuacion.replace(new RegExp(d.s, 'g'), `(${d.expr})`);
   const pasos = [
-    tt(P(`La ${d.s} ya está despejada: ${d.s} = ${d.expr}. Sustituye la ${d.s} por eso (entre paréntesis) en la otra ecuación`, `${d.s} is already isolated: ${d.s} = ${d.expr}. Substitute ${d.s} by that (in brackets) in the other equation`)) + `: ${cuenta(sustituida)}`,
+    tt(P(`La ${d.s} ya está despejada: ${d.s} = ${d.expr}. Sustituye la ${d.s} por eso (entre paréntesis) en la otra ecuación`, `${d.s} is already isolated: ${d.s} = ${d.expr}. Replace ${d.s} with that (in brackets) in the other equation`)) + `: ${cuenta(sustituida)}`,
     tt(P(`Quita el paréntesis, junta términos y despeja la ${d.o}`, `Remove the bracket, collect terms and solve for ${d.o}`)) + `: ${cuenta(despejeFinal(A, d.o, B, idioma, sol[d.o]))}`,
     tt(P(`Vuelve a ${d.s} = ${d.expr} con ${d.o} = ${num(sol[d.o])}`, `Go back to ${d.s} = ${d.expr} with ${d.o} = ${num(sol[d.o])}`)) + `: ${cuenta(`${d.s} = ${num(sol[d.s])}`)}`,
   ];
@@ -86,7 +89,7 @@ function pasosReduccion(g1, g2, p, { tt, idioma }) {
   const accion = p.s === -1 ? P('Resta las dos ecuaciones (los números de la letra tienen el mismo signo)', 'Subtract the two equations (the numbers of the letter have the same sign)') : P('Suma las dos ecuaciones (los números de la letra son contrarios)', 'Add the two equations (the numbers of the letter are opposite)');
   pasos.push(`${tt(accion)}: ${cuenta(`${textoTermino(p.A, p.resto)} = ${ent(p.B)}`)}`);
   pasos.push(tt(P(`Despeja la ${p.resto}`, `Solve for ${p.resto}`)) + `: ${cuenta(despejeFinal(exacto(p.A), p.resto, exacto(p.B), idioma, sol.resto))}`);
-  pasos.push(tt(P(`Sustituye ${p.resto} = ${num(sol.resto)} en la 1.ª ecuación y despeja la ${p.elim}`, `Substitute ${p.resto} = ${num(sol.resto)} into the 1st equation and solve for ${p.elim}`)) + `: ${cuenta(`${textoTermino(exacto(p.ce1), p.elim)} = ${num(exacto(p.c1).restar(exacto(p.cr1).multiplicar(sol.resto)))} → ${p.elim} = ${num(sol.elim)}`)}`);
+  pasos.push(tt(P(`Sustituye ${p.resto} = ${num(sol.resto)} en la 1.ª ecuación y despeja la ${p.elim}`, `Substitute ${p.resto} = ${num(sol.resto)} into the 1st equation and solve for ${p.elim}`)) + `: ${cuenta(`${textoTermino(exacto(p.ce1), p.elim)} = ${num(exacto(p.c1).restar(exacto(p.cr1).multiplicar(sol.resto)))}${p.ce1 === 1 ? '' : ` → ${p.elim} = ${num(sol.elim)}`}`)}`);
   return pasos;
 }
 
@@ -111,7 +114,13 @@ export function explica5(it, textos) {
   const pasos = [];
   if (tieneParentesis(it)) pasos.push(tt(P('Quita los paréntesis: el número de fuera multiplica a todos los términos de dentro (un menos delante cambia todos los signos)', 'Remove the brackets: the number outside multiplies every term inside (a minus in front changes all the signs)')));
   if (tieneDenominadores(it)) pasos.push(tt(P('Quita los denominadores: multiplica cada ecuación por el m.c.m. de sus denominadores, sin olvidar ningún término', 'Clear the fractions: multiply each equation by the LCM of its denominators, without missing any term')));
-  pasos.push(tt(P('Pasa las letras a la izquierda y los números a la derecha', 'Put the letters on the left and the numbers on the right')) + `: ${cuenta(textoEc(g1.a, g1.b, g1.c))} ${tt(P('y', 'and'))} ${cuenta(textoEc(g2.a, g2.b, g2.c))}`);
+  // Tarea 79: si una ecuación se ha dividido entre un número (−2x − 2y = 8 → −x − y = 4), se dice.
+  const divididas = [g1, g2].map((g, i) => [i + 1, g.entre]).filter(([, k]) => k > 1);
+  const simplifica = divididas.length ? P(
+    `, y simplifica dividiendo ${divididas.map(([n, k]) => `la ${n}.ª entre ${k}`).join(' y ')}`,
+    `, and simplify by dividing ${divididas.map(([n, k]) => `the ${n === 1 ? '1st' : '2nd'} by ${k}`).join(' and ')}`,
+  ) : P('', '');
+  pasos.push(tt(P(`Pasa las letras a la izquierda y los números a la derecha${simplifica.es}`, `Put the letters on the left and the numbers on the right${simplifica.en}`)) + `: ${cuenta(textoEc(g1.a, g1.b, g1.c))} ${tt(P('y', 'and'))} ${cuenta(textoEc(g2.a, g2.b, g2.c))}`);
   pasos.push(...pasosReduccion(g1, g2, planReduccion(g1, g2), textos));
   return lista(pasos) + final(it, tt);
 }

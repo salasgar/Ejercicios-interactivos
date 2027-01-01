@@ -204,7 +204,7 @@ export function preparadoDe(it) {
     const m = [a, b, c].reduce((acc, f) => lcm(acc, f.den), 1);
     const [A, B, C] = [a, b, c].map(f => f.multiplicar(F(m)).valor());
     const g = gcd(gcd(A, B), C) || 1;
-    return { a: A / g, b: B / g, c: C / g };
+    return { a: A / g, b: B / g, c: C / g, entre: g };
   });
 }
 export const tieneParentesis = it => /\(/.test(it.e1 + it.e2) && !/\/\d/.test(it.e1 + it.e2);

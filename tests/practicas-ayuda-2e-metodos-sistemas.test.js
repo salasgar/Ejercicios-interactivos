@@ -69,3 +69,28 @@ test('ej. 3 y 5: toda ecuación que se enseña (preparada, multiplicada, sumada 
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+test('tarea 79: nada de «: 1» ni «x = 5 → x = 5», «Replace … with» en inglés, y se dice cuándo se simplifica una ecuación', () => {
+  let simplificadas = 0;
+  for (const [gen, ex, semilla] of [[L.generar1, explica1, 791], [L.generar2, explica2, 792], [L.generar3, explica3, 793], [L.generar5, explica5, 795]]) {
+    for (const it of generarN(gen, semilla, 800)) {
+      for (const idioma of ['es', 'en']) {
+        const t = ex(it, ctx(idioma)).replace(/<[^>]+>/g, '');
+        assert.ok(!/[:÷] 1 =/.test(t), t);
+        assert.ok(!/(?<![\d−])([xy]) = (−?\d+(?:\/\d+)?) → \1 = \2\b/.test(t), t);
+        assert.ok(!/Substitute [xy] by/.test(t), t);
+      }
+      if (it.ej === 5) {
+        const sinDividir = L.sistemaDe(it).formaGeneral();
+        const [g1, g2] = L.preparadoDe(it);
+        const t = explica5(it, ctx('es'));
+        [g1, g2].forEach((g, i) => {
+          if (g.entre > 1) { simplificadas++; assert.ok(t.includes(`la ${i + 1}.ª entre ${g.entre}`), t); }
+        });
+        if (g1.entre === 1 && g2.entre === 1) assert.ok(!t.includes('simplifica'), t);
+        assert.ok(sinDividir.length === 2);
+      }
+    }
+  }
+  assert.ok(simplificadas > 100, `solo ${simplificadas}`);
+});
