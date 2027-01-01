@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T14:01:42Z por s-20270101T133520-f33201be (P2E T70, al cerrar la 70: su fila y la hora)
+Regenerado: 2027-01-01T14:15:05Z por s-20270101T140551-1759f805 (P2E T29, al cerrar la 29: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -69,7 +69,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 26 | Práctica de 2.º «Identidades notables» (`2e-identidades-notables`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T054638-f547728b, 2027-01-01T06:00:55Z) |
 | 27 | Práctica de 2.º «Ecuaciones de primer grado» (`2e-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T100646-d072be1b, 2027-01-01T10:15:40Z) |
 | 28 | Práctica de 2.º «Problemas con ecuaciones» (`2e-problemas-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T100207-08ec8931, 2027-01-01T10:20:10Z) |
-| 29 | Práctica de 2.º «Ecuaciones de segundo grado» (`2e-segundo-grado`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
+| 29 | Práctica de 2.º «Ecuaciones de segundo grado» (`2e-segundo-grado`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T140551-1759f805, 2027-01-01T14:15:05Z) |
 | 30 | Práctica de 2.º «Ecuaciones con dos incógnitas» (`2e-dos-incognitas`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T104345-06a94879, 2027-01-01T10:57:22Z) |
 | 31 | Práctica de 2.º «Métodos de resolución» (`2e-metodos-sistemas`) | 07, 08 | 90 min | MEDIO | — | LISTA (s-20270101T105554-a4edf11c, 2027-01-01T11:28:50Z) |
 | 32 | Práctica de 2.º «Sistemas gráficos» (`2e-sistema-grafico`) | 07, 08, 09 | 60 min | MEDIO | — | LISTA (s-20270101T110429-2386e09a, 2027-01-01T11:38:02Z) |
