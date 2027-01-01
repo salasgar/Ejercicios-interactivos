@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T03:54:48Z por s-20270101T033740-7d7371b5 (P2E T20, al cerrar la 20: su fila, la hora y el registro)
+Regenerado: 2027-01-01T05:18:02Z por s-20270101T050633-e51907a8 (P2E T24, al cerrar la 24: su fila, la hora y el registro)
 
 ## Antes de hacer nada
 
@@ -64,7 +64,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 21 | Práctica de 2.º «¿Directa, inversa o ninguna?» (`2e-magnitudes`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T035631-b59322f2, 2027-01-01T04:17:36Z) |
 | 22 | Práctica de 2.º «Problemas de proporcionalidad» (`2e-proporcionalidad`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T042634-d39e3779, 2027-01-01T04:42:48Z) |
 | 23 | Práctica de 2.º «Porcentajes» (`2e-porcentajes`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T044637-2a5ab2aa, 2027-01-01T05:00:33Z) |
-| 24 | Práctica de 2.º «Aumentos y disminuciones» (`2e-variaciones`) | 07 | 60 min | MEDIO | — | LIBRE |
+| 24 | Práctica de 2.º «Aumentos y disminuciones» (`2e-variaciones`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T050633-e51907a8, 2027-01-01T05:18:02Z) |
 | 25 | Práctica de 2.º «Lenguaje algebraico» (`2e-lenguaje-algebraico`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 26 | Práctica de 2.º «Identidades notables» (`2e-identidades-notables`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 27 | Práctica de 2.º «Ecuaciones de primer grado» (`2e-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
@@ -154,6 +154,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 20 · s-20270101T033740-7d7371b5 · 2027-01-01T03:54:48Z · 17 min · `practicas/2e-problemas-fracciones/` (commit 25fff6e7): 3 ejercicios (fracción de, de una fracción y del resto; el total a partir de una parte; varios pasos con decimales), barra del reparto en SVG; npm test 4199/4199; Chrome sin comprobar
 - 21 · s-20270101T035631-b59322f2 · 2027-01-01T04:17:36Z · 21 min · `practicas/2e-magnitudes/` (commit 03b69c3d): 3 ejercicios (el término que falta, ¿qué relación es?, completa la tabla); npm test 4213/4213; Chrome sin comprobar (ENTREGA.md)
 - 22 · s-20270101T042634-d39e3779 · 2027-01-01T04:42:48Z · 90 min · `practicas/2e-proporcionalidad/` (commit 2dc9697c): 4 ejercicios (directa, inversa, compuesta con tabla, ¿qué método?); npm test 4230/4230; Chrome sin hacer (ENTREGA.md)
+- 24 · s-20270101T050633-e51907a8 · 2027-01-01T05:18:02Z · 30 min · `practicas/2e-variaciones/` (commit 0bd0c174): 4 ejercicios (índice o cantidad final, la cantidad inicial, el porcentaje de variación, dos variaciones encadenadas); npm test 4265/4265; Chrome sin hacer (ENTREGA.md)
 
 ## Incidencias de coordinación
 
