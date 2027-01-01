@@ -1,1 +1,30 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Ordenar y situar en la recta: solo lo que no está ya en ../_comun/estilos.css. */
+
+.fila-campo { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 0 0 .8rem; flex-wrap: wrap; }
+.campo-decimal { min-height: 44px; text-align: center; font-size: 1.2rem; max-width: 12rem; }
+
+.simbolos .eleccion { min-height: 56px; font-size: 1.8rem; font-weight: 700; }
+
+/* La recta en SVG: lo que se dibuja no se queda el clic (`r2-capa`); las zonas de toque van debajo. */
+.recta-2o { display: block; width: 100%; height: auto; max-width: 560px; margin: .4rem auto .8rem; touch-action: manipulation; user-select: none; -webkit-user-select: none; overflow: visible; }
+.r2-linea { stroke: var(--texto, #1f2933); stroke-width: 2; }
+.r2-marca { stroke: var(--texto, #1f2933); stroke-width: 1.5; }
+.r2-marca--grande { stroke-width: 2.5; }
+.r2-num { fill: var(--texto, #1f2933); font: 600 14px system-ui, sans-serif; text-anchor: middle; }
+.r2-capa { pointer-events: none; }
+.r2-toque { fill: transparent; cursor: pointer; outline: none; }
+.r2-toque:hover, .r2-toque:focus-visible { fill: var(--primario-claro, #dbeafe); }
+.r2-toque--bien { fill: var(--correcto-claro, #dcfce7); stroke: var(--correcto, #15803d); stroke-width: 2; }
+.r2-toque--mal { fill: var(--error-claro, #fee2e2); stroke: var(--error, #b91c1c); stroke-width: 2; }
+.recta-2o--bloqueada .r2-toque { cursor: default; pointer-events: none; }
+.r2-punto { fill: var(--primario, #1d4ed8); stroke: var(--tarjeta, #fff); stroke-width: 2; }
+.r2-etiqueta { fill: var(--primario, #1d4ed8); font: 700 14px system-ui, sans-serif; text-anchor: middle; }
+
+/* Las cuatro cantidades del ejercicio 4. */
+.cartas { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-bottom: .9rem; }
+.carta { position: relative; min-height: 64px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.carta__num { position: absolute; top: .3rem; left: .5rem; font-size: .85rem; font-weight: 700; color: var(--primario-oscuro, #1e3a8a); }
+.carta:disabled { opacity: 1; }
+.cartas-acciones { display: flex; gap: .7rem; flex-wrap: wrap; }
+.cartas-acciones .secundario { margin: 0; min-height: 44px; }
+.cartas-acciones .comprobar { width: auto; flex: 1; min-width: 8rem; }
