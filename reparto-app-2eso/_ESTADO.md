@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T17:34:30Z por s-20270101T172448-180be33d (P2E T49, al cerrar la 49: su fila y la hora)
+Regenerado: 2027-01-01T17:48:46Z por s-20270101T173536-a9b9710c (P2E T50, al cerrar la 50: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -90,7 +90,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 47 | Práctica de 2.º «Tablas de frecuencias» (`2e-frecuencias`) | 07, 12 | 60 min | MEDIO | — | LISTA (s-20270101T165521-25ba9a5a, 2027-01-01T17:10:08Z) |
 | 48 | Práctica de 2.º «Gráficos estadísticos» (`2e-graficos`) | 07, 12 | 90 min | MEDIO | — | LISTA (s-20270101T171536-13ddc805, 2027-01-01T17:32:07Z) |
 | 49 | Práctica de 2.º «Media, mediana y moda» (`2e-centralizacion`) | 07, 12 | 60 min | MEDIO | — | LISTA (s-20270101T172448-180be33d, 2027-01-01T17:34:30Z) |
-| 50 | Práctica de 2.º «Analiza los datos» (`2e-analiza-los-datos`) | 07, 12 | 60 min | MEDIO | — | LIBRE |
+| 50 | Práctica de 2.º «Analiza los datos» (`2e-analiza-los-datos`) | 07, 12 | 60 min | MEDIO | — | LISTA (s-20270101T173536-a9b9710c, 2027-01-01T17:48:46Z) |
 | 51 | Práctica de 2.º «Exponente cero y negativo» (`2e-exponente-negativo`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 52 | Práctica de 2.º «Notación científica» (`2e-notacion-cientifica`) | 07 | 90 min | MEDIO | — | LIBRE |
 | 53 | Práctica de 2.º «Decimales periódicos» (`2e-decimales-periodicos`) | 07 | 60 min | MEDIO | — | LIBRE |
