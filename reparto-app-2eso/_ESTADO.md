@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T16:26:03Z por s-20270101T162521-d5a5de6e (P2E T79, al reclamar la 79: su fila y la hora)
+Regenerado: 2027-01-01T17:05:32Z por s-20270101T162521-d5a5de6e (P2E T79, al cerrar la 79: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -119,7 +119,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 76 | Revisar las prácticas de 2.º del tema FRD (Fracciones y decimales) | 67 | 90 min | ALTO | — | PENDIENTE |
 | 77 | Revisar las prácticas de 2.º del tema PRO (Proporcionalidad y porcentajes) | 68 | 90 min | ALTO | — | PENDIENTE |
 | 78 | Revisar las prácticas de 2.º del tema ALG (Álgebra y ecuaciones) | 69 | 90 min | ALTO | — | PENDIENTE |
-| 79 | Revisar las prácticas de 2.º del tema SIS (Sistemas de ecuaciones) | 70 | 90 min | ALTO | — | EN CURSO (s-20270101T162521-d5a5de6e, desde 2027-01-01T16:26:03Z) |
+| 79 | Revisar las prácticas de 2.º del tema SIS (Sistemas de ecuaciones) | 70 | 90 min | ALTO | — | LISTA (s-20270101T162521-d5a5de6e, 2027-01-01T17:05:32Z) |
 | 80 | Revisar las prácticas de 2.º del tema FUN (Funciones) | 71 | 90 min | ALTO | — | PENDIENTE |
 | 81 | Revisar las prácticas de 2.º del tema GEO (Geometría plana) | 72 | 90 min | ALTO | — | PENDIENTE |
 | 82 | Revisar las prácticas de 2.º del tema CUE (Cuerpos geométricos) | 73 | 90 min | ALTO | — | PENDIENTE |
