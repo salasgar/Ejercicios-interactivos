@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T18:57:42Z por s-20270101T184628-235182ae (P2E T55, al cerrar la 55: su fila y la hora)
+Regenerado: 2027-01-01T19:27:12Z por s-20270101T190525-5c6b36e2 (P2E T56, al cerrar la 56: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -96,7 +96,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 53 | Práctica de 2.º «Decimales periódicos» (`2e-decimales-periodicos`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T181417-47436ded, 2027-01-01T18:25:09Z) |
 | 54 | Práctica de 2.º «Redondeo y error» (`2e-aproximacion`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T182639-c79b0388, 2027-01-01T18:37:33Z) |
 | 55 | Práctica de 2.º «Repartos, escalas y velocidad» (`2e-repartos-y-escalas`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T184628-235182ae, 2027-01-01T18:57:42Z) |
-| 56 | Práctica de 2.º «Compras, divisas y facturas» (`2e-compras-y-facturas`) | 07 | 60 min | MEDIO | — | LIBRE |
+| 56 | Práctica de 2.º «Compras, divisas y facturas» (`2e-compras-y-facturas`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T190525-5c6b36e2, 2027-01-01T19:27:12Z) |
 | 57 | Práctica de 2.º «Valor numérico y monomios» (`2e-monomios`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 58 | Práctica de 2.º «Polinomios» (`2e-polinomios`) | 07, 08 | 90 min | MEDIO | — | LIBRE |
 | 59 | Práctica de 2.º «Más segundo grado» (`2e-segundo-grado-problemas`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
