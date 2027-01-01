@@ -1,1 +1,11 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Problemas con fracciones y decimales: solo lo que no está ya en ../_comun/estilos.css. */
+
+.problema { font-size: 1.1rem; line-height: 1.5; margin: .4rem 0 1rem; overflow-wrap: anywhere; }
+.respuesta-unidad { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .4rem 0 1rem; flex-wrap: wrap; }
+.respuesta-unidad input.campo-numero--decimal { margin: 0; --cifras: 7; min-height: 44px; }
+.respuesta-unidad .unidad { font-weight: 700; color: var(--primario-oscuro); }
+.frac-mini { display: inline-block; font-size: .8em; vertical-align: middle; }
+.frac-mini sup, .frac-mini sub { font-size: 1em; line-height: 1; }
+.barra-problema { display: block; width: 100%; max-width: 360px; height: auto; margin: .6rem auto; }
+.pasos-ayuda { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.pasos-ayuda li { margin-bottom: .3rem; overflow-wrap: anywhere; }
