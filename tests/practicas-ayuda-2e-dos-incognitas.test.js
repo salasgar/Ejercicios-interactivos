@@ -48,3 +48,15 @@ for (const idioma of ['es', 'en']) {
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+test('ej. 1 (tarea 79): sin la misma línea dos veces cuando no hay nada que multiplicar', () => {
+  const rng = crearRng(7930);
+  let sinMultiplicar = 0;
+  for (let i = 0; i < 3000; i++) {
+    const it = L.generar1(rng);
+    const lineas = [...explica1(it, { idioma: 'es', tt: o => o.es }).matchAll(/<li>[^<]*<span class="cuenta">([^<]*)<\/span>/g)].map(m => m[1]);
+    assert.notEqual(lineas[0], lineas[1], lineas.join(' | '));
+    if (!/Haz la multiplicación/.test(explica1(it, { idioma: 'es', tt: o => o.es }))) sinMultiplicar++;
+  }
+  assert.ok(sinMultiplicar > 50, `${sinMultiplicar}`);
+});

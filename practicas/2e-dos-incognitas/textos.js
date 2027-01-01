@@ -52,7 +52,8 @@ export function explica1(it, { tt, idioma }) {
   const sol = solucion1(it);
   const pasos = [
     `${tt(P(`Sustituye ${dada} por ${numeroTexto(valor)}`, `Replace ${dada} with ${numeroTexto(valor)}`))}: ${cuenta(`${sustituida} = ${numeroTexto(c)}`)}`,
-    `${tt(P('Haz la multiplicación', 'Do the multiplication'))}: ${cuenta(`${calculada} = ${numeroTexto(c)}`)}`,
+    // Tarea 79: con «6 + 7y = 55» no hay nada que multiplicar; no se repite la línea.
+    ...(calculada === sustituida ? [] : [`${tt(P('Haz la multiplicación', 'Do the multiplication'))}: ${cuenta(`${calculada} = ${numeroTexto(c)}`)}`]),
     `${tt(P('Pasa el número al otro miembro (cambia de signo)', 'Move the number to the other side (it changes sign)'))}: ${cuenta(`${term(ab, otra)} = ${numeroTexto(c)} ${k < 0 ? '+' : '−'} ${Math.abs(k)} = ${numeroTexto(rhs)}`)}`,
   ];
   if (ab !== 1) pasos.push(`${tt(P(`Divide entre ${numeroTexto(ab)}`, `Divide by ${numeroTexto(ab)}`))}: ${cuenta(`${otra} = ${numeroTexto(rhs)} ${dos(idioma)} ${par(ab)} = ${textoNumero(sol)}`)}`);
