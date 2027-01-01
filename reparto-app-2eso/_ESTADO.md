@@ -63,7 +63,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 20 | Práctica de 2.º «Problemas con fracciones y decimales» (`2e-problemas-fracciones`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T033740-7d7371b5, 2027-01-01T03:54:48Z) |
 | 21 | Práctica de 2.º «¿Directa, inversa o ninguna?» (`2e-magnitudes`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T035631-b59322f2, 2027-01-01T04:17:36Z) |
 | 22 | Práctica de 2.º «Problemas de proporcionalidad» (`2e-proporcionalidad`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T042634-d39e3779, 2027-01-01T04:42:48Z) |
-| 23 | Práctica de 2.º «Porcentajes» (`2e-porcentajes`) | 07 | 60 min | MEDIO | — | LIBRE |
+| 23 | Práctica de 2.º «Porcentajes» (`2e-porcentajes`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T044637-2a5ab2aa, 2027-01-01T05:00:33Z) |
 | 24 | Práctica de 2.º «Aumentos y disminuciones» (`2e-variaciones`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 25 | Práctica de 2.º «Lenguaje algebraico» (`2e-lenguaje-algebraico`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 26 | Práctica de 2.º «Identidades notables» (`2e-identidades-notables`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
