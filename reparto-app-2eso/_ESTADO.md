@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2026-12-31T02:43:10Z por s-20261231T020356-bc7087bb (P2E T12, al cerrar la 12: su fila, la hora, el registro y las que solo esperaban 07 y 12, que pasan a LIBRES: 46-50)
+Regenerado: 2027-01-01T01:26:30Z por s-20261231T233831-5a2ed04b (P2E T13, al cerrar la 13: su fila, la hora y el registro; ninguna otra cambia de estado)
 
 ## Antes de hacer nada
 
@@ -53,7 +53,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 10 | Pieza común de 2.º: `practicas/_comun/geometria2.js` (la geometría plana de 2.º sobre geometria.js de 1.º) | 05 | 120 min | ALTO | — | LISTA (s-20261230T233841-72b86b36, 2026-12-31T00:32:26Z) |
 | 11 | Pieza común de 2.º: `practicas/_comun/cuerpos.js` (los cuerpos geométricos en SVG, sus desarrollos, vistas, áreas y volúmenes) | 05 | 120 min | ALTO | — | LISTA (s-20261230T234843-7a8b9b4a, 2026-12-31T00:46:41Z) |
 | 12 | Pieza común de 2.º: `practicas/_comun/estadistica.js` (datos con contexto, tablas de frecuencias, gráficos y medidas) | 05 | 120 min | ALTO | — | LISTA (s-20261231T020356-bc7087bb, 2026-12-31T02:43:10Z) |
-| 13 | Práctica de 2.º «Combinadas con enteros» (`2e-combinadas-enteros`) | 07 | 60 min | MEDIO | — | LIBRE |
+| 13 | Práctica de 2.º «Combinadas con enteros» (`2e-combinadas-enteros`) | 07 | 60 min | MEDIO | — | LISTA (s-20261231T233831-5a2ed04b, 2027-01-01T01:26:30Z) |
 | 14 | Práctica de 2.º «Potencias y sus propiedades» (`2e-potencias`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 15 | Práctica de 2.º «Raíces cuadradas» (`2e-raices`) | 07 | 90 min | MEDIO | — | LIBRE |
 | 16 | Práctica de 2.º «Operaciones con fracciones» (`2e-fracciones-signo`) | 07 | 60 min | MEDIO | — | LIBRE |
@@ -146,6 +146,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 10 · s-20261230T233841-72b86b36 · 2026-12-31T00:32:26Z · 54 min · `practicas/_comun/geometria2.js` y su test (commit d1a7a0ed): Pitágoras no exacto (redondeo con enteros, `valorarAproximacion`, `leerRaiz`), 11 figuras de Pitágoras (con `ambiguo` en el doble redondeo), polígonos, congruencia, círculo, 9 plantillas de compuestas, semejanza y Tales, mapa, 47 errores típicos, 27 contextos con cota; npm test 4026/4026; 22 roturas detectadas; Chrome a 375 y 1200 px
 - 11 · s-20261230T234843-7a8b9b4a · 2026-12-31T00:46:41Z · 57 min · `practicas/_comun/cuerpos.js` y su test (commit ca56b79c): cuerpos en perspectiva en SVG (ocultas a trazos, rótulos), policubos, vistas, desarrollos (35 hexominós, 11 cierran; los que no cierran con su defecto), revolución, recuentos, clasificación inclusiva, áreas, volúmenes y Pitágoras en el espacio con pasos, medidas cúbicas y su lector (36π, 3,14 y la tecla π), 54 errores típicos, 18 contextos, llenados y estimaciones con cota; npm test 4048/4048; Chrome a 375 y 1200 px
 - 12 · s-20261231T020356-bc7087bb · 2026-12-31T02:43:10Z · 39 min · `practicas/_comun/estadistica.js` y su test (commit 42b2fefc): tablas exactas (h como Fraccion, acumuladas, intervalos [a, b) con marca), media/moda/mediana/rango con pasos, cuartiles con la regla de la infografía (1 + k(n − 1) : 4, = CUARTIL) y las otras cuatro reglas fuera de los distractores, lector (relativa, %, grados, unidad), barras/polígono/histograma/sectores en SVG con cuadrícula legible y 4 engaños con `defectos`, hoja de cálculo con fórmulas es/en, 42 errores típicos, 18 contextos con cota, 30 variables, 8 estudios, conclusiones con su verdad; npm test 4067/4067; 22 mutaciones detectadas; Chrome a 375 y 1200 px
+- 13 · s-20261231T233831-5a2ed04b · 2027-01-01T01:26:30Z · 107 min · `practicas/2e-combinadas-enteros/` (commit fc26928c): 4 ejercicios (corchetes de dentro afuera, potencias y raíces con piezas tocables, problemas con signo en 4 contextos con cota, cálculo mental), lógica pura, reservados desde el inicio, 2 tests de fuerza bruta; npm test 4081/4081; sin comprobar el flujo interactivo en navegador
 
 ## Incidencias de coordinación
 
