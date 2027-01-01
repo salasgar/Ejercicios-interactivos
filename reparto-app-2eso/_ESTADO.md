@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T22:30:11Z por s-20270101T221512-7e6aa153 (P2E T67, al cerrar la 67: su fila y la hora)
+Regenerado: 2027-01-01T23:41:49Z por s-20270101T232650-e34882fc (P2E T69, al cerrar la 69: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -109,7 +109,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 66 | «Léelo en inglés» y «Caza el error» de 2.º, tema ENT (Enteros, potencias y raíces) | 13, 14, 15, 51, 52 | 90 min | MEDIO | — | PENDIENTE |
 | 67 | «Léelo en inglés» y «Caza el error» de 2.º, tema FRD (Fracciones y decimales) | 16, 17, 18, 19, 20, 53, 54 | 90 min | MEDIO | — | LISTA (s-20270101T221512-7e6aa153, 2027-01-01T22:30:11Z) |
 | 68 | «Léelo en inglés» y «Caza el error» de 2.º, tema PRO (Proporcionalidad y porcentajes) | 21, 22, 23, 24, 55, 56 | 90 min | MEDIO | — | PENDIENTE |
-| 69 | «Léelo en inglés» y «Caza el error» de 2.º, tema ALG (Álgebra y ecuaciones) | 25, 26, 27, 28, 29, 57, 58, 59, 60 | 90 min | MEDIO | — | PENDIENTE |
+| 69 | «Léelo en inglés» y «Caza el error» de 2.º, tema ALG (Álgebra y ecuaciones) | 25, 26, 27, 28, 29, 57, 58, 59, 60 | 90 min | MEDIO | — | LISTA (s-20270101T232650-e34882fc, 2027-01-01T23:41:49Z) |
 | 70 | «Léelo en inglés» y «Caza el error» de 2.º, tema SIS (Sistemas de ecuaciones) | 30, 31, 32, 33 | 90 min | MEDIO | — | LISTA (s-20270101T133520-f33201be, 2027-01-01T14:01:42Z) |
 | 71 | «Léelo en inglés» y «Caza el error» de 2.º, tema FUN (Funciones) | 34, 35, 36, 37, 38, 61 | 90 min | MEDIO | — | PENDIENTE |
 | 72 | «Léelo en inglés» y «Caza el error» de 2.º, tema GEO (Geometría plana) | 39, 40, 41, 62, 63, 64 | 90 min | MEDIO | — | PENDIENTE |
