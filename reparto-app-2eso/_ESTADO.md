@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T20:08:32Z por s-20270101T195428-377897d5 (P2E T59, al cerrar la 59: su fila y la hora)
+Regenerado: 2027-01-01T20:37:53Z por s-20270101T202428-8228f6fc (P2E T61, al cerrar la 61: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -101,7 +101,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 58 | Práctica de 2.º «Polinomios» (`2e-polinomios`) | 07, 08 | 90 min | MEDIO | — | LISTA (s-20270101T193422-66456483, 2027-01-01T19:47:29Z) |
 | 59 | Práctica de 2.º «Más segundo grado» (`2e-segundo-grado-problemas`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T195428-377897d5, 2027-01-01T20:08:32Z) |
 | 60 | Práctica de 2.º «Patrones y algoritmos» (`2e-algoritmos-y-patrones`) | 07, 08 | 90 min | MEDIO | — | LISTA (s-20270101T201925-ab1ab18b, 2027-01-01T20:33:46Z) |
-| 61 | Práctica de 2.º «Parábolas» (`2e-parabolas`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
+| 61 | Práctica de 2.º «Parábolas» (`2e-parabolas`) | 07, 08, 09 | 60 min | MEDIO | — | LISTA (s-20270101T202428-8228f6fc, 2027-01-01T20:37:53Z) |
 | 62 | Práctica de 2.º «Ángulos de polígonos y triángulos» (`2e-angulos-y-triangulos`) | 07, 10 | 60 min | MEDIO | — | LIBRE |
 | 63 | Práctica de 2.º «Medir y localizar» (`2e-medir-y-localizar`) | 07, 10 | 90 min | MEDIO | — | LIBRE |
 | 64 | Práctica de 2.º «Movimientos en el plano» (`2e-movimientos`) | 07, 09, 10 | 90 min | MEDIO | — | LIBRE |
@@ -170,6 +170,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 
 - 46 · s-20270101T163415-46c56653 · 2027-01-01T16:44:21Z · 50 min · `practicas/2e-poblacion-y-variables/` (commit 143535a6): 3 ejercicios (población/muestra/individuo/variable, tipo de variable, recogida y sesgo); npm test 4773/4773; Chrome a 375 y 1200 px
 - 47 · s-20270101T165521-25ba9a5a · 2027-01-01T17:10:08Z · 70 min · `practicas/2e-frecuencias/` (commit f9df7d61): 4 ejercicios (recuento, acumuladas, intervalos y marca de clase, tabla con huecos), 26 errores con nombre; `npm test` 4797/4797; Chrome sin hacer (ENTREGA.md)
+- 61 · s-20270101T202428-8228f6fc · 2027-01-01T20:37:53Z · 13 min · `practicas/2e-parabolas/` y sus dos tests (commit b608082c): 4 ejercicios (tabla y gráfica, vértice y eje, tipo de función, lineal o cuadrática); npm test 5064/5064
 
 ## Incidencias de coordinación
 
