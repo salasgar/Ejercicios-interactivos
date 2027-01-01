@@ -1,1 +1,29 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Combinadas y potencias de fracciones: solo lo que no está ya en ../_comun/estilos.css. */
+
+.fila-campo { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: 0 0 .8rem; flex-wrap: wrap; }
+.campo-fr { display: inline-flex; align-items: center; gap: .4rem; }
+.campo-fr__signo { min-width: 3rem; min-height: 44px; font-size: 1.1rem; font-weight: 700; margin: 0; padding: .5rem .6rem; }
+.campo-fr__menos { font-size: 1.6rem; font-weight: 700; min-width: .6em; text-align: right; }
+.campo-fraccion { text-align: center; margin: 0; }
+
+/* La potencia escrita a mano: el exponente arriba, sin estirar la línea. */
+.pot sup { font-size: .65em; line-height: 0; }
+
+/* Las operaciones que se tocan (también una potencia: el exponente): zona de toque de 44 px o más. */
+.frac-op {
+  display: inline-block; min-width: 1.6em; padding: .1em .3em; margin: 0 .05em;
+  border-radius: 8px; background: #fff; border: 2px solid var(--primario);
+  color: var(--primario-oscuro); cursor: pointer; touch-action: manipulation; text-align: center;
+}
+sup.frac-op { min-width: 44px; min-height: 44px; padding: .5em .6em; line-height: 1; font-size: .8em; vertical-align: middle; box-sizing: border-box; }
+.frac-op--quieto { cursor: default; }
+.frac-op--bien { background: var(--correcto-claro); border-color: var(--correcto); color: var(--correcto); }
+.frac-op--mal { background: var(--error-claro); border-color: var(--error); color: var(--error); text-decoration: line-through; }
+.cf-linea--fin .frac-op { all: unset; }
+
+.cf-historial { margin-bottom: .6rem; }
+.cf-hist { font-size: 1.05rem; color: var(--texto-suave); margin-bottom: .3rem; overflow-wrap: anywhere; }
+.cf-linea { max-width: 100%; }
+.cf-pregunta { margin-top: .8rem; }
+.cf-aviso { min-height: 1.4em; margin: .6rem 0 0; font-size: .95rem; color: var(--error); }
+.cf-cadena { overflow-wrap: anywhere; }
