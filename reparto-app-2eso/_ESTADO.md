@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T11:58:54Z por s-20270101T115351-9c5ca6ab (P2E T25, al cerrar la 25: su fila, la hora y el registro)
+Regenerado: 2027-01-01T12:05:45Z por s-20270101T114432-ca58767f (P2E T33, al cerrar la 33: su fila, la hora y el registro)
 
 ## Antes de hacer nada
 
@@ -73,7 +73,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 30 | Práctica de 2.º «Ecuaciones con dos incógnitas» (`2e-dos-incognitas`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T104345-06a94879, 2027-01-01T10:57:22Z) |
 | 31 | Práctica de 2.º «Métodos de resolución» (`2e-metodos-sistemas`) | 07, 08 | 90 min | MEDIO | — | LISTA (s-20270101T105554-a4edf11c, 2027-01-01T11:28:50Z) |
 | 32 | Práctica de 2.º «Sistemas gráficos» (`2e-sistema-grafico`) | 07, 08, 09 | 60 min | MEDIO | — | LISTA (s-20270101T110429-2386e09a, 2027-01-01T11:38:02Z) |
-| 33 | Práctica de 2.º «Problemas con sistemas» (`2e-problemas-sistemas`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
+| 33 | Práctica de 2.º «Problemas con sistemas» (`2e-problemas-sistemas`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T114432-ca58767f, 2027-01-01T12:05:45Z) |
 | 34 | Práctica de 2.º «Coordenadas y funciones» (`2e-coordenadas`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
 | 35 | Práctica de 2.º «Lee la gráfica» (`2e-lee-la-grafica`) | 07, 09 | 60 min | MEDIO | — | LIBRE |
 | 36 | Práctica de 2.º «Crecimiento, máximos y mínimos» (`2e-crecimiento`) | 07, 09 | 60 min | MEDIO | — | LIBRE |
@@ -159,6 +159,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 27 · s-20270101T100646-d072be1b · 2027-01-01T10:15:40Z · 14 min (relevo) · `practicas/2e-ecuaciones/` (commit 946768fa): 4 ejercicios (paréntesis, denominadores, ¿una, ninguna o infinitas?, mixtas e identidad notable); npm test 4328/4328; Chrome sin comprobar (ENTREGA.md)
 - 28 · s-20270101T100207-08ec8931 · 2027-01-01T10:20:10Z · 60 min · `practicas/2e-problemas-ecuaciones/` (commit 54cc0945): 4 ejercicios (plantea y resuelve, fracciones del total o del resto, ¿vale la solución?, el mismo problema); npm test 4348/4348; Chrome sin comprobar (ENTREGA.md)
 - 32 · s-20270101T110429-2386e09a · 2027-01-01T11:38:02Z · 33 min · `practicas/2e-sistema-grafico/` (commit e6833b02): 3 ejercicios (tabla y recta, el punto de corte, ¿cuántas soluciones?), 13 errores con nombre, comprobada en Chrome (375/1200 px, es/en); `npm test` 4442/4442; oculta
+- 33 · s-20270101T114432-ca58767f · 2027-01-01T12:05:45Z · 22 min · `practicas/2e-problemas-sistemas/` (commit c09312e5): 3 ejercicios (elegir el sistema, plantear y resolver, interpretar la solución), 11 contextos con cota, 15 errores con nombre, comprobada en Chrome (375/1200 px, es/en); `npm test` 4462/4462; oculta
 
 ## Incidencias de coordinación
 
