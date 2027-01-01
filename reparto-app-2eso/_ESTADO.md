@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T01:58:48Z por s-20270101T014554-4d4a6168 (P2E T15, al cerrar la 15: su fila, la hora y el registro)
+Regenerado: 2027-01-01T02:19:24Z por s-20270101T020606-d3ef64ca (P2E T16, al cerrar la 16: su fila, la hora y el registro)
 
 ## Antes de hacer nada
 
@@ -56,7 +56,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 13 | Práctica de 2.º «Combinadas con enteros» (`2e-combinadas-enteros`) | 07 | 60 min | MEDIO | — | LISTA (s-20261231T233831-5a2ed04b, 2027-01-01T01:26:30Z) |
 | 14 | Práctica de 2.º «Potencias y sus propiedades» (`2e-potencias`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T011748-cd4be9fe, 2027-01-01T01:31:57Z) |
 | 15 | Práctica de 2.º «Raíces cuadradas» (`2e-raices`) | 07 | 90 min | MEDIO | — | LISTA (s-20270101T014554-4d4a6168, 2027-01-01T01:58:48Z) |
-| 16 | Práctica de 2.º «Operaciones con fracciones» (`2e-fracciones-signo`) | 07 | 60 min | MEDIO | — | LIBRE |
+| 16 | Práctica de 2.º «Operaciones con fracciones» (`2e-fracciones-signo`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T020606-d3ef64ca, 2027-01-01T02:19:24Z) |
 | 17 | Práctica de 2.º «Combinadas y potencias de fracciones» (`2e-combinadas-fracciones`) | 07 | 90 min | MEDIO | — | LIBRE |
 | 18 | Práctica de 2.º «Operaciones con decimales» (`2e-decimales`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 19 | Práctica de 2.º «Ordenar y situar en la recta» (`2e-recta-y-orden`) | 07 | 60 min | MEDIO | — | LIBRE |
