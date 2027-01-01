@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T13:50:51Z por s-20270101T132738-06f51fd6 (P2E T37, al cerrar la 37: su fila y la hora)
+Regenerado: 2027-01-01T14:01:42Z por s-20270101T133520-f33201be (P2E T70, al cerrar la 70: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -110,7 +110,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 67 | «Léelo en inglés» y «Caza el error» de 2.º, tema FRD (Fracciones y decimales) | 16, 17, 18, 19, 20, 53, 54 | 90 min | MEDIO | — | PENDIENTE |
 | 68 | «Léelo en inglés» y «Caza el error» de 2.º, tema PRO (Proporcionalidad y porcentajes) | 21, 22, 23, 24, 55, 56 | 90 min | MEDIO | — | PENDIENTE |
 | 69 | «Léelo en inglés» y «Caza el error» de 2.º, tema ALG (Álgebra y ecuaciones) | 25, 26, 27, 28, 29, 57, 58, 59, 60 | 90 min | MEDIO | — | PENDIENTE |
-| 70 | «Léelo en inglés» y «Caza el error» de 2.º, tema SIS (Sistemas de ecuaciones) | 30, 31, 32, 33 | 90 min | MEDIO | — | PENDIENTE |
+| 70 | «Léelo en inglés» y «Caza el error» de 2.º, tema SIS (Sistemas de ecuaciones) | 30, 31, 32, 33 | 90 min | MEDIO | — | LISTA (s-20270101T133520-f33201be, 2027-01-01T14:01:42Z) |
 | 71 | «Léelo en inglés» y «Caza el error» de 2.º, tema FUN (Funciones) | 34, 35, 36, 37, 38, 61 | 90 min | MEDIO | — | PENDIENTE |
 | 72 | «Léelo en inglés» y «Caza el error» de 2.º, tema GEO (Geometría plana) | 39, 40, 41, 62, 63, 64 | 90 min | MEDIO | — | PENDIENTE |
 | 73 | «Léelo en inglés» y «Caza el error» de 2.º, tema CUE (Cuerpos geométricos) | 42, 43, 44, 45, 65 | 90 min | MEDIO | — | PENDIENTE |
@@ -119,7 +119,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 76 | Revisar las prácticas de 2.º del tema FRD (Fracciones y decimales) | 67 | 90 min | ALTO | — | PENDIENTE |
 | 77 | Revisar las prácticas de 2.º del tema PRO (Proporcionalidad y porcentajes) | 68 | 90 min | ALTO | — | PENDIENTE |
 | 78 | Revisar las prácticas de 2.º del tema ALG (Álgebra y ecuaciones) | 69 | 90 min | ALTO | — | PENDIENTE |
-| 79 | Revisar las prácticas de 2.º del tema SIS (Sistemas de ecuaciones) | 70 | 90 min | ALTO | — | PENDIENTE |
+| 79 | Revisar las prácticas de 2.º del tema SIS (Sistemas de ecuaciones) | 70 | 90 min | ALTO | — | LISTA (s-20270101T133520-f33201be, 2027-01-01T14:01:42Z) |
 | 80 | Revisar las prácticas de 2.º del tema FUN (Funciones) | 71 | 90 min | ALTO | — | PENDIENTE |
 | 81 | Revisar las prácticas de 2.º del tema GEO (Geometría plana) | 72 | 90 min | ALTO | — | PENDIENTE |
 | 82 | Revisar las prácticas de 2.º del tema CUE (Cuerpos geométricos) | 73 | 90 min | ALTO | — | PENDIENTE |
