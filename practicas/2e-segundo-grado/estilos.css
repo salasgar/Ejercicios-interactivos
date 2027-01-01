@@ -1,1 +1,21 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Ecuaciones de segundo grado: solo lo que no está ya en ../_comun/estilos.css. */
+
+.respuesta-algebra { display: flex; justify-content: center; margin: .4rem 0 .6rem; }
+.campo-algebra { width: min(100%, 22rem); min-height: 44px; font-size: 1.25rem; padding: .3rem .6rem; text-align: center; border: 2px solid var(--primario, #1d4ed8); border-radius: .5rem; }
+.respuesta-casillas { display: flex; align-items: center; justify-content: center; gap: .25rem; flex-wrap: wrap; margin: .4rem 0 .6rem; font-size: 1.6rem; }
+.campo-casilla { width: 4.2rem; min-height: 44px; font-size: 1.15rem; padding: .2rem .3rem; text-align: center; border: 2px solid var(--primario, #1d4ed8); border-radius: .5rem; }
+.respuesta-casillas .paren { font-size: 2.2rem; line-height: 1; }
+.respuesta-casillas .op { font-weight: 700; padding: 0 .1rem; }
+.respuesta-casillas .cuadrado { font-size: 1.1rem; font-weight: 700; }
+.aviso-lectura { min-height: 1.4em; margin: 0 0 .5rem; text-align: center; color: #b00020; font-size: .95rem; }
+.figura-areas { margin: .4rem auto .8rem; max-width: 360px; }
+.pasos-ayuda { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.pasos-ayuda li { margin-bottom: .3rem; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .campo-casilla { width: 3.4rem; } .respuesta-casillas { font-size: 1.3rem; } }
+.ecuacion { text-align: center; font-size: 1.5rem; margin: .4rem 0 .8rem; overflow-wrap: anywhere; }
+.respuesta-algebra { align-items: center; gap: .5rem; }
+@media (max-width: 420px) { .ecuacion { font-size: 1.25rem; } }
+.respuesta-casillas label { font-weight: 600; }
+.respuesta-casillas .casilla-grupo { display: inline-flex; align-items: center; gap: .3rem; }
+.sin-solucion { display: block; margin: 0 auto .6rem; min-height: 44px; padding: .4rem 1rem; font-size: 1rem; border: 2px solid var(--primario, #1d4ed8); border-radius: .5rem; background: #fff; color: var(--primario, #1d4ed8); cursor: pointer; }
+.sin-solucion[disabled] { opacity: .5; cursor: default; }
