@@ -197,9 +197,8 @@ export function explica3(it, textos) {
   }
   const fin = it.tipo === 'valida'
     ? `<p>${tt(P('La solución es', 'The solution is'))} ${cuenta(solucionTexto(d, idioma))}: ${tt(c.x)} = ${fmt(d.x0, idioma)}, ${tt(c.y)} = ${fmt(d.y0, idioma)}.</p>`
-    : `<p>${tt(P('La solución matemática es', 'The mathematical solution is'))} ${cuenta(solucionTexto(d, idioma))}, ${tt(it.tipo === 'media'
-      ? P('pero no vale para este problema porque hay que contar unidades enteras.', 'but it does not fit this problem because we count whole units.')
-      : P('pero no vale para este problema porque esa cantidad no puede ser negativa.', 'but it does not fit this problem because that amount cannot be negative.'))} <strong>${correcta}</strong>.</p>`;
+    : `<p>${tt(P('La solución matemática es', 'The mathematical solution is'))} ${cuenta(solucionTexto(d, idioma))}, ${tt(P(
+      'pero no vale para este problema', 'but it does not fit this problem'))}: <strong>${correcta}</strong>.</p>`;
   return `${lista(pasosResolver(d, textos))}${fin}`;
 }
 
