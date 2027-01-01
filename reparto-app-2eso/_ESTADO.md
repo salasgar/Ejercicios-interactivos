@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T10:15:40Z por s-20270101T100646-d072be1b (P2E T27, al cerrar la 27: su fila, la hora y el registro)
+Regenerado: 2027-01-01T10:20:10Z por s-20270101T100207-08ec8931 (P2E T28, al cerrar la 28: su fila, la hora y el registro)
 
 ## Antes de hacer nada
 
@@ -68,7 +68,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 25 | Práctica de 2.º «Lenguaje algebraico» (`2e-lenguaje-algebraico`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 26 | Práctica de 2.º «Identidades notables» (`2e-identidades-notables`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T054638-f547728b, 2027-01-01T06:00:55Z) |
 | 27 | Práctica de 2.º «Ecuaciones de primer grado» (`2e-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T100646-d072be1b, 2027-01-01T10:15:40Z) |
-| 28 | Práctica de 2.º «Problemas con ecuaciones» (`2e-problemas-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
+| 28 | Práctica de 2.º «Problemas con ecuaciones» (`2e-problemas-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T100207-08ec8931, 2027-01-01T10:20:10Z) |
 | 29 | Práctica de 2.º «Ecuaciones de segundo grado» (`2e-segundo-grado`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 30 | Práctica de 2.º «Ecuaciones con dos incógnitas» (`2e-dos-incognitas`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 31 | Práctica de 2.º «Métodos de resolución» (`2e-metodos-sistemas`) | 07, 08 | 90 min | MEDIO | — | LIBRE |
@@ -157,6 +157,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 24 · s-20270101T050633-e51907a8 · 2027-01-01T05:18:02Z · 30 min · `practicas/2e-variaciones/` (commit 0bd0c174): 4 ejercicios (índice o cantidad final, la cantidad inicial, el porcentaje de variación, dos variaciones encadenadas); npm test 4265/4265; Chrome sin hacer (ENTREGA.md)
 - 26 · s-20270101T054638-f547728b · 2027-01-01T06:00:55Z · 40 min · `practicas/2e-identidades-notables/` (commit 93e50a94): 3 ejercicios (cuadrado de suma/diferencia, suma por diferencia, al revés con casillas); npm test 4304/4304; Chrome sin hacer (ENTREGA.md)
 - 27 · s-20270101T100646-d072be1b · 2027-01-01T10:15:40Z · 14 min (relevo) · `practicas/2e-ecuaciones/` (commit 946768fa): 4 ejercicios (paréntesis, denominadores, ¿una, ninguna o infinitas?, mixtas e identidad notable); npm test 4328/4328; Chrome sin comprobar (ENTREGA.md)
+- 28 · s-20270101T100207-08ec8931 · 2027-01-01T10:20:10Z · 60 min · `practicas/2e-problemas-ecuaciones/` (commit 54cc0945): 4 ejercicios (plantea y resuelve, fracciones del total o del resto, ¿vale la solución?, el mismo problema); npm test 4348/4348; Chrome sin comprobar (ENTREGA.md)
 
 ## Incidencias de coordinación
 
