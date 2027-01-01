@@ -87,7 +87,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 44 | Práctica de 2.º «Volúmenes» (`2e-volumenes`) | 07, 11 | 90 min | MEDIO | — | LISTA (s-20270101T154420-c16d78b9, 2027-01-01T16:03:33Z) |
 | 45 | Práctica de 2.º «Volumen y capacidad» (`2e-capacidad`) | 07, 11 | 60 min | MEDIO | — | LISTA (s-20270101T160636-b7c3de45, 2027-01-01T16:23:44Z) |
 | 46 | Práctica de 2.º «Población, muestra y variables» (`2e-poblacion-y-variables`) | 07, 12 | 60 min | MEDIO | — | LISTA (s-20270101T163415-46c56653, 2027-01-01T16:44:21Z) |
-| 47 | Práctica de 2.º «Tablas de frecuencias» (`2e-frecuencias`) | 07, 12 | 60 min | MEDIO | — | LIBRE |
+| 47 | Práctica de 2.º «Tablas de frecuencias» (`2e-frecuencias`) | 07, 12 | 60 min | MEDIO | — | LISTA (s-20270101T165521-25ba9a5a, 2027-01-01T17:10:08Z) |
 | 48 | Práctica de 2.º «Gráficos estadísticos» (`2e-graficos`) | 07, 12 | 90 min | MEDIO | — | LIBRE |
 | 49 | Práctica de 2.º «Media, mediana y moda» (`2e-centralizacion`) | 07, 12 | 60 min | MEDIO | — | LIBRE |
 | 50 | Práctica de 2.º «Analiza los datos» (`2e-analiza-los-datos`) | 07, 12 | 60 min | MEDIO | — | LIBRE |
@@ -169,6 +169,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 44 · s-20270101T154420-c16d78b9 · 2027-01-01T16:03:39Z · ~20 min · `practicas/2e-volumenes/` y sus dos tests (commit 45387c61): 5 ejercicios de volumen (prisma, cilindro, pirámide y cono, esfera, compuesto o hueco); npm test 4729/4729; Chrome solo arranque
 
 - 46 · s-20270101T163415-46c56653 · 2027-01-01T16:44:21Z · 50 min · `practicas/2e-poblacion-y-variables/` (commit 143535a6): 3 ejercicios (población/muestra/individuo/variable, tipo de variable, recogida y sesgo); npm test 4773/4773; Chrome a 375 y 1200 px
+- 47 · s-20270101T165521-25ba9a5a · 2027-01-01T17:10:08Z · 70 min · `practicas/2e-frecuencias/` (commit f9df7d61): 4 ejercicios (recuento, acumuladas, intervalos y marca de clase, tabla con huecos), 26 errores con nombre; `npm test` 4797/4797; Chrome sin hacer (ENTREGA.md)
 
 ## Incidencias de coordinación
 
