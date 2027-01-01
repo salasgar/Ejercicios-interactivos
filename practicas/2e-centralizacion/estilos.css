@@ -1,1 +1,18 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Estilos de «Media, mediana y moda» (ficha 49); lo común está en ../_comun/estilos.css. */
+.aviso-lectura { min-height: 1.4em; margin: 0 0 .5rem; text-align: center; color: #b00020; font-size: .95rem; }
+.instruccion { text-align: center; color: #444; font-size: .95rem; }
+.problema { text-align: center; }
+.forma-respuesta { text-align: center; color: #555; font-size: .9rem; margin: .2rem 0; }
+.datos-lista { text-align: center; font-size: 1.05rem; overflow-wrap: anywhere; margin: .4rem 0; }
+.pasos-ayuda { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.pasos-ayuda li { margin-bottom: .3rem; overflow-wrap: anywhere; }
+.respuesta-casillas { display: flex; align-items: center; justify-content: center; gap: .4rem; flex-wrap: wrap; margin: .4rem 0 .6rem; font-size: 1.2rem; }
+.campo-casilla { width: 7rem; min-height: 44px; font-size: 1.15rem; padding: .2rem .3rem; text-align: center; border: 2px solid var(--primario, #1d4ed8); border-radius: .5rem; }
+.respuesta-casillas .unidad { white-space: nowrap; }
+.tabla-frec { border-collapse: collapse; margin: .5rem auto; max-width: 100%; font-size: 1rem; }
+.tabla-frec th, .tabla-frec td { border: 1px solid #999; padding: .25rem .6rem; text-align: center; }
+.tabla-frec thead th { background: #eef2ff; }
+.tabla-frec tbody th { font-weight: 600; background: #f7f7f7; }
+.tabla-frec tr.pie th, .tabla-frec tr.pie td { font-weight: 600; background: #f7f7f7; }
+.tabla-frec td.hueco { background: #fff3c4; font-weight: 700; }
+.leyenda-tabla { text-align: center; color: #555; font-size: .85rem; margin: .2rem 0; }
