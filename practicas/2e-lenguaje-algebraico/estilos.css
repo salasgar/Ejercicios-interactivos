@@ -1,1 +1,10 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Lenguaje algebraico: solo lo que no está ya en ../_comun/estilos.css. */
+
+.respuesta-expr { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .4rem 0 .4rem; flex-wrap: wrap; }
+.respuesta-expr .unidad { font-weight: 700; color: var(--primario-oscuro); }
+.respuesta-expr input.campo-expr { margin: 0; min-height: 44px; width: min(16rem, 100%); font-size: 1.2rem; }
+.aviso-expr { min-height: 1.3em; margin: 0 0 .6rem; text-align: center; color: var(--error, #b3261e); font-size: .95rem; }
+.pasos-ayuda { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.pasos-ayuda li { margin-bottom: .3rem; overflow-wrap: anywhere; }
+.elecciones--frases { grid-template-columns: 1fr; }
+.elecciones--frases .eleccion { text-align: left; min-height: 44px; }
