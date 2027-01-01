@@ -85,7 +85,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 42 | Práctica de 2.º «Poliedros y cuerpos» (`2e-poliedros`) | 07, 11 | 60 min | MEDIO | — | LISTA (s-20270101T150416-73d77352, 2027-01-01T15:28:11Z) |
 | 43 | Práctica de 2.º «Áreas de cuerpos» (`2e-areas-cuerpos`) | 07, 11 | 90 min | MEDIO | — | LISTA (s-20270101T153456-852a9539, 2027-01-01T15:56:39Z) |
 | 44 | Práctica de 2.º «Volúmenes» (`2e-volumenes`) | 07, 11 | 90 min | MEDIO | — | LISTA (s-20270101T154420-c16d78b9, 2027-01-01T16:03:33Z) |
-| 45 | Práctica de 2.º «Volumen y capacidad» (`2e-capacidad`) | 07, 11 | 60 min | MEDIO | — | LIBRE |
+| 45 | Práctica de 2.º «Volumen y capacidad» (`2e-capacidad`) | 07, 11 | 60 min | MEDIO | — | LISTA (s-20270101T160636-b7c3de45, 2027-01-01T16:23:44Z) |
 | 46 | Práctica de 2.º «Población, muestra y variables» (`2e-poblacion-y-variables`) | 07, 12 | 60 min | MEDIO | — | LIBRE |
 | 47 | Práctica de 2.º «Tablas de frecuencias» (`2e-frecuencias`) | 07, 12 | 60 min | MEDIO | — | LIBRE |
 | 48 | Práctica de 2.º «Gráficos estadísticos» (`2e-graficos`) | 07, 12 | 90 min | MEDIO | — | LIBRE |
