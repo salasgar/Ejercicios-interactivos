@@ -1,1 +1,27 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Crecimiento, máximos y mínimos: solo lo que no está ya en ../_comun/estilos.css. */
+.respuesta-algebra { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .4rem 0 .6rem; }
+.campo-algebra { width: min(100%, 12rem); min-height: 44px; font-size: 1.25rem; padding: .3rem .6rem; text-align: center; border: 2px solid var(--primario, #1d4ed8); border-radius: .5rem; }
+.aviso-lectura { min-height: 1.4em; margin: 0 0 .5rem; text-align: center; color: #b00020; font-size: .95rem; }
+.instruccion { text-align: center; color: #444; font-size: .95rem; }
+.ecuacion { text-align: center; font-size: 1.4rem; margin: .4rem 0 .8rem; overflow-wrap: anywhere; }
+.tabla-valores { margin: .4rem auto .8rem; border-collapse: collapse; font-size: 1.2rem; }
+.tabla-valores th, .tabla-valores td { border: 1px solid #94a3b8; min-width: 2.6rem; padding: .3rem .5rem; text-align: center; }
+.figura-plano { margin: .4rem auto .8rem; max-width: 420px; touch-action: none; }
+.figura-plano svg { width: 100%; height: auto; }
+.pasos-ayuda { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.pasos-ayuda li { margin-bottom: .3rem; overflow-wrap: anywhere; }
+.elecciones--tipos { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+.elecciones--tipos .eleccion { min-height: 44px; font-size: 1.05rem; }
+@media (max-width: 420px) { .ecuacion { font-size: 1.2rem; } }
+.respuesta-casillas { display: flex; align-items: center; justify-content: center; gap: .4rem; flex-wrap: wrap; margin: .4rem 0 .6rem; font-size: 1.2rem; }
+.campo-casilla { width: 5.5rem; min-height: 44px; font-size: 1.15rem; padding: .2rem .3rem; text-align: center; border: 2px solid var(--primario, #1d4ed8); border-radius: .5rem; }
+.elecciones--graficas { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+.elecciones--graficas .eleccion { display: flex; align-items: center; gap: .5rem; padding: .3rem; min-height: 44px; }
+.letra-opcion { font-weight: 700; font-size: 1.2rem; min-width: 1.6rem; }
+.figura-opcion { flex: 1; max-width: 360px; pointer-events: none; }
+.figura-opcion svg { width: 100%; height: auto; }
+.elecciones--frases { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+.elecciones--frases .eleccion { text-align: left; min-height: 44px; font-size: 1rem; }
+.elecciones--tipos { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+@media (min-width: 640px) { .elecciones--graficas { grid-template-columns: 1fr 1fr; } }
+.respuesta-casillas .campo-valor { width: 6rem; }
