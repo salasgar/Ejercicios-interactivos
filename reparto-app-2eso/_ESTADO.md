@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T20:37:53Z por s-20270101T202428-8228f6fc (P2E T61, al cerrar la 61: su fila y la hora)
+Regenerado: 2027-01-01T21:44:32Z por s-20270101T212431-1d5778ac (P2E T65, al cerrar la 65: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -105,7 +105,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 62 | Práctica de 2.º «Ángulos de polígonos y triángulos» (`2e-angulos-y-triangulos`) | 07, 10 | 60 min | MEDIO | — | LISTA (s-20270101T204427-3bcda698, 2027-01-01T20:54:50Z) |
 | 63 | Práctica de 2.º «Medir y localizar» (`2e-medir-y-localizar`) | 07, 10 | 90 min | MEDIO | — | LISTA (s-20270101T205544-c9cb8ecf, 2027-01-01T21:14:06Z) |
 | 64 | Práctica de 2.º «Movimientos en el plano» (`2e-movimientos`) | 07, 09, 10 | 90 min | MEDIO | — | LISTA (s-20270101T210427-f16024cd, 2027-01-01T21:19:45Z) |
-| 65 | Práctica de 2.º «Desarrollos y vistas» (`2e-desarrollos-y-vistas`) | 07, 11 | 90 min | MEDIO | — | LIBRE |
+| 65 | Práctica de 2.º «Desarrollos y vistas» (`2e-desarrollos-y-vistas`) | 07, 11 | 90 min | MEDIO | — | LISTA (s-20270101T212431-1d5778ac, 2027-01-01T21:44:32Z) |
 | 66 | «Léelo en inglés» y «Caza el error» de 2.º, tema ENT (Enteros, potencias y raíces) | 13, 14, 15, 51, 52 | 90 min | MEDIO | — | PENDIENTE |
 | 67 | «Léelo en inglés» y «Caza el error» de 2.º, tema FRD (Fracciones y decimales) | 16, 17, 18, 19, 20, 53, 54 | 90 min | MEDIO | — | PENDIENTE |
 | 68 | «Léelo en inglés» y «Caza el error» de 2.º, tema PRO (Proporcionalidad y porcentajes) | 21, 22, 23, 24, 55, 56 | 90 min | MEDIO | — | PENDIENTE |
@@ -173,6 +173,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 61 · s-20270101T202428-8228f6fc · 2027-01-01T20:37:53Z · 13 min · `practicas/2e-parabolas/` y sus dos tests (commit b608082c): 4 ejercicios (tabla y gráfica, vértice y eje, tipo de función, lineal o cuadrática); npm test 5064/5064
 - 62 · s-20270101T204427-3bcda698 · 2027-01-01T20:54:50Z · 25 min · `practicas/2e-angulos-y-triangulos/` y sus dos tests (commit d57e8b7c): 3 ejercicios (suma de ángulos, ¿forman triángulo?, qué determina un triángulo), tiras 2-25 cm, oculta; `npm test` 5079/5079
 - 64 · s-20270101T210427-f16024cd · 2027-01-01T21:19:45Z · 17 min · `practicas/2e-movimientos/` y sus dos tests (commit f7a53374): 5 ejercicios (traslación, simetría, giro, qué movimiento, ejes y orden de giro), oculta, comprobada en Chrome (375/1200 px, es/en); `npm test` 5125/5125
+- 65 · s-20270101T212431-1d5778ac · 2027-01-01T21:44:32Z · 32 min · `practicas/2e-desarrollos-y-vistas/` y sus dos tests (commit c7d2d0df): 3 ejercicios (cuerpos de revolución, ¿cierra el desarrollo?, vistas), oculta; `npm test` 5140/5140
 
 ## Incidencias de coordinación
 
