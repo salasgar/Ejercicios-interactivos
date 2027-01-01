@@ -1,0 +1,31 @@
+2e-dos-incognitas: 13 errores con nombre: sustituir-sin-signo, sin-dividir, divide-solo-un-termino, valor-en-la-otra-letra, signo-del-coeficiente, solo-la-segunda, solo-la-primera, x-e-y-cambiadas, signo-de-y, signo-de-x, signo-de-los-dos, sin-cambiar-signo, despeja-la-otra
+2e-metodos-sistemas: 20 errores con nombre: sustitucion-sin-parentesis, sustitucion-transponer-sin-signo, sustitucion-dividir-al-reves, igualar-sumando-constantes, igualar-sumando-coeficientes, igualar-dividir-al-reves, reduccion-signo-combinar, reduccion-sustituir-signo, reduccion-sumar-constantes, reduccion-sin-multiplicar-c, igualacion-dice-sustitucion, igualacion-dice-reduccion, reduccion-dice-sustitucion, reduccion-dice-igualacion, sustitucion-dice-igualacion, sustitucion-dice-reduccion, sin-multiplicar-enteros, menos-delante-de-fraccion, parentesis-solo-primero, menos-parentesis-solo-primero
+2e-sistema-grafico: 13 errores con nombre: un-punto-fuera, puntos-fuera, x-e-y-cambiadas, signo-de-x, signo-de-y, sustituir-sin-signo, olvida-el-termino-en-x, corte-con-el-eje-y, punto-de-una-recta, otro-punto, paralelas-por-coincidentes, siempre-se-cortan, no-ve-el-corte
+2e-problemas-sistemas: 15 errores con nombre: signo-de-y, signo-de-x, coeficientes-cambiados, totales-cambiados, valores-intercambiados, solo-la-primera-condicion, solo-la-segunda-condicion, un-valor-bien, otro-metodo, solucion-cero, infinitas-soluciones, quita-el-signo, acepta-el-negativo, redondea, acepta-el-decimal
+2e-leelo-sis: 11 errores con nombre: vocabulario-confundido, metodo-confundido, signo-cambiado, valores-cambiados, otro-numero, operador-cambiado, letra-cambiada, cifras-cambiadas, teen-ty, consigna-confundida, palabra-que-no-encaja
+2e-errores-sis: 14 errores con nombre: divide-solo-un-termino, sin-cambiar-signo, sin-dividir, signo-del-coeficiente, reduccion-signo-combinar, reduccion-solo-el-total, reduccion-solo-la-letra, x-e-y-cambiadas, solo-la-primera, signo-de-x, signo-de-y, solo-la-segunda, totales-cambiados, coeficientes-cambiados
+RESUMEN (distintos / máx. de 20 000 / máx. de los 3000 primeros / repetidos seguidos sin el filtro de la base)
+2e-dos-incognitas ej. 1: 19158 · 0.02 % · 0.07 % · 0 · {"":20000} · explicación ≤ 209 car.
+2e-dos-incognitas ej. 2: 19567 · 0.02 % · 0.07 % · 0 · {"":20000} · explicación ≤ 394 car.
+2e-dos-incognitas ej. 3: 17234 · 0.03 % · 0.10 % · 0 · {"":20000} · explicación ≤ 229 car.
+2e-metodos-sistemas ej. 1: 19790 · 0.01 % · 0.07 % · 0 · {"una-despejada":20000} · explicación ≤ 282 car.
+2e-metodos-sistemas ej. 2: 14942 · 0.03 % · 0.10 % · 1 · {"dos-despejadas":20000} · explicación ≤ 278 car.
+2e-metodos-sistemas ej. 3: 19892 · 0.01 % · 0.07 % · 0 · {"opuestos":4787,"general":10386,"iguales":4827} · explicación ≤ 408 car.
+2e-metodos-sistemas ej. 4: 19349 · 0.01 % · 0.07 % · 0 · {"dos-despejadas":6674,"iguales":3340,"opuestos":3334,"una-despejada":6652} · explicación ≤ 159 car.
+2e-metodos-sistemas ej. 5: 19973 · 0.01 % · 0.07 % · 0 · {"denominadores":9990,"parentesis":10010} · explicación ≤ 673 car.
+2e-sistema-grafico ej. 1: 1916 · 0.46 % · 0.57 % · 22 · {"tabla":8925,"recta":11075} · explicación ≤ 332 car.
+2e-sistema-grafico ej. 2: 2592 · 0.10 % · 0.23 % · 10 · {"":20000} · explicación ≤ 329 car.
+2e-sistema-grafico ej. 3: 11113 · 0.47 % · 0.53 % · 14 · {"grafica":10155,"ecuaciones":9845} · explicación ≤ 243 car.
+2e-problemas-sistemas ej. 1: 11271 · 0.52 % · 0.87 % · 11 · {"numeros-suma-dif":2012,"rectangulo":1979,"edades-multiplo":1987,"granja":1961,"edades-dif":2045,"articulos":2019,"numeros-multiplo":1995,"billetes":1961,"mezc · explicación ≤ 329 car.
+2e-problemas-sistemas ej. 2: 11289 · 0.51 % · 0.63 % · 9 · {"numeros-suma-dif":1990,"edades-dif":2015,"entradas":1985,"articulos":1994,"billetes":2019,"mezcla":2025,"rectangulo":1980,"numeros-multiplo":2002,"edades-mult · explicación ≤ 521 car.
+2e-problemas-sistemas ej. 3: 14792 · 0.24 % · 0.33 % · 4 · {"sin-solucion":5323,"negativa":3100,"valida":7431,"media":4146} · explicación ≤ 553 car.
+2e-leelo-sis ej. 1: 9529 · 0.04 % · 0.13 % · 2 · {"":20000} · explicación ≤ 491 car.
+2e-leelo-sis ej. 2: 10367 · 0.06 % · 0.13 % · 1 · {"solucion":6656,"ecuacion":6550,"recta":6794} · explicación ≤ 291 car.
+2e-leelo-sis ej. 3: 20000 · 0.01 % · 0.03 % · 0 · {"":20000} · explicación ≤ 427 car.
+2e-leelo-sis ej. 4: 4703 · 6.49 % · 6.80 % · 589 · {"":20000} · explicación ≤ 218 car.
+2e-errores-sis ej. 1: 1728 · 0.12 % · 0.23 % · 11 · {"":20000} · explicación ≤ 178 car.
+2e-errores-sis ej. 2: 19132 · 0.01 % · 0.07 % · 0 · {"":20000} · explicación ≤ 234 car.
+2e-errores-sis ej. 3: 19879 · 0.01 % · 0.03 % · 0 · {"":20000} · explicación ≤ 222 car.
+2e-errores-sis ej. 4: 11283 · 0.50 % · 0.63 % · 9 · {"edades-dif":2024,"articulos":1986,"billetes":2051,"numeros-multiplo":1980,"numeros-suma-dif":2000,"entradas":2006,"mezcla":1978,"edades-multiplo":1941,"rectan · explicación ≤ 329 car.
+
+FALLOS (0 clases)
