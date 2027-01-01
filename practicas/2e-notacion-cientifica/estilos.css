@@ -1,1 +1,15 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Notación científica: la forma «mantisa · 10^exponente», la pantalla de la calculadora y las tarjetas. Lo común, en ../_comun/estilos.css. */
+.forma-cientifica { display: flex; justify-content: center; align-items: flex-start; gap: .4rem; flex-wrap: wrap; margin: 0 auto .9rem; font-size: 1.3rem; }
+.forma-cientifica .campo-numero, .forma-cientifica .campo-entero { margin: 0; }
+.forma-cientifica .campo-entero { margin-bottom: 0 !important; align-self: flex-start; }
+.forma-cientifica .fc-por { min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; }
+input.campo-numero--decimal { display: block; margin: .4rem auto 1rem; --cifras: 13; }
+.forma-cientifica input.campo-numero--decimal { margin: 0; --cifras: 6; }
+.pantalla { margin: .4rem auto 1rem; width: fit-content; max-width: 100%; padding: .6rem 1.2rem; border-radius: 8px; background: #d9e4c8; color: #1b2a12; border: 3px solid #6b7d56; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.8rem; font-weight: 700; letter-spacing: .08em; text-align: right; }
+.cartas { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin-bottom: .9rem; }
+.carta { position: relative; min-height: 64px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.carta__num { position: absolute; top: .3rem; left: .5rem; font-size: .85rem; font-weight: 700; color: var(--primario-oscuro, #1e3a8a); }
+.carta:disabled { opacity: 1; }
+.cartas-acciones { display: flex; gap: .7rem; flex-wrap: wrap; }
+.cartas-acciones .secundario { margin: 0; min-height: 44px; }
+.cartas-acciones .comprobar { width: auto; flex: 1; min-width: 8rem; }
