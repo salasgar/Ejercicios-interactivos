@@ -71,7 +71,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 28 | Práctica de 2.º «Problemas con ecuaciones» (`2e-problemas-ecuaciones`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T100207-08ec8931, 2027-01-01T10:20:10Z) |
 | 29 | Práctica de 2.º «Ecuaciones de segundo grado» (`2e-segundo-grado`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 30 | Práctica de 2.º «Ecuaciones con dos incógnitas» (`2e-dos-incognitas`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T104345-06a94879, 2027-01-01T10:57:22Z) |
-| 31 | Práctica de 2.º «Métodos de resolución» (`2e-metodos-sistemas`) | 07, 08 | 90 min | MEDIO | — | LIBRE |
+| 31 | Práctica de 2.º «Métodos de resolución» (`2e-metodos-sistemas`) | 07, 08 | 90 min | MEDIO | — | LISTA (s-20270101T105554-a4edf11c, 2027-01-01T11:28:50Z) |
 | 32 | Práctica de 2.º «Sistemas gráficos» (`2e-sistema-grafico`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
 | 33 | Práctica de 2.º «Problemas con sistemas» (`2e-problemas-sistemas`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
 | 34 | Práctica de 2.º «Coordenadas y funciones» (`2e-coordenadas`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
