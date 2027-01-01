@@ -100,7 +100,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 57 | Práctica de 2.º «Valor numérico y monomios» (`2e-monomios`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T192428-4a01709a, 2027-01-01T19:38:09Z) |
 | 58 | Práctica de 2.º «Polinomios» (`2e-polinomios`) | 07, 08 | 90 min | MEDIO | — | LISTA (s-20270101T193422-66456483, 2027-01-01T19:47:29Z) |
 | 59 | Práctica de 2.º «Más segundo grado» (`2e-segundo-grado-problemas`) | 07, 08 | 60 min | MEDIO | — | LISTA (s-20270101T195428-377897d5, 2027-01-01T20:08:32Z) |
-| 60 | Práctica de 2.º «Patrones y algoritmos» (`2e-algoritmos-y-patrones`) | 07, 08 | 90 min | MEDIO | — | LIBRE |
+| 60 | Práctica de 2.º «Patrones y algoritmos» (`2e-algoritmos-y-patrones`) | 07, 08 | 90 min | MEDIO | — | LISTA (s-20270101T201925-ab1ab18b, 2027-01-01T20:33:46Z) |
 | 61 | Práctica de 2.º «Parábolas» (`2e-parabolas`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
 | 62 | Práctica de 2.º «Ángulos de polígonos y triángulos» (`2e-angulos-y-triangulos`) | 07, 10 | 60 min | MEDIO | — | LIBRE |
 | 63 | Práctica de 2.º «Medir y localizar» (`2e-medir-y-localizar`) | 07, 10 | 90 min | MEDIO | — | LIBRE |
