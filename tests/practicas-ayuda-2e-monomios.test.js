@@ -1,0 +1,40 @@
+// «No lo sé» de «Valor numérico y monomios» (ficha 57): la explicación de cada ítem acaba con la solución que el ejercicio da
+// por buena, calculada con `logica.js`, no copiada de la explicación.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { crearRng } from '../practicas/_comun/rng.js';
+import { aTexto as fTexto } from '../practicas/_comun/fracciones.js';
+import * as L from '../practicas/2e-monomios/logica.js';
+import { explica1, explica2, explica3, explica4, TX } from '../practicas/2e-monomios/textos.js';
+
+const ctx = idioma => ({ idioma, tt: o => o[idioma], esc: x => x });
+const generarN = (fn, semilla, n) => { const rng = crearRng(semilla); return Array.from({ length: n }, () => fn(rng)); };
+const acaba = (html, texto) => html.includes(`<p>${/The answer is/.test(html) ? 'The answer is' : 'La respuesta es'} <span class="cuenta">${texto}</span>.</p>`);
+
+for (const idioma of ['es', 'en']) {
+  test(`ej. 1, ${idioma}: la explicación acaba con el valor`, () => {
+    for (const it of generarN(L.generarEj1, 101, 1000)) {
+      const html = explica1(it, ctx(idioma));
+      assert.ok(acaba(html, fTexto(L.respuesta1(it))), html);
+    }
+  });
+  test(`ej. 2, ${idioma}: la explicación acaba con la respuesta de cada tipo`, () => {
+    for (const it of generarN(L.generarEj2, 102, 1000)) {
+      const html = explica2(it, ctx(idioma));
+      const r = L.respuesta2(it);
+      const texto = it.kind === 'semejante' ? L.txt(it.opciones[it.buena].m) : (r.aTexto ? r.aTexto() : fTexto(r));
+      assert.ok(acaba(html, texto), html);
+    }
+  });
+  test(`ej. 3, ${idioma}: la explicación acaba con el resultado`, () => {
+    for (const it of generarN(L.generarEj3, 103, 1000)) assert.ok(acaba(explica3(it, ctx(idioma)), L.respuesta3(it).aTexto()));
+  });
+  test(`ej. 4, ${idioma}: la explicación acaba con el resultado`, () => {
+    for (const it of generarN(L.generarEj4, 104, 1000)) assert.ok(acaba(explica4(it, ctx(idioma)), L.respuesta4(it).aTexto()));
+  });
+}
+
+test('el «No lo sé» está en los dos idiomas', () => {
+  assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
+});
