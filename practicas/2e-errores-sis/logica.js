@@ -168,9 +168,10 @@ export const textoPar = (o, idioma) => `x = ${num(o.x)}, y = ${num(o.y)}`;
 
 // --- Ej. 4: plantea el sistema (el de `2e-problemas-sistemas`) ---------------------------------------------------------------
 
-export const generar4 = rng => generarProblema(rng);
-CLAVES[4] = claveProblema;
-export const clave4 = it => `4|${claveProblema(it)}`;
+// Tarea 79: también consulta la reserva de esta práctica (regla 10), con la misma clave que enseña `clave4`.
+CLAVES[4] = it => `4|${claveProblema(it)}`;
+export const generar4 = sinReservados(4, rng => generarProblema(rng));
+export const clave4 = CLAVES[4];
 
 // --- Comunes --------------------------------------------------------------------------------------------------------------------
 

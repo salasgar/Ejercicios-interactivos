@@ -172,3 +172,13 @@ test('casos reservados: existen desde el principio y no salen', () => {
     for (const i of generarN(L.generar3, 3, 300)) assert.notEqual(L.clave3(i), c);
   } finally { CASOS_HOJA.length = 0; }
 });
+
+test('ej. 4 (tarea 79): también consulta la reserva de esta práctica', () => {
+  const it = L.generar4(crearRng(7944));
+  CASOS_HOJA.push({ ejercicio: 4, clave: L.clave4(it) });
+  try {
+    assert.equal(L.esReservado(4, it), true);
+    const rng = crearRng(7944);
+    for (let i = 0; i < 300; i++) assert.notEqual(L.clave4(L.generar4(rng)), CASOS_HOJA[0].clave);
+  } finally { CASOS_HOJA.length = 0; }
+});
