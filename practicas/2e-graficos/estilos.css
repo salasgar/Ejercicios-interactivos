@@ -1,1 +1,2 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+.figura-estadistica { max-width: 520px; margin: .5rem auto; }
+.figura-estadistica svg { display: block; width: 100%; height: auto; }
