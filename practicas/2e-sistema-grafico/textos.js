@@ -94,9 +94,11 @@ function explica1Tabla(it, { tt, idioma }) {
   const k = a * x;
   const sustituida = suma(producto(a, x), term(b, 'y'));
   const resto = c - k;
+  const calculada = suma(numeroTexto(k), term(b, 'y'));
   const pasos = [
     `${tt(P(`Sustituye x por ${numeroTexto(x)}`, `Replace x with ${numeroTexto(x)}`))}: ${cuenta(`${sustituida} = ${numeroTexto(c)}`)}`,
-    `${tt(P('Haz la multiplicación', 'Do the multiplication'))}: ${cuenta(`${suma(numeroTexto(k), term(b, 'y'))} = ${numeroTexto(c)}`)}`,
+    // Tarea 79: con «3 + y = −2» no hay nada que multiplicar; no se repite la línea.
+    ...(calculada === sustituida ? [] : [`${tt(P('Haz la multiplicación', 'Do the multiplication'))}: ${cuenta(`${calculada} = ${numeroTexto(c)}`)}`]),
     `${tt(P('Pasa el número al otro miembro (cambia de signo)', 'Move the number to the other side (it changes sign)'))}: ${cuenta(`${term(b, 'y')} = ${numeroTexto(c)} ${k < 0 ? '+' : '−'} ${Math.abs(k)} = ${numeroTexto(resto)}`)}`,
   ];
   if (b !== 1) pasos.push(`${tt(P(`Divide entre ${numeroTexto(b)}`, `Divide by ${numeroTexto(b)}`))}: ${cuenta(`y = ${numeroTexto(resto)} ${dos(idioma)} ${par(b)} = ${numeroTexto(solucion)}`)}`);
@@ -107,7 +109,7 @@ export const explica1 = (it, ctx) => (it.variante === 'recta' ? explica1Recta(it
 /** Ej. 2: el punto de corte está en las dos rectas; se comprueba sustituyendo. */
 export function explica2(it, { tt, idioma }) {
   const [x0, y0] = it.corte;
-  const comprueba = (m, n) => `${suma(producto(m, x0), numeroTexto(n))} = ${numeroTexto(m * x0 + n)}`;
+  const comprueba = (m, n) => `${n === 0 ? producto(m, x0) : suma(producto(m, x0), numeroTexto(n))} = ${numeroTexto(m * x0 + n)}`;
   return `${lista([
     tt(P('La solución del sistema es el punto donde se cruzan las dos rectas: está en las dos a la vez.', 'The solution of the system is the point where the two lines cross: it is on both at once.')),
     `${tt(P('Mira en el dibujo dónde se cruzan la recta negra y la naranja y lee las coordenadas: primero la x y luego la y.', 'Look at the drawing to see where the black and the orange line cross and read its coordinates: first x, then y.'))}`,
@@ -118,7 +120,8 @@ export function explica2(it, { tt, idioma }) {
 
 /** Ej. 3: por la gráfica (secantes, paralelas, coincidentes) o por el resultado de restar. */
 export function explica3(it, { tt }) {
-  const fin = `<p>${tt(P('El sistema tiene', 'The system has'))} ${cuenta(tt(TIPOS[it.tipo].frase))}.</p>`;
+  // Tarea 79: «El sistema no tiene ninguna solución» (no «tiene ninguna»).
+  const fin = `<p>${tt(it.tipo === 'ninguna' ? P('El sistema no tiene', 'The system has') : P('El sistema tiene', 'The system has'))} ${cuenta(tt(TIPOS[it.tipo].frase))}.</p>`;
   if (it.variante === 'grafica') {
     const [r1, r2] = rectasTexto(it);
     const caso = {
@@ -126,7 +129,7 @@ export function explica3(it, { tt }) {
       ninguna: P('Las dos rectas son paralelas: nunca se cortan, así que no hay ningún punto que cumpla las dos ecuaciones.', 'The two lines are parallel: they never cross, so no point satisfies both equations.'),
       infinitas: P('Las dos rectas son la misma: todos sus puntos cumplen las dos ecuaciones.', 'The two lines are the same line: all of their points satisfy both equations.'),
     }[it.tipo];
-    const detalle = it.tipo === 'una' ? '' : `<li>${tt(P('Lo confirman las ecuaciones', 'The equations confirm it'))}: ${cuenta(r1)} ${tt(P('y', 'and'))} ${cuenta(r2)}</li>`;
+    const detalle = it.tipo === 'una' ? '' : `<li>${tt(P('Lo confirman las ecuaciones', 'The equations confirm it'))}: ${cuenta(r1)} ${tt(P('e', 'and'))} ${cuenta(r2)}</li>`;
     return `<ol class="pasos-ayuda"><li>${tt(P('Mira cómo están las dos rectas en el dibujo.', 'Look at how the two lines are placed in the drawing.'))}</li><li>${tt(caso)}</li>${detalle}</ol>${fin}`;
   }
   const { y } = it.resto;

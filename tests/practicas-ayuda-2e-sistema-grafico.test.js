@@ -48,3 +48,19 @@ for (const idioma of ['es', 'en']) {
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+test('tarea 79: «no tiene ninguna solución», «y = 1 e y = 3», sin «+ 0» ni la misma línea dos veces', () => {
+  const rng = crearRng(7932);
+  let ninguna = 0, repetida = 0;
+  for (let i = 0; i < 3000; i++) {
+    const it3 = L.generar3(rng), it2 = L.generar2(rng), it1 = L.generar1(rng);
+    const t3 = explica3(it3, ctx('es')).replace(/<[^>]+>/g, '');
+    assert.ok(!/(?<!no )tiene ninguna/.test(t3) && !/ y y = /.test(t3), t3);
+    if (it3.tipo === 'ninguna') { ninguna++; assert.match(t3, /no tiene ninguna solución/); }
+    for (const idioma of ['es', 'en']) assert.ok(!/\+ 0 =/.test(explica2(it2, ctx(idioma)).replace(/<[^>]+>/g, '')), explica2(it2, ctx(idioma)));
+    const lineas = [...explica1(it1, ctx('es')).matchAll(/<li>[^<]*<span class="cuenta">([^<]*)<\/span>/g)].map(m => m[1]);
+    if (it1.variante === 'tabla' && lineas[0] === lineas[1]) repetida++;
+  }
+  assert.ok(ninguna > 300);
+  assert.equal(repetida, 0);
+});
