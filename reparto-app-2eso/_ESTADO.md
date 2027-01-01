@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-01T13:25:56Z por s-20270101T130426-a2320abd (P2E T39, al cerrar la 39: su fila, la hora y el registro)
+Regenerado: 2027-01-01T13:50:51Z por s-20270101T132738-06f51fd6 (P2E T37, al cerrar la 37: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -77,7 +77,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 34 | Práctica de 2.º «Coordenadas y funciones» (`2e-coordenadas`) | 07, 08, 09 | 60 min | MEDIO | — | LISTA (s-20270101T120451-8916f6d5, 2027-01-01T12:21:43Z) |
 | 35 | Práctica de 2.º «Lee la gráfica» (`2e-lee-la-grafica`) | 07, 09 | 60 min | MEDIO | — | LISTA (s-20270101T121554-ea15bf89, 2027-01-01T12:45:45Z) |
 | 36 | Práctica de 2.º «Crecimiento, máximos y mínimos» (`2e-crecimiento`) | 07, 09 | 60 min | MEDIO | — | LISTA (s-20270101T125527-3d901551, 2027-01-01T13:14:35Z) |
-| 37 | Práctica de 2.º «Función lineal y afín» (`2e-funcion-lineal`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
+| 37 | Práctica de 2.º «Función lineal y afín» (`2e-funcion-lineal`) | 07, 08, 09 | 60 min | MEDIO | — | LISTA (s-20270101T132738-06f51fd6, 2027-01-01T13:50:51Z) |
 | 38 | Práctica de 2.º «Rectas y modelos» (`2e-rectas-y-modelos`) | 07, 08, 09 | 60 min | MEDIO | — | LIBRE |
 | 39 | Práctica de 2.º «Teorema de Pitágoras» (`2e-pitagoras`) | 07, 10 | 90 min | MEDIO | — | LISTA (s-20270101T130426-a2320abd, 2027-01-01T13:25:56Z) |
 | 40 | Práctica de 2.º «Áreas y perímetros» (`2e-areas`) | 07, 10 | 90 min | MEDIO | — | LIBRE |
