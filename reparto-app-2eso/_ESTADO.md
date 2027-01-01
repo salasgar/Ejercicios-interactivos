@@ -94,7 +94,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 51 | Práctica de 2.º «Exponente cero y negativo» (`2e-exponente-negativo`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T175532-cc875f2b, 2027-01-01T18:03:52Z) |
 | 52 | Práctica de 2.º «Notación científica» (`2e-notacion-cientifica`) | 07 | 90 min | MEDIO | — | LISTA (s-20270101T180834-4a926270, 2027-01-01T18:22:30Z) |
 | 53 | Práctica de 2.º «Decimales periódicos» (`2e-decimales-periodicos`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T181417-47436ded, 2027-01-01T18:25:09Z) |
-| 54 | Práctica de 2.º «Redondeo y error» (`2e-aproximacion`) | 07 | 60 min | MEDIO | — | LIBRE |
+| 54 | Práctica de 2.º «Redondeo y error» (`2e-aproximacion`) | 07 | 60 min | MEDIO | — | LISTA (s-20270101T182639-c79b0388, 2027-01-01T18:37:33Z) |
 | 55 | Práctica de 2.º «Repartos, escalas y velocidad» (`2e-repartos-y-escalas`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 56 | Práctica de 2.º «Compras, divisas y facturas» (`2e-compras-y-facturas`) | 07 | 60 min | MEDIO | — | LIBRE |
 | 57 | Práctica de 2.º «Valor numérico y monomios» (`2e-monomios`) | 07, 08 | 60 min | MEDIO | — | LIBRE |
