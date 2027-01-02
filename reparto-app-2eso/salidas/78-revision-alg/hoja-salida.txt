@@ -1,0 +1,26 @@
+(2e-lenguaje-algebraico: p. ej. «Escribeconletrasynúmeros:4máslatercerapartedex.»)
+2e-lenguaje-algebraico ej. 1: 2 casos de la hoja en 30000 ítems
+   hoja 1f: twice a number, plus seven → mas-mult|x||7|2|| (18)
+   hoja 1h: twice the sum of a number and five → mult-suma|x||5|2|| (20)
+2e-lenguaje-algebraico ej. 2: 2 casos de la hoja en 30000 ítems
+   hoja 2a: 3 years ago → edad-hace|x|3|||| (115)
+   hoja 2a: in 6 years’ time → edad-dentro|x|6|||| (43)
+(2e-ecuaciones: p. ej. «Resuelvelaecuación.4x-5(x-6)=28Escribeelvalordex:unnúmeroenteroounafracción(porejemplo-3o5»)
+2e-ecuaciones ej. 1: 0 casos de la hoja en 30000 ítems
+2e-ecuaciones ej. 2: 0 casos de la hoja en 30000 ítems
+2e-ecuaciones ej. 3: 0 casos de la hoja en 30000 ítems
+2e-ecuaciones ej. 4: 0 casos de la hoja en 30000 ítems
+(2e-problemas-ecuaciones: p. ej. «Unpatiorectangulartieneunperímetrode92m.Ellargomide6mmásqueelancho.¿Cuántomideelancho?Seax»)
+2e-problemas-ecuaciones ej. 1: 2 casos de la hoja en 30000 ítems
+   hoja 10a: three consecutive numbers, 99 → consecutivos|32|numero (19)
+   hoja 10a: three consecutive numbers, 99 → consecutivos|32|ecuacion (18)
+(2e-monomios: p. ej. «Calculaelvalorde-6a+4bcuandoa=1,b=-3.Escribeunnúmero:entero,decimalofracción(como3/4).»)
+2e-monomios ej. 1: 0 casos de la hoja en 30000 ítems
+2e-monomios ej. 3: 0 casos de la hoja en 30000 ítems
+(2e-polinomios: p. ej. «¿Cuáleselgradodelpolinomio6+5x³-3x+3x²?Escribeunnúmeroentero.»)
+2e-polinomios ej. 1: 0 casos de la hoja en 30000 ítems
+2e-polinomios ej. 2: 0 casos de la hoja en 30000 ítems
+2e-polinomios ej. 3: 0 casos de la hoja en 30000 ítems
+(2e-errores-alg: p. ej. «Resuelvelaecuación.-2(x+2)-2=-5(x-1)-9Unadelascuatrorespuestasescorrecta.¿Cuál?»)
+2e-errores-alg ej. 2: 0 casos de la hoja en 30000 ítems
+2e-errores-alg ej. 3: 0 casos de la hoja en 30000 ítems
