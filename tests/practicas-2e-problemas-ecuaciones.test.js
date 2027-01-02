@@ -241,8 +241,8 @@ test('los enunciados del ej. 1 no dan la solución ni la ecuación', () => {
   }
 });
 
-test('nada reservado para el papel todavía, y lo reservado no se genera', () => {
-  assert.equal(CASOS_HOJA.length, 0);
+test('reservado para el papel: los dos casos de la hoja «Before we start» (tarea 78), y lo reservado no se genera', () => {
+  assert.equal(CASOS_HOJA.length, 2);
   assert.equal(HUELLAS_EXAMEN.size, 0);
   const it = generarN(L.generar1, 40, 1)[0];
   assert.equal(L.esReservado(1, it), false);
