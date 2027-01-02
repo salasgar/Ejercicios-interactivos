@@ -1,0 +1,28 @@
+// Tarea 77 del reparto P2E (revisión del tema PRO): lo que arregló la revisión en «Compras, divisas y facturas».
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { crearRng } from '../practicas/_comun/rng.js';
+import * as L from '../practicas/2e-compras-y-facturas/logica.js';
+import * as X from '../practicas/2e-compras-y-facturas/textos.js';
+
+const plano = h => h.replace(/<[^>]+>/g, ' ').replace(/[  ]/g, ' ').replace(/\s+/g, ' ').trim();
+const ctx = idioma => ({ idioma, tt: o => o[idioma], esc: x => x });
+const muchos = (f, semilla, n = 3000) => { const rng = crearRng(semilla); return Array.from({ length: n }, () => f(rng)); };
+
+test('2e-compras-y-facturas, «No lo sé» en inglés: el euro delante del número («€1 = $1.17», «€49.92»)', () => {
+  for (const [gen, exp, s] of [[L.generarEj1, X.explica1, 7781], [L.generarEj2, X.explica2, 7782], [L.generarEj4, X.explica4, 7784]]) {
+    for (const it of muchos(gen, s)) {
+      const en = plano(exp(it, ctx('en')));
+      assert.doesNotMatch(en, /\d ?€/, en);
+      const es = plano(exp(it, ctx('es')));
+      assert.doesNotMatch(es, /€\d/, es);
+    }
+  }
+});
+
+test('2e-compras-y-facturas ej. 2: en inglés, «A fruit and vegetable purchase» (no «shop», que no cuesta 18 €)', () => {
+  const its = muchos(L.generarEj2, 7785).filter(it => it.ctx === 'fruta');
+  assert.ok(its.length > 100);
+  for (const it of its) assert.match(plano(X.enunciado2(it, ctx('en'))), /A fruit and vegetable purchase/);
+});

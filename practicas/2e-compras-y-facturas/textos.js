@@ -61,7 +61,7 @@ const PRODUCTO_S = {
   menu: { es: 'La cuenta de un restaurante', en: 'A restaurant bill' },
   hotel: { es: 'Una noche de hotel', en: 'A night in a hotel' },
   libro: { es: 'Un libro', en: 'A book' },
-  fruta: { es: 'Una compra de fruta y verdura', en: 'A fruit and vegetable shop' },
+  fruta: { es: 'Una compra de fruta y verdura', en: 'A fruit and vegetable purchase' },
 };
 const NOMBRE_OFERTA = ['A', 'B', 'C'];
 const PRODUCTOS_EJ4 = {
@@ -306,6 +306,10 @@ export const enunciado4 = (it, { tt, idioma }) => {
 
 // --- Explicaciones ------------------------------------------------------------------------
 
+/** «49,92 €» / «€49.92»: el euro, detrás en español y delante en inglés, como en los enunciados. */
+const eur = (t, idioma) => (idioma === 'en' ? `€${t}` : `${t} €`);
+const unEuro = idioma => (idioma === 'en' ? '€1' : '1 €');
+
 const ol = pasos => `<ol class="pasos-ayuda">${pasos.map(p => `<li>${p}</li>`).join('')}</ol>`;
 const final = (tt, texto) => `<p>${tt(TX.comunes.respuesta)} ${texto}.</p>`;
 
@@ -324,11 +328,11 @@ export function explica1(it, { tt, idioma }) {
   const sim = m => extranjero(m, it.moneda, idioma);
   const pasos = it.sentido === 'aMoneda'
     ? [
-      `${tt(x.tipo)}: ${cuenta(`1 € = ${sim(dec(it.r, 2))}`)}.`,
+      `${tt(x.tipo)}: ${cuenta(`${unEuro(idioma)} = ${sim(dec(it.r, 2))}`)}.`,
       `${tt(x.multiplicamos)}: ${cuenta(`${it.e} · ${r} = ${cant(A, idioma)}`)}.`,
     ]
     : [
-      `${tt(x.tipo)}: ${cuenta(`1 € = ${sim(dec(it.r, 2))}`)}.`,
+      `${tt(x.tipo)}: ${cuenta(`${unEuro(idioma)} = ${sim(dec(it.r, 2))}`)}.`,
       `${tt(x.dividimos)}: ${cuenta(`${cant(A, idioma)} : ${r} = ${it.e}`)}.`,
       `${tt(x.comprobamos)}: ${cuenta(`${it.e} · ${r} = ${cant(A, idioma)}`)}.`,
     ];
@@ -340,8 +344,8 @@ export function explica2(it, { tt, idioma }) {
   const factor = aTexto(dec(100 + it.p, 2).normalizar(), idioma);
   const F = conIvaEj2(it);
   const pasos = [`${tt(x.factor)} (${porc(100, idioma)} + ${porc(it.p, idioma)}): ${cuenta(`1 + ${aTexto(dec(it.p, 2).normalizar(), idioma)} = ${factor}`)}.`];
-  if (it.sentido === 'con') pasos.push(`${tt(x.multiplicamos)}: ${cuenta(`${it.b} · ${factor} = ${cant(F, idioma)}`)} €.`);
-  else pasos.push(`${tt(x.dividimos)}: ${cuenta(`${cant(F, idioma)} : ${factor} = ${it.b}`)} €.`);
+  if (it.sentido === 'con') pasos.push(`${tt(x.multiplicamos)}: ${cuenta(`${it.b} · ${factor} = ${eur(cant(F, idioma), idioma)}`)}.`);
+  else pasos.push(`${tt(x.dividimos)}: ${cuenta(`${cant(F, idioma)} : ${factor} = ${eur(it.b, idioma)}`)}.`);
   return `${ol(pasos)}${final(tt, cuenta(textoRespuesta(2, it, idioma)))}`;
 }
 
@@ -370,7 +374,7 @@ export function explica4(it, { tt, idioma }) {
   const x = TX.ej4;
   const pasos = it.ofertas.map((o, i) => {
     const t = o.tipo === 'pack' || o.tipo === 'familiar' ? '' : `${tt(x.paga[o.tipo])}: ${cuenta(`${dc(o.T, idioma)}`)}. `;
-    return `${etiquetaOferta(i, idioma, tt)}. ${t}${tt(x.porUnidad)}: ${cuenta(`${cant(euros(o.T), idioma)} : ${o.n} = ${cant(precioUnidad(o), idioma)}`)} €.`;
+    return `${etiquetaOferta(i, idioma, tt)}. ${t}${tt(x.porUnidad)}: ${cuenta(`${cant(euros(o.T), idioma)} : ${o.n} = ${eur(cant(precioUnidad(o), idioma), idioma)}`)}.`;
   });
   return `${ol(pasos)}${final(tt, cuenta(textoRespuesta(4, it, idioma)))}`;
 }
