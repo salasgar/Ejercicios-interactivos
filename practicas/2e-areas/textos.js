@@ -15,7 +15,7 @@ const MENOS = '−';
 const pregunta = t => `<p class="instruccion">${t}</p>`;
 const problema = t => `<p class="problema">${t}</p>`;
 const solucion = (tt, texto) => `<p>${tt(P('Solución', 'Solution'))}: ${cuenta(texto)}</p>`;
-const PIT = idioma => (idioma === 'en' ? 'Use π = 3.14.' : 'Usa π = 3,14.');
+const PIT = idioma => (idioma === 'en' ? 'Use π ≈ 3.14.' : 'Usa π ≈ 3,14.');
 
 // --- Figuras ------------------------------------------------------------------------------------
 
@@ -47,11 +47,10 @@ export const enunciado1 = (it, idioma) => pregunta(idioma === 'en'
 const POLIGONO = { 5: P('pentágono', 'pentagon'), 6: P('hexágono', 'hexagon'), 8: P('octógono', 'octagon') };
 export const enunciado2 = (it, idioma) => {
   const nom = POLIGONO[it.n][idioma], m = x => medida(x, it.unidad, idioma);
-  const art = /^[aeiou]/.test(nom) ? 'An' : 'A';
-  if (idioma === 'en') {
+    if (idioma === 'en') {
     return it.variante === 'A'
-      ? problema(`${art} regular ${nom} has sides of ${m(it.lado)} and an apothem of ${m(it.apotema)}. Find its area.`)
-      : problema(`${art} regular ${nom} has sides of ${m(it.lado)} and a radius of ${m(it.radio)}. First find its apothem using the Pythagorean theorem, then find its area.`);
+      ? problema(`A regular ${nom} has sides of ${m(it.lado)} and an apothem of ${m(it.apotema)}. Find its area.`)
+      : problema(`A regular ${nom} has sides of ${m(it.lado)} and a radius of ${m(it.radio)}. First find its apothem using the Pythagorean theorem, then find its area.`);
   }
   return it.variante === 'A'
     ? problema(`Un ${nom} regular tiene ${m(it.lado)} de lado y ${m(it.apotema)} de apotema. Calcula su área.`)
@@ -119,11 +118,11 @@ export function explica2(it, { tt, idioma }) {
   if (it.variante === 'B') {
     const mitad = G.exacto(it.lado).dividir(G.exacto(2)).simplificar();
     pasos.push(tt(P('La apotema, el radio y medio lado forman un triángulo rectángulo: el radio es la hipotenusa.', 'The apothem, the radius and half a side make a right-angled triangle: the radius is the hypotenuse.')));
-    pasos.push(cuenta(`a² = r² ${MENOS} (l : 2)² = ${t(it.radio)}² ${MENOS} ${t(mitad)}² = ${t(G.exacto(it.radio).multiplicar(G.exacto(it.radio)).simplificar())} ${MENOS} ${t(mitad.multiplicar(mitad).simplificar())} = ${t(G.exacto(it.apotema).multiplicar(G.exacto(it.apotema)).simplificar())}`));
-    pasos.push(cuenta(`a = ${medida(it.apotema, u, idioma)}`));
+    pasos.push(cuenta(`ap² = r² ${MENOS} (l : 2)² = ${t(it.radio)}² ${MENOS} ${t(mitad)}² = ${t(G.exacto(it.radio).multiplicar(G.exacto(it.radio)).simplificar())} ${MENOS} ${t(mitad.multiplicar(mitad).simplificar())} = ${t(G.exacto(it.apotema).multiplicar(G.exacto(it.apotema)).simplificar())}`));
+    pasos.push(cuenta(`ap = √${t(G.exacto(it.apotema).multiplicar(G.exacto(it.apotema)).simplificar())} = ${medida(it.apotema, u, idioma)}`));
   }
   pasos.push(cuenta(`P = ${it.n} · ${t(it.lado)} = ${medida(per, u, idioma)}`));
-  pasos.push(cuenta(`A = P · a : 2 = ${t(per)} · ${t(it.apotema)} : 2 = ${medida(res, cuad(u), idioma)}`));
+  pasos.push(cuenta(`A = P · ap : 2 = ${t(per)} · ${t(it.apotema)} : 2 = ${medida(res, cuad(u), idioma)}`));
   return `${lista(pasos)}${solucion(tt, medida(res, cuad(u), idioma))}`;
 }
 
@@ -153,7 +152,7 @@ export const TX = {
   ejercicios: [
     { nombre: P('Triángulos y cuadriláteros', 'Triangles and quadrilaterals'), detalle: P('Perímetro y área', 'Perimeter and area') },
     { nombre: P('Polígono regular', 'Regular polygon'), detalle: P('Área con la apotema', 'Area using the apothem') },
-    { nombre: P('Círculo, arco, sector y corona', 'Circle, arc, sector and annulus'), detalle: P('Con π = 3,14', 'With π = 3.14') },
+    { nombre: P('Círculo, arco, sector y corona', 'Circle, arc, sector and annulus'), detalle: P('Con π ≈ 3,14', 'With π ≈ 3.14') },
     { nombre: P('Figura compuesta', 'Compound shape'), detalle: P('Suma o resta de piezas', 'Add or subtract pieces') },
   ],
   comunes: {
@@ -171,17 +170,17 @@ export const TX = {
   },
   ej2: {
     introduccion: P(
-      `<p>En un polígono <strong>regular</strong> todos los lados son iguales. Su área es <strong>A = P · a : 2</strong>, donde P es el perímetro (número de lados · lado) y a es la <strong>apotema</strong> (del centro al punto medio de un lado). Si te dan el radio, la apotema sale con Pitágoras: a² = r² ${MENOS} (l : 2)².</p>
+      `<p>En un polígono <strong>regular</strong> todos los lados son iguales. Su área es <strong>A = P · ap : 2</strong>, donde P es el perímetro (número de lados · lado) y ap es la <strong>apotema</strong> (del centro al punto medio de un lado). Si te dan el radio, la apotema sale con Pitágoras: ap² = r² ${MENOS} (l : 2)².</p>
         ${ejemplo('Hexágono de lado 6 cm y apotema 5,2 cm', 'P = 6 · 6 = 36 y A = 36 · 5,2 : 2 = 93,6', 'A = 93,6 cm²')}`,
-      `<p>In a <strong>regular</strong> polygon all sides are equal. Its area is <strong>A = P · a : 2</strong>, where P is the perimeter (number of sides · side) and a is the <strong>apothem</strong> (from the centre to the middle of a side). If you are given the radius, the apothem comes from Pythagoras: a² = r² ${MENOS} (l : 2)².</p>
+      `<p>In a <strong>regular</strong> polygon all sides are equal. Its area is <strong>A = P · ap : 2</strong>, where P is the perimeter (number of sides · side) and ap is the <strong>apothem</strong> (from the centre to the middle of a side). If you are given the radius, the apothem comes from Pythagoras: ap² = r² ${MENOS} (l : 2)².</p>
         ${ejemplo('Hexagon with sides of 6 cm and an apothem of 5.2 cm', 'P = 6 · 6 = 36 and A = 36 · 5.2 : 2 = 93.6', 'A = 93.6 cm²')}`,
     ),
   },
   ej3: {
     introduccion: P(
-      `<p>Con π = 3,14: <strong>longitud</strong> de la circunferencia L = 2 · π · r; <strong>área</strong> del círculo A = π · r². Un trozo de g grados es la fracción g : 360 del total: arco L = 2 · π · r · g : 360; sector A = π · r² · g : 360. La <strong>corona</strong> es A = π · (R² ${MENOS} r²). El perímetro de un sector es el arco más los dos radios. El radio es la mitad del diámetro.</p>
+      `<p>Con π ≈ 3,14: <strong>longitud</strong> de la circunferencia L = 2 · π · r; <strong>área</strong> del círculo A = π · r². Un trozo de g grados es la fracción g : 360 del total: arco L = 2 · π · r · g : 360; sector A = π · r² · g : 360. La <strong>corona</strong> es A = π · (R² ${MENOS} r²). El perímetro de un sector es el arco más los dos radios. El radio es la mitad del diámetro.</p>
         ${ejemplo('Sector de 90° y radio 4 cm', 'A = 3,14 · 4² · 90 : 360 = 3,14 · 16 : 4 = 12,56', 'A = 12,56 cm²')}`,
-      `<p>With π = 3.14: the <strong>circumference</strong> is L = 2 · π · r; the <strong>area</strong> of the circle is A = π · r². A piece of g degrees is the fraction g : 360 of the whole: arc L = 2 · π · r · g : 360; sector A = π · r² · g : 360. The <strong>annulus</strong> is A = π · (R² ${MENOS} r²). The perimeter of a sector is the arc plus the two radii. The radius is half the diameter.</p>
+      `<p>With π ≈ 3.14: the <strong>circumference</strong> is L = 2 · π · r; the <strong>area</strong> of the circle is A = π · r². A piece of g degrees is the fraction g : 360 of the whole: arc L = 2 · π · r · g : 360; sector A = π · r² · g : 360. The <strong>annulus</strong> is A = π · (R² ${MENOS} r²). The perimeter of a sector is the arc plus the two radii. The radius is half the diameter.</p>
         ${ejemplo('Sector of 90° with a radius of 4 cm', 'A = 3.14 · 4² · 90 : 360 = 3.14 · 16 : 4 = 12.56', 'A = 12.56 cm²')}`,
     ),
   },
@@ -200,7 +199,7 @@ export const TX = {
     'trapecio-sin-mitad': P('Te ha faltado dividir entre 2: A = (B + b) · h : 2.', 'You forgot to divide by 2: A = (B + b) · h : 2.'),
     'rombo-sin-mitad': P('Te ha faltado dividir entre 2: A = D · d : 2.', 'You forgot to divide by 2: A = D · d : 2.'),
     'lado-por-altura': P('Has multiplicado por el lado inclinado: en el área se usa la altura, que forma ángulo recto con la base.', 'You multiplied by the slanting side: the area uses the height, which makes a right angle with the base.'),
-    'regular-sin-mitad': P('Te ha faltado dividir entre 2: A = P · a : 2.', 'You forgot to divide by 2: A = P · a : 2.'),
+    'regular-sin-mitad': P('Te ha faltado dividir entre 2: A = P · ap : 2.', 'You forgot to divide by 2: A = P · ap : 2.'),
     'apotema-por-lado': P('Has usado el lado en lugar de la apotema: la apotema va del centro al punto medio de un lado.', 'You used the side instead of the apothem: the apothem goes from the centre to the middle of a side.'),
     'radio-por-diametro': P('Has usado el diámetro como si fuera el radio: el radio es la mitad del diámetro.', 'You used the diameter as if it were the radius: the radius is half the diameter.'),
     'longitud-por-area': P('Has calculado la longitud de la circunferencia (2 · π · r): el área es π · r².', 'You found the circumference (2 · π · r): the area is π · r².'),
@@ -217,7 +216,7 @@ export const TX = {
     'perimetro-lado-olvidado': P('No has sumado todos los lados: el perímetro es la suma de todos los lados del borde.', 'You did not add all the sides: the perimeter is the sum of every side of the edge.'),
     'perimetro-con-altura': P('La altura no es un lado del borde: no se suma al perímetro.', 'The height is not a side of the edge: it is not added to the perimeter.'),
     'lado-por-dos': P('Un cuadrado de lado l tiene área l · l, no 2 · l.', 'A square with side l has area l · l, not 2 · l.'),
-    'radio-por-apotema': P('Has usado el radio en lugar de la apotema: la apotema sale con Pitágoras, a² = r² − (l : 2)².', 'You used the radius instead of the apothem: the apothem comes from Pythagoras, a² = r² − (l : 2)².'),
+    'radio-por-apotema': P('Has usado el radio en lugar de la apotema: la apotema sale con Pitágoras, ap² = r² − (l : 2)².', 'You used the radius instead of the apothem: the apothem comes from Pythagoras, ap² = r² − (l : 2)².'),
   },
 };
 export const pistaDe = error => TX.pista[error] ?? null;
