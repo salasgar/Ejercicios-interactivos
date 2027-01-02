@@ -11,6 +11,6 @@
 .prop-frac__d { padding: .1rem .4rem 0; }
 .tabla-prop-caja { overflow-x: auto; margin: .6rem 0; }
 .tabla-prop { border-collapse: collapse; margin: 0 auto; font-size: 1rem; }
-.tabla-prop th, .tabla-prop td { border: 1px solid #94a3b8; padding: .4rem .6rem; text-align: center; min-width: 44px; min-height: 44px; }
-.tabla-prop th { text-align: left; background: #eff6ff; font-weight: 700; max-width: 7.5rem; }
+.tabla-prop th, .tabla-prop td { border: 1px solid #94a3b8; padding: .4rem .45rem; text-align: center; min-width: 44px; min-height: 44px; }
+.tabla-prop th { text-align: left; background: #eff6ff; font-weight: 700; max-width: 7.5rem; white-space: normal; } /* tarea 77: el «nowrap» de css/estilos.css metía «Kilos de naranjas» en la celda de al lado */
 .tabla-prop td.hueco { background: #fef9c3; font-weight: 700; }

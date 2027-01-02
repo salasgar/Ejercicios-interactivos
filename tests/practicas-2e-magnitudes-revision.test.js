@@ -25,3 +25,10 @@ test('2e-magnitudes ej. 3: la tabla de la fruta es de fresas (2-6 €/kg es cre�
 test('2e-magnitudes ej. 3: el enunciado de la caja de traducción no dice «Completa la tabla» cuando se pide la constante', () => {
   assert.deepEqual(TX.ej3.pregunta, { es: 'Escribe solo el número.', en: 'Write only the number.' });
 });
+
+test('2e-magnitudes ej. 3: el rótulo de la fila parte en dos líneas y no se mete en la celda de al lado (css/estilos.css pone «nowrap» a th)', async () => {
+  const fs = await import('node:fs');
+  const css = fs.readFileSync(new URL('../practicas/2e-magnitudes/estilos.css', import.meta.url), 'utf8');
+  assert.match(css, /\.tabla-prop th \{[^}]*white-space: normal;/);
+  assert.match(css, /\.tabla-prop th, \.tabla-prop td \{[^}]*padding: \.4rem \.45rem;/);
+});
