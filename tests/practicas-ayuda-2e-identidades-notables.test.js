@@ -35,3 +35,19 @@ for (const idioma of ['es', 'en']) {
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+// Tarea 78 (revisión del tema ALG): si el binomio usa la a o la b, el «No lo sé» no dice «a = 3a y b = 2b» (confunde las letras de
+// la identidad con las del ejercicio) y nunca «m² = m²».
+test('ej. 1 y 2: sin «a = …a» ni «b = …b» ni igualdades vacías', () => {
+  for (const [gen, ex, semilla] of [[L.generar1, explica1, 7811], [L.generar2, explica2, 7812]]) {
+    const rng = crearRng(semilla);
+    for (let i = 0; i < 3000; i++) {
+      const it = gen(rng);
+      for (const idioma of ['es', 'en']) {
+        const t = ex(it, { idioma, tt: o => o[idioma], esc: x => x }).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ');
+        assert.ok(!/\ba = \S*a\b|\bb = \S*b\b/.test(t), t);
+        assert.ok(!/: ([^ =:]+) = \1(?![^ ])/.test(t), t);
+      }
+    }
+  }
+});

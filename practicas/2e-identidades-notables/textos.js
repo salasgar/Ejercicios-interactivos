@@ -48,6 +48,19 @@ export function enunciado3(it, idioma) {
 
 // --- Explicaciones -------------------------------------------------------------------------------
 
+/**
+ * «Aquí a = 5y y b = 5». Si el binomio ya usa la letra a o la b, se dice con palabras («el primer término es 3a y el segundo,
+ * 2b»): «a = 3a y b = 2b» confunde la a de la identidad con la del ejercicio (tarea 78).
+ */
+function aquí(u, v, tt) {
+  if ([u.l, v.l].some(l => /[ab]/.test(l ?? ''))) {
+    return tt(P(`Aquí el primer término es ${cuenta(txt(u))} y el segundo, ${cuenta(txt(v))}`, `Here the first term is ${cuenta(txt(u))} and the second is ${cuenta(txt(v))}`));
+  }
+  return tt(P(`Aquí ${cuenta(`a = ${txt(u)}`)} y ${cuenta(`b = ${txt(v)}`)}`, `Here ${cuenta(`a = ${txt(u)}`)} and ${cuenta(`b = ${txt(v)}`)}`));
+}
+/** «(2m)² = 4m²», y solo «m²» si no hay nada que calcular (no «m² = m²»). */
+const igual = (izq, der) => (izq === der ? der : `${izq} = ${der}`);
+
 export function explica1(it, { tt, idioma }) {
   const { u } = it;
   const v = abs(it.v);
@@ -57,10 +70,10 @@ export function explica1(it, { tt, idioma }) {
     resta
       ? tt(P(`Usa la identidad ${cuenta('(a − b)² = a² − 2ab + b²')}`, `Use the identity ${cuenta('(a − b)² = a² − 2ab + b²')}`))
       : tt(P(`Usa la identidad ${cuenta('(a + b)² = a² + 2ab + b²')}`, `Use the identity ${cuenta('(a + b)² = a² + 2ab + b²')}`)),
-    tt(P(`Aquí ${cuenta(`a = ${txt(u)}`)} y ${cuenta(`b = ${txt(v)}`)}`, `Here ${cuenta(`a = ${txt(u)}`)} and ${cuenta(`b = ${txt(v)}`)}`)),
-    `${tt(P('El cuadrado del primero', 'The square of the first'))}: ${cuenta(`${cuadr(u)} = ${a2}`)}`,
+    aquí(u, v, tt),
+    `${tt(P('El cuadrado del primero', 'The square of the first'))}: ${cuenta(igual(cuadr(u), a2))}`,
     `${tt(P('El doble producto', 'Twice the product'))}: ${cuenta(`2 · ${txt(u)} · ${txt(v)} = ${ab}`)}`,
-    `${tt(P('El cuadrado del segundo', 'The square of the second'))}: ${cuenta(`${cuadr(v)} = ${b2}`)}`,
+    `${tt(P('El cuadrado del segundo', 'The square of the second'))}: ${cuenta(igual(cuadr(v), b2))}`,
     `${tt(P('Júntalo', 'Put it together'))}: ${cuenta(`${a2} ${resta ? '−' : '+'} ${ab} + ${b2}`)}`,
   ];
   const fig = figura(binomio(u, it.v), binomio(u, it.v), idioma);
@@ -71,9 +84,9 @@ export function explica2(it, { tt, idioma }) {
   const { u, v } = it;
   const pasos = [
     tt(P(`Es una suma por una diferencia: ${cuenta('(a + b)(a − b) = a² − b²')}`, `It is a sum times a difference: ${cuenta('(a + b)(a − b) = a² − b²')}`)),
-    tt(P(`Aquí ${cuenta(`a = ${txt(u)}`)} y ${cuenta(`b = ${txt(v)}`)}`, `Here ${cuenta(`a = ${txt(u)}`)} and ${cuenta(`b = ${txt(v)}`)}`)),
-    `${tt(P('El cuadrado del primero', 'The square of the first'))}: ${cuenta(`${cuadr(u)} = ${sq(u)}`)}`,
-    `${tt(P('El cuadrado del segundo', 'The square of the second'))}: ${cuenta(`${cuadr(v)} = ${sq(v)}`)}`,
+    aquí(u, v, tt),
+    `${tt(P('El cuadrado del primero', 'The square of the first'))}: ${cuenta(igual(cuadr(u), sq(u)))}`,
+    `${tt(P('El cuadrado del segundo', 'The square of the second'))}: ${cuenta(igual(cuadr(v), sq(v)))}`,
     `${tt(P('Réstalos (no hay término del medio: se cancela)', 'Subtract them (there is no middle term: it cancels)'))}: ${cuenta(`${sq(u)} − ${sq(v)}`)}`,
   ];
   const fig = figura(binomio(u, v), binomio(u, { c: -v.c, l: v.l }), idioma);
