@@ -43,7 +43,7 @@ export const TX = {
   ejercicios: [
     { nombre: { es: '(−a)ⁿ y −aⁿ', en: '(−a)ⁿ and −aⁿ' }, detalle: { es: 'Calcula la potencia y cuida el signo', en: 'Work out the power and watch the sign' } },
     { nombre: { es: 'Producto y cociente de la misma base', en: 'Multiplying and dividing powers' }, detalle: { es: 'Escribe el resultado como una sola potencia', en: 'Write the result as a single power' } },
-    { nombre: { es: 'Potencia de potencia y mismo exponente', en: 'Power of a power and same index' }, detalle: { es: 'Una sola potencia, con base y exponente', en: 'A single power, with base and exponent' } },
+    { nombre: { es: 'Potencia de potencia y mismo exponente', en: 'Power of a power and same index' }, detalle: { es: 'Una sola potencia, con base y exponente', en: 'A single power, with base and index' } },
     { nombre: { es: 'A una sola potencia', en: 'As a single power' }, detalle: { es: 'Varias propiedades, también con 4 = 2² y 8 = 2³', en: 'Several rules, also with 4 = 2² and 8 = 2³' } },
   ],
   ej1: {

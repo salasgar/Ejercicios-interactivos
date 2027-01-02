@@ -317,3 +317,14 @@ test('estilos de ENT: ningún selector roto y ninguna clase que no use nadie', a
     }
   }
 });
+
+// Tarea 75 (revisión de ENT): Léelo enseña «index» = exponente y no usa «exponent» (dos respuestas buenas); las prácticas
+// del tema decían «exponent» en cinco sitios y «index» en todos los demás. El inglés de ENT usa una sola palabra.
+test('vocabulario de ENT: «index», nunca «exponent», en el inglés de las siete prácticas', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const slug of ['2e-combinadas-enteros', '2e-potencias', '2e-raices', '2e-exponente-negativo', '2e-notacion-cientifica', '2e-leelo-ent', '2e-errores-ent']) {
+    const fuente = readFileSync(new URL(`../practicas/${slug}/textos.js`, import.meta.url), 'utf8');
+    const ingles = [...fuente.matchAll(/\ben: *(['`])((?:(?!\1)[\s\S])*)\1/g)].map(m => m[2]).join('\n');
+    assert.doesNotMatch(ingles, /\bexponents?\b/i, slug);
+  }
+});

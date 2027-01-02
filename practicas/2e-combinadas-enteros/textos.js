@@ -105,9 +105,9 @@ export const TX = {
     'signo-cambiado': { es: 'El número es el bueno, pero con el signo cambiado.', en: 'The number is right, but with the wrong sign.' },
     'raiz-mitad': { es: 'La raíz cuadrada no es la mitad: es el número que multiplicado por sí mismo da el de dentro.', en: 'The square root is not half: it is the number that times itself gives the number inside.' },
     'raiz-negativa': { es: 'La raíz cuadrada de un número positivo es positiva (aquí pedimos la positiva).', en: 'The square root of a positive number is positive (here we ask for the positive one).' },
-    'base-por-exponente': { es: 'El exponente dice cuántas veces se multiplica la base por sí misma; no se multiplica base por exponente.', en: 'The exponent says how many times the base is multiplied by itself; you do not multiply base by exponent.' },
-    'potencia-par-negativa': { es: 'Una base negativa elevada a un exponente par da un resultado positivo.', en: 'A negative base raised to an even exponent gives a positive result.' },
-    'potencia-impar-positiva': { es: 'Una base negativa elevada a un exponente impar da un resultado negativo.', en: 'A negative base raised to an odd exponent gives a negative result.' },
+    'base-por-exponente': { es: 'El exponente dice cuántas veces se multiplica la base por sí misma; no se multiplica base por exponente.', en: 'The index says how many times the base is multiplied by itself; you do not multiply the base by the index.' },
+    'potencia-par-negativa': { es: 'Una base negativa elevada a un exponente par da un resultado positivo.', en: 'A negative base raised to an even index gives a positive result.' },
+    'potencia-impar-positiva': { es: 'Una base negativa elevada a un exponente impar da un resultado negativo.', en: 'A negative base raised to an odd index gives a negative result.' },
     'menos-en-la-base': { es: 'El menos de delante no está en la base: solo se eleva el número, y el menos se queda fuera.', en: 'The minus in front is not in the base: only the number is raised to the power, and the minus stays outside.' },
     'potencia-positiva-negativa': { es: 'Una base positiva da siempre un resultado positivo.', en: 'A positive base always gives a positive result.' },
     'suma-todo': { es: 'Has sumado todos los cambios, y algunos restan.', en: 'You added all the changes, but some of them subtract.' },
@@ -245,7 +245,7 @@ export function explicaMental(item, { tt }) {
     })}</p>`;
   } else if (item.forma === 'pot') {
     cuerpo = `<p>${item.conParen
-      ? tt({ es: `El menos está en la base: (−10)${'²³'[item.e - 2]} = ${Array.from({ length: item.e }, () => '(−10)').join(' · ')}. ${item.e % 2 === 0 ? 'Exponente par: positivo.' : 'Exponente impar: negativo.'}`, en: `The minus is in the base: (−10)${'²³'[item.e - 2]} = ${Array.from({ length: item.e }, () => '(−10)').join(' · ')}. ${item.e % 2 === 0 ? 'Even exponent: positive.' : 'Odd exponent: negative.'}` })
+      ? tt({ es: `El menos está en la base: (−10)${'²³'[item.e - 2]} = ${Array.from({ length: item.e }, () => '(−10)').join(' · ')}. ${item.e % 2 === 0 ? 'Exponente par: positivo.' : 'Exponente impar: negativo.'}`, en: `The minus is in the base: (−10)${'²³'[item.e - 2]} = ${Array.from({ length: item.e }, () => '(−10)').join(' · ')}. ${item.e % 2 === 0 ? 'Even index: positive.' : 'Odd index: negative.'}` })
       : tt({ es: `Solo se eleva el 10; el menos se queda fuera: −10${'²³'[item.e - 2]} = −(10${'²³'[item.e - 2]}) = −${10 ** item.e}.`, en: `Only the 10 is raised to the power; the minus stays outside: −10${'²³'[item.e - 2]} = −(10${'²³'[item.e - 2]}) = −${10 ** item.e}.` })}</p>`;
   } else if (item.forma === 'por') {
     cuerpo = `<p>${tt({
