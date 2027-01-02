@@ -128,7 +128,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 85 | Activar 2.º para los alumnos (septiembre de 2027) | 06, 84, firma F1, Juan Luis: reglas de Firestore publicadas | 120 min | ALTO | — | PENDIENTE |
 | 86 | Temporización de 2.º en la app: semanas, fechas de las unidades y plantilla de tareas | 84, Juan Luis: temporización de 2.º decidida | 90 min | MEDIO | — | PENDIENTE |
 
-Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 5.5, esfuerzo Medio (tabla de `proyecto.md`).
+Bandas: ALTO = Opus 5.6, esfuerzo Alto · MEDIO = Sonnet 5.6, esfuerzo Medio · BAJO = Haiku 5.5, esfuerzo Medio (tabla de `proyecto.md`).
 
 ## Registro de finalizaciones
 

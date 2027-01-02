@@ -72,9 +72,12 @@ Copiado de la skill `reparto` (`referencias/modelos.md`, comprobado el 2026-12-0
 
 | Banda | Modelo | Esfuerzo | Para qué |
 |---|---|---|---|
-| ALTO | Opus 5.5 | Alto | 01, 02, 03 y 05: diseñar, decidir y tocar la base que usan los alumnos de 1.º |
-| MEDIO | Sonnet 5.5 | Medio | 04: revisar código contra reglas escritas |
+| ALTO | Opus 5.6 | Alto | 01, 02, 03 y 05: diseñar, decidir y tocar la base que usan los alumnos de 1.º |
+| MEDIO | Sonnet 5.6 | Medio | 04: revisar código contra reglas escritas |
 | BAJO | Haiku 5.5 | Medio | (ninguna) |
+
+**Puesto al día el 2027-01-02** (Juan Luis dijo la gama): ALTO = Opus 5.6, MEDIO = Sonnet 5.6, BAJO = Haiku 5.5. Las
+fichas y las filas del tablón que lleven un número anterior se leen con esta tabla.
 
 ## Automatismos activos
 

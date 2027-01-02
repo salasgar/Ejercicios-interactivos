@@ -159,16 +159,19 @@ duración real con la estimada y, si difieren mucho, se lo dice al usuario.
 
 | Banda | Modelo · esfuerzo | Para qué, en este reparto |
 |---|---|---|
-| **ALTO** | Opus 5 · Alto | La base común (01), el árbol de factores (06), el Venn de factores primos (09), la revisión final (18), la segunda revisión (36), la tarea de la semana y los arreglos de base (37), el progreso en la nube (38) y el registro de fallos (39) |
-| **MEDIO** | Sonnet 5 · Medio | Las demás aplicaciones (incluida la 19), y la migración de `divisores/` (17) |
-| **BAJO** | Haiku 4.5 · Medio | No hay tareas de esta banda (la 34 pasó a MEDIO porque toca el test común) |
+| **ALTO** | Opus 5.6 · Alto | La base común (01), el árbol de factores (06), el Venn de factores primos (09), la revisión final (18), la segunda revisión (36), la tarea de la semana y los arreglos de base (37), el progreso en la nube (38) y el registro de fallos (39) |
+| **MEDIO** | Sonnet 5.6 · Medio | Las demás aplicaciones (incluida la 19), y la migración de `divisores/` (17) |
+| **BAJO** | Haiku 5.5 · Medio | No hay tareas de esta banda (la 34 pasó a MEDIO porque toca el test común) |
 
-En VS Code, «Default (recommended)» y «Opus (1M context)» son el mismo Opus 5. El
+**Puesto al día el 2027-01-02** (Juan Luis dijo la gama): ALTO = Opus 5.6, MEDIO = Sonnet 5.6, BAJO = Haiku 5.5. Las
+fichas y las filas del tablón que lleven un número anterior se leen con esta tabla.
+
+En VS Code, «Default (recommended)» y «Opus (1M context)» eran entonces el mismo Opus 5. El
 esfuerzo es el deslizador de debajo de la lista de modelos.
 
 **Puesta al día del 2026-10-21** (coordinadora s-20261021T195149-596ac86a): el menú ya da **Opus 5.5**
 y **Sonnet 5.5** en el sitio de Opus 5 y Sonnet 5 (la sesión que lo escribe corre en Opus 5.5, y la
-del 19-10 en Sonnet 5.5). Desde ahí: ALTO = Opus 5.5, esfuerzo Alto; MEDIO = Sonnet 5.5, esfuerzo
+del 19-10 en Sonnet 5.5). Desde ahí y hasta el 2027-01-02: ALTO = Opus 5.5, esfuerzo Alto; MEDIO = Sonnet 5.5, esfuerzo
 Medio; BAJO, sin cambios. Las fichas 79-96 ya lo dicen así; las anteriores dicen «Opus 5» y
 «Sonnet 5», que hoy son esos mismos huecos del menú.
 

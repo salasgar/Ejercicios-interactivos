@@ -436,8 +436,8 @@ se copian de las fichas** al regenerar; la leyenda de bandas, de `proyecto.md`.
 | 296 | Volver a revisar y publicar las prácticas de los paquetes 3 y 4 de la unidad 8 (`hipotenusa-o-cateto`, `pitagoras-figura`, `errores8`, `nombra-poligono`, `nombre-mas-preciso`) | tareas/tarea-296-publicar-u8-paquetes-3-4.md | 295 LISTA (comparten `catalogo.js` y `docs/practicas-unidad8.md`) · 293 LISTA (añade ejercicios a `hipotenusa-o-cateto` y `nombre-mas-preciso`: se revisan ya c… | 2 h | ALTO | 297 | reparto-practicas-u2/salidas/296-publicar-u8-paquetes-3-4/ | LISTA | terminada 01:25Z (31-dic) |
 | 297 | Volver a revisar y publicar las prácticas de los paquetes 5 y 6 de la unidad 8 (`elementos-circunferencia`, `que-movimiento`, `cuenta-ejes`) | tareas/tarea-297-publicar-u8-paquetes-5-6.md | 296 LISTA (comparten `catalogo.js` y `docs/practicas-unidad8.md`) · no en paralelo con nada que toque `catalogo.js` o `docs/practicas-unidad8.md` · Disparo: au… | 1 h 30 min | ALTO | 277 (la monta Juan Luis delante del panel) | reparto-practicas-u2/salidas/297-publicar-u8-paquetes-5-6/ | LISTA | terminada 02:59Z (31-dic) · commit b8dad82 |
 
-Bandas hoy (de `proyecto.md`, puesta al día el 2026-10-21): ALTO = Opus 5.5, esfuerzo Alto ·
-MEDIO = Sonnet 5.5, esfuerzo Medio · BAJO = Haiku 4.5, esfuerzo Medio (sin tareas BAJO).
+Bandas hoy (de `proyecto.md`, puesto al día el 2027-01-02): ALTO = Opus 5.6, esfuerzo Alto ·
+MEDIO = Sonnet 5.6, esfuerzo Medio · BAJO = Haiku 5.5, esfuerzo Medio (sin tareas BAJO).
 
 **Foto a 2026-12-31 03:00Z**: BLOQUEADA 1 (277) · LISTA 296.
 
