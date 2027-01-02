@@ -290,12 +290,20 @@ export function explica4(it, { tt, idioma }) {
   const d = distanciaEj4(it);
   const hr = racional(it.T, 60);
   const horasAprox = hr ? `${num(hr, idioma)} h` : `${it.T / mcd2(it.T, 60)}/${60 / mcd2(it.T, 60)} h`;
-  const horas = `${tt(x.horas)}: ${cuenta(`${tiempoTexto(it.T)} = ${it.T} : 60 = ${horasAprox}`)}.`;
+  // «3 h 40 min = 3 · 60 + 40 = 220 min = 220 : 60 = 11/3 h»: de dónde sale el 220, no solo el 220.
+  const aMin = it.T > 60 ? ` = ${Math.floor(it.T / 60)} · 60 + ${it.T % 60} = ${it.T} min` : '';
+  const horas = `${tt(x.horas)}: ${cuenta(`${tiempoTexto(it.T)}${aMin} = ${it.T} : 60 = ${horasAprox}`)}.`;
   const resp = respuestaEj4(it);
   const u = unidadEj4(it, idioma);
+  // Con horas enteras («2 h») el tiempo ya está en horas: nada que pasar.
+  const enteras = it.T % 60 === 0 ? it.T / 60 : null;
   let pasos;
-  if (it.tipo === 'distancia') {
+  if (it.tipo === 'distancia' && enteras) {
+    pasos = [`${tt(x.hastaAqui)}: ${cuenta(`${it.v} · ${enteras} = ${d}`)} km.`];
+  } else if (it.tipo === 'distancia') {
     pasos = [horas, `${tt(x.hastaAqui)}: ${cuenta(`${it.v} · ${it.T} : 60 = ${d}`)} km.`];
+  } else if (it.tipo === 'velocidad' && enteras) {
+    pasos = [`${tt(x.velocidadFormula)}: ${cuenta(`${d} : ${enteras} = ${it.v}`)} km/h.`];
   } else if (it.tipo === 'velocidad') {
     pasos = [horas, `${tt(x.velocidadFormula)}: ${cuenta(`${d} : (${it.T} : 60) = ${d} · 60 : ${it.T} = ${it.v}`)} km/h.`];
   } else {

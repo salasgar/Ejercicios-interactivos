@@ -52,3 +52,30 @@ test('2e-repartos-y-escalas ej. 4: en inglés, «she»/«he» para la excursioni
     }
   }
 });
+
+test('2e-repartos-y-escalas ej. 4: con horas enteras («2 h») el «No lo sé» no pasa el tiempo a horas («2 h = 120 : 60 = 2 h»)', () => {
+  let enteras = 0, otras = 0;
+  for (const it of muchos(L.generarEj4, 7791, 8000)) {
+    if (it.tipo === 'tiempo') continue;
+    for (const idioma of ['es', 'en']) {
+      const t = plano(X.explica4(it, ctx(idioma)));
+      if (it.T % 60 === 0) {
+        assert.doesNotMatch(t, /Pasamos el tiempo a horas|We change the time to hours/, t);
+        assert.match(t, it.tipo === 'velocidad' ? new RegExp(`: ${L.distanciaEj4(it)} : ${it.T / 60} = ${it.v} km/h`) : new RegExp(`: ${it.v} · ${it.T / 60} = ${L.distanciaEj4(it)} km`), t);
+      } else assert.match(t, /Pasamos el tiempo a horas|We change the time to hours/, t);
+    }
+    if (it.T % 60 === 0) enteras++; else otras++;
+  }
+  assert.ok(enteras > 200 && otras > 200, `${enteras} ${otras}`);
+});
+
+test('2e-repartos-y-escalas ej. 4: con horas y minutos, el «No lo sé» dice de dónde salen los minutos («3 h 40 min = 3 · 60 + 40 = 220 min»)', () => {
+  let vistos = 0;
+  for (const it of muchos(L.generarEj4, 7792, 8000)) {
+    if (it.tipo === 'tiempo' || it.T % 60 === 0 || it.T < 60) continue;
+    vistos++;
+    const t = plano(X.explica4(it, ctx('es')));
+    assert.match(t, new RegExp(`${Math.floor(it.T / 60)} h ${it.T % 60} min = ${Math.floor(it.T / 60)} · 60 \\+ ${it.T % 60} = ${it.T} min = ${it.T} : 60 = `), t);
+  }
+  assert.ok(vistos > 200, String(vistos));
+});
