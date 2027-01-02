@@ -12,8 +12,10 @@ const problema = t => `<p class="problema">${t}</p>`;
 const solucionHtml = (tt, texto) => `<p>${tt(P('Solución', 'Solution'))}: ${cuenta(texto)}</p>`;
 const ejemplo = (...lineas) => lineas.map((l, i) => (i === lineas.length - 1 ? `<p><strong>${l}</strong></p>` : `<p>${l}</p>`)).join('');
 
-const PI_ES = 'Usa π = 3,14 (también vale dejar el resultado con π, por ejemplo 36π).';
-const PI_EN = 'Use π = 3.14 (you can also leave the result with π, for example 36π).';
+const PI_ES = 'Usa π ≈ 3,14 (también vale dejar el resultado con π, por ejemplo 36π).';
+const PI_EN = 'Use π ≈ 3.14 (you can also give the answer in terms of π, for example 36π).';
+// En el bloque con agujero el resultado con π sería «936 − 28π», que el lector no lee: ahí solo se pide el número.
+const PI_SOLO = { es: 'Usa π ≈ 3,14.', en: 'Use π ≈ 3.14.' };
 const MEDIDAS = P('Medidas en cm.', 'Measurements in cm.');
 
 // --- Figuras ------------------------------------------------------------------------------------
@@ -62,7 +64,7 @@ const CUERPO5 = {
   tubo: P('Este tubo tiene un hueco que lo atraviesa de lado a lado. Calcula el volumen del material que queda.', 'This tube has a hole running all the way through it. Find the volume of the material that is left.'),
 };
 const CON_PI5 = new Set(['cilindro-cono', 'cilindro-semiesfera', 'caja-hueca', 'tubo']);
-export const enunciado5 = (it, idioma) => pregunta(`${CUERPO5[it.familia][idioma]} ${MEDIDAS[idioma]}${CON_PI5.has(it.familia) ? ` ${idioma === 'en' ? PI_EN : PI_ES}` : ''}`);
+export const enunciado5 = (it, idioma) => pregunta(`${CUERPO5[it.familia][idioma]} ${MEDIDAS[idioma]}${CON_PI5.has(it.familia) ? ` ${it.familia === 'caja-hueca' ? PI_SOLO[idioma] : idioma === 'en' ? PI_EN : PI_ES}` : ''}`);
 export const enunciadoDe = (ej, it, idioma) => [null, enunciado1, enunciado2, enunciado3, enunciado4, enunciado5][ej](it, idioma);
 
 // --- Explicaciones ------------------------------------------------------------------------------
@@ -117,7 +119,7 @@ export const TX = {
     introduccion: P(
       `<p>Un <strong>cilindro</strong> es como un prisma con la base redonda: su volumen es el área del círculo de la base por la altura, <strong>V = π · r² · h</strong>. Con π ≈ 3,14. Ojo: si te dan el <strong>diámetro</strong>, el radio es su mitad. El resultado también se puede dejar con π (por ejemplo 36π).</p>
         ${ejemplo('Cilindro de radio 2 cm y altura 5 cm', 'Ab = 3,14 · 2² = 12,56 cm²; V = 12,56 · 5 = 62,8 cm³', '62,8 cm³')}`,
-      `<p>A <strong>cylinder</strong> is like a prism with a round base: its volume is the area of the circle of the base times the height, <strong>V = π · r² · h</strong>. With π ≈ 3.14. Careful: if you are given the <strong>diameter</strong>, the radius is half of it. You can also leave the result with π (for example 36π).</p>
+      `<p>A <strong>cylinder</strong> is like a prism with a round base: its volume is the area of the circle of the base times the height, <strong>V = π · r² · h</strong>. With π ≈ 3.14. Careful: if you are given the <strong>diameter</strong>, the radius is half of it. You can also give the answer in terms of π (for example 36π).</p>
         ${ejemplo('Cylinder with radius 2 cm and height 5 cm', 'Ab = 3.14 · 2² = 12.56 cm²; V = 12.56 · 5 = 62.8 cm³', '62.8 cm³')}`,
     ),
   },

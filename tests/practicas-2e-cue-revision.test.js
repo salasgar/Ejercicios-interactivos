@@ -119,3 +119,21 @@ test('2e-areas-cuerpos: el «No lo sé» halla antes lo que la figura no da (la 
   }
   assert.ok(cuenta.altura > 300 && cuenta.diametro > 300, JSON.stringify(cuenta));
 });
+
+// --- 2e-volumenes -----------------------------------------------------------------------------------------------------------
+
+test('2e-volumenes: «π ≈ 3,14», y en el bloque con agujero no se promete que valga el resultado con π', async () => {
+  const L = await import('../practicas/2e-volumenes/logica.js');
+  const T = await import('../practicas/2e-volumenes/textos.js');
+  let cajas = 0;
+  for (const [gen, semilla, ej] of [[L.generar2, 8212, 2], [L.generar4, 8213, 4], [L.generar5, 8214, 5]]) {
+    for (const it of generarN(gen, semilla, 1000)) {
+      for (const idioma of ['es', 'en']) {
+        const e = plano(T[`enunciado${ej}`](it, idioma));
+        assert.doesNotMatch(e, /π = 3/, e);
+        if (it.familia === 'caja-hueca') { cajas++; assert.doesNotMatch(e, /36π/, e); assert.match(e, /π ≈ 3/, e); }
+      }
+    }
+  }
+  assert.ok(cajas > 100);
+});
