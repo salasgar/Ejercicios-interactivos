@@ -186,3 +186,12 @@ test('ej. 3: la consigna de las preguntas pide las tres condiciones, no solo «s
     assert.doesNotMatch(es + en, /sin empujar|does not push/);
   }
 });
+
+// Revisión de la tarea 83 (P2E): «45 students chosen at random from every year» se leía como 45 por curso (y «3 … from
+// every year», como 3 por curso), pero el español dice «de todos los cursos» (45 en total) y el «No lo sé», «only 3 out of
+// 900». Ninguna muestra en inglés dice «every year» ni «each year».
+test('ej. 3: en inglés, el tamaño de la muestra se lee como total (sin «from every year»)', () => {
+  for (const m of L.MUESTRAS) {
+    for (const k of ['ok', 'pocos']) assert.doesNotMatch(m[k](m.n).en, /\b(every|each) year\b/, `${m.id}.${k}`);
+  }
+});
