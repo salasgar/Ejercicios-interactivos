@@ -29,7 +29,7 @@ function montar1(contenedor, it, api) {
     const acierto = valor === valorEj1(it);
     api.responder({
       acierto,
-      html: textos => (acierto ? explica1(it, textos) : feedback(1, it, fmt(valor), textos)),
+      html: textos => (acierto ? explica1(it, textos) : feedback(1, it, fmt(valor), textos, errorEj1(it, valor))),
       espera: 2500,
       ...(acierto ? {} : { error: errorEj1(it, valor), respuesta: fmt(valor) }),
     });
@@ -62,7 +62,7 @@ function montar2(contenedor, it, api) {
     const acierto = esAciertoEj2(it, n, d);
     api.responder({
       acierto,
-      html: textos => (acierto ? explica2(it, textos) : feedback(2, it, fraccion(n, d), textos)),
+      html: textos => (acierto ? explica2(it, textos) : feedback(2, it, fraccion(n, d), textos, errorEj2(it, n, d))),
       espera: 2500,
       ...(acierto ? {} : { error: errorEj2(it, n, d), respuesta: fraccion(n, d) }),
     });
@@ -94,7 +94,7 @@ function montar3(contenedor, it, api) {
     const escrito = `1/${pot(it.a, fmt(k))}`;
     api.responder({
       acierto,
-      html: textos => (acierto ? explica3(it, textos) : feedback(3, it, escrito, textos)),
+      html: textos => (acierto ? explica3(it, textos) : feedback(3, it, escrito, textos, errorEj3(it, k))),
       espera: 2500,
       ...(acierto ? {} : { error: errorEj3(it, k), respuesta: `${it.a}^${k}` }),
     });

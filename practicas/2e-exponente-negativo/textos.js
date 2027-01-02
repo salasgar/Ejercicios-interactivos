@@ -5,6 +5,8 @@
 import { MENOS, fmt } from '../_comun/enteros.js';
 import { valorEj1, respuestaEj2, exponenteEj3 } from './logica.js';
 
+const P = (es, en) => ({ es, en });
+
 const cuenta = t => `<span class="cuenta">${t}</span>`;
 export const pot = (b, e) => `${b}<sup>${e}</sup>`;
 const neg = n => `${MENOS}${n}`;
@@ -155,10 +157,13 @@ export function explica2(it, { tt }) {
   const b = respuestaEj2(it);
   const x = TX.ej2;
   const P = it.a ** it.n;
-  const E = neg(it.n);
   let pasos;
+  // Con n = 1 no se escribe el paso «1/4¹» (el exponente 1 no se escribe): 4⁻¹ = 1/4.
+  const uno = it.n === 1;
   if (it.tipo === 'pos') {
-    pasos = [`${tt(x.regla)}.`, `${cuenta(`${expresion2(it)} = 1/${pot(it.a, it.n)} = 1/${P}`)}.`];
+    pasos = [`${tt(x.regla)}.`, `${cuenta(uno ? `${expresion2(it)} = 1/${P}` : `${expresion2(it)} = 1/${pot(it.a, it.n)} = 1/${P}`)}.`];
+  } else if (it.tipo === 'neg' && uno) {
+    pasos = [`${tt(x.regla)}.`, `${cuenta(`${expresion2(it)} = 1/(${neg(it.a)}) = ${fraccion(b.num, P)}`)}.`];
   } else if (it.tipo === 'neg') {
     pasos = [
       `${tt(x.regla)}.`,
@@ -166,9 +171,10 @@ export function explica2(it, { tt }) {
       `${cuenta(`${expresion2(it)} = 1/${b.num < 0 ? `(${fmt(b.num * P)})` : P} = ${fraccion(b.num, P)}`)}.`,
     ];
   } else {
+    // «−4⁻² = −4⁻² = …» repetía la expresión: se empieza ya por la fracción.
     pasos = [
       `${tt(x.regla)}. ${tt(x.menos_fuera)}.`,
-      `${cuenta(`${expresion2(it)} = ${MENOS}${pot(it.a, E)} = ${MENOS}1/${pot(it.a, it.n)} = ${MENOS}1/${P}`)}.`,
+      `${cuenta(uno ? `${expresion2(it)} = ${MENOS}1/${P}` : `${expresion2(it)} = ${MENOS}1/${pot(it.a, it.n)} = ${MENOS}1/${P}`)}.`,
     ];
   }
   return `${lista(pasos)}${final(tt, cuenta(fraccion(b.num, b.den)))}`;
@@ -186,7 +192,63 @@ export function explica3(it, { tt }) {
 // --- Feedback de un fallo --------------------------------------------------------------
 
 /** Fallo: lo que escribió el alumno (HTML ya formado, en `escrito`) seguido de la explicación del ítem. */
-export function feedback(ejercicio, it, escrito, textos) {
+export function feedback(ejercicio, it, escrito, textos, error = null) {
   const explica = { 1: explica1, 2: explica2, 3: explica3 }[ejercicio](it, textos);
-  return `<p>${textos.tt(TX.comunes.tu_respuesta)} ${cuenta(escrito)}.</p>${explica}`;
+  const f = error ? pistaError(ejercicio, it, error) : null;
+  return `<p>${textos.tt(TX.comunes.tu_respuesta)} ${cuenta(escrito)}.</p>${f ? `<p class="pista">${textos.tt(f)}.</p>` : ''}${explica}`;
+}
+
+// --- Qué ha pasado: una frase por error con nombre, con los números del ítem -------------------
+// Regla 4 de las prácticas: el feedback de un fallo dice qué ha pasado, no solo cómo se hace (tarea 75, revisión de ENT).
+
+/** La frase del error `id` en el ejercicio `ej` con los números del ítem, o null (error sin nombre). */
+export function pistaError(ej, it, id) {
+  if (ej === 1) {
+    const p0 = it.tipo === 'neg' ? `(${neg(it.a)})<sup>0</sup>` : pot(it.a, 0);
+    const base = it.tipo === 'neg' ? neg(it.a) : `${it.a}`;
+    return {
+      'cero-es-cero': P(`Has tomado ${p0} como 0: un número distinto de 0 elevado a 0 vale 1, no 0`, `You took ${p0} as 0: a number other than 0 to the power 0 is 1, not 0`),
+      'exponente-cero-da-la-base': P(`Has tomado ${p0} como ${base}: elevado a 0 no da la base, da 1`, `You took ${p0} as ${base}: to the power 0 it does not give the base, it gives 1`),
+    }[id] ?? null;
+  }
+  if (ej === 2) {
+    const Pw = it.a ** it.n;
+    const b = respuestaEj2(it);
+    return {
+      'exponente-negativo-da-negativo': P(`Un exponente negativo no da un número negativo: pasa la potencia al denominador, 1/${Pw}`, `A negative index does not give a negative number: it moves the power to the denominator, 1/${Pw}`),
+      'multiplica-base-por-exponente': P(`Has multiplicado ${it.a} · (${neg(it.n)}): el exponente no multiplica a la base`, `You multiplied ${it.a} · (${neg(it.n)}): the index does not multiply the base`),
+      'invierte-sin-elevar': P(`Has pasado la base al denominador, pero sin elevarla: el denominador es ${pot(it.a, it.n)} = ${Pw}, no ${it.a}`, `You moved the base to the denominator, but you did not raise it to the power: the denominator is ${pot(it.a, it.n)} = ${Pw}, not ${it.a}`),
+      'no-invierte': it.n === 1
+        ? P(`Falta pasar el ${it.a} al denominador: ${fraccion(b.num, Pw)}`, `You still have to move the ${it.a} to the denominator: ${fraccion(b.num, Pw)}`)
+        : P(`Has calculado ${pot(it.a, it.n)} = ${Pw}, pero falta pasarlo al denominador: ${fraccion(b.num, Pw)}`, `You worked out ${pot(it.a, it.n)} = ${Pw}, but you still have to move it to the denominator: ${fraccion(b.num, Pw)}`),
+      'signo-contrario': P(`La fracción 1/${Pw} está bien, pero el signo no`, `The fraction 1/${Pw} is right, but the sign is not`),
+    }[id] ?? null;
+  }
+  const k = exponenteEj3(it);
+  const m = neg(it.m);
+  const n = neg(it.n);
+  const cuenta3 = {
+    mm: [`(${m}) + (${n})`, 'un producto', 'a product', 'se suman', 'they are added'],
+    mp: [`(${m}) + ${it.n}`, 'un producto', 'a product', 'se suman, cada uno con su signo', 'they are added, each with its sign'],
+    dm: [`(${m}) − ${it.n}`, 'un cociente', 'a quotient', 'se restan, cada uno con su signo', 'they are subtracted, each with its sign'],
+    dn: [`${it.m} − ${it.n}`, 'un cociente', 'a quotient', 'se restan', 'they are subtracted'],
+    pn: [`(${m}) · ${it.n}`, 'una potencia de potencia', 'a power of a power', 'se multiplican', 'they are multiplied'],
+    pp: [`${it.m} · (${n})`, 'una potencia de potencia', 'a power of a power', 'se multiplican', 'they are multiplied'],
+  // «potencia de potencia de la misma base» no se dice: ahí solo hay una base.
+  }[it.tipo];
+  const [c, es1, en1, es2, en2] = cuenta3;
+  const misma = it.tipo === 'pn' || it.tipo === 'pp' ? P('', '') : P(' de la misma base', ' with the same base');
+  const regla = P(`en ${es1}${misma.es} los exponentes ${es2}: ${c} = ${neg(k)}`, `in ${en1}${misma.en} ${en2}: ${c} = ${neg(k)}`);
+  const quePaso = {
+    'resta-exponentes': P(it.tipo === 'dm' ? 'Has restado los exponentes sin sus signos' : 'Has restado los exponentes', it.tipo === 'dm' ? 'You subtracted the indices without their signs' : 'You subtracted the indices'),
+    'suma-exponentes': P(it.tipo === 'mp' || it.tipo === 'dn' ? 'Has sumado los exponentes sin sus signos' : 'Has sumado los exponentes', it.tipo === 'mp' || it.tipo === 'dn' ? 'You added the indices without their signs' : 'You added the indices'),
+    'multiplica-exponentes': P('Has multiplicado los exponentes', 'You multiplied the indices'),
+    'divide-exponentes': P('Has dividido los exponentes', 'You divided the indices'),
+    'olvida-un-exponente': P('Has usado solo uno de los exponentes', 'You used only one of the indices'),
+  }[id];
+  if (id === 'deja-el-exponente-negativo') {
+    return P(`${pot(it.a, neg(k))} está bien, pero se pide con el exponente positivo: ${pot(it.a, neg(k))} = 1/${pot(it.a, k)}, así que k = ${k}`, `${pot(it.a, neg(k))} is right, but it has to be written with a positive index: ${pot(it.a, neg(k))} = 1/${pot(it.a, k)}, so k = ${k}`);
+  }
+  if (!quePaso) return null;
+  return P(`${quePaso.es}: ${regla.es}`, `${quePaso.en}: ${regla.en}`);
 }
