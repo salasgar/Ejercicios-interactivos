@@ -144,7 +144,12 @@ export function generar2Bruto(rng) {
   if (rng.azar() < 0.5) {
     const datos = E.generarDatos('minutos', rng, {
       conAtipico: true,
-      condicion: d => new Set(d.map(flo)).size === d.length,
+      // Sin valores repetidos (no habría moda que discutir) y el atípico claro: más lejos del dato de al lado que lo
+      // que ocupa el resto del grupo (tarea 83: con 7, 10, 12, 15, 16, 17, 18, 29, 47 también el 29 parecía suelto).
+      condicion: d => {
+        const s = d.map(flo).sort((a, b) => a - b), n = s.length;
+        return new Set(s).size === n && Math.max(s[n - 1] - s[n - 2], s[1] - s[0]) > s[n - 2] - s[1];
+      },
     });
     return { ej: 2, modo: 'atipico', ctx: 'minutos', datos: datos.map(flo), opciones: rng.barajar(MEDIDAS), correcta: 'mediana' };
   }

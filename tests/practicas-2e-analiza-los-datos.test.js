@@ -279,3 +279,13 @@ test('ej. 4: ninguna conclusión lleva un porcentaje en fracción', () => {
     }
   }
 });
+
+// Revisión de la tarea 83 (P2E): salía 7, 10, 12, 15, 16, 17, 18, 29, 47 como «con un dato atípico», y el 29 también
+// parecía suelto. El atípico, más lejos del dato de al lado que lo que ocupa el resto del grupo.
+test('ej. 2: con atípico, el atípico está claro (más lejos de su vecino que lo que ocupa el resto)', () => {
+  for (const it of generarN(L.generar2, 8302, 6000)) {
+    if (it.modo !== 'atipico') continue;
+    const s = [...it.datos].sort((a, b) => a - b), n = s.length;
+    assert.ok(Math.max(s[n - 1] - s[n - 2], s[1] - s[0]) > s[n - 2] - s[1], JSON.stringify(s));
+  }
+});
