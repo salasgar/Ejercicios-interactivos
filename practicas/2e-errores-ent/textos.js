@@ -50,9 +50,11 @@ export const textoOpcion = {
 const respuesta = (tt, t) => `<p>${tt(P('La respuesta correcta es', 'The correct answer is'))} ${cuenta(t)}.</p>`;
 
 export function explica1(it, { tt }) {
+  // «Un menos delante de un paréntesis…», solo si la cuenta tiene uno (tarea 75: salía también en [12 + (6 − 5) · 4] + 5).
+  const menosDelante = new RegExp(`${MENOS}\\s*[([]`).test(it.expr);
   return `${lista([
-    tt(P('Se empieza por el paréntesis de más adentro; después, los corchetes, y al final lo que queda, con los productos antes que las sumas y restas. Un menos delante de un paréntesis cambia el signo de todo lo de dentro.',
-      'Start with the innermost round brackets; then the square brackets, and last what is left, with products before additions and subtractions. A minus sign in front of brackets changes the sign of everything inside.')),
+    tt(P(`Se empieza por el paréntesis de más adentro; después, los corchetes, y al final lo que queda, con los productos antes que las sumas y restas.${menosDelante ? ' Un menos delante de un paréntesis cambia el signo de todo lo de dentro.' : ''}`,
+      `Start with the innermost round brackets; then the square brackets, and last what is left, with products before additions and subtractions.${menosDelante ? ' A minus sign in front of brackets changes the sign of everything inside.' : ''}`)),
     cuenta(cadenaHtml(it.expr)),
   ])}${respuesta(tt, num(valor1(it)))}`;
 }
@@ -71,7 +73,7 @@ export function explica2(it, { tt }) {
   } else if (it.tipo === 'sin') {
     pasos = [
       tt(P(`El menos está fuera de la base: solo se eleva el ${a}, y el menos se queda delante`, `The minus is outside the base: only ${a} is raised to the power, and the minus stays in front`)),
-      cuenta(`${MENOS}${a}${sup(n)} = ${MENOS}(${veces(a, n)}) = ${MENOS}${p} = ${num(v)}`),
+      cuenta(`${MENOS}${a}${sup(n)} = ${MENOS}(${veces(a, n)}) = ${num(v)}`),
     ];
   } else {
     const dentro = n % 2 === 0 ? p : -p;

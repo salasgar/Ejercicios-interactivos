@@ -58,3 +58,15 @@ for (const idioma of ['es', 'en']) {
     }
   });
 }
+
+// Tarea 75 (revisión de ENT): el «No lo sé» de −aⁿ acababa en «−216 = −216», y el del ej. 1 decía «Un menos delante de
+// un paréntesis cambia el signo…» también en cuentas sin ningún menos delante de un paréntesis.
+test('errores-ent: sin «−216 = −216» y el consejo del menos solo si la cuenta lo tiene', () => {
+  for (const idioma of ['es', 'en']) {
+    for (const it of generarN(L.generar2, 791, 600)) assert.doesNotMatch(plano(explica2(it, ctx(idioma))), /(−\d+) = \1(?!\d)/);
+    for (const it of generarN(L.generar1, 792, 600)) {
+      const consejo = /menos delante de un paréntesis|minus sign in front of brackets/.test(explica1(it, ctx(idioma)));
+      assert.equal(consejo, /−\s*[([]/.test(it.expr), it.expr);
+    }
+  }
+});
