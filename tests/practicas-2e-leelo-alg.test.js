@@ -235,7 +235,7 @@ test('ej. 3: solo la tarea que dice la consigna la traduce; las otras tres son o
     assert.ok(ingles.includes(d.obj));
     assert.equal(new Set(it.opciones.map(o => o.id)).size, 4);
     assert.equal(new Set(it.opciones.map(o => o.texto)).size, 4);
-    for (const o of it.opciones.filter(o => ['sustituye', 'comprueba'].includes(o.id))) assert.ok(o.texto.includes(`x = ${d.v} `), o.texto);
+    for (const o of it.opciones.filter(o => ['sustituye', 'comprueba'].includes(o.id))) assert.ok(o.texto.includes(`x = ${String(d.v).replace("-", "−")} `), o.texto);
     // cotas: datos creíbles en cada clase, recalculados por otro camino
     tipos.add(d.tipo);
     const obj = MENOSC(d.obj);
