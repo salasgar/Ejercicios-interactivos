@@ -269,7 +269,7 @@ function ofertaAleatoria(rng, c) {
   }
 }
 
-/** Ítem: { ctx, ofertas: [3 ofertas] }; el precio por unidad es T/n y nunca coincide entre dos; la más barata por unidad no es la de menor precio total. */
+/** Ítem: { ctx, ofertas: [3 ofertas] }, de tipo o tamaño distintos; el precio por unidad es T/n y nunca coincide entre dos; la más barata por unidad no es la de menor precio total. */
 export const generarEj4 = sinReservados(4, rng => {
   for (;;) {
     const ctx = rng.elegir(Object.keys(CONTEXTOS_EJ4));
@@ -277,7 +277,9 @@ export const generarEj4 = sinReservados(4, rng => {
     const it = { ctx, ofertas };
     const u = ofertas.map(o => o.T / o.n);
     if (new Set(u).size !== N_OFERTAS) continue;
-    if (ofertas.some((o, i) => ofertas.some((q, j) => i !== j && o.tipo === q.tipo && o.n === q.n && o.T === q.T))) continue;
+    // Dos ofertas del mismo tipo y tamaño (dos «Pack de 3» a precios distintos) no las pone una misma tienda, y una se
+    // descartaría mirando solo el total: las tres son distintas.
+    if (new Set(ofertas.map(o => `${o.tipo}:${o.n}`)).size !== N_OFERTAS) continue;
     if (correctaEj4(it) === indiceMenorTotal(it)) continue;
     return it;
   }

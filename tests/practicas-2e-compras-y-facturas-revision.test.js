@@ -37,3 +37,9 @@ test('2e-compras-y-facturas ej. 3: la comprobación de la factura del móvil nom
   }
   assert.ok(vistos > 200);
 });
+
+test('2e-compras-y-facturas ej. 4: las tres ofertas son de tipo o tamaño distintos (no dos «Pack de 3» a precios distintos)', () => {
+  for (const it of muchos(L.generarEj4, 7787, 20000)) {
+    assert.equal(new Set(it.ofertas.map(o => `${o.tipo}:${o.n}`)).size, 3, L.clave4(it));
+  }
+});
