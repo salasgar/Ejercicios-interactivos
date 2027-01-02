@@ -221,3 +221,9 @@ test('CUE: los miles escritos a mano en los textos van con espacio duro (a 375 p
   assert.match(T.TX.ej4.introduccion.en, /1 000 000 cm³/);
   assert.ok(K);
 });
+
+test('2e-volumenes: en el «No lo sé» el número y su unidad no se separan (a 375 px «la altura (3 cm)» se partía entre el 3 y el cm)', async () => {
+  const fs = await import('node:fs');
+  const fuente = fs.readFileSync(new URL('../practicas/2e-volumenes/textos.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(fuente, /\} (cm|m|dm|mm|L|mL|min|cm²|cm³|m²|m³|dm³|L\/min)\b/);
+});

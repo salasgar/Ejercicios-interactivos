@@ -83,11 +83,11 @@ const claveFormula = s => (['cubo', 'ortoedro', 'prisma'].includes(s.tipo) ? 'pr
 export function explica(it, { tt, idioma }) {
   const s = it.spec, r = solucion(it), en = idioma === 'en';
   const pasos = [tt(FORMULA[claveFormula(s)])];
-  if (it.ej === 2 && it.dato === 'diametro') pasos.push(en ? `The diameter is ${s.radio * 2} cm, so the radius is ${s.radio * 2} : 2 = ${s.radio} cm.` : `El diámetro es ${s.radio * 2} cm, así que el radio es ${s.radio * 2} : 2 = ${s.radio} cm.`);
+  if (it.ej === 2 && it.dato === 'diametro') pasos.push(en ? `The diameter is ${s.radio * 2}\u00a0cm, so the radius is ${s.radio * 2} : 2 = ${s.radio}\u00a0cm.` : `El diámetro es ${s.radio * 2}\u00a0cm, así que el radio es ${s.radio * 2} : 2 = ${s.radio}\u00a0cm.`);
   if (it.ej === 4 && it.dato === 'diametro') pasos.push(en ? `The diameter is ${C.medidaATexto(C.medida(s.radio * 2, 'cm'), idioma)}, so the radius is half of it: ${C.medidaATexto(C.medida(s.radio, 'cm'), idioma)}.` : `El diámetro es ${C.medidaATexto(C.medida(s.radio * 2, 'cm'), idioma)}, así que el radio es la mitad: ${C.medidaATexto(C.medida(s.radio, 'cm'), idioma)}.`);
   if (it.ej === 3) pasos.push(it.familia === 'piramide'
-    ? (en ? `The slant height (${s.apotema} cm) is not needed: the volume uses the height (${s.altura} cm).` : `La apotema (${s.apotema} cm) no hace falta: el volumen usa la altura (${s.altura} cm).`)
-    : (en ? `The slant height (${s.generatriz} cm) is not needed: the volume uses the height (${s.altura} cm).` : `La generatriz (${s.generatriz} cm) no hace falta: el volumen usa la altura (${s.altura} cm).`));
+    ? (en ? `The slant height (${s.apotema}\u00a0cm) is not needed: the volume uses the height (${s.altura}\u00a0cm).` : `La apotema (${s.apotema}\u00a0cm) no hace falta: el volumen usa la altura (${s.altura}\u00a0cm).`)
+    : (en ? `The slant height (${s.generatriz}\u00a0cm) is not needed: the volume uses the height (${s.altura}\u00a0cm).` : `La generatriz (${s.generatriz}\u00a0cm) no hace falta: el volumen usa la altura (${s.altura}\u00a0cm).`));
   for (const p of r.pasos) pasos.push(p[idioma]);
   return `${lista(pasos)}${solucionHtml(tt, r.texto(idioma))}`;
 }
