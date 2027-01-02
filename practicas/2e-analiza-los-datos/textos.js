@@ -129,6 +129,8 @@ function hecho(it, clave, idioma) {
   return '';
 }
 const textoDeClave = (it, clave, idioma) => afirmacionesDe(it).find(a => a.clave === clave).texto[idioma];
+// Dentro de unas comillas, sin el punto final de la frase («Por tanto, «La moda es 2» se sigue…»; tarea 83).
+const citaDeClave = (it, clave, idioma) => textoDeClave(it, clave, idioma).replace(/\.$/, '');
 
 export function explica(it, { tt, idioma }, elegida = null) {
   const en = idioma === 'en', s = solucion(it);
@@ -170,10 +172,10 @@ export function explica(it, { tt, idioma }, elegida = null) {
     ];
   } else {
     const buena = it.correcta;
-    pasos = [`${hecho(it, buena, idioma)}`, en ? `So “${textoDeClave(it, buena, idioma)}” follows from the data.` : `Por tanto, «${textoDeClave(it, buena, idioma)}» se sigue de los datos.`];
+    pasos = [`${hecho(it, buena, idioma)}`, en ? `So “${citaDeClave(it, buena, idioma)}” follows from the data.` : `Por tanto, «${citaDeClave(it, buena, idioma)}» se sigue de los datos.`];
     if (elegida !== null && opcionesDe(it)[elegida] !== buena) {
       const c = opcionesDe(it)[elegida];
-      pasos.push(en ? `The one you chose, “${textoDeClave(it, c, idioma)}”, is false: ${hecho(it, c, idioma)}` : `La que has elegido, «${textoDeClave(it, c, idioma)}», es falsa: ${hecho(it, c, idioma)}`);
+      pasos.push(en ? `The one you chose, “${citaDeClave(it, c, idioma)}”, is false. ${hecho(it, c, idioma)}` : `La que has elegido, «${citaDeClave(it, c, idioma)}», es falsa. ${hecho(it, c, idioma)}`);
     }
   }
   return `${lista(pasos.filter(Boolean))}${solucionHtml(tt, s.texto(idioma))}`;
@@ -263,6 +265,7 @@ export const ERRORES_CON_PISTA = ERRORES_USADOS;
 
 export function feedback(suya, explicacion, { tt }, error = null, eleccion = false) {
   const pista = error && pistaDe(error) ? `<p>${tt(pistaDe(error))}</p>` : '';
-  return `<p>${tt(eleccion ? TX.comunes.tu_eleccion : TX.comunes.tu_respuesta_fue)} ${cuenta(suya)}.</p>${pista}${explicacion}`;
+  // Sin punto detrás si lo elegido ya es una frase con su punto («Has elegido La moda es 1.», no «…1..»; tarea 83).
+  return `<p>${tt(eleccion ? TX.comunes.tu_eleccion : TX.comunes.tu_respuesta_fue)} ${cuenta(suya)}${/[.?!]$/.test(String(suya).trim()) ? '' : '.'}</p>${pista}${explicacion}`;
 }
 export { etiqueta, correctaDe, opcionesDe };

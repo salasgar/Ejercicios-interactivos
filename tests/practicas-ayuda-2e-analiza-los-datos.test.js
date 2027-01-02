@@ -49,3 +49,21 @@ test('ej. 1 y 2: las medias que no son decimales cortos salen con «≈», y el 
     }
   }
 });
+
+// Revisión de la tarea 83 (P2E): en el ej. 4 salía «Has elegido El valor más repetido es 1..» (dos puntos seguidos),
+// «Por tanto, «El valor más repetido es 2.» se sigue…» (punto dentro de las comillas) y «…es falsa: La mayor frecuencia…»
+// (mayúscula tras los dos puntos).
+test('ej. 4: sin punto dentro de las comillas, sin «: La», y «Has elegido …» sin dos puntos seguidos', async () => {
+  const { feedback } = await import('../practicas/2e-analiza-los-datos/textos.js');
+  for (const it of generarN(L.generar4, 8314, 600)) {
+    const buena = L.correctaDe(it), n = L.opcionesDe(it).length;
+    for (const idioma of ['es', 'en']) {
+      const mala = (buena + 1) % n, html = explica(it, ctx(idioma), mala);
+      assert.doesNotMatch(html, /\.[»”]/, html);
+      assert.doesNotMatch(html, /(falsa|false): [A-ZÁÉÍÓÚ]/, html);
+      const suya = L.etiqueta(it, mala, idioma), fb = feedback(suya, html, ctx(idioma), null, true);
+      assert.doesNotMatch(fb, /[.?!](<\/span>)?\.<\/p>/, fb.slice(0, 200));
+      assert.match(fb, /<\/span>\.?<\/p>/);
+    }
+  }
+});
