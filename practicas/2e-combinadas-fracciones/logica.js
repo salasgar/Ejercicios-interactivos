@@ -4,7 +4,7 @@
 //
 // Cotas de tamaño (para que las cuentas se hagan a mano):
 //   ej. 1  base de numerador y denominador ≤ 11 con exponente 2, ≤ 5 con exponente 3 y ≤ 3 con exponente 4; el exponente
-//          negativo (−2 a −4) solo con numerador ≥ 2. Resultado: numerador y denominador ≤ 121, nunca un entero.
+//          negativo (−2 a −4) solo con numerador ≥ 2. Resultado: numerador y denominador ≤ 125 (5³), nunca un entero.
 //   ej. 2  bases con numerador y denominador de 1 a 9 irreducibles; exponentes de 2 a 6; cuando se pide la base, la fracción
 //          pedida ya es irreducible (numerador y denominador ≤ 99) y no es un entero.
 //   ej. 3  un paréntesis, 2 o 3 operaciones; operandos de denominador 2 a 8 o un natural de 2 a 4.

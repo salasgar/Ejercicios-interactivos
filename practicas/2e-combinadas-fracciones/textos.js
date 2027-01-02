@@ -175,7 +175,7 @@ export function explica1(it, { tt }) {
   const r = respuestaEj1(it);
   const arriba = base.num < 0 ? `(${MENOS}${-base.num})` : `${base.num}`;
   pasos.push(`${tt(x.paso_elevar)}: ${cuenta(`${potHtml(base, n)} = ${htmlFraccion(fraccion(base.num ** n, base.den ** n))}`)}.`);
-  if (base.num < 0) pasos.push(`${tt(n % 2 === 0 ? x.paso_par : x.paso_impar)}: ${cuenta(`${arriba}<sup>${n}</sup> = ${base.num ** n}`)}.`);
+  if (base.num < 0) pasos.push(`${tt(n % 2 === 0 ? x.paso_par : x.paso_impar)}: ${cuenta(`${arriba}<sup>${n}</sup> = ${String(base.num ** n).replace('-', MENOS)}`)}.`);
   return `${lista(pasos)}${final(tt, aTexto(r))}`;
 }
 

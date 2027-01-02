@@ -34,3 +34,13 @@ for (const [nombre, generador, explica, respuesta, semilla] of casos) {
     }
   });
 }
+
+// Revisión del tema (tarea 76 del reparto P2E): en «(−2)³ = −8» el menos del resultado es U+2212, no el guion.
+test('2e-combinadas-fracciones · ejercicio 1: con base negativa, ningún número lleva el guion como signo menos', () => {
+  for (const idioma of IDIOMAS) {
+    for (const it of generar(L.generarEj1, 761, 1500)) {
+      const html = X.explica1(it, ctx(idioma));
+      assert.ok(!/-\d/.test(plano(html)), plano(html));
+    }
+  }
+});
