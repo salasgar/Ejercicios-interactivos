@@ -31,7 +31,7 @@ export const enunciado1 = (it, idioma) => pregunta(idioma === 'en'
 
 const CONTEXTO2 = {
   acuario: P('Un acuario con forma de ortoedro', 'A cuboid fish tank'),
-  hinchable: P('Una piscina hinchable con forma de ortoedro', 'A cuboid paddling pool'),
+  hinchable: P('Una piscina hinchable con forma de ortoedro', 'A cuboid inflatable pool'),
   deposito: P('Un depósito con forma de ortoedro', 'A cuboid water tank'),
 };
 const LLENA2 = {
@@ -49,7 +49,9 @@ export const enunciado2 = (it, idioma) => {
       + pregunta('¿Cuántos minutos tarda en llenarse?');
 };
 
-export const enunciado3 = (it, idioma) => problema(`«${textoSituacion3(it, idioma)}»`)
+/** Entre comillas: «…» en español, “…” en inglés. */
+const comillas = (t, idioma) => (idioma === 'en' ? `“${t}”` : `«${t}»`);
+export const enunciado3 = (it, idioma) => problema(comillas(textoSituacion3(it, idioma), idioma))
   + pregunta(idioma === 'en' ? 'What is measured here, and in which unit is it usually given?' : '¿Qué se mide aquí y en qué unidad se suele dar?');
 
 /** «de» + lo que sigue, con «de el» contraído («del depósito de gasolina de un coche»). */
@@ -87,7 +89,7 @@ export function explica(it, { tt, idioma }) {
   } else if (it.ej === 3) {
     const { magnitud, unidad } = separaPar(it.correcta);
     pasos = [
-      `«${textoSituacion3(it, idioma)}» ${QUE_ES[magnitud][idioma]}.`,
+      `${comillas(textoSituacion3(it, idioma), idioma)} ${QUE_ES[magnitud][idioma]}.`,
       en ? `The usual unit here is ${unidad}.` : `La unidad que se usa aquí es ${unidad}.`,
     ];
   } else {

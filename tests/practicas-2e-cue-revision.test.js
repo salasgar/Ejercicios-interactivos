@@ -137,3 +137,22 @@ test('2e-volumenes: «π ≈ 3,14», y en el bloque con agujero no se promete qu
   }
   assert.ok(cajas > 100);
 });
+
+// --- 2e-capacidad (inglés) --------------------------------------------------------------------------------------------------
+
+test('2e-capacidad: «inflatable pool» (una «paddling pool» no tiene 1 m de hondo) y comillas inglesas en inglés', async () => {
+  const L = await import('../practicas/2e-capacidad/logica.js');
+  const T = await import('../practicas/2e-capacidad/textos.js');
+  let piscinas = 0;
+  for (const it of generarN(L.generar2, 8215, 600)) {
+    const e = plano(T.enunciado2(it, 'en'));
+    assert.doesNotMatch(e, /paddling/, e);
+    if (it.contexto === 'hinchable') { piscinas++; assert.match(e, /inflatable pool/, e); }
+  }
+  assert.ok(piscinas > 50);
+  for (const it of generarN(L.generar3, 8216, 300)) {
+    const en = plano(T.enunciado3(it, 'en')) + plano(T.explica(it, textos('en')));
+    assert.doesNotMatch(en, /[«»]/, en);
+    assert.match(plano(T.enunciado3(it, 'es')), /«/);
+  }
+});
