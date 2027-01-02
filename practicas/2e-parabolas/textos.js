@@ -13,6 +13,8 @@ const lista = pasos => `<ol class="pasos-ayuda">${pasos.map(p => `<li>${p}</li>`
 const solucion = (tt, t) => `<p>${tt(P('Solución', 'Solution'))}: ${cuenta(t)}</p>`;
 const MENOS = '−';
 const neg = (x, idioma) => (x < 0 ? `(${txt(x, idioma)})` : txt(x, idioma));
+/** Tarea 80: «a · (x)² ± |b| · (x) ± |c|», sin los términos que valen 0 («+ 0»). */
+const sustituida = (a, b, c, x, idioma) => `${txt(a, idioma)} · ${neg(x, idioma)}²${b === 0 ? '' : ` ${b < 0 ? MENOS : '+'} ${txt(Math.abs(b), idioma)} · ${neg(x, idioma)}`}${c === 0 ? '' : ` ${c < 0 ? MENOS : '+'} ${txt(Math.abs(c), idioma)}`}`;
 
 // --- Figuras (ninguna alt dice la solución) -----------------------------------------------------------------
 
@@ -72,8 +74,8 @@ export function situacion(it, idioma) {
 }
 function txt1(o, idioma) { const t = o[idioma]; return t[0].toUpperCase() + t.slice(1); }
 const RAZON = {
-  tarifa: P('hay una parte fija y otra que crece siempre lo mismo (lo mismo por cada minuto): eso es y = mx + n, una recta', 'there is a fixed part and a part that grows by the same amount each minute: that is y = mx + n, a straight line'),
-  taxi: P('hay una parte fija y otra que crece siempre lo mismo (lo mismo por cada kilómetro): eso es y = mx + n, una recta', 'there is a fixed part and a part that grows by the same amount each kilometre: that is y = mx + n, a straight line'),
+  tarifa: P('hay una parte fija y otra que crece siempre lo mismo (lo mismo por cada minuto): eso es y = mx + n, una recta', 'there is a fixed part and a part that grows by the same amount each minute: that is y = mx + c, a straight line'),
+  taxi: P('hay una parte fija y otra que crece siempre lo mismo (lo mismo por cada kilómetro): eso es y = mx + n, una recta', 'there is a fixed part and a part that grows by the same amount each kilometre: that is y = mx + c, a straight line'),
   valla: P('el coste es el precio del metro por el perímetro, 4 · lado: crece siempre lo mismo al alargar un metro el lado, una recta', 'the cost is the price per metre times the perimeter, 4 · side: it grows by the same amount for each extra metre of side, a straight line'),
   bici: P('la distancia crece siempre lo mismo cada hora (velocidad · tiempo): una recta', 'the distance grows by the same amount every hour (speed · time): a straight line'),
   suelo: P('el coste depende del área, lado · lado, y el lado aparece al cuadrado: y = ax², una parábola', 'the cost depends on the area, side · side, so the side appears squared: y = ax², a parabola'),
@@ -109,7 +111,11 @@ export const enunciado3 = (it, idioma) => (it.modo === 'expresion'
   ? `${ecuacion(G.funcionATexto(it.f, idioma))}${pregunta(en(idioma) ? 'What kind of function is this?' : '¿Qué tipo de función es esta?')}`
   : pregunta(en(idioma) ? 'What kind of function does this graph show?' : '¿Qué tipo de función representa esta gráfica?'));
 export function tablaSituacion(it, idioma) {
-  const { x, y } = ETQ[it.ctx], d = it.datos;
+  const d = it.datos;
+  // Tarea 80: las fichas pueden ser baldosas o cromos; la tabla dice lo mismo que el enunciado («Tiles are laid out…» con
+  // «Side (tiles)», no «Side (counters)»).
+  const o = it.ctx === 'fichas' ? OBJETO[d.objeto] : null;
+  const { x, y } = o ? { x: P(`Lado (${o.es})`, `Side (${o.en})`), y: P(`${txt1(o, 'es')} en total`, `${txt1(o, 'en')} in total`) } : ETQ[it.ctx];
   return `<table class="tabla-valores"><tr><th>${idioma === 'en' ? x.en : x.es}</th>${d.xs.map(v => `<td>${txt(v, idioma)}</td>`).join('')}</tr><tr><th>${idioma === 'en' ? y.en : y.es}</th>${d.ys.map(v => `<td>${formatoY(it, v, idioma)}</td>`).join('')}</tr></table>`;
 }
 export const enunciado4 = (it, idioma) => {
@@ -126,8 +132,8 @@ export function explica1(it, { tt, idioma }) {
     const t2 = `${txt(a, idioma)} · ${neg(x, idioma)}² = ${txt(a, idioma)} · ${txt(x * x, idioma)} = ${txt(a * x * x, idioma)}`;
     const t1 = b === 0 ? null : `${txt(b, idioma)} · ${neg(x, idioma)} = ${txt(b * x, idioma)}`;
     return `${lista([
-      `${tt(P('Sustituye x por su valor en la expresión', 'Replace x with its value in the expression'))}: ${cuenta(`y = ${txt(a, idioma)} · ${neg(x, idioma)}²${b === 0 ? '' : ` ${b < 0 ? MENOS : '+'} ${txt(Math.abs(b), idioma)} · ${neg(x, idioma)}`}${c === 0 ? '' : ` ${c < 0 ? MENOS : '+'} ${txt(Math.abs(c), idioma)}`}`)}.`,
-      `${tt(P('Primero la potencia (un número negativo al cuadrado da positivo), y luego multiplica', 'First the power (a negative number squared is positive), then multiply'))}: ${cuenta(t2)}${t1 ? `; ${cuenta(t1)}` : ''}.`,
+      `${tt(P('Sustituye x por su valor en la expresión', 'Replace x with its value in the expression'))}: ${cuenta(`y = ${sustituida(a, b, c, x, idioma)}`)}.`,
+      `${tt(x < 0 ? P('Primero la potencia (un número negativo al cuadrado da positivo), y luego multiplica', 'First the power (a negative number squared is positive), then multiply') : P('Primero la potencia y luego multiplica', 'First the power, then multiply'))}: ${cuenta(t2)}${t1 ? `; ${cuenta(t1)}` : ''}.`,
       `${tt(P('Suma todo', 'Add everything up'))}: ${cuenta(`${txt(a * x * x, idioma)}${t1 ? ` ${b * x < 0 ? MENOS : '+'} ${txt(Math.abs(b * x), idioma)}` : ''}${c === 0 ? '' : ` ${c < 0 ? MENOS : '+'} ${txt(Math.abs(c), idioma)}`} = ${txt(it.resp, idioma)}`)}.`,
     ])}${solucion(tt, `y = ${txt(it.resp, idioma)}`)}`;
   }
@@ -141,10 +147,11 @@ export function explica1(it, { tt, idioma }) {
     ])}${solucion(tt, `${tt(P('la gráfica', 'graph'))} ${letra}`)}`;
   }
   const pts = puntosDeSolucion(it);
+  const filas = pts.map(([x, y]) => `x = ${txt(x, idioma)}: ${cuenta(`y = ${sustituida(it.a, it.b, it.c, x, idioma)} = ${txt(y, idioma)}`)} → ${cuenta(par([x, y], idioma))}`).join('; ');
   return `${lista([
-    `${tt(P('Haz una tabla de valores: da a x unos valores y calcula y', 'Make a table of values: give x some values and work out y'))}: ${cuenta(pts.map(p => par(p, idioma)).join(' ; '))}.`,
+    `${tt(P('Haz una tabla de valores: da a x unos valores y calcula y', 'Make a table of values: give x some values and work out y'))}: ${filas}.`,
     `${tt(P('Toca esos puntos en la cuadrícula; todos están en un cruce y caen dentro del plano', 'Tap those points on the grid; all of them sit on a crossing inside the plane'))}.`,
-  ])}${solucion(tt, pts.map(p => par(p, idioma)).join(' ; '))}`;
+  ])}${solucion(tt, pts.map(p => par(p, idioma)).join('; '))}`;
 }
 
 export function explica2(it, { tt, idioma }) {
@@ -155,7 +162,7 @@ export function explica2(it, { tt, idioma }) {
   if (it.modo === 'vertice-expr') {
     return `${lista([
       pasoEje,
-      `${tt(P('La y del vértice se calcula poniendo esa x en la expresión', 'The y of the vertex is found by putting that x into the expression'))}: ${cuenta(`y = ${txt(a, idioma)} · ${neg(h, idioma)}² ${b < 0 ? MENOS : '+'} ${txt(Math.abs(b), idioma)} · ${neg(h, idioma)} ${c < 0 ? MENOS : '+'} ${txt(Math.abs(c), idioma)} = ${txt(k, idioma)}`)}.`,
+      `${tt(P('La y del vértice se calcula poniendo esa x en la expresión', 'The y of the vertex is found by putting that x into the expression'))}: ${cuenta(`y = ${sustituida(a, b, c, h, idioma)} = ${txt(k, idioma)}`)}.`,
     ])}${solucion(tt, par([h, k], idioma))}`;
   }
   if (it.modo === 'vertice-grafica') {
@@ -167,7 +174,10 @@ export function explica2(it, { tt, idioma }) {
   const palabra = it.resp === 'maximo' ? P('un máximo', 'a maximum') : P('un mínimo', 'a minimum');
   return `${lista([
     `${tt(conExp ? P('Mira el signo de a, el número que multiplica a x²', 'Look at the sign of a, the number that multiplies x²') : P('Mira hacia dónde se abre la curva', 'Look at which way the curve opens'))}${conExp ? `: a = ${txt(a, idioma)}` : ''}.`,
-    `${tt(a > 0 ? P('Si se abre hacia arriba, el vértice es el punto más bajo: un mínimo', 'If it opens upwards, the vertex is the lowest point: a minimum') : P('Si se abre hacia abajo, el vértice es el punto más alto: un máximo', 'If it opens downwards, the vertex is the highest point: a maximum'))}.`,
+    // Tarea 80: con la expresión se dice qué significa el signo («a = −1, negativa: se abre hacia abajo»); con la gráfica, lo que se ve.
+    `${tt(conExp
+      ? (a > 0 ? P('Como a es positiva, se abre hacia arriba: el vértice es el punto más bajo, un mínimo', 'As a is positive, it opens upwards: the vertex is the lowest point, a minimum') : P('Como a es negativa, se abre hacia abajo: el vértice es el punto más alto, un máximo', 'As a is negative, it opens downwards: the vertex is the highest point, a maximum'))
+      : (a > 0 ? P('Se abre hacia arriba: el vértice es el punto más bajo, un mínimo', 'It opens upwards: the vertex is the lowest point, a minimum') : P('Se abre hacia abajo: el vértice es el punto más alto, un máximo', 'It opens downwards: the vertex is the highest point, a maximum')))}.`,
   ])}${solucion(tt, tt(palabra))}`;
 }
 
@@ -181,7 +191,7 @@ export function explica3(it, { tt }) {
   const t = it.tipo, exp = it.modo === 'expresion';
   const por = {
     directa: exp ? P('Lleva x sola, multiplicada por un número, y nada sumado: y = mx', 'It has x on its own, times a number, and nothing added: y = mx') : P('Es una recta que pasa por el origen (0, 0)', 'It is a straight line through the origin (0, 0)'),
-    afin: exp ? P('Lleva x sin elevar y además un número sumado o restado: y = mx + n con n ≠ 0', 'It has x (not squared) and a number added or subtracted: y = mx + n with n ≠ 0') : P('Es una recta que no pasa por el origen', 'It is a straight line that does not go through the origin'),
+    afin: exp ? P('Lleva x sin elevar y además un número sumado o restado: y = mx + n con n ≠ 0', 'It has x (not squared) and a number added or subtracted: y = mx + c with c ≠ 0') : P('Es una recta que no pasa por el origen', 'It is a straight line that does not go through the origin'),
     cuadratica: exp ? P('Lleva x² (x elevada al cuadrado)', 'It has x² (x squared)') : P('Es una curva con un vértice, una parábola', 'It is a curve with a vertex, a parabola'),
     inversa: exp ? P('La x está dividiendo (en el denominador): y = k/x', 'x is dividing (in the denominator): y = k/x') : P('Son dos ramas que se acercan a los ejes sin tocarlos', 'It has two branches that get close to the axes without touching them'),
   };
@@ -275,7 +285,7 @@ export const TX = {
     'signo-de-y': P('La y del vértice tiene el signo cambiado: si está por debajo del eje horizontal, es negativa.', 'The y of the vertex has the wrong sign: if it is below the horizontal axis, it is negative.'),
     'eje-con-la-y': P('Has dado la altura del vértice (su y); el eje de simetría es la recta vertical x = …, con la x del vértice.', 'You gave the height of the vertex (its y); the axis of symmetry is the vertical line x = …, with the x of the vertex.'),
     'maximo-por-minimo': P('Se abre hacia arriba: el vértice es el punto más bajo (mínimo). Si se abre hacia abajo, es el más alto (máximo).', 'It opens upwards: the vertex is the lowest point (minimum). If it opens downwards, it is the highest (maximum).'),
-    'directa-con-afin': P('Las dos son rectas; lo que las distingue es si llevan un número sumado: y = mx pasa por el origen, y = mx + n no.', 'Both are straight lines; what tells them apart is an added number: y = mx goes through the origin, y = mx + n does not.'),
+    'directa-con-afin': P('Las dos son rectas; lo que las distingue es si llevan un número sumado: y = mx pasa por el origen, y = mx + n no.', 'Both are straight lines; what tells them apart is an added number: y = mx goes through the origin, y = mx + c does not.'),
     'division-al-reves': P('Cuidado: x/2 (dividir entre 2) es una recta; 2/x (la x dividiendo) es de proporcionalidad inversa.', 'Careful: x/2 (divide by 2) is a line; 2/x (x dividing) is an inverse proportion.'),
     'cuadratica-por-otra': P('No lleva x², así que no es una cuadrática: una cuadrática siempre tiene x al cuadrado.', 'It has no x², so it is not quadratic: a quadratic always has x squared.'),
     'cuadratica-no-vista': P('Fíjate en la x²: una función con x² (o una curva con vértice) es cuadrática.', 'Look at the x²: a function with x² (or a curve with a vertex) is quadratic.'),
