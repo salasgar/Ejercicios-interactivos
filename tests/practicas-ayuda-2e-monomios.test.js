@@ -61,7 +61,7 @@ test('ej. 2 y 4: textos revisados en la tarea 78', () => {
       const t = explica4(it, { idioma, tt: o => o[idioma], esc: x => x }).replace(/<[^>]+>/g, ' ');
       for (const l of new Set([...Object.keys(it.a.exps), ...Object.keys(it.b.exps)])) {
         const ea = it.a.exps[l] ?? 0, eb = it.b.exps[l] ?? 0;
-        assert.ok(t.includes(it.op === 'mul' ? `${l}: ${ea} + ${eb} = ${ea + eb}` : `${l}: ${ea} − ${eb} = ${ea - eb}`), t);
+        assert.ok(t.includes(!ea || !eb ? `${l}: ${ea || eb}` : it.op === 'mul' ? `${l}: ${ea} + ${eb} = ${ea + eb}` : `${l}: ${ea} − ${eb} = ${ea - eb}`), t);
       }
     }
   }

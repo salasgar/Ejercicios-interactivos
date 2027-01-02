@@ -124,6 +124,7 @@ function exponentes(it, op) {
   const letras = [...new Set([...Object.keys(it.a.exps), ...Object.keys(it.b.exps)])].sort();
   return letras.map(l => {
     const ea = it.a.exps[l] ?? 0, eb = it.b.exps[l] ?? 0;
+    if (!ea || !eb) return `${l}: ${ea || eb}`; // la letra solo está en uno de los dos: se queda con su exponente
     return `${l}: ${ea} ${op} ${eb} = ${op === '+' ? ea + eb : ea - eb}`;
   }).join('; ');
 }
