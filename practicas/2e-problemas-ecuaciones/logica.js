@@ -387,6 +387,8 @@ export function generar4Base(rng) {
       const t = tuplas(f, q);
       if (t.some(x => usadas.some(u => equivalentes(x, u)))) continue;
       if (opciones.some(o => o.pl === pl)) continue;
+      // ni la misma solución: quien resuelve cada problema para comparar no debe encontrar dos con la misma x (tarea 78)
+      if (q.x === p.x) continue;
       usadas.push(...t);
       opciones.push({ pl, p: q, correcta: false });
       break;

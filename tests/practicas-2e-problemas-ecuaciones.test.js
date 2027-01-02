@@ -253,3 +253,13 @@ test('nada reservado para el papel todavía, y lo reservado no se genera', () =>
   } finally { CASOS_HOJA.pop(); }
   assert.equal(L.esReservado(1, it), false);
 });
+
+// Tarea 78 (revisión del tema ALG): en el ej. 4 ningún distractor tiene la misma solución que el problema dado (salía en uno de
+// cada siete ítems: «5x + 3 = 23» junto a «3x + 3 = 15», las dos con x = 4).
+test('ej. 4: los distractores tienen otra solución', () => {
+  const rng = crearRng(4078);
+  for (let i = 0; i < 3000; i++) {
+    const it = L.generar4(rng);
+    for (const o of it.opciones.filter(o => !o.correcta)) assert.notEqual(o.p.x, it.dada.p.x, JSON.stringify(it));
+  }
+});
