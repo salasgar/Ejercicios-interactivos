@@ -216,3 +216,17 @@ test('casos reservados: existen desde el principio y no salen', () => {
     for (let i = 0; i < 300; i++) assert.notEqual(L.clave4(L.generar4(rng)), L.clave4(it4));
   } finally { CASOS_HOJA.length = 0; }
 });
+
+// Tarea 81 (revisión del tema GEO): los ej. 1 y 2 salen de los generadores de Pitágoras y Áreas, que ahora reservan casos de la
+// hoja «Before we start» del tema: aquí tampoco salen.
+test('los casos que reservan Pitágoras y Áreas para la hoja no salen en Caza el error', async () => {
+  const PIT = await import('../practicas/2e-pitagoras/logica.js');
+  const AR = await import('../practicas/2e-areas/logica.js');
+  const rng = crearRng(8121);
+  for (let i = 0; i < 20000; i++) {
+    const a = L.generar1(rng);
+    assert.ok(!PIT.esReservado(2, a.orig), PIT.clave2(a.orig));
+    const b = L.generar2(rng);
+    assert.ok(!AR.esReservado(1, b.orig), AR.clave1(b.orig));
+  }
+});

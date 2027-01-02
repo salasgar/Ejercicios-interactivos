@@ -61,17 +61,26 @@ function razonAreas(rng) {
   throw new Error('No sale un ítem de razón de áreas');
 }
 
+/** Tarea 81: tampoco aquí salen los casos que la práctica de origen reserva para la hoja del tema («Before we start»). */
+const sinReservaDe = (M, ej, f) => rng => {
+  for (let i = 0; i < 200; i++) {
+    const it = f(rng);
+    if (!M.esReservado(ej, it)) return it;
+  }
+  return f(rng);
+};
+
 const MODULOS = {
   1: {
     clave: PIT.clave2,
-    bruto: rng => PIT.generar2Bruto(rng),
+    bruto: sinReservaDe(PIT, 2, rng => PIT.generar2Bruto(rng)),
     correcta: o => o.calc.resultado.valor,
     candidatos: o => PIT.cands2(o),
     dec: 2, max: 2000,
   },
   2: {
     clave: AR.clave1,
-    bruto: rng => AR.generar1Bruto(rng),
+    bruto: sinReservaDe(AR, 1, rng => AR.generar1Bruto(rng)),
     correcta: o => AR.resultado1(o),
     candidatos(o) {
       const { forma, d } = o;
@@ -114,7 +123,7 @@ const MODULOS = {
   },
   4: {
     clave: clave4,
-    bruto: rng => (rng.azar() < 0.5 ? SEM.generar2Bruto(rng) : razonAreas(rng)),
+    bruto: rng => (rng.azar() < 0.5 ? sinReservaDe(SEM, 2, r => SEM.generar2Bruto(r))(rng) : razonAreas(rng)),
     correcta: o => (o.ej === 2 ? SEM.resultado2(o) : SEM.resultado5(o)),
     candidatos: o => (o.ej === 2 ? SEM.cands2(o) : SEM.cands5(o)),
     dec: 2, max: 2000,

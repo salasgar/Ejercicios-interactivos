@@ -165,6 +165,14 @@ test('los enunciados y las introducciones salen limpios en es y en', () => {
 });
 
 test('reserva: sin casos de hoja ni de examen', () => {
-  assert.equal(CASOS_HOJA.length, 0);
+  // Tarea 81: los casos de la hoja «Before we start» del tema (reparto SEG) que la práctica podía sacar tal cual
+  // (buscados en el generador sin reserva: reparto-app-2eso/salidas/81-revision-geo/hoja.mjs).
+  assert.equal(CASOS_HOJA.length, 4);
+  const reservadas = new Set(CASOS_HOJA.map(c => `${c.ejercicio}#${c.clave}`));
+  const claves = [null, L.clave1, L.clave2, L.clave3, L.clave4, L.clave5];
+  const rngR = crearRng(8120);
+  for (const [ej, gen] of [[4, L.generar4], [5, L.generar5]]) {
+    for (let i = 0; i < 20000; i++) assert.ok(!reservadas.has(`${ej}#${claves[ej](gen(rngR))}`));
+  }
   assert.equal(HUELLAS_EXAMEN.size, 0);
 });
