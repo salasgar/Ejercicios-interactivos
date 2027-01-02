@@ -24,6 +24,8 @@ export const UNIDAD = {
   cuadernos: P('cuadernos', 'notebooks'), bocadillos: P('bocadillos', 'sandwiches'), llaveros: P('llaveros', 'key rings'),
   'padre-hijo': P('años', 'years'), ahorro: P('€', '€'), estanteria: P('cómics', 'comics'),
 };
+/** «41 €» en español y «€41» en inglés; el resto de unidades, detrás (tarea 78). */
+const conUnidad = (n, u, idioma) => (!u ? `${n}` : u === '€' && idioma === 'en' ? `€${n}` : `${n} ${u}`);
 const DEFX = {
   edades: (A, B) => P(`la edad de ${B}`, `${B}’s age`),
   reparto: (A, B) => P(`los cromos de ${B}`, `${B}’s cards`),
@@ -48,15 +50,15 @@ export function problema(pl, p, nom, idioma) {
   const M = k ? MULT[k] : null;
   const t = {
     edades: P(`${A} tiene ${d} años más que ${B}. Entre los dos suman ${S} años. ¿Cuántos años tiene ${B}?`, `${A} is ${d} years older than ${B}. Together they are ${S} years old. How old is ${B}?`),
-    reparto: P(`${A} y ${B} reparten ${S} cromos. ${A} se queda con ${d} cromos más que ${B}. ¿Cuántos cromos se queda ${B}?`, `${A} and ${B} share ${S} cards. ${A} gets ${d} more cards than ${B}. How many cards does ${B} get?`),
-    cuerda: P(`Una cuerda de ${S} m se corta en dos trozos. Un trozo mide ${d} m más que el otro. ¿Cuánto mide el trozo corto?`, `A ${S} m rope is cut into two pieces. One piece is ${d} m longer than the other. How long is the short piece?`),
+    reparto: P(`${A} y ${B} reparten ${S} cromos. ${A} se queda con ${d} cromos más que ${B}. ¿Con cuántos cromos se queda ${B}?`, `${A} and ${B} share ${S} cards. ${A} gets ${d} more cards than ${B}. How many cards does ${B} get?`),
+    cuerda: P(`Una cuerda de ${S} m se corta en dos trozos. Un trozo mide ${d} m más que el otro. ¿Cuánto mide el trozo corto?`, `A rope ${S} m long is cut into two pieces. One piece is ${d} m longer than the other. How long is the short piece?`),
     consecutivos: P(`La suma de tres números consecutivos es ${S}. ¿Cuál es el menor?`, `The sum of three consecutive numbers is ${S}. Which is the smallest?`),
     patio: P(`Un patio rectangular tiene un perímetro de ${S} m. El largo mide ${d} m más que el ancho. ¿Cuánto mide el ancho?`, `A rectangular yard has a perimeter of ${S} m. The length is ${d} m more than the width. What is the width?`),
-    cuadernos: P(`${A} compra unos cuadernos de ${pr} € cada uno y un bolígrafo de ${q} €. Paga ${S} € en total. ¿Cuántos cuadernos compra?`, `${A} buys some notebooks at ${pr} € each and a pen for ${q} €. ${A} pays ${S} € in total. How many notebooks does ${A} buy?`),
-    bocadillos: P(`Un grupo pide bocadillos de ${pr} € cada uno y una botella de agua de ${q} €. La cuenta es de ${S} €. ¿Cuántos bocadillos piden?`, `A group orders sandwiches at ${pr} € each and a bottle of water for ${q} €. The bill is ${S} €. How many sandwiches do they order?`),
-    llaveros: P(`${A} compra llaveros a ${pr} € cada uno y paga ${q} € de gastos de envío. En total paga ${S} €. ¿Cuántos llaveros compra?`, `${A} buys key rings at ${pr} € each and pays ${q} € for postage. ${A} pays ${S} € in total. How many key rings does ${A} buy?`),
+    cuadernos: P(`${A} compra unos cuadernos de ${pr} € cada uno y un bolígrafo de ${q} €. Paga ${S} € en total. ¿Cuántos cuadernos compra?`, `${A} buys some notebooks at €${pr} each and a pen for €${q}. ${A} pays €${S} in total. How many notebooks does ${A} buy?`),
+    bocadillos: P(`Un grupo pide bocadillos de ${pr} € cada uno y una botella de agua de ${q} €. La cuenta es de ${S} €. ¿Cuántos bocadillos piden?`, `A group orders sandwiches at €${pr} each and a bottle of water for €${q}. The bill is €${S}. How many sandwiches do they order?`),
+    llaveros: P(`${A} compra llaveros a ${pr} € cada uno y paga ${q} € de gastos de envío. En total paga ${S} €. ¿Cuántos llaveros compra?`, `${A} buys key rings at €${pr} each and pays €${q} for postage. ${A} pays €${S} in total. How many key rings does ${A} buy?`),
     'padre-hijo': P(`El padre de ${B} tiene ${M?.es} de la edad de ${B}. Entre los dos suman ${S} años. ¿Cuántos años tiene ${B}?`, `${B}’s father is ${M?.en} as old as ${B}. Together they are ${S} years old. How old is ${B}?`),
-    ahorro: P(`${A} ha ahorrado ${M?.es} que ${B}. Entre los dos tienen ${S} €. ¿Cuántos euros tiene ${B}?`, `${A} has saved ${M?.en} as much as ${B}. Together they have ${S} €. How many euros does ${B} have?`),
+    ahorro: P(`${A} ha ahorrado ${M?.es} que ${B}. Entre los dos tienen ${S} €. ¿Cuántos euros tiene ${B}?`, `${A} has saved ${M?.en} as much as ${B}. Together they have €${S}. How many euros does ${B} have?`),
     estanteria: P(`En una estantería hay ${S} libros entre novelas y cómics. De novelas hay ${M?.es} que de cómics. ¿Cuántos cómics hay?`, `A shelf has ${S} books, novels and comics. There are ${M?.en} as many novels as comics. How many comics are there?`),
   }[pl];
   void x;
@@ -77,7 +79,7 @@ export function enunciado1(it, idioma) {
 function pasosResolver(e, tt) {
   const pasos = [];
   const f = forma(e);
-  if (e.t !== f) pasos.push(`${tt(P('Quita los paréntesis y junta', 'Remove the brackets and combine'))}: ${cuenta(f)}`);
+  if (e.t !== f) pasos.push(`${tt(e.t.includes('(') ? P('Quita los paréntesis y junta', 'Remove the brackets and combine') : P('Junta los términos semejantes', 'Collect the like terms'))}: ${cuenta(f)}`);
   let r = e.T;
   if (e.b !== 0) {
     r = e.T - e.b;
@@ -91,12 +93,13 @@ export function explica1(it, { tt, idioma }) {
   const sol = solucionEq(e).n;
   const u = UNIDAD[it.pl][idioma];
   const pasos = [
-    `${tt(P('Llama x a', 'Let x be'))} ${defX(it, idioma)}`,
+    idioma === 'es' ? `Llama x ${defX(it, idioma).replace(/^el /, 'al ').replace(/^(?!al )/, 'a ')}` : `Let x be ${defX(it, idioma)}`,
     `${tt(P('Traduce el enunciado', 'Translate the statement'))}: ${cuenta(e.t)}`,
     ...pasosResolver(e, tt),
   ];
-  const ult = it.modo === 'ecuacion' ? `${cuenta(e.t)}` : cuenta(`x = ${sol}${u ? ` ${u}` : ''}`);
-  return `${lista(pasos)}${final(tt, ult)}${it.modo === 'ecuacion' ? `<p>${tt(P('Resuelta, sale', 'Solved, it gives'))} ${cuenta(`x = ${sol}${u ? ` ${u}` : ''}`)}.</p>` : ''}`;
+  const conU = `x = ${conUnidad(sol, u, idioma)}`;
+  const ult = it.modo === 'ecuacion' ? `${cuenta(e.t)}` : cuenta(conU);
+  return `${lista(pasos)}${final(tt, ult)}${it.modo === 'ecuacion' ? `<p>${tt(P('Resuelta, sale', 'Solved, it gives'))} ${cuenta(conU)}.</p>` : ''}`;
 }
 
 // --- Ej. 2 ---------------------------------------------------------------------------------------------------------------
@@ -108,9 +111,9 @@ export function enunciado2(it, idioma) {
   const R = resto2(it);
   const t = {
     ahorros: {
-      resto: P(`Marta se gasta ${a} de sus ahorros y le quedan ${R} €. ¿Cuántos euros tenía al principio?`, `Marta spends ${a} of her savings and has ${R} € left. How many euros did she have at the start?`),
-      dos: P(`Marta se gasta ${a} de sus ahorros en ropa y ${b} de sus ahorros en un regalo. Le quedan ${R} €. ¿Cuántos euros tenía al principio?`, `Marta spends ${a} of her savings on clothes and ${b} of her savings on a present. She has ${R} € left. How many euros did she have at the start?`),
-      delresto: P(`Marta se gasta ${a} de sus ahorros en ropa y después ${b} de lo que le quedaba en un regalo. Le quedan ${R} €. ¿Cuántos euros tenía al principio?`, `Marta spends ${a} of her savings on clothes and then ${b} of what was left on a present. She has ${R} € left. How many euros did she have at the start?`),
+      resto: P(`Marta se gasta ${a} de sus ahorros y le quedan ${R} €. ¿Cuántos euros tenía al principio?`, `Marta spends ${a} of her savings and has €${R} left. How many euros did she have at the start?`),
+      dos: P(`Marta se gasta ${a} de sus ahorros en ropa y ${b} de sus ahorros en un regalo. Le quedan ${R} €. ¿Cuántos euros tenía al principio?`, `Marta spends ${a} of her savings on clothes and ${b} of her savings on a present. She has €${R} left. How many euros did she have at the start?`),
+      delresto: P(`Marta se gasta ${a} de sus ahorros en ropa y después ${b} de lo que le quedaba en un regalo. Le quedan ${R} €. ¿Cuántos euros tenía al principio?`, `Marta spends ${a} of her savings on clothes and then ${b} of what was left on a present. She has €${R} left. How many euros did she have at the start?`),
     },
     libro: {
       resto: P(`Hugo ha leído ${a} de un libro y le quedan ${R} páginas. ¿Cuántas páginas tiene el libro?`, `Hugo has read ${a} of a book and has ${R} pages left. How many pages does the book have?`),
@@ -139,7 +142,7 @@ export function explica2(it, { tt, idioma }) {
   }
   pasos.push(`${cuenta(`${Q} · x = ${R}`)} ${tt(P('(x es lo que había al principio)', '(x is the amount at the start)'))}`);
   pasos.push(`${tt(P('Divide lo que queda entre la fracción', 'Divide what is left by the fraction'))}: ${cuenta(`x = ${R} : ${Q} = ${respuesta2(it).n}`)}`);
-  return `${lista(pasos)}${final(tt, cuenta(`${respuesta2(it).n} ${u}`))}`;
+  return `${lista(pasos)}${final(tt, cuenta(conUnidad(respuesta2(it).n, u, idioma)))}`;
 }
 
 // --- Ej. 3 ---------------------------------------------------------------------------------------------------------------
@@ -150,8 +153,8 @@ export function problema3(it, idioma) {
   const t = {
     edades: P(`${A} tiene ${p.d} años más que ${B}. Entre los dos suman ${p.S} años.`, `${A} is ${p.d} years older than ${B}. Together they are ${p.S} years old.`),
     alumnos: P(`En un aula hay ${p.S} alumnos. Hay ${p.d} chicas más que chicos.`, `A class has ${p.S} students. There are ${p.d} more girls than boys.`),
-    mochila: P(`${A} compra unos cuadernos de ${p.p} € cada uno y una mochila de ${p.q} €. Paga ${p.T} € en total.`, `${A} buys some notebooks at ${p.p} € each and a backpack for ${p.q} €. ${A} pays ${p.T} € in total.`),
-    jardin: P(`Un jardín rectangular tiene un perímetro de ${p.P} m. El largo mide ${p.d} m más que el ancho.`, `A rectangular garden has a perimeter of ${p.P} m. The length is ${p.d} m more than the width.`),
+    mochila: P(`${A} compra unos cuadernos de ${p.p} € cada uno y una mochila de ${p.q} €. Paga ${p.T} € en total.`, `${A} buys some notebooks at €${p.p} each and a backpack for €${p.q}. ${A} pays €${p.T} in total.`),
+    jardin: P(`El jardín rectangular de una casa tiene un perímetro de ${p.P} m. El largo mide ${p.d} m más que el ancho.`, `The rectangular garden of a house has a perimeter of ${p.P} m. The length is ${p.d} m more than the width.`),
   }[it.ctx];
   return t[idioma];
 }
@@ -181,7 +184,9 @@ export function explica3(it, { tt, idioma }) {
   const val = v.n / v.d;
   const pasos = [
     `${tt(P('Resuelve la ecuación', 'Solve the equation'))} ${cuenta(e.t)}: ${cuenta(`x = ${dec(v, idioma)}`)}`,
-    `${tt(P('¿Es un número entero? (aquí se cuentan personas, objetos o años enteros)', 'Is it a whole number? (here we count whole people, objects or years)'))} ${tt(v.d === 1 ? P('Sí.', 'Yes.') : P('No.', 'No.'))}`,
+    it.ctx === 'jardin'
+      ? tt(P('¿Tiene que ser entero? No: es una longitud, puede tener decimales.', 'Does it have to be a whole number? No: it is a length, it can have decimals.'))
+      : `${tt(P('¿Es un número entero? (aquí se cuentan personas, objetos o años enteros)', 'Is it a whole number? (here we count whole people, objects or years)'))} ${tt(v.d === 1 ? P('Sí.', 'Yes.') : P('No.', 'No.'))}`,
     `${tt(P('¿Es positivo?', 'Is it positive?'))} ${tt(val > 0 ? P('Sí.', 'Yes.') : P('No.', 'No.'))}`,
     `${tt(P('¿Es un tamaño razonable para este problema?', 'Is it a reasonable size for this problem?'))} ${tt(correcta3(it) === 'no-creible' ? P('No.', 'No.') : val > 0 && v.d === 1 ? P('Sí.', 'Yes.') : P('No se puede decir: ya falla antes.', 'Cannot say: it already fails before.'))}`,
   ];
