@@ -67,3 +67,20 @@ test('ej. 4: sin punto dentro de las comillas, sin «: La», y «Has elegido …
     }
   }
 });
+
+// Revisión de la tarea 83 (P2E), segunda pasada de Chrome: con los equipos salía «La mediana de el equipo B…», y tras
+// «es falsa.» el dato de los grupos empezaba con minúscula («es falsa. rango: el equipo A = 4…»).
+test('ej. 4: «del equipo», nunca «de el»; y tras «es falsa.», mayúscula', () => {
+  let goles = 0;
+  for (const it of generarN(L.generar4, 8324, 1500)) {
+    if (it.ctx === 'goles' && it.modo === 'grupos') goles++;
+    const n = L.opcionesDe(it).length, buena = L.correctaDe(it);
+    for (let k = 0; k < n; k++) assert.doesNotMatch(L.etiqueta(it, k, 'es'), /\b(de|a) el\b/, L.etiqueta(it, k, 'es'));
+    for (const idioma of ['es', 'en']) {
+      const html = explica(it, ctx(idioma), (buena + 1) % n);
+      assert.doesNotMatch(html, /\b(de|a) el\b/);
+      assert.doesNotMatch(html, /(falsa|false)\. [a-záéíóú]/, html);
+    }
+  }
+  assert.ok(goles > 0, 'sin ítems de dos equipos');
+});

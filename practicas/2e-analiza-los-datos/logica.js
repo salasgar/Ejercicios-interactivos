@@ -238,9 +238,13 @@ const noTrivial = datos => a => {
 // Revisión de la tarea 83: `E.afirmaciones` escribe las falsas de porcentaje con el de otra fila, que puede no ser un
 // decimal corto («El 125/6 % de los datos es 10»); esas no se usan.
 const sinFraccion = a => !/\d\/\d/.test(a.texto.es);
+// «La mediana de el equipo B…» → «del equipo B» (tarea 83: las plantillas de `compararGrupos` ponen «de ${nombre}» y los
+// equipos llevan «el»).
+const contraer = t => t.replace(/\bde el\b/g, 'del').replace(/\ba el\b/g, 'al');
+const conContracciones = a => ({ ...a, texto: { ...a.texto, es: contraer(a.texto.es) } });
 export const afirmacionesDe = it => (it.modo === 'tabla'
   ? E.afirmaciones(E.tablaFrecuencias(it.datos.map(x => F(x))), it.ctx).filter(noTrivial(it.datos)).filter(sinFraccion)
-  : E.compararGrupos(E.tablaFrecuencias(it.datosA.map(x => F(x))), E.tablaFrecuencias(it.datosB.map(x => F(x))), { nombres: NOMBRES_GRUPOS[it.ctx] }));
+  : E.compararGrupos(E.tablaFrecuencias(it.datosA.map(x => F(x))), E.tablaFrecuencias(it.datosB.map(x => F(x))), { nombres: NOMBRES_GRUPOS[it.ctx] }).map(conContracciones));
 const familia = clave => tipoConclusion(clave, 'tabla');
 
 export function generar4Bruto(rng) {

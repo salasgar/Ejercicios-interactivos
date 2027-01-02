@@ -108,7 +108,8 @@ function hecho(it, clave, idioma) {
     const [A, B] = NOMBRES_GRUPOS[it.ctx];
     const f = { media: E.media, mediana: E.mediana, rango: E.rango }[k];
     const nm = { media: P('media', 'mean'), mediana: P('mediana', 'median'), rango: P('rango', 'range') }[k][idioma];
-    return `${nm}: ${A[idioma]} = ${aprox(f(ta).valor, idioma)}, ${B[idioma]} = ${aprox(f(tb).valor, idioma)}.`;
+    // Con mayúscula: va al principio de un paso o detrás de «es falsa.» (tarea 83).
+    return `${nm[0].toUpperCase()}${nm.slice(1)}: ${A[idioma]} = ${aprox(f(ta).valor, idioma)}, ${B[idioma]} = ${aprox(f(tb).valor, idioma)}.`;
   }
   const N = tabla.N;
   if (k === 'moda') return en ? `The biggest frequency is ${Math.max(...tabla.filas.map(r => r.f))}: ${tabla.filas.filter(r => r.f === Math.max(...tabla.filas.map(x => x.f))).map(r => num(r.x, idioma)).join(', ')} is the mode.` : `La mayor frecuencia es ${Math.max(...tabla.filas.map(r => r.f))}: la moda es ${tabla.filas.filter(r => r.f === Math.max(...tabla.filas.map(x => x.f))).map(r => num(r.x, idioma)).join(', ')}.`;
