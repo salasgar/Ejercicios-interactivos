@@ -202,7 +202,7 @@ const DETECTOR = {
   simplifica: /^Simplify /, semejantes: /^Write down the like terms in /, sustituye: /^Substitute x = \d+ into /, grado: /^Find the degree of /,
   independiente: /^Write down the constant term of /, coeficiente: /^Write down the coefficient of x² in /, desarrolla: /^Expand /,
   potencia: /^Write .* as a power\.$/, factoriza: /^Factorise /, 'factor-comun': /^Write down a common factor of /, resuelve: /^Solve /,
-  comprueba: /^Check whether x = -?\d+ is a solution of /, miembros: /^Write down both sides of /, clasifica: /^Say whether .* is linear or quadratic\.$/,
+  comprueba: /^Check whether x = −?\d+ is a solution of /, miembros: /^Write down both sides of /, clasifica: /^Say whether .* is linear or quadratic\.$/,
   coeficientes: /^Write down the coefficients of /, siguiente: /^Write down the next term of the sequence: /, general: /^Find the nth term of the sequence: /,
   diferencia: /^Find the common difference of the sequence: /, decimo: /^Find the 10th term of the sequence: /,
 };
@@ -210,7 +210,7 @@ const DETECTOR_ES = {
   simplifica: /^Simplifica /, semejantes: /^Escribe los términos semejantes de /, sustituye: /^Sustituye x = \d+ en /, grado: /^Halla el grado de /,
   independiente: /^Escribe el término independiente de /, coeficiente: /^Escribe el coeficiente de x² en /, desarrolla: /^Desarrolla /,
   potencia: /^Escribe .* como una potencia\.$/, factoriza: /^Factoriza /, 'factor-comun': /^Escribe un factor común de /, resuelve: /^Resuelve /,
-  comprueba: /^Comprueba si x = -?\d+ es solución de /, miembros: /^Escribe los dos miembros de /, clasifica: /^Indica si .* es de primer o de segundo grado\.$/,
+  comprueba: /^Comprueba si x = −?\d+ es solución de /, miembros: /^Escribe los dos miembros de /, clasifica: /^Indica si .* es de primer o de segundo grado\.$/,
   coeficientes: /^Escribe los coeficientes de /, siguiente: /^Escribe el siguiente término de la sucesión: /, general: /^Halla el término general de la sucesión: /,
   diferencia: /^Halla la diferencia común de la sucesión: /, decimo: /^Halla el término 10 de la sucesión: /,
 };
@@ -433,5 +433,13 @@ test('casos reservados: existen desde el principio y no salen', () => {
     const it = g(rng);
     assert.equal(typeof L.huellaDe(ej, it), 'string');
     assert.equal(L.esReservado(ej, it), false);
+  }
+});
+
+// Tarea 78 (revisión del tema ALG): el valor de x de «Check whether x = … / Substitute x = …» lleva el signo menos de verdad
+// («x = −2»; salía «x = -2» en 13 de cada 1000 consignas).
+test('ej. 3: sin guion como signo menos en las consignas ni en sus traducciones', () => {
+  for (const it of generarN(L.generar3, 378, 4000)) {
+    for (const t of [sinHtml(it.notacion), ...it.opciones.map(o => o.texto)]) assert.ok(!/(^|[\s(=])-\d/.test(t), t);
   }
 });

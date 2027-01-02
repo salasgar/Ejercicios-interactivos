@@ -60,6 +60,8 @@ const masMenos = (rng, v, deltas) => v + rng.elegir(deltas);
 const gcd = (a, b) => (b === 0 ? Math.abs(a) : gcd(b, a % b));
 const enRango = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
 const SG = s => (s > 0 ? '+' : MENOS);
+/** Un entero con el signo menos de verdad («−2», no «-2»: tarea 78). */
+const conMenos = n => String(n).replace('-', MENOS);
 const W = s => (s > 0 ? 'plus' : 'minus');
 const sign = rng => (rng.azar() < 0.5 ? 1 : -1);
 
@@ -330,7 +332,7 @@ export const clave1 = CLAVES[1];
 export const CONSIGNAS = [
   { id: 'simplifica', tipos: ['X'], en: d => `Simplify ${d.obj}.`, es: d => `Simplifica ${d.obj}.` },
   { id: 'semejantes', tipos: ['X'], en: d => `Write down the like terms in ${d.obj}.`, es: d => `Escribe los términos semejantes de ${d.obj}.` },
-  { id: 'sustituye', tipos: ['X', 'M', 'P', 'S'], en: d => `Substitute x = ${d.v} into ${d.obj}.`, es: d => `Sustituye x = ${d.v} en ${d.obj}.` },
+  { id: 'sustituye', tipos: ['X', 'M', 'P', 'S'], en: d => `Substitute x = ${conMenos(d.v)} into ${d.obj}.`, es: d => `Sustituye x = ${conMenos(d.v)} en ${d.obj}.` },
   { id: 'grado', tipos: ['X', 'M', 'P', 'S'], en: d => `Find the degree of ${d.obj}.`, es: d => `Halla el grado de ${d.obj}.` },
   { id: 'independiente', tipos: ['M'], en: d => `Write down the constant term of ${d.obj}.`, es: d => `Escribe el término independiente de ${d.obj}.` },
   { id: 'coeficiente', tipos: ['M'], en: d => `Write down the coefficient of x² in ${d.obj}.`, es: d => `Escribe el coeficiente de x² en ${d.obj}.` },
@@ -339,7 +341,7 @@ export const CONSIGNAS = [
   { id: 'factoriza', tipos: ['S'], en: d => `Factorise ${d.obj}.`, es: d => `Factoriza ${d.obj}.` },
   { id: 'factor-comun', tipos: ['S'], en: d => `Write down a common factor of ${d.obj}.`, es: d => `Escribe un factor común de ${d.obj}.` },
   { id: 'resuelve', tipos: ['L', 'Q'], en: d => `Solve ${d.obj}.`, es: d => `Resuelve ${d.obj}.` },
-  { id: 'comprueba', tipos: ['L', 'Q'], en: d => `Check whether x = ${d.v} is a solution of ${d.obj}.`, es: d => `Comprueba si x = ${d.v} es solución de ${d.obj}.` },
+  { id: 'comprueba', tipos: ['L', 'Q'], en: d => `Check whether x = ${conMenos(d.v)} is a solution of ${d.obj}.`, es: d => `Comprueba si x = ${conMenos(d.v)} es solución de ${d.obj}.` },
   { id: 'miembros', tipos: ['L', 'Q'], en: d => `Write down both sides of ${d.obj}.`, es: d => `Escribe los dos miembros de ${d.obj}.` },
   { id: 'clasifica', tipos: ['L', 'Q'], en: d => `Say whether ${d.obj} is linear or quadratic.`, es: d => `Indica si ${d.obj} es de primer o de segundo grado.` },
   { id: 'coeficientes', tipos: ['Q'], en: d => `Write down the coefficients of ${d.obj}.`, es: d => `Escribe los coeficientes de ${d.obj}.` },
