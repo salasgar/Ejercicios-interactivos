@@ -162,9 +162,8 @@ test('los enunciados no dan la solución', () => {
   for (const it of generarN(L.generar3, 72, 400)) if (it.p !== it.I) assert.ok(!sale(enunciado3(it, 'en'), it.p), `${it.ctx} ${it.I} ${it.p}`);
 });
 
-test('nada reservado para el papel todavía, y lo reservado no se genera', () => {
+test('lo reservado para el papel no se genera (los casos de la hoja, en practicas-2e-pro-hoja-antes-de-empezar.test.js)', () => {
   assert.equal(HUELLAS_EXAMEN.size, 0);
-  assert.equal(CASOS_HOJA.length, 0);
   for (const it of generarN(L.generar3, 81, 200)) assert.equal(L.esReservado(3, it), false);
   const item = L.generar3(crearRng(5));
   const guardado = CASOS_HOJA.length;

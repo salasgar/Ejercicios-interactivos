@@ -199,9 +199,8 @@ test('la tabla del ej. 3 tiene las dos magnitudes y el enunciado del ej. 1 no da
   }
 });
 
-test('nada reservado para el papel todavía, y lo reservado no se genera', () => {
+test('lo reservado para el papel no se genera (los casos de la hoja, en practicas-2e-pro-hoja-antes-de-empezar.test.js)', () => {
   assert.equal(HUELLAS_EXAMEN.size, 0);
-  assert.equal(CASOS_HOJA.length, 0);
   for (const it of generarN(L.generarDirecta, 81, 200)) assert.equal(L.esReservado(1, it), false);
   const item = L.generarCompuesta(crearRng(5));
   const guardado = CASOS_HOJA.length;

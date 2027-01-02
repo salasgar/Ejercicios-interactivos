@@ -168,9 +168,8 @@ test('el español usa «:» y «·», nunca «×»; los decimales no aparecen po
   }
 });
 
-test('nada reservado para el papel todavía, y lo reservado no se genera', () => {
+test('lo reservado para el papel no se genera (los casos de la hoja, en practicas-2e-pro-hoja-antes-de-empezar.test.js)', () => {
   assert.equal(HUELLAS_EXAMEN.size, 0);
-  assert.equal(CASOS_HOJA.length, 0);
   for (const it of generarN(L.generarEj1, 58, 200)) assert.equal(L.esReservado(1, it), false);
   const item = L.generarEj3(crearRng(5));
   const guardado = CASOS_HOJA.length;
