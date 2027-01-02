@@ -252,9 +252,9 @@ test('los textos, los enunciados y los feedbacks salen limpios en los dos idioma
   assert.ok(limpio(dato));
 });
 
-test('nada reservado para el papel todavía, y los decimales del texto usan la coma o el punto según el idioma', () => {
+test('lo reservado para el papel (la hoja «Before we start», tarea 76), y los decimales del texto usan la coma o el punto según el idioma', () => {
   assert.equal(HUELLAS_EXAMEN.size, 0);
-  assert.equal(CASOS_HOJA.length, 0);
+  assert.deepEqual(CASOS_HOJA, [{ ejercicio: 1, clave: '3.6:0.4' }]);
   const it = { n: '2.5', op: '*', c: '0.5' };
   assert.match(expresion3(it, 'es'), /2,5 · 0,5/);
   assert.match(expresion3(it, 'en'), /2\.5 · 0\.5/);
