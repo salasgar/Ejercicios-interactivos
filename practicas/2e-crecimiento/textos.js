@@ -98,7 +98,7 @@ const historia4 = (it, idioma) => {
   const [a, b] = it.nombres;
   return `<p class="problema">${idioma === 'en'
     ? `${a} and ${b} set off together on their bikes from the same place to the same village. The graph shows the distance each one has travelled: ${a} with a solid line and ${b} with a dashed line.`
-    : `${a} y ${b} salen juntos en bici desde el mismo sitio hasta el mismo pueblo. La gráfica muestra la distancia que lleva recorrida cada uno: ${a} con línea continua y ${b} con línea discontinua.`}</p>`;
+    : `${a} y ${b} salen a la vez en bici desde el mismo sitio hasta el mismo pueblo. La gráfica muestra la distancia que lleva recorrida cada ciclista: ${a} con línea continua y ${b} con línea discontinua.`}</p>`;
 };
 export const enunciado4 = (it, idioma) => {
   const yo = it.nombres[it.quien], otro = it.nombres[1 - it.quien];
@@ -106,7 +106,7 @@ export const enunciado4 = (it, idioma) => {
     ? (idioma === 'en' ? 'Who got to the village first?' : '¿Quién llegó antes al pueblo?')
     : it.modo === 'cuanto'
       ? (idioma === 'en' ? `How many minutes did ${yo} take to get to the village?` : `¿Cuántos minutos tardó ${yo} en llegar al pueblo?`)
-      : (idioma === 'en' ? `${yo} arrived first. How many minutes before ${otro} did ${yo} arrive?` : `${yo} llegó antes. ¿Cuántos minutos antes llegó que ${otro}?`);
+      : (idioma === 'en' ? `${yo} arrived first. How many minutes before ${otro} did ${yo} arrive?` : `${yo} llegó antes. ¿Cuántos minutos antes que ${otro} llegó?`);
   return `${historia4(it, idioma)}${pregunta(q)}`;
 };
 
@@ -114,7 +114,7 @@ export const enunciado4 = (it, idioma) => {
 
 const intervalosTxt = (it, indices, idioma) => {
   const c = cortesDe(it.caso.grafica), ex = eje(it, 'x', idioma);
-  return indices.map(i => `${conUnidad(c[i], ex, idioma)} ${idioma === 'en' ? 'to' : 'a'} ${conUnidad(c[i + 1], ex, idioma)}`).join('; ');
+  return indices.map(i => `${idioma === 'en' ? 'from' : 'de'} ${txt(c[i], idioma)} ${idioma === 'en' ? 'to' : 'a'} ${conUnidad(c[i + 1], ex, idioma)}`).join('; ');
 };
 
 export function explica1(it, { tt, idioma }) {
@@ -146,7 +146,7 @@ export function explica3(it, { tt, idioma }) {
       `${tt(P('Busca la gráfica que, de izquierda a derecha, hace justo eso y en ese orden', 'Look for the graph that, from left to right, does exactly that in that order'))}.`]
     : [`${tt(P('Recorre la gráfica de izquierda a derecha', 'Follow the graph from left to right'))}: ${perfilTxt(perfil, idioma)}.`,
       `${tt(P('Busca la frase que cuenta esas fases, en ese orden', 'Look for the sentence that tells those phases, in that order'))}.`];
-  const sol = it.modo === 'a-grafica' ? `${tt(P('la gráfica', 'graph'))} ${'ABCD'[it.correcta]}` : `«${situacion(it, it.perfil, idioma)}»`;
+  const sol = it.modo === 'a-grafica' ? `${tt(P('la gráfica', 'graph'))} ${'ABCD'[it.correcta]}` : (idioma === 'en' ? `“${situacion(it, it.perfil, idioma)}”` : `«${situacion(it, it.perfil, idioma)}»`);
   return `${lista(lineas)}<p>${tt(P('Solución', 'Solution'))}: ${cuenta(sol)}</p>`;
 }
 
