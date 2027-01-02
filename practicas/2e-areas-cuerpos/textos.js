@@ -39,7 +39,7 @@ export const figuraHtml = (it, idioma) => `<div class="figura-cuerpo">${figura(i
 const que = (it, idioma) => (it.spec.tipo === 'esfera' ? AREA_ESFERA[idioma] : AREA[it.pedido][idioma]);
 const conPi = it => ['cilindro', 'cono', 'esfera'].includes(it.spec.tipo);
 const enunciadoBase = (it, idioma, extra = '') => pregunta(idioma === 'en'
-  ? `Calculate ${que(it, idioma)} of ${nombreCuerpo(it.spec, idioma)}. All the measures are in cm.${conPi(it) ? ' Use π ≈ 3.14.' : ''}${extra}`
+  ? `Calculate ${que(it, idioma)} of ${nombreCuerpo(it.spec, idioma)}. All the measurements are in cm.${conPi(it) ? ' Use π ≈ 3.14.' : ''}${extra}`
   : `Calcula ${que(it, idioma)} de ${nombreCuerpo(it.spec, idioma)}. Todas las medidas están en cm.${conPi(it) ? ' Usa π ≈ 3,14.' : ''}${extra}`);
 export const enunciado1 = (it, idioma) => enunciadoBase(it, idioma);
 export const enunciado2 = (it, idioma) => enunciadoBase(it, idioma, it.dato === 'diametro'
@@ -51,14 +51,26 @@ export const enunciado5 = (it, idioma) => {
   const en = idioma === 'en';
   const que5 = { ortoedro: P('la diagonal D del ortoedro (de una esquina a la opuesta, por dentro)', 'the diagonal D of the cuboid (from one corner to the opposite one, through the inside)'),
     piramide: P('la altura h de la pirámide', 'the height h of the pyramid'), cono: P('la altura h del cono', 'the height h of the cone') }[it.familia][idioma];
-  return problema(en ? `Calculate ${que5}. All the measures are in cm.` : `Calcula ${que5}. Todas las medidas están en cm.`);
+  return problema(en ? `Calculate ${que5}. All the measurements are in cm.` : `Calcula ${que5}. Todas las medidas están en cm.`);
 };
 
 // --- Explicaciones ------------------------------------------------------------------------------
 
+/** Lo que hay que hallar antes con los datos de la figura: el radio si da el diámetro, la apotema si da la altura. */
+function pasosPrevios(it, idioma) {
+  const s = it.spec, en = idioma === 'en', cm = x => C.medidaATexto(C.medida(x, 'cm'), idioma);
+  if (it.dato === 'diametro') return [en ? `The diameter is ${cm(2 * s.radio)}, so the radius is half of it: ${cm(s.radio)}.` : `El diámetro es ${cm(2 * s.radio)}, así que el radio es la mitad: ${cm(s.radio)}.`];
+  if (it.ej === 3 && it.dato === 'altura') {
+    const p = C.pitagorasEspacio({ tipo: 'apotema-piramide', lado: s.lado, altura: s.altura, unidad: 'cm' });
+    // La pieza llama g a la apotema; en la pirámide es a, como en la introducción (a² = h² + (l/2)²).
+    return [en ? 'First the slant height a, with Pythagoras: a² = h² + (l/2)².' : 'Primero la apotema a, con Pitágoras: a² = h² + (l/2)².', ...p.pasos.map(x => x[idioma].replace(/\bg\b/g, 'a'))];
+  }
+  return [];
+}
+
 export function explica(it, { tt, idioma }) {
   const r = solucion(it);
-  return `${lista(r.pasos.map(p => p[idioma]))}${tsol(tt, r.texto(idioma))}`;
+  return `${lista([...pasosPrevios(it, idioma), ...r.pasos.map(p => p[idioma])])}${tsol(tt, r.texto(idioma))}`;
 }
 export const explica1 = explica, explica2 = explica, explica3 = explica, explica4 = explica, explica5 = explica;
 

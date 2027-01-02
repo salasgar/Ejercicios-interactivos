@@ -93,3 +93,29 @@ test('2e-poliedros ej. 2: sin medidas a la vista, «cubo» no sale de distractor
   }
   assert.ok(cajas > 200, `${cajas}`);
 });
+
+// --- 2e-areas-cuerpos -------------------------------------------------------------------------------------------------------
+
+test('2e-areas-cuerpos: el «No lo sé» halla antes lo que la figura no da (la apotema con Pitágoras, el radio del diámetro)', async () => {
+  const L = await import('../practicas/2e-areas-cuerpos/logica.js');
+  const T = await import('../practicas/2e-areas-cuerpos/textos.js');
+  const cuenta = { altura: 0, diametro: 0 };
+  for (const [gen, semilla] of [[L.generar2, 8209], [L.generar3, 8210], [L.generar4, 8211]]) {
+    for (const it of generarN(gen, semilla, 1500)) {
+      for (const idioma of ['es', 'en']) {
+        const e = plano(T.explica(it, textos(idioma)));
+        const s = it.spec, n = x => (idioma === 'es' ? String(x).replace('.', ',') : String(x));
+        if (it.ej === 3 && it.dato === 'altura') {
+          cuenta.altura++;
+          assert.ok(e.includes(`a² = ${n(s.altura)}² + ${n(s.lado / 2)}²`) && e.includes(`a = √${n(s.apotema ** 2)} = ${n(s.apotema)} cm`), e);
+        } else assert.doesNotMatch(e, /a² = /, e);
+        if (it.dato === 'diametro') {
+          cuenta.diametro++;
+          assert.ok(e.includes(idioma === 'es' ? `El diámetro es ${n(2 * s.radio)} cm, así que el radio es la mitad: ${n(s.radio)} cm.` : `The diameter is ${n(2 * s.radio)} cm, so the radius is half of it: ${n(s.radio)} cm.`), e);
+        }
+      }
+      assert.doesNotMatch(plano(T[`enunciado${it.ej}`](it, 'en')), /measures are/);
+    }
+  }
+  assert.ok(cuenta.altura > 300 && cuenta.diametro > 300, JSON.stringify(cuenta));
+});
