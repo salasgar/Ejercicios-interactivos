@@ -1,0 +1,66 @@
+2e-fracciones-signo: 19 errores con nombre: suma-arriba-y-abajo, suma-solo-cambia-denominador, signo-perdido, resta-arriba-y-abajo, signo-del-primero, natural-al-numerador, multiplica-en-cruz, multiplica-sumando-denominadores, no-invierte, invierte-la-primera, invierte-las-dos, multiplica-los-sumandos, da-el-resultado-de-la-cuenta, copia-un-sumando, da-el-factor-comun, da-la-suma-sin-el-factor, solo-un-producto, misma-operacion, orden-invertido
+2e-combinadas-fracciones: 35 errores con nombre: eleva-solo-el-numerador, base-por-exponente, eleva-solo-el-denominador, multiplica-solo-el-numerador, suma-el-exponente, da-la-vuelta-sin-motivo, potencia-par-negativa, no-invierte-exponente-negativo, exponente-negativo-da-negativo, signo-perdido, suma-exponentes, eleva-exponentes, multiplica-en-vez-de-dividir, invierte-la-primera, invierte-las-dos, resta-arriba-y-abajo, suma-arriba-y-abajo, divide-en-vez-de-multiplicar, exponentes-al-reves, multiplica-exponentes, resta-exponentes, confunde-la-operacion, en-cruz-al-sumar, signo-del-primero, suma-en-vez-de-multiplicar, multiplica-sumando-denominadores, suma-solo-cambia-denominador, no-invierte, suma-multiplicando-denominadores, multiplica-en-cruz, natural-al-numerador, producto-denominador-comun, natural-por-ambos, suma-base-y-exponente, ignora-el-exponente
+2e-decimales: 8 errores con nombre: coma-solo-en-divisor, olvida-coma-cociente, operacion-contraria, alinea-a-la-derecha, coma-corrida, coma-mal-puesta, fraccion-como-decimas, equivalencia-equivocada
+2e-recta-y-orden: 2 errores con nombre: marca-vecina, signo-invertido
+2e-problemas-fracciones: 20 errores con nombre: queda-en-vez-de-parte, total-en-vez-de-resto, fraccion-del-total, calcula-lo-que-queda, divide-sin-multiplicar, fraccion-al-reves, solo-primer-paso, olvida-numeradores, fraccion-de-la-parte, multiplica-por-denominador, suma-la-fraccion-al-resto, divide-solo-entre-lo-que-queda, olvida-lo-que-queda, no-redondea, coma-corrida, redondea-truncando, redondea-al-alza, cociente-con-decimales, olvida-un-articulo, da-el-gasto
+2e-decimales-periodicos: 12 errores con nombre: periodico-como-exacto, confunde-puro-y-mixto, exacto-como-periodico, no-simplifica-antes, confunde-partes-decimal, mezcla-ante-y-periodo, periodo-de-mas-cifras, no-resta-el-anteperiodo, denominador-sin-ceros, periodo-como-decimal-exacto, olvida-la-parte-entera, numerador-sin-restar-nada
+2e-aproximacion: 9 errores con nombre: redondea-en-vez-de-truncar, orden-equivocado, trunca-en-vez-de-redondear, da-el-error-absoluto, no-pasa-a-porcentaje, divide-entre-el-dato-medido, da-el-relativo, error-con-signo, da-el-dato-medido
+2e-leelo-frd: 10 errores con nombre: vocabulario-confundido, numerador-denominador, otro-numero, decimales-mal-colocados, cifras-cambiadas, entero-y-numerador, sin-periodo, teen-ty, consigna-confundida, palabra-que-no-encaja
+2e-errores-frd: 23 errores con nombre: invierte-las-dos, invierte-la-primera, no-invierte, signo-perdido, resta-arriba-y-abajo, suma-solo-cambia-denominador, suma-arriba-y-abajo, multiplica-sumando-denominadores, multiplica-en-cruz, natural-al-numerador, signo-del-primero, olvida-coma-cociente, operacion-contraria, coma-solo-en-divisor, deja-una-cifra-de-menos, deja-una-cifra-de-mas, redondea-en-vez-de-truncar, trunca-en-vez-de-redondear, no-resta-el-anteperiodo, numerador-sin-restar-nada, periodo-como-decimal-exacto, denominador-sin-ceros, olvida-la-parte-entera
+deTexto("3,5") = 3.5
+deTexto("3.5") = 3.5
+deTexto("−3,5") = -3.5
+deTexto("-3.5") = -3.5
+deTexto(" 3,50 ") = 3.5
+deTexto(",5") = 0.5
+deTexto("1500") = 1500
+deTexto("1.500") = 1.5
+leerNumero("3") = 3
+leerNumero("-3") = null
+leerNumero("−3") = null
+leerNumero("03") = 3
+leerNumero(" 3 ") = 3
+leerNumero("3,0") = null
+problemas ej. 2: respuestas de 1000 o más: 1477 de 20 000 (litros)
+problemas ej. 3, tablas: 3136; largo de la tabla de 200 a 500 cm
+aproximación ej. 3, tablas: 3809; largo de 2 a 5 m
+
+RESUMEN (distintos / máx. de N / máx. de los 3000 primeros / repetidos seguidos sin el filtro de la base / variantes / «No lo sé» ≤ car.)
+2e-fracciones-signo ej. 1: 12276 · 0.06 % · 0.13 % · 1 · {"entero":6508,"fracs":13492} · 326
+2e-fracciones-signo ej. 2: 12442 · 0.04 % · 0.10 % · 3 · {"*":10304,":":9696} · 335
+2e-fracciones-signo ej. 3: 11241 · 0.08 % · 0.17 % · 1 · {"suma":9277,"resultado":6035,"resta":4688} · 309
+2e-fracciones-signo ej. 4: 9253 · 0.04 % · 0.13 % · 2 · {"suma":3928,"div-dividendo":3954,"div-divisor":4009,"resta":4029,"mult":4080} · 156
+2e-combinadas-fracciones ej. 1: 251 · 2.23 % · 2.33 % · 172 · {"neg":8045,"expneg":3717,"pos":8238} · 226
+2e-combinadas-fracciones ej. 2: 6166 · 0.11 % · 0.27 % · 8 · {"pot":4866,"cocExp":3036,"prodExp":3168,"coc":3519,"prod":5411} · 137
+2e-combinadas-fracciones ej. 3: 19668 · 0.01 % · 0.07 % · 0 · {"":20000} · 305
+2e-combinadas-fracciones ej. 4: 18339 · 0.03 % · 0.07 % · 1 · {"":20000} · 331
+2e-decimales ej. 1: 13487 · 0.03 % · 0.10 % · 0 · {"":20000} · 157
+2e-decimales ej. 2: 19957 · 0.01 % · 0.03 % · 0 · {"":20000} · 243
+2e-decimales ej. 3: 10512 · 0.06 % · 0.10 % · 3 · {":":8507,"*":11493} · 114
+2e-decimales ej. 4: 1427 · 0.63 % · 0.90 % · 44 · {"suma":3950,"entre":8063,"por":7987} · 107
+2e-recta-y-orden ej. 1: 11336 · 0.34 % · 0.53 % · 10 · {"":20000} · 258
+2e-recta-y-orden ej. 2: 444 · 0.56 % · 0.80 % · 68 · {"situar":10012,"leer":9988} · 169
+2e-recta-y-orden ej. 3: 6058 · 0.68 % · 0.73 % · 36 · {"":20000} · 276
+2e-recta-y-orden ej. 4: 19942 · 0.01 % · 0.07 % · 0 · {"":20000} · 139
+2e-problemas-fracciones ej. 1: 12043 · 0.06 % · 0.17 % · 1 · {"resto":4535,"de":11010,"dede":4455} · 262
+2e-problemas-fracciones ej. 2: 7203 · 0.06 % · 0.17 % · 0 · {"parte":8903,"queda":11097} · 185
+2e-problemas-fracciones ej. 3: 11839 · 0.10 % · 0.20 % · 1 · {"peso":7217,"trozos":9731,"cambio":3052} · 227
+2e-decimales-periodicos ej. 1: 3155 · 0.95 % · 1.07 % · 16 · {"puro":6637,"exacto":6806,"mixto":6557} · 253
+2e-decimales-periodicos ej. 2: 14939 · 0.11 % · 0.23 % · 3 · {"":20000} · 130
+2e-decimales-periodicos ej. 3: 6899 · 0.38 % · 0.63 % · 11 · {"":20000} · 226
+2e-decimales-periodicos ej. 4: 762 · 0.94 % · 1.10 % · 60 · {"carrera":8403,"reparto":3185,"tarta":8412} · 224
+2e-aproximacion ej. 1: 18350 · 0.03 % · 0.10 % · 0 · {"truncar":9845,"redondear":10155} · 192
+2e-aproximacion ej. 2: 1247 · 0.43 % · 0.53 % · 34 · {"relativo":9974,"absoluto":10026} · 228
+2e-aproximacion ej. 3: 12602 · 0.14 % · 0.20 % · 1 · {"cuerda":3383,"tabla":3809,"bolsas":3228,"autobuses":6272,"dinero":3308} · 242
+2e-aproximacion ej. 4: 19982 · 0.01 % · 0.03 % · 0 · {"gasolina":3864,"compra":14568,"viaje":1568} · 238
+2e-leelo-frd ej. 1: 18292 · 0.02 % · 0.07 % · 0 · {"palabra-es_en":10022,"palabra-en_es":9978} · 563
+2e-leelo-frd ej. 2: 6393 · 0.27 % · 0.37 % · 8 · {"decimal-escribe":2409,"mixto-lee":1665,"mixto-escribe":1728,"periodico-lee":2382,"periodico-escribe":2356,"fraccion-escribe":1444,"porcentaje-escribe":2202,"fraccion-lee":1385,"porcentaje-lee":2217, · 347
+2e-leelo-frd ej. 3: 14810 · 0.07 % · 0.13 % · 1 · {"consigna-redondea-1":1778,"consigna-denominador":328,"consigna-inversa":864,"consigna-redondea-2":670,"consigna-clasifica":334,"consigna-porcentaje":1695,"consigna-impropia":780,"consigna-decimal":1 · 953
+2e-leelo-frd ej. 4: 2401 · 5.21 % · 5.83 % · 508 · {"completa-equivalentes":1026,"completa-redondear":995,"completa-relativo":1014,"completa-lugares":993,"completa-inversa":1017,"completa-denominador-dato":991,"completa-mixto":996,"completa-numerador" · 224
+2e-errores-frd ej. 1: 12567 · 0.06 % · 0.10 % · 2 · {"frac":14143,"fracs":3846,"entero":2011} · 335
+2e-errores-frd ej. 2: 13571 · 0.03 % · 0.10 % · 1 · {"dec":20000} · 157
+2e-errores-frd ej. 3: 19160 · 0.02 % · 0.07 % · 0 · {"truncar":10755,"redondear":9245} · 183
+2e-errores-frd ej. 4: 6196 · 0.46 % · 0.57 % · 21 · {"gen":20000} · 211
+
+FALLOS (0 clases)
+salida barrido: 0
