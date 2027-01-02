@@ -1,0 +1,231 @@
+2e-pitagoras: 25 s
+2e-areas: 25 s
+2e-semejanza: 11 s
+2e-angulos-y-triangulos: 18 s
+2e-medir-y-localizar: 5 s
+2e-movimientos: 15 s
+2e-leelo-geo: 5 s
+2e-errores-geo: 14 s
+
+RANGOS (para el realismo)
+  ang2 lado: 2 … 25
+  are1 cuadrado cm mayor: 3 … 25
+  are1 cuadrado m mayor: 3 … 25
+  are1 rectangulo cm mayor: 4 … 30
+  are1 rectangulo m mayor: 4 … 30
+  are1 rombo cm mayor: 8 … 48
+  are1 rombo m mayor: 8 … 48
+  are1 romboide cm mayor: 6 … 28
+  are1 romboide m mayor: 6 … 28
+  are1 trapecio cm mayor: 9 … 56
+  are1 trapecio m mayor: 9 … 56
+  are1 triangulo cm mayor: 5 … 26
+  are1 triangulo m mayor: 5 … 26
+  are2 A 5 lado: 6 … 20
+  are2 A 6 lado: 6 … 20
+  are2 A 8 lado: 6 … 20
+  are2 B 8 lado: 10 … 40
+  are3 arco radio: 2 … 15
+  are3 area radio: 2 … 15
+  are3 corona radio: 1 … 12
+  are3 longitud radio: 2 … 15
+  are3 perimetro-sector radio: 2 … 15
+  are3 sector radio: 2 … 15
+  are4 chapa-bocado H: 20 … 60
+  are4 chapa-bocado W: 20 … 60
+  are4 chapa-bocado area: 321.5 … 3571.74
+  are4 chapa-bocado perimetro: 76.13 … 232.13
+  are4 chapa-bocado r: 5 … 15
+  are4 fachada H: 3 … 8
+  are4 fachada W: 6.4 … 16
+  are4 fachada area: 26.88 … 176
+  are4 fachada perimetro: 20.4 … 52
+  are4 fachada s: 4 … 10
+  are4 fachada t: 2.4 … 6
+  are4 habitacion-L H: 3 … 7
+  are4 habitacion-L W: 4 … 9
+  are4 habitacion-L area: 10.5 … 58
+  are4 habitacion-L h: 1 … 4
+  are4 habitacion-L perimetro: 14 … 32
+  are4 habitacion-L w: 1 … 5
+  are4 jardin-fuente H: 8 … 30
+  are4 jardin-fuente W: 8 … 30
+  are4 jardin-fuente area: 35.74 … 896.86
+  are4 jardin-fuente r: 1 … 4
+  are4 marco-cuadro H: 16 … 60
+  are4 marco-cuadro W: 20 … 80
+  are4 marco-cuadro area: 136 … 1984
+  are4 marco-cuadro h: 10 … 56
+  are4 marco-cuadro w: 10 … 76
+  are4 parcela-L H: 15 … 50
+  are4 parcela-L W: 20 … 60
+  are4 parcela-L area: 252 … 2469
+  are4 parcela-L h: 5 … 35
+  are4 parcela-L perimetro: 70 … 220
+  are4 parcela-L w: 6 … 36
+  are4 patio-U H: 8 … 20
+  are4 patio-U W: 10 … 24
+  are4 patio-U a: 3 … 14
+  are4 patio-U area: 50 … 432
+  are4 patio-U b: 3 … 14
+  are4 patio-U perimetro: 42 … 116
+  are4 pista D: 60 … 74
+  are4 pista L: 80 … 100
+  are4 pista area: 7626 … 11698.66
+  are4 pista perimetro: 348.4 … 432.36
+  are4 senal-flecha B: 16 … 60
+  are4 senal-flecha L: 30 … 80
+  are4 senal-flecha area: 334.08 … 2800
+  are4 senal-flecha h: 8 … 20
+  are4 senal-flecha perimetro: 104.8 … 320
+  are4 senal-flecha s: 14 … 50
+  are4 senal-flecha t: 10.2 … 40
+  are4 ventana H: 80 … 200
+  are4 ventana W: 60 … 160
+  are4 ventana area: 6213 … 42048
+  are4 ventana perimetro: 314.2 … 811.2
+  med1 aula m²: 40 … 80
+  med1 campo m²: 5000 … 9000
+  med1 cartulina cm²: 300 … 1200
+  med1 edificio m: 6 … 90
+  med1 etapa km: 2 … 40
+  med1 finca ha: 1 … 50
+  med1 instituto m: 120 … 900
+  med1 lago ha: 11 … 900
+  med1 lapiz cm: 12 … 20
+  med1 libro cm: 2 … 6
+  med1 mesa m: 0.6000000000000001 … 2.4000000000000004
+  med1 municipio km²: 20 … 300
+  med1 parcela m²: 400 … 2500
+  med1 salto m: 2 … 8.9
+  med1 tableta cm²: 200 … 600
+  med4 calculo diametro: 3.1 … 11.9
+  med4 calibre (mm): 3.1 … 11.9
+  med4 cinta (m): 0.61 … 2.29
+  med4 regla (cm): 3.1 … 19.900000000000002
+  med4 rueda (m): 91 … 109
+  mov1 coordenada: -6 … 6
+  mov2 coordenada: -5 … 5
+  mov3 coordenada: -5 … 5
+  mov5 asimetrica-F ejes/orden: 1 … 1
+  mov5 asimetrica-L ejes/orden: 1 … 1
+  mov5 asimetrica-L-larga ejes/orden: 1 … 1
+  mov5 asimetrica-P ejes/orden: 1 … 1
+  mov5 asimetrica-bandera ejes/orden: 1 … 1
+  mov5 asimetrica-banderin ejes/orden: 1 … 1
+  mov5 asimetrica-gancho ejes/orden: 1 … 1
+  mov5 asimetrica-trapecio-rectangulo ejes/orden: 1 … 1
+  mov5 asimetrica-triangulo-escaleno ejes/orden: 1 … 1
+  mov5 cometa ejes/orden: 101 … 101
+  mov5 cuadrado ejes/orden: 404 … 404
+  mov5 paralelogramo ejes/orden: 2 … 2
+  mov5 rectangulo ejes/orden: 202 … 202
+  mov5 regular-3 ejes/orden: 303 … 303
+  mov5 regular-4 ejes/orden: 404 … 404
+  mov5 regular-5 ejes/orden: 505 … 505
+  mov5 regular-6 ejes/orden: 606 … 606
+  mov5 regular-7 ejes/orden: 707 … 707
+  mov5 regular-8 ejes/orden: 808 … 808
+  mov5 rombo ejes/orden: 202 … 202
+  mov5 trapecio-isosceles ejes/orden: 101 … 101
+  mov5 triangulo-escaleno ejes/orden: 1 … 1
+  mov5 triangulo-isosceles ejes/orden: 101 … 101
+  pit1 lado: 2.8 … 32
+  pit2 cm mayor: 3 … 30.000000000000004
+  pit2 m mayor: 3 … 30.000000000000004
+  pit3 altura-equilatero cm mayor dato: 4 … 24
+  pit3 altura-equilatero m mayor dato: 4 … 24
+  pit3 altura-isosceles cm mayor dato: 3.6 … 57.6
+  pit3 altura-isosceles m mayor dato: 4 … 57.6
+  pit3 altura-rectangulo cm mayor dato: 3 … 30
+  pit3 altura-rectangulo m mayor dato: 3 … 30
+  pit3 altura-trapecio cm mayor dato: 5 … 60
+  pit3 altura-trapecio m mayor dato: 5 … 59
+  pit3 apotema-hexagono cm mayor dato: 4 … 24
+  pit3 apotema-hexagono m mayor dato: 4 … 24
+  pit3 diagonal-cuadrado cm mayor dato: 3 … 20
+  pit3 diagonal-cuadrado m mayor dato: 3 … 20
+  pit3 diagonal-rectangulo cm mayor dato: 2.4 … 28.8
+  pit3 diagonal-rectangulo m mayor dato: 2.4 … 28.8
+  pit3 diagonal-rombo cm mayor dato: 3.6 … 57.6
+  pit3 diagonal-rombo m mayor dato: 3.6 … 57.6
+  pit3 lado-isosceles cm mayor dato: 3.6 … 57.6
+  pit3 lado-isosceles m mayor dato: 3.6 … 57.6
+  pit3 lado-rombo cm mayor dato: 4.8 … 57.6
+  pit3 lado-rombo m mayor dato: 4.8 … 57.6
+  pit4 cable-poste cable: 3.5 … 14
+  pit4 cable-poste distancia: 1 … 8
+  pit4 cable-poste poste: 3 … 12
+  pit4 cable-poste resultado(cable): 3.1622776601683795 … 14.422205101855958
+  pit4 cable-poste resultado(poste): 3.122498999199199 … 12
+  pit4 campo ancho: 45 … 90
+  pit4 campo largo: 90 … 120
+  pit4 campo resultado(diagonal): 100.62305898749054 … 150
+  pit4 cometa altura: 7 … 45
+  pit4 cometa cuerda: 10 … 50
+  pit4 cometa distancia: 3 … 30
+  pit4 cometa resultado(altura): 7.14142842854285 … 44.8998886412873
+  pit4 cometa resultado(cuerda): 10 … 49.92995093127972
+  pit4 escalera altura: 1.9 … 7.9
+  pit4 escalera largo: 2 … 8
+  pit4 escalera pie: 0.5 … 2.5
+  pit4 escalera resultado(altura): 1.8734993995195195 … 7.893668348746354
+  pit4 escalera resultado(pie): 0.6244997998398399 … 2.4979991993593598
+  pit4 movil alto: 14 … 16.4
+  pit4 movil ancho: 6.5 … 7.8
+  pit4 movil resultado(diagonal): 15.435349040433131 … 17.992220541111646
+  pit4 pantalla alto: 28 … 92
+  pit4 pantalla ancho: 50 … 160
+  pit4 pantalla resultado(diagonal): 57.30619512757762 … 184.5643519209492
+  pit4 puerta alto: 1.9 … 2.2
+  pit4 puerta ancho: 0.6 … 1
+  pit4 puerta resultado(diagonal): 2.00810856280232 … 2.4166091947189146
+  pit4 rampa altura: 0.55 … 1.5
+  pit4 rampa horizontal: 3 … 11.5
+  pit4 rampa rampa: 3 … 12
+  pit4 rampa resultado(horizontal): 2.9491524206117257 … 11.94947697600192
+  pit4 rampa resultado(rampa): 3.05 … 11.597413504743201
+  sem2 lado copia: 1.5 … 60
+  sem4 foto alto: 19.5 … 60
+  sem4 foto h: 13 … 20
+  sem4 foto w: 9 … 15
+  sem4 foto w2: 13.5 … 45
+  sem4 mapa escala: 10000 … 200000
+  sem4 mapa plano: 1 … 20
+  sem4 mapa real: 0.2 … 40
+  sem4 maqueta-coche escala: 18 … 43
+  sem4 maqueta-coche plano: 9 … 27
+  sem4 maqueta-coche real: 3.51 … 4.92
+  sem4 maqueta-edificio escala: 100 … 500
+  sem4 maqueta-edificio plano: 5 … 60
+  sem4 maqueta-edificio real: 8 … 120
+  sem4 plano escala: 50 … 200
+  sem4 plano plano: 1 … 25
+  sem4 plano real: 2 … 15
+  sem4 sombra-arbol altura: 3 … 30
+  sem4 sombra-arbol h1: 1 … 3
+  sem4 sombra-arbol s1: 0.5 … 9
+  sem4 sombra-arbol s2: 1.5 … 90
+  sem4 sombra-edificio altura: 6 … 60
+  sem4 sombra-edificio h1: 1.5 … 1.9
+  sem4 sombra-edificio s1: 0.75 … 5.7
+  sem4 sombra-edificio s2: 3 … 180
+  sem4 sombra-farola altura: 3 … 10
+  sem4 sombra-farola h1: 0.8 … 2
+  sem4 sombra-farola h2: 3 … 10
+  sem4 sombra-farola s1: 0.4 … 6
+  sem4 sombra-farola s2: 1.5 … 30
+  sem4 sombra-farola sombra: 1.5 … 30
+
+FALLOS: 5 tipos
+- 2e-areas ej. 4 enunciado · letras del español en un texto inglés: 775
+    p. ej. Vera’s bedroom has the shape and measurements in the picture. How many metres of skirting board (rodapié) are needed, not taking off the door?
+- 2e-leelo-geo ej. 3 «No lo sé» · signo suelto (en): 15000
+    p. ej. The two triangles have the same shape and different sizes: they are similar. Congruent would mean the same shape and the same size. The answer is similar .
+- 2e-leelo-geo ej. 3 «No lo sé» · signo suelto (es): 10000
+    p. ej. Los dos triángulos tienen la misma forma y distinto tamaño: son similar (semejantes). Congruent significaría la misma forma y el mismo tamaño. La respuesta es similar .
+- 2e-movimientos ej. 1 «No lo sé» · coeficiente o sumando 0 escrito (en): 1853
+    p. ej. A translation adds the vector to the coordinates: (x, y) → (x + a, y + b). A = (2, 2) → (2 + (−1), 2 + 0) = (1, 2) Solution: A′ = (1, 2)
+- 2e-movimientos ej. 1 «No lo sé» · coeficiente o sumando 0 escrito (es): 1271
+    p. ej. Una traslación suma el vector a las coordenadas: (x, y) → (x + a, y + b). S = (2, −1) → (2 + (−1), −1 + 0) = (1, −1) Solución: S′ = (1, −1)
+código de salida: 1
