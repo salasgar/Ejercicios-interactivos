@@ -255,7 +255,9 @@ test('los ejercicios declaran nombre, detalle e introducción en los dos idiomas
 
 test('casos reservados: existen desde el principio y no salen', () => {
   assert.ok(Array.isArray(CASOS_HOJA) && HUELLAS_EXAMEN instanceof Set);
-  assert.equal(CASOS_HOJA.length, 0);
+  // Tarea 75: los diez casos de la hoja «Before we start» de ENT (los comprueba practicas-2e-ent-hoja.test.js).
+  const deLaHoja = CASOS_HOJA.length;
+  assert.equal(deLaHoja, 10);
   assert.equal(HUELLAS_EXAMEN.size, 0);
   const it = L.generar1(crearRng(1));
   assert.equal(L.esReservado(1, it), false);
@@ -270,7 +272,7 @@ test('casos reservados: existen desde el principio y no salen', () => {
     CASOS_HOJA.push({ ejercicio: ej, clave: cl(caso) });
     try {
       assert.equal(L.esReservado(ej, caso), true);
-      for (const i of generarN(g, ej, 300)) assert.notEqual(cl(i), CASOS_HOJA[0].clave);
-    } finally { CASOS_HOJA.length = 0; }
+      for (const i of generarN(g, ej, 300)) assert.notEqual(cl(i), CASOS_HOJA.at(-1).clave);
+    } finally { CASOS_HOJA.length = deLaHoja; }
   }
 });
