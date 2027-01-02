@@ -95,7 +95,7 @@ function firmaEn(t) {
   if (t === 'Triangle A′B′C′ is congruent to triangle ABC.') return 'sem|cong';
   if ((m = /^The perimeter of triangle A′B′C′ is (\d+) times the perimeter of triangle ABC\.$/.exec(t))) return `sem|per|${m[1]}`;
   if ((m = /^The area of triangle A′B′C′ is (\d+) times the area of triangle ABC\.$/.exec(t))) return `sem|area|${m[1]}`;
-  if ((m = /^The triangle is transformed by a translation of (\d+) units to the (right|left) and (\d+) units (up|down)\.$/.exec(t))) {
+  if ((m = /^The triangle is transformed by a translation of (\d+) units? to the (right|left) and (\d+) units? (up|down)\.$/.exec(t))) {
     return `tra|${(m[2] === 'right' ? 1 : -1) * m[1]}|${(m[4] === 'up' ? 1 : -1) * m[3]}`;
   }
   if ((m = /^The triangle is transformed by a reflection in the (x|y)-axis\.$/.exec(t))) return `ref|${m[1]}`;
@@ -113,7 +113,7 @@ function firmaEs(t) {
   if (t === 'El triángulo A′B′C′ es congruente con el triángulo ABC.') return 'sem|cong';
   if ((m = /^El perímetro del triángulo A′B′C′ es (\d+) veces el perímetro del triángulo ABC\.$/.exec(t))) return `sem|per|${m[1]}`;
   if ((m = /^El área del triángulo A′B′C′ es (\d+) veces el área del triángulo ABC\.$/.exec(t))) return `sem|area|${m[1]}`;
-  if ((m = /^El triángulo se transforma por una traslación de (\d+) unidades hacia la (derecha|izquierda) y (\d+) unidades hacia (arriba|abajo)\.$/.exec(t))) {
+  if ((m = /^El triángulo se transforma por una traslación de (\d+) unidad(?:es)? hacia la (derecha|izquierda) y (\d+) unidad(?:es)? hacia (arriba|abajo)\.$/.exec(t))) {
     return `tra|${(m[2] === 'derecha' ? 1 : -1) * m[1]}|${(m[4] === 'arriba' ? 1 : -1) * m[3]}`;
   }
   if ((m = /^El triángulo se transforma por una simetría respecto al eje (X|Y)\.$/.exec(t))) return `ref|${m[1].toLowerCase()}`;
@@ -398,4 +398,18 @@ test('casos reservados: existen desde el principio y no salen', () => {
     assert.equal(typeof L.huellaDe(ej, it), 'string');
     assert.equal(L.esReservado(ej, it), false);
   }
+});
+
+// Tarea 81 (revisión del tema GEO): «1 units» / «1 unidades» salían en las traslaciones del ej. 2.
+test('ej. 2: una sola unidad se escribe en singular («1 unit», «1 unidad»)', () => {
+  const rng = crearRng(8101);
+  let unos = 0;
+  for (let i = 0; i < N; i++) {
+    const it = L.generar2(rng);
+    for (const t of [it.enunciadoTexto, ...it.opciones.map(o => o.texto)]) {
+      assert.ok(!/\b1 (units|unidades)\b/.test(t), t);
+      if (/\b1 (unit|unidad)\b/.test(t)) unos++;
+    }
+  }
+  assert.ok(unos > 0, 'no ha salido ninguna traslación de 1 unidad');
 });

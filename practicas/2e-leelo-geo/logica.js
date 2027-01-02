@@ -228,13 +228,15 @@ function situacionSemejanza(rng) {
 
 const SENT_EN = { cw: 'clockwise', acw: 'anticlockwise' };
 const SENT_ES = { cw: 'en el sentido de las agujas del reloj', acw: 'en sentido contrario a las agujas del reloj' };
+/** «1 unidad», «3 unidades» / «1 unit», «3 units». */
+const unidades = (n, idioma) => { const m = Math.abs(n); return idioma === 'en' ? `${m} unit${m === 1 ? '' : 's'}` : `${m} unidad${m === 1 ? '' : 'es'}`; };
 function situacionMovimiento(rng) {
   let a, b;
   do { a = entre(rng, 1, 8); b = entre(rng, 1, 8); } while (a === b);
   const tr = (id, dx, dy) => ({
     id: `mov:t:${id}`, tipo: 'mov:traslacion', dx, dy,
-    en: `The triangle is transformed by a translation of ${Math.abs(dx)} units to the ${dx > 0 ? 'right' : 'left'} and ${Math.abs(dy)} units ${dy > 0 ? 'up' : 'down'}.`,
-    es: `El triángulo se transforma por una traslación de ${Math.abs(dx)} unidades hacia la ${dx > 0 ? 'derecha' : 'izquierda'} y ${Math.abs(dy)} unidades hacia ${dy > 0 ? 'arriba' : 'abajo'}.`,
+    en: `The triangle is transformed by a translation of ${unidades(dx, 'en')} to the ${dx > 0 ? 'right' : 'left'} and ${unidades(dy, 'en')} ${dy > 0 ? 'up' : 'down'}.`,
+    es: `El triángulo se transforma por una traslación de ${unidades(dx, 'es')} hacia la ${dx > 0 ? 'derecha' : 'izquierda'} y ${unidades(dy, 'es')} hacia ${dy > 0 ? 'arriba' : 'abajo'}.`,
   });
   const sim = eje => ({ id: `mov:s:${eje}`, tipo: 'mov:simetria', eje, en: `The triangle is transformed by a reflection in the ${eje}-axis.`, es: `El triángulo se transforma por una simetría respecto al eje ${eje.toUpperCase()}.` });
   const giro = (g, s) => ({
