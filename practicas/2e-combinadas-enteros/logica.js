@@ -203,7 +203,9 @@ export const erroresResto = item => erroresFinal(textoCon(item.plantilla, item.s
  * rangos de su generador. Un test comprueba las cotas con los 3000 ítems.
  */
 export const CONTEXTOS = {
-  temp: { unidad: '°C', min: -40, max: 50, inicio: [-15, 20], cambio: [2, 15], cambioVeces: [2, 4], veces: [2, 5] },
+  // Temperatura de una ciudad en un día (regla orientativa de 1.º, reparto PU2): de −30 a 45 °C y, entre la más alta y la
+  // más baja del día, 20 grados como mucho (tarea 75: salían −40 y 50 °C y 40 grados de diferencia).
+  temp: { unidad: '°C', min: -30, max: 45, amplitud: 20, inicio: [-15, 20], cambio: [2, 15], cambioVeces: [2, 4], veces: [2, 5] },
   submarino: { unidad: 'm', min: -400, max: 0, inicio: [-300, -50], cambio: [20, 120], cambioVeces: [10, 50], veces: [2, 3] },
   saldo: { unidad: '€', min: -2000, max: 5000, inicio: [-500, 1500], cambio: [50, 900], cambioVeces: [20, 150], veces: [2, 4] },
   ascensor: { unidad: '', min: -4, max: 15, inicio: [-3, 10], cambio: [1, 9], cambioVeces: [1, 4], veces: [2, 3] },
@@ -235,6 +237,7 @@ export function generarProblema(rng) {
     const item = { ctx, inicio: K.unidad === '€' || K.unidad === 'm' ? Math.round(rng.entero(...K.inicio) / 10) * 10 : rng.entero(...K.inicio), cambios };
     const tr = trayectoria(item);
     if (tr.some(v => v < K.min || v > K.max)) continue;
+    if (K.amplitud && Math.max(...tr) - Math.min(...tr) > K.amplitud) continue;
     if (tr.at(-1) === 0 || tr.at(-1) === item.inicio) continue;
     // Que el resultado no sea obvio: al menos un paso cruza el 0 o el signo final no es el de partida.
     return item;

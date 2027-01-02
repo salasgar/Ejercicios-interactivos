@@ -12,7 +12,10 @@ import { HUELLAS_RESERVADAS, CASOS_HOJA, HUELLAS_EXAMEN } from '../practicas/2e-
 
 const N = 3000;
 // Cotas de realismo escritas a mano, independientes de las de la lógica (JL 16-10: toda cifra que salga tiene que ser creíble).
-const REALISTA = { temp: [-40, 50], submarino: [-400, 0], saldo: [-2000, 5000], ascensor: [-4, 15] };
+// Tarea 75 (revisión de ENT): la temperatura de una ciudad, de −30 a 45 °C (era −40 a 50) y con 20 grados como mucho entre
+// la más alta y la más baja del día (antes, hasta 40).
+const REALISTA = { temp: [-30, 45], submarino: [-400, 0], saldo: [-2000, 5000], ascensor: [-4, 15] };
+const AMPLITUD = { temp: 20 };
 const items = (n, semilla) => { const rng = crearRng(semilla); return Array.from({ length: N }, () => L.generar(n, rng)); };
 
 /** Valor de un texto con + − · : ² ³ ⁴ √ paréntesis y corchetes. */
@@ -103,6 +106,7 @@ test('ej. 3: cada contexto cumple sus cotas en todo el recorrido y la respuesta 
     const tr = L.trayectoria(it);
     assert.deepEqual([K.min, K.max], REALISTA[it.ctx]);
     for (const v of tr) assert.ok(v >= K.min && v <= K.max, `${it.ctx}: ${v} fuera de ${K.min}..${K.max}`);
+    if (AMPLITUD[it.ctx]) assert.ok(Math.max(...tr) - Math.min(...tr) <= AMPLITUD[it.ctx], `${it.ctx}: ${tr.join(' → ')} cambia más de ${AMPLITUD[it.ctx]} grados`);
     let v = it.inicio;
     for (const c of it.cambios) v = evaluarTexto(`${v < 0 ? `(−${-v})` : v} ${c.s > 0 ? '+' : '−'} ${c.c} · ${c.v}`.replace(/^\(−(\d+)\)/, '−$1').replace(/^−(\d+)/, '0 − $1'));
     assert.equal(v, L.valorProblema(it));
