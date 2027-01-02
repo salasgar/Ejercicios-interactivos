@@ -17,7 +17,7 @@ export { enunciadoSituacion, explicaSituacion, feedbackSituacion };
 
 /** x e y: rótulo de la fila (con unidad), unidad para el campo y el texto «Respuesta»; `intro` pone el dato fijo de las inversas. */
 export const CTX = {
-  fruta: { x: P('Kilos de naranjas', 'Kilos of oranges'), y: P('Precio (€)', 'Price (€)'), ux: P('kg', 'kg'), uy: '€', intro: null },
+  fruta: { x: P('Kilos de fresas', 'Kilos of strawberries'), y: P('Precio (€)', 'Price (€)'), ux: P('kg', 'kg'), uy: '€', intro: null },
   entradas: { x: P('Entradas', 'Tickets'), y: P('Precio (€)', 'Price (€)'), ux: P('entradas', 'tickets'), uy: '€', intro: null },
   trabajo: { x: P('Horas de trabajo', 'Hours of work'), y: P('Cobra (€)', 'Pay (€)'), ux: P('h', 'h'), uy: '€', intro: null },
   raciones: { x: P('Personas', 'People'), y: P('Pasta (g)', 'Pasta (g)'), ux: P('personas', 'people'), uy: 'g', intro: null },
@@ -96,7 +96,7 @@ export const TX = {
         <p>In a table of <strong>inverse proportion</strong>, <strong>x · y</strong> is always the same. If a value is missing: y = constant : x; x = constant : y.</p>
         <p><strong>Direct: 2 → 12 and 5 → ? → constant 12 : 2 = 6 → 5 · 6 = 30.</strong><br><strong>Inverse: 2 → 12 and 6 → ? → constant 2 · 12 = 24 → 24 : 6 = 4.</strong></p>`,
     ),
-    pregunta: P('Completa la tabla. Escribe solo el número.', 'Complete the table. Write only the number.'),
+    pregunta: P('Escribe solo el número.', 'Write only the number.'),
   },
   pista: {
     'producto-sin-dividir': P('Multiplicar los dos términos no basta: después hay que dividir entre el término que queda junto a la x.', 'Multiplying the two terms is not enough: then you must divide by the term next to the x.'),

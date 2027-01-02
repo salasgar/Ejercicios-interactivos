@@ -5,7 +5,7 @@
 //   Ej. 1  el término que falta de a/b = c/d       términos enteros de 1 a 150; el que falta, entero
 //   Ej. 2  el banco de situaciones de `directa-o-inversa` (1.º), ya revisado: cada una con su condición explícita
 //   Ej. 3  tablas de 4 columnas, un hueco o la constante. Cotas de realismo (x de 1.ª fila, y de 2.ª):
-//     directas   kilos de fruta 1-12 a 2-6 €/kg · entradas 2-12 a 5-14 € · horas 2-10 a 9-20 €/h ·
+//     directas   kilos de fresas 1-12 a 2-6 €/kg · entradas 2-12 a 5-14 € · horas 2-10 a 9-20 €/h ·
 //                raciones 2-12 a 60-100 g de pasta por persona · grifo 2-20 min a 4-15 L/min
 //     inversas   obreros 2-12 (obra de 24-72 días de uno, de 2 a 36 días) · grifos 2-12 (depósito de 24-48 h-grifo, 2-24 h) ·
 //                velocidad 30-120 km/h en un viaje de 120-360 km (1-12 h) · amigos 2-12 con un regalo de 60-240 € (≥ 5 €) ·
