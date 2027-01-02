@@ -3,10 +3,10 @@
 // (enteros); los textos los pone `textos.js`. Los valores de los errores son racionales { n, d } con enteros.
 //
 //   Ej. 1  directa: a → b, c → x. Cada contexto declara las cantidades posibles y la tasa creíble (b por unidad de a):
-//            naranjas 1-6 €/kg · entradas de cine 4-14 € · trabajo 8-20 €/h · harina 50-125 g/persona ·
-//            grifo 5-15 L/min · coche 4-9 L/100 km · atleta 2-5 min/vuelta
+//            naranjas 1-3 €/kg · entradas de cine 4-14 € · trabajo 8-20 €/h · harina 50-125 g/persona ·
+//            grifo 5-15 L/min · coche 4-9 L/100 km · atleta 1,5-3,3 min/vuelta (90-200 s, regla de Juan Luis del 16-10)
 //   Ej. 2  inversa: a → b, c → x con a · b = c · x. Cotas: obreros 2-12 (2-40 días) · grifos 2-10 (1-24 h) ·
-//            amigos 2-12 (5-120 €, regalo ≤ 300 €) · velocidad 40-120 km/h (1-12 h) · lectura 5-60 págs/día (2-30 días, libro ≤ 600) ·
+//            amigos 2-12 (5-120 €, regalo ≤ 300 €) · velocidad 40-120 km/h (1-12 h, viaje ≤ 1000 km) · lectura 5-60 págs/día (2-30 días, libro ≤ 600) ·
 //            pienso 5-60 vacas (2-40 días)
 //   Ej. 3  compuesta: dos magnitudes, cada una directa o inversa respecto a la incógnita; respuesta entera y creíble
 //            en la situación de antes y en la de después (zanja 3-10 m por obrero y día, obra 2-40 días,
@@ -125,13 +125,13 @@ function sinReservados(ejercicio, generar) {
 // `per`: la tasa se mide por `per` unidades de a (coche: litros por 100 km). `r`: tasa mínima y máxima.
 
 export const DIRECTAS = {
-  fruta: { xs: rango(2, 15), per: 1, r: [1, 6] },
+  fruta: { xs: rango(2, 15), per: 1, r: [1, 3] },
   entradas: { xs: rango(2, 15), per: 1, r: [4, 14] },
   trabajo: { xs: rango(2, 12), per: 1, r: [8, 20] },
   receta: { xs: rango(2, 12), per: 1, r: [50, 125] },
   grifo: { xs: rango(2, 30), per: 1, r: [5, 15] },
   coche: { xs: rango(50, 600, 10), per: 100, r: [4, 9] },
-  vueltas: { xs: rango(2, 20), per: 1, r: [2, 5] },
+  vueltas: { xs: rango(2, 20), per: 1, r: [1.5, 3.3] },
 };
 /** El dato que se pide: b · c : a, entero. */
 export const respuestaDirecta = it => (it.b * it.c) / it.a;
@@ -172,7 +172,7 @@ export const INVERSAS = {
   obreros: { xs: rango(2, 12), bs: rango(2, 40), y: [2, 40] },
   grifos: { xs: rango(2, 10), bs: rango(1, 24), y: [1, 24] },
   amigos: { xs: rango(2, 12), bs: rango(5, 120), y: [5, 120], pmax: 300 },
-  velocidad: { xs: rango(40, 120, 10), bs: rango(1, 12), y: [1, 12] },
+  velocidad: { xs: rango(40, 120, 10), bs: rango(1, 12), y: [1, 12], pmax: 1000 },
   paginas: { xs: rango(5, 60, 5), bs: rango(2, 30), y: [2, 30], pmax: 600 },
   pienso: { xs: rango(5, 60, 5), bs: rango(2, 40), y: [2, 40] },
 };
@@ -287,7 +287,7 @@ export const REPARTOS = {
   socios: { xs: rango(100, 900, 100), ks: [25, 50, 75, 100, 150] },
 };
 export const ESCALAS = {
-  mapa: { combos: [[25000, rango(2, 20)], [50000, rango(2, 20)], [100000, rango(2, 20)], [200000, rango(2, 15)], [500000, rango(2, 15)], [1000000, rango(2, 15)]] },
+  mapa: { combos: [[100000, rango(2, 20)], [200000, rango(2, 15)], [500000, rango(2, 15)], [1000000, rango(2, 15)]] },
   plano: { combos: [[50, rango(4, 12)], [100, rango(2, 8)], [200, rango(2, 4)]] },
   maqueta: { combos: [[100, rango(10, 60)], [200, rango(10, 50)], [500, rango(10, 30)]] },
 };

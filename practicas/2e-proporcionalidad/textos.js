@@ -243,9 +243,9 @@ export const enunciado2 = (it, idioma) => `<p class="problema">${Ej2(it).txt(it)
 export function explica1(it, { tt, idioma }) {
   const C = Ej1(it);
   const x = respuestaDirecta(it);
-  const ux = tt(P(rotulo(C.ux, 'es'), rotulo(C.ux, 'en'))), uy = tt(P(rotulo(C.uy, 'es'), rotulo(C.uy, 'en')));
+  const ux = tt(P(rotulo(C.ux, 'es'), rotulo(C.ux, 'en')));
   return `${lista([
-    `${tt(P('Ordena los datos', 'Put the data in order'))}: ${cuenta(`${it.a} ${ux} → ${it.b} ${uy}`)} ${tt(P('y', 'and'))} ${cuenta(`${it.c} ${ux} → x`)}`,
+    `${tt(P('Ordena los datos', 'Put the data in order'))}: ${cuenta(`${it.a} ${ux} → ${conUnidad(it.b, C.uy, idioma)}`)} ${tt(P('y', 'and'))} ${cuenta(`${it.c} ${ux} → x`)}`,
     tt(P(`Es directa: ${C.nx.es} y ${C.ny.es} aumentan a la vez.`, `It is direct: ${C.nx.en} and ${C.ny.en} go up together.`)),
     `${tt(P('Regla de tres', 'Rule of three'))}: ${cuenta(`x = ${it.b} · ${it.c} : ${it.a} = ${it.b * it.c} : ${it.a} = ${x}`)}`,
   ])}${final(tt, conUnidad(x, C.uy, idioma))}`;
@@ -254,9 +254,9 @@ export function explica1(it, { tt, idioma }) {
 export function explica2(it, { tt, idioma }) {
   const C = Ej2(it);
   const x = respuestaInversa(it);
-  const ux = tt(P(rotulo(C.ux, 'es'), rotulo(C.ux, 'en'))), uy = tt(P(rotulo(C.uy, 'es'), rotulo(C.uy, 'en')));
+  const ux = tt(P(rotulo(C.ux, 'es'), rotulo(C.ux, 'en')));
   return `${lista([
-    `${tt(P('Ordena los datos', 'Put the data in order'))}: ${cuenta(`${it.a} ${ux} → ${it.b} ${uy}`)} ${tt(P('y', 'and'))} ${cuenta(`${it.c} ${ux} → x`)}`,
+    `${tt(P('Ordena los datos', 'Put the data in order'))}: ${cuenta(`${it.a} ${ux} → ${conUnidad(it.b, C.uy, idioma)}`)} ${tt(P('y', 'and'))} ${cuenta(`${it.c} ${ux} → x`)}`,
     tt(P(`Es inversa: ${C.nx.es} y ${C.ny.es} van en sentido contrario (si una aumenta, la otra disminuye).`, `It is inverse: ${C.nx.en} and ${C.ny.en} go in opposite directions (when one goes up, the other goes down).`)),
     `${tt(P('El producto no cambia', 'The product does not change'))}: ${cuenta(`${it.a} · ${it.b} = ${it.a * it.b}`)}`,
     `${tt(P('Divide entre la nueva cantidad', 'Divide by the new amount'))}: ${cuenta(`x = ${it.a * it.b} : ${it.c} = ${x}`)}`,
@@ -296,7 +296,7 @@ export function explica3(it, { tt, idioma }) {
   return `${tablaMagnitudes(it, { tt })}${lista([
     `${tt(P('Primera magnitud', 'First magnitude'))} (${tt(C.mag[1])}): ${tt(SENTIDO[rel[0]])} → ${tt(REL[rel[0]])}; ${tt(P('razón', 'ratio'))} ${cuenta(fracHtml(r1[0], r1[1]))}`,
     `${tt(P('Segunda magnitud', 'Second magnitude'))} (${tt(C.mag[2])}): ${tt(SENTIDO[rel[1]])} → ${tt(REL[rel[1]])}; ${tt(P('razón', 'ratio'))} ${cuenta(fracHtml(r2[0], r2[1]))}`,
-    `${tt(P('Multiplica el dato por las dos razones', 'Multiply the known value by the two ratios'))}: ${cuenta(`x = ${miles(it.u0)} · ${r1[0]}/${r1[1]} · ${r2[0]}/${r2[1]} = ${miles(it.u0 * n)} : ${d} = ${miles(x)}`)}`,
+    `${tt(P('Multiplica el dato por las dos razones', 'Multiply the known value by the two ratios'))}: ${cuenta(`x = ${miles(it.u0)} · ${r1[0]}/${r1[1]} · ${r2[0]}/${r2[1]} = ${miles(it.u0 * n)} : ${miles(d)} = ${miles(x)}`)}`,
   ])}${final(tt, conUnidad(miles(x), C.uy, idioma))}`;
 }
 
@@ -312,8 +312,8 @@ const TXT_SUB = {
     `In a school with ${miles(n)} students, ${pct(r, 'en')} come by bus. How many students come by bus?`),
   acierto: ({ a, t }) => P(`Una alumna ha acertado ${a} de las ${t} preguntas de un examen. ¿Qué porcentaje de las preguntas ha acertado?`,
     `A student got ${a} of the ${t} questions in a test right. What percentage of the questions did she get right?`),
-  loteria: ({ x, y, z, T }) => P(`Tres amigos ponen ${eur(x, 'es')}, ${eur(y, 'es')} y ${eur(z, 'es')} para comprar un décimo de lotería y ganan ${eur(T, 'es')}. Quieren repartir el premio en partes proporcionales a lo que puso cada uno. ¿Cuánto recibe cada uno?`,
-    `Three friends put in ${eur(x, 'en')}, ${eur(y, 'en')} and ${eur(z, 'en')} to buy a lottery ticket and win ${eur(T, 'en')}. They want to share the prize in parts proportional to what each one put in. How much does each one get?`),
+  loteria: ({ x, y, z, T }) => P(`Tres amigos ponen ${eur(x, 'es')}, ${eur(y, 'es')} y ${eur(z, 'es')} para comprar lotería y ganan ${eur(T, 'es')}. Quieren repartir el premio en partes proporcionales a lo que puso cada uno. ¿Cuánto recibe cada uno?`,
+    `Three friends put in ${eur(x, 'en')}, ${eur(y, 'en')} and ${eur(z, 'en')} to buy lottery tickets and win ${eur(T, 'en')}. They want to share the prize in parts proportional to what each one put in. How much does each one get?`),
   hermanos: ({ e1, e2, T }) => P(`Se reparten ${eur(T, 'es')} entre dos hermanos en partes proporcionales a sus edades, ${e1} y ${e2} años. ¿Cuánto recibe cada uno?`,
     `${eur(T, 'en')} are shared between two siblings in parts proportional to their ages, ${e1} and ${e2}. How much does each one get?`),
   socios: ({ x, y, z, T }) => P(`Tres socios invirtieron ${eur(x, 'es')}, ${eur(y, 'es')} y ${eur(z, 'es')} en un negocio y ganaron ${eur(T, 'es')}. Se reparten las ganancias en partes proporcionales a lo invertido. ¿Cuánto le toca a cada uno?`,
