@@ -108,7 +108,8 @@ scripts. **136/136 combinaciones** (34 ejercicios × 375/1200 px × es/en), cada
 **acierto** y «No lo sé», clics con eventos reales (`Input.dispatchMouseEvent`, `Input.insertText`; en las cuadrículas, el píxel
 calculado con la transformación de la figura). 544 pasos: **0** aciertos/fallos al revés, **0** errores de JavaScript, **0**
 desbordes. Capturas miradas (por mí: Áreas ej. 4 fallo a 375, Semejanza ej. 3 a 375, Medir ej. 5 a 375, Movimientos ej. 4 a 375,
-Ángulos ej. 2 «No lo sé» a 375, Léelo ej. 3 en inglés a 375, Pitágoras ej. 3 a 1200): nada cortado, botones de 44 px o más, las
+Ángulos ej. 2 «No lo sé» a 375, Léelo ej. 3 en inglés a 375, Pitágoras ej. 3 a 1200, y después Caza el error ej. 1 fallo a 375, Semejanza ej. 1 y Movimientos ej. 5 fallo en inglés a 375;
+10 de las 680, una o más de cada práctica; el subagente no llegó a mirar las suyas): nada cortado, botones de 44 px o más, las
 figuras con las medidas del enunciado, el mapa con la fila 1 y el norte arriba, los «<» y «>» de la desigualdad triangular bien.
 La copia es de antes de mis arreglos, que son de textos, de la reserva y de dos filtros del generador (cubiertos por sus tests y
 el barrido repetido); ninguno cambia la interfaz. En la captura de Medir ej. 5 se ve el «va de el parque» ya arreglado.
