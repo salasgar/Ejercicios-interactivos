@@ -158,3 +158,19 @@ test('reserva: sin casos de hoja ni de examen', () => {
   assert.equal(CASOS_HOJA.length, 0);
   assert.equal(HUELLAS_EXAMEN.size, 0);
 });
+
+// Tarea 81 (revisión del tema GEO): el marco de fotos salía con huecos de 12 × 2 cm (la pieza común solo acota el marco por
+// fuera y el borde). Ahora el hueco mide 9 cm o más de lado y no es más del doble de largo que de ancho.
+test('ej. 4: el hueco del marco de fotos es el de una foto de verdad', () => {
+  const rng = crearRng(8104);
+  let marcos = 0;
+  for (let i = 0; i < 6000; i++) {
+    const it = L.generar4(rng);
+    if (it.ctx !== 'marco-cuadro') continue;
+    marcos++;
+    const v = k => Number(it.caso.datos[k].valor.num) / Number(it.caso.datos[k].valor.den);
+    const [w, h] = [v('w'), v('h')];
+    assert.ok(Math.min(w, h) >= L.HUECO_MARCO_MIN && Math.max(w, h) <= 2 * Math.min(w, h), JSON.stringify({ W: v('W'), H: v('H'), w, h }));
+  }
+  assert.ok(marcos > 200, `solo ${marcos} marcos`);
+});

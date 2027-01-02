@@ -272,11 +272,20 @@ export function error3(it, lectura) { return clasificar(lectura, resultado3(it),
 
 export const CONTEXTOS4 = G.contextosDe('compuesta');
 
+/** Realismo (tarea 81): el hueco de un marco de fotos mide 9 cm o más de lado y no es más del doble de largo que de ancho
+ * (la pieza común solo acota el marco por fuera y el borde, y dejaba huecos de 12 × 2 cm). */
+export const HUECO_MARCO_MIN = 9;
+export function creible4(ctxId, caso) {
+  if (ctxId !== 'marco-cuadro') return true;
+  const w = Number(Q(caso.datos.w.valor).valor()), h = Number(Q(caso.datos.h.valor).valor());
+  return Math.min(w, h) >= HUECO_MARCO_MIN && Math.max(w, h) <= 2 * Math.min(w, h);
+}
+
 export function generar4Bruto(rng) {
   for (let i = 0; i < 200; i++) {
     const ctx = rng.elegir(CONTEXTOS4);
     const caso = G.generarCaso(ctx, rng);
-    if (!dosDecimales(caso.resultado.valor)) continue;
+    if (!dosDecimales(caso.resultado.valor) || !creible4(ctx.id, caso)) continue;
     return { ej: 4, ctx: ctx.id, caso, unidad: ctx.unidad };
   }
   throw new Error('No sale un ítem del ej. 4');
