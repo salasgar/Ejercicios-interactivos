@@ -145,7 +145,7 @@ export function explica5(it, { tt, idioma }) {
     }
     case 'razon-areas': {
       const o = ladosOrig(it)[it.j], c = ladoCopia(it, it.j);
-      pasos = [tt(homologos(it, it.j)), cuenta(`k = ${t(c)} : ${t(o)} = ${t(it.k)}`), tt(P('Las áreas están en razón k²: el área crece en las dos direcciones.', 'Areas are in the ratio k²: the area grows in both directions.')), cuenta(`k² = ${t(it.k)}² = ${t(res)}`)];
+      pasos = [tt(homologos(it, it.j)), cuenta(`k = ${t(c)} : ${t(o)} = ${t(it.k)}`), tt(P('Las áreas están en razón k²: el largo y el ancho se multiplican los dos por k.', 'Areas are in the ratio k²: the length and the width are both multiplied by k.')), cuenta(`k² = ${t(it.k)}² = ${t(res)}`)];
       break;
     }
     case 'perimetro': pasos = [tt(P('Los perímetros están en razón k: P′ = P · k.', 'Perimeters are in the ratio k: P′ = P · k.')), cuenta(`P′ = ${t(it.valor)} · ${t(it.k)} = ${medida(res, u, idioma)}`)]; break;

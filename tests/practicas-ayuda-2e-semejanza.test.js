@@ -26,3 +26,21 @@ for (const idioma of ['es', 'en']) {
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+// Tarea 81 (revisión del tema GEO): con k < 1 el área no «crece»: se dice que el largo y el ancho se multiplican los dos por k.
+test('ej. 5: la razón de las áreas no dice que el área crece', async () => {
+  const { crearRng } = await import('../practicas/_comun/rng.js');
+  const L = await import('../practicas/2e-semejanza/logica.js');
+  const { explica5 } = await import('../practicas/2e-semejanza/textos.js');
+  const rng = crearRng(8111);
+  let areas = 0;
+  for (let i = 0; i < 2000; i++) {
+    const it = L.generar5(rng);
+    for (const idioma of ['es', 'en']) {
+      const t = explica5(it, { idioma, tt: o => o[idioma], esc: x => x });
+      assert.ok(!/crece|grows/.test(t), t);
+      if (it.tipo === 'razon-areas' && /k²/.test(t)) areas++;
+    }
+  }
+  assert.ok(areas > 100);
+});
