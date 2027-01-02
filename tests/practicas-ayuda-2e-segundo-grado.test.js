@@ -35,3 +35,16 @@ for (const idioma of ['es', 'en']) {
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+// Tarea 78 (revisión del tema ALG): la raíz de una fracción lleva paréntesis en el «No lo sé» del ej. 2 («x = ±√(25/4)»; decía
+// «±√25/4», que se lee como √25 entre 4).
+test('ej. 2: la raíz de una fracción, con paréntesis', () => {
+  const rng = crearRng(2078);
+  for (let i = 0; i < 3000; i++) {
+    const it = L.generar2(rng);
+    for (const idioma of ['es', 'en']) {
+      const html = explica2(it, { idioma, tt: o => o[idioma], esc: x => x });
+      assert.ok(!/√\d+\//.test(html), html);
+    }
+  }
+});

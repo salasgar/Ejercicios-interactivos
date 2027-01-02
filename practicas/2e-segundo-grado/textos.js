@@ -80,7 +80,7 @@ export function explica2(it, textos) {
   pasos.push(tt(P(
     'Haz la raíz cuadrada: hay dos soluciones, una positiva y otra negativa (opuestas)',
     'Take the square root: there are two solutions, a positive one and a negative one (opposites)',
-  )) + `: ${cuenta(`x = ±√${num(k)} = ±${num(r)}`)}`);
+  )) + `: ${cuenta(`x = ±√${/\//.test(num(k)) ? `(${num(k)})` : num(k)} = ±${num(r)}`)}`); // «√(9/4)», no «√9/4» (tarea 78)
   return `${lista(pasos)}${dosSoluciones(textos, it)}`;
 }
 
