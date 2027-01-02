@@ -29,7 +29,7 @@ import * as panelHoy from './profesor-hoy.js';
 import * as lectores from './profesor-lectores.js';
 import {
   hayVistas, esPrevia, vistaElegida, opcionesDeVista, filtroDeAlumnos, nombresDeVista, datosDeVista, tareasDeVista, practicasEnVista,
-  columnasCurso, notaPendiente, marcaNueva, mismaMarca, cambioEnBloque, errorDeCurso,
+  columnasCurso, notaPendiente, marcaNueva, mismaMarca, cambioEnBloque, errorDeCurso, ofrecidaEnPanel,
 } from './profesor-vista.js';
 
 const $ = id => document.getElementById(id);
@@ -194,7 +194,7 @@ function pegados() {
 /** Las prácticas que salen en el panel: las publicadas y cualquiera de la que haya datos; con vista, las suyas. */
 function practicasVisibles(validos) {
   const conDatos = new Set([...validos, ...nube()].map(d => d.practica));
-  return practicasEnVista(CATALOGO.filter(p => conDatos.has(p.id) || (p.disponible && p.id !== ID_PLANTILLA)), vistaActual(), tareasDe());
+  return practicasEnVista(CATALOGO.filter(p => conDatos.has(p.id) || (p.id !== ID_PLANTILLA && ofrecidaEnPanel(p, vistaActual()))), vistaActual(), tareasDe());
 }
 
 function pintarSelector(practicas) {

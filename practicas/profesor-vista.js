@@ -8,7 +8,7 @@
 // que reciben: el panel es el de siempre, y un código con `curso: 2` escrito antes de tiempo sigue
 // en su sitio. Qué alumno, tarea o práctica entra en cada vista lo dice `_comun/cursos.js`.
 
-import { CURSOS, cursoActivo } from './_comun/catalogo.js';
+import { CURSOS, cursoActivo, cursoDePractica } from './_comun/catalogo.js';
 import { VISTAS, vistaPorId, alumnoEnVista, tareaEnVista, practicasDeVista, marcaDelCodigo, pendienteDePrimero } from './_comun/cursos.js';
 
 /** ¿Es la vista previa de 2.º? (`profesor.html?previa=2`) */
@@ -51,6 +51,14 @@ export const tareasDeVista = (tareas, vista) => (vista ? tareas.filter(t => tare
 
 /** Las prácticas de la vista (columnas de resultados, «Qué falla más»); sin vista, todas. */
 export const practicasEnVista = (practicas, vista, tareas = []) => (vista ? practicasDeVista(practicas, vista, tareas) : practicas);
+
+/**
+ * ¿Ofrece el panel una práctica publicada y sin datos? Sin vistas no salen las de un curso apagado
+ * (P2E, tarea 84: las de 2.º están publicadas y el resumen habría ganado una columna vacía por cada
+ * una). Con vistas decide `practicasEnVista`.
+ */
+export const ofrecidaEnPanel = (practica, vista, cursos = CURSOS) =>
+  Boolean(practica.disponible) && (Boolean(vista) || cursoActivo(cursoDePractica(practica) ?? 1, cursos));
 
 /** Lo que dicen las columnas Curso y Pendiente de 1.º de «Mis alumnos» para un documento de código. */
 export function columnasCurso(documento) {

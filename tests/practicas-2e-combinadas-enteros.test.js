@@ -158,12 +158,12 @@ test('reservados: ninguno sale, y el mecanismo existe', () => {
   for (let n = 1; n <= 4; n++) for (const it of items(n, 60 + n).slice(0, 500)) assert.ok(!L.esReservado(it));
 });
 
-test('catálogo: id 117, unidad 21, cuatro ejercicios y oculta', () => {
+test('catálogo: id 117, unidad 21, cuatro ejercicios y publicada', () => {
   const f = CATALOGO.find(c => c.slug === '2e-combinadas-enteros');
   assert.equal(f.id, 117);
   assert.equal(f.unidad, 21);
   assert.equal(f.nEjercicios, 4);
-  assert.equal(f.disponible, false);
+  assert.equal(f.disponible, true);
   assert.equal(TX.ejercicios.length, 4);
 });
 

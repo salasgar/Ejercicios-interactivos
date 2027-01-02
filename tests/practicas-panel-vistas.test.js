@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   hayVistas, esPrevia, vistaElegida, filtroDeAlumnos, nombresDeVista, datosDeVista, alumnosDeVista, tareasDeVista, practicasEnVista,
-  columnasCurso, notaPendiente, marcaNueva, mismaMarca, cambioEnBloque, errorDeCurso,
+  columnasCurso, notaPendiente, marcaNueva, mismaMarca, cambioEnBloque, errorDeCurso, ofrecidaEnPanel,
 } from '../practicas/profesor-vista.js';
 import { VISTAS, vistaPorId } from '../practicas/_comun/cursos.js';
 import { CURSOS, CATALOGO } from '../practicas/_comun/catalogo.js';
@@ -230,4 +230,21 @@ test('informe: el CSV de «Mis alumnos» con la columna Curso se filtra por vist
   assert.deepEqual(ns(conCurso, P1), [3]);
   const deSiempre = ['N.º;Alumno;Código;Enlace', '1;Uno;AAAA-2222;x', '2;Dos;BBBB-3333;x'].join('\n');
   assert.deepEqual(ns(deSiempre, V2), [1, 2], 'sin la columna no se sabe el curso: todos');
+});
+
+test('sin vistas el panel no ofrece las prácticas publicadas de un curso apagado', () => {
+  const de1 = CATALOGO.find(p => p.slug === 'semaforo');
+  const de2 = CATALOGO.find(p => p.slug === '2e-potencias');
+  assert.equal(de2.disponible, true);
+  assert.equal(ofrecidaEnPanel(de1, null), true);
+  assert.equal(ofrecidaEnPanel(de2, null), false);
+  assert.equal(ofrecidaEnPanel(de2, V2), true, 'en la vista previa o con 2.º encendido deciden las vistas');
+  assert.equal(ofrecidaEnPanel(de2, null, encendido), true);
+  assert.equal(ofrecidaEnPanel({ ...de1, disponible: false }, V1), false);
+});
+
+test('profesor.js importa ofrecidaEnPanel (sin la importación, el panel no pintaba los resultados)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const fuente = readFileSync(new URL('../practicas/profesor.js', import.meta.url), 'utf8');
+  assert.match(fuente, /import \{[^}]*\bofrecidaEnPanel\b[^}]*\} from '\.\/profesor-vista\.js';/);
 });

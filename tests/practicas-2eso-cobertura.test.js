@@ -40,7 +40,7 @@ test('2.º: cada práctica tiene carpeta, ficha del esqueleto, un ejercicio con 
     assert.ok(fs.existsSync(path.join(RAIZ, 'practicas', p.slug, 'index.html')), `${p.slug}: falta index.html`);
     assert.equal(EJERCICIOS_2O[p.slug].length, p.nEjercicios, `${p.slug}: ejercicios`);
     assert.deepEqual([...new Set(EJERCICIOS_2O[p.slug])].sort(), [...DESTREZAS[p.slug]].sort(), `${p.slug}: DESTREZAS`);
-    assert.equal(p.disponible, false, `${p.slug}: oculta hasta la ficha 84`);
+    assert.equal(p.disponible, true, `${p.slug}: publicada por la ficha 84`);
   }
 });
 
