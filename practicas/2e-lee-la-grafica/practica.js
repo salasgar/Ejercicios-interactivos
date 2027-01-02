@@ -117,7 +117,7 @@ function montarCortes(contenedor, it, api) {
   const fig = figura(it, idioma);
   const max = it.cortes.length;
   contenedor.innerHTML = `${enunciado4(it, idioma)}<div class="figura-plano">${fig.svg}</div>
-    <p class="aviso-lectura" role="status" aria-live="polite">${api.tt(TX.comunes.aviso_puntos)}</p>
+    <p class="instruccion">${api.tt(TX.comunes.aviso_puntos)}</p>
     <button type="button" class="comprobar" disabled>${api.t.comprobar}</button>`;
   const svg = contenedor.querySelector('svg');
   const boton = contenedor.querySelector('.comprobar');

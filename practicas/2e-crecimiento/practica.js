@@ -21,7 +21,7 @@ function montarTramos(contenedor, it, api) {
   const fig = figura(it, idioma);
   const tramos = tramosDelEje(fig.marco, cortesDe(it.caso.grafica));
   contenedor.innerHTML = `${enunciado1(it, idioma)}<div class="figura-plano">${fig.svg}</div>
-    <p class="aviso-lectura" role="status" aria-live="polite">${tt(TX.comunes.aviso_tramos)}</p>
+    <p class="instruccion">${tt(TX.comunes.aviso_tramos)}</p>
     <button type="button" class="comprobar" disabled>${api.t.comprobar}</button>`;
   const svg = contenedor.querySelector('svg');
   const boton = contenedor.querySelector('.comprobar');
@@ -52,7 +52,7 @@ function montarPunto(contenedor, it, api) {
   const { idioma, tt } = api;
   const fig = figura(it, idioma);
   contenedor.innerHTML = `${enunciado2(it, idioma)}<div class="figura-plano">${fig.svg}</div>
-    <p class="aviso-lectura" role="status" aria-live="polite">${tt(TX.comunes.aviso_punto)}</p>
+    <p class="instruccion">${tt(TX.comunes.aviso_punto)}</p>
     <button type="button" class="comprobar" disabled>${api.t.comprobar}</button>`;
   const svg = contenedor.querySelector('svg');
   const boton = contenedor.querySelector('.comprobar');

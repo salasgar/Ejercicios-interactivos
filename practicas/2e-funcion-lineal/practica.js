@@ -81,7 +81,7 @@ function montarDibujar(contenedor, it, api) {
   const { idioma, tt } = api;
   const fig = figura(it, idioma);
   contenedor.innerHTML = `${enunciado3(it, idioma)}<div class="figura-plano">${fig.svg}</div>
-    <p class="aviso-lectura" role="status" aria-live="polite">${tt(TX.comunes.aviso_puntos)}</p>
+    <p class="instruccion">${tt(TX.comunes.aviso_puntos)}</p>
     <button type="button" class="comprobar" disabled>${api.t.comprobar}</button>`;
   const svg = contenedor.querySelector('svg');
   const boton = contenedor.querySelector('.comprobar');
