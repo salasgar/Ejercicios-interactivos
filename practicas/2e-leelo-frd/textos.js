@@ -66,8 +66,8 @@ const REGLAS = {
     `First the numerator, as a number (<strong>three</strong>), then the denominator as an ordinal (<strong>fifths</strong>), in the plural if the numerator is more than 1: 3/5 is <strong>three fifths</strong>. Special cases: 1/2 is <strong>one half</strong> (3/2 is <strong>three halves</strong>) and 3/4 is <strong>three quarters</strong>.`,
   ),
   mixto: P(
-    `Se dice la parte entera, <strong>and</strong> y la fracción: 2 3/5 es <strong>two and three fifths</strong>. La fracción se lee como siempre: numerador y denominador en ordinal.`,
-    `You say the whole part, <strong>and</strong> and the fraction: 2 3/5 is <strong>two and three fifths</strong>. The fraction is read as usual: numerator, then the denominator as an ordinal.`,
+    `Se dice la parte entera, luego <strong>and</strong> y luego la fracción: 2 3/5 es <strong>two and three fifths</strong>. La fracción se lee como siempre: numerador y denominador en ordinal.`,
+    `You say the whole part, then <strong>and</strong>, then the fraction: 2 3/5 is <strong>two and three fifths</strong>. The fraction is read as usual: numerator, then the denominator as an ordinal.`,
   ),
 };
 export function explica2(it, { tt }) {

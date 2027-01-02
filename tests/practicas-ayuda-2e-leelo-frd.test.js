@@ -63,3 +63,13 @@ test('sin huecos, sin «undefined» ni puntos dobles en las explicaciones', () =
     }
   }
 });
+
+// Revisión del tema (tarea 76 del reparto P2E): la regla del número mixto decía «the whole part, and and the fraction».
+test('ej. 2: la regla del número mixto no repite «and and» ni «y y»', () => {
+  for (const idioma of ['es', 'en']) {
+    for (const it of generarN(L.generar2, 762, 1500, { idioma })) {
+      const texto = explica2(it, ctx(idioma)).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+      assert.ok(!/\band and\b|\by y\b/.test(texto), texto);
+    }
+  }
+});
