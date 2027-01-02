@@ -232,3 +232,24 @@ test('la reserva está vacía y el detector de reservados funciona con las huell
 });
 
 void decimal; void enRango;
+
+// Tarea 75 (revisión de ENT): «600.000» en español (punto de millares, como se escribe en clase) se leía como 600 y se
+// daba por mal en «Escribe el número con todas sus cifras». Con `millares` se lee 600 000; «0.002» sigue siendo un
+// decimal, y en la mantisa (sin `millares`) «3.450» es 3,45.
+test('lector: el punto de millares en español vale en el número con todas sus cifras, no en la mantisa', () => {
+  const v = (t, idioma, o) => L.leerDec(t, idioma, o)?.clave() ?? null;
+  assert.equal(v('600.000', 'es', { millares: true }), v('600000', 'es'));
+  assert.equal(v('3.450.000', 'es', { millares: true }), v('3450000', 'es'));
+  assert.equal(v('16 000', 'es', { millares: true }), v('16000', 'es'));
+  assert.equal(v('0.002', 'es', { millares: true }), v('0,002', 'es'));
+  assert.equal(v('2.5', 'es', { millares: true }), v('2,5', 'es'));
+  assert.equal(v('3.450', 'es'), v('3,45', 'es'));
+  assert.equal(v('7,510,000', 'en', { millares: true }), v('7510000', 'en'));
+  assert.equal(v('600.000', 'en', { millares: true }), v('600', 'en'));
+  for (const it of generarN(L.generarEj1, 46, 400)) {
+    if (it.tipo !== 'decimal') continue;
+    const s = L.valorDe(it.n).clave().replace(/\D.*$/, '');
+    const conPuntos = s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    assert.ok(L.esAciertoDecimal(it.n, L.leerDec(conPuntos, 'es', { millares: true })), conPuntos);
+  }
+});

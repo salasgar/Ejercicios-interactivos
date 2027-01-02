@@ -11,11 +11,24 @@
 //   ej. 4  mantisas de 1 o 2 cifras (2 a 9,9); exponentes de −7 a 9 sin el 0; resultado de hasta 4 cifras y |exponente| ≤ 15.
 //   ej. 5  pantalla con mantisa de 2 o 3 cifras y exponente de −12 a −5 o de 10 a 15 (donde una calculadora pasa a E).
 
-import { decimal, porPotenciaDe10, multiplicar, comparar } from '../_comun/decimales.js';
+import { decimal, porPotenciaDe10, multiplicar, comparar, deTexto } from '../_comun/decimales.js';
 import { huella } from '../_comun/proporcion.js';
 import { CASOS_HOJA, HUELLAS_EXAMEN } from './reserva.js';
 
 // --- Lo común ---------------------------------------------------------------------
+
+/**
+ * Lo que teclea el alumno a Decimal: admite espacios de millares y, en inglés, comas de millares. Con `millares`
+ * (el campo del número con todas sus cifras), en español también el punto de millares: «600.000» es 600 000, como se
+ * escribe en clase, y no 600 (tarea 75: se daba por mal). Solo si empieza por una cifra distinta de 0 y van grupos de
+ * tres; «0.002» sigue siendo un decimal. En la mantisa no se aplica: «3.450» es 3,45.
+ */
+export function leerDec(texto, idioma, { millares = false } = {}) {
+  let t = String(texto).trim().replace(/[\s  ]+/g, '');
+  if (idioma === 'en' && /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, '');
+  if (millares && idioma === 'es' && /^[1-9]\d{0,2}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  return deTexto(t);
+}
 
 export const numero = (d, e) => ({ d, e });
 /** La mantisa, como Decimal exacto (3,45). */

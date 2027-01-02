@@ -5,13 +5,13 @@
 
 import { arrancar } from '../_comun/base.js';
 import { campoEntero } from '../_comun/enteros.js';
-import { deTexto, aTexto } from '../_comun/decimales.js';
+import { aTexto } from '../_comun/decimales.js';
 import {
   generarEj1, clave1, errorCientEj1, errorDecimalEj1,
   generarEj2, clave2, errorCientEj2, errorDecimalEj2,
   generarEj3, clave3, esAciertoEj3, errorEj3,
   generarEj4, clave4, errorEj4,
-  generarEj5, clave5, errorEj5, pantallaEj5,
+  generarEj5, clave5, errorEj5, pantallaEj5, leerDec,
 } from './logica.js';
 import {
   TX, expresion1, expresion4, carta, cartaTexto, cient, decimalTexto, escrito,
@@ -20,14 +20,7 @@ import {
 
 // ─── Piezas de entrada ───────────────────────────────────────────────────────────────
 
-/** Lo que teclea el alumno a Decimal: admite espacios de millares y, en inglés, comas de millares. */
-function leerDec(texto, idioma) {
-  let t = String(texto).trim().replace(/[\s  ]+/g, '');
-  if (idioma === 'en' && /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) t = t.replace(/,/g, '');
-  return deTexto(t);
-}
-
-function campoDecimal(contenedor, { nombre, cifras, idioma, alCambiar, alEnviar }) {
+function campoDecimal(contenedor, { nombre, cifras, idioma, alCambiar, alEnviar, millares = false }) {
   const campo = document.createElement('input');
   campo.type = 'text';
   campo.inputMode = 'decimal';
@@ -38,7 +31,7 @@ function campoDecimal(contenedor, { nombre, cifras, idioma, alCambiar, alEnviar 
   campo.setAttribute('enterkeyhint', 'done');
   campo.style.setProperty('--cifras', cifras);
   campo.setAttribute('aria-label', nombre);
-  const valor = () => leerDec(campo.value, idioma);
+  const valor = () => leerDec(campo.value, idioma, { millares });
   const actualizar = () => {
     const malo = campo.value.trim() !== '' && valor() === null;
     campo.classList.toggle('campo-numero--malo', malo);
@@ -77,7 +70,7 @@ function montarDecimal({ ej, enunciado, explica, errorDe }) {
         ...(error === null ? {} : { error, respuesta: aTexto(v, 'en') }),
       });
     };
-    const campo = campoDecimal(contenedor.querySelector('.campo'), { nombre: tt(TX.ej1.campo), cifras: 13, idioma, alCambiar: actualizar, alEnviar: comprobar });
+    const campo = campoDecimal(contenedor.querySelector('.campo'), { nombre: tt(TX.ej1.campo), cifras: 13, idioma, alCambiar: actualizar, alEnviar: comprobar, millares: true });
     boton.addEventListener('click', comprobar);
     if (!api.respondido()) campo.elemento.focus({ preventScroll: true });
   };
