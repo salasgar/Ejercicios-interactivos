@@ -327,7 +327,7 @@ const FRASES = [
   { id: 'marca', en: d => `The class midpoint of the interval from ${d.a} to ${d.a + 10} is ___.`, ok: d => palabras(d.a + 5), no: d => [palabras(d.a), palabras(d.a + 10), palabras(2 * d.a + 10)] },
   { id: 'total', en: () => 'In a frequency table, the sum of all the absolute frequencies is the ___.', ok: 'total', no: ['mean', 'range', 'midpoint'] },
   { id: 'sectores', en: () => 'To draw a pie chart, we work out the ___ of each sector.', ok: 'angle', no: ['range', 'median', 'mode'] },
-  { id: 'encuesta', en: () => 'We ask the same questions to a group of people. This is called ___.', ok: 'survey', no: ['mean', 'table', 'range'] },
+  { id: 'encuesta', en: () => 'We ask the same questions to a group of people. This is called a ___.', ok: 'survey', no: ['mean', 'table', 'range'] },
   { id: 'sesgo', en: () => 'If the sample does not represent the population, the results have ___.', ok: 'bias', no: ['range', 'mean', 'angle'] },
   { id: 'barras', en: () => 'In a bar ___, the height of each bar shows the frequency.', ok: 'chart', no: ['table', 'sample', 'survey'] },
 ];

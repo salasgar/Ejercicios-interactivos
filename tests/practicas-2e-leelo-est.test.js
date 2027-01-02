@@ -264,3 +264,12 @@ test('casos reservados: existen desde el principio y no salen', () => {
   assert.equal(typeof L.huellaDe(2, it), 'string');
   assert.equal(L.esReservado(2, it), false);
 });
+
+// Revisión de la tarea 83 (P2E): «This is called ___.» pedía un artículo («a survey»); con «a» las cuatro palabras siguen
+// encajando en la gramática (ninguna empieza por vocal), así que el artículo no delata la buena.
+test('ej. 4: «This is called a ___.» y ninguna opción empieza por vocal', async () => {
+  const { frasesDe } = await import('../practicas/2e-leelo-est/logica.js');
+  const f = frasesDe().find(x => x.id === 'encuesta');
+  assert.equal(f.en({}), 'We ask the same questions to a group of people. This is called a ___.');
+  for (const p of [f.ok, ...f.no]) assert.doesNotMatch(p, /^[aeiou]/i, p);
+});
