@@ -106,10 +106,10 @@ export const TX = {
   ej3: {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
-        <p>Si un mismo factor aparece en todos los sumandos, se puede <strong>sacar factor común</strong> (propiedad distributiva): <strong>3/4 · 5/7 + 3/4 · 2/7 = 3/4 · (5/7 + 2/7) = 3/4 · 1</strong>.</p>
+        <p>Si un mismo factor aparece en todos los sumandos, se puede <strong>sacar factor común</strong> (propiedad distributiva): <strong>3/4 · 5/7 + 3/4 · 2/7 = 3/4 · (5/7 + 2/7) = 3/4 · 1 = 3/4</strong>.</p>
         <p>Así se hacen menos cuentas. Dentro del paréntesis, las fracciones tienen el mismo denominador: solo se suman (o restan) los numeradores.</p>`,
       en: `<h2>How it works</h2>
-        <p>If the same factor appears in every term, you can <strong>take out the common factor</strong> (the distributive property): <strong>3/4 · 5/7 + 3/4 · 2/7 = 3/4 · (5/7 + 2/7) = 3/4 · 1</strong>.</p>
+        <p>If the same factor appears in every term, you can <strong>take out the common factor</strong> (the distributive property): <strong>3/4 · 5/7 + 3/4 · 2/7 = 3/4 · (5/7 + 2/7) = 3/4 · 1 = 3/4</strong>.</p>
         <p>This way you do fewer calculations. Inside the brackets the fractions have the same denominator: you only add (or subtract) the numerators.</p>`,
     },
     pregunta_hueco: { es: 'Escribe el número que falta (fracción irreducible).', en: 'Write the missing number (as a fraction in its simplest form).' },

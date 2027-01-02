@@ -262,3 +262,8 @@ test('textos: expresiones, explicaciones y feedback, en los dos idiomas, sin res
   const it = L.generarEj1(crearRng(4));
   assert.notEqual(explica1(it, ctx('es')), explica1(it, ctx('en')));
 });
+
+// Revisión del tema (tarea 76 del reparto P2E): el ejemplo del ej. 3 se quedaba en «= 3/4 · 1».
+test('ej. 3: el ejemplo de la introducción acaba en el resultado', () => {
+  for (const idioma of ['es', 'en']) assert.match(TX.ej3.introduccion[idioma], /= 3\/4 · 1 = 3\/4<\/strong>/);
+});
