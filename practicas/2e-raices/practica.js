@@ -14,12 +14,13 @@ import {
 } from './logica.js';
 import {
   TX, expresion1, expresion2, opcion2, expresion3, expresion4,
-  explica1, explica2, explica3, explica4, explica5, feedback,
+  explica1, explica2, explica3, explica4, explica5, feedback, pistaError,
 } from './textos.js';
 
+const EJERCICIO = new Map([[explica1, 1], [explica2, 2], [explica3, 3], [explica4, 4], [explica5, 5]]);
 const suma = (it, explica, suyo, { acierto, error }, api) => api.responder({
   acierto,
-  html: textos => (acierto ? explica(it, textos) : feedback(suyo, explica(it, textos), textos)),
+  html: textos => (acierto ? explica(it, textos) : feedback(suyo, explica(it, textos), textos, error ? pistaError(EJERCICIO.get(explica), it, error) : null)),
   espera: 2500,
   ...(acierto ? {} : { error, respuesta: suyo }),
 });

@@ -5,7 +5,7 @@
 import { MENOS, fmt } from '../_comun/enteros.js';
 import { aTexto, decimal } from '../_comun/decimales.js';
 import {
-  radicandoEj1, raizEntera, decimasEj3, truncadoEj3, raizEj4, contextoEj5, areaEj5,
+  radicandoEj1, raizEntera, decimasEj3, truncadoEj3, raizEj4, radicandoEj4, contextoEj5, areaEj5,
 } from './logica.js';
 
 const cuenta = t => `<span class="cuenta">${t}</span>`;
@@ -244,7 +244,84 @@ export function explica5(it, { tt }) {
 
 // --- Feedback de un fallo --------------------------------------------------------------
 
-/** Fallo: lo que escribió el alumno (ya formateado) y la explicación del ítem. */
-export function feedback(suya, explicacion, { tt }) {
-  return `<p>${tt(TX.comunes.tu_respuesta)} ${cuenta(suya)}.</p>${explicacion}`;
+/** Fallo: lo que escribió el alumno (ya formateado), qué ha pasado (si el error tiene nombre) y la explicación del ítem. */
+export function feedback(suya, explicacion, { tt }, pista = null) {
+  return `<p>${tt(TX.comunes.tu_respuesta)} ${cuenta(suya)}.</p>${pista ? `<p class="pista">${tt(pista)}.</p>` : ''}${explicacion}`;
+}
+
+// --- Qué ha pasado: una frase por error con nombre, con los números del ítem -------------------
+// Regla 4 de las prácticas: el feedback de un fallo dice qué ha pasado, no solo cómo se hace (tarea 75, revisión de ENT).
+const P = (es, en) => ({ es, en });
+const c2 = x => `${x}<sup>2</sup>`;
+
+/** La frase del error `id` en el ejercicio `ej` con los números del ítem, o null (error sin nombre). */
+export function pistaError(ej, it, id) {
+  if (ej === 1) {
+    const n = radicandoEj1(it);
+    const r = it.r;
+    if (it.tipo === 'raiz') {
+      return {
+        'raiz-negativa': P(`La raíz cuadrada (el símbolo √) es siempre la positiva: ${raiz(n)} = ${r}, no ${MENOS}${r}`, `The square root (the √ sign) is always the positive one: ${raiz(n)} = ${r}, not ${MENOS}${r}`),
+        'copia-el-numero': P(`Has escrito el mismo número de dentro: la raíz es el número que multiplicado por sí mismo da ${n}`, `You wrote the same number that is inside: the root is the number that times itself gives ${n}`),
+        'mitad-en-vez-de-raiz': P(`Has calculado la mitad (${n} : 2): la raíz es el número que multiplicado por sí mismo da ${n}`, `You worked out half (${n} : 2): the root is the number that times itself gives ${n}`),
+      }[id] ?? null;
+    }
+    return {
+      'una-sola-solucion': P(`Falta una solución: ${c2(r)} = ${n} y también ${c2(`(${MENOS}${r})`)} = ${n}`, `One solution is missing: ${c2(r)} = ${n} and also ${c2(`(${MENOS}${r})`)} = ${n}`),
+      'copia-el-numero': P(`${c2('x')} = ${n} no es x = ${n}: x es el número que al cuadrado da ${n}`, `${c2('x')} = ${n} does not mean x = ${n}: x is the number whose square is ${n}`),
+      'mitad-en-vez-de-raiz': P(`Has calculado la mitad (${n} : 2): x es el número que al cuadrado da ${n}`, `You worked out half (${n} : 2): x is the number whose square is ${n}`),
+    }[id] ?? null;
+  }
+  if (ej === 2) {
+    const a = it.a;
+    const x = raizEntera(a);
+    return {
+      'cree-que-no-existe': it.tipo === 'raiz-cuad'
+        ? P(`Sí existe: ${c2(a)} = ${a * a} es positivo, y su raíz es ${a}`, `It does exist: ${c2(a)} = ${a * a} is positive, and its root is ${a}`)
+        : P(`Sí existe: ${a} es positivo, así que ${raiz(a)} existe`, `It does exist: ${a} is positive, so ${raiz(a)} exists`),
+      'raiz-de-negativo-da-negativo': P(`Un negativo al cuadrado da positivo: ${c2(`(${MENOS}${x})`)} = ${x * x}; ningún número al cuadrado da ${MENOS}${a}`, `A negative number squared is positive: ${c2(`(${MENOS}${x})`)} = ${x * x}; no number squared gives ${MENOS}${a}`),
+      'ignora-el-signo': P(`Has quitado el menos: ${raiz(`${MENOS}${a}`)} no es ${raiz(a)}, y ningún número al cuadrado da ${MENOS}${a}`, `You dropped the minus sign: ${raiz(`${MENOS}${a}`)} is not ${raiz(a)}, and no number squared gives ${MENOS}${a}`),
+      'eleva-en-vez-de-raiz': P(`Has calculado ${c2(a)} = ${a * a} y no has sacado la raíz: la raíz deshace el cuadrado`, `You worked out ${c2(a)} = ${a * a} and did not take the root: the root undoes the square`),
+      'eleva-dos-veces': P(`Has elevado ${a} al cuadrado sin sacar antes la raíz: el cuadrado deshace la raíz`, `You squared ${a} without taking the root first: the square undoes the root`),
+      'dobla-en-vez-de-operar': P(`Has multiplicado ${a} · 2: elevar al cuadrado no es multiplicar por 2`, `You multiplied ${a} · 2: squaring is not multiplying by 2`),
+    }[id] ?? null;
+  }
+  if (ej === 3) {
+    const n = it.n;
+    const k = raizEntera(n);
+    return {
+      'elige-el-par-anterior': P(`Te has quedado corto: ${c2(k)} = ${k * k} ya es menor que ${n}`, `Too low: ${c2(k)} = ${k * k} is already less than ${n}`),
+      'elige-el-par-siguiente': P(`Te has pasado: ${c2(k + 1)} = ${(k + 1) ** 2} ya es mayor que ${n}`, `Too high: ${c2(k + 1)} = ${(k + 1) ** 2} is already greater than ${n}`),
+      'no-redondea-a-las-decimas': P(`Se pide con una sola cifra decimal: ${raiz(n)} está entre ${k} y ${k + 1}`, `It asks for one decimal place only: ${raiz(n)} is between ${k} and ${k + 1}`),
+      'trunca-en-vez-de-redondear': P(`Has cortado en vez de redondear: la segunda cifra decimal de ${raiz(n)} es 5 o más, así que la primera sube`, `You cut instead of rounding: the second decimal place of ${raiz(n)} is 5 or more, so the first one goes up`),
+      'da-un-entero': P(`Se pide a las décimas, con una cifra decimal: ${raiz(n)} está entre ${k} y ${k + 1}`, `It asks for one decimal place: ${raiz(n)} is between ${k} and ${k + 1}`),
+    }[id] ?? null;
+  }
+  if (ej === 4) {
+    if (it.tipo === 'fact') {
+      return {
+        'no-divide-los-exponentes': P(`Has calculado el número de dentro (${radicandoEj4(it)}) sin sacar la raíz: cada exponente se divide entre 2`, `You worked out the number inside (${radicandoEj4(it)}) without taking the root: each index is divided by 2`),
+        'olvida-los-exponentes': P(`Has quitado los exponentes: no desaparecen, se dividen entre 2 (${it.fs.map(([p, e]) => `${e} : 2 = ${e / 2}`).join(', ')})`, `You dropped the indices: they do not disappear, they are divided by 2 (${it.fs.map(([p, e]) => `${e} : 2 = ${e / 2}`).join(', ')})`),
+        'divide-solo-un-exponente': P(`Has dividido entre 2 solo el exponente del ${it.fs[0][0]}: se dividen todos`, `You divided only the index of ${it.fs[0][0]} by 2: all of them are divided`),
+      }[id] ?? null;
+    }
+    if (it.tipo === 'prod') {
+      return {
+        'suma-las-raices': P(`Has sumado las raíces (${it.a} + ${it.b}): la raíz de un producto es el producto de las raíces, ${it.a} · ${it.b}`, `You added the roots (${it.a} + ${it.b}): the root of a product is the product of the roots, ${it.a} · ${it.b}`),
+        'no-extrae-la-raiz': P(`Has calculado ${it.a * it.a} · ${it.b * it.b} = ${radicandoEj4(it)}, pero falta sacar la raíz`, `You worked out ${it.a * it.a} · ${it.b * it.b} = ${radicandoEj4(it)}, but you still have to take the root`),
+      }[id] ?? null;
+    }
+    const num = it.b * it.s;
+    return {
+      'resta-las-raices': P(`Has restado las raíces (${num} − ${it.b}): la raíz de un cociente es el cociente de las raíces, ${num} : ${it.b}`, `You subtracted the roots (${num} − ${it.b}): the root of a quotient is the quotient of the roots, ${num} : ${it.b}`),
+      'no-extrae-la-raiz': P(`Has hecho la división (${num * num} : ${it.b * it.b} = ${it.s * it.s}), pero falta sacar la raíz`, `You did the division (${num * num} : ${it.b * it.b} = ${it.s * it.s}), but you still have to take the root`),
+      'raiz-del-numerador-sin-dividir': P(`${raiz(num * num)} = ${num} está bien, pero falta dividir entre ${raiz(it.b * it.b)} = ${it.b}`, `${raiz(num * num)} = ${num} is right, but you still have to divide by ${raiz(it.b * it.b)} = ${it.b}`),
+    }[id] ?? null;
+  }
+  const A = areaEj5(it);
+  return {
+    'da-el-area': P(`${A} es el área: el lado es el número que multiplicado por sí mismo da ${A}`, `${A} is the area: the side is the number that times itself gives ${A}`),
+    'area-entre-2': P(`Has dividido el área entre 2 (${A} : 2): el lado es la raíz cuadrada del área`, `You divided the area by 2 (${A} : 2): the side is the square root of the area`),
+    'area-entre-4': P(`Has dividido el área entre 4 (${A} : 4), como si fuera un perímetro: el lado es la raíz cuadrada del área`, `You divided the area by 4 (${A} : 4), as if it were a perimeter: the side is the square root of the area`),
+  }[id] ?? null;
 }

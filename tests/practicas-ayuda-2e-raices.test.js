@@ -100,3 +100,30 @@ test('2e-raices · revisión de ENT: «no existe» entre comillas, «una cifra d
   assert.match(plano(X.explica5(plaza, ctx('es'))), /√10 000 = 100, porque 100\^2 = 10 000/);
   assert.match(plano(X.explica5(plaza, ctx('en'))), /√10,000 = 100, because 100\^2 = 10,000/);
 });
+
+// Tarea 75 (revisión de ENT): el feedback de un fallo decía «Tú has escrito …» y la explicación, sin decir qué había
+// pasado (regla 4). Cada error con nombre de los cinco ejercicios tiene su frase en los dos idiomas, con números.
+test('2e-raices · cada error con nombre tiene su frase, con números, y sale en el feedback', () => {
+  const ids = [];
+  for (const it of generar(L.generarEj1, 621, 400)) for (const e of L.erroresEj1(it)) ids.push([1, it, e.id]);
+  for (const it of generar(L.generarEj2, 622, 400)) for (const o of it.opciones) if (o !== it.correcta) ids.push([2, it, L.errorEj2(it, o)]);
+  for (const it of generar(L.generarEj3, 623, 400)) {
+    if (it.tipo === 'entre') { for (const o of it.opciones) if (o !== it.correcta) ids.push([3, it, L.errorEj3Entre(it, o)]); continue; }
+    const k = L.raizEntera(it.n);
+    for (const d of [decimal(L.truncadoEj3(it.n), 1), decimal(k, 0), decimal(10 * L.raizEntera(10000 * it.n) / 10, 2)]) { const e = L.errorEj3Decimas(it, d); if (e) ids.push([3, it, e]); }
+  }
+  for (const it of generar(L.generarEj4, 624, 400)) for (const e of L.erroresEj4(it)) ids.push([4, it, e.id]);
+  for (const it of generar(L.generarEj5, 625, 400)) for (const e of L.erroresEj5(it)) ids.push([5, it, e.id]);
+  const vistos = new Set();
+  for (const [ej, it, id] of ids) {
+    if (id === 'otro-error-raiz') continue;
+    vistos.add(`${ej}|${id}`);
+    const f = X.pistaError(ej, it, id);
+    assert.ok(f && /\d/.test(f.es) && /\d/.test(f.en), `ej. ${ej}, ${id}: sin frase o sin números`);
+    for (const idioma of IDIOMAS) {
+      const html = X.feedback('x', '', ctx(idioma), f);
+      assert.ok(plano(html).includes(plano(f[idioma])) && limpio(html), `ej. ${ej}, ${id}`);
+    }
+  }
+  for (const k of ['1|raiz-negativa', '1|una-sola-solucion', '2|cree-que-no-existe', '2|ignora-el-signo', '3|elige-el-par-anterior', '3|trunca-en-vez-de-redondear', '3|da-un-entero', '3|no-redondea-a-las-decimas', '4|suma-las-raices', '4|raiz-del-numerador-sin-dividir', '5|area-entre-4']) assert.ok(vistos.has(k), `no se ha probado ${k}`);
+});
