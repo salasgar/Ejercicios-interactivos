@@ -25,7 +25,7 @@ export function accion(m, idioma) {
   if (m.tipo === 'simetria') {
     if (m.eje === 'origen') return es ? 'se refleja respecto del origen (simetría central)' : 'is reflected in the origin (point reflection)';
     const E = m.eje.toUpperCase();
-    return es ? `se refleja respecto del eje ${E} (simetría axial)` : `is reflected in the ${E} axis`;
+    return es ? `se refleja respecto del eje ${E} (simetría axial)` : `is reflected in the ${E.toLowerCase()}-axis`;
   }
   if (m.angulo === 180) return es ? 'se gira 180° con centro en el origen' : 'is rotated 180° about the origin';
   return m.sentido === 'antihorario'
@@ -38,8 +38,8 @@ export function etiquetaClave(k, idioma) {
   const es = idioma === 'es';
   if (k[0] === 'T') { const v = k.slice(1).split(',').map(Number); return es ? `Traslación de vector ${pt(v, idioma)}` : `Translation by the vector ${pt(v, idioma)}`; }
   return {
-    SX: es ? 'Simetría respecto del eje X' : 'Reflection in the X axis',
-    SY: es ? 'Simetría respecto del eje Y' : 'Reflection in the Y axis',
+    SX: es ? 'Simetría respecto del eje X' : 'Reflection in the x-axis',
+    SY: es ? 'Simetría respecto del eje Y' : 'Reflection in the y-axis',
     G90A: es ? 'Giro de 90° en sentido antihorario, con centro en el origen' : 'Rotation of 90° anticlockwise about the origin',
     G90H: es ? 'Giro de 90° en sentido horario, con centro en el origen' : 'Rotation of 90° clockwise about the origin',
     G180: es ? 'Giro de 180° con centro en el origen' : 'Rotation of 180° about the origin',
@@ -104,8 +104,8 @@ export const enunciado5 = (it, idioma) => problema(it.pregunta === 'ejes'
 // --- Explicaciones ------------------------------------------------------------------------------------------------
 
 const REGLA = {
-  x: P('La simetría respecto del eje X deja la x igual y cambia el signo de la y: (x, y) → (x, −y).', 'Reflection in the X axis keeps x and changes the sign of y: (x, y) → (x, −y).'),
-  y: P('La simetría respecto del eje Y cambia el signo de la x y deja la y igual: (x, y) → (−x, y).', 'Reflection in the Y axis changes the sign of x and keeps y: (x, y) → (−x, y).'),
+  x: P('La simetría respecto del eje X deja la x igual y cambia el signo de la y: (x, y) → (x, −y).', 'Reflection in the x-axis keeps x and changes the sign of y: (x, y) → (x, −y).'),
+  y: P('La simetría respecto del eje Y cambia el signo de la x y deja la y igual: (x, y) → (−x, y).', 'Reflection in the y-axis changes the sign of x and keeps y: (x, y) → (−x, y).'),
   origen: P('La simetría respecto del origen cambia el signo de las dos coordenadas: (x, y) → (−x, −y).', 'Reflection in the origin changes the sign of both coordinates: (x, y) → (−x, −y).'),
   G180: P('Un giro de 180° con centro en el origen cambia el signo de las dos coordenadas: (x, y) → (−x, −y).', 'A 180° rotation about the origin changes the sign of both coordinates: (x, y) → (−x, −y).'),
   antihorario: P('Un giro de 90° antihorario con centro en el origen: (x, y) → (−y, x) (la x pasa a ser la y, y la y cambia de signo para ser la x).', 'A 90° anticlockwise rotation about the origin: (x, y) → (−y, x).'),
@@ -129,7 +129,9 @@ function explicaPunto(it, { tt, idioma }) {
     ? P('Una traslación suma el vector a las coordenadas: (x, y) → (x + a, y + b).', 'A translation adds the vector to the coordinates: (x, y) → (x + a, y + b).')
     : m.tipo === 'simetria' ? REGLA[m.eje] : m.angulo === 180 ? REGLA.G180 : REGLA[m.sentido];
   const img = imagenDe(m, it.punto);
-  const pasos = [tt(regla), `${cuenta(`${it.letra} = ${pt(it.punto, idioma)} → ${sustitucion(m, it.punto)} = ${pt(img, idioma)}`)}`];
+  // Sin «→ (−4, −2) = (−4, −2)»: si la sustitución ya es el resultado, no se repite.
+  const sus = sustitucion(m, it.punto), fin = pt(img, idioma);
+  const pasos = [tt(regla), `${cuenta(`${it.letra} = ${pt(it.punto, idioma)} → ${sus}${sus === fin ? '' : ` = ${fin}`}`)}`];
   return `${lista(pasos)}${solucionP(tt, `${l} = ${pt(img, idioma)}`)}`;
 }
 export const explica1 = explicaPunto, explica2 = explicaPunto, explica3 = explicaPunto;
@@ -147,8 +149,8 @@ export function explica4(it, { tt, idioma }) {
     ];
   } else {
     const nota = {
-      SX: P('La x se queda igual y la y cambia de signo: simetría respecto del eje X.', 'x stays the same and y changes sign: reflection in the X axis.'),
-      SY: P('La x cambia de signo y la y se queda igual: simetría respecto del eje Y.', 'x changes sign and y stays the same: reflection in the Y axis.'),
+      SX: P('La x se queda igual y la y cambia de signo: simetría respecto del eje X.', 'x stays the same and y changes sign: reflection in the x-axis.'),
+      SY: P('La x cambia de signo y la y se queda igual: simetría respecto del eje Y.', 'x changes sign and y stays the same: reflection in the y-axis.'),
       G90A: P('Las coordenadas cambian de orden y una cambia de signo: (x, y) → (−y, x), un giro de 90° antihorario.', 'The coordinates swap and one changes sign: (x, y) → (−y, x), a 90° anticlockwise rotation.'),
       G90H: P('Las coordenadas cambian de orden y una cambia de signo: (x, y) → (y, −x), un giro de 90° horario.', 'The coordinates swap and one changes sign: (x, y) → (y, −x), a 90° clockwise rotation.'),
       G180: P('Las dos coordenadas cambian de signo: (x, y) → (−x, −y), un giro de 180° (es lo mismo que la simetría respecto del origen).', 'Both coordinates change sign: (x, y) → (−x, −y), a 180° rotation (the same as a reflection in the origin).'),
@@ -192,7 +194,7 @@ const ejemplo = (...lineas) => lineas.map((l, i) => (i === lineas.length - 1 ? `
 export const TX = {
   ejercicios: [
     { nombre: P('Traslación', 'Translation'), detalle: P('La imagen con un vector', 'The image by a vector') },
-    { nombre: P('Simetría', 'Reflection'), detalle: P('Eje X, eje Y u origen', 'X axis, Y axis or origin') },
+    { nombre: P('Simetría', 'Reflection'), detalle: P('Eje X, eje Y u origen', 'x-axis, y-axis or origin') },
     { nombre: P('Giro', 'Rotation'), detalle: P('90° y 180° con centro en el origen', '90° and 180° about the origin') },
     { nombre: P('¿Qué movimiento?', 'Which transformation?'), detalle: P('De la figura a su imagen', 'From a shape to its image') },
     { nombre: P('Ejes y orden de giro', 'Lines of symmetry and order of rotation'), detalle: P('Contar en una figura', 'Counting in a shape') },
@@ -219,8 +221,8 @@ export const TX = {
     introduccion: P(
       `<p>Una <strong>simetría</strong> da la vuelta a la figura como un espejo. Respecto del <strong>eje X</strong>: (x, y) → <strong>(x, −y)</strong>. Respecto del <strong>eje Y</strong>: (x, y) → <strong>(−x, y)</strong>. Respecto del <strong>origen</strong>: (x, y) → <strong>(−x, −y)</strong>. Cada punto y su imagen están a la misma distancia del eje (o del origen).</p>
         ${ejemplo('Punto (3, −2) y eje X', '(3, −(−2)) = (3, 2)')}`,
-      `<p>A <strong>reflection</strong> flips the shape like a mirror. In the <strong>X axis</strong>: (x, y) → <strong>(x, −y)</strong>. In the <strong>Y axis</strong>: (x, y) → <strong>(−x, y)</strong>. In the <strong>origin</strong>: (x, y) → <strong>(−x, −y)</strong>. Each point and its image are at the same distance from the axis (or the origin).</p>
-        ${ejemplo('Point (3, −2) and the X axis', '(3, −(−2)) = (3, 2)')}`,
+      `<p>A <strong>reflection</strong> flips the shape like a mirror. In the <strong>x-axis</strong>: (x, y) → <strong>(x, −y)</strong>. In the <strong>y-axis</strong>: (x, y) → <strong>(−x, y)</strong>. In the <strong>origin</strong>: (x, y) → <strong>(−x, −y)</strong>. Each point and its image are at the same distance from the axis (or the origin).</p>
+        ${ejemplo('Point (3, −2) and the x-axis', '(3, −(−2)) = (3, 2)')}`,
     ),
   },
   ej3: {

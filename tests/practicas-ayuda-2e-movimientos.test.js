@@ -45,3 +45,23 @@ for (const idioma of ['es', 'en']) {
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+// Tarea 81 (revisión del tema GEO): «x-axis» como en la infografía movimientos-en-el-plano y en «Léelo en inglés» (decía «X axis»),
+// y sin repetir el resultado cuando la sustitución ya lo es («(4, −2) → (−4, −2) = (−4, −2)»).
+import { enunciado1, enunciado2, enunciado3 } from '../practicas/2e-movimientos/textos.js';
+test('ej. 1-4: «x-axis» / «y-axis» en inglés y sin «→ (a, b) = (a, b)»', () => {
+  for (const [gen, f, e] of [[L.generar1, explica1, enunciado1], [L.generar2, explica2, enunciado2], [L.generar3, explica3, enunciado3]]) {
+    for (const it of generarN(gen, 8109, 800)) {
+      for (const idioma of ['es', 'en']) {
+        const t = plano(f(it, ctx(idioma)));
+        assert.ok(!/→ (\([^)]*\)) = \1/.test(t), t);
+        assert.ok(!/\b[XY] axis\b/.test(t + plano(e(it, idioma))), t);
+      }
+    }
+  }
+  for (const it of generarN(L.generar4, 8110, 500)) {
+    for (let i = 0; i < it.opciones.length; i++) assert.ok(!/\b[XY] axis\b/.test(plano(etiquetaOpcion(it, i, "en"))));
+    assert.ok(!/\b[XY] axis\b/.test(plano(explica4(it, ctx('en')))));
+  }
+  assert.ok(!/\b[XY] axis\b/.test(JSON.stringify(TX)));
+});
