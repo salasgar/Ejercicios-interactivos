@@ -189,9 +189,10 @@ export const TX = {
       es: (p, m, e) => `La E significa «por 10 elevado a». Lo que hay detrás de la E es el exponente, con su signo: ${cuenta(`${p} = ${m} · 10${sup(e)}`)}`,
       en: (p, m, e) => `The E means “times 10 to the power of”. What comes after the E is the index, with its sign: ${cuenta(`${p} = ${m} · 10${sup(e)}`)}`,
     },
+    // Solo con exponentes de una cifra, que la pantalla escribe con un cero delante (E-05), y con los números del ítem.
     sin_cero: {
-      es: 'El cero de delante del exponente no cambia nada: 05 es 5',
-      en: 'The zero in front of the index changes nothing: 05 is 5',
+      es: e => `El cero de delante del exponente no cambia nada: ${e < 0 ? '−' : ''}0${Math.abs(e)} es ${e < 0 ? '−' : ''}${Math.abs(e)}`,
+      en: e => `The zero in front of the index changes nothing: ${e < 0 ? '−' : ''}0${Math.abs(e)} is ${e < 0 ? '−' : ''}${Math.abs(e)}`,
     },
   },
 };
@@ -251,7 +252,7 @@ export function explica5(it, { idioma, tt }) {
   const x = TX.ej5;
   const n = it.n;
   const m = mant(n, idioma);
-  const pasos = [`${tt(x.lee)(pantallaEj5(n), m, n.e)}.`, `${tt(x.sin_cero)}: ${cuenta(`10${sup(n.e)}`)}.`];
+  const pasos = [`${tt(x.lee)(pantallaEj5(n), m, n.e)}.`, ...(Math.abs(n.e) < 10 ? [`${tt(x.sin_cero)(n.e)}: ${cuenta(`10${sup(n.e)}`)}.`] : [])];
   return `${lista(pasos)}${final(tt, cuenta(cient(n, idioma)))}`;
 }
 

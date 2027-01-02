@@ -71,6 +71,20 @@ test('2e-notacion-cientifica · ejercicio 5: la explicación acaba en la notaci�
   }
 });
 
+// Tarea 75 (revisión de ENT): el paso del cero de delante decía siempre «05 es 5», también con exponentes de dos cifras
+// (E+15, que no llevan cero) y con otro número (E-07).
+test('2e-notacion-cientifica · ejercicio 5: el cero de delante solo con exponentes de una cifra y con sus números', () => {
+  for (const idioma of IDIOMAS) {
+    for (const it of generar(L.generarEj5, 706)) {
+      const texto = plano(X.explica5(it, ctx(idioma)));
+      const a = Math.abs(it.n.e);
+      const s = it.n.e < 0 ? MENOS : '';
+      if (a >= 10) assert.ok(!/cero de delante|zero in front/.test(texto), texto);
+      else assert.ok(texto.includes(idioma === 'es' ? `${s}0${a} es ${s}${a}` : `${s}0${a} is ${s}${a}`), texto);
+    }
+  }
+});
+
 test('2e-notacion-cientifica · el feedback de un fallo repite lo escrito y la explicación', () => {
   const rng = crearRng(9);
   for (const idioma of IDIOMAS) {
