@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-02T04:46:11Z por s-20270102T040711-5ba8c71f (P2E T75, al cerrar la 75: su fila, su línea del registro y la hora)
+Regenerado: 2027-01-02T04:57:45Z por s-20270102T045659-60c51656 (P2E T83, al reclamar la 83 como relevo: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -123,7 +123,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 80 | Revisar las prácticas de 2.º del tema FUN (Funciones) | 71 | 90 min | ALTO | — | EN CURSO (s-20270102T005619-ca3bd92f, desde 2027-01-02T00:57Z) |
 | 81 | Revisar las prácticas de 2.º del tema GEO (Geometría plana) | 72 | 90 min | ALTO | — | LISTA (s-20270102T014630-0309ed5b, 2027-01-02T03:03:53Z) |
 | 82 | Revisar las prácticas de 2.º del tema CUE (Cuerpos geométricos) | 73 | 90 min | ALTO | — | EN CURSO (s-20270102T015649-3d6fb67a, desde 2027-01-02T01:56Z) |
-| 83 | Revisar las prácticas de 2.º del tema EST (Estadística) | 74 | 90 min | ALTO | — | EN CURSO (s-20270102T001637-9596a6d7, desde 2027-01-02T00:17Z) |
+| 83 | Revisar las prácticas de 2.º del tema EST (Estadística) | 74 | 90 min | ALTO | — | EN CURSO (s-20270102T045659-60c51656, relevo de s-20270102T001637-9596a6d7, desde 2027-01-02T04:57Z) |
 | 84 | Publicar en el catálogo las prácticas de 2.º revisadas (`disponible: true`) | 75, 76, 77, 78, 79, 80, 81, 82, 83 | 45 min | MEDIO | — | PENDIENTE |
 | 85 | Activar 2.º para los alumnos (septiembre de 2027) | 06, 84, firma F1, Juan Luis: reglas de Firestore publicadas | 120 min | ALTO | — | PENDIENTE |
 | 86 | Temporización de 2.º en la app: semanas, fechas de las unidades y plantilla de tareas | 84, Juan Luis: temporización de 2.º decidida | 90 min | MEDIO | — | PENDIENTE |
