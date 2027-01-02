@@ -54,3 +54,21 @@ for (const idioma of ['es', 'en']) {
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+// Tarea 80 (revisión del tema FUN): en el «No lo sé» del ej. 2, el divisor negativo va entre paréntesis («−1 : (−3)», salía
+// «−1 : −3», dos signos seguidos) y los puntos marcados van tras dos puntos («…de la cuadrícula: (−6, 4) y (−4, 3)»).
+test('tarea 80: el «No lo sé» del ej. 2 no escribe dos signos seguidos en la división y presenta los puntos con «:»', () => {
+  let negativos = 0;
+  for (const idioma of ['es', 'en']) {
+    const div = idioma === 'en' ? '÷' : ':';
+    for (const it of generarN(L.generar2, 8002, 3000)) {
+      if (it.modo === 'expresion') continue;
+      const html = explica2(it, ctx(idioma)).replace(/<[^>]+>/g, '');
+      assert.ok(!html.includes(`${div} −`), html);
+      const [[x1], [x2]] = it.modo === 'grafica' ? it.marcados : it.puntos;
+      if (x2 - x1 < 0) { negativos++; assert.ok(html.includes(`${div} (−${Math.abs(x2 - x1)})`), html); }
+      if (it.modo === 'grafica') assert.match(html, idioma === 'en' ? /grid crossings: \(/ : /cuadrícula: \(/);
+    }
+  }
+  assert.ok(negativos > 0, 'el barrido tiene que pasar por un divisor negativo');
+});

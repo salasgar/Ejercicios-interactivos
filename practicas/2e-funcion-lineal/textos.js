@@ -98,8 +98,8 @@ export function explica2(it, { tt, idioma }) {
   const [[x1, y1], [x2, y2]] = it.modo === 'grafica' ? it.marcados : it.puntos;
   const dy = y2 - y1, dx = x2 - x1;
   return `${lista([
-    `${tt(it.modo === 'grafica' ? P('Fíjate en los dos puntos marcados, que están en cruces de la cuadrícula', 'Look at the two marked points, which sit on grid crossings') : P('Los dos puntos de la recta son', 'The two points of the line are'))} ${par([x1, y1], idioma)} ${tt(P('y', 'and'))} ${par([x2, y2], idioma)}.`,
-    `${tt(P('La pendiente es lo que cambia y dividido entre lo que cambia x', 'The gradient is the change in y divided by the change in x'))}: ${cuenta(`(${txt(y2, idioma)} ${MENOS} ${y1 < 0 ? `(${txt(y1, idioma)})` : txt(y1, idioma)}) ${div} (${txt(x2, idioma)} ${MENOS} ${x1 < 0 ? `(${txt(x1, idioma)})` : txt(x1, idioma)}) = ${txt(dy, idioma)} ${div} ${txt(dx, idioma)}`)}.`,
+    `${tt(it.modo === 'grafica' ? P('Fíjate en los dos puntos marcados, que están en cruces de la cuadrícula:', 'Look at the two marked points, which sit on grid crossings:') : P('Los dos puntos de la recta son', 'The two points of the line are'))} ${par([x1, y1], idioma)} ${tt(P('y', 'and'))} ${par([x2, y2], idioma)}.`,
+    `${tt(P('La pendiente es lo que cambia y dividido entre lo que cambia x', 'The gradient is the change in y divided by the change in x'))}: ${cuenta(`(${txt(y2, idioma)} ${MENOS} ${y1 < 0 ? `(${txt(y1, idioma)})` : txt(y1, idioma)}) ${div} (${txt(x2, idioma)} ${MENOS} ${x1 < 0 ? `(${txt(x1, idioma)})` : txt(x1, idioma)}) = ${txt(dy, idioma)} ${div} ${dx < 0 ? `(${txt(dx, idioma)})` : txt(dx, idioma)}`)}.`,
   ])}${solucion(tt, `m = ${txt(it.resp, idioma)}`)}`;
 }
 
