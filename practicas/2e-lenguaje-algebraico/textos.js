@@ -230,7 +230,7 @@ export function explica3(it, { tt, idioma }) {
     pasos = [
       S(`Hay que hallar el valor de ${l} que hace cierta la igualdad`, `You have to find the value of ${l} that makes the equality true`),
       `${S('Solo lo cumple un valor', 'Only one value works')}: ${cuenta(`${l} = ${String(it.s).replace('-', MENOS)}`)}`,
-      `${S('Se comprueba', 'Check')}: ${cuenta(`${bonito(izq.replace(l, `(${it.s})`))} = ${String(c).replace('-', MENOS)}`)}`,
+      `${S('Se comprueba', 'Check')}: ${cuenta(`${bonito(izq.replace(l, it.s < 0 ? ` · (${MENOS}${-it.s})` : ` · ${it.s}`))} = ${String(c).replace('-', MENOS)}`)}`,
     ];
   } else if (it.rol === 'variable') {
     pasos = [
@@ -240,7 +240,7 @@ export function explica3(it, { tt, idioma }) {
   } else {
     const [izq, der] = miembros3(it);
     const otras = it.v ? { [it.v]: 3 } : {};
-    const prueba = n => `${l} = ${n}: ${cuenta(`${valorEn(izq, { ...otras, [l]: n })} = ${valorEn(der, { ...otras, [l]: n })}`)}`;
+    const prueba = n => `${l} = ${n}${it.v ? `, ${it.v} = 3` : ''}: ${cuenta(`${valorEn(izq, { ...otras, [l]: n })} = ${valorEn(der, { ...otras, [l]: n })}`)}`;
     pasos = [
       S('Se prueba con varios valores y la igualdad siempre sale cierta', 'Try several values and the equality always comes out true'),
       prueba(1),
@@ -248,7 +248,8 @@ export function explica3(it, { tt, idioma }) {
       S('Vale para cualquier número: es una identidad', 'It works for any number: it is an identity'),
     ];
   }
-  return `${lista(pasos)}${final(tt, tt(ROL[it.rol]))}`;
+  const rol = tt(ROL[it.rol]);
+  return `${lista(pasos)}${final(tt, rol[0].toLowerCase() + rol.slice(1))}`;
 }
 
 // --- Ejercicio 4: la fórmula de la relación ---------------------------------------------------------------------
@@ -274,9 +275,9 @@ export function enunciado4(it, idioma) {
     fiesta: es ? `Alquilar un local para una fiesta cuesta ${e(fija)}, y cada invitado paga ${e(varia)} de comida. Llamamos ${l} al número de invitados. Escribe la fórmula del coste total ${R}, en euros.`
       : `Renting a venue for a party costs ${e(fija)}, and each guest pays ${e(varia)} for food. Let ${l} be the number of guests. Write the formula for the total cost ${R}, in euros.`,
     cuadrado: (() => {
-      const lado = it.lado === 'x' ? l : `${l} + ${k}`;
-      const que = it.q === 'area' ? P('el área', 'the area')[idioma] : P('el perímetro', 'the perimeter')[idioma];
-      return es ? `Un cuadrado tiene de lado ${lado} cm. Escribe la fórmula de ${que} ${R}.` : `A square has a side of ${lado} cm. Write the formula for ${que} ${R}.`;
+      const lado = it.lado === 'x' ? l : `(${l} + ${k})`;
+      const que = it.q === 'area' ? P('del área', 'the area')[idioma] : P('del perímetro', 'the perimeter')[idioma];
+      return es ? `Un cuadrado tiene de lado ${lado} cm. Escribe la fórmula ${que} ${R}.` : `A square has a side of ${lado} cm. Write the formula for ${que} ${R}.`;
     })(),
     rectangulo: es ? `Un rectángulo tiene de base ${l} cm y de altura ${k} cm más que la base. Escribe la fórmula de su área ${R}.`
       : `A rectangle has a base of ${l} cm and a height ${k} cm longer than the base. Write the formula for its area ${R}.`,

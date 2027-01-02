@@ -35,7 +35,8 @@ for (const [n, gen, resp, explica] of CASOS) {
 test('2e-lenguaje-algebraico · ejercicio 3: la explicación acaba en el papel de la letra', () => {
   for (const idioma of IDIOMAS) for (const it of generar(L.generar3, 903)) {
     const html = explica3(it, idioma);
-    assert.equal(final(html, idioma), plano(X.ROL[L.respuesta3(it)][idioma]));
+    const rol = plano(X.ROL[L.respuesta3(it)][idioma]);
+    assert.equal(final(html, idioma), rol[0].toLowerCase() + rol.slice(1)); // en minúscula: va a media frase (tarea 78)
     assert.ok(limpio(html), html);
   }
 });
@@ -54,4 +55,21 @@ test('2e-lenguaje-algebraico · ejercicio 3: «incógnita» se comprueba con su 
 test('2e-lenguaje-algebraico · las explicaciones de los errores con nombre tienen pista', () => {
   for (const id of Object.keys(L.ERRORES_PROPIOS)) assert.ok(X.pistaDe(id), `falta la pista de ${id}`);
   assert.equal(X.pistaDe('otro-error'), null);
+});
+
+// Tarea 78 (revisión del tema ALG): la comprobación con el signo menos de verdad y «·» («9 · (−8) + 3», no «9(-8) + 3»); en
+// las identidades de dos letras se dice qué vale la otra («m = 1, n = 3: 4 = 4»); en el ej. 4, «del área» y «(x + 4) cm».
+test('2e-lenguaje-algebraico · textos revisados en la tarea 78', () => {
+  for (const idioma of IDIOMAS) for (const it of generar(L.generar3, 978, 3000)) {
+    const t = plano(explica3(it, idioma));
+    assert.ok(!/-/.test(t), t);
+    if (it.rol === 'incognita') assert.ok(t.includes(it.s < 0 ? `· (−${-it.s})` : `· ${it.s} `), t);
+    if (it.v) assert.ok(t.includes(`${it.l} = 1, ${it.v} = 3:`), t);
+  }
+  for (const it of generar(L.generar4, 979, 3000)) {
+    const es = plano(X.enunciado4(it, 'es')), en = plano(X.enunciado4(it, 'en'));
+    assert.ok(!/ de el /.test(es), es);
+    if (it.ctx === 'cuadrado') assert.ok(es.includes(it.q === 'area' ? 'fórmula del área' : 'fórmula del perímetro'), es);
+    if (it.ctx === 'cuadrado' && it.lado !== 'x') { assert.ok(es.includes(`(${it.l} + ${it.k}) cm`), es); assert.ok(en.includes(`(${it.l} + ${it.k}) cm`), en); }
+  }
 });
