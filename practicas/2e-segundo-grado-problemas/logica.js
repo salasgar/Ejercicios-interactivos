@@ -158,9 +158,15 @@ export function error2(it, valores) {
 }
 
 function fabricar2(rng) {
-  const g = generarSegundoGrado(rng, { forma: 'preparar', soluciones: 'enteras', tipo: 'dos' });
-  return { ej: 2, eq: g.ecuacion.aTexto('es') };
+  // La pieza da a veces «(x − 3)² = 0 + 9» (uno de cada cien): se descarta, un sumando 0 no se escribe (tarea 78).
+  for (let i = 0; i < 50; i++) {
+    const g = generarSegundoGrado(rng, { forma: 'preparar', soluciones: 'enteras', tipo: 'dos' });
+    const eq = g.ecuacion.aTexto('es');
+    if (!SUMANDO_CERO.test(eq)) return { ej: 2, eq };
+  }
+  throw new Error('No sale una ecuación sin «0 +»');
 }
+export const SUMANDO_CERO = /(^|= )0 [+−]|[+−] 0( |$)/;
 
 // --- Ej. 3: problemas --------------------------------------------------------------------------------
 //

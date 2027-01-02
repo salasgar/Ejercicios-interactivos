@@ -40,3 +40,16 @@ for (const idioma of ['es', 'en']) {
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+// Tarea 78 (revisión del tema ALG): «Llama x al ancho…» (era «a el»), «the LCM» en inglés (era «the l.c.m.», y la app dice LCM en
+// las demás prácticas) y ninguna ecuación del ej. 2 con un sumando 0 («(x − 3)² = 0 + 9» salía en uno de cada cien ítems).
+test('textos revisados en la tarea 78', () => {
+  const rng = crearRng(3078);
+  for (let i = 0; i < 3000; i++) {
+    const it3 = L.generar3(rng);
+    assert.ok(!/ a el /.test(explica3(it3, { idioma: 'es', tt: o => o.es, esc: x => x })));
+    const it2 = L.generar2(rng);
+    assert.ok(!L.SUMANDO_CERO.test(it2.eq), it2.eq);
+    assert.ok(!/l\.c\.m\./.test(explica2(it2, { idioma: 'en', tt: o => o.en, esc: x => x })));
+  }
+});

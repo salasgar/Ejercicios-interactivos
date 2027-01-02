@@ -94,7 +94,7 @@ export function explica2(it, textos) {
   const par = /[()]/.test(it.eq);
   const notable = /\)²|\)\(/.test(it.eq);
   const pasos = [];
-  if (den) pasos.push(tt(P('Quita los denominadores: multiplica los dos miembros por el m.c.m. de los denominadores', 'Clear the denominators: multiply both sides by the l.c.m. of the denominators')));
+  if (den) pasos.push(tt(P('Quita los denominadores: multiplica los dos miembros por el m.c.m. de los denominadores', 'Clear the denominators: multiply both sides by the LCM of the denominators')));
   if (par) {
     pasos.push(tt(P('Desarrolla los paréntesis', 'Expand the brackets')) + (notable
       ? ` (${tt(P('recuerda', 'remember'))}: (x ± k)² = x² ± 2kx + k² ${tt(P('y', 'and'))} (x + k)(x ${MENOS} k) = x² ${MENOS} k²)`
@@ -158,7 +158,7 @@ export const enunciado3 = (it, idioma) => `<p class="problema">${PROBLEMAS[it.ct
   'Type only the solution that makes sense in this problem.',
 )[idioma]}</p>`;
 
-export function explica3(it, { tt }) {
+export function explica3(it, { tt, idioma }) {
   const { a, b, c } = ecuacion3(it).coeficientes();
   const [A, B, C] = [a.num, b.num, c.num];
   const disc = B * B - 4 * A * C;
@@ -166,7 +166,7 @@ export function explica3(it, { tt }) {
   const buena = solucionDe(it), mala = descartadaDe(it);
   const sols = `${cuenta(`x₁ = ${num(buena)}`)} ${tt(P('y', 'and'))} ${cuenta(`x₂ = ${num(mala)}`)}`;
   const pasos = [
-    tt(P('Llama x a', 'Let x be')) + ` ${tt(PROBLEMAS[it.ctx].pide)}`,
+    idioma === 'es' ? `Llama x ${tt(PROBLEMAS[it.ctx].pide).replace(/^el /, 'al ').replace(/^(?!al )/, 'a ')}` : `Let x be ${tt(PROBLEMAS[it.ctx].pide)}`,
     tt(P('Plantea la ecuación', 'Set up the equation')) + `: ${cuenta(planteamiento(it))}`,
     tt(P('Desarrolla y pasa todo al primer miembro', 'Expand and move everything to the left side')) + `: ${cuenta(`${polinomio2(A, B, C)} = 0`)}`,
     tt(P('Calcula el discriminante', 'Work out the discriminant')) + `: ${cuenta(`${entreParentesis(B)}² ${MENOS} 4 · ${entreParentesis(A)} · ${entreParentesis(C)} = ${n(disc)}`)}`,
@@ -204,7 +204,7 @@ export const TX = {
     introduccion: P(
       `<p>Algunas ecuaciones no vienen en la forma ax² + bx + c = 0: hay que <strong>prepararlas</strong> antes. Se <strong>desarrollan los paréntesis</strong> (con las identidades notables: (x ± k)² = x² ± 2kx + k², y (x + k)(x − k) = x² − k²), se <strong>quitan los denominadores</strong> multiplicando por el m.c.m., se pasa todo al primer miembro y se reducen los términos semejantes. Después se resuelve con la fórmula.</p>
         ${ejemplo('(x − 2)² = 6x − 5', 'x² − 4x + 4 = 6x − 5 → x² − 10x + 9 = 0', 'x = (10 ± 8) / 2', 'x = 9 y x = 1')}`,
-      `<p>Some equations do not come in the form ax² + bx + c = 0: you have to <strong>tidy them up</strong> first. <strong>Expand the brackets</strong> (using the special products: (x ± k)² = x² ± 2kx + k², and (x + k)(x − k) = x² − k²), <strong>clear the denominators</strong> by multiplying by the l.c.m., move everything to the left side and collect like terms. Then solve with the formula.</p>
+      `<p>Some equations do not come in the form ax² + bx + c = 0: you have to <strong>tidy them up</strong> first. <strong>Expand the brackets</strong> (using the special products: (x ± k)² = x² ± 2kx + k², and (x + k)(x − k) = x² − k²), <strong>clear the denominators</strong> by multiplying by the LCM, move everything to the left side and collect like terms. Then solve with the formula.</p>
         ${ejemplo('(x − 2)² = 6x − 5', 'x² − 4x + 4 = 6x − 5 → x² − 10x + 9 = 0', 'x = (10 ± 8) / 2', 'x = 9 and x = 1')}`,
     ),
   },
@@ -228,8 +228,8 @@ export const TX = {
     'suma-por-diferencia-mas': P('(x + k)(x − k) = x² − k²: los productos cruzados se anulan y el número lleva signo menos.', '(x + k)(x − k) = x² − k²: the cross terms cancel and the number has a minus sign.'),
     'parentesis-solo-primero': P('El número de fuera multiplica a todos los términos del paréntesis.', 'The number outside multiplies every term inside the bracket.'),
     'menos-parentesis-solo-primero': P('Un menos delante del paréntesis cambia el signo de todos los términos de dentro.', 'A minus in front of a bracket changes the sign of every term inside.'),
-    'mcm-solo-al-primero': P('Al quitar denominadores, el m.c.m. multiplica a todo el numerador, no solo a su primer término.', 'When clearing denominators, the l.c.m. multiplies the whole numerator, not only its first term.'),
-    'sin-multiplicar-enteros': P('Al quitar denominadores, el m.c.m. multiplica también a los términos sin denominador.', 'When clearing denominators, the l.c.m. also multiplies the terms without a denominator.'),
+    'mcm-solo-al-primero': P('Al quitar denominadores, el m.c.m. multiplica a todo el numerador, no solo a su primer término.', 'When clearing denominators, the LCM multiplies the whole numerator, not only its first term.'),
+    'sin-multiplicar-enteros': P('Al quitar denominadores, el m.c.m. multiplica también a los términos sin denominador.', 'When clearing denominators, the LCM also multiplies the terms without a denominator.'),
     'menos-delante-de-fraccion': P('Un menos delante de una fracción cambia el signo de todo el numerador.', 'A minus in front of a fraction changes the sign of the whole numerator.'),
     'solucion-negativa': P('Comprueba la solución en el problema: una longitud o un número natural no puede ser negativo.', 'Check the solution in the problem: a length or a natural number cannot be negative.'),
     'da-el-largo': P('Te piden el ancho, no el largo: el largo es el ancho más la diferencia.', 'You are asked for the width, not the length: the length is the width plus the difference.'),
