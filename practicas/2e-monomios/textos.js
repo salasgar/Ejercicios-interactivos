@@ -54,7 +54,7 @@ export function enunciado4(it, idioma) {
 function sustituido(it, t) {
   const letras = letrasT(t);
   const cuerpo = letras.map(l => `${entreParentesis(valorDe(it, l))}${t.exps[l] > 1 ? superindice(t.exps[l]) : ''}`);
-  if (!letras.length) return txt(t);
+  if (!letras.length) return txt({ ...t, c: Math.abs(t.c) }); // el signo lo pone `explica1` («− 7», no «− −7»: tarea 78)
   const c = Math.abs(t.c) === 1 ? [] : [String(Math.abs(t.c))];
   return [...c, ...cuerpo].join(' · ');
 }

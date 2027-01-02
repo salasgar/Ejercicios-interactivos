@@ -38,3 +38,15 @@ for (const idioma of ['es', 'en']) {
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+// Tarea 78 (revisión del tema ALG): al sustituir, un término sin letra lleva un solo signo («− 7», era «− −7»).
+test('ej. 1: sin dos signos seguidos en la sustitución', () => {
+  const rng = crearRng(1078);
+  for (let i = 0; i < 3000; i++) {
+    const it = L.generarEj1(rng);
+    for (const idioma of ['es', 'en']) {
+      const t = explica1(it, { idioma, tt: o => o[idioma], esc: x => x }).replace(/<[^>]+>/g, ' ');
+      assert.ok(!/[−+] [−+]/.test(t), t);
+    }
+  }
+});
