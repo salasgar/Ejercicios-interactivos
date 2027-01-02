@@ -136,7 +136,7 @@ function notable(rng) {
     if (Math.abs(q) > COTAS.constante || q === 0) continue;
     const lado = rng.elegir(['izq', 'der']);
     const par = `(x ${a < 0 ? '−' : '+'} ${Math.abs(a)})²`;
-    const otro = `x² ${m === 0 ? '' : `${m < 0 ? '−' : '+'} ${Math.abs(m)}x `}${q < 0 ? '−' : '+'} ${Math.abs(q)}`.replace(/ +/g, ' ');
+    const otro = `x² ${m === 0 ? '' : `${m < 0 ? '−' : '+'} ${Math.abs(m) === 1 ? '' : Math.abs(m)}x `}${q < 0 ? '−' : '+'} ${Math.abs(q)}`.replace(/ +/g, ' ');
     const r = leerEcuacion(lado === 'izq' ? `${par} = ${otro}` : `${otro} = ${par}`);
     if (!r.ok) continue;
     return { ej: 4, eq: r.valor.aTexto('es'), plantilla: 'notable', a, m, q, lado };

@@ -59,7 +59,8 @@ export function explica(it, { tt, idioma }) {
   }
   const k = p.c.opuesta();
   if (p.tipo === 'una') {
-    pasos.push(tt(P(
+    // Si ya está como «ax = b» (nada que pasar), no se repite la línea (tarea 78: salía «−10x = 8» dos veces).
+    if (!(ladoIzq === textoAx(p.a) && ladoDer === textoNumero(k))) pasos.push(tt(P(
       `${it.plantilla === 'notable' ? 'La x² está en los dos miembros y se cancela. ' : ''}Pasa las x a un miembro y los números al otro (al pasar al otro lado, cambian de signo)`,
       `${it.plantilla === 'notable' ? 'The x² is on both sides and cancels out. ' : ''}Move the x terms to one side and the numbers to the other (they change sign when they cross the equals sign)`,
     )) + `: ${cuenta(`${textoAx(p.a)} = ${textoNumero(k)}`)}`);
@@ -88,7 +89,8 @@ export const explica3 = (it, textos) => {
   const p = pasosDe(it);
   const base = explica(it, textos);
   const etiqueta = OPCIONES3[p.tipo];
-  return `${base}<p>${tt(P('La respuesta es', 'The answer is'))} ${cuenta(tt(etiqueta))}.</p>`;
+  const texto = tt(etiqueta);
+  return `${base}<p>${tt(P('La respuesta es', 'The answer is'))} ${cuenta(texto[0].toLowerCase() + texto.slice(1))}.</p>`;
 };
 
 // --- Textos generales ---------------------------------------------------------------------------------------------
