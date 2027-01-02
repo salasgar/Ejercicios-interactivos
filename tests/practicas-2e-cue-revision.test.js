@@ -182,3 +182,26 @@ test('2e-capacidad ej. 4: al dado de parchís no se le ofrece 20 cm³ (un dado r
   }
   assert.ok(dados > 100, `${dados}`);
 });
+
+// --- 2e-errores-cue --------------------------------------------------------------------------------------------------------
+
+test('2e-errores-cue ej. 4: la pista de los ceros dice hacia dónde se equivoca el resultado (ante 0,2 L por 2 L, «10 veces menor»)', async () => {
+  const L = await import('../practicas/2e-errores-cue/logica.js');
+  const T = await import('../practicas/2e-errores-cue/textos.js');
+  const K = await import('../practicas/2e-capacidad/logica.js');
+  const esperado = { 'cero-de-mas': [10, 'mayor', 'bigger'], 'cero-de-menos': [10, 'menor', 'smaller'], 'dos-ceros-de-mas': [100, 'mayor', 'bigger'] };
+  const vistos = new Set();
+  for (const it of generarN(L.generar4, 8285, 600)) {
+    const buena = K.aNumero(it.opciones[it.correcta].valor.valor);
+    for (const o of it.opciones) {
+      if (!esperado[o.error]) continue;
+      const [k, es, en] = esperado[o.error];
+      const razon = es === 'mayor' ? K.aNumero(o.valor.valor) / buena : buena / K.aNumero(o.valor.valor);
+      assert.ok(Math.abs(razon - k) < 1e-9, `${o.error}: razón ${razon}`);
+      assert.match(T.pistaDe(4, o.error).es, new RegExp(`${k} veces ${es} que el bueno`));
+      assert.match(T.pistaDe(4, o.error).en, new RegExp(`${k} times ${en} than the right one`));
+      vistos.add(o.error);
+    }
+  }
+  assert.equal(vistos.size, 3, `solo ${[...vistos]}`);
+});

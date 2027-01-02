@@ -47,9 +47,9 @@ export const explicaciones = {
 // --- Pistas y feedback -------------------------------------------------------------------------------------------------------
 
 const PISTAS_PROPIAS = {
-  'cero-de-mas': P('Te ha sobrado un cero. Cuenta bien: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', 'You have one zero too many. Count carefully: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.'),
-  'cero-de-menos': P('Te ha faltado un cero. Cuenta bien: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', 'You are missing a zero. Count carefully: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.'),
-  'dos-ceros-de-mas': P('Te han sobrado dos ceros. Cuenta bien: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', 'You have two zeros too many. Count carefully: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.'),
+  'cero-de-mas': P('Te ha sobrado un cero: tu resultado es 10 veces mayor que el bueno. Cuenta bien: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', 'You have one zero too many: your answer is 10 times bigger than the right one. Count carefully: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.'),
+  'cero-de-menos': P('Te ha faltado un cero: tu resultado es 10 veces menor que el bueno. Cuenta bien: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', 'You are missing a zero: your answer is 10 times smaller than the right one. Count carefully: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.'),
+  'dos-ceros-de-mas': P('Te han sobrado dos ceros: tu resultado es 100 veces mayor que el bueno. Cuenta bien: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', 'You have two zeros too many: your answer is 100 times bigger than the right one. Count carefully: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.'),
 };
 const BUSCADORES = { 1: pistaAreas, 2: pistaVol, 3: pistaVol, 4: pistaCap };
 /** La pista del error en ese ejercicio (los ids que coinciden entre prácticas tienen pistas distintas). */
