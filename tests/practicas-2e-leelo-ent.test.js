@@ -299,3 +299,21 @@ test('casos reservados: existen desde el principio, no salen y la huella es esta
     assert.equal(L.esReservado(ej, it), false);
   }
 });
+
+// Tarea 75 (revisión de ENT): estilos.css traía «.elecciones--enteros, potencias y raíces { … }», un selector roto (el
+// nombre del tema metido en la clase) que no se aplicaba, y tres reglas de casillas que la práctica no usa. Cada clase
+// de estilos.css de Léelo y de Caza el error de ENT existe en su práctica o en la base.
+test('estilos de ENT: ningún selector roto y ninguna clase que no use nadie', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const slug of ['2e-leelo-ent', '2e-errores-ent']) {
+    const css = readFileSync(new URL(`../practicas/${slug}/estilos.css`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const js = ['practica.js', 'textos.js', 'logica.js'].map(f => readFileSync(new URL(`../practicas/${slug}/${f}`, import.meta.url), 'utf8')).join('\n')
+      + readFileSync(new URL('../practicas/_comun/base.js', import.meta.url), 'utf8') + readFileSync(new URL('../practicas/_comun/piezas.js', import.meta.url), 'utf8');
+    for (const m of css.matchAll(/(?:^|})\s*([^{}@]+)\{/g)) {
+      for (const sel of m[1].split(',').map(x => x.trim()).filter(Boolean)) {
+        assert.match(sel, /^[.#a-z][\w\s.#>:()[\]="'-]*$/i, `${slug}: selector roto «${sel}»`);
+        for (const c of sel.match(/\.[a-z][\w-]*/gi) ?? []) assert.ok(js.includes(c.slice(1)), `${slug}: la clase ${c} no la usa nadie`);
+      }
+    }
+  }
+});
