@@ -84,7 +84,7 @@ export function explica1(it, { tt, idioma }) {
     `${tt(P('En una proporcionalidad directa (y = mx) el cociente y : x es siempre el mismo número, m', 'In a direct proportion (y = mx) the quotient y ÷ x is always the same number, m'))}.`,
     `${tt(P('Calcula y : x en cada columna de la tabla buena', 'Work out y ÷ x in each column of the right table'))}: ${cuenta(cocientes)}.`,
     `${tt(P('En las otras tablas el cociente cambia de una columna a otra', 'In the other tables the quotient changes from one column to the next'))}.`,
-  ])}${solucion(tt, `${tt(P('la tabla', 'table'))} ${letra} (y = ${txt(bueno.m, idioma)}x)`)}`;
+  ])}${solucion(tt, `${tt(P('la tabla', 'table'))} ${letra} (${rectaTxt(bueno, idioma)})`)}`;   // tarea 80: «y = x», no «y = 1x»
 }
 
 export function explica2(it, { tt, idioma }) {

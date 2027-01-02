@@ -72,3 +72,17 @@ test('tarea 80: el «No lo sé» del ej. 2 no escribe dos signos seguidos en la 
   }
   assert.ok(negativos > 0, 'el barrido tiene que pasar por un divisor negativo');
 });
+
+// Tarea 80: la solución del ej. 1 (tabla) escribe la función como en el resto de la práctica: «y = x», «y = −x», no «y = 1x».
+test('tarea 80: la solución del ej. 1 no escribe «1x»', () => {
+  let uno = 0;
+  for (const idioma of ['es', 'en']) {
+    for (const it of generarN(L.generar1, 8011, 3000)) {
+      if (it.modo !== 'tabla') continue;
+      const f = fin(explica1(it, ctx(idioma))).replace(/<[^>]+>/g, '');
+      assert.doesNotMatch(f, /(^|[^\d/])1x\b/, f);
+      if (Math.abs(it.opciones[it.correcta].m.valor()) === 1) uno++;
+    }
+  }
+  assert.ok(uno > 0);
+});
