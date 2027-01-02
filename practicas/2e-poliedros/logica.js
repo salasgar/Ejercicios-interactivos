@@ -139,7 +139,9 @@ function distractores2(spec, validos, clave, rng) {
     ['cilindro-por-prisma', clave],
   ], clave).filter(d => !validos.includes(d.valor) && POOL2.includes(d.valor));
   const vistos = new Set(nombrados.map(d => d.valor));
-  const prohibidos = spec.tipo === 'piramide' && spec.n === 3 ? ['tetraedro'] : [];
+  // Sin medidas a la vista, un ortoedro o un prisma cuadrangular recto se parecen a un cubo: «cubo» no sale de distractor.
+  const caja = spec.tipo === 'ortoedro' || (spec.tipo === 'prisma' && spec.n === 4 && !spec.oblicuo);
+  const prohibidos = [...(spec.tipo === 'piramide' && spec.n === 3 ? ['tetraedro'] : []), ...(caja ? ['cubo'] : [])];
   const resto = rng.barajar(POOL2.filter(k => !validos.includes(k) && !vistos.has(k) && !prohibidos.includes(k)))
     .map(valor => ({ valor, error: 'poliedro-por-otro' }));
   return [...rng.barajar(nombrados), ...resto].filter(d => !prohibidos.includes(d.valor));

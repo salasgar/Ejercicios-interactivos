@@ -79,3 +79,17 @@ test('2e-leelo-cue ej. 2: la respuesta del «No lo sé» se escribe en el idioma
   }
   assert.ok(decimales > 100, `${decimales}`);
 });
+
+// --- 2e-poliedros -----------------------------------------------------------------------------------------------------------
+
+test('2e-poliedros ej. 2: sin medidas a la vista, «cubo» no sale de distractor ante un ortoedro o un prisma cuadrangular recto', async () => {
+  const L = await import('../practicas/2e-poliedros/logica.js');
+  let cajas = 0;
+  for (const it of generarN(L.generar2, 8208, 3000)) {
+    const s = it.cuerpo;
+    if (!(s.tipo === 'ortoedro' || (s.tipo === 'prisma' && s.n === 4 && !s.oblicuo))) continue;
+    cajas++;
+    assert.ok(!it.opciones.includes('cubo'), `${JSON.stringify(s)}: ${it.opciones.join(', ')}`);
+  }
+  assert.ok(cajas > 200, `${cajas}`);
+});
