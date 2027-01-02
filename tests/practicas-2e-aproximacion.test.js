@@ -211,3 +211,17 @@ test('textos: enunciados, explicaciones y feedback, en los dos idiomas, sin rest
   assert.ok(enunciado1({ m: 34567, k: 4, cifras: 2, modo: 'redondear' }, ctx('en')).includes('3.4567'));
   assert.ok(enunciado1({ m: 34567, k: 4, cifras: 2, modo: 'redondear' }, ctx('en')).includes('hundredth.'));
 });
+
+// Revisión del tema (tarea 76 del reparto P2E): precios «39,7 €», una mesa medida con cinta que falla 15 cm y «5.0 %» en inglés.
+test('realismo y notación: precios con dos decimales, errores creíbles y el % en inglés pegado al número', () => {
+  const rng = crearRng(770);
+  const c = idioma => ({ idioma, tt: o => o[idioma], esc: x => x });
+  for (let i = 0; i < 3000; i++) {
+    const it4 = L.generarEj4(rng);
+    if (it4.op === 'compra') for (const x of [it4.a, it4.b]) assert.equal(x.k, 2, JSON.stringify(it4));
+    const it2 = L.generarEj2(rng);
+    const es = enunciado2(it2, c('es')), en = enunciado2(it2, c('en'));
+    if (it2.ctx === 'mesa') { assert.match(es, /a ojo/); assert.ok(!/cinta|tape/.test(es + en)); }
+    if (it2.tipo === 'relativo') assert.ok(!/\d %/.test(explica2(it2, c('en'))), explica2(it2, c('en')));
+  }
+});

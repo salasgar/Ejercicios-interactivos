@@ -182,7 +182,7 @@ export const generarEj4 = sinReservados(4, rng => {
     const op = rng.elegir(OPERACIONES_EJ4);
     const mk = (lo, hi, k) => ({ m: rng.entero(lo * pot(k), hi * pot(k)), k });
     let a, b;
-    if (op === 'compra') { a = mk(2, 60, rng.entero(1, 2)); b = mk(2, 60, rng.entero(1, 2)); }
+    if (op === 'compra') { a = mk(2, 60, 2); b = mk(2, 60, 2); } // un precio lleva siempre dos decimales (39,70 €)
     else if (op === 'gasolina') { a = { m: rng.entero(110, 199), k: 2 }; b = mk(20, 60, 1); }
     else { a = mk(60, 600, 1); b = mk(1.5, 9.9, 1); }
     if (a.m % pot(a.k) === 0 || b.m % pot(b.k) === 0) continue;

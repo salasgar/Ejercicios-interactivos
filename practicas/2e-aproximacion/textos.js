@@ -68,8 +68,8 @@ export const TX = {
         <li><strong>Relative error</strong> = absolute error ÷ exact value. It is usually given as a <strong>%</strong>: multiply by 100.</li></ul>
         <p>Example: exact 200, approximate 190. Absolute error = |200 − 190| = 10. Relative error = 10 ÷ 200 = 0.05 = 5%.</p>`,
     },
-    mesa: { es: (x, y) => `Una mesa mide exactamente ${x} cm, pero al medirla con una cinta has leído ${y} cm.`, en: (x, y) => `A table is exactly ${x} cm long, but when you measured it with a tape you read ${y} cm.` },
-    paquete: { es: (x, y) => `Un paquete pesa exactamente ${x} g, pero la balanza marca ${y} g.`, en: (x, y) => `A parcel weighs exactly ${x} g, but the scale shows ${y} g.` },
+    mesa: { es: (x, y) => `Una mesa mide exactamente ${x} cm, pero a ojo has calculado que mide ${y} cm.`, en: (x, y) => `A table is exactly ${x} cm long, but you guessed by eye that it is ${y} cm.` },
+    paquete: { es: (x, y) => `Un paquete pesa exactamente ${x} g, pero una balanza vieja marca ${y} g.`, en: (x, y) => `A parcel weighs exactly ${x} g, but an old scale shows ${y} g.` },
     concierto: { es: (x, y) => `A un concierto fueron exactamente ${x} personas, pero el periódico escribió ${y}.`, en: (x, y) => `Exactly ${x} people went to a concert, but the newspaper wrote ${y}.` },
     absoluto: { es: '¿Cuál es el error absoluto?', en: 'What is the absolute error?' },
     relativo: { es: '¿Cuál es el error relativo? Escríbelo en %.', en: 'What is the relative error? Write it as a %.' },
@@ -109,7 +109,7 @@ export const TX = {
     },
     bolsas: {
       es: (t, p, v) => `Repartes ${t} kg de patatas en ${p} bolsas iguales. La calculadora da ${v} kg por bolsa. Tu báscula marca de 100 en 100 gramos.`,
-      en: (t, p, v) => `You share ${t} kg of potatoes into ${p} equal bags. The calculator gives ${v} kg per bag. Your scale shows steps of 100 grams.`,
+      en: (t, p, v) => `You divide ${t} kg of potatoes into ${p} equal bags. The calculator gives ${v} kg per bag. Your scale shows steps of 100 grams.`,
     },
     pregunta: {
       dinero: { es: '¿Con qué precisión das lo que paga cada uno?', en: 'How precisely do you give what each person pays?' },
@@ -193,6 +193,8 @@ export function opcion4(it, valor, idioma) {
 
 // --- Explicaciones ------------------------------------------------------------------------
 
+/** «5,0 %» en español y «5.0%» en inglés. */
+const pct = idioma => (idioma === 'en' ? '%' : ' %');
 const lista = pasos => `<ol class="pasos-ayuda">${pasos.map(p => `<li>${p}</li>`).join('')}</ol>`;
 const final = (tt, texto) => `<p>${tt(TX.comunes.respuesta)} ${texto}.</p>`;
 
@@ -219,9 +221,9 @@ export function explica2(it, { tt, idioma }) {
   const pasos = [
     `${tt(x.restamos)}: ${abs}.`,
     `${tt(x.dividimos)}: ${cuenta(`${e} : ${it.exacto} = ${dec3}`)}.`,
-    `${tt(x.porcentaje)}: ${cuenta(`${dec3} · 100 = ${aTexto(r, idioma, 1)} %`)}.`,
+    `${tt(x.porcentaje)}: ${cuenta(`${dec3} · 100 = ${aTexto(r, idioma, 1)}${pct(idioma)}`)}.`,
   ];
-  return `${lista(pasos)}${final(tt, cuenta(`${aTexto(r, idioma, 1)} %`))}`;
+  return `${lista(pasos)}${final(tt, cuenta(`${aTexto(r, idioma, 1)}${pct(idioma)}`))}`;
 }
 
 export function explica3(it, { tt, idioma }) {
