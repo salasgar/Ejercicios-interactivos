@@ -109,8 +109,12 @@ export const pasoLectura = it => Q(it.modo === 'y-de-x' ? it.caso.ejes.y.paso : 
 function generar2Bruto(rng) {
   const base = generarLee(rng);
   const paso = pasoLectura(base);
+  // Tarea 80: «lee en el otro eje» solo si da un valor que se lee en la cuadrícula del eje en que acaba leyendo (si no, salía
+  // «13,92» o «0,75» entre números redondos, y se descartaba sin pensar).
+  const otro = base.modo === 'y-de-x' ? base.caso.ejes.x : base.caso.ejes.y;
+  const legible = v => Number.isInteger(Q(v).restar(Q(otro.min)).dividir(Q(otro.paso)).simplificar().valor());
   const candidatos = [
-    ...erroresLee(base).map(e => ({ valor: e.valor, error: e.id })),
+    ...erroresLee(base).filter(e => e.id !== 'lee-en-el-otro-eje' || legible(e.valor)).map(e => ({ valor: e.valor, error: e.id })),
     { valor: Q(base.resp).sumar(paso).simplificar(), error: 'se-pasa-un-cuadro' },
     { valor: Q(base.resp).restar(paso).simplificar(), error: 'se-pasa-un-cuadro' },
   ];

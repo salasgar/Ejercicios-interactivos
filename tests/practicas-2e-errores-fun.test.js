@@ -197,3 +197,20 @@ test('casos reservados: existen desde el principio y no salen', () => {
     } finally { CASOS_HOJA.length = 0; }
   }
 });
+
+// Tarea 80 (revisión del tema FUN): en el ej. 2, todas las opciones se pueden leer en la cuadrícula (salía «lee en el otro
+// eje» con valores como 13,92 o 0,75 entre números redondos, y se descartaba sin pensar).
+test('tarea 80: ej. 2, cada opción cae en una línea de la cuadrícula del eje en que se lee', () => {
+  const rng = crearRng(8042);
+  let otroEje = 0;
+  for (let i = 0; i < 3000; i++) {
+    const it = L.generar2(rng);
+    for (const o of it.opciones) {
+      const e = o.error === 'lee-en-el-otro-eje' ? (it.modo === 'y-de-x' ? it.caso.ejes.x : it.caso.ejes.y) : (it.modo === 'y-de-x' ? it.caso.ejes.y : it.caso.ejes.x);
+      const k = G.exacto(o.valor).restar(G.exacto(e.min)).dividir(G.exacto(e.paso)).simplificar().valor();
+      if (o.error !== 'cuadros-sin-escala') assert.ok(Number.isInteger(k), `${o.error}: ${G.exacto(o.valor).valor()}`);
+      if (o.error === 'lee-en-el-otro-eje') otroEje++;
+    }
+  }
+  assert.ok(otroEje > 1000, 'el error «lee en el otro eje» sigue saliendo');
+});

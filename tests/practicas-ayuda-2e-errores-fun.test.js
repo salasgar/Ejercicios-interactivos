@@ -48,7 +48,8 @@ for (const idioma of ['es', 'en']) {
       assert.equal(ultima(html), `m = ${num(it.resp, idioma)}`, html);
       assert.ok(casiIgual(v(it.resp), m));
       assert.equal(textoOpcion[3](it, it.opciones[it.correcta], idioma), num(it.resp, idioma));
-      assert.ok(html.includes(`${num(y2 - y1, idioma)} ${idioma === 'en' ? '÷' : ':'} ${num(x2 - x1, idioma)}`), html);
+      // Tarea 80: el divisor negativo, entre paréntesis («3 : (−3)»), como en `2e-funcion-lineal`.
+      assert.ok(html.includes(`${num(y2 - y1, idioma)} ${idioma === 'en' ? '÷' : ':'} ${x2 - x1 < 0 ? `(${num(x2 - x1, idioma)})` : num(x2 - x1, idioma)}`), html);
       assert.ok(sinRestos(html), html);
     }
   });
