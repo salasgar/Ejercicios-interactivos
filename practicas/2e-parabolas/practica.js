@@ -111,7 +111,7 @@ function montarDibujar(contenedor, it, api) {
     activo.bloquear();
     const error = error1Dibujar(it, puestos);
     puestos.forEach(p => activo.marcar(p, error === null ? 'bien' : 'mal'));
-    const suya = puestos.map(p => par(p, idioma)).join(' ; ');
+    const suya = puestos.map(p => par(p, idioma)).join('; ');
     api.responder({
       acierto: error === null,
       html: textos => (error === null ? explica1(it, textos) : feedback(suya, explica1(it, textos), textos, error, { puntos: true })),

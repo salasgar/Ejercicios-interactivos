@@ -28,3 +28,8 @@ test('FUN: 2e-coordenadas, que la deja en .aviso-lectura, la borra al primer toq
   assert.match(src, AVISO_CON_TEXTO);
   assert.match(src, /alCambiar: \(\) => \{[^}]*avisoEl\.textContent = ''/);
 });
+
+// «Has marcado (1, 5) ; (2, 3) ; (3, 5)»: los puntos del alumno se separaban con « ; » y los de la solución, justo debajo, con «; ».
+test('FUN: los puntos que marcó el alumno se separan con «; », como en la solución (sin espacio antes)', () => {
+  for (const slug of ['2e-funcion-lineal', '2e-parabolas']) assert.doesNotMatch(leer(slug), / ; /, `${slug}: « ; » en el eco de la respuesta`);
+});
