@@ -10,7 +10,10 @@ import {
 
 const cuenta = t => `<span class="cuenta">${t}</span>`;
 const pot = (b, e) => `${b}<sup>${e}</sup>`;
-export const raiz = x => `√(${x})`;
+/** √49 con un número solo (como la infografía y las demás prácticas del tema); √(7²), √(−9) o √(36 · 25) con paréntesis. */
+export const raiz = x => (/^\d+$/.test(String(x)) ? `√${x}` : `√(${x})`);
+/** 10000 → «10 000» (es) o «10,000» (en); hasta 9999, sin separar. */
+const miles = (n, idioma) => (n >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, idioma === 'en' ? ',' : ' ') : String(n));
 
 // --- La expresión de cada ítem, en HTML ----------------------------------------------
 
@@ -55,10 +58,10 @@ export const TX = {
   ej1: {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
-        <p>La <strong>raíz cuadrada</strong> de un número es el número (positivo) que, elevado al cuadrado, da el primero: <strong>√(49) = 7</strong>, porque 7<sup>2</sup> = 49.</p>
+        <p>La <strong>raíz cuadrada</strong> de un número es el número (positivo) que, elevado al cuadrado, da el primero: <strong>√49 = 7</strong>, porque 7<sup>2</sup> = 49.</p>
         <p>La ecuación <strong>x<sup>2</sup> = 49</strong> pide todos los números que al cuadrado dan 49: son <strong>dos</strong>, 7 y −7, porque (−7)<sup>2</sup> = 49 también. Se escribe <strong>x = 7 o x = −7</strong>.</p>`,
       en: `<h2>How it works</h2>
-        <p>The <strong>square root</strong> of a number is the (positive) number that, squared, gives the first one: <strong>√(49) = 7</strong>, because 7<sup>2</sup> = 49.</p>
+        <p>The <strong>square root</strong> of a number is the (positive) number that, squared, gives the first one: <strong>√49 = 7</strong>, because 7<sup>2</sup> = 49.</p>
         <p>The equation <strong>x<sup>2</sup> = 49</strong> asks for all the numbers whose square is 49: there are <strong>two</strong>, 7 and −7, because (−7)<sup>2</sup> = 49 too. You write <strong>x = 7 or x = −7</strong>.</p>`,
     },
     pregunta_raiz: { es: 'Calcula la raíz cuadrada.', en: 'Work out the square root.' },
@@ -82,11 +85,11 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>Elevar al cuadrado y sacar la raíz cuadrada son <strong>operaciones inversas</strong>: una deshace la otra.</p>
-        <p><strong>√(7<sup>2</sup>) = 7</strong> y <strong>(√(10))<sup>2</sup> = 10</strong>.</p>
+        <p><strong>√(7<sup>2</sup>) = 7</strong> y <strong>(√10)<sup>2</sup> = 10</strong>.</p>
         <p>Un cuadrado nunca es negativo, así que la raíz cuadrada de un número negativo <strong>no existe</strong>: √(−9) no existe.</p>`,
       en: `<h2>How it works</h2>
         <p>Squaring and taking the square root are <strong>inverse operations</strong>: each one undoes the other.</p>
-        <p><strong>√(7<sup>2</sup>) = 7</strong> and <strong>(√(10))<sup>2</sup> = 10</strong>.</p>
+        <p><strong>√(7<sup>2</sup>) = 7</strong> and <strong>(√10)<sup>2</sup> = 10</strong>.</p>
         <p>A square is never negative, so the square root of a negative number <strong>does not exist</strong>: √(−9) does not exist.</p>`,
     },
     pregunta: { es: '¿Cuánto vale?', en: 'What is its value?' },
@@ -96,8 +99,8 @@ export const TX = {
       en: a => `The square root undoes the square: ${cuenta(`√(${a}<sup>2</sup>) = ${a}`)}`,
     },
     cuad_raiz: {
-      es: a => `El cuadrado deshace la raíz cuadrada: ${cuenta(`(√(${a}))<sup>2</sup> = ${a}`)}`,
-      en: a => `The square undoes the square root: ${cuenta(`(√(${a}))<sup>2</sup> = ${a}`)}`,
+      es: a => `El cuadrado deshace la raíz cuadrada: ${cuenta(`(${raiz(a)})<sup>2</sup> = ${a}`)}`,
+      en: a => `The square undoes the square root: ${cuenta(`(${raiz(a)})<sup>2</sup> = ${a}`)}`,
     },
     negativo: {
       es: a => `Ningún número elevado al cuadrado da ${cuenta(`${MENOS}${a}`)} (un cuadrado nunca es negativo): la raíz cuadrada de un número negativo no existe`,
@@ -107,11 +110,11 @@ export const TX = {
   ej3: {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
-        <p>Si un número no es un cuadrado perfecto, su raíz no es exacta, pero se puede situar entre dos enteros consecutivos. Para √(20): 4<sup>2</sup> = 16 y 5<sup>2</sup> = 25, y 16 &lt; 20 &lt; 25, así que <strong>4 &lt; √(20) &lt; 5</strong>.</p>
-        <p>Para <strong>aproximar a las décimas</strong> se prueba con números con una decimal y se <strong>redondea</strong> (no se corta): √(20) = 4,47…, y la segunda decimal es 7, así que se sube: √(20) ≈ <strong>4,5</strong>.</p>`,
+        <p>Si un número no es un cuadrado perfecto, su raíz no es exacta, pero se puede situar entre dos enteros consecutivos. Para √20: 4<sup>2</sup> = 16 y 5<sup>2</sup> = 25, y 16 &lt; 20 &lt; 25, así que <strong>4 &lt; √20 &lt; 5</strong>.</p>
+        <p>Para <strong>aproximar a las décimas</strong> se prueba con números con una cifra decimal y se <strong>redondea</strong> (no se corta): √20 = 4,47…, y la segunda cifra decimal es 7, así que se sube: √20 ≈ <strong>4,5</strong>.</p>`,
       en: `<h2>How it works</h2>
-        <p>If a number is not a perfect square, its root is not exact, but you can place it between two consecutive whole numbers. For √(20): 4<sup>2</sup> = 16 and 5<sup>2</sup> = 25, and 16 &lt; 20 &lt; 25, so <strong>4 &lt; √(20) &lt; 5</strong>.</p>
-        <p>To <strong>approximate to the tenths</strong> you try numbers with one decimal place and you <strong>round</strong> (you don’t just cut): √(20) = 4.47…, and the second decimal is 7, so you round up: √(20) ≈ <strong>4.5</strong>.</p>`,
+        <p>If a number is not a perfect square, its root is not exact, but you can place it between two consecutive whole numbers. For √20: 4<sup>2</sup> = 16 and 5<sup>2</sup> = 25, and 16 &lt; 20 &lt; 25, so <strong>4 &lt; √20 &lt; 5</strong>.</p>
+        <p>To <strong>approximate to the tenths</strong> you try numbers with one decimal place and you <strong>round</strong> (you don’t just cut): √20 = 4.47…, and the second decimal is 7, so you round up: √20 ≈ <strong>4.5</strong>.</p>`,
     },
     pregunta_entre: { es: '¿Entre qué dos enteros consecutivos está la raíz?', en: 'Between which two consecutive whole numbers is the root?' },
     pregunta_decimas: { es: 'Aproxima la raíz a las décimas (redondea, no cortes).', en: 'Approximate the root to the tenths (round, don’t cut).' },
@@ -125,10 +128,10 @@ export const TX = {
   ej4: {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
-        <p>La raíz de un producto es el producto de las raíces: <strong>√(36 · 25) = √(36) · √(25) = 6 · 5 = 30</strong>. Con un cociente, igual: √(100 : 4) = 10 : 2 = 5.</p>
+        <p>La raíz de un producto es el producto de las raíces: <strong>√(36 · 25) = √36 · √25 = 6 · 5 = 30</strong>. Con un cociente, igual: √(100 : 4) = 10 : 2 = 5.</p>
         <p>Si el número está <strong>factorizado</strong> con exponentes pares, la raíz divide cada exponente entre 2: <strong>√(2<sup>4</sup> · 3<sup>2</sup>) = 2<sup>2</sup> · 3 = 12</strong>.</p>`,
       en: `<h2>How it works</h2>
-        <p>The root of a product is the product of the roots: <strong>√(36 · 25) = √(36) · √(25) = 6 · 5 = 30</strong>. With a quotient, the same: √(100 : 4) = 10 : 2 = 5.</p>
+        <p>The root of a product is the product of the roots: <strong>√(36 · 25) = √36 · √25 = 6 · 5 = 30</strong>. With a quotient, the same: √(100 : 4) = 10 : 2 = 5.</p>
         <p>If the number is <strong>factorised</strong> with even indices, the root divides each index by 2: <strong>√(2<sup>4</sup> · 3<sup>2</sup>) = 2<sup>2</sup> · 3 = 12</strong>.</p>`,
     },
     pregunta: { es: 'Calcula la raíz.', en: 'Work out the root.' },
@@ -150,27 +153,27 @@ export const TX = {
     introduccion: {
       es: `<h2>Cómo se hace</h2>
         <p>El área de un cuadrado es <strong>lado · lado = lado<sup>2</sup></strong>. Para hallar el lado a partir del área, se hace la operación inversa: <strong>lado = √(área)</strong>.</p>
-        <p>Ejemplo: un cuadrado de 49 m<sup>2</sup> tiene de lado √(49) = <strong>7 m</strong>. Fíjate en la unidad: el área va en m<sup>2</sup> y el lado en m.</p>`,
+        <p>Ejemplo: un cuadrado de 49 m<sup>2</sup> tiene de lado √49 = <strong>7 m</strong>. Fíjate en la unidad: el área va en m<sup>2</sup> y el lado en m.</p>`,
       en: `<h2>How it works</h2>
         <p>The area of a square is <strong>side · side = side<sup>2</sup></strong>. To find the side from the area, you do the inverse operation: <strong>side = √(area)</strong>.</p>
-        <p>Example: a square of 49 m<sup>2</sup> has a side of √(49) = <strong>7 m</strong>. Look at the unit: the area is in m<sup>2</sup> and the side is in m.</p>`,
+        <p>Example: a square of 49 m<sup>2</sup> has a side of √49 = <strong>7 m</strong>. Look at the unit: the area is in m<sup>2</sup> and the side is in m.</p>`,
     },
     campo: { es: 'Lado', en: 'Side' },
     huerto: {
-      es: A => `Un huerto cuadrado tiene ${A} m<sup>2</sup> de superficie. ¿Cuánto mide su lado?`,
-      en: A => `A square vegetable garden has an area of ${A} m<sup>2</sup>. How long is its side?`,
+      es: A => `Un huerto cuadrado tiene ${miles(A, 'es')} m<sup>2</sup> de superficie. ¿Cuánto mide su lado?`,
+      en: A => `A square vegetable garden has an area of ${miles(A, 'en')} m<sup>2</sup>. How long is its side?`,
     },
     baldosa: {
-      es: A => `Una baldosa cuadrada tiene ${A} cm<sup>2</sup> de superficie. ¿Cuánto mide su lado?`,
-      en: A => `A square tile has an area of ${A} cm<sup>2</sup>. How long is its side?`,
+      es: A => `Una baldosa cuadrada tiene ${miles(A, 'es')} cm<sup>2</sup> de superficie. ¿Cuánto mide su lado?`,
+      en: A => `A square tile has an area of ${miles(A, 'en')} cm<sup>2</sup>. How long is its side?`,
     },
     plaza: {
-      es: A => `Una plaza cuadrada tiene ${A} m<sup>2</sup> de superficie. ¿Cuánto mide su lado?`,
-      en: A => `A square plaza has an area of ${A} m<sup>2</sup>. How long is its side?`,
+      es: A => `Una plaza cuadrada tiene ${miles(A, 'es')} m<sup>2</sup> de superficie. ¿Cuánto mide su lado?`,
+      en: A => `A square plaza has an area of ${miles(A, 'en')} m<sup>2</sup>. How long is its side?`,
     },
     paso: {
-      es: (A, L, u) => `El lado es la raíz cuadrada del área: ${cuenta(`√(${A}) = ${L}`)}, porque ${cuenta(`${L}<sup>2</sup> = ${A}`)}. La unidad del lado es ${u}`,
-      en: (A, L, u) => `The side is the square root of the area: ${cuenta(`√(${A}) = ${L}`)}, because ${cuenta(`${L}<sup>2</sup> = ${A}`)}. The unit of the side is ${u}`,
+      es: (A, L, u) => `El lado es la raíz cuadrada del área: ${cuenta(`${raiz(A).replace(String(A), miles(A, 'es'))} = ${L}`)}, porque ${cuenta(`${L}<sup>2</sup> = ${miles(A, 'es')}`)}. La unidad del lado es ${u}`,
+      en: (A, L, u) => `The side is the square root of the area: ${cuenta(`${raiz(A).replace(String(A), miles(A, 'en'))} = ${L}`)}, because ${cuenta(`${L}<sup>2</sup> = ${miles(A, 'en')}`)}. The unit of the side is ${u}`,
     },
   },
 };
@@ -193,7 +196,7 @@ export function explica2(it, { tt }) {
   let res;
   if (it.tipo === 'raiz-cuad') { paso = tt(x.raiz_cuad)(it.a); res = cuenta(it.a); }
   else if (it.tipo === 'cuad-raiz') { paso = tt(x.cuad_raiz)(it.a); res = cuenta(it.a); }
-  else { paso = tt(x.negativo)(it.a); res = cuenta(tt(x.no_existe).toLowerCase()); }
+  else { paso = tt(x.negativo)(it.a); res = tt({ es: '«no existe»', en: '“it does not exist”' }); }
   return `${lista([`${paso}.`])}${final(tt, res)}`;
 }
 
@@ -212,7 +215,7 @@ export function explica3(it, { tt, idioma }) {
   });
   const pasos = [
     `${tt({ es: `La raíz está entre ${k} y ${k + 1}`, en: `The root is between ${k} and ${k + 1}` })}.`,
-    `${tt({ es: 'Probamos con una decimal', en: 'We try one decimal place' })}: ${cuenta(`${aTexto(decimal(trunc, 1), idioma)}<sup>2</sup> = ${aTexto(decimal(trunc * trunc, 2), idioma)}`)} ${tt({ es: 'y', en: 'and' })} ${cuenta(`${aTexto(decimal(trunc + 1, 1), idioma)}<sup>2</sup> = ${aTexto(decimal((trunc + 1) ** 2, 2), idioma)}`)}. ${masCerca}.`,
+    `${tt({ es: 'Probamos con una cifra decimal', en: 'We try one decimal place' })}: ${cuenta(`${aTexto(decimal(trunc, 1), idioma)}<sup>2</sup> = ${aTexto(decimal(trunc * trunc, 2), idioma)}`)} ${tt({ es: 'y', en: 'and' })} ${cuenta(`${aTexto(decimal(trunc + 1, 1), idioma)}<sup>2</sup> = ${aTexto(decimal((trunc + 1) ** 2, 2), idioma)}`)}. ${masCerca}.`,
   ];
   return `${lista(pasos)}${final(tt, cuenta(aTexto(decimal(t, 1), idioma)))}`;
 }
@@ -227,9 +230,9 @@ export function explica4(it, { tt }) {
     cuentaTxt = `${expresion4(it)} = ${partes.join(' · ')} = ${r}`;
     if (factores === partes.join(' · ')) cuentaTxt = `${expresion4(it)} = ${factores} = ${r}`;
   } else if (it.tipo === 'prod') {
-    cuentaTxt = `${expresion4(it)} = √(${it.a * it.a}) · √(${it.b * it.b}) = ${it.a} · ${it.b} = ${r}`;
+    cuentaTxt = `${expresion4(it)} = ${raiz(it.a * it.a)} · ${raiz(it.b * it.b)} = ${it.a} · ${it.b} = ${r}`;
   } else {
-    cuentaTxt = `${expresion4(it)} = √(${(it.b * it.s) ** 2}) : √(${it.b * it.b}) = ${it.b * it.s} : ${it.b} = ${r}`;
+    cuentaTxt = `${expresion4(it)} = ${raiz((it.b * it.s) ** 2)} : ${raiz(it.b * it.b)} = ${it.b * it.s} : ${it.b} = ${r}`;
   }
   return `${lista([`${tt(x[it.tipo])}.`, `${cuenta(cuentaTxt)}.`])}${final(tt, cuenta(r))}`;
 }

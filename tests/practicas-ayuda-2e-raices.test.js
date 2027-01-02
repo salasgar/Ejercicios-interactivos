@@ -31,7 +31,7 @@ test('2e-raices · ejercicio 2: la explicación acaba en el valor o en «no exis
   for (const idioma of IDIOMAS) {
     for (const it of generar(L.generarEj2, 602)) {
       const html = X.explica2(it, ctx(idioma));
-      const esperado = it.correcta === null ? (idioma === 'es' ? 'noexiste.' : 'itdoesnotexist.') : `${it.correcta}.`;
+      const esperado = it.correcta === null ? (idioma === 'es' ? '«noexiste».' : '“itdoesnotexist”.') : `${it.correcta}.`;
       assert.equal(final(html, idioma), esperado);
       assert.ok(limpio(html));
     }
@@ -71,4 +71,32 @@ test('2e-raices · ejercicio 5: la explicación acaba en el lado con su unidad',
       assert.ok(limpio(html));
     }
   }
+});
+
+// Tarea 75 (revisión de ENT): «La respuesta es no existe», «Probamos con una decimal» (decimal es masculino: «una cifra
+// decimal»), «10000 m²» sin separar y √(49) con paréntesis (la infografía y las otras prácticas del tema escriben √49).
+test('2e-raices · revisión de ENT: «no existe» entre comillas, «una cifra decimal», millares separados y √49 sin paréntesis', () => {
+  const todos = [];
+  const plano = html => html.replace(/<sup>/g, '^').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+  for (const idioma of IDIOMAS) {
+    for (const [gen, fn, sem] of [[L.generarEj1, X.explica1, 611], [L.generarEj2, X.explica2, 612], [L.generarEj3, X.explica3, 613], [L.generarEj4, X.explica4, 614], [L.generarEj5, X.explica5, 615]]) {
+      for (const it of generar(gen, sem, 300)) todos.push(plano(fn(it, ctx(idioma))));
+    }
+    for (const it of generar(L.generarEj5, 616, 300)) todos.push(plano(X.TX.ej5[it.ctx][idioma](L.areaEj5(it))));
+    for (const it of generar(L.generarEj1, 617, 100)) todos.push(plano(X.expresion1(it)));
+    for (const it of generar(L.generarEj3, 618, 100)) todos.push(plano(X.expresion3(it)));
+    for (const e of X.TX.ejercicios) todos.push(plano(e.nombre[idioma]));
+    for (const k of ['ej1', 'ej2', 'ej3', 'ej4', 'ej5']) if (X.TX[k].introduccion) todos.push(plano(X.TX[k].introduccion[idioma]));
+  }
+  for (const t of todos) {
+    assert.doesNotMatch(t, /√\(\d+\)/, t);
+    assert.doesNotMatch(t, /respuesta es no existe|answer is it does/, t);
+    assert.doesNotMatch(t, /una decimal|segunda decimal/, t);
+    assert.doesNotMatch(t, /(^|[^\d,.  ])\d{5,}/, t);
+  }
+  const plaza = { ctx: 'plaza', lado: 100 };
+  assert.match(plano(X.TX.ej5.plaza.es(10000)), /10 000 m/);
+  assert.match(plano(X.TX.ej5.plaza.en(10000)), /10,000 m/);
+  assert.match(plano(X.explica5(plaza, ctx('es'))), /√10 000 = 100, porque 100\^2 = 10 000/);
+  assert.match(plano(X.explica5(plaza, ctx('en'))), /√10,000 = 100, because 100\^2 = 10,000/);
 });
