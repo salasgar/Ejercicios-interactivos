@@ -10,7 +10,7 @@ import {
   generarEj3, clave3, respuestaEj3, esAciertoEj3, errorEj3,
   generarEj4, clave4, esAciertoEj4, errorEj4,
 } from './logica.js';
-import { TX, expresion1, expresion2, expresion3, expresion4, explica1, explica2, explica3, explica4, feedbackCasillas } from './textos.js';
+import { TX, expresion1, expresion2, expresion3, expresion4, explica1, explica2, explica3, explica4, feedback1, feedbackCasillas } from './textos.js';
 
 // ─── Ejercicio 1: (−a)ⁿ y −aⁿ — un campo con el valor ─────────────────────────────────
 
@@ -30,7 +30,7 @@ function montar1(contenedor, it, api) {
     const acierto = valor === valorEj1(it);
     api.responder({
       acierto,
-      html: textos => explica1(it, textos),
+      html: textos => (acierto ? explica1(it, textos) : feedback1(it, valor, textos)),
       espera: 2500,
       ...(acierto ? {} : { error: errorEj1(it, valor), respuesta: fmt(valor) }),
     });

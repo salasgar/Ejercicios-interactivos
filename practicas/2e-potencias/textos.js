@@ -3,7 +3,7 @@
 // feedback) son funciones puras de (ítem, { idioma, tt }): resuelven ESE ítem con sus números y acaban con la solución.
 
 import { MENOS, fmt, fmtPar } from '../_comun/enteros.js';
-import { valorEj1, exponenteEj2, respuestaEj3, exponenteEj4, mismoValor } from './logica.js';
+import { valorEj1, exponenteEj2, respuestaEj3, exponenteEj4, mismoValor, errorEj1, errorEj2, errorEj3, errorEj4 } from './logica.js';
 
 const cuenta = t => `<span class="cuenta">${t}</span>`;
 export const pot = (b, e) => `${b}<sup>${e}</sup>`;
@@ -192,7 +192,7 @@ export function explica1(it, { tt }) {
   } else if (it.tipo === 'sin') {
     pasos = [
       `${tt(x.sin_base)(it.a)}: ${cuenta(`${expresion1(it)} = ${MENOS}(${repetido(it.a, it.n)})`)}.`,
-      `${tt(x.primero_potencia)}: ${cuenta(`${pot(it.a, it.n)} = ${p}`)}. ${tt(x.despues_menos)}: ${cuenta(`${MENOS}${p} = ${fmt(v)}`)}.`,
+      `${tt(x.primero_potencia)}: ${cuenta(`${pot(it.a, it.n)} = ${p}`)}. ${tt(x.despues_menos)}: ${cuenta(`${MENOS}(${p}) = ${fmt(v)}`)}.`,
     ];
   } else {
     const q = par ? p : -p;
@@ -258,6 +258,83 @@ export function explica4(it, { tt }) {
   return `${lista(pasos)}${final(tt, cuenta(pot(it.c, E)))}`;
 }
 
+// --- Qué ha pasado: una frase por error con nombre, con los números del ítem -------------------
+// Regla 4 de las prácticas: el feedback de un fallo dice qué ha pasado, no solo cómo se hace (tarea 75, revisión de ENT).
+const P = (es, en) => ({ es, en });
+const sp = (b, e) => pot(b, e);
+const idiomaY = '\u0000';
+
+/** La frase del error `id` en el ejercicio `ej` con los números del ítem, o null (error sin nombre). */
+export function pistaError(ej, it, id) {
+  if (ej === 1) {
+    const v = valorEj1(it);
+    const base = it.tipo === 'sin' ? `${it.a}` : `${MENOS}${it.a}`;
+    return {
+      'signo-contrario': P(`El ${Math.abs(v)} está bien, pero el signo no`, `${Math.abs(v)} is right, but the sign is not`),
+      'menos-en-la-base': P(`Has elevado también el menos, como si fuera ${potN(-it.a, it.n)}: sin paréntesis solo se eleva el ${it.a}`, `You raised the minus sign too, as if it were ${potN(-it.a, it.n)}: without brackets only the ${it.a} is raised`),
+      'menos-fuera-de-la-base': P(`Has dejado el menos fuera, como si fuera ${MENOS}${pot(it.a, it.n)}: con el paréntesis, la base es ${MENOS}${it.a}`, `You left the minus sign outside, as if it were ${MENOS}${pot(it.a, it.n)}: with the brackets, the base is ${MENOS}${it.a}`),
+      'olvida-el-menos-de-fuera': P('Te has olvidado del menos de delante del paréntesis', 'You forgot the minus sign in front of the brackets'),
+      'pierde-los-signos': P(`Has quitado los dos menos: primero se calcula ${potN(-it.a, it.n)} y después se le cambia el signo`, `You dropped both minus signs: first work out ${potN(-it.a, it.n)} and then change its sign`),
+      'base-por-exponente': P(`Has multiplicado ${base} · ${it.n}: el exponente dice cuántas veces se multiplica la base por sí misma`, `You multiplied ${base} · ${it.n}: the index says how many times the base is multiplied by itself`),
+    }[id] ?? null;
+  }
+  if (ej === 2) {
+    return {
+      'multiplica-exponentes': P(`Has multiplicado los exponentes (${it.m} · ${it.n}): en un producto de la misma base se suman`, `You multiplied the indices (${it.m} · ${it.n}): in a product with the same base they are added`),
+      'multiplica-bases': P(`Has multiplicado las bases (${it.a} · ${it.a}): la base se queda igual`, `You multiplied the bases (${it.a} · ${it.a}): the base stays the same`),
+      'suma-exponentes': P(`Has sumado los exponentes (${it.m} + ${it.n}): en un cociente se restan`, `You added the indices (${it.m} + ${it.n}): in a quotient they are subtracted`),
+      'divide-exponentes': P(`Has dividido los exponentes (${it.m} : ${it.n}): en un cociente se restan`, `You divided the indices (${it.m} : ${it.n}): in a quotient they are subtracted`),
+      'divide-bases': P(`Has dividido las bases (${it.a} : ${it.a} = 1): la base se queda igual`, `You divided the bases (${it.a} : ${it.a} = 1): the base stays the same`),
+    }[id] ?? null;
+  }
+  if (ej === 3) {
+    if (it.tipo === 'pp') {
+      return {
+        'suma-exponentes': P(`Has sumado los exponentes (${it.m} + ${it.n}): en una potencia de potencia se multiplican`, `You added the indices (${it.m} + ${it.n}): in a power of a power they are multiplied`),
+        'olvida-un-exponente': P(`Has usado solo uno de los exponentes: en una potencia de potencia se multiplican los dos, ${it.m} · ${it.n}`, `You used only one of the indices: in a power of a power both are multiplied, ${it.m} · ${it.n}`),
+      }[id] ?? null;
+    }
+    const op = it.tipo === 'prod' ? '·' : ':';
+    return {
+      'suma-las-bases': P(`Has sumado las bases (${it.a} + ${it.b}): con el mismo exponente se multiplican, ${it.a} · ${it.b}`, `You added the bases (${it.a} + ${it.b}): with the same index they are multiplied, ${it.a} · ${it.b}`),
+      'resta-las-bases': P(`Has restado las bases (${it.a} − ${it.b}): con el mismo exponente se dividen, ${it.a} : ${it.b}`, `You subtracted the bases (${it.a} − ${it.b}): with the same index they are divided, ${it.a} : ${it.b}`),
+      'suma-exponentes': P(`La base ${it.a} ${op} ${it.b} está bien, pero el exponente no cambia: es ${it.n}, no ${it.n} + ${it.n}`, `The base ${it.a} ${op} ${it.b} is right, but the index does not change: it is ${it.n}, not ${it.n} + ${it.n}`),
+      'multiplica-exponentes': P(`La base ${it.a} ${op} ${it.b} está bien, pero el exponente no cambia: es ${it.n}, no ${it.n} · ${it.n}`, `The base ${it.a} ${op} ${it.b} is right, but the index does not change: it is ${it.n}, not ${it.n} · ${it.n}`),
+      'divide-exponentes': P(`La base ${it.a} : ${it.b} está bien, pero el exponente no cambia: es ${it.n}, no ${it.n} : ${it.n} = 1`, `The base ${it.a} : ${it.b} is right, but the index does not change: it is ${it.n}, not ${it.n} : ${it.n} = 1`),
+    }[id] ?? null;
+  }
+  if (it.tipo === 'mc') {
+    return {
+      'suma-en-el-cociente': P(`Has sumado también el ${it.k}: es el exponente de un cociente, y se resta`, `You added the ${it.k} too: it is the index of a quotient, so it is subtracted`),
+      'multiplica-exponentes': P(`Has multiplicado ${it.m} · ${it.n}: dentro del paréntesis hay un producto de la misma base, y los exponentes se suman`, `You multiplied ${it.m} · ${it.n}: inside the brackets there is a product with the same base, so the indices are added`),
+    }[id] ?? null;
+  }
+  if (it.tipo === 'ppm' || it.tipo === 'ppd') {
+    return {
+      'suma-exponentes': P(`Has sumado ${it.m} + ${it.n}: en la potencia de potencia los exponentes se multiplican`, `You added ${it.m} + ${it.n}: in the power of a power the indices are multiplied`),
+      'multiplica-todo': P(`Has multiplicado también el ${it.k}: es el exponente de un producto, y se suma`, `You multiplied the ${it.k} too: it is the index of a product, so it is added`),
+      'suma-en-el-cociente': P(`Has sumado el ${it.k}: es el exponente de un cociente, y se resta`, `You added the ${it.k}: it is the index of a quotient, so it is subtracted`),
+    }[id] ?? null;
+  }
+  const p = it.c ** it.x;
+  const q = it.c ** it.y;
+  const convertidas = [[p, it.x, it.m], [q, it.y, it.n]].filter(([, x]) => x > 1);
+  const cambios = convertidas.map(([b, x]) => `${b} = ${sp(it.c, x)}`).join(', ');
+  const asi = convertidas.map(([b, x, e]) => `${sp(b, e)} = ${sp(it.c, x * e)}`).join(idiomaY);
+  return {
+    'no-iguala-las-bases': P(`Has operado los exponentes sin cambiar antes las bases: primero se escribe ${cambios}`, `You worked with the indices without changing the bases first: first write ${cambios}`),
+    'olvida-el-exponente-de-la-base': P(`Al cambiar de base, los exponentes se multiplican: ${cambios}, así que ${asi.replaceAll(idiomaY, ' y ')}`, `When you change the base, the indices are multiplied: ${cambios}, so ${asi.replaceAll(idiomaY, ' and ')}`),
+  }[id] ?? null;
+}
+
+const pistaHtml = (ej, it, id, tt) => { const f = id ? pistaError(ej, it, id) : null; return f ? `<p class="pista">${tt(f)}.</p>` : ''; };
+
+/** Fallo en el ej. 1: lo que escribió el alumno, qué ha pasado y la explicación. */
+export function feedback1(it, valor, textos) {
+  const { tt } = textos;
+  return `<p>${tt(TX.comunes.tu_respuesta)} ${cuenta(fmt(valor))}.</p>${pistaHtml(1, it, errorEj1(it, valor), tt)}${explica1(it, textos)}`;
+}
+
 // --- Feedback de un fallo en los ejercicios de casillas ---------------------------------
 
 /** Fallo en las casillas: lo que escribió el alumno (y, si vale lo mismo, por qué no se acepta) y la explicación. */
@@ -267,6 +344,7 @@ export function feedbackCasillas(ejercicio, it, base, exp, textos) {
   const suya = `${tt(TX.comunes.tu_respuesta)} ${cuenta(pot(base, exp))}.`;
   const buena = { 2: { base: it.a, exp: exponenteEj2(it), fija: 'base' }, 3: respuestaEj3(it), 4: { base: it.c, exp: exponenteEj4(it), fija: 'base' } }[ejercicio];
   const equiv = mismoValor(base, exp, buena.base, buena.exp) ? `<p>${tt(TX.comunes.otra_forma)(base, exp, buena.base, buena.exp, buena.fija)}.</p>` : '';
-  return `<p>${suya}</p>${equiv}${explica}`;
+  const error = { 2: errorEj2, 3: errorEj3, 4: errorEj4 }[ejercicio](it, base, exp);
+  return `<p>${suya}</p>${equiv}${pistaHtml(ejercicio, it, error, tt)}${explica}`;
 }
 
