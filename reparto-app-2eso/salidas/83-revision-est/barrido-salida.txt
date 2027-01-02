@@ -1,0 +1,43 @@
+2e-poblacion-y-variables ej. 1: 20000 ítems (0 de escribir, 20000 de elegir), 40 claves distintas, el más repetido 3.1 % de los 3000 primeros
+2e-poblacion-y-variables ej. 2: 20000 ítems (0 de escribir, 20000 de elegir), 30 claves distintas, el más repetido 4.2 % de los 3000 primeros
+2e-poblacion-y-variables ej. 3: 20000 ítems (0 de escribir, 20000 de elegir), 20 claves distintas, el más repetido 7.3 % de los 3000 primeros
+2e-frecuencias ej. 1: 20000 ítems (20000 de escribir, 0 de elegir), 19203 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-frecuencias ej. 2: 20000 ítems (20000 de escribir, 0 de elegir), 19619 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-frecuencias ej. 3: 20000 ítems (20000 de escribir, 0 de elegir), 9969 claves distintas, el más repetido 2.1 % de los 3000 primeros
+2e-frecuencias ej. 4: 20000 ítems (20000 de escribir, 0 de elegir), 19137 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-graficos ej. 1: 20000 ítems (20000 de escribir, 0 de elegir), 19486 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-graficos ej. 2: 20000 ítems (20000 de escribir, 0 de elegir), 19355 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-graficos ej. 3: 20000 ítems (20000 de escribir, 0 de elegir), 16033 claves distintas, el más repetido 0.2 % de los 3000 primeros
+2e-graficos ej. 4: 20000 ítems (0 de escribir, 20000 de elegir), 27 claves distintas, el más repetido 5.8 % de los 3000 primeros
+2e-graficos ej. 5: 20000 ítems (0 de escribir, 20000 de elegir), 19346 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-centralizacion ej. 1: 20000 ítems (20000 de escribir, 0 de elegir), 16472 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-centralizacion ej. 2: 20000 ítems (20000 de escribir, 0 de elegir), 18326 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-centralizacion ej. 3: 20000 ítems (20000 de escribir, 0 de elegir), 18889 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-centralizacion ej. 4: 20000 ítems (20000 de escribir, 0 de elegir), 16806 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-analiza-los-datos ej. 1: 20000 ítems (9909 de escribir, 10091 de elegir), 14795 claves distintas, el más repetido 0.2 % de los 3000 primeros
+2e-analiza-los-datos ej. 2: 20000 ítems (0 de escribir, 20000 de elegir), 19438 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-analiza-los-datos ej. 3: 20000 ítems (0 de escribir, 20000 de elegir), 16648 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-analiza-los-datos ej. 4: 20000 ítems (0 de escribir, 20000 de elegir), 19819 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-leelo-est ej. 1: 20000 ítems (0 de escribir, 20000 de elegir), 18089 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-leelo-est ej. 2: 20000 ítems (0 de escribir, 20000 de elegir), 984 claves distintas, el más repetido 0.6 % de los 3000 primeros
+2e-leelo-est ej. 3: 20000 ítems (0 de escribir, 20000 de elegir), 20000 claves distintas, el más repetido 0.0 % de los 3000 primeros
+2e-leelo-est ej. 4: 20000 ítems (0 de escribir, 20000 de elegir), 23 claves distintas, el más repetido 5.8 % de los 3000 primeros
+2e-errores-est ej. 1: 20000 ítems (0 de escribir, 20000 de elegir), 18824 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-errores-est ej. 2: 20000 ítems (0 de escribir, 20000 de elegir), 18837 claves distintas, el más repetido 0.1 % de los 3000 primeros
+2e-errores-est ej. 3: 20000 ítems (0 de escribir, 20000 de elegir), 16635 claves distintas, el más repetido 0.2 % de los 3000 primeros
+2e-errores-est ej. 4: 20000 ítems (0 de escribir, 20000 de elegir), 17475 claves distintas, el más repetido 0.2 % de los 3000 primeros
+
+El atípico más alto de 2e-analiza-los-datos ej. 2: 60 min
+
+AVISOS (no son fallos de la práctica): 
+- 2e-frecuencias ej. 4 · el lector común no lee «n,ddd / n.ddd» (en) y no se nombra el error: 137
+    p. ej. {"error":"f-es-total-entre-h","texto":"78.125"}
+- 2e-centralizacion ej. 1 · el lector común no lee «n,ddd / n.ddd» (en) y no se nombra el error: 253
+    p. ej. {"error":"media-entre-n-mas-1","texto":"6.375"}
+- 2e-centralizacion ej. 2 · el lector común no lee «n,ddd / n.ddd» (en) y no se nombra el error: 110
+    p. ej. {"error":"mediana-es-la-media","texto":"3.375"}
+- 2e-centralizacion ej. 3 · el lector común no lee «n,ddd / n.ddd» (en) y no se nombra el error: 69
+    p. ej. {"error":"mediana-es-la-media","texto":"3.625"}
+
+FALLOS: ninguno
+salida 0

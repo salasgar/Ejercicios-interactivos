@@ -1,0 +1,101 @@
+practica	ej	ancho	idioma	paso	esperado	visto	respuesta	errores JS	problemas
+2e-graficos	1	375	es	intro					
+2e-graficos	1	375	es	enunciado					
+2e-graficos	1	375	es	fallo	fallo	fallo	«11» lee-el-de-al-lado		
+2e-graficos	1	375	es	acierto	acierto	acierto	«1»		
+2e-graficos	1	375	es	no lo sé	explicación	explicación con solución			
+2e-graficos	2	375	es	intro					
+2e-graficos	2	375	es	enunciado					
+2e-graficos	2	375	es	fallo	fallo	fallo	«20» angulo-es-el-porcentaje		
+2e-graficos	2	375	es	acierto	acierto	acierto	«126»		
+2e-graficos	2	375	es	no lo sé	explicación	explicación con solución			
+2e-graficos	3	375	es	intro					
+2e-graficos	3	375	es	enunciado					
+2e-graficos	3	375	es	fallo	fallo	fallo	«2» lee-el-de-al-lado		
+2e-graficos	3	375	es	acierto	acierto	acierto	«22»		
+2e-graficos	3	375	es	no lo sé	explicación	explicación con solución			
+2e-graficos	4	375	es	intro					
+2e-graficos	4	375	es	enunciado					
+2e-graficos	4	375	es	fallo	fallo	fallo	opción 2 de 3		
+2e-graficos	4	375	es	acierto	acierto	acierto	opción 3 de 4		
+2e-graficos	4	375	es	no lo sé	explicación	explicación con solución			
+2e-graficos	5	375	es	intro					
+2e-graficos	5	375	es	enunciado					
+2e-graficos	5	375	es	fallo	fallo	fallo	opción 2 de 4		
+2e-graficos	5	375	es	acierto	acierto	acierto	opción 1 de 4		
+2e-graficos	5	375	es	no lo sé	explicación	explicación con solución			
+2e-graficos	1	375	en	intro					
+2e-graficos	1	375	en	enunciado					
+2e-graficos	1	375	en	fallo	fallo	fallo	«2» lee-el-de-al-lado		
+2e-graficos	1	375	en	acierto	acierto	acierto	«1»		
+2e-graficos	1	375	en	no lo sé	explicación	explicación con solución			
+2e-graficos	2	375	en	intro					
+2e-graficos	2	375	en	enunciado					
+2e-graficos	2	375	en	fallo	fallo	fallo	«6» angulo-es-la-frecuencia		
+2e-graficos	2	375	en	acierto	acierto	acierto	«60»		
+2e-graficos	2	375	en	no lo sé	explicación	explicación con solución			
+2e-graficos	3	375	en	intro					
+2e-graficos	3	375	en	enunciado					
+2e-graficos	3	375	en	fallo	fallo	fallo	«3» solo-una-barra		
+2e-graficos	3	375	en	acierto	acierto	acierto	«10»		
+2e-graficos	3	375	en	no lo sé	explicación	explicación con solución			
+2e-graficos	4	375	en	intro					
+2e-graficos	4	375	en	enunciado					
+2e-graficos	4	375	en	fallo	fallo	fallo	opción 0 de 4		
+2e-graficos	4	375	en	acierto	acierto	acierto	opción 1 de 4		
+2e-graficos	4	375	en	no lo sé	explicación	explicación con solución			
+2e-graficos	5	375	en	intro					
+2e-graficos	5	375	en	enunciado					
+2e-graficos	5	375	en	fallo	fallo	fallo	opción 3 de 4		
+2e-graficos	5	375	en	acierto	acierto	acierto	opción 3 de 4		
+2e-graficos	5	375	en	no lo sé	explicación	explicación con solución			
+2e-graficos	1	1200	es	intro					
+2e-graficos	1	1200	es	enunciado					
+2e-graficos	1	1200	es	fallo	fallo	fallo	«3» lee-el-de-al-lado		
+2e-graficos	1	1200	es	acierto	acierto	acierto	«5»		
+2e-graficos	1	1200	es	no lo sé	explicación	explicación con solución			
+2e-graficos	2	1200	es	intro					
+2e-graficos	2	1200	es	enunciado					
+2e-graficos	2	1200	es	fallo	fallo	fallo	«10» porcentaje-por-numero		
+2e-graficos	2	1200	es	acierto	acierto	acierto	«2»		
+2e-graficos	2	1200	es	no lo sé	explicación	explicación con solución			
+2e-graficos	3	1200	es	intro					
+2e-graficos	3	1200	es	enunciado					
+2e-graficos	3	1200	es	fallo	fallo	fallo	«5» solo-una-barra		
+2e-graficos	3	1200	es	acierto	acierto	acierto	«7»		
+2e-graficos	3	1200	es	no lo sé	explicación	explicación con solución			
+2e-graficos	4	1200	es	intro					
+2e-graficos	4	1200	es	enunciado					
+2e-graficos	4	1200	es	fallo	fallo	fallo	opción 1 de 3		
+2e-graficos	4	1200	es	acierto	acierto	acierto	opción 1 de 3		
+2e-graficos	4	1200	es	no lo sé	explicación	explicación con solución			
+2e-graficos	5	1200	es	intro					
+2e-graficos	5	1200	es	enunciado					
+2e-graficos	5	1200	es	fallo	fallo	fallo	opción 0 de 4		
+2e-graficos	5	1200	es	acierto	acierto	acierto	opción 0 de 4		
+2e-graficos	5	1200	es	no lo sé	explicación	explicación con solución			
+2e-graficos	1	1200	en	intro					
+2e-graficos	1	1200	en	enunciado					
+2e-graficos	1	1200	en	fallo	fallo	fallo	«2» lee-el-de-al-lado		
+2e-graficos	1	1200	en	acierto	acierto	acierto	«8»		
+2e-graficos	1	1200	en	no lo sé	explicación	explicación con solución			
+2e-graficos	2	1200	en	intro					
+2e-graficos	2	1200	en	enunciado					
+2e-graficos	2	1200	en	fallo	fallo	fallo	«12» porcentaje-por-numero		
+2e-graficos	2	1200	en	acierto	acierto	acierto	«40»		
+2e-graficos	2	1200	en	no lo sé	explicación	explicación con solución			
+2e-graficos	3	1200	en	intro					
+2e-graficos	3	1200	en	enunciado					
+2e-graficos	3	1200	en	fallo	fallo	fallo	«8» solo-una-barra		
+2e-graficos	3	1200	en	acierto	acierto	acierto	«9»		
+2e-graficos	3	1200	en	no lo sé	explicación	explicación con solución			
+2e-graficos	4	1200	en	intro					
+2e-graficos	4	1200	en	enunciado					
+2e-graficos	4	1200	en	fallo	fallo	fallo	opción 0 de 3		
+2e-graficos	4	1200	en	acierto	acierto	acierto	opción 2 de 4		
+2e-graficos	4	1200	en	no lo sé	explicación	explicación con solución			
+2e-graficos	5	1200	en	intro					
+2e-graficos	5	1200	en	enunciado					
+2e-graficos	5	1200	en	fallo	fallo	fallo	opción 0 de 4		
+2e-graficos	5	1200	en	acierto	acierto	acierto	opción 3 de 4		
+2e-graficos	5	1200	en	no lo sé	explicación	explicación con solución			

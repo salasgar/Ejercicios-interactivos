@@ -1,0 +1,81 @@
+practica	ej	ancho	idioma	paso	esperado	visto	respuesta	errores JS	problemas
+2e-centralizacion	1	375	es	intro					
+2e-centralizacion	1	375	es	enunciado					
+2e-centralizacion	1	375	es	fallo	fallo	fallo	«124» media-sin-dividir		
+2e-centralizacion	1	375	es	acierto	acierto	acierto	«2»		
+2e-centralizacion	1	375	es	no lo sé	explicación	explicación con solución			
+2e-centralizacion	2	375	es	intro					
+2e-centralizacion	2	375	es	enunciado					
+2e-centralizacion	2	375	es	fallo	fallo	fallo	«2» mediana-sin-ordenar		
+2e-centralizacion	2	375	es	acierto	acierto	acierto	«1»		
+2e-centralizacion	2	375	es	no lo sé	explicación	explicación con solución			
+2e-centralizacion	3	375	es	intro					
+2e-centralizacion	3	375	es	enunciado					
+2e-centralizacion	3	375	es	fallo	fallo	fallo	«3,5» mediana-de-los-valores		
+2e-centralizacion	3	375	es	acierto	acierto	acierto	«3»		
+2e-centralizacion	3	375	es	no lo sé	explicación	explicación con solución			
+2e-centralizacion	4	375	es	intro					
+2e-centralizacion	4	375	es	enunciado					
+2e-centralizacion	4	375	es	fallo	fallo	fallo	«14,5» cuartil-es-la-posicion		
+2e-centralizacion	4	375	es	acierto	acierto	acierto	«0»		
+2e-centralizacion	4	375	es	no lo sé	explicación	explicación con solución			
+2e-centralizacion	1	375	en	intro					
+2e-centralizacion	1	375	en	enunciado					
+2e-centralizacion	1	375	en	fallo	fallo	fallo	«37» media-sin-dividir		
+2e-centralizacion	1	375	en	acierto	acierto	acierto	«1.1»		
+2e-centralizacion	1	375	en	no lo sé	explicación	explicación con solución			
+2e-centralizacion	2	375	en	intro					
+2e-centralizacion	2	375	en	enunciado					
+2e-centralizacion	2	375	en	fallo	fallo	fallo	«10» moda-es-la-frecuencia		
+2e-centralizacion	2	375	en	acierto	acierto	acierto	«2»		
+2e-centralizacion	2	375	en	no lo sé	explicación	explicación con solución			
+2e-centralizacion	3	375	en	intro					
+2e-centralizacion	3	375	en	enunciado					
+2e-centralizacion	3	375	en	fallo	fallo	fallo	«12» moda-es-la-frecuencia		
+2e-centralizacion	3	375	en	acierto	acierto	acierto	«1»		
+2e-centralizacion	3	375	en	no lo sé	explicación	explicación con solución			
+2e-centralizacion	4	375	en	intro					
+2e-centralizacion	4	375	en	enunciado					
+2e-centralizacion	4	375	en	fallo	fallo	fallo	«1» cuartil-sin-ordenar		
+2e-centralizacion	4	375	en	acierto	acierto	acierto	«1»		
+2e-centralizacion	4	375	en	no lo sé	explicación	explicación con solución			
+2e-centralizacion	1	1200	es	intro					
+2e-centralizacion	1	1200	es	enunciado					
+2e-centralizacion	1	1200	es	fallo	fallo	fallo	«45» media-sin-dividir		
+2e-centralizacion	1	1200	es	acierto	acierto	acierto	«2»		
+2e-centralizacion	1	1200	es	no lo sé	explicación	explicación con solución			
+2e-centralizacion	2	1200	es	intro					
+2e-centralizacion	2	1200	es	enunciado					
+2e-centralizacion	2	1200	es	fallo	fallo	fallo	«9» moda-es-la-frecuencia		
+2e-centralizacion	2	1200	es	acierto	acierto	acierto	«7»		
+2e-centralizacion	2	1200	es	no lo sé	explicación	explicación con solución			
+2e-centralizacion	3	1200	es	intro					
+2e-centralizacion	3	1200	es	enunciado					
+2e-centralizacion	3	1200	es	fallo	fallo	fallo	«2,5» mediana-de-los-valores		
+2e-centralizacion	3	1200	es	acierto	acierto	acierto	«3»		
+2e-centralizacion	3	1200	es	no lo sé	explicación	explicación con solución			
+2e-centralizacion	4	1200	es	intro					
+2e-centralizacion	4	1200	es	enunciado					
+2e-centralizacion	4	1200	es	fallo	fallo	fallo	«6» cuartil-es-la-posicion		
+2e-centralizacion	4	1200	es	acierto	acierto	acierto	«3»		
+2e-centralizacion	4	1200	es	no lo sé	explicación	explicación con solución			
+2e-centralizacion	1	1200	en	intro					
+2e-centralizacion	1	1200	en	enunciado					
+2e-centralizacion	1	1200	en	fallo	fallo	fallo	«9.6» media-entre-filas		
+2e-centralizacion	1	1200	en	acierto	acierto	acierto	«6.96»		
+2e-centralizacion	1	1200	en	no lo sé	explicación	explicación con solución			
+2e-centralizacion	2	1200	en	intro					
+2e-centralizacion	2	1200	en	enunciado					
+2e-centralizacion	2	1200	en	fallo	fallo	fallo	«9» moda-es-la-frecuencia		
+2e-centralizacion	2	1200	en	acierto	acierto	acierto	«0»		
+2e-centralizacion	2	1200	en	no lo sé	explicación	explicación con solución			
+2e-centralizacion	3	1200	en	intro					
+2e-centralizacion	3	1200	en	enunciado					
+2e-centralizacion	3	1200	en	fallo	fallo	fallo	«6.5» mediana-de-los-valores		
+2e-centralizacion	3	1200	en	acierto	acierto	acierto	«2»		
+2e-centralizacion	3	1200	en	no lo sé	explicación	explicación con solución			
+2e-centralizacion	4	1200	en	intro					
+2e-centralizacion	4	1200	en	enunciado					
+2e-centralizacion	4	1200	en	fallo	fallo	fallo	«19» cuartil-es-la-posicion		
+2e-centralizacion	4	1200	en	acierto	acierto	acierto	«1»		
+2e-centralizacion	4	1200	en	no lo sé	explicación	explicación con solución			

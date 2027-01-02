@@ -1,0 +1,81 @@
+practica	ej	ancho	idioma	paso	esperado	visto	respuesta	errores JS	problemas
+2e-frecuencias	1	375	es	intro					
+2e-frecuencias	1	375	es	enunciado					
+2e-frecuencias	1	375	es	fallo	fallo	fallo	«8» absoluta-por-relativa		
+2e-frecuencias	1	375	es	acierto	acierto	acierto	«2»		
+2e-frecuencias	1	375	es	no lo sé	explicación	explicación con solución			
+2e-frecuencias	2	375	es	intro					
+2e-frecuencias	2	375	es	enunciado					
+2e-frecuencias	2	375	es	fallo	fallo	fallo	«5» acumulada-sin-sumar		
+2e-frecuencias	2	375	es	acierto	acierto	acierto	«1»		
+2e-frecuencias	2	375	es	no lo sé	explicación	explicación con solución			
+2e-frecuencias	3	375	es	intro					
+2e-frecuencias	3	375	es	enunciado					
+2e-frecuencias	3	375	es	fallo	fallo	fallo	«8» limite-en-el-de-abajo		
+2e-frecuencias	3	375	es	acierto	acierto	acierto	«145»		
+2e-frecuencias	3	375	es	no lo sé	explicación	explicación con solución			
+2e-frecuencias	4	375	es	intro					
+2e-frecuencias	4	375	es	enunciado					
+2e-frecuencias	4	375	es	fallo	fallo	fallo	«23» suma-de-los-otros		
+2e-frecuencias	4	375	es	acierto	acierto	acierto	«20»		
+2e-frecuencias	4	375	es	no lo sé	explicación	explicación con solución			
+2e-frecuencias	1	375	en	intro					
+2e-frecuencias	1	375	en	enunciado					
+2e-frecuencias	1	375	en	fallo	fallo	fallo	«5» relativa-al-reves		
+2e-frecuencias	1	375	en	acierto	acierto	acierto	«0.08»		
+2e-frecuencias	1	375	en	no lo sé	explicación	explicación con solución			
+2e-frecuencias	2	375	en	intro					
+2e-frecuencias	2	375	en	enunciado					
+2e-frecuencias	2	375	en	fallo	fallo	fallo	«2» acumulada-sin-sumar		
+2e-frecuencias	2	375	en	acierto	acierto	acierto	«5»		
+2e-frecuencias	2	375	en	no lo sé	explicación	explicación con solución			
+2e-frecuencias	3	375	en	intro					
+2e-frecuencias	3	375	en	enunciado					
+2e-frecuencias	3	375	en	fallo	fallo	fallo	«5» limite-en-el-de-abajo		
+2e-frecuencias	3	375	en	acierto	acierto	acierto	«19»		
+2e-frecuencias	3	375	en	no lo sé	explicación	explicación con solución			
+2e-frecuencias	4	375	en	intro					
+2e-frecuencias	4	375	en	enunciado					
+2e-frecuencias	4	375	en	fallo	fallo	fallo	«1.8» total-es-f-por-h		
+2e-frecuencias	4	375	en	acierto	acierto	acierto	«4»		
+2e-frecuencias	4	375	en	no lo sé	explicación	explicación con solución			
+2e-frecuencias	1	1200	es	intro					
+2e-frecuencias	1	1200	es	enunciado					
+2e-frecuencias	1	1200	es	fallo	fallo	fallo	«0,3» relativa-por-absoluta		
+2e-frecuencias	1	1200	es	acierto	acierto	acierto	«5»		
+2e-frecuencias	1	1200	es	no lo sé	explicación	explicación con solución			
+2e-frecuencias	2	1200	es	intro					
+2e-frecuencias	2	1200	es	enunciado					
+2e-frecuencias	2	1200	es	fallo	fallo	fallo	«2» acumulada-sin-sumar		
+2e-frecuencias	2	1200	es	acierto	acierto	acierto	«13»		
+2e-frecuencias	2	1200	es	no lo sé	explicación	explicación con solución			
+2e-frecuencias	3	1200	es	intro					
+2e-frecuencias	3	1200	es	enunciado					
+2e-frecuencias	3	1200	es	fallo	fallo	fallo	«2» limite-en-el-de-abajo		
+2e-frecuencias	3	1200	es	acierto	acierto	acierto	«130»		
+2e-frecuencias	3	1200	es	no lo sé	explicación	explicación con solución			
+2e-frecuencias	4	1200	es	intro					
+2e-frecuencias	4	1200	es	enunciado					
+2e-frecuencias	4	1200	es	fallo	fallo	fallo	«24» suma-de-los-otros		
+2e-frecuencias	4	1200	es	acierto	acierto	acierto	«0,1»		
+2e-frecuencias	4	1200	es	no lo sé	explicación	explicación con solución			
+2e-frecuencias	1	1200	en	intro					
+2e-frecuencias	1	1200	en	enunciado					
+2e-frecuencias	1	1200	en	fallo	fallo	fallo	«0.12» relativa-por-porcentaje		
+2e-frecuencias	1	1200	en	acierto	acierto	acierto	«6»		
+2e-frecuencias	1	1200	en	no lo sé	explicación	explicación con solución			
+2e-frecuencias	2	1200	en	intro					
+2e-frecuencias	2	1200	en	enunciado					
+2e-frecuencias	2	1200	en	fallo	fallo	fallo	«8» acumulada-sin-sumar		
+2e-frecuencias	2	1200	en	acierto	acierto	acierto	«2»		
+2e-frecuencias	2	1200	en	no lo sé	explicación	explicación con solución			
+2e-frecuencias	3	1200	en	intro					
+2e-frecuencias	3	1200	en	enunciado					
+2e-frecuencias	3	1200	en	fallo	fallo	fallo	«4» limite-en-el-de-abajo		
+2e-frecuencias	3	1200	en	acierto	acierto	acierto	«14»		
+2e-frecuencias	3	1200	en	no lo sé	explicación	explicación con solución			
+2e-frecuencias	4	1200	en	intro					
+2e-frecuencias	4	1200	en	enunciado					
+2e-frecuencias	4	1200	en	fallo	fallo	fallo	«20» suma-de-los-otros		
+2e-frecuencias	4	1200	en	acierto	acierto	acierto	«20»		
+2e-frecuencias	4	1200	en	no lo sé	explicación	explicación con solución			

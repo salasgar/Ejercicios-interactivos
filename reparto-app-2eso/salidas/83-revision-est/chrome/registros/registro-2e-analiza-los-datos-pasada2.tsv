@@ -1,0 +1,81 @@
+practica	ej	ancho	idioma	paso	esperado	visto	respuesta	errores JS	problemas
+2e-analiza-los-datos	1	375	es	intro					
+2e-analiza-los-datos	1	375	es	enunciado					
+2e-analiza-los-datos	1	375	es	fallo	fallo	fallo	«2,2» falta-es-la-media		
+2e-analiza-los-datos	1	375	es	acierto	acierto	acierto	opción 2 de 3		
+2e-analiza-los-datos	1	375	es	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	2	375	es	intro					
+2e-analiza-los-datos	2	375	es	enunciado					
+2e-analiza-los-datos	2	375	es	fallo	fallo	fallo	opción 2 de 3		
+2e-analiza-los-datos	2	375	es	acierto	acierto	acierto	opción 0 de 3		
+2e-analiza-los-datos	2	375	es	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	3	375	es	intro					
+2e-analiza-los-datos	3	375	es	enunciado					
+2e-analiza-los-datos	3	375	es	fallo	fallo	fallo	opción 0 de 4		
+2e-analiza-los-datos	3	375	es	acierto	acierto	acierto	opción 2 de 4		
+2e-analiza-los-datos	3	375	es	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	4	375	es	intro					
+2e-analiza-los-datos	4	375	es	enunciado					
+2e-analiza-los-datos	4	375	es	fallo	fallo	fallo	opción 1 de 4		
+2e-analiza-los-datos	4	375	es	acierto	acierto	acierto	opción 1 de 4		
+2e-analiza-los-datos	4	375	es	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	1	375	en	intro					
+2e-analiza-los-datos	1	375	en	enunciado					
+2e-analiza-los-datos	1	375	en	fallo	fallo	fallo	«4» falta-es-la-media		
+2e-analiza-los-datos	1	375	en	acierto	acierto	acierto	opción 2 de 3		
+2e-analiza-los-datos	1	375	en	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	2	375	en	intro					
+2e-analiza-los-datos	2	375	en	enunciado					
+2e-analiza-los-datos	2	375	en	fallo	fallo	fallo	opción 2 de 3		
+2e-analiza-los-datos	2	375	en	acierto	acierto	acierto	opción 0 de 3		
+2e-analiza-los-datos	2	375	en	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	3	375	en	intro					coma decimal en inglés: OUNTIF(A2:A11,2) counts the
+2e-analiza-los-datos	3	375	en	enunciado					
+2e-analiza-los-datos	3	375	en	fallo	fallo	fallo	opción 2 de 4		
+2e-analiza-los-datos	3	375	en	acierto	acierto	acierto	opción 1 de 4		
+2e-analiza-los-datos	3	375	en	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	4	375	en	intro					
+2e-analiza-los-datos	4	375	en	enunciado					
+2e-analiza-los-datos	4	375	en	fallo	fallo	fallo	opción 1 de 4		
+2e-analiza-los-datos	4	375	en	acierto	acierto	acierto	opción 3 de 4		
+2e-analiza-los-datos	4	375	en	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	1	1200	es	intro					
+2e-analiza-los-datos	1	1200	es	enunciado					
+2e-analiza-los-datos	1	1200	es	fallo	fallo	fallo	opción 1 de 3		
+2e-analiza-los-datos	1	1200	es	acierto	acierto	acierto	«5»		
+2e-analiza-los-datos	1	1200	es	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	2	1200	es	intro					
+2e-analiza-los-datos	2	1200	es	enunciado					
+2e-analiza-los-datos	2	1200	es	fallo	fallo	fallo	opción 0 de 3		
+2e-analiza-los-datos	2	1200	es	acierto	acierto	acierto	opción 1 de 3		
+2e-analiza-los-datos	2	1200	es	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	3	1200	es	intro					
+2e-analiza-los-datos	3	1200	es	enunciado					
+2e-analiza-los-datos	3	1200	es	fallo	fallo	fallo	opción 3 de 4		
+2e-analiza-los-datos	3	1200	es	acierto	acierto	acierto	opción 2 de 4		
+2e-analiza-los-datos	3	1200	es	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	4	1200	es	intro					
+2e-analiza-los-datos	4	1200	es	enunciado					
+2e-analiza-los-datos	4	1200	es	fallo	fallo	fallo	opción 2 de 4		
+2e-analiza-los-datos	4	1200	es	acierto	acierto	acierto	opción 2 de 4		
+2e-analiza-los-datos	4	1200	es	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	1	1200	en	intro					
+2e-analiza-los-datos	1	1200	en	enunciado					
+2e-analiza-los-datos	1	1200	en	fallo	fallo	fallo	opción 1 de 3		
+2e-analiza-los-datos	1	1200	en	acierto	acierto	acierto	«2»		
+2e-analiza-los-datos	1	1200	en	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	2	1200	en	intro					
+2e-analiza-los-datos	2	1200	en	enunciado					
+2e-analiza-los-datos	2	1200	en	fallo	fallo	fallo	opción 0 de 3		
+2e-analiza-los-datos	2	1200	en	acierto	acierto	acierto	opción 0 de 3		
+2e-analiza-los-datos	2	1200	en	no lo sé	explicación	explicación con solución			
+2e-analiza-los-datos	3	1200	en	intro					coma decimal en inglés: OUNTIF(A2:A11,2) counts the
+2e-analiza-los-datos	3	1200	en	enunciado					
+2e-analiza-los-datos	3	1200	en	fallo	fallo	fallo	opción 0 de 4		
+2e-analiza-los-datos	3	1200	en	acierto	acierto	acierto	opción 1 de 4		
+2e-analiza-los-datos	3	1200	en	no lo sé	explicación	explicación con solución			coma decimal en inglés: COUNTIF(A2:A9,5)
+2e-analiza-los-datos	4	1200	en	intro					
+2e-analiza-los-datos	4	1200	en	enunciado					
+2e-analiza-los-datos	4	1200	en	fallo	fallo	fallo	opción 0 de 4		
+2e-analiza-los-datos	4	1200	en	acierto	acierto	acierto	opción 0 de 4		
+2e-analiza-los-datos	4	1200	en	no lo sé	explicación	explicación con solución			
