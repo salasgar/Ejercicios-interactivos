@@ -24,7 +24,7 @@ const cuenta = t => `<span class="cuenta">${t}</span>`;
 // ─── Ejercicios 1 y 4: escribir el resultado ───────────────────────────────────────
 
 const enunciado1 = (it, { tt, idioma }) => `<p class="instruccion">${tt(TX.ej1.pregunta)}</p><div class="operacion">${expresion1(it, idioma)}</div>`;
-const enunciado4 = (it, { tt, idioma }) => `<p class="instruccion">${tt(TX.ej4.pregunta)}</p><div class="operacion">${expresion4(it, idioma)}</div>`;
+const enunciado4 = (it, { tt, idioma }) => `<p class="instruccion">${tt(it.tipo === 'suma' ? TX.ej4.pregunta_suma : TX.ej4.pregunta)}</p><div class="operacion">${expresion4(it, idioma)}</div>`;
 
 function montarEscrito({ enunciado, explica, errorDe }) {
   return (contenedor, it, api) => {

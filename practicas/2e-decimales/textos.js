@@ -77,6 +77,7 @@ export const TX = {
         <p>Multiplying by 1/4 is dividing by 4: <strong>0.25 · 48 = 48 : 4 = 12</strong>. Dividing by 1/4 is multiplying by 4: <strong>12 : 0.25 = 12 · 4 = 48</strong>.</p>`,
     ),
     pregunta: P('Calcula de cabeza. Escribe el resultado.', 'Work it out in your head. Write the result.'),
+    pregunta_suma: P('Calcula de cabeza. Escribe el resultado como número decimal.', 'Work it out in your head. Write the result as a decimal.'),
   },
   toca: P('Toca la operación que va ahora.', 'Tap the operation that comes now.'),
   orden: P(

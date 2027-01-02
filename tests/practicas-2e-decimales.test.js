@@ -260,3 +260,23 @@ test('nada reservado para el papel todavía, y los decimales del texto usan la c
   assert.match(expresion3(it, 'en'), /2\.5 · 0\.5/);
   assert.match(L.htmlDecimal(L.arbolDe('(3.5 + 2.5) · 0.5'), 'es'), /\(3,5 \+ 2,5\) · 0,5/);
 });
+
+// Revisión del tema (tarea 76 del reparto P2E): en «0,1 + 1/4» el campo solo admite decimales; la consigna lo dice.
+test('ej. 4: la suma con una fracción pide el resultado como número decimal', async () => {
+  const { declaracionDe } = await import('../practicas/_comun/base.js');
+  const { CATALOGO } = await import('../practicas/_comun/catalogo.js');
+  const decl = await declaracionDe(CATALOGO.find(f => f.slug === '2e-decimales'));
+  const def = decl.ejercicios[3];
+  const rng = crearRng(764);
+  let sumas = 0;
+  for (let i = 0; i < 300; i++) {
+    const it = def.generar(rng);
+    for (const idioma of ['es', 'en']) {
+      const texto = def.enunciado(it, { idioma, tt: o => o[idioma] });
+      const pide = idioma === 'es' ? /como número decimal/ : /as a decimal/;
+      assert.equal(pide.test(texto), it.tipo === 'suma', texto);
+    }
+    if (it.tipo === 'suma') sumas++;
+  }
+  assert.ok(sumas > 20);
+});
