@@ -31,6 +31,10 @@ export const tiempoTexto = T => {
   return [h ? `${h} h` : '', m ? `${m} min` : ''].filter(Boolean).join(' ');
 };
 const euros = (n, idioma) => (idioma === 'en' ? `€${n}` : `${n} €`);
+/** «13 €», «€13», «13 kg», «13 cards». */
+const conU = (n, u, idioma) => (u === '€' ? euros(n, idioma) : `${n} ${u}`);
+/** Las de `NOMBRES` (proporcion.js) que son de mujer: con todas mujeres, «cada una». */
+const MUJERES = new Set(['Nora', 'Vera', 'Alma', 'Irene', 'Olga', 'Elsa', 'Rita', 'Maya']);
 
 // --- Unidades ------------------------------------------------------------------------------
 
@@ -131,7 +135,7 @@ export const TX = {
       plano: { es: (n, r) => `Dos pueblos están a ${r} km. ¿Cuántos centímetros los separan en un mapa de escala 1 : ${n}?`, en: (n, r) => `Two villages are ${r} km apart. How many centimetres apart are they on a map with scale 1 : ${n}?` },
     },
     piso: {
-      real: { es: (n, cm) => `En el plano de un piso, de escala 1 : ${n}, el salón mide ${cm} cm de largo. ¿Cuántos metros mide en la realidad?`, en: (n, cm) => `On a flat plan with scale 1 : ${n}, the living room is ${cm} cm long. How many metres long is it in real life?` },
+      real: { es: (n, cm) => `En el plano de un piso, de escala 1 : ${n}, el salón mide ${cm} cm de largo. ¿Cuántos metros mide en la realidad?`, en: (n, cm) => `On the plan of a flat, with scale 1 : ${n}, the living room is ${cm} cm long. How many metres long is it in real life?` },
       plano: { es: (n, r) => `Un salón mide ${r} m de largo. ¿Cuántos centímetros mide en un plano de escala 1 : ${n}?`, en: (n, r) => `A living room is ${r} m long. How many centimetres long is it on a plan with scale 1 : ${n}?` },
     },
     coche: {
@@ -162,22 +166,22 @@ export const TX = {
         <li>Speed = distance ÷ time. Time = distance ÷ speed (it comes out in hours; ×60 for minutes).</li></ul>`,
     },
     sujeto: {
-      pie: { es: { n: 'Una excursionista', v: 'camina' }, en: { n: 'A hiker', v: 'walks' } },
-      bici: { es: { n: 'Un ciclista', v: 'pedalea' }, en: { n: 'A cyclist', v: 'rides' } },
-      coche: { es: { n: 'Un coche', v: 'circula' }, en: { n: 'A car', v: 'drives' } },
-      tren: { es: { n: 'Un tren', v: 'avanza' }, en: { n: 'A train', v: 'travels' } },
+      pie: { es: { n: 'Una excursionista', v: 'camina' }, en: { n: 'A hiker', v: 'walks', el: 'she', su: 'her' } },
+      bici: { es: { n: 'Un ciclista', v: 'pedalea' }, en: { n: 'A cyclist', v: 'rides', el: 'he', su: 'his' } },
+      coche: { es: { n: 'Un coche', v: 'circula' }, en: { n: 'A car', v: 'drives', el: 'it', su: 'its' } },
+      tren: { es: { n: 'Un tren', v: 'avanza' }, en: { n: 'A train', v: 'travels', el: 'it', su: 'its' } },
     },
     distancia: {
       es: (s, v, T) => `${s.n} ${s.v} a ${v} km/h, sin parar, durante ${T}. ¿Cuántos kilómetros recorre?`,
-      en: (s, v, T) => `${s.n} ${s.v} at ${v} km/h, without stopping, for ${T}. How many kilometres does it cover?`,
+      en: (s, v, T) => `${s.n} ${s.v} at ${v} km/h, without stopping, for ${T}. How many kilometres does ${s.el} cover?`,
     },
     tiempo: {
       es: (s, v, d) => `${s.n} ${s.v} a ${v} km/h, sin parar. ¿Cuántos minutos tarda en recorrer ${d} km?`,
-      en: (s, v, d) => `${s.n} ${s.v} at ${v} km/h, without stopping. How many minutes does it take to cover ${d} km?`,
+      en: (s, v, d) => `${s.n} ${s.v} at ${v} km/h, without stopping. How many minutes does ${s.el} take to cover ${d} km?`,
     },
     velocidad: {
       es: (s, d, T) => `${s.n} recorre ${d} km en ${T}, a velocidad constante. ¿A qué velocidad va, en km/h?`,
-      en: (s, d, T) => `${s.n} covers ${d} km in ${T}, at constant speed. What is its speed, in km/h?`,
+      en: (s, d, T) => `${s.n} covers ${d} km in ${T}, at constant speed. What is ${s.su} speed, in km/h?`,
     },
     horas: { es: 'Pasamos el tiempo a horas', en: 'We change the time to hours' },
     hastaAqui: { es: 'Multiplicamos velocidad por tiempo', en: 'We multiply speed by time' },
@@ -198,8 +202,10 @@ export const TX = {
 const lista = (nombres, idioma) => (nombres.length === 2 ? nombres.join(idioma === 'en' ? ' and ' : ' y ') : `${nombres.slice(0, -1).join(', ')}${idioma === 'en' ? ' and ' : ' y '}${nombres.at(-1)}`);
 const razonTexto = razones => razones.join(' : ');
 
-export const enunciado1 = (it, { tt, idioma }) =>
-  `<p class="instruccion">${tt(TX.ej1[it.ctx])(lista(it.nombres, idioma), razonTexto(it.razones), totalEj1(it))}</p>`;
+export const enunciado1 = (it, { tt, idioma }) => {
+  const texto = tt(TX.ej1[it.ctx])(lista(it.nombres, idioma), razonTexto(it.razones), totalEj1(it));
+  return `<p class="instruccion">${idioma === 'es' && it.nombres.every(n => MUJERES.has(n)) ? texto.replace('cada uno', 'cada una') : texto}</p>`;
+};
 
 export const enunciado2 = (it, { tt }) =>
   `<p class="instruccion">${tt(TX.ej2[it.ctx])(it.nombres[0], it.nombres[1], it.a, it.b, totalEj2(it))}</p>`;
@@ -231,10 +237,10 @@ export function explica1(it, { tt, idioma }) {
   const buenas = respuestaEj1(it);
   const pasos = [
     `${tt(x.suma)}: ${cuenta(`${it.razones.join(' + ')} = ${suma}`)}.`,
-    `${tt(x.unaParte)}: ${cuenta(`${total} : ${suma} = ${it.k}`)} ${u}.`,
+    `${tt(x.unaParte)}: ${cuenta(`${total} : ${suma} = ${conU(it.k, u, idioma)}`)}.`,
     `${tt(x.cada)}: ${it.razones.map((r, i) => `${it.nombres[i]} ${cuenta(`${r} · ${it.k} = ${buenas[i].m}`)}`).join('; ')}.`,
   ];
-  return `${ol(pasos)}${final(tt, cuenta(it.nombres.map((n, i) => `${n}: ${buenas[i].m} ${u}`).join('; ')))}`;
+  return `${ol(pasos)}${final(tt, cuenta(it.nombres.map((n, i) => `${n}: ${conU(buenas[i].m, u, idioma)}`).join('; ')))}`;
 }
 
 export function explica2(it, { tt, idioma }) {
@@ -246,8 +252,8 @@ export function explica2(it, { tt, idioma }) {
   const resp = respuestaEj2(it);
   const pasos = [
     `${tt(x.invertimos)} ${cuenta(`${it.nombres[0]}: ${q}`)} ${idioma === 'en' ? 'and' : 'y'} ${cuenta(`${it.nombres[1]}: ${p}`)}${g > 1 ? ` (${it.b}, ${it.a} ${idioma === 'en' ? 'divided by' : 'entre'} ${g})` : ''}.`,
-    `${tt(x.suma)}: ${cuenta(`${q} + ${p} = ${suma}`)}. ${tt(x.unaParte)}: ${cuenta(`${totalEj2(it)} : ${suma} = ${it.k}`)} €.`,
-    `${tt(x.primero)} ${it.nombres[0]}: ${cuenta(`${q} · ${it.k} = ${resp.m}`)} €.`,
+    `${tt(x.suma)}: ${cuenta(`${q} + ${p} = ${suma}`)}. ${tt(x.unaParte)}: ${cuenta(`${totalEj2(it)} : ${suma} = ${euros(it.k, idioma)}`)}.`,
+    `${tt(x.primero)} ${it.nombres[0]}: ${cuenta(`${q} · ${it.k} = ${euros(resp.m, idioma)}`)}.`,
   ];
   return `${ol(pasos)}${final(tt, cuenta(euros(resp.m, idioma)))}`;
 }
@@ -271,6 +277,14 @@ export function explica3(it, { tt, idioma }) {
   return `${ol(pasos)}${final(tt, cuenta(`${it.cm} cm`))}`;
 }
 
+/** d : v horas, simplificado: «3», «2,5» o «7/4». */
+const horasDe = (d, v, idioma) => {
+  const h = racional(d, v);
+  if (h) return num(h, idioma);
+  const g = mcd2(d, v);
+  return `${d / g}/${v / g}`;
+};
+
 export function explica4(it, { tt, idioma }) {
   const x = TX.ej4;
   const d = distanciaEj4(it);
@@ -286,7 +300,7 @@ export function explica4(it, { tt, idioma }) {
     pasos = [horas, `${tt(x.velocidadFormula)}: ${cuenta(`${d} : (${it.T} : 60) = ${d} · 60 : ${it.T} = ${it.v}`)} km/h.`];
   } else {
     pasos = [
-      `${tt(x.tiempoFormula)}: ${cuenta(`${d} : ${it.v} = ${d}/${it.v} h`)}.`,
+      `${tt(x.tiempoFormula)}: ${cuenta(`${d} : ${it.v} = ${horasDe(d, it.v, idioma)} h`)}.`,
       `${tt(x.aMinutos)}: ${cuenta(`${d} · 60 : ${it.v} = ${it.T}`)} min.`,
     ];
   }

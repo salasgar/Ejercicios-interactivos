@@ -18,7 +18,9 @@ test('2e-repartos-y-escalas · ejercicio 1: la explicación acaba en cada parte,
   for (const idioma of IDIOMAS) {
     for (const it of generar(L.generarEj1, 901)) {
       const html = X.explica1(it, ctx(idioma));
-      const esperado = it.nombres.map((n, i) => `${n}:${L.respuestaEj1(it)[i].m}${X.unidadEj1(it.ctx, idioma)}`).join(';');
+      // Tarea 77: en inglés, el euro delante («Leo: €65»).
+      const u = X.unidadEj1(it.ctx, idioma), v = i => L.respuestaEj1(it)[i].m;
+      const esperado = it.nombres.map((n, i) => `${n}:${u === '€' && idioma === 'en' ? `€${v(i)}` : `${v(i)}${u}`}`).join(';');
       assert.equal(final(html, idioma), `${esperado}.`);
       assert.ok(limpio(html));
       assert.ok((html.match(/<li/g) ?? []).length >= 3);

@@ -174,7 +174,7 @@ export const errorEj2 = (it, valor) => erroresEj2(it).find(e => mismoValor(e.val
 /** `f`: cuántos cm de la realidad tiene la unidad de la respuesta (100 para m, 100 000 para km). */
 export const CONTEXTOS_EJ3 = {
   mapa: { unidad: 'km', f: 100000, escalas: [25000, 50000, 100000, 200000, 250000, 500000, 1000000], cm: [2, 40], real: [1, 150] },
-  piso: { unidad: 'm', f: 100, escalas: [50, 100], cm: [2, 30], real: [2, 15] },
+  piso: { unidad: 'm', f: 100, escalas: [50, 100], cm: [2, 30], real: [3, 9] }, // el largo de un salón
   coche: { unidad: 'm', f: 100, escalas: [18, 24, 32, 43, 50], cm: [6, 32], real: [3.4, 5.6] },
   torre: { unidad: 'm', f: 100, escalas: [200, 250, 500], cm: [8, 40], real: [20, 200] },
 };
