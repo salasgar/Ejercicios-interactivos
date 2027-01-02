@@ -276,9 +276,10 @@ const SENTIDO = {
 /** La tabla de magnitudes (antes, después, relación con la incógnita) del feedback y de «No lo sé». */
 export function tablaMagnitudes(it, { tt }) {
   const C = CTX3[it.ctx], rel = COMPUESTAS[it.ctx].rel;
-  const fila = (nombre, antes, despues, r) => `<tr><th scope="row">${tt(nombre)}</th><td>${antes}</td><td>${despues}</td><td>${r}</td></tr>`;
+  // Tarea 77: la relación con la incógnita va debajo del nombre de la magnitud (con una cuarta columna, a 375 px no cabía).
+  const fila = (nombre, antes, despues, r) => `<tr><th scope="row"><span class="nombre-magnitud">${tt(nombre)}</span>${r ? `<span class="rel-magnitud">${r}</span>` : ''}</th><td>${antes}</td><td>${despues}</td></tr>`;
   return `<div class="tabla-prop-caja"><table class="tabla-prop">
-    <tr><th scope="col"></th><th scope="col">${tt(P('Antes', 'Before'))}</th><th scope="col">${tt(P('Después', 'After'))}</th><th scope="col">${tt(P('Con la incógnita', 'With the unknown'))}</th></tr>
+    <tr><th scope="col"></th><th scope="col">${tt(P('Antes', 'Before'))}</th><th scope="col">${tt(P('Después', 'After'))}</th></tr>
     ${fila(C.mag[1], miles(it.d1[0]), miles(it.d1[1]), tt(REL[rel[0]]))}
     ${fila(C.mag[2], miles(it.d2[0]), miles(it.d2[1]), tt(REL[rel[1]]))}
     ${fila(C.mag[0], miles(it.u0), 'x', '')}

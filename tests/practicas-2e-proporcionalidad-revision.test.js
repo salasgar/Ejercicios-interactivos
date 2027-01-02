@@ -55,3 +55,19 @@ test('2e-proporcionalidad ej. 3, «No lo sé»: los miles, separados igual a los
     assert.doesNotMatch(es, /\b\d{5,}\b/, es);
   }
 });
+
+test('2e-proporcionalidad ej. 3: la tabla de magnitudes tiene tres columnas y la relación va debajo del nombre (a 375 px no cabían cuatro)', async () => {
+  const { tablaMagnitudes } = await import('../practicas/2e-proporcionalidad/textos.js');
+  const fs = await import('node:fs');
+  const css = fs.readFileSync(new URL('../practicas/2e-proporcionalidad/estilos.css', import.meta.url), 'utf8');
+  assert.match(css, /\.nombre-magnitud \{[^}]*max-width: 6\.5rem;[^}]*white-space: normal;/);
+  assert.match(css, /\.rel-magnitud \{[^}]*display: block;/);
+  for (const it of muchos(L.generarCompuesta, 7717, 500)) {
+    for (const idioma of ['es', 'en']) {
+      const h = tablaMagnitudes(it, ctx(idioma));
+      for (const fila of h.match(/<tr>[\s\S]*?<\/tr>/g)) assert.equal((fila.match(/<t[hd]\b/g) ?? []).length, 3, fila);
+      assert.equal((h.match(/class="rel-magnitud"/g) ?? []).length, 2);
+      assert.match(h, idioma === 'es' ? /rel-magnitud">(directa|inversa)</ : /rel-magnitud">(direct|inverse)</);
+    }
+  }
+});
