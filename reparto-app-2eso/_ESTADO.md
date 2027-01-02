@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-02T01:47:14Z por s-20270102T014630-0309ed5b (P2E T81, al reclamar la 81: su fila y la hora)
+Regenerado: 2027-01-02T01:52:49Z por s-20270102T004556-98893a1a (P2E T78, al cerrar la 78: su fila, su registro y la hora)
 
 ## Antes de hacer nada
 
@@ -118,7 +118,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 75 | Revisar las prácticas de 2.º del tema ENT (Enteros, potencias y raíces) | 66 | 90 min | ALTO | — | PENDIENTE |
 | 76 | Revisar las prácticas de 2.º del tema FRD (Fracciones y decimales) | 67 | 90 min | ALTO | — | EN CURSO (s-20270102T000548-996f862b, desde 2027-01-02T00:05Z) |
 | 77 | Revisar las prácticas de 2.º del tema PRO (Proporcionalidad y porcentajes) | 68 | 90 min | ALTO | — | PENDIENTE |
-| 78 | Revisar las prácticas de 2.º del tema ALG (Álgebra y ecuaciones) | 69 | 90 min | ALTO | — | EN CURSO (s-20270102T004556-98893a1a, desde 2027-01-02T00:46Z) |
+| 78 | Revisar las prácticas de 2.º del tema ALG (Álgebra y ecuaciones) | 69 | 90 min | ALTO | — | LISTA (s-20270102T004556-98893a1a, 2027-01-02T01:52:49Z) |
 | 79 | Revisar las prácticas de 2.º del tema SIS (Sistemas de ecuaciones) | 70 | 90 min | ALTO | — | LISTA (s-20270101T162521-d5a5de6e, 2027-01-01T17:05:32Z) |
 | 80 | Revisar las prácticas de 2.º del tema FUN (Funciones) | 71 | 90 min | ALTO | — | EN CURSO (s-20270102T005619-ca3bd92f, desde 2027-01-02T00:57Z) |
 | 81 | Revisar las prácticas de 2.º del tema GEO (Geometría plana) | 72 | 90 min | ALTO | — | EN CURSO (s-20270102T014630-0309ed5b, desde 2027-01-02T01:47Z) |
@@ -174,6 +174,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 62 · s-20270101T204427-3bcda698 · 2027-01-01T20:54:50Z · 25 min · `practicas/2e-angulos-y-triangulos/` y sus dos tests (commit d57e8b7c): 3 ejercicios (suma de ángulos, ¿forman triángulo?, qué determina un triángulo), tiras 2-25 cm, oculta; `npm test` 5079/5079
 - 64 · s-20270101T210427-f16024cd · 2027-01-01T21:19:45Z · 17 min · `practicas/2e-movimientos/` y sus dos tests (commit f7a53374): 5 ejercicios (traslación, simetría, giro, qué movimiento, ejes y orden de giro), oculta, comprobada en Chrome (375/1200 px, es/en); `npm test` 5125/5125
 - 65 · s-20270101T212431-1d5778ac · 2027-01-01T21:44:32Z · 32 min · `practicas/2e-desarrollos-y-vistas/` y sus dos tests (commit c7d2d0df): 3 ejercicios (cuerpos de revolución, ¿cierra el desarrollo?, vistas), oculta; `npm test` 5140/5140
+- 78 · s-20270102T004556-98893a1a · 2027-01-02T01:52:49Z · 67 min · revisión de las 11 prácticas de ALG (`salidas/78-revision-alg/ENTREGA.md`): **las 11 APROBADAS**, ninguna reabierta; barridos de 20 000 ítems × 43 ejercicios con evaluador propio (0 fallos tras los arreglos), lectura a mano, Chrome 172/172 combinaciones; 17 commits de arreglos pequeños con su test (signos, «1x», «a el», un distractor con la misma solución, «0 + 9» de la pieza filtrado, «5 ≤ 7 → no»…) y reserva de la hoja «Before we start» de ALG; npm test 5505/5505
 
 ## Incidencias de coordinación
 
