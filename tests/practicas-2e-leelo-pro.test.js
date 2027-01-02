@@ -232,7 +232,7 @@ const DET_EN = {
   calc: /^Work out \d+% of \d+\.$/, aumenta: /^Increase \d+ by \d+%\.$/, disminuye: /^Decrease \d+ by \d+%\.$/, 'total-pct': /Find the number\.$/, 'que-pct': /^What percentage of /,
   iva: /^Find the VAT on /, 'con-iva': /^Add \d+% VAT to /, 'sin-iva': /Find the price without VAT\.$/, 'iva-pagado': /Find the VAT paid\.$/,
   'precio-unitario': /Find the unit price\.$/, 'medio-paquete': /half a pack\.$/, 'dos-paquetes': /price of two packs\.$/, 'tres-paquetes': /price of three packs\.$/,
-  'a-dolares': /Find the price of the bike in dollars\.$/, 'medio-a-dolares': /price of half a bike in dollars\.$/, 'un-dolar': /one dollar is worth\.$/, 'doble-a-dolares': /price of two bikes in dollars\.$/,
+  'a-dolares': /Find the price of the bike in dollars\.$/, 'tres-a-dolares': /price of three bikes in dollars\.$/, 'un-dolar': /one dollar is worth\.$/, 'doble-a-dolares': /price of two bikes in dollars\.$/,
   'directa-o-inversa': /direct or inverse proportion\?$/, constante: /Find the constant of proportionality\.$/, 'un-obrero': /how many days one worker takes\.$/, 'doble-obreros': /twice as many workers as /,
   'mejor-oferta': /Which offer is the best value\?$/, 'unitario-a': /unit price of offer A\.$/, 'unitario-b': /unit price of offer B\.$/, diferencia: /difference between the two prices\.$/, 'bolis-total': /pens there are in total\.$/,
   'velocidad-media': /Find the average speed\.$/, 'minutos-por-km': /minutes it takes to travel one kilometre\.$/, 'doble-tiempo': /distance travelled in twice the time\.$/, 'tiempo-minutos': /Find the time in minutes\.$/,
@@ -243,7 +243,7 @@ const DET_ES = {
   calc: /^Calcula el \d+ % de \d+\.$/, aumenta: /^Aumenta \d+ un \d+ %\.$/, disminuye: /^Disminuye \d+ un \d+ %\.$/, 'total-pct': /Calcula el número\.$/, 'que-pct': /^¿Qué porcentaje de /,
   iva: /^Calcula el IVA de /, 'con-iva': /^Suma a \d+ € un IVA/, 'sin-iva': /Calcula el precio sin IVA\.$/, 'iva-pagado': /Calcula el IVA pagado\.$/,
   'precio-unitario': /^Calcula el precio de cada bolígrafo\.$/, 'medio-paquete': /medio paquete\.$/, 'dos-paquetes': /de dos paquetes\.$/, 'tres-paquetes': /de tres paquetes\.$/,
-  'a-dolares': /^Calcula el precio de la bici en dólares\.$/, 'medio-a-dolares': /de media bici en dólares\.$/, 'un-dolar': /vale un dólar\.$/, 'doble-a-dolares': /de dos bicis en dólares\.$/,
+  'a-dolares': /^Calcula el precio de la bici en dólares\.$/, 'tres-a-dolares': /de tres bicis en dólares\.$/, 'un-dolar': /vale un dólar\.$/, 'doble-a-dolares': /de dos bicis en dólares\.$/,
   'directa-o-inversa': /directa o inversa\?$/, constante: /constante de proporcionalidad\.$/, 'un-obrero': /tarda un obrero\.$/, 'doble-obreros': /el doble de obreros que /,
   'mejor-oferta': /^¿Qué oferta sale mejor\?$/, 'unitario-a': /de la oferta A\.$/, 'unitario-b': /de la oferta B\.$/, diferencia: /diferencia entre los dos precios\.$/, 'bolis-total': /bolígrafos hay en total\.$/,
   'velocidad-media': /velocidad media\.$/, 'minutos-por-km': /minutos tarda en recorrer un kilómetro\.$/, 'doble-tiempo': /el doble de tiempo\.$/, 'tiempo-minutos': /tiempo en minutos\.$/,
@@ -286,7 +286,7 @@ test('ej. 3: solo la tarea que dice la consigna la traduce; las otras tres son o
     if (d.tipo === 'DP') assert.ok(d.w1 >= 2 && d.w2 <= 18 && d.w1 * d.t1 === d.w2 * d.t2 && d.t2 >= 1 && d.t1 <= 24 && Number.isInteger(d.t2) && d.w1 !== d.w2, JSON.stringify(d));
     if (d.tipo === 'BV') { assert.notEqual(d.ma / d.na, d.mb / d.nb); assert.ok(d.na >= 3 && d.nb >= 3 && d.na <= 12 && d.nb <= 12 && d.ua !== d.ub && d.ua >= 25 && d.ub <= 200, JSON.stringify(d)); assert.notEqual(Math.round(d.ma * 100), Math.round(d.mb * 100)); }
     if (d.tipo === 'SP') assert.ok(d.v >= 40 && d.v <= 120 && d.t >= 2 && d.t <= 6 && d.dist === d.v * d.t, JSON.stringify(d));
-    if (d.tipo === 'SC') assert.ok(d.N >= 10000 && d.N <= 1000000 && d.c >= 2 && d.c <= 20 && (d.N * d.c) / 100000 <= 200, JSON.stringify(d));
+    if (d.tipo === 'SC') assert.ok(d.N >= 100000 && d.N <= 1000000 && d.c >= 2 && d.c <= 20 && (d.N * d.c) / 100000 <= 200, JSON.stringify(d));
     if (d.tipo === 'RM') assert.ok(d.a !== d.b && gcd(d.a, d.b) === 1 && d.m % (d.a + d.b) === 0 && d.m >= 10 && d.m <= 400, JSON.stringify(d));
     vistas.add(it.consigna);
   }

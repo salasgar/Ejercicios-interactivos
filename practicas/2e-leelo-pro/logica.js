@@ -348,7 +348,7 @@ export const CONSIGNAS = [
   { id: 'tres-paquetes', tipo: 'UP', en: () => 'Find the price of three packs.', es: () => 'Calcula el precio de tres paquetes.' },
 
   { id: 'a-dolares', tipo: 'EX', en: () => 'Find the price of the bike in dollars.', es: () => 'Calcula el precio de la bici en dólares.' },
-  { id: 'medio-a-dolares', tipo: 'EX', en: () => 'Find the price of half a bike in dollars.', es: () => 'Calcula el precio de media bici en dólares.' },
+  { id: 'tres-a-dolares', tipo: 'EX', en: () => 'Find the price of three bikes in dollars.', es: () => 'Calcula el precio de tres bicis en dólares.' },
   { id: 'un-dolar', tipo: 'EX', en: () => 'Find how many euros one dollar is worth.', es: () => 'Calcula cuántos euros vale un dólar.' },
   { id: 'doble-a-dolares', tipo: 'EX', en: () => 'Find the price of two bikes in dollars.', es: () => 'Calcula el precio de dos bicis en dólares.' },
 
@@ -405,7 +405,8 @@ function datosConsigna(rng, tipo) {
     return { tipo, na, ma: dinero(na * ua), nb, mb: dinero(nb * ub), ua, ub };
   }
   if (tipo === 'SP') { const v = 10 * entre(rng, 4, 12), t = entre(rng, 2, 6); return { tipo, v, t, dist: v * t }; }
-  if (tipo === 'SC') return { tipo, N: rng.elegir([10000, 25000, 50000, 100000, 200000, 250000, 500000, 1000000]), c: rng.elegir([2, 3, 4, 5, 6, 8, 10, 12, 15, 20]) };
+  // Dos ciudades a 2 km como poco: desde 1:100 000 (a 1:10 000, 2 cm eran 200 m).
+  if (tipo === 'SC') return { tipo, N: rng.elegir([100000, 200000, 250000, 500000, 1000000]), c: rng.elegir([2, 3, 4, 5, 6, 8, 10, 12, 15, 20]) };
   const a = entre(rng, 1, 7), b = entre(rng, 1, 7);
   if (!coprimos(a, b)) return null;
   return { tipo, a, b, m: (a + b) * rng.elegir([5, 10, 12, 15, 20, 25, 30]) };
@@ -464,8 +465,13 @@ const FRASES = [
   { id: 'aumento', datos: rng => { const a = 20 * entre(rng, 1, 10), p = rng.elegir([10, 20, 25, 50]); return { a, p, b: a + a * p / 100 }; },
     en: d => `The price goes up by ${d.p}%, from €${d.a} to €${d.b}. This is a ${d.p}% ___.`, ok: 'increase', no: OTRAS.aumento },
   { id: 'iva-def', en: () => 'In Spain, ___ is a tax we pay when we buy things. It can be 4%, 10% or 21%.', ok: 'VAT', no: ['speed', 'scale', 'profit'] },
-  { id: 'iva-incluido', datos: rng => ({ m: 5 * entre(rng, 4, 120), r: rng.elegir([4, 10, 21]) }),
-    en: d => `A book costs €${d.m} with ${d.r}% ___ included, so the tax is already in the price.`, ok: 'VAT', no: ['speed', 'scale', 'exchange rate'] },
+  // Cada tipo de IVA con algo que lo lleva en España y un precio creíble: un libro (4 %), una noche de hotel (10 %), una bici (21 %).
+  { id: 'iva-incluido', datos: rng => rng.elegir([
+    { cosa: 'A book', r: 4, m: 5 * entre(rng, 2, 10) },
+    { cosa: 'A night in a hotel', r: 10, m: 5 * entre(rng, 8, 50) },
+    { cosa: 'A bike', r: 21, m: 5 * entre(rng, 20, 120) },
+  ]),
+    en: d => `${d.cosa} costs €${d.m} with ${d.r}% ___ included, so the tax is already in the price.`, ok: 'VAT', no: ['speed', 'scale', 'exchange rate'] },
   { id: 'cambio', datos: rng => { const rc = rng.elegir([105, 108, 110, 120]), m = rng.elegir([100, 200, 300, 500]); return { r: (rc / 100).toFixed(2), m, usd: m * rc / 100 }; },
     en: d => `Today, the ___ is €1 = $${d.r}. With it, €${d.m} is worth $${d.usd}.`, ok: 'exchange rate', no: ['discount', 'speed', 'interest'] },
   { id: 'velocidad', datos: rng => { const v = 10 * entre(rng, 4, 12), t = entre(rng, 2, 6); return { v, t, dist: v * t }; },
