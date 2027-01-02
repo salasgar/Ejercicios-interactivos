@@ -80,7 +80,7 @@ export function explica(it, { tt, idioma }) {
   const en = idioma === 'en', r = solucion(it);
   let pasos;
   if (it.ej === 1) {
-    pasos = [en ? 'Remember: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.' : 'Recuerda: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', ...r.pasos.map(p => p[idioma])];
+    pasos = [en ? 'Remember: 1 m³ = 1000 dm³ = 1\u202f000\u202f000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.' : 'Recuerda: 1 m³ = 1000 dm³ = 1\u202f000\u202f000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', ...r.pasos.map(p => p[idioma])];
   } else if (it.ej === 2) {
     pasos = [
       en ? 'Volume of a cuboid: V = length · width · height. The flow rate is in litres per minute, so the volume must be in litres (1 dm³ = 1 L; 1 m³ = 1000 L).' : 'Volumen de un ortoedro: V = largo · ancho · alto. El caudal está en litros por minuto, así que el volumen tiene que estar en litros (1 dm³ = 1 L; 1 m³ = 1000 L).',

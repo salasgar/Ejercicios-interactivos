@@ -47,9 +47,9 @@ export const explicaciones = {
 // --- Pistas y feedback -------------------------------------------------------------------------------------------------------
 
 const PISTAS_PROPIAS = {
-  'cero-de-mas': P('Te ha sobrado un cero: tu resultado es 10 veces mayor que el bueno. Cuenta bien: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', 'You have one zero too many: your answer is 10 times bigger than the right one. Count carefully: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.'),
-  'cero-de-menos': P('Te ha faltado un cero: tu resultado es 10 veces menor que el bueno. Cuenta bien: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', 'You are missing a zero: your answer is 10 times smaller than the right one. Count carefully: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.'),
-  'dos-ceros-de-mas': P('Te han sobrado dos ceros: tu resultado es 100 veces mayor que el bueno. Cuenta bien: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', 'You have two zeros too many: your answer is 100 times bigger than the right one. Count carefully: 1 m³ = 1000 dm³ = 1 000 000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.'),
+  'cero-de-mas': P('Te ha sobrado un cero: tu resultado es 10 veces mayor que el bueno. Cuenta bien: 1 m³ = 1000 dm³ = 1\u202f000\u202f000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', 'You have one zero too many: your answer is 10 times bigger than the right one. Count carefully: 1 m³ = 1000 dm³ = 1\u202f000\u202f000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.'),
+  'cero-de-menos': P('Te ha faltado un cero: tu resultado es 10 veces menor que el bueno. Cuenta bien: 1 m³ = 1000 dm³ = 1\u202f000\u202f000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', 'You are missing a zero: your answer is 10 times smaller than the right one. Count carefully: 1 m³ = 1000 dm³ = 1\u202f000\u202f000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.'),
+  'dos-ceros-de-mas': P('Te han sobrado dos ceros: tu resultado es 100 veces mayor que el bueno. Cuenta bien: 1 m³ = 1000 dm³ = 1\u202f000\u202f000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.', 'You have two zeros too many: your answer is 100 times bigger than the right one. Count carefully: 1 m³ = 1000 dm³ = 1\u202f000\u202f000 cm³; 1 dm³ = 1 L; 1 cm³ = 1 mL; 1 L = 1000 mL.'),
 };
 const BUSCADORES = { 1: pistaAreas, 2: pistaVol, 3: pistaVol, 4: pistaCap };
 /** La pista del error en ese ejercicio (los ids que coinciden entre prácticas tienen pistas distintas). */
@@ -92,9 +92,9 @@ export const TX = {
   },
   ej4: {
     introduccion: P(
-      `<p>Para cambiar de unidad: <strong>1 m³ = 1000 dm³ = 1 000 000 cm³</strong>; <strong>1 dm³ = 1 L</strong>; <strong>1 cm³ = 1 mL</strong>; 1 L = 1000 mL. Errores típicos: saltar de 10 en 10 (como en las longitudes), multiplicar en vez de dividir o creer que el litro es un cm³ o un m³. Tres opciones son esos errores.</p>
+      `<p>Para cambiar de unidad: <strong>1 m³ = 1000 dm³ = 1\u202f000\u202f000 cm³</strong>; <strong>1 dm³ = 1 L</strong>; <strong>1 cm³ = 1 mL</strong>; 1 L = 1000 mL. Errores típicos: saltar de 10 en 10 (como en las longitudes), multiplicar en vez de dividir o creer que el litro es un cm³ o un m³. Tres opciones son esos errores.</p>
         ${ejemplo('2,5 L en cm³', '2,5 L = 2,5 dm³ = 2,5 · 1000 cm³', '2500 cm³')}`,
-      `<p>To change the unit: <strong>1 m³ = 1000 dm³ = 1 000 000 cm³</strong>; <strong>1 dm³ = 1 L</strong>; <strong>1 cm³ = 1 mL</strong>; 1 L = 1000 mL. Typical mistakes: jumping by 10s (as with lengths), multiplying instead of dividing or thinking a litre is a cm³ or a m³. Three options are those mistakes.</p>
+      `<p>To change the unit: <strong>1 m³ = 1000 dm³ = 1\u202f000\u202f000 cm³</strong>; <strong>1 dm³ = 1 L</strong>; <strong>1 cm³ = 1 mL</strong>; 1 L = 1000 mL. Typical mistakes: jumping by 10s (as with lengths), multiplying instead of dividing or thinking a litre is a cm³ or a m³. Three options are those mistakes.</p>
         ${ejemplo('2.5 L in cm³', '2.5 L = 2.5 dm³ = 2.5 · 1000 cm³', '2500 cm³')}`,
     ),
   },

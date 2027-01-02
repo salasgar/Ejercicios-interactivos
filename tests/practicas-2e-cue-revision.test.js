@@ -205,3 +205,19 @@ test('2e-errores-cue ej. 4: la pista de los ceros dice hacia dónde se equivoca 
   }
   assert.equal(vistos.size, 3, `solo ${[...vistos]}`);
 });
+
+test('CUE: los miles escritos a mano en los textos van con espacio duro (a 375 px «1 000 000 cm³» se partía en «1» / «000 000 cm³»)', async () => {
+  const fs = await import('node:fs');
+  for (const p of ['2e-poliedros', '2e-areas-cuerpos', '2e-volumenes', '2e-capacidad', '2e-desarrollos-y-vistas', '2e-leelo-cue', '2e-errores-cue']) {
+    for (const f of ['textos.js', 'logica.js']) {
+      const ruta = new URL(`../practicas/${p}/${f}`, import.meta.url);
+      if (!fs.existsSync(ruta)) continue;
+      assert.doesNotMatch(fs.readFileSync(ruta, 'utf8'), /\d \d{3}\b/, `${p}/${f}`);
+    }
+  }
+  const K = await import('../practicas/2e-capacidad/textos.js');
+  const T = await import('../practicas/2e-errores-cue/textos.js');
+  for (const e of ['cero-de-mas', 'cero-de-menos', 'dos-ceros-de-mas']) assert.match(T.pistaDe(4, e).es, /1 000 000 cm³/);
+  assert.match(T.TX.ej4.introduccion.en, /1 000 000 cm³/);
+  assert.ok(K);
+});
