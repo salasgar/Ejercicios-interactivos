@@ -29,7 +29,7 @@ export function enunciado2(it, idioma) {
   const q = {
     coef: P(`¿Cuál es el coeficiente de ${m}?`, `What is the coefficient of ${m}?`),
     grado: P(`¿Cuál es el grado de ${m}?`, `What is the degree of ${m}?`),
-    literal: P(`¿Cuál es la parte literal de ${m}?`, `What are the letters part of ${m}?`),
+    literal: P(`¿Cuál es la parte literal de ${m}?`, `What is the literal part of ${m}?`),
     semejante: P(`¿Cuál de estos monomios es semejante a ${m}?`, `Which of these monomials is a like term of ${m}?`),
   }[it.kind];
   const ins = it.kind === 'literal'
@@ -91,21 +91,21 @@ export function explica2(it, { tt }) {
   }
   if (it.kind === 'literal') {
     const pasos = [
-      tt(P('La parte literal son las letras con sus exponentes, sin el número', 'The letters part is the letters with their powers, without the number')),
+      tt(P('La parte literal son las letras con sus exponentes, sin el número', 'The literal part is the letters with their powers, without the number')),
       tt(P('Quita el coeficiente y deja lo demás', 'Remove the coefficient and keep the rest')),
     ];
     return `${lista(pasos)}${final(tt, r.aTexto())}`;
   }
   const pasos = [
     tt(P('Dos monomios son semejantes si tienen exactamente la misma parte literal: las mismas letras con los mismos exponentes. El coeficiente puede ser distinto', 'Two monomials are like terms if they have exactly the same letters with the same powers. The coefficients can differ')),
-    `${tt(P('La parte literal de', 'The letters part of'))} ${cuenta(txt(m))}: ${cuenta(pol(literalDe(m)).aTexto())}`,
+    `${tt(P('La parte literal de', 'The literal part of'))} ${cuenta(txt(m))}: ${cuenta(pol(literalDe(m)).aTexto())}`,
   ];
   return `${lista(pasos)}${final(tt, txt(it.opciones[it.buena].m))}`;
 }
 
 export function explica3(it, { tt }) {
   const buena = respuesta3(it);
-  const pasos = [tt(P('Solo se suman los términos semejantes (misma parte literal): se suman los coeficientes y la parte literal no cambia', 'Only like terms (same letters part) can be added: add the coefficients and keep the letters'))];
+  const pasos = [tt(P('Solo se suman los términos semejantes (misma parte literal): se suman los coeficientes y la parte literal no cambia', 'Only like terms (same literal part) can be added: add the coefficients and keep the letters'))];
   if (!sePuedeReducir(it)) {
     pasos.push(tt(P('Aquí no hay dos términos semejantes, así que no se puede reducir más', 'There are no two like terms here, so it cannot be simplified')));
     return `${lista(pasos)}${final(tt, buena.aTexto())}`;
@@ -119,16 +119,24 @@ export function explica3(it, { tt }) {
   return `${lista(pasos)}${final(tt, buena.aTexto())}`;
 }
 
+/** Los exponentes de cada letra, con la cuenta de ese ítem: «x: 2 + 3 = 5; y: 1 + 1 = 2» o «y: 5 − 3 = 2» (tarea 78). */
+function exponentes(it, op) {
+  const letras = [...new Set([...Object.keys(it.a.exps), ...Object.keys(it.b.exps)])].sort();
+  return letras.map(l => {
+    const ea = it.a.exps[l] ?? 0, eb = it.b.exps[l] ?? 0;
+    return `${l}: ${ea} ${op} ${eb} = ${op === '+' ? ea + eb : ea - eb}`;
+  }).join('; ');
+}
 export function explica4(it, { tt }) {
   const r = respuesta4(it);
   const pasos = it.op === 'mul'
     ? [
       tt(P('Se multiplican los coeficientes (regla de los signos)', 'Multiply the coefficients (sign rule)')) + `: ${cuenta(`${mn(it.a.c)} · ${it.b.c < 0 ? `(${mn(it.b.c)})` : it.b.c} = ${mn(it.a.c * it.b.c)}`)}`,
-      tt(P('De cada letra, se suman los exponentes (x = x¹)', 'For each letter, add the powers (x = x¹)')),
+      tt(P('De cada letra, se suman los exponentes (x = x¹)', 'For each letter, add the powers (x = x¹)')) + `: ${cuenta(exponentes(it, '+'))}`,
     ]
     : [
       tt(P('Se dividen los coeficientes (regla de los signos)', 'Divide the coefficients (sign rule)')) + `: ${cuenta(`${mn(it.a.c)} : ${it.b.c < 0 ? `(${mn(it.b.c)})` : it.b.c} = ${mn(it.a.c / it.b.c)}`)}`,
-      tt(P('De cada letra, se restan los exponentes (si sale 0, la letra desaparece)', 'For each letter, subtract the powers (if it is 0, the letter disappears)')),
+      tt(P('De cada letra, se restan los exponentes (si sale 0, la letra desaparece)', 'For each letter, subtract the powers (if it is 0, the letter disappears)')) + `: ${cuenta(exponentes(it, '−'))}`,
     ];
   return `${lista(pasos)}${final(tt, r.aTexto())}`;
 }
@@ -164,16 +172,16 @@ export const TX = {
       `<p>Un <strong>monomio</strong> tiene un <strong>coeficiente</strong> (el número, con su signo) y una <strong>parte literal</strong> (las letras con sus exponentes). El <strong>grado</strong> es la suma de los exponentes.</p>
         <p><strong>−5x²y:  coeficiente −5 · parte literal x²y · grado 2 + 1 = 3.</strong></p>
         <p>Dos monomios son <strong>semejantes</strong> si tienen la misma parte literal: −5x²y y 2x²y lo son; x²y y xy² no.</p>`,
-      `<p>A <strong>monomial</strong> has a <strong>coefficient</strong> (the number, with its sign) and a <strong>letters part</strong> (the letters with their powers). The <strong>degree</strong> is the sum of the powers.</p>
-        <p><strong>−5x²y:  coefficient −5 · letters part x²y · degree 2 + 1 = 3.</strong></p>
-        <p>Two monomials are <strong>like terms</strong> if they have the same letters part: −5x²y and 2x²y are; x²y and xy² are not.</p>`,
+      `<p>A <strong>monomial</strong> has a <strong>coefficient</strong> (the number, with its sign) and a <strong>literal part</strong> (the letters with their powers). The <strong>degree</strong> is the sum of the powers.</p>
+        <p><strong>−5x²y:  coefficient −5 · literal part x²y · degree 2 + 1 = 3.</strong></p>
+        <p>Two monomials are <strong>like terms</strong> if they have the same literal part: −5x²y and 2x²y are; x²y and xy² are not.</p>`,
     ),
   },
   ej3: {
     introduccion: P(
       `<p>Solo se pueden sumar o restar los <strong>monomios semejantes</strong>: se suman los coeficientes y la parte literal se queda igual. Los que no son semejantes se dejan como están.</p>
         <p><strong>3x + 5x = 8x   ·   7x² − 2x² = 5x²   ·   3x + 5x² no se puede reducir.</strong></p>`,
-      `<p>Only <strong>like terms</strong> can be added or subtracted: add the coefficients and keep the letters part. Terms that are not alike stay as they are.</p>
+      `<p>Only <strong>like terms</strong> can be added or subtracted: add the coefficients and keep the literal part. Terms that are not alike stay as they are.</p>
         <p><strong>3x + 5x = 8x   ·   7x² − 2x² = 5x²   ·   3x + 5x² cannot be simplified.</strong></p>`,
     ),
   },
@@ -193,7 +201,7 @@ export const TX = {
     'pierde-el-signo': P('El signo forma parte del coeficiente.', 'The sign is part of the coefficient.'),
     'coeficiente-cero-si-no-se-ve': P('Si no se ve ningún número, el coeficiente es 1 (no 0): x = 1x.', 'If no number is shown, the coefficient is 1 (not 0): x = 1x.'),
     'coeficiente-es-el-grado': P('El coeficiente es el número que multiplica, no el exponente.', 'The coefficient is the number that multiplies, not the power.'),
-    'incluye-el-coeficiente': P('La parte literal son solo las letras con sus exponentes, sin el número.', 'The letters part is just the letters with their powers, without the number.'),
+    'incluye-el-coeficiente': P('La parte literal son solo las letras con sus exponentes, sin el número.', 'The literal part is just the letters with their powers, without the number.'),
     'pierde-un-exponente': P('Hay que escribir todas las letras con sus exponentes.', 'Write all the letters with their powers.'),
     'cuenta-las-letras': P('El grado no es el número de letras: se suman los exponentes.', 'The degree is not the number of letters: add up the powers.'),
     'grado-de-una-letra': P('El grado suma los exponentes de todas las letras, no solo los de la primera.', 'The degree adds the powers of all the letters, not just the first one.'),
@@ -201,7 +209,7 @@ export const TX = {
     'otra-letra': P('No son semejantes: las letras son otras.', 'Not like terms: the letters are different.'),
     'letra-de-mas-o-menos': P('No son semejantes: tiene una letra de más o de menos.', 'Not like terms: it has one letter more or less.'),
     'ignora-los-signos': P('Los coeficientes se suman con su signo: −2 + 5 = 3.', 'Coefficients are added with their signs: −2 + 5 = 3.'),
-    'no-ve-los-semejantes': P('Sí se puede: hay términos con la misma parte literal.', 'It can: there are terms with the same letters part.'),
+    'no-ve-los-semejantes': P('Sí se puede: hay términos con la misma parte literal.', 'It can: there are terms with the same literal part.'),
     'juntar-no-semejantes': P('Los términos que no son semejantes no se pueden juntar.', 'Terms that are not alike cannot be joined.'),
     'sumar-exponentes-al-sumar': P('Al sumar, los exponentes no cambian: 3x + 2x = 5x, no 5x².', 'When adding, the powers do not change: 3x + 2x = 5x, not 5x².'),
     'multiplicar-exponentes': P('Al multiplicar se suman los exponentes, no se multiplican.', 'When multiplying, the powers are added, not multiplied.'),

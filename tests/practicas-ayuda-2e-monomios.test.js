@@ -50,3 +50,24 @@ test('ej. 1: sin dos signos seguidos en la sustitución', () => {
     }
   }
 });
+
+// Tarea 78 (revisión del tema ALG): «literal part», como la infografía del tema (decía «letters part»), y el ej. 4 hace la cuenta de
+// los exponentes de cada letra de ese ítem («m: 3 + 3 = 6; n: 2 + 1 = 3»; antes solo decía la regla).
+test('ej. 2 y 4: textos revisados en la tarea 78', () => {
+  let rng = crearRng(4078);
+  for (let i = 0; i < 2000; i++) {
+    const it = L.generarEj4(rng);
+    for (const idioma of ['es', 'en']) {
+      const t = explica4(it, { idioma, tt: o => o[idioma], esc: x => x }).replace(/<[^>]+>/g, ' ');
+      for (const l of new Set([...Object.keys(it.a.exps), ...Object.keys(it.b.exps)])) {
+        const ea = it.a.exps[l] ?? 0, eb = it.b.exps[l] ?? 0;
+        assert.ok(t.includes(it.op === 'mul' ? `${l}: ${ea} + ${eb} = ${ea + eb}` : `${l}: ${ea} − ${eb} = ${ea - eb}`), t);
+      }
+    }
+  }
+  rng = crearRng(2078);
+  for (let i = 0; i < 2000; i++) {
+    const it = L.generarEj2(rng);
+    assert.ok(!/letters part/.test(explica2(it, { idioma: 'en', tt: o => o.en, esc: x => x })));
+  }
+});
