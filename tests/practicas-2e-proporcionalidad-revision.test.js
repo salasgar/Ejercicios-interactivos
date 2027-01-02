@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { crearRng } from '../practicas/_comun/rng.js';
 import * as L from '../practicas/2e-proporcionalidad/logica.js';
-import { explica1, explica2, explica3, textoProblema4 } from '../practicas/2e-proporcionalidad/textos.js';
+import { explica1, explica2, explica3, explica4, textoProblema4 } from '../practicas/2e-proporcionalidad/textos.js';
 
 const plano = h => h.replace(/<[^>]+>/g, ' ').replace(/[  ]/g, ' ').replace(/\s+/g, ' ').trim();
 const ctx = idioma => ({ idioma, tt: o => o[idioma], esc: x => x });
@@ -70,4 +70,13 @@ test('2e-proporcionalidad ej. 3: la tabla de magnitudes tiene tres columnas y la
       assert.match(h, idioma === 'es' ? /rel-magnitud">(directa|inversa)</ : /rel-magnitud">(direct|inverse)</);
     }
   }
+});
+
+test('2e-proporcionalidad ej. 4: el «No lo sé» no pone mayúscula tras dos puntos («Lee qué relaciona el problema. La incógnita…»)', () => {
+  const vistos = new Set();
+  for (const it of muchos(L.generarMetodo, 7793, 3000)) {
+    vistos.add(it.metodo);
+    for (const idioma of ['es', 'en']) assert.doesNotMatch(plano(explica4(it, ctx(idioma))), /: \p{Lu}/u);
+  }
+  assert.equal(vistos.size, L.METODOS.length);
 });

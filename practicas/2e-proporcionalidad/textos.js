@@ -342,7 +342,8 @@ export function enunciadoMetodo(it, idioma) {
 export function explica4(it, { tt }) {
   const nombre = tt(NOMBRE_METODO[it.metodo]);
   return `${lista([
-    `${tt(P('Lee qué relaciona el problema', 'Read what the problem relates'))}: ${tt(TX.metodo[it.metodo])}`,
+    // Punto y no dos puntos: lo que sigue es una frase con su mayúscula («…el problema. La incógnita…»).
+    `${tt(P('Lee qué relaciona el problema', 'Read what the problem relates'))}. ${tt(TX.metodo[it.metodo])}`,
   ])}${final(tt, nombre)}`;
 }
 
