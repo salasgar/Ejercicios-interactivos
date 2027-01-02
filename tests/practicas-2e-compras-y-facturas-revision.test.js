@@ -26,3 +26,14 @@ test('2e-compras-y-facturas ej. 2: en inglés, «A fruit and vegetable purchase�
   assert.ok(its.length > 100);
   for (const it of its) assert.match(plano(X.enunciado2(it, ctx('en'))), /A fruit and vegetable purchase/);
 });
+
+test('2e-compras-y-facturas ej. 3: la comprobación de la factura del móvil nombra el descuento que resta', () => {
+  let vistos = 0;
+  for (const it of muchos(L.generarEj3, 7786, 6000)) {
+    if (it.tipo !== 'movil' || it.pregunta !== 'linea') continue;
+    vistos++;
+    assert.match(plano(X.explica3(it, ctx('es'))), /Comprobación: tarifa \+ datos extra − descuento \+ IVA: \d+,\d\d \+ \d+,\d\d − \d+,\d\d \+/);
+    assert.match(plano(X.explica3(it, ctx('en'))), /Check: monthly plan \+ extra data − discount \+ VAT:/);
+  }
+  assert.ok(vistos > 200);
+});

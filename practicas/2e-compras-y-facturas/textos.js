@@ -180,6 +180,7 @@ export const TX = {
     ivaDe: { es: 'El IVA es un porcentaje de la base', en: 'The VAT is a percentage of the base' },
     sumamos: { es: 'Total = base + IVA', en: 'Total = base + VAT' },
     comprobamos: { es: 'Comprobación: cuota fija + consumo + IVA', en: 'Check: fixed fee + usage + VAT' },
+    comprobamosMovil: { es: 'Comprobación: tarifa + datos extra − descuento + IVA', en: 'Check: monthly plan + extra data − discount + VAT' },
   },
   ej4: {
     introduccion: {
@@ -365,7 +366,7 @@ export function explica3(it, { tt, idioma }) {
   const pIva = `${tt(x.ivaDe)} (${porc(p, idioma)}): ${cuenta(`${m(f.base)} · ${factorIva} = ${m(f.iva)}`)}.`;
   let pasos;
   if (it.pregunta === 'total') pasos = [`${tt(x.multiplicamos)}: ${cuenta(pMultiplica)}.`, pBase, pIva, `${tt(x.sumamos)}: ${cuenta(`${m(f.base)} + ${m(f.iva)} = ${m(f.total)}`)}.`];
-  else if (it.pregunta === 'linea') pasos = [`${tt(x.multiplicamos)}: ${cuenta(pMultiplica)}.`, `${tt(x.comprobamos)}: ${cuenta(`${sumaBase} + ${m(f.iva)} = ${m(f.total)}`)}.`];
+  else if (it.pregunta === 'linea') pasos = [`${tt(x.multiplicamos)}: ${cuenta(pMultiplica)}.`, `${tt(it.tipo === 'movil' ? x.comprobamosMovil : x.comprobamos)}: ${cuenta(`${sumaBase} + ${m(f.iva)} = ${m(f.total)}`)}.`];
   else pasos = [`${tt(x.multiplicamos)}: ${cuenta(pMultiplica)}.`, pBase, pIva];
   return `${ol(pasos)}${final(tt, cuenta(textoRespuesta(3, it, idioma)))}`;
 }
