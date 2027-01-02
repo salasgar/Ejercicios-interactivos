@@ -9,7 +9,7 @@ import {
 } from './logica.js';
 
 const cuenta = t => `<span class="cuenta">${t}</span>`;
-const NBSP = ' ';
+const NBSP = '\u00a0';
 
 // --- Escritura de cantidades ------------------------------------------------------------------
 
@@ -92,11 +92,11 @@ export const TX = {
         <p>Check that it makes sense: if €1 gives more than $1, an amount in dollars is bigger than the same amount in euros.</p>`,
     },
     aMoneda: {
-      es: (m, r, e) => `De viaje por ${PAIS[m].es}, el tipo de cambio es 1 € = ${r}${NBSP}${SIMBOLO[m]}. ¿Cuánto recibes en ${NOMBRE_MONEDA[m].es} por ${e} €?`,
+      es: (m, r, e) => `De viaje por ${PAIS[m].es}, el tipo de cambio es 1${NBSP}€ = ${r}${NBSP}${SIMBOLO[m]}. ¿Cuánto recibes en ${NOMBRE_MONEDA[m].es} por ${e}${NBSP}€?`,
       en: (m, r, e) => `Travelling in ${PAIS[m].en}, the exchange rate is €1 = ${SIMBOLO[m]}${m === 'chf' ? NBSP : ''}${r}. How much do you get in ${NOMBRE_MONEDA[m].en} for €${e}?`,
     },
     aEuros: {
-      es: (m, r, a) => `Con el tipo de cambio 1 € = ${r}${NBSP}${SIMBOLO[m]}, un turista que está en ${PAIS[m].es} paga ${a} por una compra. ¿Cuántos euros son?`,
+      es: (m, r, a) => `Con el tipo de cambio 1${NBSP}€ = ${r}${NBSP}${SIMBOLO[m]}, un turista que está en ${PAIS[m].es} paga ${a} por una compra. ¿Cuántos euros son?`,
       en: (m, r, a) => `With the exchange rate €1 = ${SIMBOLO[m]}${m === 'chf' ? NBSP : ''}${r}, a tourist in ${PAIS[m].en} pays ${a} for a purchase. How many euros is that?`,
     },
     tipo: { es: 'El tipo de cambio', en: 'The exchange rate' },
@@ -161,9 +161,9 @@ export const TX = {
     iva: { es: 'IVA', en: 'VAT' },
     total: { es: 'Total', en: 'Total' },
     detalle: {
-      luz: { es: (q, pc) => `${q} kWh · ${pc} €/kWh`, en: (q, pc) => `${q} kWh · €${pc}/kWh` },
-      agua: { es: (q, pc) => `${q} m³ · ${pc} €/m³`, en: (q, pc) => `${q} m³ · €${pc}/m³` },
-      movil: { es: (q, pc) => `${q} GB · ${pc} €/GB`, en: (q, pc) => `${q} GB · €${pc}/GB` },
+      luz: { es: (q, pc) => `${q}${NBSP}kWh · ${pc}${NBSP}€/kWh`, en: (q, pc) => `${q}${NBSP}kWh · €${pc}/kWh` },
+      agua: { es: (q, pc) => `${q}${NBSP}m³ · ${pc}${NBSP}€/m³`, en: (q, pc) => `${q}${NBSP}m³ · €${pc}/m³` },
+      movil: { es: (q, pc) => `${q}${NBSP}GB · ${pc}${NBSP}€/GB`, en: (q, pc) => `${q}${NBSP}GB · €${pc}/GB` },
     },
     pregunta: {
       total: { es: '¿Cuánto hay que pagar en total?', en: 'How much is the total to pay?' },
@@ -308,8 +308,8 @@ export const enunciado4 = (it, { tt, idioma }) => {
 // --- Explicaciones ------------------------------------------------------------------------
 
 /** «49,92 €» / «€49.92»: el euro, detrás en español y delante en inglés, como en los enunciados. */
-const eur = (t, idioma) => (idioma === 'en' ? `€${t}` : `${t} €`);
-const unEuro = idioma => (idioma === 'en' ? '€1' : '1 €');
+const eur = (t, idioma) => (idioma === 'en' ? `€${t}` : `${t}${NBSP}€`);
+const unEuro = idioma => (idioma === 'en' ? '€1' : `1${NBSP}€`);
 
 const ol = pasos => `<ol class="pasos-ayuda">${pasos.map(p => `<li>${p}</li>`).join('')}</ol>`;
 const final = (tt, texto) => `<p>${tt(TX.comunes.respuesta)} ${texto}.</p>`;

@@ -43,3 +43,14 @@ test('2e-compras-y-facturas ej. 4: las tres ofertas son de tipo o tamaño distin
     assert.equal(new Set(it.ofertas.map(o => `${o.tipo}:${o.n}`)).size, 3, L.clave4(it));
   }
 });
+
+test('2e-compras-y-facturas, espacio duro de verdad entre la cantidad y «€», «%» o la moneda («12,50 €» no se parte al final de la línea; «const NBSP» era un espacio normal)', () => {
+  const gens = [[L.generarEj1, X.enunciado1, X.explica1], [L.generarEj2, X.enunciado2, X.explica2], [L.generarEj3, X.enunciado3, X.explica3], [L.generarEj4, X.enunciado4, X.explica4]];
+  for (const [k, [gen, en, ex]] of gens.entries()) {
+    for (const it of muchos(gen, 7796 + k, 1500)) {
+      const html = en(it, ctx('es')) + ex(it, ctx('es'));
+      assert.doesNotMatch(html, /\d (?:€|%|\$|£)/, html);
+      assert.match(html, /\d (?:€|%)/);
+    }
+  }
+});
