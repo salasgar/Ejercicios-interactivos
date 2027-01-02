@@ -10,7 +10,12 @@ import {
 const P = (es, en) => ({ es, en });
 const cuenta = t => `<span class="cuenta">${t}</span>`;
 const lista = pasos => `<ol class="pasos-ayuda">${pasos.map(p => `<li>${p}</li>`).join('')}</ol>`;
-const n = v => (v < 0 ? `${MENOS}${-v}` : `${v}`);
+// Con el signo menos de verdad y, desde cinco cifras, el espacio de los miles («12 288»), como en el papel (tarea 78).
+const n = v => (v < 0 ? `${MENOS}${-v}` : `${v}`).replace(/\d{5,}/, m => m.replace(/\B(?=(\d{3})+$)/g, '\u00a0'));
+/** Un número que se resta: entre paréntesis si es negativo («6 − (−3)», no «6 − −3»). */
+const nr = v => (v < 0 ? `(${n(v)})` : n(v));
+/** d·n sin el 1: «n», «−n», «3n». */
+const dn = d => (d === 1 ? 'n' : d === -1 ? `${MENOS}n` : `${n(d)}n`);
 const dec = (v, idioma) => String(v).replace('.', idioma === 'en' ? '.' : ',');
 const poli = (a, b) => desdeCoeficientes([a, b], 'n').aTexto();
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -33,7 +38,7 @@ export function enunciado1(it, idioma) {
     dibujo = `<div class="figura-patron">${patron({ a: it.a, b: it.b, figuras: [1, 2, 3, 4], resaltar: false, idioma }).svg}</div>`;
   } else {
     const t = terminosVistos(it).map(n);
-    dibujo = `<p class="sucesion">${t.join(' , ')} , …</p>`;
+    dibujo = `<p class="sucesion">${t.join(', ')}, …</p>`;
   }
   return `<p class="problema">${pregunta[idioma]}</p>${dibujo}<p class="instruccion">${instruccion[idioma]}</p>`;
 }
@@ -43,14 +48,14 @@ export function explica1(it, { tt }) {
   const d = it.a;
   const c = t1 - d;
   const pasos = [
-    tt(P('Mira cuánto crece cada vez (la diferencia)', 'See how much it grows each time (the difference)')) + `: ${cuenta(`${n(t2)} ${MENOS} ${n(t1)} = ${n(d)}`)}`,
-    tt(P('El término general empieza por la diferencia por n', 'The nth term starts with the difference times n')) + `: ${cuenta(`${n(d)}n`)}`,
+    tt(P('Mira cuánto crece cada vez (la diferencia)', 'See how much it grows each time (the difference)')) + `: ${cuenta(`${n(t2)} ${MENOS} ${nr(t1)} = ${n(d)}`)}`,
+    tt(P('El término general empieza por la diferencia por n', 'The nth term starts with the difference times n')) + `: ${cuenta(dn(d))}`,
     tt(P('Ajusta con un número para que n = 1 dé el primer término', 'Adjust with a number so that n = 1 gives the first term'))
-      + `: ${cuenta(`${n(t1)} ${MENOS} ${n(d)} = ${n(c)}`)}`,
+      + `: ${cuenta(`${n(t1)} ${MENOS} ${nr(d)} = ${n(c)}`)}`,
     tt(P('Término general', 'The nth term')) + `: ${cuenta(`aₙ = ${poli(it.a, it.b)}`)}`,
   ];
   if (it.modo === 'general') return `${lista(pasos)}<p>${tt(P('Solución:', 'Answer:'))} ${cuenta(`aₙ = ${poli(it.a, it.b)}`)}.</p>`;
-  pasos.push(tt(P(`Sustituye n = ${it.K}`, `Substitute n = ${it.K}`)) + `: ${cuenta(`${n(d)} · ${it.K} ${it.b < 0 ? MENOS : '+'} ${Math.abs(c)} = ${n(valorEnK(it))}`)}`);
+  pasos.push(tt(P(`Sustituye n = ${it.K}`, `Substitute n = ${it.K}`)) + `: ${cuenta(`${d === 1 ? it.K : d === -1 ? `${MENOS}${it.K}` : `${n(d)} · ${it.K}`}${c === 0 ? '' : ` ${c < 0 ? MENOS : '+'} ${Math.abs(c)}`} = ${n(valorEnK(it))}`)}`);
   return `${lista(pasos)}<p>${tt(P('Solución:', 'Answer:'))} ${cuenta(n(valorEnK(it)))}.</p>`;
 }
 
@@ -175,8 +180,9 @@ export function explica2(it, { tt }) {
     for (let i = 1; i <= prog.veces; i++) { const t = traza(prog.cuerpo, v); v = t.v; pasos.push(`${tt(P(`Vuelta ${i} de ${prog.veces}`, `Round ${i} of ${prog.veces}`))}: ${t.texto}`); }
   } else {
     const r = ramaDe(prog, x0);
-    const cmp = r === 'si' ? `${n(x0)} > ${prog.k}` : `${n(x0)} ≤ ${prog.k}`;
-    pasos.push(tt(P('Mira la condición', 'Check the condition')) + `: ${cuenta(cmp)} → ${tt(r === 'si' ? P('sí', 'yes') : P('no', 'no'))}`);
+    // La condición tal como está escrita, como pregunta: «¿5 > 7? → no» (decía «5 ≤ 7 → no», que parece falso: tarea 78).
+    const cmp = `${n(x0)} > ${n(prog.k)}`;
+    pasos.push(tt(P('Mira la condición', 'Check the condition')) + `: ${cuenta(tt(P(`¿${cmp}?`, `${cmp}?`)))} → ${tt(r === 'si' ? P('sí', 'yes') : P('no', 'no'))}`);
     pasos.push(`${tt(P('Hace el paso de ese camino', 'Do the step on that branch'))}: ${traza(prog[r], x0).texto}`);
   }
   return `${lista(pasos)}<p>${tt(P('Resultado:', 'Result:'))} ${cuenta(n(resultado2(it)))}.</p>`;
@@ -192,8 +198,8 @@ export function textoCambio(m, it, idioma) {
 }
 
 export const enunciado3 = (it, idioma) => `<p class="problema">${P(
-  `Este algoritmo, con x = ${it.x0}, da ${it.R}. Queremos que dé ${it.T}. ¿Qué cambio lo consigue?`,
-  `This algorithm, starting with x = ${it.x0}, gives ${it.R}. We want it to give ${it.T}. Which change does it?`,
+  `Este algoritmo, con x = ${n(it.x0)}, da ${n(it.R)}. Queremos que dé ${n(it.T)}. ¿Qué cambio lo consigue?`,
+  `This algorithm, starting with x = ${n(it.x0)}, gives ${n(it.R)}. We want it to give ${n(it.T)}. Which change does it?`,
 )[idioma]}</p>${programaEnPasos(it.prog, it.x0, idioma)}<p class="instruccion">${P('Elige el único cambio que da el resultado pedido.', 'Choose the one change that gives the wanted result.')[idioma]}</p>`;
 
 export function explica3(it, { tt, idioma }) {

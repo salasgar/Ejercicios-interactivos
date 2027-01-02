@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { crearRng } from '../practicas/_comun/rng.js';
 import * as L from '../practicas/2e-algoritmos-y-patrones/logica.js';
 import { explica1, explica2, explica3, explica4, textoCambio, TX } from '../practicas/2e-algoritmos-y-patrones/textos.js';
+import * as X from '../practicas/2e-algoritmos-y-patrones/textos.js';
 
 const ctx = idioma => ({ idioma, tt: o => o[idioma], esc: x => x });
 const generarN = (fn, semilla, n) => { const rng = crearRng(semilla); return Array.from({ length: n }, () => fn(rng)); };
@@ -49,4 +50,34 @@ for (const idioma of ['es', 'en']) {
 
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
+});
+
+// Tarea 78 (revisión del tema ALG): en el «No lo sé» del ej. 1, «n» y no «1n», sin «+ 0» y con paréntesis al restar un negativo
+// («6 − (−3)», no «6 − −3»); la sucesión con «, » (era « , »); en el ej. 2, la condición como pregunta («¿5 > 7? → no»; decía
+// «5 ≤ 7 → no»); en el ej. 3, el signo menos de verdad en el enunciado («da −34», no «-34») y los miles con espacio.
+test('textos revisados en la tarea 78', () => {
+  const plano = h => h.replace(/<[^>]+>/g, ' ');
+  for (const idioma of ['es', 'en']) {
+    const c = { idioma, tt: o => o[idioma], esc: x => x };
+    let rng = crearRng(7801);
+    for (let i = 0; i < 3000; i++) {
+      const it = L.generar1(rng);
+      const t = plano(X.explica1(it, c));
+      assert.ok(!/(^|[^\d])1n\b|\+ 0(?![\d,])|− −|\+ −/.test(t), t);
+      assert.ok(!/(^|[^\d])1 · /.test(t), t);
+      assert.ok(!/ , /.test(plano(X.enunciado1(it, idioma))), X.enunciado1(it, idioma));
+    }
+    rng = crearRng(7802);
+    for (let i = 0; i < 3000; i++) {
+      const it = L.generar2(rng);
+      const t = plano(X.explica2(it, c));
+      assert.ok(!/≤/.test(t), t);
+    }
+    rng = crearRng(7803);
+    for (let i = 0; i < 3000; i++) {
+      const it = L.generar3(rng);
+      const t = plano(X.enunciado3(it, idioma)) + plano(X.explica3(it, c));
+      assert.ok(!/(^|[\s(=])-\d/.test(t) && !/\d{5}/.test(t), t);
+    }
+  }
 });
