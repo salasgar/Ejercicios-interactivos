@@ -35,7 +35,7 @@ export const enunciado2 = (it, idioma) => pregunta(it.modo === 'forma'
   : (idioma === 'en' ? 'Four sets of three strips are given by their lengths. With which one can you NOT build a triangle?' : 'Se dan cuatro tríos de tiras por sus longitudes. ¿Con cuál NO se puede construir un triángulo?'));
 
 export const enunciado3 = (it, idioma) => pregunta(it.modo === 'datos'
-  ? (idioma === 'en' ? 'Which of these data fixes one single triangle? (All the triangles that fit the data are equal.)' : '¿Cuál de estos datos fija un único triángulo? (Todos los triángulos que los cumplen son iguales.)')
+  ? (idioma === 'en' ? 'Which set of data fixes one single triangle? (All the triangles that fit the data are equal.)' : '¿Cuál de estos datos fija un único triángulo? (Todos los triángulos que los cumplen son iguales.)')
   : (idioma === 'en' ? 'Each option gives two triangles by their sides. In which option are the two triangles equal (congruent)?' : 'Cada opción da dos triángulos por sus lados. ¿En cuál de ellas los dos triángulos son iguales (congruentes)?'));
 
 const sep = idioma => (idioma === 'es' ? '; ' : ', ');

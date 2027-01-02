@@ -36,3 +36,19 @@ for (const idioma of ['es', 'en']) {
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+// Tarea 81 (revisión del tema GEO): «Which set of data fixes…» (decía «Which of these data fixes…»: cada opción es un grupo de datos).
+test('ej. 3: el enunciado inglés pregunta por un grupo de datos', async () => {
+  const { enunciado3 } = await import('../practicas/2e-angulos-y-triangulos/textos.js');
+  const L = await import('../practicas/2e-angulos-y-triangulos/logica.js');
+  const { crearRng } = await import('../practicas/_comun/rng.js');
+  const rng = crearRng(8112);
+  let datos = 0;
+  for (let i = 0; i < 300; i++) {
+    const it = L.generar3(rng);
+    const t = enunciado3(it, 'en');
+    assert.ok(!/Which of these data/.test(t), t);
+    if (it.modo === 'datos') { datos++; assert.ok(/Which set of data fixes/.test(t), t); }
+  }
+  assert.ok(datos > 50);
+});
