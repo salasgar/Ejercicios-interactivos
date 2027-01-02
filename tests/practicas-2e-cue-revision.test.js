@@ -156,3 +156,16 @@ test('2e-capacidad: «inflatable pool» (una «paddling pool» no tiene 1 m de h
     assert.match(plano(T.enunciado3(it, 'es')), /«/);
   }
 });
+
+test('2e-areas-cuerpos ej. 1: el «No lo sé» enseña el desarrollo del prisma (la destreza es «a partir de su desarrollo»)', async () => {
+  const L = await import('../practicas/2e-areas-cuerpos/logica.js');
+  const T = await import('../practicas/2e-areas-cuerpos/textos.js');
+  const familias = new Set();
+  for (const it of generarN(L.generar1, 8217, 500)) {
+    const h = T.explica(it, textos('es'));
+    assert.match(h, /<svg[^>]*aria-label="El desarrollo plano/, JSON.stringify(it.spec));
+    familias.add(it.spec.tipo + (it.spec.n ?? ''));
+  }
+  assert.equal(familias.size, 5);
+  for (const it of generarN(L.generar2, 8218, 50)) assert.doesNotMatch(T.explica(it, textos('es')), /desarrollo plano/);
+});

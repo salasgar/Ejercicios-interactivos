@@ -68,9 +68,13 @@ function pasosPrevios(it, idioma) {
   return [];
 }
 
+/** Ej. 1 (2E-CUE-08, «a partir de su desarrollo»): el desarrollo del prisma, con el lado y la altura. */
+const desarrolloHtml = (it, idioma) => (it.ej === 1
+  ? `<div class="figura-cuerpo">${C.desarrollo(C.desarrolloDe(cuerpoDe(it.spec)), { idioma, rotulos: { lado: true, altura: true, largo: true } }).svg}</div>` : '');
+
 export function explica(it, { tt, idioma }) {
   const r = solucion(it);
-  return `${lista([...pasosPrevios(it, idioma), ...r.pasos.map(p => p[idioma])])}${tsol(tt, r.texto(idioma))}`;
+  return `${desarrolloHtml(it, idioma)}${lista([...pasosPrevios(it, idioma), ...r.pasos.map(p => p[idioma])])}${tsol(tt, r.texto(idioma))}`;
 }
 export const explica1 = explica, explica2 = explica, explica3 = explica, explica4 = explica, explica5 = explica;
 
