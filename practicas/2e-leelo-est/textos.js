@@ -148,5 +148,6 @@ export const TX = {
 
 export function feedback(suya, explicacion, { tt }, error = null) {
   const pista = error && pistaDe(error) ? `<p>${tt(pistaDe(error))}</p>` : '';
-  return `<p>${tt(TX.comunes.tu_eleccion)} ${cuenta(suya)}.</p>${pista}${explicacion}`;
+  // Sin punto detrás si lo elegido ya es una frase con su punto («Has elegido Halla el primer cuartil…, 7.», no «7..»; tarea 83).
+  return `<p>${tt(TX.comunes.tu_eleccion)} ${cuenta(suya)}${/[.?!]$/.test(String(suya).trim()) ? '' : '.'}</p>${pista}${explicacion}`;
 }

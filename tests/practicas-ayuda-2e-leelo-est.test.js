@@ -61,3 +61,19 @@ test('sin huecos, sin «undefined» ni puntos dobles en las explicaciones', () =
     }
   }
 });
+
+// Revisión de la tarea 83 (P2E): en el ej. 3 (consignas, que son frases con su punto) salía «Has elegido Halla el primer
+// cuartil de los datos 8, 7, 10, 3, 2, 6, 7..», con un punto de más.
+test('ej. 3: «Has elegido …» sin dos puntos seguidos cuando la opción ya es una frase', async () => {
+  const { feedback, textoOpcion } = await import('../practicas/2e-leelo-est/textos.js');
+  let frases = 0;
+  for (const it of generarN(L.generar3, 8323, 400)) {
+    const idioma = it.idioma ?? 'es';
+    for (const o of it.opciones) {
+      const suya = textoOpcion(it, o, idioma), fb = feedback(suya, '', ctx(idioma));
+      if (/\.$/.test(suya)) frases++;
+      assert.doesNotMatch(fb, /[.?!](<\/span>)?\.<\/p>/, fb);
+    }
+  }
+  assert.ok(frases > 0, 'sin opciones que sean frases');
+});
