@@ -54,3 +54,13 @@ test('2e-compras-y-facturas, espacio duro de verdad entre la cantidad y «€»,
     }
   }
 });
+
+test('2e-compras-y-facturas ej. 3: el «?» de la factura va en el centro de su casilla, no encima del borde', () => {
+  for (const it of muchos(L.generarEj3, 7800, 500)) {
+    const { svg } = X.figuraFactura(it, 'es');
+    const caja = svg.match(/<rect x="([\d.]+)" y="[\d.-]+" width="([\d.]+)"[^>]*stroke-dasharray/);
+    const q = svg.match(/<text x="([\d.]+)"[^>]*text-anchor="middle"[^>]*>\?<\/text>/);
+    assert.ok(caja && q, svg);
+    assert.equal(Number(q[1]), Number(caja[1]) + Number(caja[2]) / 2);
+  }
+});

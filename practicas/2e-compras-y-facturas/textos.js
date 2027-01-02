@@ -282,7 +282,10 @@ export function figuraFactura(it, idioma, esc = x => x) {
     const base = y + 14;
     if (fila.importe === null) cuerpo += `<rect x="${W - 104}" y="${y - 4}" width="92" height="24" rx="4" fill="#fef9c3" stroke="#a16207" stroke-dasharray="4 3"/>`;
     cuerpo += `<text x="12" y="${base}" font-size="13" ${total ? 'font-weight="700"' : ''} fill="#0f172a">${esc(fila.etiqueta)}</text>`;
-    cuerpo += `<text x="${W - 12}" y="${base}" font-size="13" text-anchor="end" ${total ? 'font-weight="700"' : ''} fill="#0f172a">${fila.importe === null ? '?' : esc(fila.importe)}</text>`;
+    // El «?» va en el centro de su casilla (con «end» en W − 12 quedaba encima del borde derecho).
+    cuerpo += fila.importe === null
+      ? `<text x="${W - 58}" y="${base}" font-size="13" text-anchor="middle" ${total ? 'font-weight="700"' : ''} fill="#0f172a">?</text>`
+      : `<text x="${W - 12}" y="${base}" font-size="13" text-anchor="end" ${total ? 'font-weight="700"' : ''} fill="#0f172a">${esc(fila.importe)}</text>`;
     if (fila.detalle) cuerpo += `<text x="12" y="${base + 16}" font-size="12" fill="#475569">${esc(fila.detalle)}</text>`;
     y += alto;
   }
