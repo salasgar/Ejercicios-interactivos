@@ -273,3 +273,20 @@ test('casos reservados: existen desde el principio y no salen', () => {
   assert.equal(typeof L.huellaDe(2, it), 'string');
   assert.equal(L.esReservado(2, it), false);
 });
+
+// Tarea 80 (revisión del tema FUN): en «Completa», «In y = x − 10, the number 1 is the ___» no vale (el 1 no se ve en la
+// expresión); el número del que se habla está escrito en la recta.
+test('tarea 80: en «Completa», el número de la pendiente o de la ordenada se ve en la expresión', () => {
+  const rng = crearRng(8044);
+  let vistos = 0;
+  for (let i = 0; i < 6000; i++) {
+    const it = L.generar4(rng, { idioma: 'es' });
+    const m = /In (y = [^,]*), the number (\S+) is/.exec(it.textoFrase);
+    if (!m) continue;
+    vistos++;
+    const recta = m[1].replace(/\s/g, ''), numero = m[2];
+    assert.ok(recta.includes(numero.replace(/^−/, '')), it.textoFrase);
+    assert.notEqual(Math.abs(it.d.r[0]), 1, it.textoFrase);
+  }
+  assert.ok(vistos > 100);
+});

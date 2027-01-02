@@ -333,6 +333,10 @@ function generar4Bruto(rng, sesion) {
   const d = datosConsigna(rng);
   if (!d) return null;
   const f = rng.elegir(FRASES);
+  // Tarea 80: «In y = x − 10, the number 1 is the ___» no vale: el número tiene que verse en la expresión (m ≠ ±1, n ≠ 0), y
+  // con m = n («y = 3x + 3, the number 3») no se sabe de cuál se habla.
+  const [m, n] = d.r;
+  if ((f.id === 'numero_pendiente' || f.id === 'numero_ordenada') && (Math.abs(m) === 1 || n === 0 || m === n)) return null;
   const opciones = rng.barajar([
     { texto: f.ok, correcta: true, error: null },
     ...f.no.map(p => ({ texto: p, correcta: false, error: 'palabra-que-no-encaja' })),
