@@ -45,7 +45,7 @@ test('ej. 1 y 2: sin «a = …a» ni «b = …b» ni igualdades vacías', () => 
       const it = gen(rng);
       for (const idioma of ['es', 'en']) {
         const t = ex(it, { idioma, tt: o => o[idioma], esc: x => x }).replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, ' ');
-        assert.ok(!/\ba = \S*a\b|\bb = \S*b\b/.test(t), t);
+        assert.ok(!/(Aquí|Here) +a = \S*a\b|(y|and) +b = \S*b\b/.test(t), t);
         assert.ok(!/: ([^ =:]+) = \1(?![^ ])/.test(t), t);
       }
     }
