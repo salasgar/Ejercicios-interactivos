@@ -79,3 +79,27 @@ test('2e-repartos-y-escalas ej. 4: con horas y minutos, el «No lo sé» dice de
   }
   assert.ok(vistos > 200, String(vistos));
 });
+
+test('2e-repartos-y-escalas ej. 3: espacio duro entre el número y su unidad y en «1 : 250» (a 375 px se partía «33 / cm»), y «1 cm del mapa / del plano / de la maqueta» (no «del dibujo» en una maqueta)', () => {
+  const LUGAR = { mapa: ['del mapa', 'on the map'], piso: ['del plano', 'on the plan'], coche: ['de la maqueta', 'on the model'], torre: ['de la maqueta', 'on the model'] };
+  const vistos = new Set();
+  for (const it of muchos(L.generarEj3, 7794, 4000)) {
+    for (const [i, idioma] of ['es', 'en'].entries()) {
+      const html = X.enunciado3(it, ctx(idioma)) + X.explica3(it, ctx(idioma));
+      assert.doesNotMatch(html, /\d (?:cm|m|km)\b|\d : \d/, html);
+      const t = plano(html);
+      assert.doesNotMatch(t, /dibujo|drawing/);
+      if (it.sentido === 'real') { assert.match(t, new RegExp(`1 cm ${LUGAR[it.ctx][i]} (son|is) `), t); vistos.add(it.ctx); }
+    }
+  }
+  assert.equal(vistos.size, 4);
+});
+
+test('2e-repartos-y-escalas ej. 4: espacio duro en «10 km/h», «2 h 30 min» y «180 min»', () => {
+  for (const it of muchos(L.generarEj4, 7795, 4000)) {
+    for (const idioma of ['es', 'en']) {
+      const html = X.enunciado4(it, ctx(idioma)) + X.explica4(it, ctx(idioma));
+      assert.doesNotMatch(html, /\d (?:km|h|min)\b/, html);
+    }
+  }
+});

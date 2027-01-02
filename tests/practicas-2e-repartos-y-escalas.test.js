@@ -221,11 +221,11 @@ test('textos: enunciados, explicaciones y feedback, en los dos idiomas, sin rest
       }
       // el enunciado no da la respuesta como número suelto escrito por el generador: el del ej. 4 no lleva la incógnita
       const r4 = L.respuestaEj4(i4).valor();
-      if (i4.tipo === 'velocidad') assert.ok(!new RegExp(`(^|[^\\d.,])${r4} km/h`).test(enunciado4(i4, c)));
+      if (i4.tipo === 'velocidad') assert.ok(!new RegExp(`(^|[^\\d.,])${r4}[ \u00a0]km/h`).test(enunciado4(i4, c)));
     }
   }
   for (const i of [0, 1, 2, 3]) assert.ok(TX.ejercicios[i].nombre.es && TX.ejercicios[i].nombre.en && TX[`ej${i + 1}`].introduccion.en);
-  assert.ok(enunciado3({ ctx: 'mapa', n: 250000, cm: 8, sentido: 'real' }, ctx('es')).includes('250 000'));
+  assert.ok(enunciado3({ ctx: 'mapa', n: 250000, cm: 8, sentido: 'real' }, ctx('es')).includes('250\u00a0000'));
   assert.ok(enunciado3({ ctx: 'mapa', n: 250000, cm: 8, sentido: 'real' }, ctx('en')).includes('250,000'));
-  assert.ok(enunciado4({ veh: 'coche', tipo: 'distancia', v: 80, T: 135 }, ctx('es')).includes('2 h 15 min'));
+  assert.ok(enunciado4({ veh: 'coche', tipo: 'distancia', v: 80, T: 135 }, ctx('es')).includes('2\u00a0h 15\u00a0min'));
 });

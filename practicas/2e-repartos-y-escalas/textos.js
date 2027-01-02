@@ -9,7 +9,7 @@ import {
 } from './logica.js';
 
 const cuenta = t => `<span class="cuenta">${t}</span>`;
-const NBSP = ' ';
+const NBSP = '\u00a0';
 const mcd2 = (a, b) => (b === 0 ? a : mcd2(b, a % b));
 
 // --- Escritura de números -----------------------------------------------------------------
@@ -148,7 +148,12 @@ export const TX = {
     },
     cmReales: { es: 'En la realidad son', en: 'In real life that is' },
     cmPlano: { es: 'Pasamos a centímetros', en: 'We change to centimetres' },
-    escala: { es: '1 cm del dibujo son', en: '1 cm on the drawing is' },
+    escala: {
+      mapa: { es: '1 cm del mapa son', en: '1 cm on the map is' },
+      piso: { es: '1 cm del plano son', en: '1 cm on the plan is' },
+      coche: { es: '1 cm de la maqueta son', en: '1 cm on the model is' },
+      torre: { es: '1 cm de la maqueta son', en: '1 cm on the model is' },
+    },
     cambio: { es: 'Cambiamos de unidad', en: 'We change the unit' },
     dividimos: { es: 'Dividimos entre la escala', en: 'We divide by the scale' },
   },
@@ -210,18 +215,21 @@ export const enunciado1 = (it, { tt, idioma }) => {
 export const enunciado2 = (it, { tt }) =>
   `<p class="instruccion">${tt(TX.ej2[it.ctx])(it.nombres[0], it.nombres[1], it.a, it.b, totalEj2(it))}</p>`;
 
+/** Espacio duro entre el número y su unidad y en «1 : 250»: a 375 px se partía «33 / cm» y «1 / m» (ej. 3; y «km/h», «h», «min» del ej. 4). */
+const duro = t => t.replace(/(\d) (?=(?:cm|m|km|h|min)\b)/g, `$1${NBSP}`).replace(/(\d) : (?=\d)/g, `$1${NBSP}:${NBSP}`);
+
 export const enunciado3 = (it, { tt, idioma }) => {
   const n = miles(it.n, idioma);
   const texto = tt(TX.ej3[it.ctx][it.sentido]);
-  return `<p class="instruccion">${it.sentido === 'real' ? texto(n, it.cm) : texto(n, num(realEj3(it), idioma))}</p>`;
+  return `<p class="instruccion">${duro(it.sentido === 'real' ? texto(n, it.cm) : texto(n, num(realEj3(it), idioma)))}</p>`;
 };
 
 export const enunciado4 = (it, { tt }) => {
   const s = tt(TX.ej4.sujeto[it.veh]);
   const d = distanciaEj4(it);
-  if (it.tipo === 'distancia') return `<p class="instruccion">${tt(TX.ej4.distancia)(s, it.v, tiempoTexto(it.T))}</p>`;
-  if (it.tipo === 'tiempo') return `<p class="instruccion">${tt(TX.ej4.tiempo)(s, it.v, d)}</p>`;
-  return `<p class="instruccion">${tt(TX.ej4.velocidad)(s, d, tiempoTexto(it.T))}</p>`;
+  if (it.tipo === 'distancia') return `<p class="instruccion">${duro(tt(TX.ej4.distancia)(s, it.v, tiempoTexto(it.T)))}</p>`;
+  if (it.tipo === 'tiempo') return `<p class="instruccion">${duro(tt(TX.ej4.tiempo)(s, it.v, d))}</p>`;
+  return `<p class="instruccion">${duro(tt(TX.ej4.velocidad)(s, d, tiempoTexto(it.T)))}</p>`;
 };
 
 // --- Explicaciones ------------------------------------------------------------------------
@@ -266,15 +274,15 @@ export function explica3(it, { tt, idioma }) {
   const f = miles(c.f, idioma);
   const pasos = [];
   if (it.sentido === 'real') {
-    pasos.push(`${tt(x.escala)} ${cuenta(`${n} cm`)}.`);
+    pasos.push(`${tt(x.escala[it.ctx])} ${cuenta(`${n} cm`)}.`);
     pasos.push(`${tt(x.cmReales)}: ${cuenta(`${it.cm} · ${n} = ${miles(it.cm * it.n, idioma)} cm`)}.`);
     pasos.push(`${tt(x.cambio)} (${f} cm = 1 ${c.unidad}): ${cuenta(`${miles(it.cm * it.n, idioma)} : ${f} = ${num(real, idioma)} ${c.unidad}`)}.`);
-    return `${ol(pasos)}${final(tt, cuenta(`${num(real, idioma)} ${c.unidad}`))}`;
+    return duro(`${ol(pasos)}${final(tt, cuenta(`${num(real, idioma)} ${c.unidad}`))}`);
   }
   const enCm = racional(real.m * c.f, 10 ** real.k);
   pasos.push(`${tt(x.cmPlano)} (1 ${c.unidad} = ${f} cm): ${cuenta(`${num(real, idioma)} · ${f} = ${num(enCm, idioma)} cm`)}.`);
   pasos.push(`${tt(x.dividimos)}: ${cuenta(`${num(enCm, idioma)} : ${n} = ${it.cm} cm`)}.`);
-  return `${ol(pasos)}${final(tt, cuenta(`${it.cm} cm`))}`;
+  return duro(`${ol(pasos)}${final(tt, cuenta(`${it.cm} cm`))}`);
 }
 
 /** d : v horas, simplificado: «3», «2,5» o «7/4». */
@@ -312,7 +320,7 @@ export function explica4(it, { tt, idioma }) {
       `${tt(x.aMinutos)}: ${cuenta(`${d} · 60 : ${it.v} = ${it.T}`)} min.`,
     ];
   }
-  return `${ol(pasos)}${final(tt, cuenta(`${num(resp, idioma)} ${u}`))}`;
+  return duro(`${ol(pasos)}${final(tt, cuenta(`${num(resp, idioma)} ${u}`))}`);
 }
 
 // --- Feedback de un fallo --------------------------------------------------------------------
