@@ -21,3 +21,45 @@ test('2e-capacidad ej. 4: «del depósito», «del aire», «del interior»: nun
   }
   assert.ok(vistos.size >= 3, `solo ${[...vistos]}`);
 });
+
+// --- 2e-desarrollos-y-vistas ------------------------------------------------------------------------------------------------
+
+test('2e-desarrollos-y-vistas ej. 1: «alrededor del lado perpendicular», nunca «alrededor de el»', async () => {
+  const L = await import('../practicas/2e-desarrollos-y-vistas/logica.js');
+  const T = await import('../practicas/2e-desarrollos-y-vistas/textos.js');
+  let trapecios = 0;
+  for (const it of generarN(L.generar1, 8205, 2000)) {
+    const e = plano(T.explica1(it, textos('es')));
+    assert.doesNotMatch(e, /\bde el\b/, e);
+    if (it.spec.figura === 'trapecio-rectangulo') { trapecios++; assert.match(e, /alrededor del lado perpendicular/, e); }
+  }
+  assert.ok(trapecios > 50);
+});
+
+test('2e-desarrollos-y-vistas ej. 3: en los policubos se dice cuál es el frente, y el «No lo sé» da las alturas de ESE cuerpo', async () => {
+  const L = await import('../practicas/2e-desarrollos-y-vistas/logica.js');
+  const T = await import('../practicas/2e-desarrollos-y-vistas/textos.js');
+  const C = await import('../practicas/_comun/cuerpos.js');
+  const vistos = new Set();
+  for (const it of generarN(L.generar3, 8206, 1500)) {
+    const es = plano(T.enunciado3(it, 'es')), en = plano(T.enunciado3(it, 'en'));
+    const nlsEs = plano(T.explica3(it, textos('es'))), nlsEn = plano(T.explica3(it, textos('en')));
+    assert.doesNotMatch(nlsEs, /a lo fondo|espejo, o /, nlsEs);
+    if (!it.ent.alturas) { assert.doesNotMatch(es, /caras blancas/); continue; }
+    assert.match(es, /las caras blancas son las de delante/, es);
+    assert.match(en, /the white faces are at the front/, en);
+    // Segundo camino: las alturas que se ven, contadas en las celdas de la vista de la pieza común.
+    const v = C.vistas({ alturas: it.ent.alturas })[it.cual].celdas;
+    if (it.cual === 'planta') {
+      assert.match(nlsEs, new RegExp(`: ${v.length} cuadrados, con la fila de delante abajo`), nlsEs);
+    } else {
+      const cols = Math.max(...v.map(c => c[0])) + 1;
+      const h = Array.from({ length: cols }, (_, u) => v.filter(c => c[0] === u).length);
+      const lista = (xs, y) => xs.join(', ').replace(/, (\d+)$/, ` ${y} $1`);
+      assert.ok(nlsEs.includes(`llegan a ${lista(h, 'y')} cubos de alto`), `${JSON.stringify(it.ent.alturas)} ${it.cual}: ${nlsEs}`);
+      assert.ok(nlsEn.includes(`are ${lista(h, 'and')} cubes high`), nlsEn);
+    }
+    vistos.add(it.cual);
+  }
+  assert.equal(vistos.size, 3);
+});

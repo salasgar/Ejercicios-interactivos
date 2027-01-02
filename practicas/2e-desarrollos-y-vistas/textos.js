@@ -123,9 +123,10 @@ export const enunciado2 = (it, idioma) => {
     : `This solid is ${nombre}. Which of these nets folds up into exactly this solid?`);
 };
 
+// En la perspectiva del policubo (a 45°) se ven dos caras laterales iguales: se dice cuál es la de delante.
 export const enunciado3 = (it, idioma) => problema(idioma === 'es'
-  ? `Este es el cuerpo. ¿Cuál es ${C.NOMBRE_VISTA[it.cual].es}?`
-  : `This is the solid. Which one is ${C.NOMBRE_VISTA[it.cual].en}?`);
+  ? `Este es el cuerpo${it.ent.alturas ? '; las caras blancas son las de delante' : ''}. ¿Cuál es ${C.NOMBRE_VISTA[it.cual].es}?`
+  : `This is the solid${it.ent.alturas ? '; the white faces are at the front' : ''}. Which one is ${C.NOMBRE_VISTA[it.cual].en}?`);
 
 // --- Explicaciones ------------------------------------------------------------------------------------------------
 
@@ -134,7 +135,7 @@ export function explica1(it, { tt, idioma }) {
   const es = idioma === 'es';
   const f = tt(FIGURA[it.spec.figura]), e = tt(EJE[it.spec.eje]);
   const pasos = [
-    es ? `Se gira ${f} alrededor de ${e}.` : `${f[0].toUpperCase()}${f.slice(1)} turns about ${e}.`,
+    es ? `Se gira ${f} alrededor ${e.startsWith('el ') ? `del ${e.slice(3)}` : `de ${e}`}.` : `${f[0].toUpperCase()}${f.slice(1)} turns about ${e}.`,
     tt(POR_QUE[k]),
   ];
   return `${lista(pasos)}${solucionP(tt, nombreCuerpo(k, idioma))}`;
@@ -162,14 +163,31 @@ export function explica2(it, { tt, idioma }) {
 const REGLA3 = {
   planta: P('La planta es lo que se ve mirando el cuerpo desde arriba: el contorno de su base, sin alturas.', 'The plan is what you see looking at the solid from above: the outline of its base, with no heights.'),
   alzado: P('El alzado es lo que se ve de frente: de cada columna solo se ve lo más alto que llega, a lo ancho del cuerpo.', 'The front elevation is what you see from the front: of each column you only see how high it reaches, across the width of the solid.'),
-  perfil: P('El perfil es lo que se ve desde la izquierda: de cada fila solo se ve lo más alto que llega, a lo fondo del cuerpo.', 'The side elevation is what you see from the left: of each row you only see how high it reaches, across the depth of the solid.'),
+  perfil: P('El perfil es lo que se ve desde la izquierda: de cada fila, de delante atrás, solo se ve lo más alto que llega.', 'The side elevation is what you see from the left: of each row you only see how high it reaches, across the depth of the solid.'),
 };
+
+/** En un policubo, lo que se ve de ESE cuerpo: cuántos cuadrados en la planta o a qué altura llega cada columna o fila. */
+function pasoPolicubo(it, es) {
+  const A = it.ent.alturas;
+  const enumera = xs => xs.join(', ').replace(/, (\d+)$/, es ? ' y $1' : ' and $1');
+  if (it.cual === 'planta') {
+    const n = A.flat().filter(h => h > 0).length;
+    return es ? `Desde arriba se ve un cuadrado por cada montón de cubos: ${n} cuadrados, con la fila de delante abajo.` : `From above you see one square for each stack of cubes: ${n} squares, with the front row at the bottom.`;
+  }
+  if (it.cual === 'alzado') {
+    const h = A[0].map((_, x) => Math.max(...A.map(f => f[x])));
+    return es ? `De frente (las caras blancas), de izquierda a derecha, las columnas llegan a ${enumera(h)} cubos de alto.` : `From the front (the white faces), from left to right, the columns are ${enumera(h)} cubes high.`;
+  }
+  const h = [...A].reverse().map(f => Math.max(...f));
+  return es ? `Desde la izquierda, la fila de delante queda a la derecha; de izquierda a derecha, las filas llegan a ${enumera(h)} cubos de alto.` : `From the left, the front row is on the right; from left to right, the rows are ${enumera(h)} cubes high.`;
+}
 
 export function explica3(it, { tt, idioma }) {
   const es = idioma === 'es';
   const pasos = [
     tt(REGLA3[it.cual]),
-    es ? 'Las demás opciones son otra vista del mismo cuerpo, la imagen en espejo, o una vista de otro cuerpo.' : 'The other options are another view of the same solid, a mirror image, or a view of a different solid.',
+    ...(it.ent.alturas ? [pasoPolicubo(it, es)] : []),
+    es ? 'Las demás opciones son otra vista del mismo cuerpo, la imagen en espejo o una vista de otro cuerpo.' : 'The other options are another view of the same solid, a mirror image, or a view of a different solid.',
   ];
   return `${lista(pasos)}${solucionP(tt, opcionTexto(it.correcta, idioma))}`;
 }
