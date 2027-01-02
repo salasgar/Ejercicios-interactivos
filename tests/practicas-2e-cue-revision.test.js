@@ -63,3 +63,19 @@ test('2e-desarrollos-y-vistas ej. 3: en los policubos se dice cuál es el frente
   }
   assert.equal(vistos.size, 3);
 });
+
+// --- 2e-leelo-cue -----------------------------------------------------------------------------------------------------------
+
+test('2e-leelo-cue ej. 2: la respuesta del «No lo sé» se escribe en el idioma de la explicación (también al traducirla)', async () => {
+  const L = await import('../practicas/2e-leelo-cue/logica.js');
+  const T = await import('../practicas/2e-leelo-cue/textos.js');
+  let decimales = 0;
+  for (const it of generarN(L.generar2, 8207, 3000)) {
+    if (it.tipo !== 'medida' || it.sentido !== 'escribe' || !it.buena.q.dec) continue;
+    decimales++;
+    const en = plano(T.explica2(it, textos('en'))), es = plano(T.explica2(it, textos('es')));
+    assert.match(en, /The answer is \d+\.\d /, en);
+    assert.match(es, /La respuesta es \d+,\d /, es);
+  }
+  assert.ok(decimales > 100, `${decimales}`);
+});

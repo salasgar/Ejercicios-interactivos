@@ -53,7 +53,7 @@ export function explica2(it, { tt, idioma }) {
       `${tt(P('Se escribe', 'It is written'))}: ${cuenta(nota)}`,
       `${tt(P('Se lee', 'It is read'))}: ${cuenta(en(lee))}`,
     ])}
-    <p>${tt(P('La respuesta es', 'The answer is'))} ${cuenta(it.opciones[correctaDe(it)].texto)}.</p>`;
+    <p>${tt(P('La respuesta es', 'The answer is'))} ${cuenta(it.sentido === 'lee' ? lee : nota)}.</p>`;
 }
 
 export function explica3(it, { tt }) {
