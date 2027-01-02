@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-02T00:17:22Z por s-20270102T001637-9596a6d7 (P2E T83, al reclamar la 83: su fila y la hora)
+Regenerado: 2027-01-02T00:46:36Z por s-20270102T004556-98893a1a (P2E T78, al reclamar la 78: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -118,7 +118,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 75 | Revisar las prácticas de 2.º del tema ENT (Enteros, potencias y raíces) | 66 | 90 min | ALTO | — | PENDIENTE |
 | 76 | Revisar las prácticas de 2.º del tema FRD (Fracciones y decimales) | 67 | 90 min | ALTO | — | EN CURSO (s-20270102T000548-996f862b, desde 2027-01-02T00:05Z) |
 | 77 | Revisar las prácticas de 2.º del tema PRO (Proporcionalidad y porcentajes) | 68 | 90 min | ALTO | — | PENDIENTE |
-| 78 | Revisar las prácticas de 2.º del tema ALG (Álgebra y ecuaciones) | 69 | 90 min | ALTO | — | PENDIENTE |
+| 78 | Revisar las prácticas de 2.º del tema ALG (Álgebra y ecuaciones) | 69 | 90 min | ALTO | — | EN CURSO (s-20270102T004556-98893a1a, desde 2027-01-02T00:46Z) |
 | 79 | Revisar las prácticas de 2.º del tema SIS (Sistemas de ecuaciones) | 70 | 90 min | ALTO | — | LISTA (s-20270101T162521-d5a5de6e, 2027-01-01T17:05:32Z) |
 | 80 | Revisar las prácticas de 2.º del tema FUN (Funciones) | 71 | 90 min | ALTO | — | PENDIENTE |
 | 81 | Revisar las prácticas de 2.º del tema GEO (Geometría plana) | 72 | 90 min | ALTO | — | PENDIENTE |
