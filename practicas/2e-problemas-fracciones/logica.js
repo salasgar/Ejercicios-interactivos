@@ -6,7 +6,8 @@
 //   dinero    ahorros de 40 a 800 €             depósito  de 60 a 1500 litros     libro    de 120 a 640 páginas
 //   ruta      de 30 a 240 km                    instituto de 40 a 600 alumnos
 //   ej. 3     precios de tienda: cada artículo con su rango (un cuaderno 0,90-3,50 €, el queso 8-18 €/kg…); pago con billete
-//             de 10, 20 o 50 €; pesos de 0,15 a 3,5 kg; cinta o cuerda de 2 a 12 m cortada en trozos de 0,15 a 0,90 m.
+//             de 10, 20 o 50 €; pesos de 0,15 a 3,5 kg; cinta o cuerda de 2 a 12 m, o tabla de 2 a 5 m (`LARGOS`), cortada en
+//             trozos de 0,15 a 0,90 m.
 
 import { huella } from '../_comun/proporcion.js';
 import { decimal, comparar } from '../_comun/decimales.js';
@@ -302,6 +303,8 @@ export const PRODUCTOS = [
   { id: 'merluza', pMin: 600, pMax: 2000, paso: 10, qMin: 300, qMax: 1500, qPaso: 5 },
 ];
 export const CORTES = ['cinta', 'cuerda', 'tabla'];
+/** Largo en cm de lo que se corta, por objeto (en el orden de CORTES): una tabla de madera no pasa de 5 m. */
+export const LARGOS = [[200, 1200], [200, 1200], [200, 500]];
 
 const enPasos = (rng, min, max, paso) => rng.entero(Math.ceil(min / paso), Math.floor(max / paso)) * paso;
 
@@ -352,7 +355,7 @@ export const generarEj3 = sinReservados(3, rng => {
       return it;
     }
     const obj = rng.entero(0, CORTES.length - 1);
-    const L = enPasos(rng, 200, 1200, 10);
+    const L = enPasos(rng, LARGOS[obj][0], LARGOS[obj][1], 10);
     const l = enPasos(rng, 15, 90, 5);
     const it = { tipo, obj, L, l };
     const { enteros, resto } = cuentaTrozos(it);

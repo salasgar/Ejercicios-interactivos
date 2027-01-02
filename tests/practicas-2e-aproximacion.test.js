@@ -107,6 +107,7 @@ test('ej. 3: cotas de cada contexto, cuatro órdenes distintos y una sola opció
   for (const it of items) {
     const c = L.CONTEXTOS_EJ3[it.ctx];
     assert.ok(it.total >= c.total[0] && it.total <= c.total[1] && it.partes >= c.partes[0] && it.partes <= c.partes[1], L.clave3(it));
+    if (it.ctx === 'tabla') assert.ok(it.total <= 5, `una tabla de ${it.total} m`);
     assert.deepEqual([...it.opciones].sort(), [0, 1, 2, 3]);
     assert.equal(it.opciones[L.correctaEj3(it)], c.orden);
     assert.equal(L.errorEj3(it, L.correctaEj3(it)), null);

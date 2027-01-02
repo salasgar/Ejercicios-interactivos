@@ -112,7 +112,8 @@ test('ej. 3: la respuesta coincide con el segundo camino y cumple las cotas de p
       assert.equal(r.m, Math.round(exacto));
       assert.equal(r.k, 2);
     } else {
-      assert.ok(it.L >= 200 && it.L <= 1200 && it.l >= 15 && it.l <= 90);
+      assert.ok(it.L >= L.LARGOS[it.obj][0] && it.L <= L.LARGOS[it.obj][1] && it.l >= 15 && it.l <= 90);
+      if (L.CORTES[it.obj] === 'tabla') assert.ok(it.L <= 500, `una tabla de ${it.L} cm`);
       assert.ok(it.L % it.l !== 0);
       assert.equal(r.m, Math.floor(it.L / it.l));
       assert.ok(r.m >= 4 && r.m <= 40);

@@ -7,7 +7,7 @@
 //   ej. 2  longitud: 100-250 cm · paquete: 200-1000 g · asistentes a un concierto: 250-1000 personas;
 //          el dato medido se aleja como mucho un 6 % del exacto (y al menos 1 unidad).
 //   ej. 3  dinero: 20-200 € entre 3-9 amigos · autobuses: 100-600 personas en autobuses de 35-60 plazas
-//          · tabla: 4-13 m en 3-9 partes · cuerda: 5-20 m en 3-9 trozos · bolsas: 10-50 kg en 3-9 bolsas.
+//          · tabla: 2-5 m en 3-9 partes (una tabla de madera no pasa de 5 m) · cuerda: 5-20 m en 3-9 trozos · bolsas: 10-50 kg en 3-9 bolsas.
 //   ej. 4  compra: dos precios de 2 a 60 € · gasolina: 1,10-1,99 €/l por 20-60 l · viaje: velocidad media de
 //          20 a 130 km/h (distancia de 60 a 600 km, tiempo de 1,5 a 9,9 h).
 
@@ -141,7 +141,7 @@ export const errorEj2 = (it, valor) => erroresEj2(it).find(e => mismoValor(e.val
 export const CONTEXTOS_EJ3 = {
   dinero: { orden: 2, total: [20, 200], partes: [3, 9] },
   autobuses: { orden: 0, total: [100, 600], partes: [35, 60] },
-  tabla: { orden: 3, total: [4, 13], partes: [3, 9] },
+  tabla: { orden: 3, total: [2, 5], partes: [3, 9] },
   cuerda: { orden: 2, total: [5, 20], partes: [3, 9] },
   bolsas: { orden: 1, total: [10, 50], partes: [3, 9] },
 };
