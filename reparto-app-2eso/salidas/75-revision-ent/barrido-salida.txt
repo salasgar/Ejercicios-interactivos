@@ -1,0 +1,97 @@
+2e-combinadas-enteros: 4 ejercicios × 20000 ítems, 14.9 s
+2e-potencias: 4 ejercicios × 20000 ítems, 7.9 s
+2e-raices: 5 ejercicios × 20000 ítems, 7.0 s
+2e-exponente-negativo: 3 ejercicios × 20000 ítems, 6.9 s
+2e-notacion-cientifica: 5 ejercicios × 20000 ítems, 8.1 s
+2e-leelo-ent: 4 ejercicios × 20000 ítems, 5.7 s
+2e-errores-ent: 4 ejercicios × 20000 ítems, 6.2 s
+
+RANGOS
+- comb1 paréntesis: -117 a 129
+- comb1 resultado: -164 a 175
+- comb2 pot: 4 a 125
+- comb2 raiz: 2 a 11
+- comb2 resultado: -200 a 200
+- comb3 ascensor cambio de una vez: 1 a 12
+- comb3 ascensor cantidad × veces (con veces): 1 a 4
+- comb3 ascensor cantidad × veces (sola): 1 a 9
+- comb3 ascensor recorrido (máx − mín): 1 a 19
+- comb3 ascensor valores: -4 a 15
+- comb3 saldo cambio de una vez: 80 a 900
+- comb3 saldo cantidad × veces (con veces): 20 a 150
+- comb3 saldo cantidad × veces (sola): 50 a 900
+- comb3 saldo recorrido (máx − mín): 80 a 1800
+- comb3 saldo valores: -2000 a 2960
+- comb3 submarino cambio de una vez: 30 a 150
+- comb3 submarino cantidad × veces (con veces): 10 a 50
+- comb3 submarino cantidad × veces (sola): 20 a 120
+- comb3 submarino recorrido (máx − mín): 30 a 270
+- comb3 submarino valores: -400 a 0
+- comb3 temp cambio de una vez: 2 a 20
+- comb3 temp cantidad × veces (con veces): 2 a 4
+- comb3 temp cantidad × veces (sola): 2 a 15
+- comb3 temp recorrido (máx − mín): 3 a 20
+- comb3 temp valores: -30 a 40
+- comb4 compensa: -221 a 221
+- comb4 compensa-producto: -909 a 909
+- comb4 descompone: -315 a 315
+- comb4 pot10 entre: -99 a 99
+- comb4 pot10 por: -9900 a 9900
+- comb4 pot10 pot: -1000 a 100
+- err1 |opción|: 0 a 495
+- err2 |opción|: 6 a 6561
+- err3 |opción|: 1 a 984770902183611200000
+- exp1 neg: 1 a 1
+- exp1 pos: 1 a 1
+- exp1 prod: 2 a 12
+- exp1 resta: 2 a 14
+- exp1 suma: 2 a 3
+- exp2 denominador: 2 a 1000
+- exp3 k: 1 a 12
+- nc1 cient cifras: 1 a 3
+- nc1 cient exponente: 4 a 12
+- nc1 decimal cifras: 1 a 3
+- nc1 decimal exponente: 3 a 9
+- nc2 cient cifras: 1 a 3
+- nc2 cient exponente: -10 a -3
+- nc2 decimal cifras: 1 a 3
+- nc2 decimal exponente: -8 a -3
+- nc3 exponente: -12 a 12
+- nc4 cifras del resultado: 1 a 4
+- nc4 exponente del resultado: -15 a 15
+- pot1 |valor|: 4 a 7776
+- pot2 base: 2 a 9
+- pot2 exponente: 2 a 12
+- pot3 base: 2 a 56
+- pot3 exponente: 2 a 16
+- pot4 base: 2 a 9
+- pot4 exponente: 2 a 20
+- raiz1 ecuacion r: 2 a 15
+- raiz1 raiz r: 2 a 25
+- raiz2 cuad-raiz a: 2 a 99
+- raiz2 negativo a: 4 a 100
+- raiz2 raiz-cuad a: 2 a 15
+- raiz4 coc: 2 a 9
+- raiz4 fact: 6 a 500
+- raiz4 prod: 6 a 90
+- raiz5 baldosa lado: 10 a 60
+- raiz5 huerto lado: 2 a 30
+- raiz5 plaza lado: 20 a 100
+
+FALLOS: 8 tipos
+- 2e-leelo-ent ej. 3 enunciado · punto decimal en español: 2228
+    p. ej. Es la consigna de un ejercicio. ¿Qué te piden? Put these numbers in order, smallest first: 9.9 · 107; 3.8 · 106; 9.8 · 10−9.
+- 2e-leelo-ent ej. 3 «No lo sé» · coma decimal en inglés: 3280
+    p. ej. Instructions use few words; it is worth knowing them: work out = calcula; find = halla; write = escribe; put in order, smallest first = ordena de menor a mayor as a single power = como una sola potencia; in standard form = en notación científica; as an ordinary number = como un número normal square root = raíz cuadrada; estimate = estima; between two whole numbers = entre dos números enteros; brac
+- 2e-leelo-ent ej. 3 «No lo sé» · signo suelto (en): 1608
+    p. ej. Instructions use few words; it is worth knowing them: work out = calcula; find = halla; write = escribe; put in order, smallest first = ordena de menor a mayor as a single power = como una sola potencia; in standard form = en notación científica; as an ordinary number = como un número normal square root = raíz cuadrada; estimate = estima; between two whole numbers = entre dos números enteros; brac
+- 2e-leelo-ent ej. 3 «No lo sé» · signo suelto (es): 1081
+    p. ej. Las consignas usan pocas palabras; conviene conocerlas: work out = calcula; find = halla; write = escribe; put in order, smallest first = ordena de menor a mayor as a single power = como una sola potencia; in standard form = en notación científica; as an ordinary number = como un número normal square root = raíz cuadrada; estimate = estima; between two whole numbers = entre dos números enteros; br
+- 2e-leelo-ent ej. 4 enunciado · punto decimal en español: 2578
+    p. ej. Completa la frase con la palabra correcta. We write 570,000 in ___ as 5.7 · 105.
+- 2e-leelo-ent ej. 4 «No lo sé» · punto decimal en español: 2578
+    p. ej. We write 570,000 in standard form as 5.7 · 105. standard form = la notación científica. Con cualquiera de las otras tres palabras la frase no tiene sentido.
+- 2e-notacion-cientifica ej. 5 enunciado · punto decimal en español: 10000
+    p. ej. La pantalla de una calculadora muestra esto. Escribe el número en notación científica: 9.4E-11
+- 2e-notacion-cientifica ej. 5 «No lo sé» · punto decimal en español: 10000
+    p. ej. La E significa «por 10 elevado a». Lo que hay detrás de la E es el exponente, con su signo: 9.4E-11 = 9,4 · 10−11. La respuesta es 9,4 · 10−11.

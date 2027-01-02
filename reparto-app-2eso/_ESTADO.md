@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-02T04:37:15Z por s-20270102T043635-87aa2c08 (P2E T77, al reclamar la 77: su fila y la hora)
+Regenerado: 2027-01-02T04:46:11Z por s-20270102T040711-5ba8c71f (P2E T75, al cerrar la 75: su fila, su línea del registro y la hora)
 
 ## Antes de hacer nada
 
@@ -115,7 +115,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 72 | «Léelo en inglés» y «Caza el error» de 2.º, tema GEO (Geometría plana) | 39, 40, 41, 62, 63, 64 | 90 min | MEDIO | — | LISTA (s-20270101T234508-8d948b04, 2027-01-01T23:59:44Z) |
 | 73 | «Léelo en inglés» y «Caza el error» de 2.º, tema CUE (Cuerpos geométricos) | 42, 43, 44, 45, 65 | 90 min | MEDIO | — | LISTA (s-20270101T235513-8e251fd5, 2027-01-02T00:11:59Z) |
 | 74 | «Léelo en inglés» y «Caza el error» de 2.º, tema EST (Estadística) | 46, 47, 48, 49, 50 | 90 min | MEDIO | — | LISTA (s-20270101T214427-2516242c, 2027-01-01T21:58:59Z) |
-| 75 | Revisar las prácticas de 2.º del tema ENT (Enteros, potencias y raíces) | 66 | 90 min | ALTO | — | EN CURSO (s-20270102T040711-5ba8c71f, desde 2027-01-02T04:07Z) |
+| 75 | Revisar las prácticas de 2.º del tema ENT (Enteros, potencias y raíces) | 66 | 90 min | ALTO | — | LISTA (s-20270102T040711-5ba8c71f, 2027-01-02T04:46:11Z) |
 | 76 | Revisar las prácticas de 2.º del tema FRD (Fracciones y decimales) | 67 | 90 min | ALTO | — | LISTA (s-20270102T035736-1754f08f, 2027-01-02T04:28:02Z) |
 | 77 | Revisar las prácticas de 2.º del tema PRO (Proporcionalidad y porcentajes) | 68 | 90 min | ALTO | — | EN CURSO (s-20270102T043635-87aa2c08, desde 2027-01-02T04:37Z) |
 | 78 | Revisar las prácticas de 2.º del tema ALG (Álgebra y ecuaciones) | 69 | 90 min | ALTO | — | LISTA (s-20270102T004556-98893a1a, 2027-01-02T01:52:49Z) |
@@ -178,6 +178,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 81 · s-20270102T014630-0309ed5b · 2027-01-02T03:03:53Z · 77 min · `salidas/81-revision-geo/ENTREGA.md`: las ocho de GEO APROBADAS (143-145, 166-168, 182, 183), ninguna reabierta; 9 arreglos con su test (regla de oro en Medir ej. 2: compás y escalera de tijera eran también longitudes; el «No lo sé» de la diagonal del rombo; realismo del marco de fotos; notación ap y π ≈ 3,14; casos de la hoja «Before we start» reservados); barrido de 680 000 ítems y Chrome 136/136 sin fallos; dos decisiones para Juan Luis ya preguntadas por SEG (sector/corona/arco y Tales en general)
 - 68 · s-20270102T033420-ee7889e2 · 2027-01-02T03:44:44Z · 25 min (relevo) · `practicas/2e-leelo-pro/` y `practicas/2e-errores-pro/` (commit 56e08cdd): 4 ejercicios cada una, 257 tests propios y comunes en verde, rotos a propósito y detectados; npm test con 12 fallos ajenos (_comun/estilos.css e inventarios); Chrome sin comprobar (ENTREGA.md)
 - 76 · s-20270102T035736-1754f08f · 2027-01-02T04:28:02Z · 35 min + 31 min de relevo · `salidas/76-revision-frd/ENTREGA.md`: **las 9 de FRD APROBADAS** (120-124, 157, 158, 172, 173), ninguna reabierta; barrido de 720 000 ítems con 0 fallos, a mano, reservas de la hoja «Before we start»; 13 arreglos con su test, dos del relevo: en `2e-decimales` ej. 2 elegir un valor falso en un paso contaba como acierto (visto en Chrome) y los botones de operación de `2e-combinadas-fracciones` medían 43,5 px; Chrome 140/140; npm test 5528/5528
+- 75 · s-20270102T040711-5ba8c71f · 2027-01-02T04:46:11Z · 40 min · : las siete de ENT APROBADAS (117-119, 155, 156, 170, 171), ninguna reabierta; 13 arreglos con su test (feedback ligado al error en potencias, raíces, exponente negativo y notación; «600.000» rechazado en notación; «05 es 5»; igualdad encadenada falsa en el cálculo mental; temperatura de −40 a 50 °C acotada; casos de la hoja «Before we start» reservados; selector CSS roto en Léelo; «exponent» → «index»); barrido de 580 000 ítems y Chrome 116/116 sin fallos; npm test 5541/5541; una decisión para Juan Luis (exponent o index)
 
 ## Incidencias de coordinación
 
