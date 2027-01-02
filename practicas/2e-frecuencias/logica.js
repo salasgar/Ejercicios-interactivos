@@ -165,6 +165,15 @@ function cands2(it) {
 export const CTX3 = ['estatura', 'salto', 'carrera-100m', 'mochila', 'minutos', 'temperatura', 'sueno'];
 
 export function generar3Bruto(rng) {
+  // Con la condición de «cuenta» (un dato justo en b, y no tantos como en a), alguna vez —1 de cada 20 000 en el barrido
+  // de la tarea 83, con «salto»— no sale en 6000 intentos y `generarDatos` lanza: el alumno vería «error en el ítem».
+  // Se sortea otro ítem (otro contexto y otro intervalo).
+  for (let k = 0; k < 20; k++) {
+    try { return generar3Intento(rng); } catch (e) { if (!/cumplan la condición/.test(e.message)) throw e; }
+  }
+  return generar3Intento(rng);
+}
+function generar3Intento(rng) {
   const ctx = rng.elegir(CTX3), c = E.contexto(ctx);
   const { inicio, amplitud } = c.intervalos;
   if (rng.azar() < 0.5) {

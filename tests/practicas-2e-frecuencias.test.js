@@ -162,3 +162,10 @@ test('reserva: sin casos de hoja ni de examen', () => {
   assert.equal(HUELLAS_EXAMEN.size, 0);
   for (let k = 1; k <= 4; k++) for (const it of generarN(GEN[k], 70 + k, 300)) assert.equal(L.esReservado(k, it), false);
 });
+
+// Revisión de la tarea 83 (P2E): con la semilla del barrido, el ítem 14 360 del ej. 3 («cuenta», contexto «salto») no
+// encontraba datos en 6000 intentos y `generarDatos` lanzaba; el alumno habría visto «error en el ítem». Ahora se sortea otro.
+test('ej. 3: generar no lanza nunca (la secuencia del barrido de la 83, 20 000 ítems)', () => {
+  const rng = crearRng(83_000 + 97 * 1 + 3);
+  for (let n = 0; n < 20000; n++) assert.doesNotThrow(() => L.generar3(rng), `ítem ${n}`);
+});
