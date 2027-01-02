@@ -113,7 +113,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 70 | «Léelo en inglés» y «Caza el error» de 2.º, tema SIS (Sistemas de ecuaciones) | 30, 31, 32, 33 | 90 min | MEDIO | — | LISTA (s-20270101T133520-f33201be, 2027-01-01T14:01:42Z) |
 | 71 | «Léelo en inglés» y «Caza el error» de 2.º, tema FUN (Funciones) | 34, 35, 36, 37, 38, 61 | 90 min | MEDIO | — | LISTA (s-20270101T233614-c6ef5d40, 2027-01-01T23:49:52Z) |
 | 72 | «Léelo en inglés» y «Caza el error» de 2.º, tema GEO (Geometría plana) | 39, 40, 41, 62, 63, 64 | 90 min | MEDIO | — | LISTA (s-20270101T234508-8d948b04, 2027-01-01T23:59:44Z) |
-| 73 | «Léelo en inglés» y «Caza el error» de 2.º, tema CUE (Cuerpos geométricos) | 42, 43, 44, 45, 65 | 90 min | MEDIO | — | PENDIENTE |
+| 73 | «Léelo en inglés» y «Caza el error» de 2.º, tema CUE (Cuerpos geométricos) | 42, 43, 44, 45, 65 | 90 min | MEDIO | — | LISTA (s-20270101T235513-8e251fd5, 2027-01-02T00:11:59Z) |
 | 74 | «Léelo en inglés» y «Caza el error» de 2.º, tema EST (Estadística) | 46, 47, 48, 49, 50 | 90 min | MEDIO | — | LISTA (s-20270101T214427-2516242c, 2027-01-01T21:58:59Z) |
 | 75 | Revisar las prácticas de 2.º del tema ENT (Enteros, potencias y raíces) | 66 | 90 min | ALTO | — | PENDIENTE |
 | 76 | Revisar las prácticas de 2.º del tema FRD (Fracciones y decimales) | 67 | 90 min | ALTO | — | EN CURSO (s-20270102T000548-996f862b, desde 2027-01-02T00:05Z) |
