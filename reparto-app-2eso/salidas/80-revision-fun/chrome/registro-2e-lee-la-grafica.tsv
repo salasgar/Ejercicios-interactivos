@@ -1,0 +1,65 @@
+practica	ejercicio	ancho	idioma	paso	esperado	visto	erroresJS	desborda	notas
+2e-lee-la-grafica	1	375	es	enunciado				false	
+2e-lee-la-grafica	1	375	es	fallo	fallo	fallo		false	
+2e-lee-la-grafica	1	375	es	acierto	acierto	acierto		false	
+2e-lee-la-grafica	1	375	es	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	2	375	es	enunciado				false	
+2e-lee-la-grafica	2	375	es	fallo	fallo	fallo		false	
+2e-lee-la-grafica	2	375	es	acierto	acierto	acierto		false	
+2e-lee-la-grafica	2	375	es	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	3	375	es	enunciado				false	
+2e-lee-la-grafica	3	375	es	fallo	fallo	fallo		false	
+2e-lee-la-grafica	3	375	es	acierto	acierto	acierto		false	
+2e-lee-la-grafica	3	375	es	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	4	375	es	enunciado				false	
+2e-lee-la-grafica	4	375	es	fallo	fallo	fallo		false	
+2e-lee-la-grafica	4	375	es	acierto	acierto	acierto		false	
+2e-lee-la-grafica	4	375	es	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	1	375	en	enunciado				false	
+2e-lee-la-grafica	1	375	en	fallo	fallo	fallo		false	
+2e-lee-la-grafica	1	375	en	acierto	acierto	acierto		false	
+2e-lee-la-grafica	1	375	en	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	2	375	en	enunciado				false	
+2e-lee-la-grafica	2	375	en	fallo	fallo	fallo		false	
+2e-lee-la-grafica	2	375	en	acierto	acierto	acierto		false	
+2e-lee-la-grafica	2	375	en	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	3	375	en	enunciado				false	
+2e-lee-la-grafica	3	375	en	fallo	fallo	fallo		false	
+2e-lee-la-grafica	3	375	en	acierto	acierto	acierto		false	
+2e-lee-la-grafica	3	375	en	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	4	375	en	enunciado				false	
+2e-lee-la-grafica	4	375	en	fallo	fallo	fallo		false	
+2e-lee-la-grafica	4	375	en	acierto	acierto	acierto		false	
+2e-lee-la-grafica	4	375	en	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	1	1200	es	enunciado				false	
+2e-lee-la-grafica	1	1200	es	fallo	fallo	fallo		false	
+2e-lee-la-grafica	1	1200	es	acierto	acierto	acierto		false	
+2e-lee-la-grafica	1	1200	es	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	2	1200	es	enunciado				false	
+2e-lee-la-grafica	2	1200	es	fallo	fallo	fallo		false	
+2e-lee-la-grafica	2	1200	es	acierto	acierto	acierto		false	
+2e-lee-la-grafica	2	1200	es	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	3	1200	es	enunciado				false	
+2e-lee-la-grafica	3	1200	es	fallo	fallo	fallo		false	
+2e-lee-la-grafica	3	1200	es	acierto	acierto	acierto		false	
+2e-lee-la-grafica	3	1200	es	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	4	1200	es	enunciado				false	
+2e-lee-la-grafica	4	1200	es	fallo	fallo	fallo		false	
+2e-lee-la-grafica	4	1200	es	acierto	acierto	acierto		false	
+2e-lee-la-grafica	4	1200	es	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	1	1200	en	enunciado				false	
+2e-lee-la-grafica	1	1200	en	fallo	fallo	fallo		false	
+2e-lee-la-grafica	1	1200	en	acierto	acierto	acierto		false	
+2e-lee-la-grafica	1	1200	en	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	2	1200	en	enunciado				false	
+2e-lee-la-grafica	2	1200	en	fallo	fallo	fallo		false	
+2e-lee-la-grafica	2	1200	en	acierto	acierto	acierto		false	
+2e-lee-la-grafica	2	1200	en	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	3	1200	en	enunciado				false	
+2e-lee-la-grafica	3	1200	en	fallo	fallo	fallo		false	
+2e-lee-la-grafica	3	1200	en	acierto	acierto	acierto		false	
+2e-lee-la-grafica	3	1200	en	no-se	explicacion	explicacion		false	
+2e-lee-la-grafica	4	1200	en	enunciado				false	
+2e-lee-la-grafica	4	1200	en	fallo	fallo	sin-feedback		false	item={"ej":4,"ctx":"deposito","caso":{"contexto":"deposito","grafica":{"tipo":"trozos","tramos":[{"de":[{"num":0,"den":1},{"num":1200,"den":1}],"a":[{"num":24,"den":1},{"num":0,"den":1}],"abiertoDe":false,"abiertoA":false}]},"funcion":{"tipo":"recta","m":{"num":-50,"den":1},"n":{"num":1200,"den":1}},"ejes":{"x":{"min":0,"max":{"num":24,"den":1},"paso":{"num":2,"den":1}},"y":{"min":{"num":0,"den":1},"max":{"num":1200,"den":1},"paso":{"num":100,"den":1}}}},"nombre":"Iker","cortes":[[{"num":0,"den":1},{"num":1200,"den":1}],[{"num":24,"den":1},{"num":0,"den":1}]]}
+2e-lee-la-grafica	4	1200	en	acierto	acierto	sin-feedback		false	item={"ej":4,"ctx":"deposito","caso":{"contexto":"deposito","grafica":{"tipo":"trozos","tramos":[{"de":[{"num":0,"den":1},{"num":1200,"den":1}],"a":[{"num":24,"den":1},{"num":0,"den":1}],"abiertoDe":false,"abiertoA":false}]},"funcion":{"tipo":"recta","m":{"num":-50,"den":1},"n":{"num":1200,"den":1}},"ejes":{"x":{"min":0,"max":{"num":24,"den":1},"paso":{"num":2,"den":1}},"y":{"min":{"num":0,"den":1},"max":{"num":1200,"den":1},"paso":{"num":100,"den":1}}}},"nombre":"Iker","cortes":[[{"num":0,"den":1},{"num":1200,"den":1}],[{"num":24,"den":1},{"num":0,"den":1}]]}
+2e-lee-la-grafica	4	1200	en	no-se	explicacion	explicacion		false	
