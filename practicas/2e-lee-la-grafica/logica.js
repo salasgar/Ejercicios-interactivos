@@ -139,9 +139,15 @@ const unico = lista => (lista.length === 1 && lista[0].cerradoDe && lista[0].cer
 export const solucion2 = it => unico(it.pide === 'dominio' ? G.dominio(it.caso.grafica) : G.recorrido(it.caso.grafica));
 const otra2 = it => unico(it.pide === 'dominio' ? G.recorrido(it.caso.grafica) : G.dominio(it.caso.grafica));
 
+/**
+ * Tarea 80: sin el taxi. Su eje horizontal se llama «Recorrido» en español (`graficas.js`), y «Da el recorrido» pide los
+ * valores del eje vertical: el alumno leería el eje que se llama así.
+ */
+export const CTX2 = CTX.filter(c => c !== 'taxi');
+
 export function generar2Bruto(rng) {
   for (let i = 0; i < 500; i++) {
-    const ctx = rng.elegir(CTX);
+    const ctx = rng.elegir(CTX2);
     const caso = G.generarGrafica(ctx, rng);
     const pide = rng.elegir(['dominio', 'recorrido']);
     const it = { ej: 2, ctx, caso, nombre: rng.elegir(G.NOMBRES), pide };

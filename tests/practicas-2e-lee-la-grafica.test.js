@@ -204,3 +204,13 @@ test('datos de TX: cuatro ejercicios con nombre, detalle e introducción en los 
   assert.ok(ERRORES_CON_PISTA.length >= 10);
   for (const id of ERRORES_CON_PISTA) assert.ok(pistaDe(id)?.es && pistaDe(id)?.en, id);
 });
+
+// Tarea 80 (revisión del tema FUN): el ej. 2 no usa el taxi. Su eje horizontal se llama «Recorrido» en español y «Da el
+// recorrido» pide los valores del eje vertical: el alumno leería el eje que se llama así.
+test('tarea 80: el ej. 2 (dominio y recorrido) nunca sale con el taxi, y los demás contextos sí salen', () => {
+  const rng = crearRng(8002);
+  const vistos = new Set();
+  for (let i = 0; i < 3000; i++) vistos.add(L.generar2(rng).ctx);
+  assert.ok(!vistos.has('taxi'));
+  assert.deepEqual([...vistos].sort(), L.CTX.filter(c => c !== 'taxi').sort());
+});
