@@ -103,6 +103,8 @@ Las seis tareas en el panel con los campos de su propuesta, leídas de vuelta, c
 - (U7, 232, 2-12) Montar varias tareas seguidas con una función en la página que rellena, comprueba y guarda (y, si algo no cuadra, pulsa «Cancelar» y se para) salió sin tropiezos. La página del alumno se puede mirar sin empezar nada con un `iframe` oculto a `semana.html?t=<id>`.
 - (U7, 232, 2-12) Las preguntas a Juan Luis pueden tardar horas: estira `caduca:` antes de preguntar.
 - (U6/U7, 232) Si se cambia una tarea ya publicada en Classroom, el recuento de su descripción queda viejo: se avisa a Juan Luis, sin tocar Classroom.
+- (U8, 277, 2-1) **Mientras el editor está abierto, la lista de la unidad desaparece del DOM** (no hay `h3` «Unidad N»): para saber si se guardó, espera a que falte `#f-es` **y** a que la lista tenga el título nuevo; leer la lista antes de pulsar «Guardar» revienta el script.
+- (U8, 277, 2-1) **La versión breve automática sigue el orden del catálogo**, no el de la propuesta: son los `ceil((★ + nElegir) / 2)` primeros ★ (con 8 + 2, cinco), así que los repasos de unidades anteriores que vayan delante en el catálogo entran antes que lo de la semana y el ★ de ortografía no entra nunca. Enseña a Juan Luis la breve de cada tarea (el párrafo `#f-breve` la dice) y márcala a mano (`input[data-breve="slug/n"]`) donde no valga.
 - Al terminar el trabajo en el navegador, cierra tus pestañas (`tabs_close_mcp`): el grupo «Claude» de Chrome no lo puede cerrar ninguna otra sesión (regla de Juan Luis del 12-11).
 
 ## Prohibido (propio de esta tarea)
