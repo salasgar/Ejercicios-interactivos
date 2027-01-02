@@ -48,3 +48,20 @@ test('el «No lo sé» no pone punto tras «…» y no cita palabras que la preg
     }
   }
 });
+
+// Revisión de la tarea 83 (P2E): si lo elegido es una pregunta (ej. 3), «Has elegido ¿Qué tal el recreo?.» llevaba un
+// punto de más.
+test('ej. 3: «Has elegido …» sin un punto detrás de una pregunta', async () => {
+  const { feedback } = await import('../practicas/2e-poblacion-y-variables/textos.js');
+  let preguntas = 0;
+  for (const it of generarN(L.generar3, 8313, 600)) {
+    for (const idioma of ['es', 'en']) {
+      for (let k = 0; k < it.opciones.length; k++) {
+        const suya = L.etiqueta(it, k, idioma), fb = feedback(suya, '', ctx(idioma));
+        if (/\?$/.test(suya)) preguntas++;
+        assert.doesNotMatch(fb, /[.?!](<\/span>)?\.<\/p>/, fb);
+      }
+    }
+  }
+  assert.ok(preguntas > 0, 'sin ítems con preguntas de opción');
+});

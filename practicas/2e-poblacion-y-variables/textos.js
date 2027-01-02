@@ -169,7 +169,8 @@ export const ERRORES_CON_PISTA = ERRORES_USADOS;
 
 export function feedback(suya, explicacion, { tt }, error = null) {
   const pista = error && pistaDe(error) ? `<p>${tt(pistaDe(error))}</p>` : '';
-  return `<p>${tt(TX.comunes.tu_eleccion)} ${cuenta(suya)}.</p>${pista}${explicacion}`;
+  // Sin punto detrás si lo elegido es una pregunta o una frase con su signo («Has elegido ¿Qué tal el recreo?», no «…?.»; tarea 83).
+  return `<p>${tt(TX.comunes.tu_eleccion)} ${cuenta(suya)}${/[.?!]$/.test(String(suya).trim()) ? '' : '.'}</p>${pista}${explicacion}`;
 }
 
 export { etiqueta1, ERRORES_MUESTRA, ERRORES_PREGUNTA, NOMBRE_MUESTRA };
