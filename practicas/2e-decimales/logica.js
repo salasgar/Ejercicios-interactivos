@@ -257,7 +257,8 @@ export function clasificarToque(arbol, ruta) {
 
 /** Todas las opciones ordenadas de menor a mayor: [{ valor, error }], con error null en la buena. */
 export function opcionesOrdenadas(o) {
-  return [{ valor: o.correcta, error: null }, ...o.falsas].sort((x, y) => comparar(x.valor, y.valor));
+  // Las falsas traen el nombre del error en `id`; la página decide «mal» por `error`: sin copiarlo, elegir una falsa contaba como acierto.
+  return [{ valor: o.correcta, error: null }, ...o.falsas.map(f => ({ ...f, error: f.error ?? f.id }))].sort((x, y) => comparar(x.valor, y.valor));
 }
 
 /** Los pasos canónicos hasta un solo número: [{ antes, paso }] y el árbol final. */

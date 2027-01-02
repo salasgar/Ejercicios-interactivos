@@ -152,7 +152,12 @@ test('ej. 2: las opciones de cada paso son distintas por valor, con errores con 
       const buena = deDecimal(o.correcta);
       assert.ok(igual(buena, red([paso.valor.num, paso.valor.den])));
       comprobarErrores(o.falsas, buena, null, null, vistos);
-      assert.equal(L.opcionesOrdenadas(o).length, o.falsas.length + 1);
+      const ordenadas = L.opcionesOrdenadas(o);
+      assert.equal(ordenadas.length, o.falsas.length + 1);
+      // La página marca «mal» la opción elegida si trae `error`: una sola sin él (la buena) y cada falsa con su nombre.
+      assert.equal(ordenadas.filter(op => !op.error).length, 1, it.texto);
+      assert.ok(igual(deDecimal(ordenadas.find(op => !op.error).valor), buena), it.texto);
+      for (const f of o.falsas) assert.equal(ordenadas.find(op => op.valor === f.valor).error, f.id, it.texto);
       x = aplicarPaso(x, paso);
     }
   }
