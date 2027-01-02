@@ -98,8 +98,8 @@ export function enunciado3(it, idioma) {
   const q = cantidad3(it.q), k = it.k, v = k ** it.dc;
   const acc = q.acc(k)[idioma], cant = q.cant[idioma];
   return `${problema(idioma === 'en'
-    ? `A classmate says: “If ${acc}, ${cant} is also multiplied ${vez(v, idioma)}.” Is that true?`
-    : `Un compañero dice: «Si ${acc}, ${cant} también se multiplica ${vez(v, idioma)}». ¿Es verdad?`)}`;
+    ? `A classmate says: “If ${acc}, ${cant} is ${it.dc === 1 ? 'also ' : ''}multiplied ${vez(v, idioma)}.” Is that true?`
+    : `Un compañero dice: «Si ${acc}, ${cant} ${it.dc === 1 ? 'también ' : ''}se multiplica ${vez(v, idioma)}». ¿Es verdad?`)}`;
 }
 export function etiqueta3(it, i, idioma) {
   const { deg } = it.opciones[i];
@@ -125,7 +125,7 @@ export function explica3(it, { tt, idioma }) {
     `${tt(P('Porque', 'Because'))} ${motivo3(q, k, idioma)}.`,
   ];
   const v = k ** it.d;
-  const dicho = it.dc === it.d ? tt(P('Sí es verdad', 'Yes, it is true')) : tt(P('No es verdad', 'No, it is not true'));
+  const dicho = it.dc === it.d ? tt(P('Sí, es verdad', 'Yes, it is true')) : tt(P('No es verdad', 'No, it is not true'));
   return `${lista(pasos)}${solucionP(tt, `${dicho}: ${idioma === 'en' ? `it is multiplied by ${v}` : `se multiplica por ${v}`}`)}`;
 }
 
@@ -177,6 +177,8 @@ export function explica4(it, { tt, idioma }) {
 
 const lugarDe = (it, i) => it.lugares[i];
 const nombreLugar = (l, idioma) => LUGARES.find(x => x.id === l.id).nombre[idioma];
+/** «de» o «a» delante del nombre de un lugar, con la contracción del español («del parque», «al teatro»). */
+const conPrep = (prep, l) => `${prep} ${nombreLugar(l, 'es')}`.replace(/^de el /, 'del ').replace(/^a el /, 'al ');
 const leyenda = (it, idioma) => it.lugares.map(l => `${l.letra} = ${nombreLugar(l, idioma).replace(/^(el|la|the) /, '')}`).join('; ');
 
 export function mapaDe(it, idioma, { conCamino = false } = {}) {
@@ -195,9 +197,9 @@ export function enunciado5(it, idioma) {
   }
   const a = lugarDe(it, it.desde), b = lugarDe(it, it.hasta);
   if (it.modo === 'recorrido') {
-    return `${ley}${pregunta(en ? `To go from ${nombreLugar(a, 'en')} (${a.letra}) to ${nombreLugar(b, 'en')} (${b.letra}), which route is right? (North is up; first east or west, then north or south.)` : `Para ir de ${nombreLugar(a, 'es')} (${a.letra}) a ${nombreLugar(b, 'es')} (${b.letra}), ¿qué recorrido es el correcto? (El norte está arriba; primero al este o al oeste y después al norte o al sur.)`)}`;
+    return `${ley}${pregunta(en ? `To go from ${nombreLugar(a, 'en')} (${a.letra}) to ${nombreLugar(b, 'en')} (${b.letra}), which route is right? (North is up; first east or west, then north or south.)` : `Para ir ${conPrep('de', a)} (${a.letra}) ${conPrep('a', b)} (${b.letra}), ¿qué recorrido es el correcto? (El norte está arriba; primero al este o al oeste y después al norte o al sur.)`)}`;
   }
-  return `${ley}${pregunta(en ? `The dashed path goes from ${nombreLugar(a, 'en')} (${a.letra}) to ${nombreLugar(b, 'en')} (${b.letra}). Which route does it show? (North is up.)` : `El camino a trazos va de ${nombreLugar(a, 'es')} (${a.letra}) a ${nombreLugar(b, 'es')} (${b.letra}). ¿Qué recorrido representa? (El norte está arriba.)`)}`;
+  return `${ley}${pregunta(en ? `The dashed path goes from ${nombreLugar(a, 'en')} (${a.letra}) to ${nombreLugar(b, 'en')} (${b.letra}). Which route does it show? (North is up.)` : `El camino a trazos va ${conPrep('de', a)} (${a.letra}) ${conPrep('a', b)} (${b.letra}). ¿Qué recorrido representa? (El norte está arriba.)`)}`;
 }
 export const etiqueta5 = (it, i, idioma) => G.recorridoATexto(it.opciones[i].r, idioma);
 

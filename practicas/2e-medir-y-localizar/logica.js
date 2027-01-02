@@ -198,8 +198,8 @@ export const MAGNITUD_BANCO = [
   { id: 'forrar-libro', mag: 'sup', es: 'cuánto papel hace falta para forrar la tapa de un libro', en: 'how much paper is needed to cover the front of a book' },
   { id: 'abre-puerta', mag: 'ang', es: 'cuánto se abre una puerta', en: 'how far a door opens' },
   { id: 'rampa', mag: 'ang', es: 'cuánto se inclina una rampa', en: 'how much a ramp is tilted' },
-  { id: 'escalera-tijera', mag: 'ang', es: 'cuánto se separan las patas de una escalera de tijera', en: 'how far apart the legs of a stepladder are' },
-  { id: 'compas', mag: 'ang', es: 'cuánto se abre un compás', en: 'how wide a pair of compasses is opened' },
+  { id: 'noria', mag: 'ang', es: 'cuánto gira una noria mientras una cabina sube de abajo arriba', en: 'how far a Ferris wheel turns while a car goes from the bottom to the top' },
+  { id: 'media-vuelta', mag: 'ang', es: 'cuánto gira alguien que da media vuelta', en: 'how far someone turns when they do a half turn' },
   { id: 'minutero', mag: 'ang', es: 'cuánto ha girado el minutero de un reloj en un cuarto de hora', en: 'how far the minute hand of a clock has turned in a quarter of an hour' },
 ];
 

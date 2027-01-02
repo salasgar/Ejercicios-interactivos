@@ -269,3 +269,27 @@ test('reserva: sin casos de hoja ni de examen y el generador no los saca', () =>
   assert.equal(HUELLAS_EXAMEN.size, 0);
   assert.equal(L.esReservado(1, { ctx: 'lapiz', m: 150, a: 'mm' }), false);
 });
+
+// Tarea 81 (revisión del tema GEO): tres textos.
+// - Ej. 2: «cuánto se abre un compás» y «cuánto se separan las patas de una escalera de tijera» son también longitudes (el compás
+//   se abre 3 cm; las patas se separan 80 cm): la magnitud «Longitud» era otra respuesta buena. Ahora son giros sin duda.
+// - Ej. 3: «también se multiplica por 4» cuando el lado se multiplica por 2 no tiene sentido: «también» solo con el mismo número.
+// - Ej. 5: «va de el parque a el teatro» → «va del parque al teatro».
+test('ej. 2, 3 y 5: sin situaciones de ángulo que sean también longitudes, «también» solo con el mismo factor y «del», «al»', () => {
+  for (const c of L.MAGNITUD_BANCO.filter(x => x.mag === 'ang')) {
+    assert.ok(!/se abre un compás|se separan|how far apart|how wide/.test(c.es + c.en), c.id);
+  }
+  for (const it of generarN(L.generar3, 8105, 2000)) {
+    for (const idioma of ['es', 'en']) {
+      const t = enunciado3(it, idioma);
+      assert.equal(/también|also/.test(t), it.dc === 1, t);
+    }
+  }
+  let rutas = 0;
+  for (const it of generarN(L.generar5, 8106, 3000)) {
+    const t = enunciado5(it, 'es');
+    assert.ok(!/\b(de|a) el\b/.test(t), t);
+    if (/ (del|al) /.test(t)) rutas++;
+  }
+  assert.ok(rutas > 100);
+});
