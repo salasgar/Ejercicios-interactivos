@@ -52,11 +52,13 @@ export const enunciado2 = (it, idioma) => {
 export const enunciado3 = (it, idioma) => problema(`«${textoSituacion3(it, idioma)}»`)
   + pregunta(idioma === 'en' ? 'What is measured here, and in which unit is it usually given?' : '¿Qué se mide aquí y en qué unidad se suele dar?');
 
+/** «de» + lo que sigue, con «de el» contraído («del depósito de gasolina de un coche»). */
+const deEl = t => (t.startsWith('el ') ? `del ${t.slice(3)}` : `de ${t}`);
 export const enunciado4 = (it, idioma) => {
   const cap = it.escala === 'capacidad';
   return pregunta(idioma === 'en'
     ? `Which of these is the most realistic ${cap ? 'capacity' : 'volume'} of ${objeto4(it, 'en')}?`
-    : `¿Cuál de estas cantidades es más creíble como ${cap ? 'capacidad' : 'volumen'} de ${objeto4(it, 'es')}?`);
+    : `¿Cuál de estas cantidades es más creíble como ${cap ? 'capacidad' : 'volumen'} ${deEl(objeto4(it, 'es'))}?`);
 };
 export const enunciadoDe = (ej, it, idioma) => [null, enunciado1, enunciado2, enunciado3, enunciado4][ej](it, idioma);
 
