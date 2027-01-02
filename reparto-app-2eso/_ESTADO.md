@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-02T14:46:35Z por s-20270102T144549-03e692ca (P2E T83, relevo: su fila y la hora)
+Regenerado: 2027-01-02T15:21:27Z por s-20270102T144549-03e692ca (P2E T83, al cerrar la 83: su fila, su línea del registro y la hora)
 
 ## Antes de hacer nada
 
@@ -123,7 +123,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 80 | Revisar las prácticas de 2.º del tema FUN (Funciones) | 71 | 90 min | ALTO | — | LISTA (s-20270102T050624-713556e7, relevo, 2027-01-02T05:39:23Z) |
 | 81 | Revisar las prácticas de 2.º del tema GEO (Geometría plana) | 72 | 90 min | ALTO | — | LISTA (s-20270102T014630-0309ed5b, 2027-01-02T03:03:53Z) |
 | 82 | Revisar las prácticas de 2.º del tema CUE (Cuerpos geométricos) | 73 | 90 min | ALTO | — | LISTA (s-20270102T052629-b7aec57a, relevo de s-20270102T015649-3d6fb67a, 2027-01-02T06:11:33Z) |
-| 83 | Revisar las prácticas de 2.º del tema EST (Estadística) | 74 | 90 min | ALTO | — | EN CURSO (s-20270102T144549-03e692ca, relevo de s-20270102T045659-60c51656, desde 2027-01-02T14:45Z) |
+| 83 | Revisar las prácticas de 2.º del tema EST (Estadística) | 74 | 90 min | ALTO | — | LISTA (s-20270102T144549-03e692ca, relevo de s-20270102T045659-60c51656, 2027-01-02T15:21:00Z) |
 | 84 | Publicar en el catálogo las prácticas de 2.º revisadas (`disponible: true`) | 75, 76, 77, 78, 79, 80, 81, 82, 83 | 45 min | MEDIO | — | PENDIENTE |
 | 85 | Activar 2.º para los alumnos (septiembre de 2027) | 06, 84, firma F1, Juan Luis: reglas de Firestore publicadas | 120 min | ALTO | — | PENDIENTE |
 | 86 | Temporización de 2.º en la app: semanas, fechas de las unidades y plantilla de tareas | 84, Juan Luis: temporización de 2.º decidida | 90 min | MEDIO | — | PENDIENTE |
@@ -181,6 +181,7 @@ Bandas: ALTO = Opus 5.6, esfuerzo Alto · MEDIO = Sonnet 5.6, esfuerzo Medio · 
 - 75 · s-20270102T040711-5ba8c71f · 2027-01-02T04:46:11Z · 40 min · `salidas/75-revision-ent/ENTREGA.md`: las siete de ENT APROBADAS (117-119, 155, 156, 170, 171), ninguna reabierta; 13 arreglos con su test (feedback ligado al error en potencias, raíces, exponente negativo y notación; «600.000» rechazado en notación; «05 es 5»; igualdad encadenada falsa en el cálculo mental; temperatura de −40 a 50 °C acotada; casos de la hoja «Before we start» reservados; selector CSS roto en Léelo; «exponent» → «index»); barrido de 580 000 ítems y Chrome 116/116 sin fallos; npm test 5541/5541; una decisión para Juan Luis (exponent o index)
 - 80 · s-20270102T050624-713556e7 (relevo de s-20270102T005619-ca3bd92f) · 2027-01-02T05:39:23Z · ~49 min + 32 min de relevo · `salidas/80-revision-fun/ENTREGA.md`: **las ocho de FUN APROBADAS** (138-142, 165, 180, 181), ninguna reabierta; barrido 20 000 × 31 con 0 fallos (repetido en HEAD), a mano 930 enunciados, sin hojas de papel del tema (reserva vacía); 13 arreglos con su test, dos del relevo vistos en Chrome (la instrucción fija de tocar la gráfica salía en el rojo de los avisos todo el ítem; « ; » en «Has marcado»); Chrome 124/124 en copia de HEAD; npm test 5575/5575; dos decisiones para Juan Luis (el vértice con −b : 2a o con la tabla; *linear* o *affine*)
 - 77 · s-20270102T081642-29030d3c (relevo de s-20270102T043635-87aa2c08) · 2027-01-02T08:45:47Z · ~135 min en dos sesiones · revisión del tema PRO: las ocho APROBADAS, 18 arreglos (12 + 6 del relevo), ENTREGA d9983242; npm test 5586/5586; Chrome 124/124; barrido 620 000 sin fallos
+- 83 · s-20270102T144549-03e692ca (relevo de s-20270102T045659-60c51656, que relevaba a s-20270102T001637-9596a6d7) · 2027-01-02T15:21:00Z · ~57 min en tres sesiones · `salidas/83-revision-est/ENTREGA.md`: las siete de EST APROBADAS (150-154, 186, 187), ninguna reabierta; 12 arreglos con su test (una pregunta con tres buenas en población ej. 3; `generar` que lanzaba en frecuencias ej. 3; atípico dudoso en analiza ej. 2; muestra del colegio en inglés; puntuación de «Has elegido …» y de las conclusiones; «de el equipo»); barrido 560 000 y Chrome 112 combinaciones sin fallos; npm test 5594/5594. Con la 83, las 75-83 están LISTAS: la 84 ya puede abrirse
 
 ## Incidencias de coordinación
 
