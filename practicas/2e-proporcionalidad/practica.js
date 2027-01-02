@@ -4,10 +4,10 @@
 
 import { arrancar } from '../_comun/base.js';
 import { elecciones } from '../_comun/piezas.js';
-import { deTexto, aTexto } from '../_comun/decimales.js';
+import { aTexto } from '../_comun/decimales.js';
 import {
   generarDirecta, clave1, errorDirecta, generarInversa, clave2, errorInversa, generarCompuesta, clave3, errorCompuesta,
-  generarMetodo, clave4, errorMetodoElegido, NOMBRE_METODO,
+  generarMetodo, clave4, errorMetodoElegido, NOMBRE_METODO, leerRespuesta,
 } from './logica.js';
 import {
   TX, enunciado1, explica1, unidadEj1, enunciado2, explica2, unidadEj2, enunciado3, explica3, unidadEj3,
@@ -30,7 +30,7 @@ function montarEscrito({ enunciado, explica, errorDe, unidad }) {
       <button type="button" class="comprobar" disabled>${api.t.comprobar}</button>`;
     const campo = contenedor.querySelector('#campo');
     const boton = contenedor.querySelector('.comprobar');
-    const leer = () => deTexto(campo.value);
+    const leer = () => leerRespuesta(campo.value, it, errorDe);
     const actualizar = () => {
       const malo = campo.value.trim() !== '' && leer() === null;
       campo.classList.toggle('campo-numero--malo', malo);

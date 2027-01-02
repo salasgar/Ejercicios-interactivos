@@ -15,6 +15,7 @@
 //            Si el problema es de porcentaje, reparto o escala NO se ofrece «directa» (también se resolvería con ella).
 
 import { huella } from '../_comun/proporcion.js';
+import { deTexto } from '../_comun/decimales.js';
 import { CASOS_HOJA, HUELLAS_EXAMEN } from './reserva.js';
 
 // --- Errores con nombre ------------------------------------------------------------------
@@ -98,6 +99,21 @@ function clasificar(v, buena, errores) {
 }
 const mcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 const rango = (a, b, paso = 1) => { const r = []; for (let x = a; x <= b; x += paso) r.push(x); return r; };
+
+/**
+ * Tarea 77: lo que teclea el alumno, como Decimal (o null). Los espacios son separadores de miles («43 750»). «1.200» o
+ * «1,200» se leen como decimal (1,2), salvo que así fallen y como miles (1200) acierten: entonces es el separador de miles
+ * (como hizo la 76 en 2e-problemas-fracciones). `errorDe(it, v)` es el del ejercicio: null si v es la buena.
+ */
+export function leerRespuesta(texto, it, errorDe) {
+  const t = String(texto ?? '').trim().replace(/[\s\u00a0\u202f]+/g, '');
+  const v = deTexto(t);
+  if (/^\d{1,3}([.,]\d{3})+$/.test(t) && (v === null || errorDe(it, v) !== null)) {
+    const w = deTexto(t.replace(/[.,]/g, ''));
+    if (v === null || errorDe(it, w) === null) return w;
+  }
+  return v;
+}
 
 // --- Casos reservados -------------------------------------------------------------------
 

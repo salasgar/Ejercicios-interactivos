@@ -9,6 +9,7 @@
 //   Ej. 4  dos variaciones seguidas: el índice total o el porcentaje total de aumento o de disminución.
 
 import { huella } from '../_comun/proporcion.js';
+import { deTexto } from '../_comun/decimales.js';
 import { CASOS_HOJA, HUELLAS_EXAMEN } from './reserva.js';
 
 // --- Errores con nombre ------------------------------------------------------------------
@@ -56,6 +57,21 @@ const mult10 = r => rac(r.n * 10, r.d);
 const div10 = r => rac(r.n, r.d * 10);
 /** El índice de variación (100 + s·p) / 100 como racional. */
 export const indice = (s, p) => rac(100 + s * p, 100);
+
+/**
+ * Tarea 77: lo que teclea el alumno, como Decimal (o null). Los espacios son separadores de miles («43 750»). «1.200» o
+ * «1,200» se leen como decimal (1,2), salvo que así fallen y como miles (1200) acierten: entonces es el separador de miles
+ * (como hizo la 76 en 2e-problemas-fracciones). `errorDe(it, v)` es el del ejercicio: null si v es la buena.
+ */
+export function leerRespuesta(texto, it, errorDe) {
+  const t = String(texto ?? '').trim().replace(/[\s\u00a0\u202f]+/g, '');
+  const v = deTexto(t);
+  if (/^\d{1,3}([.,]\d{3})+$/.test(t) && (v === null || errorDe(it, v) !== null)) {
+    const w = deTexto(t.replace(/[.,]/g, ''));
+    if (v === null || errorDe(it, w) === null) return w;
+  }
+  return v;
+}
 
 // --- Casos reservados -------------------------------------------------------------------
 
