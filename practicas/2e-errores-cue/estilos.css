@@ -1,1 +1,8 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Caza el error (cuerpos geométricos): solo lo que no está ya en ../_comun/estilos.css. */
+.instruccion { text-align: center; color: #444; font-size: .95rem; }
+.figura-cuerpo { margin: .4rem auto .8rem; max-width: 420px; }
+.figura-cuerpo svg { width: 100%; height: auto; }
+.pasos-ayuda { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.pasos-ayuda li { margin-bottom: .3rem; overflow-wrap: anywhere; }
+.elecciones--textos { display: grid; gap: .6rem; }
+.elecciones--textos .eleccion { min-height: 44px; text-align: left; font-size: 1.1rem; }
