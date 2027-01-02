@@ -259,7 +259,77 @@ export function explica5(it, { idioma, tt }) {
 // --- Feedback de un fallo --------------------------------------------------------------
 
 /** Fallo: lo que escribió el alumno (HTML ya formado, en `escrito`) seguido de la explicación del ítem. */
-export function feedback(ejercicio, it, textoEscrito, textos, extra = '') {
+export function feedback(ejercicio, it, textoEscrito, textos, extra = '', error = null) {
   const explica = { 1: explica1, 2: explica2, 3: explica3, 4: explica4, 5: explica5 }[ejercicio](it, textos);
-  return `<p>${textos.tt(ejercicio === 3 ? TX.comunes.tu_orden : TX.comunes.tu_respuesta)} ${cuenta(textoEscrito)}.</p>${extra}${explica}`;
+  const f = error ? pistaError(ejercicio, it, error) : null;
+  return `<p>${textos.tt(ejercicio === 3 ? TX.comunes.tu_orden : TX.comunes.tu_respuesta)} ${cuenta(textoEscrito)}.</p>${extra}${f ? `<p class="pista">${textos.tt(f)}.</p>` : ''}${explica}`;
+}
+
+// --- Qué ha pasado: una frase por error con nombre, con los números del ítem -------------------
+// Regla 4 de las prácticas: el feedback de un fallo dice qué ha pasado, no solo cómo se hace (tarea 75, revisión de ENT).
+// «mantisa-sin-normalizar» ya tiene su frase (`bien_escrita`, en `extra`).
+const P = (es, en) => ({ es, en });
+const lugares = (k, idioma) => (idioma === 'es' ? `${k} ${k === 1 ? 'lugar' : 'lugares'}` : `${k} ${k === 1 ? 'place' : 'places'}`);
+
+/** La frase del error `id` en el ejercicio `ej` con los números del ítem, o null. */
+export function pistaError(ej, it, id) {
+  if (ej === 3) {
+    const exps = it.cartas.map(c => c.e);
+    const min = Math.min(...exps);
+    const lista = [...new Set(exps)].sort((a, b) => a - b).map(fmt).join(', ');
+    return {
+      'orden-al-reves': it.creciente ? P('Lo has ordenado al revés: se pide de menor a mayor', 'You put them in the opposite order: it asks for smallest first')
+        : P('Lo has ordenado al revés: se pide de mayor a menor', 'You put them in the opposite order: it asks for largest first'),
+      'ordena-por-la-mantisa': P(`Has ordenado por la mantisa: primero mandan los exponentes (${lista})`, `You ordered them by the front number: the indices come first (${lista})`),
+      'ordena-por-el-exponente-sin-signo': P(`Has comparado los exponentes sin su signo: de ${lista}, el menor es ${fmt(min)}`, `You compared the indices without their signs: of ${lista}, the smallest is ${fmt(min)}`),
+    }[id] ?? null;
+  }
+  const n = ej === 4 ? resultadoEj4(it) : it.n;
+  const e = n.e;
+  const ae = Math.abs(e);
+  const m = idioma => mant(n, idioma);
+  if (ej === 4) {
+    const { a, b } = it;
+    const crudo = exponenteCrudoEj4(it);
+    return {
+      'no-ajusta-el-exponente': P(`La mantisa ${m('es')} está bien, pero al mover la coma cambia el exponente: ${fmt(crudo)} pasa a ${fmt(e)}`, `The front number ${m('en')} is right, but moving the point changes the index: ${fmt(crudo)} becomes ${fmt(e)}`),
+      'multiplica-los-exponentes': P(`Has multiplicado los exponentes (${fmt(a.e)} · ${entreParentesis(b.e)}): al multiplicar, se suman`, `You multiplied the indices (${fmt(a.e)} · ${entreParentesis(b.e)}): when multiplying, they are added`),
+      'resta-los-exponentes': P(`Has restado los exponentes: al multiplicar se suman, ${fmt(a.e)} + ${entreParentesis(b.e)}`, `You subtracted the indices: when multiplying they are added, ${fmt(a.e)} + ${entreParentesis(b.e)}`),
+      'suma-los-exponentes': P(`Has sumado los exponentes: al dividir se restan, ${fmt(a.e)} − ${entreParentesis(b.e)}`, `You added the indices: when dividing they are subtracted, ${fmt(a.e)} − ${entreParentesis(b.e)}`),
+      'divide-los-exponentes': P(`Has dividido los exponentes (${fmt(a.e)} : ${entreParentesis(b.e)}): al dividir, se restan`, `You divided the indices (${fmt(a.e)} : ${entreParentesis(b.e)}): when dividing, they are subtracted`),
+    }[id] ?? null;
+  }
+  if (ej === 5) {
+    const p = pantallaEj5(n);
+    return {
+      'ignora-el-signo-del-exponente': P(`El signo de detrás de la E es el del exponente: ${p} es ${m('es')} · 10${sup(e)}`, `The sign after the E is the sign of the index: ${p} is ${m('en')} · 10${sup(e)}`),
+      'mantisa-sin-coma': P(`La mantisa es el número de delante de la E, con su coma: ${m('es')}`, `The front number is the number before the E, with its point: ${m('en')}`),
+      'exponente-de-menos': P(`El exponente es el número de detrás de la E, tal cual: ${fmt(e)}`, `The index is the number after the E, just as it is: ${fmt(e)}`),
+    }[id] ?? null;
+  }
+  const grande = e > 0;
+  const comunes = {
+    'mantisa-sin-coma': P(`La mantisa lleva la coma detrás de la primera cifra: ${m('es')}`, `The front number has the point after the first digit: ${m('en')}`),
+    'un-cero-de-mas': P(`Te sobra un cero: la coma se mueve ${lugares(ae, 'es')}, no ${ae + 1}`, `One zero too many: the point moves ${lugares(ae, 'en')}, not ${ae + 1}`),
+    'un-cero-de-menos': P(`Te falta un cero: la coma se mueve ${lugares(ae, 'es')}, no ${ae - 1}`, `One zero too few: the point moves ${lugares(ae, 'en')}, not ${ae - 1}`),
+    'olvida-la-coma': P(`Has movido la coma desde el final de ${n.d}, no desde detrás de la primera cifra (${m('es')})`, `You moved the point from the end of ${n.d}, not from after the first digit (${m('en')})`),
+  };
+  if (comunes[id]) return comunes[id];
+  if (grande) {
+    return {
+      'exponente-igual-a-las-cifras': P(`El número tiene ${ae + 1} cifras, pero la coma se mueve ${lugares(ae, 'es')}: el exponente es ${ae}`, `The number has ${ae + 1} digits, but the point moves ${lugares(ae, 'en')}: the index is ${ae}`),
+      'cuenta-los-ceros': P(`Has contado solo los ceros: la coma pasa también por encima de las otras cifras, ${lugares(ae, 'es')}`, `You counted only the zeros: the point also moves past the other digits, ${lugares(ae, 'en')}`),
+      'exponente-de-menos': P(`Te falta un lugar: la coma se mueve ${lugares(ae, 'es')}, hasta detrás del ${n.d[0]}`, `One place short: the point moves ${lugares(ae, 'en')}, to just after the ${n.d[0]}`),
+      'exponente-negativo': P(`El número es mayor que 10: el exponente es positivo, ${ae}`, `The number is greater than 10: the index is positive, ${ae}`),
+      'mantisa-por-exponente': P(`Has multiplicado ${m('es')} · ${ae}: el exponente dice cuántos lugares se mueve la coma`, `You multiplied ${m('en')} · ${ae}: the index says how many places the point moves`),
+    }[id] ?? null;
+  }
+  return {
+    'exponente-positivo': it.tipo === 'decimal'
+      ? P(`El exponente ${fmt(e)} es negativo: la coma se mueve a la izquierda y sale un número menor que 1`, `The index ${fmt(e)} is negative: the point moves to the left and you get a number less than 1`)
+      : P(`El número es menor que 1: el exponente es negativo, ${fmt(e)}`, `The number is less than 1: the index is negative, ${fmt(e)}`),
+    'cuenta-los-ceros': P(`Has contado los ceros de detrás de la coma (${ae - 1}): la coma se mueve ${lugares(ae, 'es')}, hasta detrás del ${n.d[0]}`, `You counted the zeros after the point (${ae - 1}): the point moves ${lugares(ae, 'en')}, to just after the ${n.d[0]}`),
+    'cuenta-los-decimales': P(`Has contado todas las cifras decimales: la coma solo se mueve hasta detrás del ${n.d[0]}, ${lugares(ae, 'es')}`, `You counted all the decimal places: the point only moves to just after the ${n.d[0]}, ${lugares(ae, 'en')}`),
+    'cuenta-el-cero-de-delante': P(`Has contado también el 0 de delante de la coma: la coma se mueve ${lugares(ae, 'es')}`, `You also counted the 0 before the point: the point moves ${lugares(ae, 'en')}`),
+  }[id] ?? null;
 }

@@ -65,7 +65,7 @@ function montarDecimal({ ej, enunciado, explica, errorDe }) {
       const error = errorDe(it, v);
       api.responder({
         acierto: error === null,
-        html: textos => (error === null ? explica(it, textos) : feedback(ej, it, aTexto(v, idioma), textos)),
+        html: textos => (error === null ? explica(it, textos) : feedback(ej, it, aTexto(v, idioma), textos, '', error)),
         espera: 2800,
         ...(error === null ? {} : { error, respuesta: aTexto(v, 'en') }),
       });
@@ -98,7 +98,7 @@ function montarCientifica({ ej, enunciado, explica, errorDe }) {
       const extra = error === 'mantisa-sin-normalizar' ? `<p>${tt(TX.comunes.bien_escrita)}.</p>` : '';
       api.responder({
         acierto: error === null,
-        html: textos => (error === null ? explica(it, textos) : feedback(ej, it, escrito(x, n, idioma), textos, extra)),
+        html: textos => (error === null ? explica(it, textos) : feedback(ej, it, escrito(x, n, idioma), textos, extra, error)),
         espera: 2800,
         ...(error === null ? {} : { error, respuesta: `${aTexto(x, 'en')}e${n}` }),
       });
@@ -177,7 +177,7 @@ function montar3(contenedor, it, api) {
     boton.hidden = true;
     api.responder({
       acierto: error === null,
-      html: textos => (error === null ? explica3(it, textos) : feedback(3, it, suya, textos)),
+      html: textos => (error === null ? explica3(it, textos) : feedback(3, it, suya, textos, '', error)),
       espera: 3200,
       ...(error === null ? {} : { error, respuesta: orden.map(i => cartaTexto(it.cartas[i], 'en')).join(' ; ') }),
     });

@@ -95,3 +95,28 @@ test('2e-notacion-cientifica · el feedback de un fallo repite lo escrito y la e
     }
   }
 });
+
+// Tarea 75 (revisión de ENT): el feedback de un fallo decía «Tú has escrito …» y la explicación, sin decir qué había
+// pasado (regla 4). Cada error con nombre de los cinco ejercicios tiene su frase en los dos idiomas y sale en el feedback.
+test('2e-notacion-cientifica · cada error con nombre tiene su frase y sale en el feedback', () => {
+  const casos = [];
+  for (const it of generar(L.generarEj1, 731, 400)) for (const c of (it.tipo === 'cient' ? L.candidatosCientEj1(it.n) : L.candidatosDecimalEj1(it.n))) casos.push([1, it, c.id]);
+  for (const it of generar(L.generarEj2, 732, 400)) for (const c of (it.tipo === 'cient' ? L.candidatosCientEj2(it.n) : L.candidatosDecimalEj2(it.n))) casos.push([2, it, c.id]);
+  for (const it of generar(L.generarEj3, 733, 400)) for (const c of L.erroresEj3(it)) casos.push([3, it, c.id]);
+  for (const it of generar(L.generarEj4, 734, 400)) for (const c of L.candidatosEj4(it)) casos.push([4, it, c.id]);
+  for (const it of generar(L.generarEj5, 735, 400)) for (const c of L.candidatosEj5(it.n)) casos.push([5, it, c.id]);
+  const ids = new Set();
+  for (const [ej, it, id] of casos) {
+    ids.add(`${ej}|${id}`);
+    const f = X.pistaError(ej, it, id);
+    assert.ok(f && f.es && f.en, `ej. ${ej}, ${id}: sin frase`);
+    if (id !== 'orden-al-reves') assert.ok(/\d/.test(f.es) && /\d/.test(f.en), `ej. ${ej}, ${id}: sin números`);
+    for (const idioma of IDIOMAS) {
+      const html = X.feedback(ej, it, 'XYZ', ctx(idioma), '', id);
+      assert.ok(plano(html).includes(plano(f[idioma])) && limpio(html), `ej. ${ej}, ${id} (${idioma})`);
+      if (idioma === 'en') assert.doesNotMatch(plano(f.en), /\d,\d/, f.en);
+      else assert.doesNotMatch(plano(f.es).replace(/\d\.\d+E[+-]\d\d/g, ''), /\d\.\d/, f.es);
+    }
+  }
+  assert.ok(ids.size >= 25, `solo ${ids.size} errores distintos probados`);
+});
