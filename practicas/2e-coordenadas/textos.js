@@ -10,8 +10,8 @@ const P = (es, en) => ({ es, en });
 const cuenta = t => `<span class="cuenta">${t}</span>`;
 const lista = pasos => `<ol class="pasos-ayuda">${pasos.map(p => `<li>${p}</li>`).join('')}</ol>`;
 const par = n => (n < 0 ? `(${numeroTexto(n)})` : numeroTexto(n));
-const producto = (k, v) => (Math.abs(k) === 1 ? (k === 1 ? par(v) : `−${par(v)}`) : `${numeroTexto(k)}·${par(v)}`);
-const suma = (t1, n) => (n < 0 ? `${t1} − ${Math.abs(n)}` : `${t1} + ${n}`);
+const producto = (k, v) => (Math.abs(k) === 1 ? (k === 1 || v === 0 ? par(v) : `−${par(v)}`) : `${numeroTexto(k)}·${par(v)}`);
+const suma = (t1, n) => (n === 0 ? t1 : n < 0 ? `${t1} − ${Math.abs(n)}` : `${t1} + ${n}`);
 
 export const tablaHtml = (tabla, clase = 'tabla-valores') => {
   const fila = (cab, celdas) => `<tr><th scope="row">${cab}</th>${celdas.map(c => `<td>${c}</td>`).join('')}</tr>`;
@@ -122,12 +122,12 @@ export function explica2(it, { tt }) {
   const pasos = [`<li>${mira}</li>`];
   if (it.pregunta === 'si') {
     const mala = it.opciones.map((t, i) => [t, i]).filter(([, i]) => i !== it.correcta).map(([t]) => xRepetida(t));
-    pasos.push(`<li>${tt(P('Mira las x de cada tabla. En las otras tres hay una x repetida con distinta y:', 'Look at the x values of each table. In the other three one x is repeated with a different y:'))} ${mala.map(m => cuenta(`x = ${numeroTexto(m[0])} → y = ${numeroTexto(m[1])} / ${numeroTexto(m[2])}`)).join('; ')}.</li>`);
+    pasos.push(`<li>${tt(P('Mira las x de cada tabla. En las otras tres hay una x repetida con distinta y:', 'Look at the x values of each table. In the other three one x is repeated with a different y:'))} ${mala.map(m => cuenta(`x = ${numeroTexto(m[0])} → y = ${numeroTexto(m[1])} ${tt(P('e', 'and'))} y = ${numeroTexto(m[2])}`)).join('; ')}.</li>`);
     pasos.push(`<li>${tt(P('En la tabla buena todas las x son distintas.', 'In the right table all the x values are different.'))}</li>`);
     return `<ol class="pasos-ayuda">${pasos.join('')}</ol><p>${tt(P('La función es la tabla', 'The function is table'))} ${cuenta(it.correcta + 1)}.</p>`;
   }
   const m = xRepetida(it.opciones[it.correcta]);
-  pasos.push(`<li>${tt(P('Mira las x de cada tabla. En la buena hay una x repetida con distinta y:', 'Look at the x values of each table. In the right one an x is repeated with a different y:'))} ${cuenta(`x = ${numeroTexto(m[0])} → y = ${numeroTexto(m[1])} / ${numeroTexto(m[2])}`)}.</li>`);
+  pasos.push(`<li>${tt(P('Mira las x de cada tabla. En la buena hay una x repetida con distinta y:', 'Look at the x values of each table. In the right one an x is repeated with a different y:'))} ${cuenta(`x = ${numeroTexto(m[0])} → y = ${numeroTexto(m[1])} ${tt(P('e', 'and'))} y = ${numeroTexto(m[2])}`)}.</li>`);
   pasos.push(`<li>${tt(P('En las otras tres cada x aparece con una sola y (aunque alguna y se repita).', 'In the other three every x appears with only one y (even if some y is repeated).'))}</li>`);
   return `<ol class="pasos-ayuda">${pasos.join('')}</ol><p>${tt(P('La que no es función es la tabla', 'The table that is not a function is table'))} ${cuenta(it.correcta + 1)}.</p>`;
 }
@@ -148,11 +148,12 @@ export function explica4(it, { tt }) {
   const x = it.xs[it.hueco];
   const { m, n, solucion } = it;
   const mult = m * x;
-  return `${lista([
-    `${tt(P(`Sustituye x por ${numeroTexto(x)}`, `Replace x with ${numeroTexto(x)}`))}: ${cuenta(`y = ${suma(producto(m, x), n)}`)}`,
-    `${tt(P('Haz la multiplicación', 'Do the multiplication'))}: ${cuenta(`y = ${suma(numeroTexto(mult), n)}`)}`,
-    `${tt(P('Suma', 'Add'))}: ${cuenta(`y = ${numeroTexto(solucion)}`)}`,
-  ])}<p>${tt(P('El número del hueco es', 'The number in the gap is'))} ${cuenta(numeroTexto(solucion))}.</p>`;
+  // Tarea 80: sin repetir una línea cuando no hay nada que multiplicar («y = 0 + 5» → «y = 0 + 5») ni que sumar (n = 0).
+  const sustituida = `y = ${suma(producto(m, x), n)}`, multiplicada = `y = ${suma(numeroTexto(mult), n)}`, final = `y = ${numeroTexto(solucion)}`;
+  const pasos = [`${tt(P(`Sustituye x por ${numeroTexto(x)}`, `Replace x with ${numeroTexto(x)}`))}: ${cuenta(sustituida)}`];
+  if (multiplicada !== sustituida) pasos.push(`${tt(P(n === 0 ? 'Multiplica' : 'Haz la multiplicación', n === 0 ? 'Multiply' : 'Do the multiplication'))}: ${cuenta(multiplicada)}`);
+  if (final !== multiplicada) pasos.push(`${tt(P('Suma', 'Add'))}: ${cuenta(final)}`);
+  return `${lista(pasos)}<p>${tt(P('El número del hueco es', 'The number in the gap is'))} ${cuenta(numeroTexto(solucion))}.</p>`;
 }
 
 // --- Textos generales ---------------------------------------------------------------------------------------------
