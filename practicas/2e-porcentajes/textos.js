@@ -179,7 +179,7 @@ export function explica3(it, { tt, idioma }) {
     `${tt(P('Escribe el porcentaje como decimal', 'Write the percentage as a decimal'))}: ${cuenta(`${fmt(rac(it.t, 10), idioma)} : 100 = ${c}`)}`,
     `${tt(P('Multiplica la cantidad por ese decimal', 'Multiply the amount by that decimal'))}: ${cuenta(`${fmt(it.A, idioma)} · ${c} = ${fmt(r, idioma)}`)}`,
   ];
-  if (it.t > 1000) pasos.push(tt(P('Como es más del 100 %, el resultado es mayor que la cantidad.', 'Since it is more than 100 %, the result is bigger than the amount.')));
+  if (it.t > 1000) pasos.push(tt(P('Como es más del 100 %, el resultado es mayor que la cantidad.', 'Since it is more than 100%, the result is bigger than the amount.')));
   return `${lista(pasos)}${final(tt, conUnidad(fmt(r, idioma), CTX3T[it.ctx].uy, idioma))}`;
 }
 
@@ -249,10 +249,10 @@ export function explica4(it, { tt, idioma }) {
   const c = fmt(rac(it.a, it.T), idioma);
   const pasos = it.tpl === 'comp'
     ? [
-      tt(P('La cantidad del año pasado es el total, el 100 %.', 'Last year’s amount is the whole, 100 %.')),
+      tt(P('La cantidad del año pasado es el total, el 100 %.', 'Last year’s amount is the whole, 100%.')),
       `${tt(P('Divide la cantidad de este año entre la del año pasado', 'Divide this year’s amount by last year’s'))}: ${cuenta(`${a} : ${T} = ${c}`)}`,
       `${tt(P('Multiplica por 100', 'Multiply by 100'))}: ${cuenta(`${c} · 100 = ${R}`)}`,
-      tt(P('Pasa del 100 %: hay más que el año pasado.', 'It is over 100 %: there is more than last year.')),
+      tt(P('Pasa del 100 %: hay más que el año pasado.', 'It is over 100%: there is more than last year.')),
     ]
     : [
       `${tt(P('Divide la parte entre el total', 'Divide the part by the whole'))}: ${cuenta(`${a} : ${T} = ${c}`)}`,
