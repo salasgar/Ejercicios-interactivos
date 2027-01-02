@@ -12,6 +12,8 @@ const lista = pasos => `<ol class="pasos-ayuda">${pasos.map(p => `<li>${p}</li>`
 const MENOS = '−';
 const Q = x => G.exacto(x);
 const solucion = (tt, t) => `<p>${tt(P('Solución', 'Solution'))}: ${cuenta(t)}</p>`;
+/** Tarea 80: una cantidad de dinero con céntimos va con dos cifras («3,50 €», no «3,5 €»); las enteras, sin ellas («25 €»). */
+const eur = (x, idioma) => (Q(x).esEntera() ? txt(x, idioma) : Q(x).valor().toFixed(2).replace('.', idioma === 'en' ? '.' : ','));
 /** Un número entre paréntesis si es negativo o fracción (para ponerlo detrás de un signo o de un producto). */
 const pa = (x, idioma) => (Q(x).valor() < 0 || !Q(x).esEntera() ? `(${txt(x, idioma)})` : txt(x, idioma));
 
@@ -51,23 +53,23 @@ export const enunciado1 = (it, idioma) => {
 /** Cómo se escriben las cantidades de cada contexto. */
 const TEXTO2 = {
   taxi: (it, i) => (i === 'en'
-    ? `A taxi charges ${txt(it.a, i)} € to start and ${txt(it.b, i)} € for every kilometre. How much does a ${txt(it.x, i)} km ride cost?`
-    : `Un taxi cobra ${txt(it.a, i)} € de bajada de bandera y ${txt(it.b, i)} € por cada kilómetro. ¿Cuánto cuesta un trayecto de ${txt(it.x, i)} km?`),
+    ? `A taxi charges ${eur(it.a, i)} € to start and ${eur(it.b, i)} € for every kilometre. How much does a ${txt(it.x, i)} km ride cost?`
+    : `Un taxi cobra ${eur(it.a, i)} € de bajada de bandera y ${eur(it.b, i)} € por cada kilómetro. ¿Cuánto cuesta un trayecto de ${txt(it.x, i)} km?`),
   gimnasio: (it, i) => (i === 'en'
-    ? `A gym charges a ${txt(it.a, i)} € joining fee and ${txt(it.b, i)} € a month. How much do you pay in total in ${txt(it.x, i)} months?`
-    : `Un gimnasio cobra ${txt(it.a, i)} € de matrícula y ${txt(it.b, i)} € al mes. ¿Cuánto se paga en total en ${txt(it.x, i)} meses?`),
+    ? `A gym charges a ${eur(it.a, i)} € joining fee and ${eur(it.b, i)} € a month. How much do you pay in total in ${txt(it.x, i)} months?`
+    : `Un gimnasio cobra ${eur(it.a, i)} € de matrícula y ${eur(it.b, i)} € al mes. ¿Cuánto se paga en total en ${txt(it.x, i)} meses?`),
   bici: (it, i) => (i === 'en'
-    ? `To hire a bike you pay a ${txt(it.a, i)} € fee plus ${txt(it.b, i)} € for every hour. How much does it cost to hire it for ${txt(it.x, i)} hours?`
-    : `Para alquilar una bicicleta se paga una cuota de ${txt(it.a, i)} € más ${txt(it.b, i)} € por cada hora. ¿Cuánto cuesta alquilarla ${txt(it.x, i)} horas?`),
+    ? `To hire a bike you pay a ${eur(it.a, i)} € fee plus ${eur(it.b, i)} € for every hour. How much does it cost to hire it for ${txt(it.x, i)} hours?`
+    : `Para alquilar una bicicleta se paga una cuota de ${eur(it.a, i)} € más ${eur(it.b, i)} € por cada hora. ¿Cuánto cuesta alquilarla ${txt(it.x, i)} horas?`),
   fontanero: (it, i) => (i === 'en'
-    ? `A plumber charges ${txt(it.a, i)} € for the call-out and ${txt(it.b, i)} € for every hour of work. How much does a ${txt(it.x, i)}-hour repair cost?`
-    : `Un fontanero cobra ${txt(it.a, i)} € por el desplazamiento y ${txt(it.b, i)} € por cada hora de trabajo. ¿Cuánto cuesta una reparación de ${txt(it.x, i)} horas?`),
+    ? `A plumber charges ${eur(it.a, i)} € for the call-out and ${eur(it.b, i)} € for every hour of work. How much does a ${txt(it.x, i)}-hour repair cost?`
+    : `Un fontanero cobra ${eur(it.a, i)} € por el desplazamiento y ${eur(it.b, i)} € por cada hora de trabajo. ¿Cuánto cuesta una reparación de ${txt(it.x, i)} horas?`),
   deposito: (it, i) => (i === 'en'
     ? `A tank holds ${txt(it.a, i)} litres and empties at ${txt(it.b, i)} litres per minute. How many litres are left after ${txt(it.x, i)} minutes?`
     : `Un depósito tiene ${txt(it.a, i)} litros y se vacía a ${txt(it.b, i)} litros por minuto. ¿Cuántos litros quedan al cabo de ${txt(it.x, i)} minutos?`),
   tarjeta: (it, i) => (i === 'en'
-    ? `A bus card has ${txt(it.a, i)} € of credit and every journey costs ${txt(it.b, i)} €. How much credit is left after ${txt(it.x, i)} journeys?`
-    : `Una tarjeta de autobús tiene ${txt(it.a, i)} € de saldo y cada viaje cuesta ${txt(it.b, i)} €. ¿Cuánto saldo queda después de ${txt(it.x, i)} viajes?`),
+    ? `A bus card has ${eur(it.a, i)} € of credit and every journey costs ${eur(it.b, i)} €. How much credit is left after ${txt(it.x, i)} journeys?`
+    : `Una tarjeta de autobús tiene ${eur(it.a, i)} € de saldo y cada viaje cuesta ${eur(it.b, i)} €. ¿Cuánto saldo queda después de ${txt(it.x, i)} viajes?`),
 };
 export const unidad2 = it => CONTEXTOS2[it.ctx].uy;
 export const enunciado2 = (it, idioma) => pregunta(TEXTO2[it.ctx](it, idioma));
@@ -109,7 +111,9 @@ export function explica2(it, { tt, idioma }) {
   const fija = crece
     ? tt(P('La parte fija (lo que se paga una sola vez) es n; lo que se paga por cada unidad es la pendiente m', 'The fixed part (paid only once) is n; what you pay for each unit is the gradient m'))
     : tt(P('Lo que hay al principio es n; lo que baja por cada unidad es la pendiente m, y es negativa', 'What there is at the start is n; what goes down for each unit is the gradient m, and it is negative'));
-  const formula = `y = ${txt(it.m, idioma)}x ${it.n.valor() < 0 ? MENOS : '+'} ${txt(Q(it.n).valor() < 0 ? Q(it.n).opuesta() : it.n, idioma)}`;
+  // Tarea 80: sin «1x» ni «−1x» («y = 1x + 4» → «y = x + 4»).
+  const coef = Q(it.m).equals(Q(1)) ? '' : Q(it.m).equals(Q(-1)) ? MENOS : txt(it.m, idioma);
+  const formula = `y = ${coef}x ${it.n.valor() < 0 ? MENOS : '+'} ${txt(Q(it.n).valor() < 0 ? Q(it.n).opuesta() : it.n, idioma)}`;
   const cuentaPaso = crece
     ? `${txt(b, idioma)} · ${txt(x, idioma)} + ${txt(a, idioma)} = ${txt(bx, idioma)} + ${txt(a, idioma)} = ${txt(it.resp, idioma)}`
     : `${txt(a, idioma)} ${MENOS} ${txt(b, idioma)} · ${txt(x, idioma)} = ${txt(a, idioma)} ${MENOS} ${txt(bx, idioma)} = ${txt(it.resp, idioma)}`;
@@ -117,7 +121,7 @@ export function explica2(it, { tt, idioma }) {
     `${fija}: ${cuenta(`n = ${txt(a, idioma)}, m = ${txt(it.m, idioma)}`)}.`,
     `${tt(P('La función es', 'The function is'))} ${cuenta(formula)}.`,
     `${tt(P('Se pone x', 'Put in x'))} = ${txt(x, idioma)}: ${cuenta(cuentaPaso)}.`,
-  ])}${solucion(tt, `y = ${txt(it.resp, idioma)} ${u}`)}`;
+  ])}${solucion(tt, `y = ${u === '€' ? eur(it.resp, idioma) : txt(it.resp, idioma)} ${u}`)}`;
 }
 
 export function explica3(it, { tt, idioma }) {
