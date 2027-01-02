@@ -48,3 +48,25 @@ test('ej. 3: el enunciado y el significado del signo salen limpios en los dos id
     }
   }
 });
+
+// Tarea 75 (revisión de ENT): en el cálculo mental, «−35 − 30 = −65 + 2 = −63» encadenaba una igualdad falsa
+// (−35 − 30 no es −65 + 2), y con 100 escrito la regla empezaba por «100 = 100:». Cada tramo de una cadena de la
+// explicación tiene que ser cierto, y «10² = 100» solo sale si la cuenta trae la potencia.
+test('ej. 4: las cuentas encadenadas del «No lo sé» son ciertas tramo a tramo, y sin «100 = 100»', () => {
+  const valor = t => Function(`return (${t.replace(/−/g, '-').replace(/·/g, '*').replace(/²/g, '**2').replace(/³/g, '**3')})`)();
+  const rng = crearRng(7501);
+  for (let i = 0; i < N; i++) {
+    const it = L.generar(4, rng);
+    for (const idioma of IDIOMAS) {
+      const html = X.explicaMental(it, ctx(idioma));
+      for (const m of html.matchAll(/<span class="cuenta">(.*?)<\/span>/g)) {
+        const tramos = plano(m[1]).split(' = ');
+        if (tramos.length < 2 || tramos.some(t => /[^\d\s−+·²³()]/.test(t))) continue;
+        const v = tramos.map(valor);
+        assert.ok(v.every(x => x === v[0]), `${it.expr}: ${plano(m[1])}`);
+      }
+      assert.doesNotMatch(plano(html), /\b(10|100|1000) = \1\b/, `${it.expr}: ${plano(html)}`);
+      if (it.tipo === 'pot10' && it.forma !== 'pot' && !/^10+$/.test(it.lit)) assert.match(plano(html), new RegExp(`${it.lit} = ${10 ** it.k}`), it.expr);
+    }
+  }
+});

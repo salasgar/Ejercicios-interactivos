@@ -217,6 +217,9 @@ export function explicaProblema(item, { tt, idioma }) {
     + `${pasos(lineas)}<p>${significado(item, idioma)}</p>${respuesta(tt, cuenta(valorUnidad(valorProblema(item), item.ctx)))}`;
 }
 
+/** «10² = 100. » delante de la regla, solo si la cuenta trae la potencia (con 100 escrito, «100 = 100» sobra). */
+const potenciaEscrita = item => (/^10+$/.test(item.lit) ? '' : `${cuenta(`${item.lit} = ${10 ** item.k}`)}. `);
+
 /** Ejercicio 4: la estrategia, con los números del ítem. */
 export function explicaMental(item, { tt }) {
   let cuerpo;
@@ -227,7 +230,7 @@ export function explicaMental(item, { tt }) {
     cuerpo = `<p>${tt({
       es: `${item.c} es ${abajo ? `${item.R} − ${item.d}` : `${item.R} + ${item.d}`}: ${item.op === '+' ? 'sumar' : 'restar'} ${item.c} es ${item.op === '+' ? 'sumar' : 'restar'} ${item.R} y ${abajo === (item.op === '+') ? 'quitar' : 'añadir'} ${item.d}.`,
       en: `${item.c} is ${abajo ? `${item.R} − ${item.d}` : `${item.R} + ${item.d}`}: ${item.op === '+' ? 'adding' : 'subtracting'} ${item.c} is ${item.op === '+' ? 'adding' : 'subtracting'} ${item.R} and ${abajo === (item.op === '+') ? 'taking away' : 'adding'} ${item.d}.`,
-    })}</p><p>${cuenta(`${paso1} ${signoFinal} ${item.d} = ${fmt(item.valor)}`)}</p>`;
+    })}</p><p>${cuenta(`${fmt(item.a)} ${item.op} ${item.R} ${signoFinal} ${item.d} = ${paso1.split(' = ')[1]} ${signoFinal} ${item.d} = ${fmt(item.valor)}`)}</p>`;
   } else if (item.tipo === 'descompone') {
     const sgn = item.valor < 0 ? '−' : '';
     cuerpo = `<p>${tt({
@@ -246,13 +249,13 @@ export function explicaMental(item, { tt }) {
       : tt({ es: `Solo se eleva el 10; el menos se queda fuera: −10${'²³'[item.e - 2]} = −(10${'²³'[item.e - 2]}) = −${10 ** item.e}.`, en: `Only the 10 is raised to the power; the minus stays outside: −10${'²³'[item.e - 2]} = −(10${'²³'[item.e - 2]}) = −${10 ** item.e}.` })}</p>`;
   } else if (item.forma === 'por') {
     cuerpo = `<p>${tt({
-      es: `${item.lit === '10' || item.lit === '100' || item.lit === '1000' ? item.lit : `10${'²³'[item.k - 2]}`} = ${10 ** item.k}: multiplicar por ${10 ** item.k} es añadir ${item.k} ${plural(item.k, 'cero', 'ceros')}.`,
-      en: `${item.lit === '10' || item.lit === '100' || item.lit === '1000' ? item.lit : `10${'²³'[item.k - 2]}`} = ${10 ** item.k}: multiplying by ${10 ** item.k} adds ${item.k} ${plural(item.k, 'zero', 'zeros')}.`,
+      es: `${potenciaEscrita(item)}Multiplicar por ${10 ** item.k} es añadir ${item.k} ${plural(item.k, 'cero', 'ceros')}.`,
+      en: `${potenciaEscrita(item)}Multiplying by ${10 ** item.k} adds ${item.k} ${plural(item.k, 'zero', 'zeros')}.`,
     })}</p>`;
   } else {
     cuerpo = `<p>${tt({
-      es: `Dividir entre ${10 ** item.k} es quitar ${item.k} ${plural(item.k, 'cero', 'ceros')}.`,
-      en: `Dividing by ${10 ** item.k} takes away ${item.k} ${plural(item.k, 'zero', 'zeros')}.`,
+      es: `${potenciaEscrita(item)}Dividir entre ${10 ** item.k} es quitar ${item.k} ${plural(item.k, 'cero', 'ceros')}.`,
+      en: `${potenciaEscrita(item)}Dividing by ${10 ** item.k} takes away ${item.k} ${plural(item.k, 'zero', 'zeros')}.`,
     })}</p>`;
   }
   return `${cuerpo}${respuesta(tt, cuenta(fmt(item.valor)))}`;
