@@ -22,6 +22,10 @@ export function fmt(r, idioma) {
   return entera + (v.k ? (idioma === 'en' ? '.' : ',') + dig.slice(dig.length - v.k) : '');
 }
 export const pct = (p, idioma) => (idioma === 'en' ? `${p}%` : `${p} %`);
+/** Euros: con dos cifras decimales si lleva céntimos («46,20 €», no «46,2 €»). */
+export const dinero = (r, idioma) => { const x = fmt(r, idioma); return /[.,]\d$/.test(x) ? `${x}0` : x; };
+/** «a 5% rise», «an 8% rise», «an 11% rise». */
+const aAn = p => (p === 11 || p === 18 || String(p).startsWith('8') ? 'an' : 'a');
 export const conUnidad = (n, u, idioma) => {
   const uu = rotulo(u || '', idioma);
   if (uu === '') return String(n);
@@ -36,7 +40,7 @@ const sube = (s, idioma) => (idioma === 'en' ? (s > 0 ? 'increase' : 'decrease')
 const CTX1 = {
   sueldo: { uy: '€', f: (A, p) => P(`Un sueldo de ${A.es} € sube un ${p.es}.`, `A salary of €${A.en} goes up by ${p.en}.`), g: p => P(`Un sueldo sube un ${p.es}.`, `A salary goes up by ${p.en}.`), q: P('¿Cuál es el nuevo sueldo?', 'What is the new salary?') },
   alquiler: { uy: '€', f: (A, p) => P(`Un alquiler de ${A.es} € al mes sube un ${p.es}.`, `A rent of €${A.en} a month goes up by ${p.en}.`), g: p => P(`Un alquiler sube un ${p.es}.`, `A rent goes up by ${p.en}.`), q: P('¿Cuánto es el nuevo alquiler al mes?', 'What is the new rent per month?') },
-  entrada: { uy: '€', f: (A, p) => P(`Una entrada de cine de ${A.es} € sube un ${p.es}.`, `A cinema ticket costing €${A.en} goes up by ${p.en}.`), g: p => P(`El precio de una entrada de cine sube un ${p.es}.`, `The price of a cinema ticket goes up by ${p.en}.`), q: P('¿Cuánto cuesta ahora la entrada?', 'How much does the ticket cost now?') },
+  entrada: { uy: '€', f: (A, p) => P(`Una entrada de concierto de ${A.es} € sube un ${p.es}.`, `A concert ticket costing €${A.en} goes up by ${p.en}.`), g: p => P(`El precio de una entrada de concierto sube un ${p.es}.`, `The price of a concert ticket goes up by ${p.en}.`), q: P('¿Cuánto cuesta ahora la entrada?', 'How much does the ticket cost now?') },
   poblacion: { uy: P('habitantes', 'inhabitants'), f: (A, p) => P(`Un pueblo de ${A.es} habitantes crece un ${p.es}.`, `A town of ${A.en} inhabitants grows by ${p.en}.`), g: p => P(`La población de un pueblo crece un ${p.es}.`, `The population of a town grows by ${p.en}.`), q: P('¿Cuántos habitantes tiene ahora?', 'How many inhabitants does it have now?') },
   rebajas: { uy: '€', f: (A, p) => P(`Una chaqueta de ${A.es} € tiene un ${p.es} de descuento.`, `A jacket costing €${A.en} has ${p.en} off.`), g: p => P(`Una chaqueta tiene un ${p.es} de descuento.`, `A jacket has ${p.en} off.`), q: P('¿Cuánto cuesta ahora?', 'How much does it cost now?') },
   movil: { uy: '€', f: (A, p) => P(`Un móvil de ${A.es} € baja un ${p.es} de precio.`, `A phone costing €${A.en} drops ${p.en} in price.`), g: p => P(`El precio de un móvil baja un ${p.es}.`, `The price of a phone drops ${p.en}.`), q: P('¿Cuánto cuesta ahora?', 'How much does it cost now?') },
@@ -62,7 +66,7 @@ export function explica1(it, { tt, idioma }) {
   const baseEn = it.s > 0 ? `100% + ${pct(it.p, 'en')}` : `100% − ${pct(it.p, 'en')}`;
   const paso1 = `${tt(P(`Es ${un(it.s, 'es')}: el índice es ${base} = ${100 + it.s * it.p} %; dividido entre 100`, `It is ${un(it.s, 'en')}: the multiplier is ${baseEn} = ${100 + it.s * it.p}%; divided by 100`))}: ${cuenta(`${100 + it.s * it.p} : 100 = ${i}`)}`;
   if (it.tpl === 'indice') return `${lista([paso1])}${final(tt, i)}`;
-  const A = fmt(it.A, idioma), R = fmt(respuesta1(it), idioma);
+  const A = fmt(it.A, idioma), R = CTX1[it.ctx].uy === '€' ? dinero(respuesta1(it), idioma) : fmt(respuesta1(it), idioma);
   return `${lista([
     paso1,
     `${tt(P('Multiplica la cantidad por el índice', 'Multiply the amount by the multiplier'))}: ${cuenta(`${A} · ${i} = ${R}`)}`,
@@ -72,7 +76,7 @@ export function explica1(it, { tt, idioma }) {
 // --- Ejercicio 2: la cantidad inicial ---------------------------------------------------------------------
 
 const CTX2 = {
-  sueldo: { uy: '€', f: (F, p) => P(`Tras una subida del ${p.es}, un sueldo es de ${F.es} €. ¿Cuál era el sueldo antes de la subida?`, `After a ${p.en} rise, a salary is €${F.en}. What was the salary before the rise?`) },
+  sueldo: { uy: '€', f: (F, p, n) => P(`Tras una subida del ${p.es}, un sueldo es de ${F.es} €. ¿Cuál era el sueldo antes de la subida?`, `After ${aAn(n)} ${p.en} rise, a salary is €${F.en}. What was the salary before the rise?`) },
   entradas: { uy: P('entradas', 'tickets'), f: (F, p) => P(`Un cine vendió este mes ${F.es} entradas, un ${p.es} más que el mes pasado. ¿Cuántas entradas vendió el mes pasado?`, `A cinema sold ${F.en} tickets this month, ${p.en} more than last month. How many tickets did it sell last month?`) },
   rebajas: { uy: '€', f: (F, p) => P(`Unas zapatillas rebajadas un ${p.es} cuestan ${F.es} €. ¿Cuánto costaban antes de la rebaja?`, `A pair of trainers with ${p.en} off costs €${F.en}. How much did they cost before the sale?`) },
   poblacion: { uy: P('habitantes', 'inhabitants'), f: (F, p) => P(`Un pueblo ha perdido un ${p.es} de su población y tiene ahora ${F.es} habitantes. ¿Cuántos habitantes tenía antes?`, `A town has lost ${p.en} of its population and now has ${F.en} inhabitants. How many inhabitants did it have before?`) },
@@ -80,16 +84,16 @@ const CTX2 = {
 export const unidadEj2 = it => CTX2[it.ctx].uy;
 
 export function enunciado2(it, idioma) {
-  const F = ambos(l => fmt(it.F, l)), p = ambos(l => pct(it.p, l));
-  return `<p class="problema">${CTX2[it.ctx].f(F, p)[idioma]}</p><p class="instruccion">${TX.ej2.pregunta[idioma]}</p>`;
+  const F = ambos(l => (CTX2[it.ctx].uy === '€' ? dinero(it.F, l) : fmt(it.F, l))), p = ambos(l => pct(it.p, l));
+  return `<p class="problema">${CTX2[it.ctx].f(F, p, it.p)[idioma]}</p><p class="instruccion">${TX.ej2.pregunta[idioma]}</p>`;
 }
 
 export function explica2(it, { tt, idioma }) {
   const i = fmt(indice(it.s, it.p), idioma);
   const R = fmt(respuesta2(it), idioma);
-  const F = fmt(it.F, idioma);
+  const F = CTX2[it.ctx].uy === '€' ? dinero(it.F, idioma) : fmt(it.F, idioma);
   const pasos = [
-    `${tt(P(`Es ${un(it.s, 'es')} del ${pct(it.p, 'es')}: el índice es ${100 + it.s * it.p} : 100`, `It is a ${pct(it.p, 'en')} ${sube(it.s, 'en')}: the multiplier is ${100 + it.s * it.p} ÷ 100`))} = ${cuenta(i)}`,
+    `${tt(P(`Es ${un(it.s, 'es')} del ${pct(it.p, 'es')}: el índice es ${100 + it.s * it.p} : 100`, `It is ${aAn(it.p)} ${pct(it.p, 'en')} ${sube(it.s, 'en')}: the multiplier is ${100 + it.s * it.p} ÷ 100`))} = ${cuenta(i)}`,
     tt(P(`La cantidad inicial multiplicada por ${i} da la final: inicial · ${i} = ${F}`, `The original amount times ${i} gives the final amount: original · ${i} = ${F}`)),
     `${tt(P('La inicial se halla dividiendo la final entre el índice', 'You find the original by dividing the final amount by the multiplier'))}: ${cuenta(`${F} : ${i} = ${R}`)}`,
   ];
@@ -108,19 +112,20 @@ const CTX3 = {
 };
 export const unidadEj3 = () => '%';
 
+const EUROS3 = ['precio', 'sueldo', 'rebajas'];
 export function enunciado3(it, idioma) {
-  const I = ambos(l => fmt(it.I, l)), F = ambos(l => fmt(it.F, l));
+  const I = ambos(l => fmt(it.I, l)), F = ambos(l => (EUROS3.includes(it.ctx) ? dinero(it.F, l) : fmt(it.F, l)));
   return `<p class="problema">${CTX3[it.ctx].f(I, F)[idioma]}</p><p class="instruccion">${TX.ej3.pregunta[idioma]}</p>`;
 }
 
 export function explica3(it, { tt, idioma }) {
-  const I = fmt(it.I, idioma), F = fmt(it.F, idioma);
+  const I = fmt(it.I, idioma), F = EUROS3.includes(it.ctx) ? dinero(it.F, idioma) : fmt(it.F, idioma);
   const c = fmt(rac(it.F.n, it.F.d * it.I), idioma);
   const R = fmt(respuesta3(it), idioma);
   const n = 100 + it.s * it.p;
   const pasos = [
     `${tt(P('Divide la cantidad final entre la inicial: es el índice de variación', 'Divide the final amount by the original one: that is the multiplier'))}: ${cuenta(`${F} : ${I} = ${c}`)}`,
-    `${tt(P('El índice en porcentaje', 'The multiplier as a percentage'))}: ${cuenta(`${c} · 100 = ${fmt(n, idioma)} %`)}`,
+    `${tt(P('El índice en porcentaje', 'The multiplier as a percentage'))}: ${cuenta(`${c} · 100 = ${conUnidad(fmt(n, idioma), '%', idioma)}`)}`,
     tt(it.s > 0
       ? P(`Es una subida: ${n} % − 100 % = ${it.p} %`, `It is an increase: ${n}% − 100% = ${it.p}%`)
       : P(`Es una bajada: 100 % − ${n} % = ${it.p} %`, `It is a decrease: 100% − ${n}% = ${it.p}%`)),
@@ -141,7 +146,7 @@ const texto4 = (it, l) => {
     precio: { es: `El precio de un abrigo ${v1} ${d} ${v2}.`, en: `The price of a coat ${v1} ${d} ${v2}.` }[l],
     sueldo: { es: `Un sueldo ${v1} ${d} ${v2}.`, en: `A salary ${v1} ${d} ${v2}.` }[l],
     poblacion: { es: `La población de un pueblo ${v1} ${d} ${v2}.`, en: `The population of a town ${v1} ${d} ${v2}.` }[l],
-    suscriptores: { es: `Un canal tiene unos suscriptores que ${it.s1 > 0 ? `aumentan un ${pct(it.p1, 'es')}` : `disminuyen un ${pct(it.p1, 'es')}`} ${d} ${it.s2 > 0 ? `aumentan un ${pct(it.p2, 'es')}` : `disminuyen un ${pct(it.p2, 'es')}`}.`,
+    suscriptores: { es: `Los suscriptores de un canal ${it.s1 > 0 ? `aumentan un ${pct(it.p1, 'es')}` : `disminuyen un ${pct(it.p1, 'es')}`} ${d} ${it.s2 > 0 ? `aumentan un ${pct(it.p2, 'es')}` : `disminuyen un ${pct(it.p2, 'es')}`}.`,
       en: `A channel’s subscribers ${it.s1 > 0 ? `increase by ${pct(it.p1, 'en')}` : `decrease by ${pct(it.p1, 'en')}`} ${d} ${it.s2 > 0 ? `increase by ${pct(it.p2, 'en')}` : `decrease by ${pct(it.p2, 'en')}`}.` }[l],
   }[it.ctx];
 };
@@ -169,7 +174,7 @@ export function explica4(it, { tt, idioma }) {
   const R = fmt(respuesta4(it), idioma);
   const t = indiceTotal(it);
   const pc = fmt(rac(t.n * 100, t.d), idioma);
-  pasos.push(`${tt(P('Pásalo a porcentaje', 'Change it to a percentage'))}: ${cuenta(`${T} · 100 = ${pc} %`)}`);
+  pasos.push(`${tt(P('Pásalo a porcentaje', 'Change it to a percentage'))}: ${cuenta(`${T} · 100 = ${conUnidad(pc, '%', idioma)}`)}`);
   pasos.push(tt(signoTotal(it) > 0
     ? P(`Pasa del 100 %: hay un aumento de ${pc} % − 100 % = ${R} %`, `It is over 100%: there is an increase of ${pc}% − 100% = ${R}%`)
     : P(`No llega al 100 %: hay una disminución de 100 % − ${pc} % = ${R} %`, `It is under 100%: there is a decrease of 100% − ${pc}% = ${R}%`)));

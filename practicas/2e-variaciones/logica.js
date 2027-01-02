@@ -92,11 +92,11 @@ function conErrores(generar, errores, minimo = 2) {
 export const CTX1 = {
   sueldo: { s: 1, A: rango(900, 3000, 50), p: rango(2, 8), entero: false },
   alquiler: { s: 1, A: rango(400, 1500, 10), p: rango(2, 10), entero: false },
-  entrada: { s: 1, A: rango(8, 60, 2), p: [5, 10, 15, 20, 25], entero: false },
+  entrada: { s: 1, A: rango(8, 60, 2), p: [5, 10, 15, 20, 25], entero: false }, // entrada de concierto
   poblacion: { s: 1, A: rango(2000, 80000, 1000), p: rango(1, 12), entero: true },
-  rebajas: { s: -1, A: rango(20, 600, 5), p: [10, 15, 20, 25, 30, 40, 50], entero: false },
+  rebajas: { s: -1, A: rango(20, 300, 5), p: [10, 15, 20, 25, 30, 40, 50], entero: false }, // una chaqueta
   movil: { s: -1, A: rango(150, 900, 10), p: [10, 15, 20, 25, 30, 35, 40], entero: false },
-  consumo: { s: -1, A: rango(100, 400, 10), p: [5, 10, 15, 20, 25, 30], entero: false },
+  consumo: { s: -1, A: rango(80, 250, 10), p: [5, 10, 15, 20, 25, 30], entero: false }, // m³ de agua al año de una familia
   socios: { s: -1, A: rango(200, 2000, 50), p: [5, 10, 15, 20, 25, 30], entero: true },
 };
 
@@ -139,7 +139,7 @@ export const error1 = (it, v) => clasificar(v, respuesta1(it), errores1(it));
 export const CTX2 = {
   sueldo: { s: 1, I: rango(900, 3000, 100), p: rango(2, 8), ud: '€' },
   entradas: { s: 1, I: rango(200, 2000, 100), p: [5, 10, 15, 20, 25, 30, 40], ud: 'entradas' },
-  rebajas: { s: -1, I: rango(20, 600, 10), p: [10, 15, 20, 25, 30, 40, 50], ud: '€' },
+  rebajas: { s: -1, I: rango(30, 200, 10), p: [10, 15, 20, 25, 30, 40, 50], ud: '€' }, // unas zapatillas
   poblacion: { s: -1, I: rango(2000, 80000, 1000), p: rango(1, 10), ud: 'habitantes' },
 };
 function base2(rng) {
@@ -167,12 +167,12 @@ export const error2 = (it, v) => clasificar(v, respuesta2(it), errores2(it));
 // Se dan la inicial I y la final F; el alumno halla p (siempre positivo: la pregunta dice si sube o baja).
 
 export const CTX3 = {
-  precio: { s: 1, I: rango(10, 400, 5), p: rango(5, 40) },
+  precio: { s: 1, I: rango(10, 80, 5), p: rango(5, 40) }, // un juego
   sueldo: { s: 1, I: rango(900, 3000, 100), p: rango(2, 10) },
   visitas: { s: 1, I: rango(1000, 20000, 500), p: rango(10, 60, 5) },
-  rebajas: { s: -1, I: rango(20, 600, 10), p: [10, 15, 20, 25, 30, 40, 50] },
+  rebajas: { s: -1, I: rango(10, 60, 5), p: [10, 15, 20, 25, 30, 40, 50] }, // una camiseta
   poblacion: { s: -1, I: rango(5000, 90000, 1000), p: rango(2, 12) },
-  consumo: { s: -1, I: rango(100, 400, 10), p: [5, 10, 15, 20, 25, 30] },
+  consumo: { s: -1, I: rango(80, 250, 10), p: [5, 10, 15, 20, 25, 30] },
 };
 function base3(rng) {
   const ctx = rng.elegir(Object.keys(CTX3));

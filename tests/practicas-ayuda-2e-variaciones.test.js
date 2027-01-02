@@ -24,7 +24,9 @@ for (const [n, gen, resp, explica, unidad] of CASOS) {
   test(`2e-variaciones · ejercicio ${n}: la explicación acaba en la respuesta`, () => {
     for (const idioma of IDIOMAS) for (const it of generar(gen, 900 + n)) {
       const html = explica(it, ctx(idioma));
-      assert.equal(final(html, idioma), `${X.conUnidad(X.fmt(resp(it), idioma), unidad(it), idioma)}.`);
+      // Tarea 77: los euros, con dos cifras decimales si llevan céntimos («46,20 €»).
+      const numero = unidad(it) === '€' ? X.dinero(resp(it), idioma) : X.fmt(resp(it), idioma);
+      assert.equal(final(html, idioma), `${X.conUnidad(numero, unidad(it), idioma)}.`);
       assert.ok(limpio(html), html);
     }
   });
