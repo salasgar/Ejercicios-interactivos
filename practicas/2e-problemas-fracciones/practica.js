@@ -3,9 +3,9 @@
 // Los tres ejercicios se contestan escribiendo un número, con su unidad al lado; el fallo enseña la barra del reparto.
 
 import { arrancar } from '../_comun/base.js';
-import { deTexto, aTexto } from '../_comun/decimales.js';
+import { aTexto } from '../_comun/decimales.js';
 import {
-  generarEj1, clave1, errorEj1, generarEj2, clave2, errorEj2, generarEj3, clave3, errorEj3,
+  generarEj1, clave1, errorEj1, generarEj2, clave2, errorEj2, generarEj3, clave3, errorEj3, leerRespuesta,
 } from './logica.js';
 import {
   TX, enunciado1, enunciado2, enunciado3, explica1, explica2, explica3, feedback, barraSVG, unidadEj,
@@ -26,7 +26,7 @@ function montarEscrito({ ejercicio, enunciado, explica, errorDe, pregunta, figur
       <button type="button" class="comprobar" disabled>${api.t.comprobar}</button>`;
     const campo = contenedor.querySelector('#campo');
     const boton = contenedor.querySelector('.comprobar');
-    const leer = () => deTexto(campo.value);
+    const leer = () => leerRespuesta(campo.value, ejercicio);
     const actualizar = () => {
       const malo = campo.value.trim() !== '' && leer() === null;
       campo.classList.toggle('campo-numero--malo', malo);

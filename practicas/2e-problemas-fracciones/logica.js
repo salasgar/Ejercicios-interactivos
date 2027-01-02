@@ -10,7 +10,7 @@
 //             trozos de 0,15 a 0,90 m.
 
 import { huella } from '../_comun/proporcion.js';
-import { decimal, comparar } from '../_comun/decimales.js';
+import { decimal, comparar, deTexto } from '../_comun/decimales.js';
 import { CASOS_HOJA, HUELLAS_EXAMEN } from './reserva.js';
 
 export const CONTEXTOS = {
@@ -94,6 +94,17 @@ const mcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b,
 const rac = (n, d = 1) => ({ n, d });
 /** ¿El decimal `v` (lo que tecleó el alumno) vale n/d? */
 export const igualA = (v, r) => v.m * r.d === r.n * 10 ** v.k;
+
+/**
+ * Lo que teclea el alumno, como Decimal (o null). En los ej. 1 y 2 la respuesta es siempre un entero (litros, páginas…),
+ * así que «1.200», «1,200» o «1 200» son el separador de miles: 1200 (leído como decimal sería 1,2, que nunca es la
+ * respuesta). En el ej. 3 (euros, trozos) la coma y el punto son siempre la coma decimal.
+ */
+export function leerRespuesta(texto, ejercicio) {
+  const t = String(texto ?? '').trim();
+  if (ejercicio !== 3 && /^\d{1,3}[.,\s\u00a0\u202f]\d{3}$/.test(t)) return deTexto(t.replace(/[.,\s\u00a0\u202f]/, ''));
+  return deTexto(t);
+}
 const mismoRac = (x, y) => x.n * y.d === y.n * x.d;
 export const comoDecimal = r => {
   for (let k = 0; k <= 6; k++) if ((r.n * 10 ** k) % r.d === 0) return decimal((r.n * 10 ** k) / r.d, k);

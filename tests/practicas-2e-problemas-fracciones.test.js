@@ -192,3 +192,26 @@ test('nada reservado para el papel todavía, y lo reservado no se genera', () =>
   for (const it of generarN(L.generarEj1, 57, 200)) assert.equal(L.esReservado(1, it), false);
   assert.ok(pistaDe('coma-corrida'));
 });
+
+// Revisión del tema (tarea 76 del reparto P2E): «1.200 litros» con el punto de los miles no es 1,2.
+test('ej. 1 y 2: el separador de miles (punto, coma o espacio) se lee como miles; en el ej. 3 la coma es decimal', () => {
+  for (const ej of [1, 2]) {
+    for (const t of ['1.200', '1,200', '1 200', '1 200', '1200', ' 1200 ']) assert.equal(L.leerRespuesta(t, ej).m, 1200, `${t} (ej. ${ej})`);
+    assert.equal(L.leerRespuesta('12,5', ej).m / 10, 12.5);
+    assert.equal(L.leerRespuesta('abc', ej), null);
+  }
+  const v = L.leerRespuesta('4,500', 3);
+  assert.ok(v.m / 10 ** v.k === 4.5, 'en el ej. 3, 4,500 € son 4,50 €');
+  // toda respuesta de 1000 o más del ej. 2, escrita con el punto de los miles, es un acierto
+  const rng = crearRng(7620);
+  let vistas = 0;
+  for (let i = 0; i < 4000; i++) {
+    const it = L.generarEj2(rng);
+    const r = L.respuestaEj2(it);
+    if (r < 1000) continue;
+    vistas++;
+    const t = `${Math.floor(r / 1000)}.${String(r % 1000).padStart(3, '0')}`;
+    assert.equal(L.errorEj2(it, L.leerRespuesta(t, 2)), null, t);
+  }
+  assert.ok(vistas > 50, `solo ${vistas} respuestas de 1000 o más`);
+});
