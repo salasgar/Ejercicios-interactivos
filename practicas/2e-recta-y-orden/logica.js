@@ -2,7 +2,8 @@
 // probada por fuerza bruta en `tests/practicas-2e-recta-y-orden.test.js`. Los generadores devuelven DATOS.
 //
 // Cotas (para que se lea a 375 px y las cuentas se hagan a mano):
-//   ej. 1  denominadores de 2 a 12 (de 2 a 8 en la primera, que se amplía por 2 o 3 cuando son iguales); |valor| ≤ 2; numerador ≠ 0.
+//   ej. 1  denominadores de 2 a 12 (de 2 a 8 en la primera, que se amplía por 2 o 3 cuando son iguales); |valor| ≤ 2; numerador ≠ 0;
+//          ninguna vale un entero (ni 3/3 ni 8/4).
 //   ej. 2  la recta tiene como mucho 8 marcas (7 huecos de 45 px como mínimo): un tramo de 1 unidad con 2 a 7 partes, o de 2
 //          unidades con 2 o 3 partes; el tramo empieza entre −3 y 2; el punto no cae en un entero. Decimal solo con 2, 4 o 5 partes.
 //   ej. 3  extremos de 0 a 3 cifras decimales, parte entera de 0 a 9 en el primero (también negativos; el segundo puede llegar a 12), separados 1 a 3 unidades de la última cifra.
@@ -53,6 +54,7 @@ export const generarEj1 = sinReservados(1, rng => {
     if (rng.azar() < 0.18) {
       const d = rng.entero(2, 8);
       const n = rng.entero(1, 2 * d) * negativo();
+      if (n % d === 0) continue; // 3/3 o 8/4 son enteros: no se comparan como fracciones
       const k = rng.entero(2, 3);
       const par = [{ n, d }, { n: n * k, d: d * k }];
       if (rng.azar() < 0.5) par.reverse();
@@ -61,6 +63,7 @@ export const generarEj1 = sinReservados(1, rng => {
     const a = { n: rng.entero(1, 2 * 12) * negativo(), d: rng.entero(2, 12) };
     const b = { n: rng.entero(1, 2 * 12) * negativo(), d: rng.entero(2, 12) };
     if (Math.abs(a.n) > 2 * a.d || Math.abs(b.n) > 2 * b.d) continue;
+    if (a.n % a.d === 0 || b.n % b.d === 0) continue;
     if (cmpFr(F(a), F(b)) === 0) continue;
     return { a, b };
   }
@@ -177,6 +180,9 @@ export const generarEj4 = sinReservados(4, rng => {
   const ms = [];
   while (ms.length < 4) { const m = rng.entero(1, 30); if (!ms.includes(m)) ms.push(m); }
   const tipos = rng.barajar(['frac', 'dec', 'pct', rng.elegir(['frac', 'dec', 'pct'])]);
+  // 20/20 sería una tarjeta «5/5»: el 1 va como decimal o porcentaje (la tarjeta de fracción pasa a otra)
+  const i1 = ms.indexOf(20);
+  if (i1 >= 0 && tipos[i1] === 'frac') { const j = tipos.findIndex(t => t !== 'frac'); [tipos[i1], tipos[j]] = [tipos[j], tipos[i1]]; }
   const cartas = ms.map((m, i) => {
     if (tipos[i] === 'dec') return { t: 'dec', v: decTexto(new Decimal(5 * m, 2).normalizar(), 'en') };
     if (tipos[i] === 'pct') return { t: 'pct', v: String(5 * m) };

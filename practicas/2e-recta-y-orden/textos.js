@@ -48,13 +48,13 @@ export const TX = {
         <p>Si una es <strong>negativa</strong> y la otra positiva, la negativa es menor. Entre dos negativas, es menor la que está <strong>más a la izquierda</strong>: <strong>−3/4 &lt; −2/3</strong>.</p>
         <p>Dos fracciones pueden ser <strong>iguales</strong> aunque se escriban distinto: <strong>2/4 = 3/6</strong>.</p>`,
       `<h2>How it works</h2>
-        <p>To compare two fractions, give them the <strong>same denominator</strong> (the L.C.M.) and compare the numerators: <strong>2/3 = 8/12</strong> and <strong>3/4 = 9/12</strong>, so <strong>2/3 &lt; 3/4</strong>.</p>
+        <p>To compare two fractions, give them the <strong>same denominator</strong> (the LCM) and compare the numerators: <strong>2/3 = 8/12</strong> and <strong>3/4 = 9/12</strong>, so <strong>2/3 &lt; 3/4</strong>.</p>
         <p>If one is <strong>negative</strong> and the other positive, the negative one is smaller. Between two negatives, the smaller is the one <strong>further to the left</strong>: <strong>−3/4 &lt; −2/3</strong>.</p>
         <p>Two fractions can be <strong>equal</strong> even if they are written differently: <strong>2/4 = 3/6</strong>.</p>`,
     ),
     pregunta: P('Elige el signo que va entre las dos fracciones.', 'Choose the sign that goes between the two fractions.'),
     uno_negativo: P('Una es negativa y la otra positiva: la negativa es menor.', 'One is negative and the other positive: the negative one is smaller.'),
-    mismo_den: P('Las ponemos con el mismo denominador (el m.c.m.)', 'We give them the same denominator (the L.C.M.)'),
+    mismo_den: P('Las ponemos con el mismo denominador (el m.c.m.)', 'We give them the same denominator (the LCM)'),
     negativas: P('Con números negativos es menor el que está más a la izquierda en la recta: el de menor numerador.', 'With negative numbers the smaller one is further to the left on the line: the one with the smaller numerator.'),
   },
   ej2: {
@@ -150,7 +150,7 @@ export function explica1(it, { tt }) {
     const m = mcm(a.den, b.den);
     const a2 = a.num * (m / a.den), b2 = b.num * (m / b.den);
     const t = x => frTexto(x, { conUno: true }).replace('−', MENOS);
-    pasos.push(`${tt(TX.ej1.mismo_den)}: ${cuenta(`m.c.m.(${a.den}, ${b.den}) = ${m}`)}`);
+    pasos.push(`${tt(TX.ej1.mismo_den)}: ${cuenta(`${tt(P('m.c.m.', 'LCM'))}(${a.den}, ${b.den}) = ${m}`)}`);
     pasos.push(cuenta(`${frTexto(a)} = ${t(fraccion(a2, m))}`));
     pasos.push(cuenta(`${frTexto(b)} = ${t(fraccion(b2, m))}`));
     pasos.push(`${cuenta(`${a2} ${ENTIDAD[s]} ${b2}`.replaceAll('-', MENOS))}${a2 < 0 && b2 < 0 ? `. ${tt(TX.ej1.negativas)}` : ''}`);

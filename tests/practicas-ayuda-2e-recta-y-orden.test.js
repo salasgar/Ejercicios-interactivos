@@ -61,3 +61,15 @@ test('2e-recta-y-orden · ejercicio 4: la explicación acaba con las cuatro cant
     }
   }
 });
+
+// Revisión del tema (tarea 76 del reparto P2E): en inglés decía «m.c.m.(2, 6) = 6».
+test('ej. 1: en inglés el mínimo común múltiplo es LCM, no m.c.m.', () => {
+  const rng = crearRng(766);
+  for (let i = 0; i < 1500; i++) {
+    const it = L.generarEj1(rng);
+    const en = explica1(it, { idioma: 'en', tt: o => o.en, esc: x => x });
+    const es = explica1(it, { idioma: 'es', tt: o => o.es, esc: x => x });
+    assert.ok(!/m\.c\.m|L\.C\.M/.test(en), en);
+    if (/LCM/.test(en)) assert.match(es, /m\.c\.m\.\(/);
+  }
+});

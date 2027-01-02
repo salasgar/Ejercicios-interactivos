@@ -256,3 +256,15 @@ test('todas las pistas de error tienen texto en los dos idiomas', () => {
     assert.equal(errorValido(id), id);
   }
 });
+
+// Revisión del tema (tarea 76 del reparto P2E): salían «3/3 ? 9/9», «20/10 ? −5/8» y tarjetas «5/5».
+test('ej. 1 y 4: ninguna fracción del enunciado ni de una tarjeta vale un entero', () => {
+  const rng = crearRng(765);
+  for (let i = 0; i < 4000; i++) {
+    const it = L.generarEj1(rng);
+    for (const f of [it.a, it.b]) assert.notEqual(f.n % f.d, 0, `${f.n}/${f.d}`);
+    const it4 = L.generarEj4(rng);
+    for (const c of it4.cartas) if (c.t === 'frac') assert.notEqual(c.n % c.d, 0, `${c.n}/${c.d}`);
+    assert.equal(new Set(it4.cartas.map(c => L.valorCarta(c).clave())).size, 4);
+  }
+});
