@@ -1,1 +1,7 @@
-/* Esqueleto de la ficha 07: la ficha de la práctica pone aquí lo que no esté en ../_comun/estilos.css. */
+/* Caza el error (enteros, potencias y raíces): solo lo que no está ya en ../_comun/estilos.css. */
+.ecuacion { text-align: center; font-size: 1.4rem; margin: .4rem 0 .8rem; overflow-wrap: anywhere; }
+.pasos-ayuda { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.pasos-ayuda li { margin-bottom: .3rem; overflow-wrap: anywhere; }
+.elecciones--ent { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.elecciones--ent .eleccion { min-height: 44px; font-size: 1.1rem; padding: .6rem; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .elecciones--ent { grid-template-columns: 1fr; } .ecuacion { font-size: 1.2rem; } }
