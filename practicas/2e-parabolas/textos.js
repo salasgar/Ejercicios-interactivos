@@ -74,8 +74,8 @@ export function situacion(it, idioma) {
 }
 function txt1(o, idioma) { const t = o[idioma]; return t[0].toUpperCase() + t.slice(1); }
 const RAZON = {
-  tarifa: P('hay una parte fija y otra que crece siempre lo mismo (lo mismo por cada minuto): eso es y = mx + n, una recta', 'there is a fixed part and a part that grows by the same amount each minute: that is y = mx + c, a straight line'),
-  taxi: P('hay una parte fija y otra que crece siempre lo mismo (lo mismo por cada kilómetro): eso es y = mx + n, una recta', 'there is a fixed part and a part that grows by the same amount each kilometre: that is y = mx + c, a straight line'),
+  tarifa: P('hay una parte fija y otra que crece siempre lo mismo (lo mismo por cada minuto): eso es y = mx + n, una recta', 'there is a fixed part and a part that grows by the same amount each minute: that is y = mx + n, a straight line'),
+  taxi: P('hay una parte fija y otra que crece siempre lo mismo (lo mismo por cada kilómetro): eso es y = mx + n, una recta', 'there is a fixed part and a part that grows by the same amount each kilometre: that is y = mx + n, a straight line'),
   valla: P('el coste es el precio del metro por el perímetro, 4 · lado: crece siempre lo mismo al alargar un metro el lado, una recta', 'the cost is the price per metre times the perimeter, 4 · side: it grows by the same amount for each extra metre of side, a straight line'),
   bici: P('la distancia crece siempre lo mismo cada hora (velocidad · tiempo): una recta', 'the distance grows by the same amount every hour (speed · time): a straight line'),
   suelo: P('el coste depende del área, lado · lado, y el lado aparece al cuadrado: y = ax², una parábola', 'the cost depends on the area, side · side, so the side appears squared: y = ax², a parabola'),
@@ -183,7 +183,7 @@ export function explica2(it, { tt, idioma }) {
 
 export const ETIQUETAS3 = {
   directa: P('De proporcionalidad directa (y = mx)', 'Direct proportion (y = mx)'),
-  afin: P('Afín (y = mx + n, con n ≠ 0)', 'Linear (y = mx + c, with c ≠ 0)'),
+  afin: P('Afín (y = mx + n, con n ≠ 0)', 'Linear (y = mx + n, with n ≠ 0)'),
   cuadratica: P('Cuadrática (y = ax² + bx + c)', 'Quadratic (y = ax² + bx + c)'),
   inversa: P('De proporcionalidad inversa (y = k/x)', 'Inverse proportion (y = k/x)'),
 };
@@ -191,7 +191,7 @@ export function explica3(it, { tt }) {
   const t = it.tipo, exp = it.modo === 'expresion';
   const por = {
     directa: exp ? P('Lleva x sola, multiplicada por un número, y nada sumado: y = mx', 'It has x on its own, times a number, and nothing added: y = mx') : P('Es una recta que pasa por el origen (0, 0)', 'It is a straight line through the origin (0, 0)'),
-    afin: exp ? P('Lleva x sin elevar y además un número sumado o restado: y = mx + n con n ≠ 0', 'It has x (not squared) and a number added or subtracted: y = mx + c with c ≠ 0') : P('Es una recta que no pasa por el origen', 'It is a straight line that does not go through the origin'),
+    afin: exp ? P('Lleva x sin elevar y además un número sumado o restado: y = mx + n con n ≠ 0', 'It has x (not squared) and a number added or subtracted: y = mx + n with n ≠ 0') : P('Es una recta que no pasa por el origen', 'It is a straight line that does not go through the origin'),
     cuadratica: exp ? P('Lleva x² (x elevada al cuadrado)', 'It has x² (x squared)') : P('Es una curva con un vértice, una parábola', 'It is a curve with a vertex, a parabola'),
     inversa: exp ? P('La x está dividiendo (en el denominador): y = k/x', 'x is dividing (in the denominator): y = k/x') : P('Son dos ramas que se acercan a los ejes sin tocarlos', 'It has two branches that get close to the axes without touching them'),
   };
@@ -202,7 +202,7 @@ export function explica3(it, { tt }) {
 }
 
 export const ETIQUETAS4 = {
-  lineal: P('Lineal (una recta: y = mx + n)', 'Linear (a straight line: y = mx + c)'),
+  lineal: P('Lineal (una recta: y = mx + n)', 'Linear (a straight line: y = mx + n)'),
   cuadratica: P('Cuadrático (una parábola: y = ax² + bx + c)', 'Quadratic (a parabola: y = ax² + bx + c)'),
 };
 export function explica4(it, { tt, idioma }) {
@@ -258,7 +258,7 @@ export const TX = {
     introduccion: P(
       `<p>Cuatro tipos de función: <strong>directa</strong> (y = mx, recta por el origen), <strong>afín</strong> (y = mx + n con n ≠ 0, recta que no pasa por el origen), <strong>cuadrática</strong> (lleva x², parábola) e <strong>inversa</strong> (y = k/x, la x divide, dos ramas).</p>
         ${ejemplo('y = x/2 lleva x multiplicada por 1/2', 'y = 2/x lleva la x dividiendo', 'La primera es directa; la segunda, inversa')}`,
-      `<p>Four kinds of function: <strong>direct</strong> (y = mx, a line through the origin), <strong>linear</strong> (y = mx + c with c ≠ 0, a line that does not go through the origin), <strong>quadratic</strong> (has x², a parabola) and <strong>inverse</strong> (y = k/x, x divides, two branches).</p>
+      `<p>Four kinds of function: <strong>direct</strong> (y = mx, a line through the origin), <strong>linear</strong> (y = mx + n with n ≠ 0, a line that does not go through the origin), <strong>quadratic</strong> (has x², a parabola) and <strong>inverse</strong> (y = k/x, x divides, two branches).</p>
         ${ejemplo('y = x/2 has x multiplied by 1/2', 'y = 2/x has x dividing', 'The first is direct; the second is inverse')}`,
     ),
   },
@@ -285,7 +285,7 @@ export const TX = {
     'signo-de-y': P('La y del vértice tiene el signo cambiado: si está por debajo del eje horizontal, es negativa.', 'The y of the vertex has the wrong sign: if it is below the horizontal axis, it is negative.'),
     'eje-con-la-y': P('Has dado la altura del vértice (su y); el eje de simetría es la recta vertical x = …, con la x del vértice.', 'You gave the height of the vertex (its y); the axis of symmetry is the vertical line x = …, with the x of the vertex.'),
     'maximo-por-minimo': P('Se abre hacia arriba: el vértice es el punto más bajo (mínimo). Si se abre hacia abajo, es el más alto (máximo).', 'It opens upwards: the vertex is the lowest point (minimum). If it opens downwards, it is the highest (maximum).'),
-    'directa-con-afin': P('Las dos son rectas; lo que las distingue es si llevan un número sumado: y = mx pasa por el origen, y = mx + n no.', 'Both are straight lines; what tells them apart is an added number: y = mx goes through the origin, y = mx + c does not.'),
+    'directa-con-afin': P('Las dos son rectas; lo que las distingue es si llevan un número sumado: y = mx pasa por el origen, y = mx + n no.', 'Both are straight lines; what tells them apart is an added number: y = mx goes through the origin, y = mx + n does not.'),
     'division-al-reves': P('Cuidado: x/2 (dividir entre 2) es una recta; 2/x (la x dividiendo) es de proporcionalidad inversa.', 'Careful: x/2 (divide by 2) is a line; 2/x (x dividing) is an inverse proportion.'),
     'cuadratica-por-otra': P('No lleva x², así que no es una cuadrática: una cuadrática siempre tiene x al cuadrado.', 'It has no x², so it is not quadratic: a quadratic always has x squared.'),
     'cuadratica-no-vista': P('Fíjate en la x²: una función con x² (o una curva con vértice) es cuadrática.', 'Look at the x²: a function with x² (or a curve with a vertex) is quadratic.'),

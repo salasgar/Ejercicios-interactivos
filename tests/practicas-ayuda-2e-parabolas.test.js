@@ -53,7 +53,7 @@ test('el «No lo sé» está en los dos idiomas', () => {
 
 // Tarea 80 (revisión del tema FUN): sin «+ 0» al sustituir (vértice de y = 2x² − 4x), sin « ; » con espacio delante, el aviso
 // de «un número negativo al cuadrado» solo con x negativa, la tabla de «dibujar» con sus cuentas, la del ej. 4 con el objeto
-// del enunciado («Tiles…» con «Side (tiles)», no «counters») y, en inglés, siempre «y = mx + c» (la etiqueta dice c).
+// del enunciado («Tiles…» con «Side (tiles)», no «counters») y, en inglés, siempre «y = mx + n», como la infografía y el resto del tema.
 test('tarea 80: textos del «No lo sé» y de la tabla del ej. 4', () => {
   const plano = h => h.replace(/<[^>]+>/g, '');
   for (const idioma of ['es', 'en']) {
@@ -79,6 +79,6 @@ test('tarea 80: textos del «No lo sé» y de la tabla del ej. 4', () => {
   }
   for (const it of [...generarN(L.generar3, 8103, 800), ...generarN(L.generar4, 8105, 800)]) {
     const x = plano((it.ej === 3 ? explica3 : explica4)(it, ctx('en')));
-    assert.doesNotMatch(x, /mx \+ n/, x);
+    assert.doesNotMatch(x, /mx \+ c/, x);
   }
 });
