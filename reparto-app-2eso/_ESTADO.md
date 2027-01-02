@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-02T08:17:26Z por s-20270102T081642-29030d3c (P2E T77, relevo: su fila y la hora)
+Regenerado: 2027-01-02T08:45:47Z por s-20270102T081642-29030d3c (P2E T77, al cerrar la 77: su fila, su línea del registro y la hora)
 
 ## Antes de hacer nada
 
@@ -117,7 +117,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 74 | «Léelo en inglés» y «Caza el error» de 2.º, tema EST (Estadística) | 46, 47, 48, 49, 50 | 90 min | MEDIO | — | LISTA (s-20270101T214427-2516242c, 2027-01-01T21:58:59Z) |
 | 75 | Revisar las prácticas de 2.º del tema ENT (Enteros, potencias y raíces) | 66 | 90 min | ALTO | — | LISTA (s-20270102T040711-5ba8c71f, 2027-01-02T04:46:11Z) |
 | 76 | Revisar las prácticas de 2.º del tema FRD (Fracciones y decimales) | 67 | 90 min | ALTO | — | LISTA (s-20270102T035736-1754f08f, 2027-01-02T04:28:02Z) |
-| 77 | Revisar las prácticas de 2.º del tema PRO (Proporcionalidad y porcentajes) | 68 | 90 min | ALTO | — | EN CURSO (s-20270102T081642-29030d3c, relevo de s-20270102T043635-87aa2c08, desde 2027-01-02T08:17Z) |
+| 77 | Revisar las prácticas de 2.º del tema PRO (Proporcionalidad y porcentajes) | 68 | 90 min | ALTO | — | LISTA (s-20270102T081642-29030d3c, relevo de s-20270102T043635-87aa2c08, 2027-01-02T08:45:47Z) |
 | 78 | Revisar las prácticas de 2.º del tema ALG (Álgebra y ecuaciones) | 69 | 90 min | ALTO | — | LISTA (s-20270102T004556-98893a1a, 2027-01-02T01:52:49Z) |
 | 79 | Revisar las prácticas de 2.º del tema SIS (Sistemas de ecuaciones) | 70 | 90 min | ALTO | — | LISTA (s-20270101T162521-d5a5de6e, 2027-01-01T17:05:32Z) |
 | 80 | Revisar las prácticas de 2.º del tema FUN (Funciones) | 71 | 90 min | ALTO | — | LISTA (s-20270102T050624-713556e7, relevo, 2027-01-02T05:39:23Z) |
@@ -180,6 +180,7 @@ Bandas: ALTO = Opus 5.5, esfuerzo Alto · MEDIO = Sonnet 5.5, esfuerzo Medio · 
 - 76 · s-20270102T035736-1754f08f · 2027-01-02T04:28:02Z · 35 min + 31 min de relevo · `salidas/76-revision-frd/ENTREGA.md`: **las 9 de FRD APROBADAS** (120-124, 157, 158, 172, 173), ninguna reabierta; barrido de 720 000 ítems con 0 fallos, a mano, reservas de la hoja «Before we start»; 13 arreglos con su test, dos del relevo: en `2e-decimales` ej. 2 elegir un valor falso en un paso contaba como acierto (visto en Chrome) y los botones de operación de `2e-combinadas-fracciones` medían 43,5 px; Chrome 140/140; npm test 5528/5528
 - 75 · s-20270102T040711-5ba8c71f · 2027-01-02T04:46:11Z · 40 min · `salidas/75-revision-ent/ENTREGA.md`: las siete de ENT APROBADAS (117-119, 155, 156, 170, 171), ninguna reabierta; 13 arreglos con su test (feedback ligado al error en potencias, raíces, exponente negativo y notación; «600.000» rechazado en notación; «05 es 5»; igualdad encadenada falsa en el cálculo mental; temperatura de −40 a 50 °C acotada; casos de la hoja «Before we start» reservados; selector CSS roto en Léelo; «exponent» → «index»); barrido de 580 000 ítems y Chrome 116/116 sin fallos; npm test 5541/5541; una decisión para Juan Luis (exponent o index)
 - 80 · s-20270102T050624-713556e7 (relevo de s-20270102T005619-ca3bd92f) · 2027-01-02T05:39:23Z · ~49 min + 32 min de relevo · `salidas/80-revision-fun/ENTREGA.md`: **las ocho de FUN APROBADAS** (138-142, 165, 180, 181), ninguna reabierta; barrido 20 000 × 31 con 0 fallos (repetido en HEAD), a mano 930 enunciados, sin hojas de papel del tema (reserva vacía); 13 arreglos con su test, dos del relevo vistos en Chrome (la instrucción fija de tocar la gráfica salía en el rojo de los avisos todo el ítem; « ; » en «Has marcado»); Chrome 124/124 en copia de HEAD; npm test 5575/5575; dos decisiones para Juan Luis (el vértice con −b : 2a o con la tabla; *linear* o *affine*)
+- 77 · s-20270102T081642-29030d3c (relevo de s-20270102T043635-87aa2c08) · 2027-01-02T08:45:47Z · ~135 min en dos sesiones · revisión del tema PRO: las ocho APROBADAS, 18 arreglos (12 + 6 del relevo), ENTREGA d9983242; npm test 5586/5586; Chrome 124/124; barrido 620 000 sin fallos
 
 ## Incidencias de coordinación
 
