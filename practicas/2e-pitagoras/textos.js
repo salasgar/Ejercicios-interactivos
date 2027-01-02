@@ -123,9 +123,26 @@ const AYUDA3 = {
   'altura-trapecio': P('Al bajar la altura desde un vértice de arriba queda un triángulo rectángulo: la hipotenusa es el lado, y un cateto vale la mitad de la diferencia de las bases', 'Dropping the height from a top corner leaves a right-angled triangle: the hypotenuse is the slanting side and one leg is half the difference of the bases'),
 };
 
+// La pieza común escribe «la mitad de el lado»: aquí se contrae («del lado»).
+const contraer = t => t.replace(/\bde el\b/g, 'del');
+const MEDIA_DIAGONAL = P('media diagonal', 'half the diagonal');
+/** En la diagonal del rombo, x es la diagonal entera: lo que se halla con Pitágoras es la media diagonal, y así se llama. */
+function pasoRombo(t, i, tt) {
+  if (i < 2) return t.replace(/^x²/, `(${tt(MEDIA_DIAGONAL)})²`);
+  return t.replace(/^d = /, 'x = ');
+}
+/** La pieza común llama siempre «mayor» a la diagonal D; aquí se dice la que es de verdad (D puede ser la menor). */
+function diagonalesReales(it, t) {
+  if (it.tipo !== 'lado-rombo' && it.tipo !== 'diagonal-rombo') return t;
+  const otra = it.tipo === 'lado-rombo' ? it.datos.d : it.calc.resultado.valor;
+  if (Number(G.exacto(it.datos.D).restar(G.exacto(otra)).num) > 0) return t;
+  const cambio = { 'la diagonal mayor': 'la diagonal menor', 'la diagonal menor': 'la diagonal mayor', 'the long diagonal': 'the short diagonal', 'the short diagonal': 'the long diagonal' };
+  return t.replace(/la diagonal (mayor|menor)|the (long|short) diagonal/g, m => cambio[m]);
+}
 export function explica3(it, { tt, idioma }) {
-  const previos = it.calc.pasosPrevios.map(p => cuenta(lineaPaso(p, tt)));
-  const pasos = [`${tt(AYUDA3[it.tipo])}.`, ...previos, ...it.calc.pasos.map(p => cuenta(lineaPaso(p, tt)))];
+  const previos = it.calc.pasosPrevios.map(p => cuenta(diagonalesReales(it, contraer(lineaPaso(p, tt)))));
+  const propios = it.calc.pasos.map((p, i) => (it.tipo === 'diagonal-rombo' ? pasoRombo(lineaPaso(p, tt), i, tt) : lineaPaso(p, tt)));
+  const pasos = [`${tt(AYUDA3[it.tipo])}.`, ...previos, ...propios.map(cuenta)];
   if (!it.calc.exacta) pasos.push(`${tt(P('Se redondea a las décimas', 'Round to 1 decimal place'))}.`);
   return `${lista(pasos)}${solucion(tt, resultadoTexto(it.calc, it.unidad, idioma))}`;
 }

@@ -250,6 +250,8 @@ export function generar3Bruto(rng) {
       G.figuraPitagoras({ tipo, ...datos, unidad, idioma: 'es' });
     } catch { continue; }
     if (calc.ambiguo) continue;
+    // Con las dos diagonales iguales, el «rombo» es un cuadrado.
+    if (tipo === 'lado-rombo' && igual(datos.D, datos.d)) continue;
     if (Object.values(datos).some(x => igual(x, calc.resultado.valor))) continue;
     return { ej: 3, tipo, datos, unidad, calc };
   }
