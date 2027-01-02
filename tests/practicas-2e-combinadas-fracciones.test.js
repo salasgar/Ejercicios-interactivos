@@ -272,3 +272,11 @@ test('textos: expresiones, explicaciones y feedback, en los dos idiomas, sin res
   const it = L.generarEj1(crearRng(4));
   assert.notEqual(explica1(it, ctx('es')), explica1(it, ctx('en')));
 });
+
+test('pantalla: las operaciones que se tocan miden 44 px o más de ancho (con el borde y el relleno)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../practicas/2e-combinadas-fracciones/estilos.css', import.meta.url), 'utf8');
+  const regla = css.match(/(?:^|\n)\.frac-op \{([^}]*)\}/)?.[1] ?? '';
+  assert.match(regla, /box-sizing:\s*border-box/, 'sin border-box, 44 px de min-width no cuentan el borde');
+  assert.match(regla, /min-width:\s*max\([^;]*\b44px\)/, 'el ancho mínimo tiene que ser de 44 px o más');
+});

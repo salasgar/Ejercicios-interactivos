@@ -11,7 +11,8 @@
 
 /* Las operaciones que se tocan (también una potencia: el exponente): zona de toque de 44 px o más. */
 .frac-op {
-  display: inline-block; min-width: 1.6em; padding: .1em .3em; margin: 0 .05em;
+  /* el ancho de antes (1,6em, con el borde), pero nunca menos de 44 px: a 375 px se quedaba en 43,5 */
+  display: inline-block; min-width: max(1.6em, 44px); box-sizing: border-box; padding: .1em .3em; margin: 0 .05em;
   border-radius: 8px; background: #fff; border: 2px solid var(--primario);
   color: var(--primario-oscuro); cursor: pointer; touch-action: manipulation; text-align: center;
 }
