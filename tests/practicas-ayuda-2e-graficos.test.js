@@ -29,3 +29,12 @@ for (const idioma of ['es', 'en']) {
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+// Revisión de la tarea 83 (P2E): el «No lo sé» del ej. 4 en inglés decía «The data they are categories».
+test('ej. 4, en: «The data are …», sin «The data they»', () => {
+  for (const it of generarN(L.generar4, 8303, 1000)) {
+    const h = explica(it, ctx('en'));
+    assert.doesNotMatch(h, /The data they/, h);
+    if (it.modo !== 'evolucion') assert.match(h, /The data are /, h);
+  }
+});

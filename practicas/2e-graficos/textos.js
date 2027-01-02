@@ -147,11 +147,11 @@ export function explica(it, { tt, idioma }) {
       pasos = [en ? 'It is a quantity that changes over time: what matters is how it goes up and down.' : 'Es una cantidad que cambia con el tiempo: importa cómo sube y baja.',
         `${SIRVE.lineas[idioma][0].toUpperCase()}${SIRVE.lineas[idioma].slice(1)}.`];
     } else if (it.modo === 'sirve') {
-      pasos = [en ? `The data ${TIPO_DATOS.cualitativa.en}.` : `Los datos ${TIPO_DATOS.cualitativa.es}.`,
+      pasos = [en ? `The data ${TIPO_DATOS.cualitativa.en.replace(/^they /, '')}.` : `Los datos ${TIPO_DATOS.cualitativa.es}.`,
         `${SIRVE[buena][idioma][0].toUpperCase()}${SIRVE[buena][idioma].slice(1)}.`];
     } else {
       const tipo = tipoDatos4(it);
-      pasos = [en ? `The data ${TIPO_DATOS[tipo].en}.` : `Los datos ${TIPO_DATOS[tipo].es}.`,
+      pasos = [en ? `The data ${TIPO_DATOS[tipo].en.replace(/^they /, '')}.` : `Los datos ${TIPO_DATOS[tipo].es}.`,
         `${SIRVE[buena][idioma][0].toUpperCase()}${SIRVE[buena][idioma].slice(1)}: ${en ? 'it does not fit these data.' : 'no encaja con estos datos.'}`];
     }
   } else {
