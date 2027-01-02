@@ -12,7 +12,7 @@ Ficha del proyecto —rutas, decisiones, git, frase de arranque—: `proyecto.md
 Autorizaciones firmadas: `autorizaciones.md`
 Ninguno de los dos se regenera nunca; este fichero sí, entero.
 
-Regenerado: 2027-01-02T03:03:53Z por s-20270102T014630-0309ed5b (P2E T81, al cerrar la 81: su fila, su línea del registro y la hora)
+Regenerado: 2027-01-02T03:44:13Z por s-20270102T030755-676c2ed2 (P2E T66, al cerrar la 66: su fila y la hora)
 
 ## Antes de hacer nada
 
@@ -106,7 +106,7 @@ El protocolo completo: skill `reparto`, `referencias/concurrencia.md`.
 | 63 | Práctica de 2.º «Medir y localizar» (`2e-medir-y-localizar`) | 07, 10 | 90 min | MEDIO | — | LISTA (s-20270101T205544-c9cb8ecf, 2027-01-01T21:14:06Z) |
 | 64 | Práctica de 2.º «Movimientos en el plano» (`2e-movimientos`) | 07, 09, 10 | 90 min | MEDIO | — | LISTA (s-20270101T210427-f16024cd, 2027-01-01T21:19:45Z) |
 | 65 | Práctica de 2.º «Desarrollos y vistas» (`2e-desarrollos-y-vistas`) | 07, 11 | 90 min | MEDIO | — | LISTA (s-20270101T212431-1d5778ac, 2027-01-01T21:44:32Z) |
-| 66 | «Léelo en inglés» y «Caza el error» de 2.º, tema ENT (Enteros, potencias y raíces) | 13, 14, 15, 51, 52 | 90 min | MEDIO | — | PENDIENTE |
+| 66 | «Léelo en inglés» y «Caza el error» de 2.º, tema ENT (Enteros, potencias y raíces) | 13, 14, 15, 51, 52 | 90 min | MEDIO | — | LISTA (s-20270102T030755-676c2ed2, 2027-01-02T03:44:13Z) |
 | 67 | «Léelo en inglés» y «Caza el error» de 2.º, tema FRD (Fracciones y decimales) | 16, 17, 18, 19, 20, 53, 54 | 90 min | MEDIO | — | LISTA (s-20270101T221512-7e6aa153, 2027-01-01T22:30:11Z) |
 | 68 | «Léelo en inglés» y «Caza el error» de 2.º, tema PRO (Proporcionalidad y porcentajes) | 21, 22, 23, 24, 55, 56 | 90 min | MEDIO | — | PENDIENTE |
 | 69 | «Léelo en inglés» y «Caza el error» de 2.º, tema ALG (Álgebra y ecuaciones) | 25, 26, 27, 28, 29, 57, 58, 59, 60 | 90 min | MEDIO | — | LISTA (s-20270101T232650-e34882fc, 2027-01-01T23:41:49Z) |
