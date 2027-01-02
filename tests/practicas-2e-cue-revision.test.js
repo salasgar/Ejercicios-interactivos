@@ -169,3 +169,16 @@ test('2e-areas-cuerpos ej. 1: el «No lo sé» enseña el desarrollo del prisma 
   assert.equal(familias.size, 5);
   for (const it of generarN(L.generar2, 8218, 50)) assert.doesNotMatch(T.explica(it, textos('es')), /desarrollo plano/);
 });
+
+test('2e-capacidad ej. 4: al dado de parchís no se le ofrece 20 cm³ (un dado real, ≈ 4 cm³, queda entre 2 y 20)', async () => {
+  const L = await import('../practicas/2e-capacidad/logica.js');
+  let dados = 0;
+  for (const it of generarN(L.generar4, 8219, 3000)) {
+    if (it.objeto !== 'dado') continue;
+    dados++;
+    const cm3 = it.opciones.map(o => o.v * { 'cm³': 1, 'dm³': 1000, mL: 1, L: 1000 }[o.u]);
+    assert.ok(!cm3.some(v => Math.abs(v - 20) < 1e-9), JSON.stringify(it.opciones));
+    assert.equal(it.opciones.length, 4);
+  }
+  assert.ok(dados > 100, `${dados}`);
+});

@@ -153,7 +153,9 @@ export function generar4Bruto(rng) {
   for (let i = 0; i < 200; i++) {
     const r = C.opcionesEstimacion(e.id, rng);
     const ops = r.opciones.map(guardar4);
-    if (ops.every(o => o.v >= 0.01 && o.v <= 99999 && decimales(o.v) <= 2)) {
+    // Un dado de parchís (≈ 1,6 cm de arista, ≈ 4 cm³) queda entre 2 cm³ y 20 cm³: ahí el ×10 hacia arriba no es inequívoco.
+    const dudosa = o => e.id === 'dado' && C.mismaMedida(medida4(o), C.medida(F(20), 'cm³'));
+    if (ops.every(o => o.v >= 0.01 && o.v <= 99999 && decimales(o.v) <= 2 && !dudosa(o))) {
       return { ej: 4, objeto: e.id, escala: e.escala, correcta: guardar4(r.correcta), opciones: ops };
     }
   }
