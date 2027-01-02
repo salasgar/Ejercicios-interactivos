@@ -31,3 +31,20 @@ for (const idioma of ['es', 'en']) {
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+// Revisión de la tarea 83 (P2E): «En este estudio: 0, 1, 2, 3….» (punto tras los puntos suspensivos) y la pregunta vaga
+// explicada con «bastante» o «mucho» aunque dijera «con frecuencia» o «¿Qué tal el recreo?».
+test('el «No lo sé» no pone punto tras «…» y no cita palabras que la pregunta vaga no tiene', async () => {
+  const L = await import('../practicas/2e-poblacion-y-variables/logica.js');
+  const { explica } = await import('../practicas/2e-poblacion-y-variables/textos.js');
+  const { crearRng } = await import('../practicas/_comun/rng.js');
+  const rng = crearRng(8302);
+  for (let i = 0; i < 2000; i++) {
+    const it = i % 2 ? L.generar1(rng) : L.generar3(rng);
+    for (const idioma of ['es', 'en']) {
+      const h = explica(it, { idioma, tt: o => o[idioma] });
+      assert.doesNotMatch(h, /…\./, h);
+      assert.doesNotMatch(h, /«bastante» o «mucho»|“a lot” differently/, h);
+    }
+  }
+});

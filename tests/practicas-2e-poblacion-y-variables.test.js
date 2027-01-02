@@ -175,3 +175,14 @@ test('reserva: sin casos de hoja ni de examen', () => {
   assert.equal(HUELLAS_EXAMEN.size + CASOS_HOJA.length, 0);
   for (const ej of [1, 2, 3]) for (const it of generarN(GEN[ej], 70 + ej, 500)) assert.equal(L.esReservado(ej, it), false);
 });
+
+// Revisión de la tarea 83 (P2E): «¿Qué pregunta da datos sin empujar la respuesta?» también la cumplían la pregunta doble y
+// la vaga (ninguna de las dos empuja): había tres respuestas buenas. Ahora se pide la que cumple las tres condiciones.
+test('ej. 3: la consigna de las preguntas pide las tres condiciones, no solo «sin empujar»', () => {
+  for (const it of generarN(L.generar3, 8301).filter(x => x.tipo === 'pregunta')) {
+    const es = enunciadoDe(3, it, 'es'), en = enunciadoDe(3, it, 'en');
+    assert.match(es, /clara, neutra y pregunta una sola cosa/);
+    assert.match(en, /clear, neutral and asks only one thing/);
+    assert.doesNotMatch(es + en, /sin empujar|does not push/);
+  }
+});

@@ -45,7 +45,7 @@ export const enunciado3 = (it, idioma) => {
       + pregunta(en ? 'Which sample represents everyone best?' : '¿Qué muestra representa mejor a todos?');
   }
   return problema(en ? `In a survey they want ${pregunta3(it).quiere.en}.` : `En una encuesta quieren ${pregunta3(it).quiere.es}.`)
-    + pregunta(en ? 'Which question does not push people towards an answer?' : '¿Qué pregunta da datos sin empujar la respuesta?');
+    + pregunta(en ? 'Which question is clear, neutral and asks only one thing?' : '¿Qué pregunta es clara, neutra y pregunta una sola cosa?');
 };
 export const enunciadoDe = (ej, it, idioma) => [null, enunciado1, enunciado2, enunciado3][ej](it, idioma);
 
@@ -70,7 +70,8 @@ export function explica(it, { tt, idioma }) {
   const en = idioma === 'en', r = solucion(it);
   let pasos;
   if (it.ej === 1) {
-    pasos = [DEF1[it.pide][idioma], en ? `In this study: ${r.texto(idioma)}.` : `En este estudio: ${r.texto(idioma)}.`];
+    const fin = r.texto(idioma).endsWith('…') ? '' : '.';
+    pasos = [DEF1[it.pide][idioma], en ? `In this study: ${r.texto(idioma)}${fin}` : `En este estudio: ${r.texto(idioma)}${fin}`];
   } else if (it.ej === 2) {
     const tipo = tipoReal2(it);
     pasos = [DEF2[tipo][idioma]];
@@ -96,8 +97,8 @@ export function explica(it, { tt, idioma }) {
       if (o === 'ok') continue;
       const t = q[o][idioma];
       pasos.push(en
-        ? `“${t}” ${o === 'dirigida' ? 'pushes people to answer in a certain way' : o === 'doble' ? 'asks two things at once' : 'is vague: everyone understands “a lot” differently'}.`
-        : `«${t}» ${o === 'dirigida' ? 'empuja a contestar de una manera' : o === 'doble' ? 'pregunta dos cosas a la vez' : 'es vaga: cada uno entiende «bastante» o «mucho» a su manera'}.`);
+        ? `“${t}” ${o === 'dirigida' ? 'pushes people to answer in a certain way' : o === 'doble' ? 'asks two things at once' : 'is vague: everyone understands it in their own way'}.`
+        : `«${t}» ${o === 'dirigida' ? 'empuja a contestar de una manera' : o === 'doble' ? 'pregunta dos cosas a la vez' : 'es vaga: cada uno la entiende a su manera'}.`);
     }
   }
   return `${lista(pasos)}${solucionHtml(tt, r.texto(idioma))}`;
