@@ -8,7 +8,7 @@ import {
   leerDesarrollo, leerCasilla, casillas3, solucion3,
 } from './logica.js';
 import {
-  TX, enunciado1, explica1, enunciado2, explica2, enunciado3, explica3, feedback,
+  TX, enunciado1, explica1, enunciado2, explica2, enunciado3, explica3, feedback, unir,
 } from './textos.js';
 
 const NO_SE_HACERLO = TX.comunes.no_se_hacerlo;
@@ -88,7 +88,8 @@ function montarCasillas(contenedor, it, api) {
     campos.forEach(c => { c.disabled = true; });
     boton.hidden = true;
     const error = error3(it, rs.map(r => r.valor));
-    const suya = cuad ? `(${rs[0].valor.aTexto()} + ${rs[1].valor.aTexto()})²` : `(${rs[0].valor.aTexto()} + ${rs[1].valor.aTexto()})(${rs[2].valor.aTexto()} − ${rs[3].valor.aTexto()})`;
+    const t = rs.map(r => r.valor.aTexto());
+    const suya = cuad ? `(${unir(t[0], '+', t[1])})²` : `(${unir(t[0], '+', t[1])})(${unir(t[2], '−', t[3])})`;
     api.responder({
       acierto: error === null,
       html: textos => (error === null ? explica3(it, textos) : feedback(suya, explica3(it, textos), textos, error)),

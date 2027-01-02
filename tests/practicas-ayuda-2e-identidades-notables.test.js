@@ -51,3 +51,12 @@ test('ej. 1 y 2: sin «a = …a» ni «b = …b» ni igualdades vacías', () => 
     }
   }
 });
+
+// Tarea 78 (prueba en Chrome): «Tú has escrito (8 − n)²» y no «(8 + −n)²» cuando una casilla es negativa.
+test('ej. 3: lo escrito por el alumno se repite sin dos signos seguidos', async () => {
+  const { unir } = await import('../practicas/2e-identidades-notables/textos.js');
+  assert.equal(unir('8', '+', '−n'), '8 − n');
+  assert.equal(unir('2a', '+', '8'), '2a + 8');
+  assert.equal(unir('x', '−', '−3'), 'x + 3');
+  assert.equal(unir('x', '−', '3'), 'x − 3');
+});

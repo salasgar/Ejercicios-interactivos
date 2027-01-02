@@ -48,6 +48,13 @@ export function enunciado3(it, idioma) {
 
 // --- Explicaciones -------------------------------------------------------------------------------
 
+/** «8 + n», y «8 − n» si el segundo trae su signo («8 + −n» no: tarea 78); `op` es '+' o '−'. Para repetir lo que escribió el alumno. */
+export function unir(a, op, b) {
+  const neg = /^[−-]/.test(b);
+  const resto = neg ? b.replace(/^[−-]\s*/, '') : b;
+  return `${a} ${neg === (op === '+') ? '−' : '+'} ${resto}`;
+}
+
 /**
  * «Aquí a = 5y y b = 5». Si el binomio ya usa la letra a o la b, se dice con palabras («el primer término es 3a y el segundo,
  * 2b»): «a = 3a y b = 2b» confunde la a de la identidad con la del ejercicio (tarea 78).
