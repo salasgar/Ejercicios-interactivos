@@ -17,7 +17,7 @@ for (const idioma of ['es', 'en']) {
     for (const it of generarN(L.generar1, 101, 1000)) {
       const html = explica1(it, ctx(idioma));
       assert.ok(fin(html).includes('ABCD'[it.correcta]), html);
-      if (it.modo === 'tabla') assert.ok(fin(html).includes(`y = ${L.txt(it.m, idioma)}x`), html);
+      if (it.modo === 'tabla') assert.ok(fin(html).includes(`(${L.rectaTxt(it, idioma)})`), html);   // tarea 80: «y = x», no «y = 1x»
       assert.ok(limpio(html), html);
     }
   });
