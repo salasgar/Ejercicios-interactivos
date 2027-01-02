@@ -224,6 +224,8 @@ export const unidadEj = (ejercicio, it) => (ejercicio === 3 ? (it.tipo === 'troz
 // --- La barra del reparto (SVG generado desde los datos del ítem) -----------------------------
 
 const colorTexto = '#0f172a';
+const sombreada = n => (n === 1 ? 'sombreada' : 'sombreadas');
+
 function filaBarra(y, partes, sombreadas, etiqueta, titulo) {
   const ancho = 340;
   const w = ancho / partes;
@@ -245,19 +247,19 @@ export function barraDe(ejercicio, it, idioma) {
     const q = cantidades1(it);
     const unaParte = it.T / it.b;
     filas = [{ partes: it.b, sombreadas: rango(0, it.a), etiqueta: unaParte, titulo: es ? `Total: ${it.T}` : `Whole: ${it.T}` }];
-    alt = es ? `Barra dividida en ${it.b} partes iguales con ${it.a} sombreadas` : `Bar split into ${it.b} equal parts with ${it.a} shaded`;
+    alt = es ? `Barra dividida en ${it.b} partes iguales con ${it.a} ${sombreada(it.a)}` : `Bar split into ${it.b} equal parts with ${it.a} shaded`;
     if (it.tipo !== 'de') {
       const baseY = it.tipo === 'dede' ? q.X : q.R;
       const titulo = it.tipo === 'dede' ? (es ? `La primera parte: ${q.X}` : `The first part: ${q.X}`) : (es ? `Lo que queda: ${q.R}` : `What is left: ${q.R}`);
       filas.push({ partes: it.d, sombreadas: rango(0, it.c), etiqueta: baseY / it.d, titulo });
-      alt += es ? `; debajo, otra barra dividida en ${it.d} partes iguales con ${it.c} sombreadas` : `; below, another bar split into ${it.d} equal parts with ${it.c} shaded`;
+      alt += es ? `; debajo, otra barra dividida en ${it.d} partes iguales con ${it.c} ${sombreada(it.c)}` : `; below, another bar split into ${it.d} equal parts with ${it.c} shaded`;
     }
   } else {
     const parteConocida = it.tipo === 'parte' ? it.a : it.b - it.a;
     const unaParte = it.v / parteConocida;
     const sombreadas = it.tipo === 'parte' ? rango(0, it.a) : rango(it.a, it.b - it.a);
     filas = [{ partes: it.b, sombreadas, etiqueta: unaParte, titulo: es ? 'Lo que se conoce, sombreado' : 'What is known, shaded' }];
-    alt = es ? `Barra dividida en ${it.b} partes iguales con ${parteConocida} sombreadas` : `Bar split into ${it.b} equal parts with ${parteConocida} shaded`;
+    alt = es ? `Barra dividida en ${it.b} partes iguales con ${parteConocida} ${sombreada(parteConocida)}` : `Bar split into ${it.b} equal parts with ${parteConocida} shaded`;
   }
   return { filas, alt };
 }
@@ -273,6 +275,9 @@ export function barraSVG(ejercicio, it, idioma) {
 
 const con = (ctx, n, idioma) => cantidad(ctx, n, idioma);
 
+/** «se toma 1» / «se toman 3». */
+const seToman = n => (n === 1 ? 'se toma 1' : `se toman ${n}`);
+
 export function explica1(it, { tt, idioma }) {
   const { T, a, b, c, d } = it;
   const q = cantidades1(it);
@@ -281,10 +286,10 @@ export function explica1(it, { tt, idioma }) {
   const G = c ? frac(c, d) : '';
   const pasos = [];
   pasos.push(cuenta(`${T} : ${b} = ${T / b}`), cuenta(`${T / b} · ${a} = ${q.X}`));
-  let intro = `${tt(P(`${F} del total: se divide en ${b} partes iguales y se toman ${a}.`, `${F} of the whole: split it into ${b} equal parts and take ${a}.`))}`;
+  let intro = `${tt(P(`${F} del total: se divide en ${b} partes iguales y ${seToman(a)}.`, `${F} of the whole: split it into ${b} equal parts and take ${a}.`))}`;
   if (it.tipo === 'dede') {
     pasos.push(cuenta(`${q.X} : ${d} = ${q.X / d}`), cuenta(`${q.X / d} · ${c} = ${q.Y}`));
-    intro += ' ' + tt(P(`Luego ${G} de esa parte (${q.X}): se divide en ${d} y se toman ${c}.`, `Then ${G} of that part (${q.X}): split it into ${d} and take ${c}.`));
+    intro += ' ' + tt(P(`Luego ${G} de esa parte (${q.X}): se divide en ${d} y ${seToman(c)}.`, `Then ${G} of that part (${q.X}): split it into ${d} and take ${c}.`));
   } else if (it.tipo === 'resto') {
     pasos.push(cuenta(`${T} − ${q.X} = ${q.R}`), cuenta(`${q.R} : ${d} = ${q.R / d}`), cuenta(`${q.R / d} · ${c} = ${q.Y}`));
     intro += ' ' + tt(P(`Lo que queda es ${T} − ${q.X} = ${q.R}; ${G} se calcula sobre eso, no sobre el total.`, `What is left is ${T} − ${q.X} = ${q.R}; ${G} is taken of that, not of the whole.`));
@@ -303,7 +308,8 @@ export function explica2(it, { tt, idioma }) {
   }
   const r = b - a;
   const p = v / r;
-  return `<p>${tt(P(`Se gasta ${frac(a, b)}, así que quedan ${b} − ${a} = ${r} partes de ${b}, y valen ${v}. Una parte vale ${v} : ${r}.`, `${frac(a, b)} is spent, so ${b} − ${a} = ${r} parts out of ${b} are left, and they are worth ${v}. One part is worth ${v} : ${r}.`))}</p>${lista([cuenta(`${b} − ${a} = ${r}`), cuenta(`${v} : ${r} = ${p}`), cuenta(`${p} · ${b} = ${T}`)])}${final(tt, fin)}`;
+  const uno = r === 1;
+  return `<p>${tt(P(`Sin ${frac(a, b)} del total, ${uno ? 'queda' : 'quedan'} ${b} − ${a} = ${r} ${uno ? 'parte' : 'partes'} de ${b}, y ${uno ? 'vale' : 'valen'} ${v}. Una parte vale ${v} : ${r}.`, `Without ${frac(a, b)} of the whole, ${b} − ${a} = ${r} ${uno ? 'part' : 'parts'} out of ${b} ${uno ? 'is' : 'are'} left, and ${uno ? 'it is' : 'they are'} worth ${v}. One part is worth ${v} : ${r}.`))}</p>${lista([cuenta(`${b} − ${a} = ${r}`), cuenta(`${v} : ${r} = ${p}`), cuenta(`${p} · ${b} = ${T}`)])}${final(tt, fin)}`;
 }
 
 export const respuestaTexto3 = (it, idioma) => {
@@ -334,7 +340,7 @@ export function explica3(it, { tt, idioma }) {
   const { enteros, resto } = cuentaTrozos(it);
   const q = decimal(Math.floor((it.L * 100) / it.l), 2);
   return `<p>${tt(P('Se divide la longitud entre lo que mide cada trozo y solo cuentan los trozos enteros.', 'Divide the length by the length of each piece; only whole pieces count.'))}</p>${lista([
-    cuenta(`${metros(it.L, idioma)} : ${metros(it.l, idioma)} = ${aTexto(q, idioma)}…`),
+    cuenta(`${metros(it.L, idioma)} : ${metros(it.l, idioma)} = ${aTexto(q.normalizar(), idioma)}${(it.L * 100) % it.l ? '…' : ''}`),
     cuenta(`${enteros} · ${metros(it.l, idioma)} = ${metros(enteros * it.l, idioma)}`),
     cuenta(`${tt(P('Sobran', 'Left over'))} ${metros(resto, idioma)} (${tt(P('no llega para otro trozo', 'not enough for another piece'))})`),
   ])}${final(tt, fin)}`;

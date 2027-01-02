@@ -4,7 +4,7 @@
 //
 // Cotas de realismo (todo entero donde se cuentan cosas, y cada cantidad del enunciado de 4 o más):
 //   dinero    ahorros de 40 a 800 €             depósito  de 60 a 1500 litros     libro    de 120 a 640 páginas
-//   ruta      de 30 a 240 km                    instituto de 40 a 600 alumnos
+//   ruta      de 30 a 240 km                    instituto de 150 a 600 alumnos (ninguno tiene 40)
 //   ej. 3     precios de tienda: cada artículo con su rango (un cuaderno 0,90-3,50 €, el queso 8-18 €/kg…); pago con billete
 //             de 10, 20 o 50 €; pesos de 0,15 a 3,5 kg; cinta o cuerda de 2 a 12 m, o tabla de 2 a 5 m (`LARGOS`), cortada en
 //             trozos de 0,15 a 0,90 m.
@@ -18,7 +18,7 @@ export const CONTEXTOS = {
   litros: { min: 60, max: 1500, paso: 10 },
   paginas: { min: 120, max: 640, paso: 10 },
   km: { min: 30, max: 240, paso: 5 },
-  personas: { min: 40, max: 600, paso: 10 },
+  personas: { min: 150, max: 600, paso: 10 },
 };
 export const IDS_CONTEXTO = Object.keys(CONTEXTOS);
 

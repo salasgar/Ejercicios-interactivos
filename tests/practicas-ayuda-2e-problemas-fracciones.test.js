@@ -42,3 +42,37 @@ for (const [nombre, generador, explica, respuesta, semilla] of casos) {
     }
   });
 }
+
+// Revisión del tema (tarea 76 del reparto P2E): «se toman 1», «Se gasta 7/10» de unos alumnos que van de excursión,
+// «1 parts … are left» y «31,50…» con los puntos suspensivos en un cociente exacto.
+test('«No lo sé»: concordancia con 1, sin «se gasta» fuera del dinero y puntos suspensivos solo si el cociente no acaba', () => {
+  const ctx = idioma => ({ idioma, tt: o => o[idioma], esc: x => x });
+  const plano = h => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const rng = crearRng(767);
+  let unos = 0, exactos = 0;
+  for (let i = 0; i < 3000; i++) {
+    const it1 = L.generarEj1(rng), it2 = L.generarEj2(rng), it3 = L.generarEj3(rng);
+    for (const idioma of ['es', 'en']) {
+      const t1 = plano(X.explica1(it1, ctx(idioma))), t2 = plano(X.explica2(it2, ctx(idioma))), t3 = plano(X.explica3(it3, ctx(idioma)));
+      assert.ok(!/se toman 1\b/.test(t1), t1);
+      assert.ok(!/[Ss]e gasta|is spent/.test(t2), t2);
+      assert.ok(!/= 1 partes|= 1 parts/.test(t2), t2);
+      if (it3.tipo === 'trozos') {
+        const exacto = (it3.L * 100) % it3.l === 0;
+        assert.equal(/…/.test(t3), !exacto, t3);
+        if (exacto) exactos++;
+      }
+    }
+    if (it2.tipo === 'queda' && it2.b - it2.a === 1) unos++;
+  }
+  assert.ok(unos > 10 && exactos > 5, `${unos} / ${exactos}`);
+});
+
+test('realismo: ningún instituto tiene menos de 150 alumnos', () => {
+  const rng = crearRng(768);
+  for (let i = 0; i < 3000; i++) {
+    const it1 = L.generarEj1(rng), it2 = L.generarEj2(rng);
+    if (it1.ctx === 'personas') assert.ok(it1.T >= 150, L.clave1(it1));
+    if (it2.ctx === 'personas') assert.ok(L.respuestaEj2(it2) >= 150, L.clave2(it2));
+  }
+});

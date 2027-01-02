@@ -173,7 +173,10 @@ test('la figura: el texto alternativo no da la solución y las cifras de la barr
   for (const it of generarN(L.generarEj1, 55, 300)) {
     for (const idioma of IDIOMAS) {
       const { alt, filas } = barraDe(1, it, idioma);
-      assert.ok(!alt.includes(String(L.respuestaEj1(it))) || L.respuestaEj1(it) < 10, alt);
+      // la respuesta no sale en el texto alternativo (salvo si coincide con un número de partes, que sí se dice)
+      const r = L.respuestaEj1(it);
+      assert.ok(!new RegExp(`(^|\\D)${r}(\\D|$)`).test(alt) || r < 10 || [it.a, it.b, it.c, it.d].includes(r), alt);
+      assert.ok(!/\b1 sombreadas\b/.test(alt), alt);
       assert.ok(filas.length === (it.tipo === 'de' ? 1 : 2));
       const svg = barraSVG(1, it, idioma);
       for (const m of svg.matchAll(/font-size="(\d+)"/g)) assert.ok(Number(m[1]) >= 12);
