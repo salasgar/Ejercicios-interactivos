@@ -143,14 +143,14 @@ export function explica(it, { tt, idioma }, elegida = null) {
       it.accion === 'anadir'
         ? (en ? 'Adding a datum above the mean raises it, below lowers it, equal leaves it unchanged.' : 'Añadir un dato mayor que la media la sube, menor la baja, igual la deja como está.')
         : (en ? 'Taking out a datum above the mean lowers it, below raises it, equal leaves it unchanged.' : 'Quitar un dato mayor que la media la baja, menor la sube, igual la deja como está.'),
-      en ? `Check: the new mean is ${num(c.valor, idioma)} (before, ${nm}).` : `Comprobación: la media nueva es ${num(c.valor, idioma)} (antes, ${nm}).`,
+      en ? `Check: the new mean is ${aprox(c.valor, idioma)} (before, ${nm}).` : `Comprobación: la media nueva es ${aprox(c.valor, idioma)} (antes, ${nm}).`,
     ];
   } else if (it.ej === 2) {
     if (it.modo === 'atipico') {
       const d = it.datos.map(x => F(x)), at = E.datoAtipico(d)[0], med = E.mediana(d).valor, mediaV = E.media(d).valor;
       pasos = [
         en ? `One datum is very far from the rest: ${num(at, idioma)}.` : `Un dato está muy lejos de los demás: ${num(at, idioma)}.`,
-        en ? `It drags the mean to ${num(mediaV, idioma)}, away from the group. The median is ${num(med, idioma)}, in the middle of the group.` : `Arrastra la media hasta ${num(mediaV, idioma)}, lejos del grupo. La mediana es ${num(med, idioma)}, en medio del grupo.`,
+        en ? `It drags the mean towards it: the mean is ${aprox(mediaV, idioma)}. The median is ${num(med, idioma)}, in the middle of the group.` : `Arrastra la media hacia él: la media es ${aprox(mediaV, idioma)}. La mediana es ${num(med, idioma)}, en medio del grupo.`,
         en ? 'No value is repeated, so there is no mode.' : 'Ningún valor se repite, así que no hay moda.',
       ];
     } else {

@@ -270,3 +270,12 @@ test('reserva: sin casos de hoja ni de examen', () => {
   assert.equal(HUELLAS_EXAMEN.size, 0);
   for (let k = 1; k <= 4; k++) for (const it of generarN(GEN[k], 90 + k, 300)) assert.equal(L.esReservado(k, it), false);
 });
+
+// Revisión de la tarea 83 (P2E): salían conclusiones falsas con un porcentaje en fracción («El 125/6 % de los datos es 10»).
+test('ej. 4: ninguna conclusión lleva un porcentaje en fracción', () => {
+  for (const it of generarN(L.generar4, 8304)) {
+    for (let k = 0; k < it.opciones.length; k++) {
+      for (const idioma of ['es', 'en']) assert.doesNotMatch(L.etiqueta(it, k, idioma), /\d\/\d/, L.etiqueta(it, k, idioma));
+    }
+  }
+});

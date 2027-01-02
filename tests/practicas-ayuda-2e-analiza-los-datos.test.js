@@ -37,3 +37,15 @@ for (const idioma of ['es', 'en']) {
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
 });
+
+// Revisión de la tarea 83 (P2E): con el atípico, el «No lo sé» daba la media en fracción («hasta 67/3») y decía que quedaba
+// «lejos del grupo» aunque apenas pasara al dato mayor; al añadir o quitar un dato, la media nueva también salía en fracción.
+test('ej. 1 y 2: las medias que no son decimales cortos salen con «≈», y el atípico tira de la media «hacia él»', () => {
+  for (const it of [...generarN(L.generar2, 8305, 1500), ...generarN(L.generar1, 8306, 1500)]) {
+    for (const idioma of ['es', 'en']) {
+      const h = explica(it, ctx(idioma));
+      for (const m of h.matchAll(/\d+\/\d+(?! ≈)/g)) assert.fail(`fracción sin aproximar: ${m[0]} en ${h}`);
+      assert.doesNotMatch(h, /lejos del grupo|away from the group/, h);
+    }
+  }
+});
