@@ -84,3 +84,18 @@ test('ej. 4: «del equipo», nunca «de el»; y tras «es falsa.», mayúscula',
   }
   assert.ok(goles > 0, 'sin ítems de dos equipos');
 });
+
+// Revisión de la tarea 83 (P2E): el paso de la media se leía «… = 88 x̄ = 88 : 26 = 44/13» (dos cuentas pegadas y la
+// media en fracción, que hay que comparar con un entero). Ahora «… = 88; x̄ = 88 : 26 = 44/13 ≈ 3,38».
+test('ej. 4: la media, separada de la suma y en decimal si es una fracción', () => {
+  let vistas = 0;
+  for (const it of generarN(L.generar4, 8334, 1500)) {
+    if (it.modo !== 'tabla') continue;
+    for (const idioma of ['es', 'en']) {
+      const html = explica(it, ctx(idioma));
+      assert.doesNotMatch(html, /\d x̄/, html);
+      for (const m of html.matchAll(/x̄ = \d+ : \d+ = (\d+\/\d+)(.{0,3})/g)) { vistas++; assert.match(m[2], /^ ≈/, html); }
+    }
+  }
+  assert.ok(vistas > 0, 'sin medias en fracción');
+});

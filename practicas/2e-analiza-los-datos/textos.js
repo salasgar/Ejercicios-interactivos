@@ -121,7 +121,13 @@ function hecho(it, clave, idioma) {
     const r = filaDe(tabla, a), c = N - E.acumuladaHasta(tabla, r.x, { estricto: true });
     return en ? `Data equal to ${num(r.x, idioma)} or more: ${c} out of ${N}; half of ${N} is ${num(F(N, 2), idioma)}.` : `Datos que valen ${num(r.x, idioma)} o más: ${c} de ${N}; la mitad de ${N} es ${num(F(N, 2), idioma)}.`;
   }
-  if (k.startsWith('media>')) return E.media(tabla).pasos.map(p => p[idioma]).join(' ');
+  if (k.startsWith('media>')) {
+    // Los dos pasos, separados («… = 88; x̄ = 88 : 26 = 44/13 ≈ 3,38»: se leía «= 88 x̄ = …»), y la media en decimal para
+    // compararla con el número de la frase (tarea 83).
+    const m = E.media(tabla), a = aprox(m.valor, idioma);
+    const pasos = m.pasos.map(p => p[idioma]).reduce((t, p) => (t ? `${t}${/[.:]$/.test(t) ? ' ' : '; '}${p}` : p), '');
+    return `${pasos}${a.includes('≈') ? ` ${a.slice(a.indexOf('≈'))}` : ''}`;
+  }
   if (k === 'mediana') return E.mediana(tabla).pasos.map(p => p[idioma]).join(' ');
   if (k.startsWith('ninguno>')) {
     const mayor = tabla.filas.filter(r => r.f > 0).map(r => r.x).reduce((p, q) => (q.num * p.den > p.num * q.den ? q : p));
