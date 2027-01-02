@@ -196,6 +196,13 @@ export function opcion4(it, id, idioma) {
 const lista = pasos => `<ol class="pasos-ayuda">${pasos.map(p => `<li>${p}</li>`).join('')}</ol>`;
 const final = (tt, texto) => `<p>${tt(TX.comunes.respuesta)} ${texto}.</p>`;
 
+/** El final del «No lo sé» del ej. 1, con su artículo («The answer is a terminating decimal»). */
+const RESPUESTA_TIPO = {
+  exacto: { es: 'un decimal exacto', en: 'a terminating decimal' },
+  puro: { es: 'un decimal periódico puro', en: 'a pure recurring decimal' },
+  mixto: { es: 'un decimal periódico mixto', en: 'a mixed recurring decimal' },
+};
+
 export function explica1(it, { tt, idioma }) {
   const x = TX.ej1;
   const tipo = tipoEj1(it);
@@ -204,14 +211,14 @@ export function explica1(it, { tt, idioma }) {
   const paso1 = esReducible(it) ? `${tt(x.simplifica)(fraccionTexto(it.num, it.den), fraccionTexto(f.num, f.den))}.` : `${tt(x.ya_simple)}.`;
   const paso2 = `${tt(x.factores)}: ${cuenta(`${f.den} = ${factorizar(f.den)}`)}.`;
   const paso3 = `${tt(x[tipo])}. ${tt(x.comprobacion)}: ${cuenta(`${fraccionTexto(f.num, f.den)} = ${periodico(d, idioma)}`)}.`;
-  return `${lista([paso1, paso2, paso3])}${final(tt, cuenta(tt(NOMBRE_TIPO[tipo]).toLowerCase()))}`;
+  return `${lista([paso1, paso2, paso3])}${final(tt, cuenta(tt(RESPUESTA_TIPO[tipo])))}`;
 }
 
 export function explica2(it, { tt, idioma }) {
   const x = TX.ej2;
   const r = respuestaEj2(it);
   const partes = `${cuenta(periodico(it, idioma))} = ${cuenta(extendido(it, idioma))}`;
-  return `${lista([`${partes}.`, `${tt(x.nombre[it.parte])}.`])}${final(tt, cuenta(r))}`;
+  return `${lista([partes, `${tt(x.nombre[it.parte])}.`])}${final(tt, cuenta(r))}`; // el desarrollo acaba en «…»: sin punto detrás
 }
 
 export function explica3(it, { tt, idioma }) {

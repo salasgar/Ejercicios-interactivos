@@ -15,7 +15,8 @@ const limpio = html => !/undefined|NaN|\[object|×|null/.test(html);
 const final = (html, idioma) => plano(html).split(idioma === 'es' ? 'La respuesta es' : 'The answer is').pop().replace(/\s/g, '');
 
 test('2e-decimales-periodicos · ejercicio 1: la explicación acaba en el tipo', () => {
-  const nombre = { exacto: { es: 'decimalexacto.', en: 'terminatingdecimal.' }, puro: { es: 'periódicopuro.', en: 'purerecurring.' }, mixto: { es: 'periódicomixto.', en: 'mixedrecurring.' } };
+  // Revisión del tema (tarea 76 del reparto P2E): con su artículo («The answer is a terminating decimal»).
+  const nombre = { exacto: { es: 'undecimalexacto.', en: 'aterminatingdecimal.' }, puro: { es: 'undecimalperiódicopuro.', en: 'apurerecurringdecimal.' }, mixto: { es: 'undecimalperiódicomixto.', en: 'amixedrecurringdecimal.' } };
   for (const idioma of IDIOMAS) {
     for (const it of generar(L.generarEj1, 701)) {
       const html = X.explica1(it, ctx(idioma));
@@ -56,4 +57,9 @@ test('2e-decimales-periodicos · ejercicio 4: la explicación acaba en la opció
       assert.ok(limpio(html));
     }
   }
+});
+
+// Revisión del tema (tarea 76 del reparto P2E): «19,777….», con un punto detrás de los puntos suspensivos.
+test('2e-decimales-periodicos · ejercicio 2: ningún punto detrás de «…»', () => {
+  for (const idioma of IDIOMAS) for (const it of generar(L.generarEj2, 769)) assert.ok(!/…\./.test(plano(X.explica2(it, ctx(idioma)))), plano(X.explica2(it, ctx(idioma))));
 });
