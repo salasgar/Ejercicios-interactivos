@@ -15,7 +15,7 @@ for (const idioma of ['es', 'en']) {
   test(`ej. 1, ${idioma}: la explicación acaba con la respuesta`, () => {
     for (const it of generarN(L.generar1, 101, 1000)) {
       const r = L.respuesta1(it);
-      assert.ok(acaba(explica1(it, ctx(idioma)), typeof r === 'number' ? String(r) : r.aTexto()));
+      assert.ok(acaba(explica1(it, ctx(idioma)), typeof r === 'number' ? String(r).replace('-', '−') : r.aTexto())); // «−8» (tarea 78)
     }
   });
   test(`ej. 2, ${idioma}: la explicación acaba con la respuesta`, () => {
@@ -37,4 +37,16 @@ for (const idioma of ['es', 'en']) {
 
 test('el «No lo sé» está en los dos idiomas', () => {
   assert.ok(TX.comunes.no_se_hacerlo.es && TX.comunes.no_se_hacerlo.en);
+});
+
+// Tarea 78 (revisión del tema ALG): sin guion como signo menos («La respuesta es −8», era «-8») y con espacio tras el «−» al
+// quitar los paréntesis de una suma («− 2 − 3n²», era «− 2 −3n²»).
+test('textos revisados en la tarea 78', () => {
+  for (const idioma of ['es', 'en']) {
+    for (const it of generarN(L.generar1, 781, 3000)) assert.ok(!/-\d/.test(explica1(it, ctx(idioma))), explica1(it, ctx(idioma)));
+    for (const it of generarN(L.generar2, 782, 3000)) {
+      const t = explica2(it, ctx(idioma)).replace(/<[^>]+>/g, ' ');
+      assert.ok(!/[\w²³⁴] −[\w(]/.test(t), t);
+    }
+  }
 });

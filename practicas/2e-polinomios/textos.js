@@ -81,7 +81,7 @@ export function explica1(it, { tt }) {
     tt(P('El término independiente es el que no lleva letra, con su signo. Si no hay ninguno, es 0.', 'The constant term is the one without a letter, with its sign. If there is none, it is 0.')),
     `${tt(P('El polinomio', 'The polynomial'))}: ${cuenta(red.aTexto())}`,
   ];
-  return `${lista(pasos)}${final(tt, String(respuesta1(it)))}`;
+  return `${lista(pasos)}${final(tt, String(respuesta1(it)).replace('-', '−'))}`; // «−8», no «-8» (tarea 78)
 }
 
 export function explica2(it, { tt }) {
@@ -89,7 +89,7 @@ export function explica2(it, { tt }) {
   const pasos = it.op === '+'
     ? [
       tt(P('Quita los paréntesis (al sumar, los signos no cambian) y junta los términos semejantes.', 'Remove the brackets (when adding, the signs do not change) and collect like terms.')),
-      `${tt(P('Sin paréntesis', 'Without brackets'))}: ${cuenta(`${fmt(it.P, it.l)} + ${fmt(it.Q, it.l)}`.replace('+ −', '−'))}`,
+      `${tt(P('Sin paréntesis', 'Without brackets'))}: ${cuenta(`${fmt(it.P, it.l)} + ${fmt(it.Q, it.l)}`.replace('+ −', '− '))}`, // «− 2 − 3n²», no «− 2 −3n²» (tarea 78)
     ]
     : [
       tt(P('Al restar, cambia el signo de TODOS los términos del segundo paréntesis.', 'When subtracting, change the sign of ALL the terms in the second bracket.')),
